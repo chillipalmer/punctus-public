@@ -126,14 +126,18 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
         .filter((x) => barOf(x) === i)
         .forEach((e: MusicEvent) => {
           if (e.kind === "slot") return;
+          const eighths = (e.duration.n * 8) / e.duration.d;
+          // fifth species adds eighths (drawn with flags, as in a vocal part) and the dotted half
           const code =
-            e.duration.n * 4 === e.duration.d ? "q" : e.duration.n * 2 === e.duration.d ? "h" : "w";
+            eighths === 1 ? "8" : eighths === 2 ? "q" : eighths === 4 || eighths === 6 ? "h" : "w";
+          const dotted = eighths === 6;
           if (e.kind === "rest") {
             const rest = new vf.StaveNote({
               keys: [restKey(voice)],
-              duration: `${code}r`,
+              duration: `${code}${dotted ? "d" : ""}r`,
               clef: VF_CLEF[voice.clef],
             });
+            if (dotted) vf.Dot.buildAndAttach([rest], { all: true });
             rest.setAttribute("id", `ev-${e.id}`);
             rest.setStave(stave);
             const tc = new vf.TickContext();
@@ -144,11 +148,12 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
           }
           const note = new vf.StaveNote({
             keys: [keyOf(e.pitch, voice)],
-            duration: code,
+            duration: dotted ? `${code}d` : code,
             // stems down from the middle line up, as engraved music has them
             autoStem: true,
             clef: VF_CLEF[voice.clef],
           });
+          if (dotted) vf.Dot.buildAndAttach([note], { all: true });
           const line = `${e.pitch.step}${e.pitch.octave}`;
           const current = shownAlter.get(line) ?? signature[e.pitch.step];
           if (e.pitch.alter !== current)

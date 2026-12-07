@@ -32,6 +32,8 @@ export interface Change {
   half?: "first" | "second";
   /** In a bar of four quarters, which quarter. */
   quarter?: Ordinal;
+  /** Fifth species: which eighth of a pair. */
+  eighth?: "first" | "second";
   /** The counterpoint event changed. */
   eventId: string;
   from: Pitch;
@@ -95,7 +97,7 @@ const SOFT = { error: 0, warning: 3, suggestion: 1, info: 0 } as const;
 
 export type { Ordinal, Place };
 
-function where(e: MusicEvent): Pick<Change, "bar" | "half" | "quarter" | "eventId"> {
+function where(e: MusicEvent): Pick<Change, "bar" | "half" | "quarter" | "eighth" | "eventId"> {
   return { ...placeOf(e), eventId: e.id };
 }
 

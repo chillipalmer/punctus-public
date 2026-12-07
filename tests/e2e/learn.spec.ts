@@ -185,5 +185,19 @@ test("fourth-species lessons engrave ties and lead to the exercises", async ({ p
   await expect(page.getByTestId("ex-7.2-unprepared")).toContainText("✗ Weak");
   await page.goto("/#learn/7.3");
   await expect(page.getByTestId("ex-7.3-suspended")).toContainText("✗ Weak");
+  await expect(page.getByRole("button", { name: /8\.1 Mixing the values/ })).toBeVisible();
+});
+
+test("fifth-species lessons engrave mixed values and lead to the exercises", async ({ page }) => {
+  await page.goto("/#learn/8.1");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("8.1 Mixing the values");
+  const ex = page.getByTestId("ex-8.1-whole");
+  await expect(ex).toContainText("✓ Good");
+  await expect(ex.locator("svg path.tie")).toHaveCount(6);
+  await page.goto("/#learn/8.2");
+  await expect(page.getByTestId("ex-8.2-anticipation")).toContainText("✓ Good");
+  await expect(page.getByTestId("ex-8.2-decoration-dissonant")).toContainText("✗ Weak");
+  await page.goto("/#learn/8.3");
+  await expect(page.getByTestId("ex-8.3-cadence-below")).toContainText("✓ Good");
   await expect(page.getByRole("button", { name: /Go to the exercises/ })).toBeVisible();
 });

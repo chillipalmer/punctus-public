@@ -12,6 +12,7 @@ import { spokenInterval } from "../editor/describe";
 import { EXPLANATIONS2, MESSAGES2, viewOf2 } from "./second";
 import { EXPLANATIONS3, MESSAGES3, viewOf3 } from "./third";
 import { EXPLANATIONS4, MESSAGES4, viewOf4 } from "./fourth";
+import { EXPLANATIONS5, MESSAGES5, viewOf5 } from "./fifth";
 
 /** Claim types (source-review.md §1). */
 export type Claim = "S" | "S-ed" | "S-ex" | "E" | "I" | "P";
@@ -581,6 +582,16 @@ export function explain(
     const message = MESSAGES4[f.ruleId];
     if (ex && message)
       return { title: ex.title, text: fixArticles(message(viewOf4(score, f))), ex };
+  }
+  if (score.context?.species === 5) {
+    const ex =
+      EXPLANATIONS[f.ruleId] ??
+      EXPLANATIONS5[f.ruleId] ??
+      EXPLANATIONS4[f.ruleId] ??
+      EXPLANATIONS3[f.ruleId];
+    const message = MESSAGES5[f.ruleId];
+    if (ex && message)
+      return { title: ex.title, text: fixArticles(message(viewOf5(score, f))), ex };
   }
   const ex = EXPLANATIONS[f.ruleId];
   if (!ex)

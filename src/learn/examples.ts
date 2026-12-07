@@ -3,7 +3,8 @@
  * same engraving and playback as the workspace. Every note is locked. A voice is one whole note
  * per bar, or, with bar lines ("r A4 | D5 C5 | D5"), one, two or four notes per bar as in second
  * and third species, where "r" is an opening rest. A third-species counterpoint of a single bar
- * needs no bar line ("A4 G4 A4 B4").
+ * needs no bar line ("A4 G4 A4 B4"). A fifth-species voice gives each note its value
+ * ("r/2 A4/2 | ~/4 B4/8 C5/8 D5/2"), "~" being the note before tied over.
  */
 import { fitRegister } from "../model/fixtureLoader";
 import { SCHEMA_VERSION, type MusicEvent, type Score, type Voice } from "../model/types";
@@ -13,6 +14,7 @@ import { rat, ZERO } from "../music/rational";
 import type { Example, ExampleVoice } from "./content";
 
 const STAMP = "1970-01-01T00:00:00.000Z";
+const VALUE5: Record<string, number> = { "1": 8, "2.": 6, "2": 4, "4": 2, "8": 1 };
 
 /**
  * The bars of a voice: each one token (a whole note), two (half notes) or four (quarters), "r"
@@ -39,7 +41,37 @@ function voiceFrom(
   oneBar: boolean,
 ): Voice {
   const events: MusicEvent[] = [];
+  const florid = v.notes.includes("/");
   barsOf(v.notes, oneBar).forEach((bar, b) => {
+    // fifth species: "x/d" tokens, d the value (1, 2., 2, 4 or 8)
+    if (florid) {
+      let pos = 0;
+      for (const t of bar) {
+        const [tok = "", d = ""] = t.split("/");
+        const len = VALUE5[d];
+        if (!len) throw new RangeError(`bar ${b + 1}: unknown value ${t}`);
+        const base = {
+          id: `v${i}-${events.length}`,
+          onset: rat(8 * b + pos, 8),
+          duration: rat(len, 8),
+          locked: true,
+        };
+        pos += len;
+        if (tok === "~") {
+          const prev = events[events.length - 1];
+          if (prev?.kind !== "note") throw new RangeError(`bar ${b + 1} ties from nothing`);
+          events[events.length - 1] = { ...prev, tieToNext: true };
+          events.push({ ...base, kind: "note", pitch: prev.pitch, tieToNext: false });
+        } else
+          events.push(
+            tok === "r"
+              ? { ...base, kind: "rest" }
+              : { ...base, kind: "note", pitch: parsePitch(tok), tieToNext: false },
+          );
+      }
+      if (pos !== 8) throw new RangeError(`bar ${b + 1} holds ${pos} eighths, not 8`);
+      return;
+    }
     const per = bar.length;
     if (per !== 1 && per !== 2 && per !== 4)
       throw new RangeError(`bar ${b + 1} holds ${per} notes, not one, two or four`);

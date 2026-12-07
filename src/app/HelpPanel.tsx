@@ -131,8 +131,12 @@ export function Solutions({
   onAsk: () => void;
   onView: (i: number | null) => void;
 }) {
-  // bar lines only where a bar holds more than one note (second species)
-  const grouped = bars.some((b, k) => k > 0 && b === bars[k - 1]);
+  // bar lines only where a bar holds more than one note (second species and later); a
+  // fifth-species answer has its own rhythm, so its own bars
+  const grouped = (s: RankedSolution) => {
+    const bs = s.bars ?? bars;
+    return bs.some((b, k) => k > 0 && b === bs[k - 1]);
+  };
   return (
     <section className="solutions" aria-labelledby="solutions-title" data-testid="solutions">
       <h2 id="solutions-title">Other solutions</h2>
@@ -172,7 +176,10 @@ export function Solutions({
                 </button>{" "}
                 <span className="solution-notes">
                   {s.line
-                    .map((p, k) => (grouped && bars[k] !== bars[k - 1] ? "| " : "") + shownPitch(p))
+                    .map((p, k) => {
+                      const bs = s.bars ?? bars;
+                      return (grouped(s) && bs[k] !== bs[k - 1] ? "| " : "") + shownPitch(p);
+                    })
                     .join(" ")}
                 </span>
                 {s.remarks > 0 && (

@@ -16,9 +16,20 @@ export type Op =
   /** Puts an event back exactly as it was. The inverse of every single-event operation. */
   | { type: "restore"; ref: NoteRef; event: MusicEvent }
   /** Several operations as one step, undone together (a correction that changes two notes). */
-  | { type: "group"; ops: readonly Op[] };
+  | { type: "group"; ops: readonly Op[] }
+  /**
+   * Replaces `deleteCount` events of a voice from index `start` with `events` (a change of
+   * rhythm in fifth species). The voice must stay contiguous and as long as before.
+   */
+  | {
+      type: "splice";
+      voiceId: string;
+      start: number;
+      deleteCount: number;
+      events: readonly MusicEvent[];
+    };
 
-type SingleOp = Exclude<Op, { type: "group" }>;
+type SingleOp = Exclude<Op, { type: "group" } | { type: "splice" }>;
 
 export type Rejection =
   | { reason: "not-found"; ref: NoteRef }
@@ -90,6 +101,7 @@ export function apply(score: Score, op: Op, options: ApplyOptions = {}): Result 
     }
     return { ok: true, score: current, inverse: { type: "group", ops: inverses } };
   }
+  if (op.type === "splice") return applySplice(score, op, options);
   const at = locate(score, op.ref);
   if (!at) return reject({ reason: "not-found", ref: op.ref });
   const voice = score.voices[at.vi];
@@ -114,6 +126,39 @@ export function apply(score: Score, op: Op, options: ApplyOptions = {}): Result 
   const violations = checkInvariants(out);
   if (violations.length > 0) return reject({ reason: "invariant", violations });
   return { ok: true, score: out, inverse: { type: "restore", ref: op.ref, event: old } };
+}
+
+function applySplice(
+  score: Score,
+  op: Extract<Op, { type: "splice" }>,
+  options: ApplyOptions,
+): Result {
+  const vi = score.voices.findIndex((v) => v.id === op.voiceId);
+  const voice = score.voices[vi];
+  const ref = { voiceId: op.voiceId, eventId: op.events[0]?.id ?? "" };
+  if (!voice || op.start < 0 || op.start + op.deleteCount > voice.events.length)
+    return reject({ reason: "not-found", ref });
+  const removed = voice.events.slice(op.start, op.start + op.deleteCount);
+  if (!options.setup && (!voice.editable || removed.some((e) => e.locked)))
+    return reject({ reason: "locked", ref });
+  const events = voice.events.slice();
+  events.splice(op.start, op.deleteCount, ...op.events);
+  const voices = score.voices.slice();
+  voices[vi] = { ...voice, events };
+  const out: Score = { ...score, voices };
+  const violations = checkInvariants(out);
+  if (violations.length > 0) return reject({ reason: "invariant", violations });
+  return {
+    ok: true,
+    score: out,
+    inverse: {
+      type: "splice",
+      voiceId: op.voiceId,
+      start: op.start,
+      deleteCount: op.events.length,
+      events: removed,
+    },
+  };
 }
 
 /** Undo and redo as two stacks of inverses (data model §7). */

@@ -5,13 +5,16 @@
  */
 import { interval, melodic, motion, perfectClass } from "../music/intervals";
 import { midi, pitchName, type Pitch } from "../music/pitch";
-import type { Score } from "../model/types";
+import type { MusicEvent, Score } from "../model/types";
+import { fifthRhythm, withRhythm } from "./fifth/rhythms";
 import { analyse } from "./analysis";
 import { resolveProfile, type ResolvedProfile } from "./profiles";
 import {
   counterpointIndex,
   counterpointLine,
   lineBars,
+  lineEvents,
+  seeded,
   solve,
   tiePositions,
   withLine,
@@ -19,6 +22,12 @@ import {
 
 export interface RankedSolution {
   line: Pitch[];
+  /**
+   * Fifth species: the answer with its own rhythm, and the bar of each line position. Other
+   * species keep the exercise's rhythm, so the line alone is the answer.
+   */
+  score?: Score;
+  bars?: number[];
   /** Preference score, higher first. */
   preference: number;
   /** Warnings and suggestions it still raises (0 for a fully clean answer). */
@@ -71,13 +80,26 @@ export function qualities(
   const bars = cf.length;
   const above = ci === 0;
   const fourth = score.context?.species === 4;
+  const fifth = score.context?.species === 5;
   // vertical measures read the downbeats: the first note of each bar (every note in first
   // species; in second species the weak-beat notes are judged by the rules, not ranked) [I].
   // Fourth species reads its reduction instead: the second halves, with the ties left out
   // (rulebook-fourth-species.md T4.REDUCTION), and its melody is the struck notes [I].
   const down: (Pitch | null)[] = new Array<Pitch | null>(bars).fill(null);
   const allBars = lineBars(score);
-  if (fourth)
+  if (fifth) {
+    // fifth species: the note sounding on each downbeat (tied over or struck) [I]; the melody is
+    // the struck notes
+    const evs = lineEvents(withLine(score, full));
+    const struck: Pitch[] = [];
+    evs.forEach((e: MusicEvent, i) => {
+      const p = full[i] as Pitch;
+      if (e.onset.n % e.onset.d === 0) down[allBars[i] as number] = p;
+      const prev = evs[i - 1];
+      if (!(prev?.kind === "note" && prev.tieToNext)) struck.push(p);
+    });
+    line = struck;
+  } else if (fourth)
     line.forEach((p, i) => {
       down[allBars[i] as number] = p;
     });
@@ -164,6 +186,7 @@ export function otherSolutions(
   } = {},
 ): RankedSolution[] {
   if (counterpointIndex(score) < 0) return [];
+  if (score.context?.species === 5) return fifthSolutions(score, options);
   const profile = options.profile ?? resolveProfile(score.profile);
   const count = options.count ?? 5;
   const minDiff = options.minDifference ?? 3;
@@ -205,6 +228,96 @@ export function otherSolutions(
     if (differ(r.line, own) < minDiff) continue;
     if (picked.some((p) => differ(r.line, p.line) < minDiff)) continue;
     picked.push({ line: r.line, preference: r.preference, remarks: r.remarks });
+  }
+  return picked;
+}
+
+/** The pitch sounding on each downbeat, by note name (null: none yet). */
+function downbeats(score: Score): (string | null)[] {
+  const v = score.voices[counterpointIndex(score)];
+  const out: (string | null)[] = [];
+  for (const e of v?.events ?? [])
+    if (e.onset.n % e.onset.d === 0)
+      out[Math.floor(e.onset.n / e.onset.d)] = e.kind === "note" ? name(e.pitch) : null;
+  return out;
+}
+/** The rhythm of each bar, as text. */
+function rhythmOf(score: Score): string[] {
+  const v = score.voices[counterpointIndex(score)];
+  const out: string[] = [];
+  v?.events.forEach((e, i) => {
+    const b = Math.floor(e.onset.n / e.onset.d);
+    const prev = v.events[i - 1];
+    const tie = prev?.kind === "note" && prev.tieToNext ? "~" : "";
+    out[b] = `${out[b] ?? ""}${tie}${(e.duration.n * 8) / e.duration.d},`;
+  });
+  return out;
+}
+/** Bars where two fifth-species answers differ: in the downbeat note or in the rhythm. */
+function differ5(a: Score, b: Score): number {
+  const [da, db, ra, rb] = [downbeats(a), downbeats(b), rhythmOf(a), rhythmOf(b)];
+  let n = 0;
+  for (let i = 0; i < Math.max(da.length, db.length); i++)
+    if (!da[i] || da[i] !== db[i] || ra[i] !== rb[i]) n++;
+  return n;
+}
+
+/**
+ * Fifth species: each answer brings its own rhythm. Each seed builds a rhythm (fifth/rhythms.ts)
+ * and asks the solver for pitches in it; the answers are ranked as in the other species.
+ */
+function fifthSolutions(
+  score: Score,
+  options: { count?: number; minDifference?: number; tries?: number; profile?: ResolvedProfile },
+): RankedSolution[] {
+  const ci = counterpointIndex(score);
+  const profile = options.profile ?? resolveProfile(score.profile);
+  const count = options.count ?? 5;
+  const minDiff = options.minDifference ?? 3;
+  const bars = score.voices[1 - ci]?.events.length ?? 0;
+  const tries = options.tries ?? 24;
+  const pool = new Map<string, { line: Pitch[]; score: Score }>();
+  for (const avoid of [["error", "warning", "suggestion"], ["error"]] as const) {
+    for (let seed = 1; seed <= tries; seed++) {
+      if (pool.size >= count * 3) break;
+      const blank = withRhythm(score, ci, fifthRhythm(bars, seeded(seed * 7919)));
+      const r = solve({
+        score: blank,
+        seed,
+        avoid: [...avoid],
+        maxNodes: 3_000,
+        profile,
+        flats: "corrective",
+      });
+      if (r.outcome !== "solved") continue;
+      for (const s of r.solutions) {
+        const sol = withLine(blank, s);
+        pool.set(`${rhythmOf(sol).join("|")} ${s.map(pitchName).join(" ")}`, {
+          line: s,
+          score: sol,
+        });
+      }
+    }
+    if (pool.size >= count * 3) break;
+  }
+  const ranked = [...pool.entries()]
+    .map(([key, x]) => {
+      const q = qualities(x.score, x.line, profile);
+      return { key, ...x, remarks: q.remarks, preference: weigh(q) };
+    })
+    .sort((a, b) => b.preference - a.preference || a.key.localeCompare(b.key));
+  const picked: (RankedSolution & { score: Score })[] = [];
+  for (const r of ranked) {
+    if (picked.length >= count) break;
+    if (differ5(r.score, score) < minDiff) continue;
+    if (picked.some((p) => differ5(r.score, p.score) < minDiff)) continue;
+    picked.push({
+      line: r.line,
+      score: r.score,
+      bars: lineBars(r.score),
+      preference: r.preference,
+      remarks: r.remarks,
+    });
   }
   return picked;
 }

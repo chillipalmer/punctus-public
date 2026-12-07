@@ -14,6 +14,7 @@ import {
   fixtureToScore,
   secondFixtureToScore,
   thirdFixtureToScore,
+  fifthFixtureToScore,
   fourthFixtureToScore,
 } from "../model/fixtureLoader";
 import type { Score } from "../model/types";
@@ -59,7 +60,7 @@ export function judgeDuo(
   lower: string,
   cantus: "upper" | "lower",
   fragment: boolean,
-  species: 1 | 2 | 3 | 4 = 1,
+  species: 1 | 2 | 3 | 4 | 5 = 1,
 ): { score: Score; findings: Finding[] } {
   const f = {
     id: "duo",
@@ -72,13 +73,17 @@ export function judgeDuo(
   };
   const fourth = species === 4 ? fourthFixtureToScore(f) : null;
   if (species === 4 && !fourth) throw new Error("a fourth-species example ties from nothing");
-  const score = fourth
-    ? fourth
-    : species === 3
-      ? thirdFixtureToScore(f)
-      : species === 2
-        ? secondFixtureToScore(f)
-        : fixtureToScore(f);
+  const fifth = species === 5 ? fifthFixtureToScore(f) : null;
+  if (species === 5 && !fifth) throw new Error("a fifth-species example does not add up");
+  const score = fifth
+    ? fifth
+    : fourth
+      ? fourth
+      : species === 3
+        ? thirdFixtureToScore(f)
+        : species === 2
+          ? secondFixtureToScore(f)
+          : fixtureToScore(f);
   const a = analyse(score);
   if (a.unsupported) throw new Error(a.unsupported);
   return { score, findings: a.findings };

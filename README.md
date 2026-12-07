@@ -6,11 +6,11 @@ An interactive counterpoint tutor (working name, from _punctus contra punctum_, 
 
 Punctus teaches two-voice species counterpoint in the strict style of Fux's _Gradus ad Parnassum_ (1725), with a Renaissance vocal profile after Jeppesen and Gauldin. A tonal profile after Kennan and Gauldin is planned.
 
-- **Workspace.** Write a counterpoint above or below a cantus firmus in first, second, third or fourth species, and get feedback as you go: each finding is explained, with graded hints and a suggested correction.
+- **Workspace.** Write a counterpoint above or below a cantus firmus in any of the five species, and get feedback as you go: each finding is explained, with graded hints and a suggested correction.
 - **Solutions.** See other correct counterpoints to the same cantus, ranked by the textbooks' priorities.
 - **Playback** of the exercise, and of the original against a correction.
 - **Library.** Historical cantus firmi (Fux, Cherubini) and original ones, a cantus generator, "spot the error" exercises and composing your own cantus.
-- **Learn.** Short lessons with engraved, playable examples and drills, from intervals through the first four species, with suggestions based on the mistakes you make.
+- **Learn.** Short lessons with engraved, playable examples and drills, from intervals through all five species, with suggestions based on the mistakes you make.
 - **Progress** is kept in the browser and works offline. A backup file moves it between devices; there are no accounts and no server.
 
 Every rule is cited to the page in the sources (see `docs/source-review.md`). Explanations and examples are original; only public-domain music (Fux 1725, Cherubini) is reproduced.

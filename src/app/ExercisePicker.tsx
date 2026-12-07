@@ -5,6 +5,7 @@ import {
   counterpointExercise,
   secondSpeciesExercise,
   thirdSpeciesExercise,
+  fifthSpeciesExercise,
   fourthSpeciesExercise,
 } from "../library/exercises";
 import { BANDS, FINALS, type Band } from "../library/generator";
@@ -43,7 +44,7 @@ const BAND_LABEL: Record<Band, string> = {
 };
 
 /** The species the picker offers. */
-export type Species = 1 | 2 | 3 | 4;
+export type Species = 1 | 2 | 3 | 4 | 5;
 
 const newSeed = () => Math.floor(Math.random() * 1_000_000);
 
@@ -103,13 +104,15 @@ export function ExercisePicker({
     if (e)
       onLoad({
         score:
-          sp === 4
-            ? fourthSpeciesExercise(e, k)
-            : sp === 3
-              ? thirdSpeciesExercise(e, k)
-              : sp === 2
-                ? secondSpeciesExercise(e, k)
-                : counterpointExercise(e, k),
+          sp === 5
+            ? fifthSpeciesExercise(e, k)
+            : sp === 4
+              ? fourthSpeciesExercise(e, k)
+              : sp === 3
+                ? thirdSpeciesExercise(e, k)
+                : sp === 2
+                  ? secondSpeciesExercise(e, k)
+                  : counterpointExercise(e, k),
         kind: k,
         source: src,
       });
@@ -207,6 +210,7 @@ export function ExercisePicker({
             <option value={2}>Second (two notes against one)</option>
             <option value={3}>Third (four notes against one)</option>
             <option value={4}>Fourth (syncopation)</option>
+            <option value={5}>Fifth (florid)</option>
           </select>
         </label>
       )}
