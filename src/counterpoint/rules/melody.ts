@@ -35,6 +35,33 @@ export function acceptedOutline(p: Pitch, q: Pitch, r: Pitch): boolean {
   });
 }
 
+/**
+ * MEL.FLAT.MIXED (open question Q11) [P]: B-flat and B-natural at most `window` notes apart in
+ * one line. `line` holds (position, pitch or null), positions counting notes. Returns index pairs
+ * into `line`: each note whose nearest earlier B of the other kind lies within the window.
+ * Mirrors flat_mixed() in tools/fs_reference.py.
+ */
+export function flatMixed(
+  line: readonly (readonly [number, Pitch | null])[],
+  window: number,
+): [number, number][] {
+  const isB = (p: Pitch | null): p is Pitch =>
+    p !== null && p.step === "B" && (p.alter === 0 || p.alter === -1);
+  const out: [number, number][] = [];
+  line.forEach(([pj, q], j) => {
+    if (!isB(q)) return;
+    for (let k = j - 1; k >= 0; k--) {
+      const [pk, p] = line[k] as readonly [number, Pitch | null];
+      if (pj - pk > window) break;
+      if (isB(p)) {
+        if (p.alter !== q.alter) out.push([k, j]);
+        break;
+      }
+    }
+  });
+  return out;
+}
+
 /** Adjacent filled notes of the line: k indexes ctx.notes, i and j are bars (0-based). */
 function* contiguous(ctx: AnalysisContext) {
   for (let k = 0; k + 1 < ctx.notes.length; k++) {
@@ -200,6 +227,15 @@ export const melodyRules: Rule[] = [
       return out;
     },
     { scope: both },
+  ),
+  melodic("MEL.FLAT.MIXED", (ctx, params) =>
+    flatMixed(ctx.notes, params.flat_mixed_window).map(([k, j]) =>
+      bars(
+        noteAt(ctx, k)[0] + 1,
+        noteAt(ctx, j)[0] + 1,
+        `${name(noteAt(ctx, k)[1])} and ${name(noteAt(ctx, j)[1])}`,
+      ),
+    ),
   ),
   melodic(
     "MEL.OUTLINE.DISSONANT",

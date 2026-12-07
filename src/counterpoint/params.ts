@@ -2,7 +2,7 @@
  * Shared profile parameters (rulebook §5). Names match the reference checker's `Params`, so a
  * fixture's `params` and a profile's `params` mean the same thing. Options that only set a
  * rule's severity or switch it off (overlap, spacing_max_twelfth, outline_dissonant,
- * double_leap_strict, consecutive_perfect_contrary) are rule settings in a profile instead.
+ * double_leap_strict, flat_mixed, consecutive_perfect_contrary) are rule settings in a profile instead.
  */
 export interface Params {
   max_parallel_imperfect_run: number;
@@ -18,6 +18,8 @@ export interface Params {
   closing_classes: readonly ("1" | "5" | "8")[];
   leap_share_suggest: number;
   simultaneous_leap_max_semis: number;
+  /** MEL.FLAT.MIXED: B-flat and B-natural at most this many notes apart (Q11) [P]. */
+  flat_mixed_window: number;
 }
 
 export const PARAM_NAMES: readonly (keyof Params)[] = [
@@ -34,6 +36,7 @@ export const PARAM_NAMES: readonly (keyof Params)[] = [
   "closing_classes",
   "leap_share_suggest",
   "simultaneous_leap_max_semis",
+  "flat_mixed_window",
 ];
 
 /**
@@ -45,5 +48,6 @@ export const SEVERITY_OPTIONS: Readonly<Record<string, string>> = {
   spacing_max_twelfth: "CP1.SPACING.TWELFTH",
   outline_dissonant: "MEL.OUTLINE.DISSONANT",
   double_leap_strict: "MEL.LEAP.CONSECUTIVE_STRICT",
+  flat_mixed: "MEL.FLAT.MIXED",
   consecutive_perfect_contrary: "CP1.PERFECT.CONSECUTIVE_CONTRARY",
 };

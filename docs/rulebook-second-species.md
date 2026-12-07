@@ -217,6 +217,7 @@ All first-species parameters still apply (first-species chapter §5), except as 
 | `downbeat_same_run` / severity | 3 / suggestion | off | off | S&S p.41 |
 | `leap_across_bar` | suggestion | off | off | S&S pp.43, 46 |
 | `mel_leap_severity` | warning | suggestion | warning | Fig.35 [S-ex] |
+| `flat_mixed` / `flat_mixed_window` | warning / 4 notes | same | same | Q11 (added 2026-12-07); fixture F2-20 |
 | `outline_dissonant` | warning | off | warning | S&S pp.7–8; Gauldin 16c p.19 |
 | `ambitus_warn_semis` | 17 | 17 | 17 | Fig.37 [P] |
 | `lt_skip_up` | warning | warning | warning | Jeppesen p.111; S&S p.8 |

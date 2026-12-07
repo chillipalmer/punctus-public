@@ -285,6 +285,7 @@ export const MESSAGES2: Record<string, (v: View2) => string> = {
   "MEL.STEPWISE.SHARE": () =>
     "More than half of the counterpoint's moves are skips. Move mostly by step.",
   "MEL.OUTLINE.TRITONE": (v) => `${fromTo(v)}: the stepwise run outlines a tritone.`,
+  "MEL.FLAT.MIXED": (v) => `${fromTo(v)}: B-flat and B-natural within a few notes of each other.`,
   "MEL.OUTLINE.DISSONANT": (v) => {
     const a = first(v);
     const b = v.notes[v.notes.length - 1];

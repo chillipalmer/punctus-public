@@ -23,8 +23,8 @@ from dataclasses import dataclass, field, replace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fs_reference import (  # noqa: E402
-    CADENTIAL_RAISE, Finding, P, Params, Pitch, accepted_outline, classify, interval, melodic,
-    motion, perfect_class,
+    CADENTIAL_RAISE, Finding, P, Params, Pitch, accepted_outline, classify, flat_mixed, interval,
+    melodic, motion, perfect_class,
 )
 
 
@@ -507,6 +507,11 @@ def melodic_rules(notes, sounding, n, complete, params, add):
     leaps = sum(1 for a, b in moves if melodic(a, b)[0].size >= 3)
     if complete and moves and leaps / len(moves) > params.leap_share_suggest:
         add("MEL.STEPWISE.SHARE", "suggestion", [0, n - 1], f"{leaps}/{len(moves)} moves are skips")
+
+    # B-flat and B-natural close together in one line (Q11) [P]; the window counts notes
+    if params.flat_mixed != "off":
+        for k, j in flat_mixed([(k, p) for k, (_, p) in enumerate(notes)], params.flat_mixed_window):
+            add("MEL.FLAT.MIXED", params.flat_mixed, [notes[k][0], notes[j][0]], f"{notes[k][1]} and {notes[j][1]}")
 
     # stepwise tritone outline not continued (Mann n.9 p.35)
     k = 0

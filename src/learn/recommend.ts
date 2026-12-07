@@ -84,6 +84,7 @@ export const UNTAUGHT: readonly string[] = [
   "CP2.MEL.LEAP_ACROSS_BAR",
   "CP2.PERFECT.AFTERBEAT",
   "LESSON.NO_CROSSING",
+  "MEL.FLAT.MIXED",
   "MEL.LEADING_TONE.SKIP_UP",
 ];
 

@@ -71,7 +71,7 @@ export const lesson51: Lesson = {
         duo2(
           "ex-5.1-whole",
           "A complete counterpoint above CF1. It begins after a half rest, every downbeat is consonant, and the four dissonances (the second half of bars 2, 3, 5 and 7) each pass by step. The marker at bars 8–9 is information only, as in Lesson 4.1.",
-          "r D5 | A4 B4 | C5 D5 | E5 D5 | A4 B4 | C5 A4 | Bb4 C5 | D5 A4 | B4 C#5 | D5",
+          "r D5 | A4 B4 | C5 D5 | E5 D5 | A4 B4 | C5 A4 | B4 C5 | D5 A4 | B4 C#5 | D5",
           CF1,
           { fragment: false, findings: ["CP1.CROSS_RELATION.TRITONE"], verdict: "good" },
         ),

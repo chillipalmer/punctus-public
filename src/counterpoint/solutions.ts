@@ -155,7 +155,14 @@ export function otherSolutions(
   const tries = options.tries ?? 24;
   for (const avoid of [["error", "warning", "suggestion"], ["error"]] as const) {
     for (let seed = 1; seed <= tries; seed++) {
-      const r = solve({ score: blank, seed, avoid: [...avoid], maxNodes: 4_000, profile });
+      const r = solve({
+        score: blank,
+        seed,
+        avoid: [...avoid],
+        maxNodes: 4_000,
+        profile,
+        flats: "corrective",
+      });
       if (r.outcome !== "solved") continue;
       for (const s of r.solutions) pool.set(s.map(pitchName).join(" "), s);
     }

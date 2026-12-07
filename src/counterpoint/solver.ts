@@ -38,6 +38,13 @@ export interface SolveRequest {
   /** Findings already in the score that the search may keep (by finding id). */
   ignore?: ReadonlySet<string>;
   profile?: ResolvedProfile;
+  /**
+   * "corrective": a solved note may be B-flat only where B-natural would form a tritone with an F
+   * (against the cantus, or within the line's motion in one direction), as Fux uses it
+   * (Fux/Mann p.54; Gauldin 16c p.19; open question Q11). For the answers shown to the student;
+   * the dead-end check and repairs keep the default "any", so they never miss a completion.
+   */
+  flats?: "any" | "corrective";
 }
 
 export type SolveResult =
@@ -90,6 +97,55 @@ export function withLine(score: Score, line: readonly (Pitch | null)[]): Score {
   const voices = score.voices.slice();
   voices[ci] = { ...v, events };
   return { ...score, voices };
+}
+
+const isF = (p: Pitch | null | undefined): p is Pitch => !!p && p.step === "F" && p.alter === 0;
+const isBFlat = (p: Pitch | null | undefined): p is Pitch =>
+  !!p && p.step === "B" && p.alter === -1;
+
+/**
+ * Is the B-flat at line position i a correction (Q11)? True when the cantus has a B-flat, when
+ * the cantus note against it is F, or when B-natural there would make a tritone with an F in the
+ * same motion in one direction (the notes before it while the line keeps its incoming
+ * direction, and after it while it keeps its outgoing one). null: not decidable yet, because the
+ * outgoing motion runs into notes not yet chosen.
+ */
+export function flatCorrective(
+  line: readonly (Pitch | null)[],
+  i: number,
+  cantusAt: (i: number) => Pitch | null,
+  cantusHasFlat: boolean,
+): boolean | null {
+  if (cantusHasFlat || isF(cantusAt(i))) return true;
+  const b = midi(line[i] as Pitch) + 1;
+  const tritone = (p: Pitch) => isF(p) && Math.abs(midi(p) - b) === 6;
+  const dir = (a: Pitch, c: Pitch) => Math.sign(midi(c) - midi(a));
+  // backward, while the incoming direction holds
+  const prev = line[i - 1];
+  if (prev) {
+    const d = dir(prev, line[i] as Pitch);
+    for (let k = i - 1; k >= 0; k--) {
+      const p = line[k];
+      if (!p) break;
+      if (tritone(p)) return true;
+      const q = line[k - 1];
+      if (!q || dir(q, p) !== d || d === 0) break;
+    }
+  }
+  // forward, while the outgoing direction holds
+  const next = line[i + 1];
+  if (next === undefined) return false;
+  if (next === null) return null;
+  const d = dir(line[i] as Pitch, next);
+  for (let k = i + 1; k < line.length; k++) {
+    const p = line[k] as Pitch;
+    if (tritone(p)) return true;
+    const q = line[k + 1];
+    if (q === undefined) return false;
+    if (q === null) return null;
+    if (dir(p, q) !== d || d === 0) return false;
+  }
+  return false;
 }
 
 const ALTERS: readonly Alter[] = [0, -1, 1];
@@ -214,9 +270,31 @@ export function solve(req: SolveRequest): SolveResult {
    * removed by later notes. One that ends in that bar may still go: a line outline, for example,
    * grows when the next note continues in the same direction. (Finding bars count from 1.)
    */
+  const cantus = score.voices.find((_, x) => x !== ci) as Voice;
+  const cantusNotes = new Map<number, Pitch>();
+  for (const e of cantus.events)
+    if (e.kind === "note") cantusNotes.set(Math.floor(e.onset.n / e.onset.d), e.pitch);
+  const cantusHasFlat = [...cantusNotes.values()].some(isBFlat);
+  const freeSet = new Set(free);
+  const flatsBad = (trial: (Pitch | null)[], filled: number): boolean => {
+    if (req.flats !== "corrective") return false;
+    for (let k = 0; k < filled; k++)
+      if (freeSet.has(k) && isBFlat(trial[k])) {
+        const ok = flatCorrective(
+          trial,
+          k,
+          (x) => cantusNotes.get(barOf[x] as number) ?? null,
+          cantusHasFlat,
+        );
+        if (ok === false) return true;
+      }
+    return false;
+  };
+
   const prefixBad = (trial: (Pitch | null)[]): boolean => {
     let filled = 0;
     while (filled < n && trial[filled] !== null) filled++;
+    if (flatsBad(trial, filled)) return true;
     const a = analyse(withLine(score, trial), { profile });
     if (filled === n) return a.findings.some((f) => hard(f, req.ignore, req.avoid));
     const lastBar = filled === 0 ? 0 : (barOf[filled - 1] as number) + 1;
