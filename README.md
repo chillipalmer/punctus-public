@@ -8,7 +8,7 @@ Punctus teaches two-voice species counterpoint in the strict style of Fux's _Gra
 
 - **Workspace.** Write a counterpoint above or below a cantus firmus in any of the five species, and get feedback as you go: each finding is explained, with graded hints and a suggested correction.
 - **Solutions.** See other correct counterpoints to the same cantus, ranked by the textbooks' priorities.
-- **Playback** of the exercise, and of the original against a correction.
+- **Playback** of the exercise, and of the original against a correction, with a plain tone, a sampled piano or a sampled violin (credits in [docs/sound-credits.md](docs/sound-credits.md)).
 - **Library.** Historical cantus firmi (Fux, Cherubini) and original ones, a cantus generator, "spot the error" exercises and composing your own cantus.
 - **Learn.** Short lessons with engraved, playable examples and drills, from intervals through all five species, with suggestions based on the mistakes you make.
 - **Progress** is kept in the browser and works offline. A backup file moves it between devices; there are no accounts and no server.

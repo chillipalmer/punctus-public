@@ -165,6 +165,8 @@ describe("records", () => {
         mode: "traditional",
       }),
     ).toEqual({ ...DEFAULT_SETTINGS, mode: "traditional" });
+    expect(readSettings({ schemaVersion: 2, sound: "violin" }).sound).toBe("violin");
+    expect(readSettings({ schemaVersion: 2, sound: "kazoo" }).sound).toBe("tone");
   });
 
   it("count each finding once while it stays on screen, and skip info", () => {
