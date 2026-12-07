@@ -1,0 +1,187 @@
+/**
+ * Turns the compact fixture format into a Score (data model §9): two voices in 2/2, one
+ * whole note per bar, the cantus locked, "_" as a slot, the upper voice notated first.
+ */
+import { midi, parsePitch, type Pitch, type Step } from "../music/pitch";
+import { rat, ZERO } from "../music/rational";
+import { SCHEMA_VERSION, type Clef, type MusicEvent, type Score, type Voice } from "./types";
+
+export interface FirstSpeciesFixture {
+  id: string;
+  description: string;
+  final: string;
+  cfPosition: string;
+  cf: string;
+  cpt: string;
+  fragment?: boolean;
+}
+
+type Register = Voice["register"];
+
+/** Default ranges: Jeppesen p.110 (open-questions Q10), each the staff plus one ledger line. */
+export const REGISTER_RANGES: Readonly<
+  Record<Exclude<Register, "custom">, { low: Pitch; high: Pitch; clef: Clef }>
+> = {
+  soprano: { low: parsePitch("C4"), high: parsePitch("A5"), clef: "treble" },
+  alto: { low: parsePitch("D3"), high: parsePitch("B4"), clef: "treble" },
+  tenor: { low: parsePitch("C3"), high: parsePitch("A4"), clef: "treble-8vb" },
+  bass: { low: parsePitch("F2"), high: parsePitch("D4"), clef: "bass" },
+};
+
+/** The first register whose range holds every note, else a custom range around the notes. */
+export function fitRegister(pitches: Pitch[]): Pick<Voice, "register" | "range" | "clef"> {
+  if (pitches.length === 0) {
+    const { low, high, clef } = REGISTER_RANGES.alto;
+    return { register: "alto", range: { low, high }, clef };
+  }
+  const lo = pitches.reduce((a, b) => (midi(b) < midi(a) ? b : a));
+  const hi = pitches.reduce((a, b) => (midi(b) > midi(a) ? b : a));
+  for (const [register, r] of Object.entries(REGISTER_RANGES) as [
+    Exclude<Register, "custom">,
+    (typeof REGISTER_RANGES)["alto"],
+  ][]) {
+    if (midi(r.low) <= midi(lo) && midi(hi) <= midi(r.high))
+      return { register, range: { low: r.low, high: r.high }, clef: r.clef };
+  }
+  return {
+    register: "custom",
+    range: { low: lo, high: hi },
+    clef: midi(lo) >= 55 ? "treble" : "bass",
+  };
+}
+
+const FINALS = new Set(["C", "D", "E", "F", "G", "A"]);
+
+export function fixtureToScore(f: FirstSpeciesFixture): Score {
+  if (!FINALS.has(f.final)) throw new RangeError(`${f.id}: unsupported final ${f.final}`);
+  if (f.cfPosition !== "upper" && f.cfPosition !== "lower")
+    throw new RangeError(`${f.id}: bad cfPosition`);
+  const whole = rat(1);
+  const line = (s: string, prefix: string, locked: boolean): MusicEvent[] =>
+    s.split(" ").map((tok, i): MusicEvent => {
+      const base = { id: `${prefix}${i + 1}`, onset: rat(i), duration: whole, locked };
+      return tok === "_"
+        ? { ...base, kind: "slot" }
+        : { ...base, kind: "note", pitch: parsePitch(tok), tieToNext: false };
+    });
+  const voice = (id: string, role: Voice["role"], events: MusicEvent[]): Voice => ({
+    id,
+    name: role === "cantus" ? "Cantus" : "Counterpoint",
+    role,
+    ...fitRegister(events.flatMap((e) => (e.kind === "note" ? [e.pitch] : []))),
+    editable: role !== "cantus",
+    events,
+  });
+  const cantus = voice("cf", "cantus", line(f.cf, "cf", true));
+  const cpt = voice("cpt", "counterpoint", line(f.cpt, "cpt", false));
+  if (cantus.events.length !== cpt.events.length)
+    throw new RangeError(`${f.id}: voices differ in length`);
+  const stamp = "1970-01-01T00:00:00.000Z";
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    id: `fixture-${f.id}`,
+    title: f.description,
+    voices: f.cfPosition === "lower" ? [cpt, cantus] : [cantus, cpt],
+    frame: { kind: "mode", final: f.final as Step, transposition: 0 },
+    metre: { beats: 2, beatUnit: rat(1, 2) },
+    tempi: [{ onset: ZERO, beatsPerMinute: 120, beatUnit: rat(1, 2) }],
+    profile: { id: "strict-fux-2v", version: "1.0.0" },
+    context: {
+      exerciseId: f.id,
+      type: "compose-counterpoint",
+      species: 1,
+      ratio: [1, 1],
+      cantusVoiceId: "cf",
+      fragment: f.fragment ?? false,
+      practiceMode: "guided",
+      instructions: { text: "" },
+      provenance: { origin: "curated" },
+    },
+    createdAt: stamp,
+    modifiedAt: stamp,
+  };
+}
+
+export interface CantusFixture {
+  id: string;
+  description: string;
+  final: string;
+  cf: string;
+}
+
+/** A compose-cantus exercise: one editable cantus voice, "_" as a slot. */
+export function cantusFixtureToScore(f: CantusFixture): Score {
+  const base = fixtureToScore({
+    id: f.id,
+    description: f.description,
+    final: f.final,
+    cfPosition: "lower",
+    cf: f.cf.replaceAll("_", "C4"),
+    cpt: f.cf.replaceAll(/\S+/g, "_"),
+  });
+  const tokens = f.cf.split(" ");
+  const cantus = base.voices.find((v) => v.role === "cantus") as Voice;
+  const events: MusicEvent[] = cantus.events.map((e, i) =>
+    tokens[i] === "_"
+      ? { id: e.id, onset: e.onset, duration: e.duration, locked: false, kind: "slot" }
+      : { ...e, locked: false },
+  );
+  return {
+    ...base,
+    voices: [{ ...cantus, editable: true, events }],
+    context: {
+      ...(base.context as NonNullable<Score["context"]>),
+      type: "compose-cantus",
+      ratio: [1, 1],
+    },
+  };
+}
+
+export interface SecondSpeciesFixture extends FirstSpeciesFixture {
+  profile?: string;
+}
+
+/**
+ * A 2:1 exercise from the second-species fixture format: bars separated by "|", each holding two
+ * half notes or one whole note; "r" is the opening half rest and "_" a note not yet entered.
+ */
+export function secondFixtureToScore(f: SecondSpeciesFixture): Score {
+  const cfTokens = f.cf.split(" ");
+  const base = fixtureToScore({ ...f, cpt: cfTokens.map(() => "_").join(" ") });
+  const half = rat(1, 2);
+  const events: MusicEvent[] = [];
+  f.cpt.split("|").forEach((bar, i) => {
+    const toks = bar.trim().split(/\s+/);
+    toks.forEach((tok, beat) => {
+      const base = {
+        id: `cpt${i + 1}${toks.length === 1 ? "" : beat === 0 ? "a" : "b"}`,
+        onset: toks.length === 1 ? rat(i) : rat(2 * i + beat, 2),
+        duration: toks.length === 1 ? rat(1) : half,
+        locked: false,
+      };
+      events.push(
+        tok === "_"
+          ? { ...base, kind: "slot" }
+          : tok === "r"
+            ? { ...base, kind: "rest" }
+            : { ...base, kind: "note", pitch: parsePitch(tok), tieToNext: false },
+      );
+    });
+  });
+  const cpt = base.voices.find((v) => v.role === "counterpoint") as Voice;
+  const voice: Voice = {
+    ...cpt,
+    ...fitRegister(events.flatMap((e) => (e.kind === "note" ? [e.pitch] : []))),
+    events,
+  };
+  return {
+    ...base,
+    voices: base.voices.map((v) => (v.role === "counterpoint" ? voice : v)),
+    profile: { id: f.profile ?? "strict-fux-2v", version: "1.0.0" },
+    context: {
+      ...(base.context as NonNullable<Score["context"]>),
+      species: 2,
+      ratio: [2, 1],
+    },
+  };
+}

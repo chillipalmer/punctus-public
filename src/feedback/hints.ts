@@ -1,0 +1,125 @@
+/**
+ * The hint ladder (Brief §15; rulebook §2 "Graduated hints"; architecture.md, counterpoint/hints).
+ * Each level says a little more: where to look, what to compare, what is wrong, what to try, and
+ * finally a concrete repair. Level 5 is only ever a correction the engine has validated in
+ * context; without one, it says so rather than guess. Hints are recorded, never penalised.
+ */
+import type { Change } from "../counterpoint/corrections";
+import type { Finding } from "../counterpoint/types";
+import type { Score } from "../model/types";
+import { explain, shownPitch } from "./explanations";
+
+export const HINT_LEVELS = 5;
+
+type Group = "vertical" | "perfect" | "motion" | "melodic" | "opening" | "ending" | "mode" | "line";
+
+function groupOf(ruleId: string): Group {
+  if (ruleId.startsWith("CP1.PERFECT.") || ruleId === "CP1.BATTUTA") return "perfect";
+  if (ruleId === "CP1.OPEN.INTERVAL") return "opening";
+  if (ruleId === "CP1.CLOSE.INTERVAL" || ruleId.startsWith("CP1.CAD.")) return "ending";
+  if (ruleId.startsWith("CP1.MODE.")) return "mode";
+  if (
+    ruleId.startsWith("CP1.VERT.") ||
+    ruleId.startsWith("CP1.SPACING.") ||
+    ruleId === "LESSON.NO_CROSSING"
+  )
+    return "vertical";
+  if (
+    ruleId === "CP1.MOTION.SIMILAR_SHARE" ||
+    ruleId === "CP1.PROPORTION.PERFECT" ||
+    ruleId === "CP1.CROSSING.EXTENDED" ||
+    ruleId === "CP1.CLIMAX.COINCIDENT" ||
+    ruleId === "MEL.STEPWISE.SHARE" ||
+    ruleId === "MEL.RANGE.AMBITUS" ||
+    ruleId === "MEL.CLIMAX.REPEATED" ||
+    ruleId === "MEL.REPEAT.COUNT"
+  )
+    return "line";
+  if (ruleId.startsWith("MEL.")) return "melodic";
+  return "motion";
+}
+
+const barsText = ([a, b]: readonly [number, number]) => (a === b ? `bar ${a}` : `bars ${a}–${b}`);
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+function compare(g: Group, bars: readonly [number, number]): string {
+  const where = barsText(bars);
+  switch (g) {
+    case "vertical":
+      return `Check the interval between the two voices in ${where}.`;
+    case "perfect":
+    case "motion":
+      return `Compare the intervals between the voices in ${where}, and the direction each voice moves.`;
+    case "melodic":
+      return `Sing or play the counterpoint on its own through ${where}, and listen to its melodic intervals.`;
+    case "opening":
+      return "Look at the interval between the voices in the first bar.";
+    case "ending":
+      return "Look at the last two bars: the intervals between the voices and how each voice moves into the final.";
+    case "mode":
+      return `Check the accidental in ${where}.`;
+    case "line":
+      return "Look at the counterpoint as a whole line, from the first bar to the last.";
+  }
+}
+
+function tryThis(g: Group): string {
+  switch (g) {
+    case "vertical":
+      return "Move the counterpoint note in that bar, by step if you can, and recheck the bars on either side.";
+    case "perfect":
+      return "Approach a perfect interval by contrary or oblique motion, or choose an imperfect consonance (a third or sixth) instead.";
+    case "motion":
+      return "Change one of the two counterpoint notes so that the voices move differently, then recheck the neighbouring bars.";
+    case "melodic":
+      return "Rewrite this part of the line, preferring steps, and recheck the intervals with the cantus after each change.";
+    case "opening":
+      return "Begin on a perfect consonance with the cantus.";
+    case "ending":
+      return "Work backwards from the final: choose the closing interval first, then the penultimate bar that leads into it.";
+    case "mode":
+      return "Use the notes of the mode; outside the cadence, leave the note natural (B♭ is allowed).";
+    case "line":
+      return "Vary the line: change a few notes where it repeats a pattern or stays in one place.";
+  }
+}
+
+/** "Change bar 2 from A4 to F4." */
+/** "bar 4", or "bar 4, second half" in a bar of two half notes. */
+export const placeText = (p: { bar: number; half?: "first" | "second" | undefined }): string =>
+  `bar ${p.bar + 1}${p.half ? `, ${p.half} half` : ""}`;
+
+export function changeText(changes: readonly Change[]): string {
+  const parts = changes.map(
+    (c) => `${placeText(c)} from ${shownPitch(c.from)} to ${shownPitch(c.to)}`,
+  );
+  return `Change ${parts.join(" and ")}.`;
+}
+
+export interface HintState {
+  /** Corrections from the engine: undefined while they are being worked out. */
+  changes?: readonly Change[] | null | undefined;
+}
+
+/** The text of hint levels 1 to `upto` for a finding. */
+export function hintLevels(
+  score: Score,
+  f: Finding,
+  upto: number,
+  state: HintState = {},
+): string[] {
+  const g = groupOf(f.ruleId);
+  const { title, text, ex } = explain(score, f);
+  const levels = [
+    `Look at ${barsText(f.bars)}.`,
+    compare(g, f.bars),
+    `${cap(title)}. ${text}`,
+    `${ex.why} ${tryThis(g)}`.trim(),
+    state.changes === undefined
+      ? "Working out a repair…"
+      : state.changes === null
+        ? "No change of up to three notes fixes this without breaking another rule. Try rewriting this passage."
+        : `${changeText(state.changes)} This repair has been checked against every rule.`,
+  ];
+  return levels.slice(0, Math.max(0, Math.min(upto, HINT_LEVELS)));
+}

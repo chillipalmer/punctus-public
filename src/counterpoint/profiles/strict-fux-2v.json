@@ -1,0 +1,267 @@
+{
+  "id": "strict-fux-2v",
+  "version": "1.0.0",
+  "status": "active",
+  "label": "Strict (Fux)",
+  "description": "Fux-inspired strict modal species in two voices. The MVP default (rule-profile-comparison.md \u00a73\u20134; counterpoint-rulebook.md \u00a75).",
+  "sources": ["Fux/Mann", "Jeppesen", "S&S", "Gauldin 16c", "Kennan"],
+  "appliesTo": {
+    "voices": [2],
+    "species": [1],
+    "frames": ["mode"]
+  },
+  "params": {
+    "max_parallel_imperfect_run": 3,
+    "leap_recovery_min_semis": 6,
+    "ambitus_warn_semis": 16,
+    "ambitus_error_semis": 19,
+    "spacing_warn_semis": 24,
+    "spacing_suggest_semis": 16,
+    "spacing_suggest_notes": 2,
+    "similar_share_suggest": 0.5,
+    "max_repetitions_total": 2,
+    "crossing_suggest_bars": 4,
+    "closing_classes": ["1", "8"],
+    "leap_share_suggest": 0.5,
+    "simultaneous_leap_max_semis": 5
+  },
+  "rules": {
+    "CP1.VERT.DISSONANCE": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "CP1.VERT.UNISON_INTERIOR": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "CP1.SPACING.TWELFTH": {
+      "enabled": false,
+      "severity": "warning"
+    },
+    "CP1.SPACING.WIDE": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "CP1.SPACING.SUSTAINED": {
+      "enabled": true,
+      "severity": "suggestion"
+    },
+    "CP1.PERFECT.SIMILAR": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "CP1.PERFECT.CONSECUTIVE_CONTRARY": {
+      "enabled": false,
+      "severity": "warning"
+    },
+    "CP1.LEAP.SIMULTANEOUS": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "CP1.PERFECT.LEAP_INTO_OCTAVE": {
+      "enabled": true,
+      "cases": {
+        "counterpoint": "error",
+        "cantus": "info"
+      }
+    },
+    "CP1.UNISON.LEFT_BY_SKIP": {
+      "enabled": true,
+      "cases": {
+        "counterpoint": "error",
+        "cantus": "info"
+      }
+    },
+    "CP1.BATTUTA": {
+      "enabled": true,
+      "severity": "info"
+    },
+    "CP1.CROSS_RELATION.CHROMATIC": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "CP1.CROSS_RELATION.TRITONE": {
+      "enabled": true,
+      "severity": "info"
+    },
+    "CP1.OVERLAP": {
+      "enabled": true,
+      "severity": "suggestion"
+    },
+    "CP1.IMPERFECT.RUN": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "MEL.INTERVAL.FORBIDDEN": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "MEL.REPEAT.TRIPLE": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "MEL.REPEAT.COUNT": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "MEL.LEAP.RECOVERY": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "MEL.LEAP.CONSECUTIVE_SAME_DIR": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "MEL.LEAP.OUTLINE_NO_TURN": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "MEL.LEAP.CONSECUTIVE_STRICT": {
+      "enabled": false,
+      "severity": "suggestion"
+    },
+    "MEL.LEAP.RUN": {
+      "enabled": true,
+      "severity": "suggestion"
+    },
+    "MEL.STEPWISE.SHARE": {
+      "enabled": true,
+      "severity": "suggestion"
+    },
+    "MEL.OUTLINE.TRITONE": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "MEL.OUTLINE.DISSONANT": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "MEL.RANGE.AMBITUS": {
+      "enabled": true,
+      "cases": {
+        "wide": "warning",
+        "extreme": "error"
+      }
+    },
+    "MEL.CLIMAX.REPEATED": {
+      "enabled": true,
+      "severity": "suggestion"
+    },
+    "CP1.CLIMAX.COINCIDENT": {
+      "enabled": true,
+      "severity": "suggestion"
+    },
+    "CP1.MOTION.SIMILAR_SHARE": {
+      "enabled": true,
+      "severity": "suggestion"
+    },
+    "CP1.PROPORTION.PERFECT": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "CP1.CROSSING.EXTENDED": {
+      "enabled": true,
+      "severity": "suggestion"
+    },
+    "CP1.MODE.FICTA_NONCADENTIAL": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "CP1.MODE.CHROMATIC": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "CP1.OPEN.INTERVAL": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "CP1.CLOSE.INTERVAL": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "CP1.CAD.PENULT_INTERVAL": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "CP1.CAD.APPROACH": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "CP1.CAD.LEADING_TONE": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "MEL.LEADING_TONE.SKIP_UP": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "MEL.CLIMAX.LEADING_TONE": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "CF.ENDS.TONIC": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "CF.ENDS.SAME_OCTAVE": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "CF.END.STEP_DOWN": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "CF.END.LEAP_BEFORE": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "CF.RANGE": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "CF.CLIMAX.SINGLE": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "CF.REPEAT": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "CF.INTERVAL": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "CF.LEAP.TURN": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "CF.LEAP.COUNT": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "CF.PITCH.DOMINANT": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "CF.SEQUENCE": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "CF.CLIMAX.POSITION": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "CF.VARIETY": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "CF.CADENCE.CROSS": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "LESSON.NO_CROSSING": {
+      "enabled": true,
+      "severity": "error"
+    }
+  }
+}

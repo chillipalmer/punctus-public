@@ -1,0 +1,196 @@
+import type { Finding } from "../counterpoint/types";
+import type { RankedSolution } from "../counterpoint/solutions";
+import { changeText, hintLevels, HINT_LEVELS } from "../feedback/hints";
+import { shownPitch } from "../feedback/explanations";
+import type { Score } from "../model/types";
+import type { CorrectionResult } from "../solver/protocol";
+import type { Pending } from "./useHelp";
+
+/** A list of validated repairs with Apply buttons (Brief §16). */
+export function Fixes({
+  fixes,
+  onApply,
+}: {
+  fixes: Pending<CorrectionResult[]> | "idle";
+  onApply: (c: CorrectionResult) => void;
+}) {
+  if (fixes === "idle") return null;
+  if (fixes === undefined)
+    return (
+      <p className="hint" data-testid="fixes-working">
+        Looking for a repair…
+      </p>
+    );
+  if (fixes === null)
+    return <p className="hint">The repair search failed. Please try again after your next edit.</p>;
+  if (fixes.length === 0)
+    return (
+      <p className="hint" data-testid="no-fix">
+        No change of up to three notes fixes this without breaking another rule. Try rewriting this
+        passage.
+      </p>
+    );
+  return (
+    <ul className="fixes" data-testid="fixes">
+      {fixes.map((c) => {
+        const text = changeText(c.changes);
+        return (
+          <li key={text} data-changes={c.changes.length}>
+            <span>{text}</span>{" "}
+            {c.changes.length > 1 && <span className="hint">({c.changes.length} notes)</span>}{" "}
+            <button type="button" data-testid="apply-fix" onClick={() => onApply(c)}>
+              Apply
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** The five-level hint ladder for one finding (Brief §15). */
+export function HintCard({
+  score,
+  finding,
+  gone,
+  level,
+  fixes,
+  onMore,
+  onApply,
+  onClose,
+  maxLevel = HINT_LEVELS,
+}: {
+  score: Score;
+  finding: Finding | null;
+  /** The finding the hint was about has gone since. */
+  gone: boolean;
+  level: number;
+  fixes: Pending<CorrectionResult[]> | "idle";
+  onMore: () => void;
+  onApply: (c: CorrectionResult) => void;
+  onClose: () => void;
+  /** 4 where no repair can be computed (composing a cantus). */
+  maxLevel?: number;
+}) {
+  if (!finding)
+    return (
+      <div className="hint-card" data-testid="hint" role="status">
+        <p>{gone ? "That problem is gone." : "Nothing to fix so far."}</p>
+        <button type="button" onClick={onClose}>
+          Close
+        </button>
+      </div>
+    );
+  const first = fixes !== "idle" && fixes ? (fixes[0] ?? null) : fixes === null ? null : undefined;
+  const levels = hintLevels(score, finding, Math.min(level, maxLevel), {
+    changes: first === undefined ? undefined : first ? first.changes : null,
+  });
+  return (
+    <div className="hint-card" data-testid="hint" role="status">
+      <h3>Hint</h3>
+      <ol className="hint-levels">
+        {levels.map((t, i) => (
+          <li key={i} data-level={i + 1}>
+            {t}
+          </li>
+        ))}
+      </ol>
+      <div className="hint-actions">
+        {level < maxLevel && (
+          <button type="button" data-testid="hint-more" onClick={onMore}>
+            {level === HINT_LEVELS - 1 ? "Show a repair" : "More help"}
+          </button>
+        )}
+        {level >= HINT_LEVELS && first && (
+          <button type="button" data-testid="apply-fix" onClick={() => onApply(first)}>
+            Apply this repair
+          </button>
+        )}
+        <button type="button" onClick={onClose}>
+          Close
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** "Show other solutions" (Brief §16, §33). */
+export function Solutions({
+  complete,
+  solutions,
+  bars,
+  viewing,
+  onAsk,
+  onView,
+}: {
+  complete: boolean;
+  /** The bar of each line position, so that a 2:1 line reads bar by bar. */
+  bars: readonly number[];
+  solutions: Pending<RankedSolution[]> | "idle";
+  viewing: number | null;
+  onAsk: () => void;
+  onView: (i: number | null) => void;
+}) {
+  // bar lines only where a bar holds more than one note (second species)
+  const grouped = bars.some((b, k) => k > 0 && b === bars[k - 1]);
+  return (
+    <section className="solutions" aria-labelledby="solutions-title" data-testid="solutions">
+      <h2 id="solutions-title">Other solutions</h2>
+      {solutions === "idle" ? (
+        <>
+          <p className="hint">
+            {complete
+              ? "Every cantus has many correct counterpoints. See a few others, to compare with yours."
+              : "Finish your counterpoint first; then you can compare it with other correct ones."}
+          </p>
+          <button type="button" disabled={!complete} onClick={onAsk} data-testid="ask-solutions">
+            Show other solutions
+          </button>
+        </>
+      ) : solutions === undefined ? (
+        <p className="hint" data-testid="solutions-working">
+          Searching…
+        </p>
+      ) : solutions === null || solutions.length === 0 ? (
+        <p className="hint">No other solutions were found within the search limit.</p>
+      ) : (
+        <>
+          <p className="hint">
+            Each of these breaks no rule. They are ordered by a draft measure of variety and
+            independence, not by a teacher's judgement.
+          </p>
+          <ol className="solution-list">
+            {solutions.map((s, i) => (
+              <li key={i}>
+                <button
+                  type="button"
+                  aria-pressed={viewing === i}
+                  data-testid="view-solution"
+                  onClick={() => onView(viewing === i ? null : i)}
+                >
+                  Solution {i + 1}
+                </button>{" "}
+                <span className="solution-notes">
+                  {s.line
+                    .map((p, k) => (grouped && bars[k] !== bars[k - 1] ? "| " : "") + shownPitch(p))
+                    .join(" ")}
+                </span>
+                {s.remarks > 0 && (
+                  <span className="hint">
+                    {" "}
+                    ({s.remarks} {s.remarks === 1 ? "remark" : "remarks"})
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+          {viewing !== null && (
+            <button type="button" onClick={() => onView(null)} data-testid="back-to-mine">
+              Back to your version
+            </button>
+          )}
+        </>
+      )}
+    </section>
+  );
+}

@@ -1,0 +1,72 @@
+// M7: the library, the generator and the other exercise types (mvp-plan M7; AC5).
+import { expect, test } from "@playwright/test";
+import { ready } from "./support";
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/");
+  await ready(page);
+});
+
+test("the library lists historical cantus firmi first, then Punctus's own", async ({ page }) => {
+  const groups = page.locator(".picker select").first().locator("optgroup");
+  await expect(groups).toHaveCount(2);
+  await expect(groups.nth(0)).toHaveAttribute("label", "Historical");
+  await expect(groups.nth(0).locator("option")).toHaveCount(6);
+  await expect(groups.nth(1)).toHaveAttribute("label", "Punctus originals");
+  await page.selectOption("select", "fux-e");
+  await ready(page);
+  await expect(page.getByText(/Cantus: .*Fux/)).toBeVisible();
+  await page.selectOption("select", "punctus-g1");
+  await ready(page);
+  await expect(page.getByText("a teacher has not reviewed it yet")).toBeVisible();
+});
+
+test("AC5: a generated cantus is checked solvable before it is shown", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.getByLabel("Counterpoint below").check();
+  await page.selectOption("select", "generate");
+  const gen = page.getByTestId("generator");
+  await gen.getByLabel("Mode").selectOption("G");
+  await gen.getByLabel("Notes").selectOption("9");
+  await gen.getByLabel("Level").selectOption("introductory");
+  await page.getByTestId("generate").click();
+  await expect(page.getByTestId("generated-note")).toContainText(
+    "Generated cantus in G, 9 notes, introductory",
+    { timeout: 90_000 },
+  );
+  await ready(page);
+  await expect(page.getByTestId("generated-note")).toContainText("Checked solvable");
+});
+
+test("spot the error: feedback stays hidden until the bar is found", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.selectOption("select", "fux-d");
+  await page.getByLabel("Spot the error").check();
+  const spot = page.getByTestId("spot");
+  await expect(spot).toBeVisible({ timeout: 60_000 });
+  await ready(page);
+  await expect(page.locator('[data-testid=feedback] [data-severity="error"]')).toHaveCount(0);
+  const bars = spot.getByTestId("spot-bar");
+  const n = await bars.count();
+  expect(n).toBeGreaterThan(7);
+  for (let i = 0; i < n; i++) {
+    await bars.nth(i).click();
+    if (await spot.getByText("Found it").isVisible()) break;
+    await expect(spot.getByTestId("spot-miss")).toHaveText(
+      `Bar ${i + 1} breaks no rule. Look again.`,
+    );
+  }
+  await expect(spot.getByText("Found it")).toBeVisible();
+  await expect(page.locator('[data-testid=feedback] [data-severity="error"]')).toHaveCount(1);
+});
+
+test("compose a cantus: a blank line with the cantus rules", async ({ page }) => {
+  await page.getByLabel("Compose a cantus").check();
+  const gen = page.getByTestId("generator");
+  await gen.getByLabel("Mode").selectOption("A");
+  await gen.getByLabel("Notes").selectOption("11");
+  await page.getByTestId("generate").click();
+  await ready(page);
+  await expect(page.getByText("Write a cantus firmus of 11 notes in the A mode.")).toBeVisible();
+  await expect(page.getByTestId("solutions")).toHaveCount(0);
+});

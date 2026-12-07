@@ -1,0 +1,200 @@
+import { describe, expect, it } from "vitest";
+import { fixtureToScore } from "../model/fixtureLoader";
+import { checkInvariants } from "../model/invariants";
+import type { NoteRef, Score, Voice } from "../model/types";
+import { secondSpeciesExercise, STARTERS } from "../library/exercises";
+import { parsePitch, pitchName } from "../music/pitch";
+import { describeScore, describeSelection } from "./describe";
+import { initialState, reduce, type Command, type EditorState } from "./editor";
+
+const score = (cpt = "_ _ _ _ _ _ _ _ _ _", final = "D") =>
+  fixtureToScore({
+    id: "t",
+    description: "",
+    final,
+    cfPosition: "lower",
+    cf: "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+    cpt,
+  });
+const cpt = (n: number): NoteRef => ({ voiceId: "cpt", eventId: `cpt${n}` });
+const run = (s: EditorState, ...cmds: Command[]) => cmds.reduce(reduce, s);
+const at = (s: Score, n: number) => {
+  const e = s.voices.find((v) => v.id === "cpt")?.events[n - 1];
+  return e?.kind === "note" ? pitchName(e.pitch) : e?.kind;
+};
+
+describe("editor commands", () => {
+  it("starts on the first empty bar of the counterpoint", () => {
+    expect(initialState(score("D5 _ _ _ _ _ _ _ _ _")).selection).toEqual(cpt(2));
+  });
+
+  it("enters a letter at the octave nearest the neighbouring note", () => {
+    let s = run(initialState(score("D5 _ _ _ _ _ _ _ _ _")), { type: "letter", step: "A" });
+    expect(at(s.score, 2)).toBe("A4");
+    s = run(s, { type: "letter", step: "C" });
+    expect(at(s.score, 2)).toBe("C5"); // nearest to the A4 it replaces
+  });
+
+  it("enters a letter mid-range when the voice is empty, and keeps inside the range", () => {
+    const s = run(initialState(score()), { type: "letter", step: "C" });
+    const e = at(s.score, 1);
+    expect(["C4", "C5"]).toContain(e);
+  });
+
+  it("spells by the key signature in a transposed mode (B flat)", () => {
+    const base = score();
+    const s = run(
+      initialState({ ...base, frame: { kind: "mode", final: "D", transposition: -1 } }),
+      { type: "letter", step: "B" },
+    );
+    expect(at(s.score, 1)).toMatch(/^Bb/);
+  });
+
+  it("steps diatonically, alters chromatically, clears, and moves between bars", () => {
+    let s = run(initialState(score("D5 _ _ _ _ _ _ _ _ _")), { type: "move-selection", delta: -1 });
+    expect(s.selection).toEqual(cpt(1));
+    s = run(s, { type: "step", delta: -1 });
+    expect(at(s.score, 1)).toBe("C5");
+    s = run(s, { type: "chromatic", delta: 1 });
+    expect(at(s.score, 1)).toBe("C#5");
+    s = run(s, { type: "chromatic", delta: 1 });
+    expect(s.notice).toMatch(/one sharp or flat/);
+    s = run(s, { type: "clear" });
+    expect(at(s.score, 1)).toBe("slot");
+    s = run(s, { type: "move-selection", delta: 20 });
+    expect(s.selection).toEqual(cpt(10));
+  });
+
+  it("toggles a sharp or flat back to natural when pressed again", () => {
+    let s = run(initialState(score("C5 _ _ _ _ _ _ _ _ _")), { type: "move-selection", delta: -1 });
+    s = run(s, { type: "accidental", alter: 1 });
+    expect(at(s.score, 1)).toBe("C#5");
+    s = run(s, { type: "accidental", alter: 1 });
+    expect(at(s.score, 1)).toBe("C5");
+    s = run(s, { type: "accidental", alter: -1 });
+    expect(at(s.score, 1)).toBe("Cb5");
+    s = run(s, { type: "accidental", alter: 1 }); // flat straight to sharp
+    expect(at(s.score, 1)).toBe("C#5");
+    s = run(s, { type: "undo" }, { type: "undo" }, { type: "undo" }, { type: "undo" });
+    expect(at(s.score, 1)).toBe("C5");
+  });
+
+  it("applies several notes as one step, undone and redone together (a repair)", () => {
+    let s = initialState(score("C5 A4 _ _ _ _ _ _ _ _"));
+    s = run(s, {
+      type: "set-pitches",
+      changes: [
+        { ref: cpt(1), pitch: parsePitch("D5") },
+        { ref: cpt(2), pitch: parsePitch("C5") },
+      ],
+    });
+    expect([at(s.score, 1), at(s.score, 2)]).toEqual(["D5", "C5"]);
+    s = run(s, { type: "undo" });
+    expect([at(s.score, 1), at(s.score, 2)]).toEqual(["C5", "A4"]);
+    s = run(s, { type: "redo" });
+    expect([at(s.score, 1), at(s.score, 2)]).toEqual(["D5", "C5"]);
+    // a locked note rejects the whole group
+    s = run(s, {
+      type: "set-pitches",
+      changes: [
+        { ref: cpt(3), pitch: parsePitch("E5") },
+        { ref: { voiceId: "cf", eventId: "cf1" }, pitch: parsePitch("E4") },
+      ],
+    });
+    expect(at(s.score, 3)).toBe("slot");
+  });
+
+  it("fills an empty bar from its neighbour when an arrow key is pressed", () => {
+    const s = run(initialState(score("D5 _ _ _ _ _ _ _ _ _")), { type: "step", delta: 1 });
+    expect(at(s.score, 2)).toBe("D5");
+  });
+
+  it("refuses the cantus with an explanation and keeps the selection", () => {
+    const s0 = initialState(score());
+    const s = run(s0, { type: "select", ref: { voiceId: "cf", eventId: "cf1" } });
+    expect(s.selection).toEqual(s0.selection);
+    expect(s.notice).toMatch(/cantus/);
+  });
+
+  it("undoes and redoes every kind of edit, back to the start", () => {
+    const s0 = initialState(score());
+    const s = run(
+      s0,
+      { type: "letter", step: "D" },
+      { type: "step", delta: 2 },
+      { type: "chromatic", delta: -1 },
+      { type: "move-selection", delta: 1 },
+      { type: "set-pitch", ref: cpt(2), pitch: parsePitch("A4") },
+      { type: "clear" },
+    );
+    let u = s;
+    for (let i = 0; i < 5; i++) u = run(u, { type: "undo" });
+    expect(u.score).toEqual(s0.score);
+    expect(run(u, { type: "undo" }).notice).toMatch(/Nothing to undo/);
+    let r = u;
+    for (let i = 0; i < 5; i++) r = run(r, { type: "redo" });
+    expect(r.score).toEqual(s.score);
+    expect(checkInvariants(r.score)).toEqual([]);
+  });
+
+  it("treats setting the same pitch as a selection, not an edit", () => {
+    const s = run(initialState(score("D5 _ _ _ _ _ _ _ _ _")), {
+      type: "set-pitch",
+      ref: cpt(1),
+      pitch: parsePitch("D5"),
+    });
+    expect(s.history.undo).toHaveLength(0);
+    expect(s.selection).toEqual(cpt(1));
+  });
+});
+
+describe("text alternative", () => {
+  it("describes the selected bar with the interval against the cantus", () => {
+    const s = score("D5 A4 _ _ _ _ _ _ C#5 D5");
+    expect(describeSelection(s, cpt(2))).toBe(
+      "Bar 2 of 10, counterpoint: A 4. Cantus: F 4. Interval: major third.",
+    );
+    expect(describeSelection(s, cpt(9))).toContain("C sharp 5");
+    expect(describeSelection(s, cpt(9))).toContain("major sixth");
+    expect(describeSelection(s, cpt(3))).toBe("Bar 3 of 10, counterpoint: empty. Cantus: E 4.");
+  });
+
+  it("describes compound intervals and the whole score", () => {
+    const s = score("D5 _ _ _ _ _ _ _ _ D6");
+    expect(describeSelection(s, cpt(10))).toContain("perfect double octave");
+    expect(describeScore(s)).toMatch(/^Counterpoint: D 5, empty, .*\. Cantus \(given\): D 4, F 4/);
+  });
+});
+
+describe("second species editing", () => {
+  const score = secondSpeciesExercise(STARTERS[3] as (typeof STARTERS)[number], "above");
+  const cpt = score.voices.find((v) => v.role === "counterpoint") as Voice;
+
+  it("starts on the half note after the opening rest", () => {
+    const s = initialState(score);
+    expect(s.selection?.eventId).toBe("cpt1b");
+    expect(cpt.events[0]?.kind).toBe("rest");
+  });
+
+  it("turns the opening rest into a note slot and back, as one undoable step", () => {
+    let s = reduce(initialState(score), {
+      type: "select",
+      ref: { voiceId: cpt.id, eventId: "cpt1a" },
+    });
+    s = reduce(s, { type: "toggle-rest" });
+    expect(s.score.voices.find((v) => v.id === cpt.id)?.events[0]?.kind).toBe("slot");
+    s = reduce(s, { type: "letter", step: "D" });
+    expect(s.score.voices.find((v) => v.id === cpt.id)?.events[0]?.kind).toBe("note");
+    s = reduce(reduce(s, { type: "undo" }), { type: "undo" });
+    expect(s.score.voices.find((v) => v.id === cpt.id)?.events[0]?.kind).toBe("rest");
+  });
+
+  it("allows a rest only on the first half of the first bar", () => {
+    let s = reduce(initialState(score), {
+      type: "select",
+      ref: { voiceId: cpt.id, eventId: "cpt2a" },
+    });
+    s = reduce(s, { type: "toggle-rest" });
+    expect(s.notice).toMatch(/Only the first half/);
+  });
+});

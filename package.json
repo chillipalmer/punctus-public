@@ -1,0 +1,48 @@
+{
+  "name": "punctus",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "An interactive counterpoint tutor",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "oracle": "python3 -I tools/fs_reference.py fixtures/first-species.json && python3 -I tools/fs_reference.py fixtures/cantus.json && python3 -I tools/ss_reference.py fixtures/second-species.json && python3 -I tools/ts_reference.py fixtures/third-species.json",
+    "check": "npm run lint && npm run typecheck && npm test && npm run oracle"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vexflow": "5.11.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "fake-indexeddb": "6.2.9",
+    "fast-check": "4.11.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,160 @@
+// The Learn section: lessons open from the top navigation, examples play, drills give feedback,
+// and leaving for Practice keeps the exercise in progress. Axe covers the lesson page too.
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+import { enter, ready } from "./support";
+
+test("a lesson opens, its examples engrave and its drill answers", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Learn" }).click();
+  await expect(page).toHaveURL(/#learn$/);
+  await expect(page.getByTestId("unit-1")).toContainText("Intervals");
+  await page.getByRole("button", { name: "1.2 Major, minor and perfect" }).click();
+  await expect(page).toHaveURL(/#learn\/1\.2$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("1.2 Major, minor and perfect");
+  await expect(page.getByTestId("draft-note")).toBeVisible();
+  await expect(page.getByTestId("ex-1.2-thirds").locator("svg").first()).toBeVisible();
+
+  // the example plays all six notes: E4 over C4, F4 over D4, Eb4 over C4
+  await page.getByTestId("ex-1.2-thirds").getByRole("button", { name: "Play" }).click();
+  await expect
+    .poll(async () =>
+      page.evaluate(() =>
+        [...new Set((window.__punctusAudio?.log ?? []).map((e) => e.midi))].sort(),
+      ),
+    )
+    .toEqual([60, 62, 63, 64, 65]);
+
+  const drill = page.getByTestId("drill-1.2-0");
+  await expect(drill).toContainText("Question 1 of 8");
+  await drill.locator(".options button").first().click();
+  await expect(drill.getByRole("status")).toContainText(/Correct|Not quite/);
+  await drill.getByRole("button", { name: "Next question" }).click();
+  await expect(drill).toContainText("Question 2 of 8");
+
+  // an ear drill hides the notes until it is answered
+  const ear = page.getByTestId("drill-1.2-1");
+  await expect(ear.locator("svg")).toHaveCount(0);
+  await ear.locator(".options button").first().click();
+  await expect(ear.locator("svg").first()).toBeVisible();
+
+  await page.getByRole("button", { name: /1\.3 Compound/ }).click();
+  await expect(page).toHaveURL(/#learn\/1\.3$/);
+  await page.goBack();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("1.2 Major, minor and perfect");
+});
+
+test("a melody lesson shows good and weak lines, and the weak-spot drill explains its answer", async ({
+  page,
+}) => {
+  await page.goto("/#learn/2.2");
+  await expect(page.getByTestId("ex-2.2-recovered")).toContainText("✓ Good");
+  await expect(page.getByTestId("ex-2.2-unrecovered")).toContainText("✗ Weak");
+  const drill = page.getByTestId("drill-2.2-0");
+  await expect(drill).toContainText("Line 1 of 6");
+  await drill.locator(".options button").first().click();
+  await expect(drill.getByRole("status")).toContainText(/Notes? \d/);
+  await page.goto("/#learn");
+  await expect(page.getByTestId("unit-3")).toContainText("3.2 The shape of a cantus");
+});
+
+test("a first-species lesson labels the motions and its motion drill names them", async ({
+  page,
+}) => {
+  await page.goto("/#learn/4.2");
+  const ex = page.getByTestId("ex-4.2-four");
+  for (const label of ["par", "obl", "con", "sim"]) await expect(ex).toContainText(label);
+  await expect(ex).toContainText("✓ Good");
+  const drill = page.getByTestId("drill-4.2-0");
+  await expect(drill).toContainText("(two voices, two bars)");
+  await drill.locator(".options button").first().click();
+  await expect(drill.getByRole("status")).toContainText(/Correct|Not quite: it is \w+ motion/);
+  await page.goto("/#learn/4.4");
+  await expect(page.getByTestId("ex-4.4-fifth")).toContainText("✗ Weak");
+  await expect(page.getByRole("button", { name: "5.1 Two notes against one →" })).toBeVisible();
+});
+
+test("the Learn page suggests the lesson for the errors made in the exercises", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.selectOption("select", "cf1");
+  await page.getByLabel("Counterpoint above").check();
+  await ready(page);
+  await page.getByRole("button", { name: "Learn" }).click();
+  await expect(page.getByTestId("unit-1")).toBeVisible();
+  await expect(page.getByTestId("suggestions")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Practice" }).click();
+  await enter(page, "D5 A4 C5 B4 D5 C5 E5 D5 C5 D5"); // C natural in bar 9: no leading tone
+  // the work is saved after a short pause; reopen Learn until the suggestion is there
+  await expect(async () => {
+    await page.getByRole("button", { name: "Practice" }).click();
+    await page.getByRole("button", { name: "Learn" }).click();
+    await expect(page.getByTestId("suggestions")).toContainText("4.4 The cadence", {
+      timeout: 500,
+    });
+  }).toPass();
+  await page.getByTestId("suggestions").getByRole("button", { name: "4.4 The cadence" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("4.4 The cadence");
+});
+
+test("Practice and Learn switch without losing the exercise", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1, name: "Punctus" })).toBeVisible();
+  await page.getByRole("button", { name: "Learn" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Punctus" })).toBeHidden();
+  await page.getByRole("button", { name: "Practice" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Punctus" })).toBeVisible();
+  await page.goto("/#learn/1.4");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("1.4 Consonance and dissonance");
+});
+
+for (const theme of ["light", "dark"] as const) {
+  test(`a lesson has no WCAG A/AA violations found automatically, ${theme} theme`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: theme });
+    await page.goto("/#learn/1.4");
+    await expect(page.getByTestId("ex-1.4-classes").locator("svg").first()).toBeVisible();
+    await page.getByTestId("drill-1.4-0").locator(".options button").first().click();
+    const r = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(
+      r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`),
+    ).toEqual([]);
+    // a lesson with good and weak lines and an answered weak-spot drill
+    await page.goto("/#learn/2.2");
+    await expect(page.getByTestId("ex-2.2-unrecovered").locator("svg").first()).toBeVisible();
+    await page.getByTestId("drill-2.2-0").locator(".options button").first().click();
+    const r2 = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(
+      r2.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`),
+    ).toEqual([]);
+  });
+}
+
+test("second-species lessons engrave half notes and the opening rest, and play them", async ({
+  page,
+}) => {
+  await page.goto("/#learn/5.1");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("5.1 Two notes against one");
+  const ex = page.getByTestId("ex-5.1-whole");
+  await expect(ex).toContainText("✓ Good");
+  // 17 half notes, the rest and the final whole note, plus 10 cantus notes
+  await expect(ex.locator("svg .vf-stavenote")).toHaveCount(29);
+  await ex.getByRole("button", { name: "Play" }).click();
+  await expect
+    .poll(async () => page.evaluate(() => (window.__punctusAudio?.log ?? []).length), {
+      timeout: 15000,
+    })
+    .toBeGreaterThanOrEqual(28);
+  await page.goto("/#learn/5.2");
+  await expect(page.getByTestId("ex-5.2-neighbour")).toContainText("✗ Weak");
+  await page.goto("/#learn/5.3");
+  await expect(page.getByTestId("ex-5.3-saved")).toContainText("✓ Good");
+  await expect(page.getByRole("button", { name: /Go to the exercises/ })).toBeVisible();
+});

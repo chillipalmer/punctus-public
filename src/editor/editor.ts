@@ -1,0 +1,248 @@
+/**
+ * The editor (architecture.md §6): a small command set that every input device shares. Pointer,
+ * keyboard and (later) MIDI input become these commands; each edit becomes one model operation,
+ * so undo, redo and autosave see the same thing whatever the device. Pure: no DOM here.
+ */
+import {
+  apply,
+  commit,
+  emptyHistory,
+  redo,
+  undo,
+  type History,
+  type Op,
+  type Rejection,
+} from "../model/operations";
+import type { MusicEvent, NoteRef, ProfileRef, Score, Voice } from "../model/types";
+import { isAlter, midi, pitch, stepBy, type Pitch, type Step } from "../music/pitch";
+import { keySignature } from "../music/scales";
+
+export interface EditorState {
+  score: Score;
+  history: History;
+  selection: NoteRef | null;
+  /** Feedback for the last command that could not be done (shown and announced). */
+  notice: string | null;
+}
+
+export type Command =
+  | { type: "load"; score: Score }
+  /** The rules the score is checked with (Settings). Not an edit, so not undone. */
+  | { type: "set-profile"; profile: ProfileRef }
+  | { type: "select"; ref: NoteRef | null }
+  | { type: "move-selection"; delta: number }
+  | { type: "set-pitch"; ref: NoteRef; pitch: Pitch }
+  /** Several notes at once, undone as one step (applying a correction). */
+  | { type: "set-pitches"; changes: readonly { ref: NoteRef; pitch: Pitch }[] }
+  | { type: "letter"; step: Step }
+  | { type: "step"; delta: number }
+  | { type: "chromatic"; delta: 1 | -1 }
+  /** The ♯ and ♭ buttons: apply the accidental, or return to natural if it is already there. */
+  | { type: "accidental"; alter: 1 | -1 }
+  | { type: "clear" }
+  /** Second species: the opening half rest, or back to a note, on the first half of bar 1. */
+  | { type: "toggle-rest" }
+  | { type: "undo" }
+  | { type: "redo" };
+
+export const initialState = (score: Score): EditorState => ({
+  score,
+  history: emptyHistory,
+  selection: firstEditable(score),
+  notice: null,
+});
+
+const editableVoices = (s: Score): Voice[] => s.voices.filter((v) => v.editable);
+
+function firstEditable(score: Score): NoteRef | null {
+  for (const v of editableVoices(score)) {
+    const e =
+      v.events.find((x) => !x.locked && x.kind === "slot") ?? v.events.find((x) => !x.locked);
+    if (e) return { voiceId: v.id, eventId: e.id };
+  }
+  return null;
+}
+
+export function locate(
+  score: Score,
+  ref: NoteRef,
+): { voice: Voice; index: number; event: MusicEvent } | null {
+  const voice = score.voices.find((v) => v.id === ref.voiceId);
+  const index = voice ? voice.events.findIndex((e) => e.id === ref.eventId) : -1;
+  const event = voice?.events[index];
+  return voice && event ? { voice, index, event } : null;
+}
+
+/** The pitch an entry is measured from: the note itself, else the nearest note in the voice, else mid-range. */
+function referencePitch(voice: Voice, index: number): Pitch {
+  for (let d = 0; d < voice.events.length; d++) {
+    for (const k of [index - d, index + d]) {
+      const e = voice.events[k];
+      if (e?.kind === "note") return e.pitch;
+    }
+  }
+  const mid = Math.round((midi(voice.range.low) + midi(voice.range.high)) / 2);
+  let p = voice.range.low;
+  while (midi(stepBy(p, 1)) <= mid) p = stepBy(p, 1);
+  return p;
+}
+
+/** The pitch with this letter nearest to `ref`, spelled as the signature spells it, kept inside the voice's range when possible. */
+export function nearestWithLetter(step: Step, ref: Pitch, voice: Voice, score: Score): Pitch {
+  const alter = keySignature(score.frame)[step];
+  const options = [-1, 0, 1].map((o) => pitch(step, alter, ref.octave + o));
+  const inRange = options.filter(
+    (p) => midi(p) >= midi(voice.range.low) && midi(p) <= midi(voice.range.high),
+  );
+  const pool = inRange.length ? inRange : options;
+  return pool.reduce((a, b) =>
+    Math.abs(midi(b) - midi(ref)) < Math.abs(midi(a) - midi(ref)) ? b : a,
+  );
+}
+
+const REASONS: Record<Rejection["reason"], string> = {
+  "not-found": "That note no longer exists.",
+  locked: "The cantus is given and cannot be changed.",
+  "not-a-note": "There is no note here yet. Type a letter or use the arrow keys to enter one.",
+  "no-spelling": "That spelling is not available.",
+  invariant: "That change would break the score's structure.",
+};
+
+function run(state: EditorState, op: Op): EditorState {
+  const c = commit(state.score, state.history, op);
+  if ("reason" in c) return { ...state, notice: REASONS[c.reason] };
+  return { ...state, score: c.score, history: c.history, notice: null };
+}
+
+function canEdit(state: EditorState, ref: NoteRef): string | null {
+  const at = locate(state.score, ref);
+  if (!at) return REASONS["not-found"];
+  if (!at.voice.editable || at.event.locked) return REASONS.locked;
+  return null;
+}
+
+export function reduce(state: EditorState, cmd: Command): EditorState {
+  switch (cmd.type) {
+    case "load":
+      return initialState(cmd.score);
+    case "set-profile":
+      return { ...state, score: { ...state.score, profile: cmd.profile } };
+    case "select": {
+      if (cmd.ref === null) return { ...state, selection: null, notice: null };
+      const why = canEdit(state, cmd.ref);
+      return why ? { ...state, notice: why } : { ...state, selection: cmd.ref, notice: null };
+    }
+    case "move-selection": {
+      if (!state.selection) return { ...state, selection: firstEditable(state.score) };
+      const at = locate(state.score, state.selection);
+      if (!at) return state;
+      const next =
+        at.voice.events[Math.max(0, Math.min(at.voice.events.length - 1, at.index + cmd.delta))];
+      return next
+        ? { ...state, selection: { voiceId: at.voice.id, eventId: next.id }, notice: null }
+        : state;
+    }
+    case "set-pitch": {
+      const at = locate(state.score, cmd.ref);
+      if (
+        at?.event.kind === "note" &&
+        midi(at.event.pitch) === midi(cmd.pitch) &&
+        at.event.pitch.step === cmd.pitch.step
+      ) {
+        return { ...state, selection: cmd.ref, notice: null };
+      }
+      return {
+        ...run(state, { type: "setPitch", ref: cmd.ref, pitch: cmd.pitch }),
+        selection: cmd.ref,
+      };
+    }
+    case "set-pitches": {
+      const first = cmd.changes[0];
+      if (!first) return state;
+      return {
+        ...run(state, {
+          type: "group",
+          ops: cmd.changes.map((c) => ({ type: "setPitch", ref: c.ref, pitch: c.pitch })),
+        }),
+        selection: first.ref,
+      };
+    }
+    case "undo":
+    case "redo": {
+      const r = (cmd.type === "undo" ? undo : redo)(state.score, state.history);
+      if (!r)
+        return { ...state, notice: cmd.type === "undo" ? "Nothing to undo." : "Nothing to redo." };
+      return { ...state, score: r.score, history: r.history, notice: null };
+    }
+    default:
+      break;
+  }
+
+  // the rest act on the selected note
+  const ref = state.selection;
+  if (!ref) return { ...state, notice: "Select a bar of the counterpoint first." };
+  const why = canEdit(state, ref);
+  if (why) return { ...state, notice: why };
+  const at = locate(state.score, ref);
+  if (!at) return state;
+  const { voice, index, event } = at;
+
+  switch (cmd.type) {
+    case "letter":
+      return run(state, {
+        type: "setPitch",
+        ref,
+        pitch: nearestWithLetter(cmd.step, referencePitch(voice, index), voice, state.score),
+      });
+    case "step":
+      if (event.kind !== "note")
+        return run(state, { type: "setPitch", ref, pitch: referencePitch(voice, index) });
+      return run(state, { type: "stepBy", ref, steps: cmd.delta });
+    case "chromatic": {
+      if (event.kind !== "note") return { ...state, notice: REASONS["not-a-note"] };
+      const alter = event.pitch.alter + cmd.delta;
+      if (!isAlter(alter) || Math.abs(alter) > 1) {
+        return {
+          ...state,
+          notice: "Punctus writes at most one sharp or flat in a strict exercise.",
+        };
+      }
+      return run(state, { type: "setAlter", ref, alter });
+    }
+    case "accidental": {
+      if (event.kind !== "note") return { ...state, notice: REASONS["not-a-note"] };
+      return run(state, {
+        type: "setAlter",
+        ref,
+        alter: event.pitch.alter === cmd.alter ? 0 : cmd.alter,
+      });
+    }
+    case "clear":
+      if (event.kind !== "note") return { ...state, notice: null };
+      return run(state, { type: "clear", ref });
+    case "toggle-rest": {
+      const opening =
+        index === 0 && event.onset.n === 0 && event.duration.n * 2 === event.duration.d;
+      if (!opening)
+        return {
+          ...state,
+          notice: "Only the first half of the first bar can be a rest.",
+        };
+      const { id, onset, duration, locked } = event;
+      return run(state, {
+        type: "restore",
+        ref,
+        event:
+          event.kind === "rest"
+            ? { id, onset, duration, locked, kind: "slot" }
+            : { id, onset, duration, locked, kind: "rest" },
+      });
+    }
+  }
+}
+
+/** Applies an operation without touching history (used for drag previews). */
+export function previewScore(score: Score, ref: NoteRef, p: Pitch): Score {
+  const r = apply(score, { type: "setPitch", ref, pitch: p });
+  return r.ok ? r.score : score;
+}

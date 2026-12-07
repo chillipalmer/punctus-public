@@ -1,0 +1,150 @@
+# Pedagogical traditions and rule profiles
+
+Status: Phase 0 draft 2 (2026-12-03): Salzer & Schachter, Jeppesen and both Gauldin books added in §2A. Second species added in §5 (2026-12-07). Citation and claim-type conventions are in `source-review.md` §1.
+
+## 1. The three traditions
+
+| | **Fux (trans. Mann)** | **Kennan** | **Belkin** |
+|---|---|---|---|
+| Target style | Palestrina-inspired vocal polyphony (stile antico), modal | 18th-century instrumental tonal counterpoint (Bach) | Western concert music generally. Counterpoint as composition training. |
+| Kind of book | Graded method in dialogue form. The rules are revealed by correcting the student. | Textbook with workbook. Principles drawn from repertoire. | Essay on principles. Explicitly "not a textbook" (p.3). |
+| Tonal basis | Six modes: D E F G A C. Musica ficta only at cadences and to avoid mi–fa. | Major and minor keys. Implied functional harmony on every beat. | Tonal by default, but the principles are framed so that they carry beyond tonality. |
+| Metre | None in first species: whole notes, no metric hierarchy. Thesis/arsis enters in second species (p.41). | Metric from the start, with harmonic rhythm (pp.4, 27). | Metre, accent and phrasing are central (pp.9–10). |
+| Species ladder | 1:1 → 2:1 (with 3:1 treated as "ternary time", pp.48–49) → 4:1 → syncopation → florid. Then the same in 3 and 4 voices. | 1:1, 2:1 → chromaticism → 3:1, 4:1, syncopation, florid elements, motion shared between voices → pieces, canon, invention, fugue. | Values the species as stages (pp.4–5) but wants them opened up early: richer harmony, no cantus, varied metre (p.5, p.18). |
+| How rules are justified | Singability and "variety of sounds". Some rules rest on authority ("I have long searched for the reason", p.37). | Stylistic fidelity to Baroque practice and the effect of implied harmony. | Perception: what the ear notices, and why. |
+| View of exceptions | A few, stated case by case (cantus skips tolerated, battuta left to discretion). | Many, stated as tendencies ("as a rule", "generally"). | Prefers explaining over prohibiting (pp.16, 22). |
+
+**Consequence for Punctus.** These are not three opinions about one style. Fux and Kennan describe **two different styles**, and Belkin describes a **way of teaching** that applies to both. Punctus should therefore not blend them into one "average" rule set. Kennan himself warns against that (p.2). Punctus keeps them as separate *profiles* that share one engine and one set of definitions, as Brief §13 asks.
+
+## 2. Where the sources disagree on two-voice note-against-note
+
+| Topic | Fux | Kennan | Belkin | Punctus handling |
+|---|---|---|---|---|
+| Voice crossing | Allowed and praised (p.36 Fig.14; Mann n.11) | Not "for the time being" (p.38) | Rare in vocal writing, common with instruments (pp.26–27) | Strict: allowed, with a suggestion only after more than 4 bars crossed. Tonal 1:1: error. |
+| Repeated note | Occasional, at most once in a row (Mann n.3 p.29). Fig.5 repeats twice. | Never (p.38: it changes the rhythmic ratio) | – | Strict: three in a row is an error; more than two repetitions in total is a warning. Tonal: any repetition is an error. |
+| Unison inside the line | Forbidden (p.38) | Only parallel unisons are discussed (p.20). Not banned outright. | – | Strict: error. Tonal: warning (to be confirmed, Q7). |
+| Fifth as a vertical | Consonant. Prefer imperfect consonances overall (p.28). | Consonant but "infrequent", best surrounded by 3rds and 6ths (pp.31, 37) | – | Strict: proportion rule. Tonal: an extra suggestion when a fifth is not surrounded by 3rds or 6ths. |
+| Direct octave at a cadence (upper voice by step, bass leaps) | Imperfect → perfect only in contrary motion, no exception (pp.30, 32) | "Good", frequent at cadences (p.21 Ex.4d) | Direct 8ves in outer voices need softening (p.17) | Strict: error. Tonal: allowed only in that exact shape. |
+| P5 → d5 | d5 is dissonant, so it is excluded anyway (pp.20, 34) | "Possible" if properly resolved (p.21 Ex.3d) | – | Strict: dissonance error. Tonal: allowed when it resolves inward (Phase 7). |
+| Penultimate interval | M6 if the cantus is below, m3 if it is above (p.28) | Implied V–I or a cadential pattern (p.28) | – | Strict: Fux's rule. Tonal: harmonic cadence analysis (Phase 7). |
+| Leaps | Up to P5, plus P8 and m6 ascending. No M6 or 7th (Mann n.1; pp.37, 79). | Large leaps are allowed when compensated. Consecutive leaps must outline a harmony (pp.14–15). | Leaps are accents (p.8) | Strict: Fux's list. Tonal: Kennan's list. |
+| Parallel 5ths and 8ves | Forbidden (p.32) | Forbidden (pp.20–21) | Some are innocuous. Explain rather than ban once past the early stages (p.16). | Error in both strict and tonal profiles. The free-composition profile downgrades them to a warning, with Belkin's explanation. |
+| Same interval repeated | (Mann n.2 p.21) at most "three or four" parallel imperfects | At most "three or four" times in succession (p.37) | – | Agreement: a warning for 4 or more in a row. Configurable. |
+| Battuta octave | Left to discretion (pp.37–38). Mann n.14: Roth forbids it. | Allows the octave between a 10th and a 6th in contrary stepwise motion (p.37) | – | Strict: info only. |
+| Bottom voice heard as a bass | No; intervals are reckoned against the cantus (p.31) | Yes (p.38) | – | Tonal profile only: 6/4 and implied-harmony rules (Phase 7). |
+| Range | Stay within the five lines of the clef (p.79) | Lines within a 12th, usually less (p.11). Voices at most two octaves apart (p.38). | Practical, not pedagogical (p.3) | A voice-range table plus an ambitus warning above M10 and an error above P12. |
+
+## 2A. What the four later books add
+
+Salzer & Schachter (S&S), Jeppesen, and Gauldin's two books were added on 2026-12-03 (`source-review.md` §6–9). They fall into the same two styles as before, plus one new way of teaching:
+
+* **16th-century vocal style:** Jeppesen (species, checked against Palestrina) and Gauldin 16c (direct writing in the style, no species). Together they define `renaissance-vocal`.
+* **18th-century tonal style:** Gauldin 18c, alongside Kennan. Together they define `kennan-tonal-1to1`.
+* **Species as the basis of voice-leading analysis:** S&S. It is tonal (major and minor), but its two-part species rules are as strict as Fux's or stricter.
+
+| Topic | S&S | Jeppesen | Gauldin 16c | Gauldin 18c | Effect on Punctus |
+|---|---|---|---|---|---|
+| Voice crossing | Legitimate, but excluded "at this stage" (p.19) | "Cannot be recommended sufficiently" (p.113 n.3) | Short stretches permitted (pp.27, 29) | Continual crossing confuses; outer voices usually apart (p.35) | **Confirms the current default.** Allowed in the style; early lessons ask students not to cross. S&S states exactly this split. |
+| 5ths or 8ves by contrary motion | Avoid "antiparallel" 5ths and 8ves, and unison↔octave (p.18) | Not addressed in the pages read | Not addressed | "Strictly forbidden, even by contrary motion" (pp.46–47) | Strict default stays off (Fux). The tonal profile sets the option to **error**. A future S&S-style profile would too. |
+| Final interval | 8ve or unison (p.20) | Perfect; only 8ve or unison when the counterpoint is below (p.112) | Unison or octave only (p.28) | – | Default {1,8} stays. Jeppesen's literal rule matches `fux-literal`. |
+| Similar motion into a perfect | Avoid in two parts (p.17) | Forbidden (p.112) | Not in first species (p.30); in free writing only if one voice steps (p.28) | Discouraged, relaxed at cadences (pp.46–47) | No change. Gauldin 18c agrees with Kennan's cadence exception. |
+| Parallel 3rds and 6ths | At most 3 (4 in a long cantus) (p.17) | More than 4 "not good" (p.112) | More than 3 avoided (p.29) | – | Warning from 4 in a row stays: it is the middle of the range. |
+| Both voices leap the same way | Avoid, especially beyond a 4th (p.19) | Neither beyond a 4th, octave excepted (p.112) | – | Discouraged (p.45) | **New warning** `CP1.LEAP.SIMULTANEOUS`. |
+| Dissonant outline between turning points | Avoid (pp.7–8) | – | A4 outline avoided, d5 less so (p.19) | – | **New warning** `MEL.OUTLINE.DISSONANT`, with the d5 exempt. Resolves Q8. |
+| Repeated notes | At most 2 in a row, at most twice (p.19) | Occasionally, first species only (p.111) | No more than two (p.18) | Avoid excess (p.42) | Confirms the current default exactly. |
+| Spacing | Not beyond a 10th except briefly (p.19) | Beyond a 10th only for a beautiful line (p.112) | About an octave; never beyond a 12th (p.29) | – | Suggestion when more than a tenth apart for more than two notes in a row (Q17; the count is from open online textbooks). Gauldin's 12th limit is an option, off by default. Warning at two octaves stays. |
+| Overlap | Avoid (p.19) | – | – | – | Suggestion `CP1.OVERLAP` (Q16, adopted). |
+| Voice ranges | Prefers adjacent voices (p.19) | S C4–A5, A D3–B4, T C3–A4, B F2–D4 (p.110) | Same or adjacent voices (p.29) | – | Jeppesen's table is the proposed default for Q10. |
+| Leading tone approach | – | Not by an ascending skip (p.111) | Final approached by step (p.19) | Do not leap away from it (p.42) | Warnings for an ascending skip into the leading tone and for a leading-tone climax (Q18, adopted). |
+
+## 3. Proposed profiles
+
+| Profile ID | Purpose | Status |
+|---|---|---|
+| `strict-fux-2v` | **The MVP profile.** Fux-inspired strict modal species in two voices. | Specified in `counterpoint-rulebook.md` and executable in the reference checker. |
+| `fux-literal` | Fux exactly as he states it, for comparison and research. It differs from the strict profile only where Punctus adds a convention, such as allowing any perfect final (`closing_classes` = {1,5,8}). | A delta on `strict-fux-2v` |
+| `kennan-tonal-1to1` | Course B, two-voice 1:1 in major and minor. Sources: Kennan and Gauldin 18c. | The differences are listed in §2 and §2A. `consecutive_perfect_contrary` = error (Gauldin 18c pp.46–47). Needs the harmony layer (Phase 7). |
+| `renaissance-vocal` | Repertoire style, not species pedagogy. Sources: Jeppesen (species checked against Palestrina) and Gauldin 16c (direct writing with text). | Later. Differs from `strict-fux-2v` mainly in rhythm, text setting and free dissonance, not in first-species rules, where the three agree. |
+| `free-composition` | Course C, built on Belkin's principles: errors become warnings and suggestions with an explanation of why | Later |
+| `custom` | User-edited copy of any profile | Phase 9 |
+
+A profile is pure data. It switches rules on or off, sets their severity and parameters, and declares the allowed opening and closing intervals, modes or keys, voice ranges and permitted alterations. A profile never forks the rule *code*. The parameter list for `strict-fux-2v` is in the rulebook, §5.
+
+## 4. The proposed strict first-species profile (`strict-fux-2v`)
+
+**Musical premise.** Two voices, one of which is a fixed cantus firmus in whole notes in one of Fux's six untransposed modes (D E F G A C, p.33). The counterpoint goes above or below, one whole note against each cantus note. The aim is the one Belkin names (p.5): concentrate on contour and on the relationship between the two lines, with no dissonance to manage.
+
+**What counts as an error** (an explicit exercise violation; it blocks "correct"):
+
+1. Any dissonant vertical, including P4, A4, d5 and every augmented or diminished spelling.
+2. A unison anywhere except the first and last notes.
+3. Opening on anything other than P1, P5 or P8 (cpt above), or P1 or P8 (cpt below), compounds included.
+4. Ending on anything other than P1 or P8.
+5. Penultimate interval not M6 (cantus below) or m3 (cantus above). This includes the compound forms M13 and m10.
+6. A counterpoint that does not move into the final by step.
+7. Missing raised 7th in the D, G and A modes.
+8. Any arrival on a perfect consonance by similar or parallel motion (this covers parallel and direct fifths, octaves and unisons).
+9. *(Optional, off by default:)* consecutive perfect consonances of the same kind by contrary motion. Fux's Rule 1 permits them (Fux 1725 p.42).
+10. Octave or unison approached by a counterpoint skip from a wider interval.
+11. Leaving a unison by a counterpoint skip.
+12. Forbidden melodic intervals.
+13. The same note three times in a row.
+14. Chromatic notes outside the permitted ficta.
+15. A chromatic cross relation.
+16. Ambitus wider than a twelfth.
+
+**What counts as a weakness** (a warning: valid, but should be looked at):
+
+* More perfect than imperfect consonances.
+* Four or more parallel imperfects of the same size in a row.
+* An unrecovered leap larger than a fourth.
+* Consecutive same-direction skips that do not outline a triad.
+* A stepwise tritone outline that does not continue.
+* More than two repeated notes in total.
+* Ambitus over a tenth.
+* The leading tone reached by an ascending skip at the cadence (Jeppesen p.111).
+* The leading tone as the highest note (S&S p.8).
+* Both voices skipping in the same direction with either skip larger than a fourth, the octave excepted (Jeppesen p.112; S&S p.19).
+* A dissonant interval (2nd, 7th, A4 and so on, but not d5) between the first and last notes of a one-direction run that contains a skip (S&S pp.7–8; Gauldin 16c p.19).
+* Voices more than two octaves apart.
+* A non-cadential sharp.
+
+**What counts as a suggestion** (artistic, never penalised):
+
+* More than half the moves in similar or parallel motion.
+* More than half the melodic moves are skips.
+* The highest note repeated.
+* Both voices peaking in the same bar.
+* Crossing that lasts more than 4 bars.
+* Overlap without crossing (S&S p.19).
+* More than a tenth between the voices for more than two notes in a row (Jeppesen p.112; S&S p.19).
+
+**Profile options, off by default:** consecutive perfects by contrary motion; a final fifth; voices more than a twelfth apart (Gauldin 16c p.29).
+
+**Info only** (shown in explanatory overlays, not as findings): the battuta octave, a tritone cross relation, and a skip into or out of a unison or octave that only the cantus makes.
+
+**Why these severities.** Fux's own approved examples set the floor. When the reference checker was first run, two draft rules failed that test: the tritone cross relation as a warning, and the repeated climax as a warning. Fux's Fig.5, which Aloysius calls "excellently" done, contains both. Both rules were downgraded. Brief §14 says a valid solution must never be rejected for a preference, and the floor check is how Punctus keeps to that.
+
+## 5. Where the sources disagree on second species (2:1)
+
+Added 2026-12-07 with `rulebook-second-species.md`. The maintainer's rule (2026-12-07): where the sources disagree, each choice becomes a profile setting, and each profile follows its own sources. Pages are given in the rulebook chapter; this table only lines the positions up.
+
+| Question | Fux/Mann | Jeppesen | S&S | Cherubini | Gauldin 16c | Setting and defaults (S / L / R) |
+|---|---|---|---|---|---|---|
+| Rest before the first note | Allowed | Upbeat start allowed | Preferred | Allowed before a perfect concord | – | Always allowed |
+| Whole note in the penultimate bar | Not used | Allowed, also in the antepenultimate | Allowed in the penultimate | – | – | `whole_note_bars`: penult / none / both |
+| Weak-beat dissonance | Passing only, filling a third | Passing only, same direction | Passing only; consonant neighbour fine | Passing, conjunct | Passing only | Passing only, everywhere |
+| Accented dissonance | No | No | No | Rare licence | No | Error, everywhere |
+| Interior downbeat unison | Not used | Forbidden | Forbidden | – | – | Error, everywhere |
+| Weak-beat unison | Used (Fig.36) | Left by step the other way | Left by step the other way | – | – | Allowed; poor exits flagged (warning / suggestion) |
+| Same perfect on successive downbeats | Fault, saved by a skip of a 4th or more | "Used carefully" | Avoid; occasionally justified | Rare licence, mainly in 3+ parts | – | `accented_perfects`: error / error / warning; saving skip 4th / 4th / never |
+| Direct perfect between downbeats | Fault, same saving skip | – | – | – | – | `accented_direct`: error / error / off [I] |
+| Same perfect on successive weak beats | Silent | – | Free unless sequential | Faulty | – | `afterbeat_perfects`: off everywhere (option) |
+| Penultimate bar | 5 then 6 (below) or 3 (above); 6 when the 5th is mi contra fa | No formula | – | Same as Fux "if possible" | – | `penult_fifth`: warning / error / off |
+| Repeated notes | Silent | Forbidden | Forbidden (also ties) | – | – | `repeat`: error / first-species rules / error |
+| Same interval on many downbeats | – | – | No more than 3 bars | – | – | Suggestion / off / off |
+| Leap across the bar line | – | – | Should change direction | – | – | Suggestion / off / off |
+
+**What the floor check changed.** Fux's Fig.35 (counterpoint below) breaks three first-species leap rules and outlines a seventh into the cadence. In `fux-literal` the leap rules drop to suggestions, and in every profile a run that ends on the final is no longer judged for a dissonant outline [I]. Fig.37 spans an eleventh, so the ambitus warning moved up by a semitone [P].
+
+**Tonal 2:1.** Kennan and Gauldin 18c allow neighbour notes and some accented dissonance against an implied harmony. That is a different style and waits for Phase 7.

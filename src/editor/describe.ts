@@ -1,0 +1,101 @@
+/**
+ * The text alternative (Brief §27): what a screen reader announces comes from the model, not
+ * from the drawing.
+ */
+import { interval, type Interval } from "../music/intervals";
+import type { Pitch } from "../music/pitch";
+import type { NoteRef, Score, Voice } from "../model/types";
+import { locate } from "./editor";
+import { barCount, barOf, eventAt } from "../engraving/layout";
+
+const ACC: Record<number, string> = {
+  [-2]: " double flat",
+  [-1]: " flat",
+  0: "",
+  1: " sharp",
+  2: " double sharp",
+};
+
+/** "E flat 5", "C sharp 4". */
+export const spokenPitch = (p: Pitch): string => `${p.step}${ACC[p.alter]} ${p.octave}`;
+
+const QUALITY: Record<string, string> = {
+  P: "perfect",
+  M: "major",
+  m: "minor",
+  A: "augmented",
+  d: "diminished",
+  AA: "doubly augmented",
+  dd: "doubly diminished",
+};
+const SIZE: Record<number, string> = {
+  1: "unison",
+  2: "second",
+  3: "third",
+  4: "fourth",
+  5: "fifth",
+  6: "sixth",
+  7: "seventh",
+  8: "octave",
+};
+
+/** "major sixth", "perfect twelfth (compound fifth)". */
+export function spokenInterval(iv: Interval): string {
+  const q = QUALITY[iv.quality] ?? "unusual";
+  if (iv.size <= 8) return `${q} ${SIZE[iv.size]}`;
+  const ordinal =
+    iv.size === 9
+      ? "ninth"
+      : iv.size === 10
+        ? "tenth"
+        : iv.size === 11
+          ? "eleventh"
+          : iv.size === 12
+            ? "twelfth"
+            : iv.size === 15
+              ? "double octave"
+              : `${iv.size}th`;
+  return `${q} ${ordinal} (compound ${SIZE[iv.simple]})`;
+}
+
+const contentOf = (v: Voice, i: number): string => {
+  const e = v.events[i];
+  if (!e) return "nothing";
+  if (e.kind === "note") return spokenPitch(e.pitch);
+  return e.kind === "slot" ? "empty" : "rest";
+};
+
+/** One line about the selected bar: what is there and the interval against the other voice. */
+export function describeSelection(score: Score, ref: NoteRef | null): string {
+  if (!ref) return "No bar selected.";
+  const at = locate(score, ref);
+  if (!at) return "No bar selected.";
+  const { voice, index, event } = at;
+  const bar = barOf(event);
+  const half =
+    event.duration.n * 2 === event.duration.d
+      ? `, ${event.onset.n % event.onset.d === 0 ? "first" : "second"} half`
+      : "";
+  const parts = [
+    `Bar ${bar + 1} of ${barCount(score)}${half}, ${voice.name.toLowerCase()}: ${contentOf(voice, index)}.`,
+  ];
+  const time = event.onset.n / event.onset.d + 1e-6;
+  for (const other of score.voices) {
+    if (other.id === voice.id) continue;
+    const b = eventAt(other.events, time);
+    parts.push(`${other.name}: ${b ? contentOf(other, other.events.indexOf(b)) : "nothing"}.`);
+    if (event.kind === "note" && b?.kind === "note")
+      parts.push(`Interval: ${spokenInterval(interval(event.pitch, b.pitch))}.`);
+  }
+  return parts.join(" ");
+}
+
+/** The whole score, voice by voice, top staff first. */
+export function describeScore(score: Score): string {
+  return score.voices
+    .map(
+      (v) =>
+        `${v.name}${v.editable ? "" : " (given)"}: ${v.events.map((_, i) => contentOf(v, i)).join(", ")}.`,
+    )
+    .join(" ");
+}

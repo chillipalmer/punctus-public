@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><div id="out"></div>
+<script src="node_modules/vexflow/build/cjs/vexflow-bravura.js"></script>
+<script>
+document.fonts.ready.then(()=>{const VF = VexFlow; const t0=performance.now();
+const r = new VF.Renderer(document.getElementById('out'), VF.Renderer.Backends.SVG);
+r.resize(900, 260); const ctx = r.getContext();
+const cpt=['d/5','a/4','c/5','b/4','d/5','c/5','e/5','d/5','c#/5','d/5'], cf=['d/4','f/4','e/4','g/4','f/4','a/4','g/4','f/4','e/4','d/4'];
+const out={notes:[]};
+const w=80; let x=10;
+for(let i=0;i<10;i++){
+  const s1=new VF.Stave(x,20,w+(i?0:60)); const s2=new VF.Stave(x,130,w+(i?0:60));
+  if(!i){s1.addClef('treble'); s2.addClef('alto');}
+  s1.setContext(ctx).draw(); s2.setContext(ctx).draw();
+  if(!i){ new VF.StaveConnector(s1,s2).setType('brace').setContext(ctx).draw(); }
+  const n1=new VF.StaveNote({keys:[cpt[i]],duration:'w',clef:'treble'}); if(cpt[i].includes('#')) n1.addModifier(new VF.Accidental('#'));
+  const n2=new VF.StaveNote({keys:[cf[i]],duration:'w',clef:'alto'});
+  n2.setStyle({fillStyle:'#555',strokeStyle:'#555'});
+  VF.Formatter.FormatAndDraw(ctx,s1,[n1]); VF.Formatter.FormatAndDraw(ctx,s2,[n2]);
+  const bb=n1.getBoundingBox(); out.notes.push({i, x:bb.getX(), y:bb.getY(), line:n1.getKeyProps()[0].line});
+  if(i==2){ out.yLine0=s1.getYForLine(0); out.yLine4=s1.getYForLine(4); out.spacing=s1.getSpacingBetweenLines(); }
+  x+=w+(i?0:60);
+}
+out.ms=performance.now()-t0; out.svgIds=[...document.querySelectorAll('svg [id]')].slice(0,4).map(e=>e.id); window.RESULT=out;});
+</script></body></html>

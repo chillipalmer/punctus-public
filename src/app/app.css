@@ -1,0 +1,1160 @@
+:root {
+  --paper: #f7f4ec;
+  --ink: #1f1d1a;
+  --muted: #5e5a52;
+  --rule: #d8d2c4;
+  --accent: #9e2b25;
+  --accent-soft: rgba(158, 43, 37, 0.1);
+  --locked-ink: #6b665c;
+  --slot: #8a8478;
+  color-scheme: light dark;
+}
+
+/* the theme follows the device unless Settings chooses one */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #1b1a17;
+    --ink: #ede8dc;
+    --muted: #b3ad9f;
+    --rule: #3a372f;
+    --accent: #e0796f;
+    --accent-soft: rgba(224, 121, 111, 0.16);
+    --locked-ink: #a59f91;
+    --slot: #8d877a;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #1b1a17;
+  --ink: #ede8dc;
+  --muted: #b3ad9f;
+  --rule: #3a372f;
+  --accent: #e0796f;
+  --accent-soft: rgba(224, 121, 111, 0.16);
+  --locked-ink: #a59f91;
+  --slot: #8d877a;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* text size (Settings): the layout is in rem, so it scales with the root */
+:root[data-text-size="large"] {
+  font-size: 112.5%;
+}
+
+:root[data-text-size="larger"] {
+  font-size: 125%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.workspace {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.workspace-head h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.lede,
+.citation {
+  color: var(--muted);
+  margin: 4px 0 12px;
+}
+
+.citation {
+  font-size: 0.875rem;
+}
+
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+}
+
+.picker select {
+  min-height: 44px;
+  font: inherit;
+}
+
+.position {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.position label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.toolbar button {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.1rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.toolbar button:hover {
+  border-color: var(--accent);
+}
+
+.score-scroller {
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 8px 0;
+}
+
+.score-scroller:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.score-canvas {
+  position: relative;
+  width: 100%;
+  /* on a narrow screen the score keeps a readable size and scrolls sideways */
+  min-width: calc(var(--score-w) * 1.35px);
+}
+
+@media (min-width: 900px) {
+  .score-canvas {
+    min-width: 0;
+  }
+}
+
+.score-engraving svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--ink);
+}
+
+.score-engraving svg,
+.score-engraving svg path,
+.score-engraving svg rect,
+.score-engraving svg text {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+.score-engraving svg text {
+  stroke: none;
+}
+
+.score-engraving .note-locked {
+  color: var(--locked-ink);
+}
+
+.score-underlay,
+.score-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.score-overlay {
+  /* vertical drags edit; horizontal swipes still scroll the score */
+  touch-action: pan-x;
+  cursor: pointer;
+}
+
+.slot {
+  fill: transparent;
+  stroke: var(--slot);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.selection {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.anchor {
+  fill: none;
+  stroke: none;
+}
+
+.ghost {
+  fill: var(--accent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.status-line {
+  min-height: 1.5em;
+  margin: 12px 0;
+}
+
+.instructions {
+  margin: 12px 0 4px;
+}
+
+.score-text,
+.help {
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.help summary,
+.score-text summary {
+  cursor: pointer;
+  min-height: 32px;
+}
+
+/* M4: feedback */
+:root {
+  --sev-error: #b3261e;
+  --sev-warning: #8a5a00;
+  --sev-suggestion: #2f5f8a;
+  --sev-info: #6b665c;
+  --ok: #2e6b3a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sev-error: #f2867c;
+    --sev-warning: #e6b45c;
+    --sev-suggestion: #8fbbe3;
+    --sev-info: #a59f91;
+    --ok: #8fd19c;
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin-top: 12px;
+}
+
+.mode,
+.overlays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.mode label,
+.overlays label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.sev-error {
+  --sev: var(--sev-error);
+}
+.sev-warning {
+  --sev: var(--sev-warning);
+}
+.sev-suggestion {
+  --sev: var(--sev-suggestion);
+}
+.sev-info {
+  --sev: var(--sev-info);
+}
+
+/* rings around the notes a finding names: solid, dashed, dotted, so the shape carries the severity */
+.ring {
+  fill: none;
+  stroke: var(--sev);
+  stroke-width: 1.6;
+  pointer-events: none;
+}
+.ring.sev-warning {
+  stroke-dasharray: 4 2.5;
+}
+.ring.sev-suggestion {
+  stroke-dasharray: 1.5 2.5;
+}
+
+.focus-band {
+  fill: var(--accent-soft);
+  stroke: var(--sev);
+  stroke-width: 2;
+}
+
+.figure {
+  font:
+    600 9px system-ui,
+    sans-serif;
+  fill: var(--muted);
+  pointer-events: none;
+}
+
+.marker {
+  cursor: pointer;
+}
+.marker-hit {
+  fill: transparent;
+}
+.marker line {
+  stroke: var(--sev);
+  stroke-width: 1.2;
+}
+.marker-shape > * {
+  fill: var(--sev);
+}
+.marker text {
+  font:
+    700 9px system-ui,
+    sans-serif;
+  fill: var(--sev);
+}
+.marker.focused .marker-hit {
+  fill: var(--accent-soft);
+}
+
+.legend {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+
+.submit-row {
+  margin: 8px 0;
+}
+
+.submit {
+  min-height: 44px;
+  padding: 0 20px;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.feedback {
+  margin-top: 16px;
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+
+.feedback h2 {
+  font-size: 1.15rem;
+  margin: 4px 0 8px;
+}
+
+.feedback h3 {
+  font-size: 1rem;
+  margin: 12px 0 4px;
+}
+
+.mode-tag {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-left: 6px;
+}
+
+.feedback-headline {
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.feedback-headline.correct {
+  color: var(--ok);
+}
+
+.feedback-empty {
+  color: var(--muted);
+}
+
+.findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.finding {
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--sev);
+  border-radius: 8px;
+  padding: 4px 12px 8px;
+}
+
+.finding.focused {
+  background: var(--accent-soft);
+}
+
+.finding-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.finding-mark {
+  color: var(--sev);
+  font-weight: 700;
+  min-width: 2.2em;
+}
+
+.finding-n {
+  font-size: 0.8rem;
+  margin-left: 2px;
+}
+
+.finding-sev {
+  color: var(--sev);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.finding-title {
+  font-weight: 600;
+}
+
+.finding-bars {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-left: auto;
+}
+
+.finding-text {
+  margin: 0;
+}
+
+.finding-more {
+  margin-top: 6px;
+  font-size: 0.925rem;
+}
+
+.finding-more p {
+  margin: 4px 0;
+}
+
+.sources {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+
+.claim,
+.rule-id {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.pending,
+.notes {
+  color: var(--muted);
+}
+
+.pending ul,
+.notes ul {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+
+.pending-what {
+  font-weight: 600;
+}
+
+.notes summary {
+  cursor: pointer;
+  min-height: 32px;
+  margin-top: 8px;
+}
+
+/* M5: playback */
+.playback {
+  margin-top: 12px;
+}
+
+.playback-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.playback-main label,
+.channel label,
+.ab label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+}
+
+.play {
+  min-height: 44px;
+  min-width: 96px;
+  padding: 0 16px;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.play[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.tempo output {
+  font-variant-numeric: tabular-nums;
+  min-width: 9.5em;
+}
+
+.playback-more summary {
+  cursor: pointer;
+  min-height: 32px;
+  color: var(--muted);
+}
+
+.mixer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.channel,
+.ab {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0 12px 4px;
+  margin: 0;
+}
+
+.ab {
+  border: 0;
+  padding: 0;
+}
+
+.compare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 8px;
+}
+
+.compare button {
+  min-height: 44px;
+  padding: 0 14px;
+  font: inherit;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.playhead {
+  stroke: var(--accent);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+/* M6: hints, repairs and other solutions */
+.hint-button,
+.hint-card button,
+.fixes button,
+.finding-more button,
+.solutions button {
+  min-height: 44px;
+  font: inherit;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  padding: 0 14px;
+  cursor: pointer;
+}
+.hint-button[aria-expanded="true"],
+.solutions button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.hint-card {
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 4px 12px 10px;
+  margin: 8px 0;
+}
+.hint-card h3 {
+  margin: 8px 0 4px;
+  font-size: 1rem;
+}
+.hint-levels {
+  margin: 4px 0 8px;
+  padding-left: 22px;
+  display: grid;
+  gap: 4px;
+}
+.hint-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fixes {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.fixes li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.dead-end {
+  --sev: var(--sev-warning);
+  margin: 8px 0;
+  padding: 8px 12px;
+}
+.solutions {
+  border-top: 1px solid var(--rule);
+  margin-top: 16px;
+  padding-top: 8px;
+}
+.solutions h2 {
+  margin: 4px 0 8px;
+  font-size: 1.15rem;
+}
+.solution-list {
+  margin: 4px 0 8px;
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.solution-notes {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* M7: exercise picker, generator and spot the error */
+.generator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  width: 100%;
+}
+.generator select,
+.generator button,
+.spot-bars button {
+  min-height: 44px;
+  min-width: 44px;
+  font: inherit;
+}
+.generator button,
+.spot-bars button {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  padding: 0 14px;
+  cursor: pointer;
+}
+.spot {
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 4px 12px 10px;
+  margin: 8px 0;
+}
+.spot-bars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.spot-bars button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* M8: saved work, settings, progress, class links */
+.restored,
+.class-joined {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 8px 0;
+}
+
+.restored button,
+.class-joined button,
+.class-banner button,
+.class-maker button {
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.settings,
+.progress {
+  border-top: 1px solid var(--rule);
+  margin-top: 16px;
+  padding-top: 8px;
+}
+
+.settings > summary,
+.progress > summary {
+  padding: 10px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.settings fieldset {
+  border: 0;
+  padding: 0;
+  margin: 12px 0;
+}
+
+.settings legend {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.choice legend {
+  width: 100%;
+}
+
+.choice label,
+.profile-option > label,
+.class-exercises label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+}
+
+.profile-option {
+  margin-bottom: 8px;
+}
+
+.profile-line {
+  margin: 0 0 4px 28px;
+}
+
+.profile-diff {
+  margin-left: 28px;
+  font-size: 0.875rem;
+}
+
+.badge {
+  margin-left: 8px;
+  padding: 0 6px;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.class-banner {
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+}
+
+.class-maker {
+  margin-top: 16px;
+}
+
+.class-maker > label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.class-maker input[type="text"],
+.class-maker select {
+  min-height: 44px;
+  font: inherit;
+  flex: 1 1 16rem;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.class-exercises {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+.class-exercises legend {
+  width: 100%;
+}
+
+.progress h3 {
+  font-size: 1rem;
+  margin: 12px 0 4px;
+}
+
+.history {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.history li {
+  border-bottom: 1px solid var(--rule);
+  padding: 8px 0;
+}
+
+.history-head,
+.history-line {
+  margin: 2px 0;
+}
+
+.history-line {
+  color: var(--muted);
+  font-size: 0.925rem;
+}
+
+.badge.done {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.backup button,
+.file-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.file-button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.file-button:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---- sections and the Learn page ---- */
+
+.top-nav {
+  display: flex;
+  gap: 4px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 16px 0;
+}
+
+.top-nav button {
+  min-height: 44px;
+  padding: 0 16px;
+  font: inherit;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.top-nav button[aria-current="page"] {
+  color: var(--ink);
+  border-color: var(--rule);
+  font-weight: 600;
+}
+
+.top-nav button:hover {
+  color: var(--ink);
+}
+
+.learn {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+  line-height: 1.55;
+}
+
+.learn-head h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.learn h2 {
+  font-size: 1.15rem;
+  margin: 28px 0 8px;
+}
+
+.units,
+.lesson-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.unit {
+  border-top: 1px solid var(--rule);
+  padding: 4px 0 12px;
+}
+
+.suggestions {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 4px 16px 12px;
+  margin: 0 0 16px;
+}
+
+.suggestions ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.suggestions li {
+  margin: 4px 0;
+}
+
+.suggest-why {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.unit-blurb,
+.unit-soon {
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+.lesson-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.learn button.link {
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 1px 8px;
+  margin-left: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: normal;
+  vertical-align: middle;
+}
+
+.draft-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 4px 0 0;
+}
+
+.example {
+  margin: 16px 0;
+  padding: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+
+.example figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.mini-score .score-canvas {
+  min-width: 0;
+}
+
+.learn button.play,
+.learn .options button,
+.learn .drill button,
+.lesson-nav button {
+  min-height: 44px;
+  padding: 0 14px;
+  font: inherit;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.learn button.play[aria-pressed="true"],
+.learn .options button:hover:not(:disabled),
+.lesson-nav button:hover {
+  border-color: var(--accent);
+}
+
+.drill {
+  padding: 4px 16px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  margin-top: 24px;
+}
+
+.drill-progress,
+.ear-hint {
+  color: var(--muted);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.learn .options button:disabled {
+  cursor: default;
+}
+
+.learn .options button.correct {
+  border: 2px solid var(--ink);
+  font-weight: 600;
+}
+
+.learn .options button.correct::before {
+  content: "✓ ";
+}
+
+.learn .options button.wrong {
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}
+
+.learn .options button.wrong::before {
+  content: "✗ ";
+}
+
+.summary ul,
+.sources ul {
+  padding-left: 20px;
+}
+
+.sources {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.mini-score .score-engraving .note-locked {
+  color: var(--ink);
+}
+
+.verdict {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.verdict.good {
+  color: var(--ink);
+}
+
+.verdict.faulty {
+  color: var(--accent);
+}

@@ -1,0 +1,60 @@
+{
+ "notes": "Corrections and the dead-end check (testing-strategy.md \u00a73.5). Bars are 1-based. Every listed exercise uses the strict-fux-2v profile. Cases C3 and C4 were found by a seeded search over solver answers (2026-12-06) and checked by hand.",
+ "cases": [
+  {
+   "id": "C1",
+   "description": "F01: the Brief's parallel fifths, C4-D4 against G4-A4",
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4 D4",
+   "cpt": "G4 A4",
+   "fragment": true,
+   "target": "CP1.PERFECT.SIMILAR@1-2",
+   "expect": {
+    "notes": 1,
+    "includes": "G4 F4"
+   }
+  },
+  {
+   "id": "C2",
+   "description": "O5: penultimate C natural instead of the raised leading tone",
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D5 A4 C5 B4 D5 C5 E5 D5 C5 D5",
+   "target": "CP1.CAD.PENULT_INTERVAL@9-9",
+   "expect": {
+    "notes": 1,
+    "bars": [
+     9
+    ],
+    "includes": "D5 A4 C5 B4 D5 C5 E5 D5 C#5 D5"
+   }
+  },
+  {
+   "id": "C3",
+   "description": "A fourth in bar 6 that no single change can repair without another error",
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "A5 A5 G5 G5 A5 D5 D5 A4 C#5 D5",
+   "register": "soprano",
+   "target": "CP1.VERT.DISSONANCE@6-6",
+   "expect": {
+    "notes": 2
+   }
+  },
+  {
+   "id": "C4",
+   "description": "An unfinished exercise: C5 in bar 8 breaks no rule, but the raised leading tone in bar 9 is then unreachable",
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "A5 A4 B4 E5 A4 F4 Bb4 C5 _ _",
+   "register": "soprano",
+   "expect": {
+    "deadEnd": 8
+   }
+  }
+ ]
+}

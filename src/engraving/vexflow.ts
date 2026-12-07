@@ -1,0 +1,181 @@
+/**
+ * The VexFlow 5 side of the engraving adapter (notation-evaluation.md §5). It draws a score to
+ * the geometry in layout.ts and reports where each notehead landed. It owns no musical state:
+ * selection, slots and findings are drawn by Punctus's own overlay layer.
+ */
+import type { MusicEvent, Score, Voice } from "../model/types";
+import { type Pitch } from "../music/pitch";
+import { keySignature, signatureFifths } from "../music/scales";
+import { barOf, barWidthOf, barX, eventX, writtenOctaveShift, type Layout } from "./layout";
+
+type VF = typeof import("vexflow/bravura").default;
+let loaded: Promise<VF> | null = null;
+
+/** Loads VexFlow with its bundled Bravura font (no network: N5), once. */
+export function loadVexFlow(): Promise<VF> {
+  loaded ??= import("vexflow/bravura").then(async (m) => {
+    if (typeof document !== "undefined" && "fonts" in document) {
+      await document.fonts.load("30px Bravura");
+      await document.fonts.ready;
+    }
+    return m.default;
+  });
+  return loaded;
+}
+
+export interface NoteheadPosition {
+  x: number;
+  y: number;
+}
+
+export interface Drawing {
+  svg: SVGSVGElement;
+  /** Notehead centre per event id, in layout units. */
+  noteheads: Map<string, NoteheadPosition>;
+}
+
+const VF_CLEF = {
+  treble: "treble",
+  "treble-8vb": "treble",
+  soprano: "soprano",
+  alto: "alto",
+  tenor: "tenor",
+  bass: "bass",
+} as const;
+const ACC: Record<number, string> = { [-2]: "bb", [-1]: "b", 0: "n", 1: "#", 2: "##" };
+const KEY_FOR_FIFTHS: Record<number, string> = {
+  0: "C",
+  1: "G",
+  2: "D",
+  3: "A",
+  4: "E",
+  5: "B",
+  6: "F#",
+  7: "C#",
+  [-1]: "F",
+  [-2]: "Bb",
+  [-3]: "Eb",
+  [-4]: "Ab",
+  [-5]: "Db",
+  [-6]: "Gb",
+  [-7]: "Cb",
+};
+
+/** Rests sit on the middle line of the clef. */
+const MIDDLE_LINE: Record<Voice["clef"], string> = {
+  treble: "b/4",
+  "treble-8vb": "b/4",
+  soprano: "g/4",
+  alto: "c/4",
+  tenor: "a/3",
+  bass: "d/3",
+};
+const restKey = (v: Voice) => MIDDLE_LINE[v.clef];
+
+const keyOf = (p: Pitch, v: Voice) =>
+  `${p.step.toLowerCase()}/${p.octave + writtenOctaveShift(v.clef)}`;
+
+/** Draws the score into `host`, replacing what was there. */
+export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layout): Drawing {
+  host.replaceChildren();
+  const renderer = new vf.Renderer(host as HTMLDivElement, vf.Renderer.Backends.SVG);
+  renderer.resize(layout.width, layout.height);
+  const ctx = renderer.getContext();
+  const svg = host.querySelector("svg") as SVGSVGElement;
+  // scale with the page: the layout is in fixed units, the SVG fits its container
+  svg.setAttribute("viewBox", `0 0 ${layout.width} ${layout.height}`);
+  svg.removeAttribute("width");
+  svg.removeAttribute("height");
+  svg.style.removeProperty("width");
+  svg.style.removeProperty("height");
+  host.style.removeProperty("width"); // VexFlow sizes the host too
+  host.style.removeProperty("height");
+  svg.setAttribute("aria-hidden", "true");
+
+  const signature = keySignature(score.frame);
+  const fifths = signatureFifths(score.frame);
+  const noteheads = new Map<string, NoteheadPosition>();
+  const firstStaves: InstanceType<VF["Stave"]>[] = [];
+
+  for (let i = 0; i < layout.bars; i++) {
+    const staves = score.voices.map((voice, vi) => {
+      const g = layout.staves[vi];
+      if (!g) throw new Error("Layout and score disagree");
+      const stave = new vf.Stave(barX(layout, i), g.staveY, barWidthOf(layout, i));
+      if (i === 0) {
+        stave.addClef(
+          VF_CLEF[voice.clef],
+          "default",
+          voice.clef === "treble-8vb" ? "8vb" : undefined,
+        );
+        if (fifths !== 0) stave.addKeySignature(KEY_FOR_FIFTHS[fifths] ?? "C");
+        firstStaves.push(stave);
+      }
+      if (i === layout.bars - 1) stave.setEndBarType(vf.BarlineType.END);
+      stave.setContext(ctx).draw();
+      return stave;
+    });
+
+    score.voices.forEach((voice, vi) => {
+      const stave = staves[vi];
+      if (!stave) return;
+      // an accidental holds to the end of the bar, so a later note on the same line and octave
+      // shows its own accidental (or a natural) when it differs
+      const shownAlter = new Map<string, number>();
+      voice.events
+        .filter((x) => barOf(x) === i)
+        .forEach((e: MusicEvent) => {
+          if (e.kind === "slot") return;
+          const half = e.duration.n * 2 === e.duration.d;
+          if (e.kind === "rest") {
+            const rest = new vf.StaveNote({
+              keys: [restKey(voice)],
+              duration: half ? "hr" : "wr",
+              clef: VF_CLEF[voice.clef],
+            });
+            rest.setAttribute("id", `ev-${e.id}`);
+            rest.setStave(stave);
+            const tc = new vf.TickContext();
+            tc.addTickable(rest).preFormat();
+            tc.setX(eventX(layout, e) - rest.getGlyphWidth() / 2 - stave.getNoteStartX());
+            rest.setContext(ctx).draw();
+            return;
+          }
+          const note = new vf.StaveNote({
+            keys: [keyOf(e.pitch, voice)],
+            duration: half ? "h" : "w",
+            clef: VF_CLEF[voice.clef],
+          });
+          const line = `${e.pitch.step}${e.pitch.octave}`;
+          const current = shownAlter.get(line) ?? signature[e.pitch.step];
+          if (e.pitch.alter !== current)
+            note.addModifier(new vf.Accidental(ACC[e.pitch.alter] ?? "n"), 0);
+          shownAlter.set(line, e.pitch.alter);
+          note.setAttribute("id", `ev-${e.id}`); // VexFlow prefixes it: the DOM id is vf-ev-<id>
+          note.addClass(voice.editable && !e.locked ? "note-editable" : "note-locked");
+          // no formatter: put each note near the layout's column, then correct it from the drawn
+          // notehead so the overlay and the hit test line up exactly
+          const target = eventX(layout, e);
+          note.setStave(stave);
+          const tc = new vf.TickContext();
+          tc.addTickable(note).preFormat();
+          tc.setX(target - note.getGlyphWidth() / 2 - stave.getNoteStartX());
+          note.setContext(ctx).draw();
+          const group = svg.querySelector<SVGGElement>(`#vf-ev-${CSS.escape(e.id)}`);
+          const head = group?.querySelector<SVGTextElement>(".vf-notehead text");
+          const drawnX = head ? Number(head.getAttribute("x")) + note.getGlyphWidth() / 2 : target;
+          if (group && Math.abs(drawnX - target) > 0.01)
+            group.setAttribute("transform", `translate(${(target - drawnX).toFixed(2)} 0)`);
+          noteheads.set(e.id, { x: target, y: note.getYs()[0] ?? 0 });
+        });
+    });
+  }
+
+  if (firstStaves.length > 1) {
+    const top = firstStaves[0] as InstanceType<VF["Stave"]>;
+    const bottom = firstStaves[firstStaves.length - 1] as InstanceType<VF["Stave"]>;
+    new vf.StaveConnector(top, bottom).setType("bracket").setContext(ctx).draw();
+    new vf.StaveConnector(top, bottom).setType("singleLeft").setContext(ctx).draw();
+  }
+  return { svg, noteheads };
+}

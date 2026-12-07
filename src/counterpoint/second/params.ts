@@ -1,0 +1,98 @@
+/**
+ * Second-species (2:1) parameters (rulebook-second-species.md §5). The names match
+ * tools/ss_reference.py's `Params2`, so a fixture's `params` mean the same thing in both.
+ * Second species inherits every first-species parameter; the severity options that first
+ * species keeps as rule settings are plain parameters here, as in the reference checker.
+ */
+import type { Params } from "../params";
+
+export type Sev = "error" | "warning" | "suggestion" | "info" | "off";
+export type WholeNoteBar = "penultimate" | "antepenultimate";
+
+export interface Params2 extends Params {
+  spacing_max_twelfth: Sev;
+  overlap: Sev;
+  consecutive_perfect_contrary: Sev;
+  outline_dissonant: Sev;
+  double_leap_strict: Sev;
+  accented_perfects: Sev;
+  accented_save_leap: number;
+  accented_direct: Sev;
+  afterbeat_perfects: Sev;
+  weak_unison_exit: Sev;
+  weak_unison_skip: Sev;
+  penult_fifth: Sev;
+  whole_note_bars: readonly WholeNoteBar[];
+  repeat: "error" | "warning" | "inherit";
+  downbeat_same_run: number;
+  downbeat_same_run_severity: Sev;
+  leap_across_bar: Sev;
+  mel_leap_severity: Sev;
+  lt_skip_up: Sev;
+}
+
+/** The reference checker's defaults: the strict profile. */
+export const DEFAULT_PARAMS2: Params2 = {
+  max_parallel_imperfect_run: 3,
+  leap_recovery_min_semis: 6,
+  ambitus_warn_semis: 17,
+  ambitus_error_semis: 19,
+  spacing_warn_semis: 24,
+  spacing_suggest_semis: 16,
+  spacing_suggest_notes: 2,
+  similar_share_suggest: 0.5,
+  max_repetitions_total: 2,
+  crossing_suggest_bars: 4,
+  closing_classes: ["1", "8"],
+  leap_share_suggest: 0.5,
+  simultaneous_leap_max_semis: 5,
+  spacing_max_twelfth: "off",
+  overlap: "suggestion",
+  consecutive_perfect_contrary: "off",
+  outline_dissonant: "warning",
+  double_leap_strict: "off",
+  accented_perfects: "error",
+  accented_save_leap: 4,
+  accented_direct: "error",
+  afterbeat_perfects: "off",
+  weak_unison_exit: "suggestion",
+  weak_unison_skip: "warning",
+  penult_fifth: "warning",
+  whole_note_bars: ["penultimate"],
+  repeat: "error",
+  downbeat_same_run: 3,
+  downbeat_same_run_severity: "suggestion",
+  leap_across_bar: "suggestion",
+  mel_leap_severity: "warning",
+  lt_skip_up: "warning",
+};
+
+/** Second-species settings of each profile, as overrides on the defaults (rulebook §5). */
+export const PROFILES2: Readonly<Record<string, Partial<Params2>>> = {
+  "strict-fux-2v": {},
+  "fux-literal": {
+    closing_classes: ["1", "5", "8"],
+    penult_fifth: "error",
+    whole_note_bars: [],
+    repeat: "inherit",
+    downbeat_same_run_severity: "off",
+    leap_across_bar: "off",
+    mel_leap_severity: "suggestion",
+    outline_dissonant: "off",
+  },
+  "renaissance-vocal": {
+    accented_perfects: "warning",
+    accented_save_leap: 0,
+    accented_direct: "off",
+    penult_fifth: "off",
+    whole_note_bars: ["penultimate", "antepenultimate"],
+    downbeat_same_run_severity: "off",
+    leap_across_bar: "off",
+  },
+};
+
+export function params2(profile: string, extra: Partial<Params2> = {}): Params2 {
+  const p = PROFILES2[profile];
+  if (!p) throw new Error(`Profile ${profile} has no second-species settings`);
+  return { ...DEFAULT_PARAMS2, ...p, ...extra };
+}

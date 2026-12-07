@@ -1,0 +1,552 @@
+{
+ "version": "0.1.0",
+ "notes": "Cantus-firmus fixtures (rulebook \u00a73.7). Exemplars are public-domain historical cantus; the rest are original. Expected findings were reasoned by hand and confirmed with tools/fs_reference.py (analyse_cantus).",
+ "fixtures": [
+  {
+   "id": "FUX-D",
+   "description": "Fux's D cantus: clean.",
+   "provenance": "source exemplar (public domain)",
+   "sources": [
+    "Fux 1725 p.47",
+    "docs/cantus-sources.md \u00a73"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+   "expect": []
+  },
+  {
+   "id": "FUX-E",
+   "description": "Fux's E cantus (alto clef): clean. Ends E\u2013F\u2013E: the step down is a semitone.",
+   "provenance": "source exemplar (public domain)",
+   "sources": [
+    "Fux 1725 p.51",
+    "docs/cantus-sources.md \u00a73"
+   ],
+   "final": "E",
+   "cf": "E4 C4 D4 C4 A3 A4 G4 E4 F4 E4",
+   "expect": []
+  },
+  {
+   "id": "FUX-F",
+   "description": "Fux's F cantus (tenor clef): no errors. Five leaps and four Fs (warnings), the D3..C4 seventh outline (warning), three skips in a row (suggestion). The 'review the rule, not the cantus' policy keeps these below error.",
+   "provenance": "source exemplar (public domain)",
+   "sources": [
+    "Fux 1725 p.52",
+    "docs/cantus-sources.md \u00a73"
+   ],
+   "final": "F",
+   "cf": "F3 G3 A3 F3 D3 E3 F3 C4 A3 F3 G3 F3",
+   "expect": [
+    {
+     "rule": "CF.LEAP.COUNT",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "CF.PITCH.DOMINANT",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 5
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 7
+    }
+   ]
+  },
+  {
+   "id": "FUX-G",
+   "description": "Fux's G cantus: no errors. G3\u2013C4\u2013E4 and G4\u2013E4\u2013C4 outline triads and turn back, so no consecutive-leap warning; six leaps (warning) and two runs of three skips (suggestions).",
+   "provenance": "source exemplar (public domain)",
+   "sources": [
+    "Fux 1725 p.53",
+    "docs/cantus-sources.md \u00a73"
+   ],
+   "final": "G",
+   "cf": "G3 C4 B3 G3 C4 E4 D4 G4 E4 C4 D4 B3 A3 G3",
+   "expect": [
+    {
+     "rule": "CF.LEAP.COUNT",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 3
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 7
+    }
+   ]
+  },
+  {
+   "id": "FUX-A",
+   "description": "Fux's A cantus: clean (also Cherubini p.38, an octave lower).",
+   "provenance": "source exemplar (public domain)",
+   "sources": [
+    "Fux 1725 p.55",
+    "Cherubini (Eng. tr.) p.38",
+    "docs/cantus-sources.md \u00a73"
+   ],
+   "final": "A",
+   "cf": "A3 C4 B3 D4 C4 E4 F4 E4 D4 C4 B3 A3",
+   "expect": []
+  },
+  {
+   "id": "CHE-113",
+   "description": "Cherubini's nine-note C subject: clean.",
+   "provenance": "source exemplar (public domain)",
+   "sources": [
+    "Cherubini (Eng. tr.) Ex.113 p.37; p.39",
+    "docs/cantus-sources.md \u00a73A"
+   ],
+   "final": "C",
+   "cf": "C3 D3 F3 E3 G3 F3 E3 D3 C3",
+   "expect": []
+  },
+  {
+   "id": "CHE-29",
+   "description": "Cherubini's tonal, modulating subject fails the strict cantus rules on purpose: the repeated G (two errors), A2\u2013D3\u2013E3 without a turn, too many leaps and four Es. It belongs to the tonal profile.",
+   "provenance": "source exemplar (public domain)",
+   "sources": [
+    "Cherubini (Eng. tr.) Ex.29 p.11",
+    "docs/cantus-sources.md \u00a73A"
+   ],
+   "final": "C",
+   "cf": "C3 F3 E3 A2 D3 E3 F3 E3 C3 G3 F#3 A3 G3 G3 E3 F3 D3 C3",
+   "expect": [
+    {
+     "rule": "CF.LEAP.COUNT",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "CF.PITCH.DOMINANT",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "CF.LEAP.TURN",
+     "severity": "warning",
+     "bar": 4
+    },
+    {
+     "rule": "CF.INTERVAL",
+     "severity": "error",
+     "bar": 13
+    },
+    {
+     "rule": "CF.REPEAT",
+     "severity": "error",
+     "bar": 13
+    }
+   ]
+  },
+  {
+   "id": "C01",
+   "description": "CF1, the original Punctus cantus: clean.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "counterpoint-rulebook.md \u00a76"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "expect": []
+  },
+  {
+   "id": "C02",
+   "description": "Starts on F, not the final: CF.ENDS.TONIC, and so also not in the final's octave.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S p.9"
+   ],
+   "final": "D",
+   "cf": "F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "expect": [
+    {
+     "rule": "CF.ENDS.SAME_OCTAVE",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "CF.ENDS.TONIC",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "description": "Starts on D5 and ends on D4: CF.ENDS.SAME_OCTAVE. The descent C5..D4 also outlines a seventh (warning).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S p.9"
+   ],
+   "final": "D",
+   "cf": "D5 C5 E5 D5 B4 C5 A4 G4 F4 E4 D4",
+   "expect": [
+    {
+     "rule": "CF.ENDS.SAME_OCTAVE",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 6
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "description": "Ends C4\u2013D4, rising: CF.END.STEP_DOWN. Five skips of a third make too many leaps (warning).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "docs/exercise-generation.md \u00a73"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 E4 C4 D4",
+   "expect": [
+    {
+     "rule": "CF.LEAP.COUNT",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "CF.END.STEP_DOWN",
+     "severity": "error",
+     "bar": 9
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "description": "A3 up a fifth to the penultimate E4: CF.END.LEAP_BEFORE. The descent G4..A3 outlines a seventh (warning).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S p.9"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 E4 D4 C4 A3 E4 D4",
+   "expect": [
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 4
+    },
+    {
+     "rule": "CF.END.LEAP_BEFORE",
+     "severity": "error",
+     "bar": 9
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "description": "C4 to G5 is an eleventh, beyond the tenth: CF.RANGE. Too many leaps (warning).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S p.4"
+   ],
+   "final": "D",
+   "cf": "D4 C4 F4 E4 A4 G4 B4 A4 D5 C5 G5 F5 E5 C5 D5 B4 A4 F4 E4 D4",
+   "expect": [
+    {
+     "rule": "CF.LEAP.COUNT",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "CF.RANGE",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "description": "The high A4 comes twice: CF.CLIMAX.SINGLE.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S p.5",
+    "Jeppesen p.110"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 A4 G4 F4 A4 G4 F4 E4 D4",
+   "expect": [
+    {
+     "rule": "CF.CLIMAX.SINGLE",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "description": "A repeated E4: CF.REPEAT, and the unison is not an allowed move (CF.INTERVAL).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S p.8",
+    "S&S p.4"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 E4 G4 A4 G4 F4 E4 D4",
+   "expect": [
+    {
+     "rule": "CF.INTERVAL",
+     "severity": "error",
+     "bar": 3
+    },
+    {
+     "rule": "CF.REPEAT",
+     "severity": "error",
+     "bar": 3
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "description": "F4\u2013B4 is an augmented fourth: CF.INTERVAL.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S p.4"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 B4 A4 G4 F4 E4 D4",
+   "expect": [
+    {
+     "rule": "CF.INTERVAL",
+     "severity": "error",
+     "bar": 5
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "description": "C5 drops a fifth to F4 and goes on down: CF.LEAP.TURN (warning). Five leaps (warning).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.6\u20137",
+    "Kennan p.15"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 D5 C5 F4 E4 D4",
+   "expect": [
+    {
+     "rule": "CF.LEAP.COUNT",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "CF.LEAP.TURN",
+     "severity": "warning",
+     "bar": 8
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "description": "Only one leap: CF.LEAP.COUNT (warning).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S p.6"
+   ],
+   "final": "D",
+   "cf": "D4 E4 F4 G4 F4 A4 G4 F4 E4 D4",
+   "expect": [
+    {
+     "rule": "CF.LEAP.COUNT",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "description": "D4 five times: CF.PITCH.DOMINANT (warning).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S p.8"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 D4 G4 F4 E4 D4 A4 G4 F4 E4 D4",
+   "expect": [
+    {
+     "rule": "CF.PITCH.DOMINANT",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "description": "G4\u2013A4\u2013G4\u2013A4 oscillates: CF.SEQUENCE; the A4 also comes twice.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S p.9",
+    "Jeppesen p.111"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 A4 G4 A4 F4 E4 D4",
+   "expect": [
+    {
+     "rule": "CF.CLIMAX.SINGLE",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "CF.SEQUENCE",
+     "severity": "error",
+     "bar": 4
+    }
+   ]
+  },
+  {
+   "id": "C14",
+   "description": "The climax is the second note: CF.CLIMAX.POSITION (warning).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S p.5"
+   ],
+   "final": "D",
+   "cf": "D4 A4 G4 F4 E4 G4 F4 E4 D4",
+   "expect": [
+    {
+     "rule": "CF.CLIMAX.POSITION",
+     "severity": "warning",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "C15",
+   "description": "Only four pitches, D4 four times, an E\u2013D\u2013E\u2013D oscillation and a doubled top: CF.VARIETY with three other findings.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S p.8",
+    "Gauldin 16c p.19"
+   ],
+   "final": "D",
+   "cf": "D4 E4 F4 D4 C4 F4 E4 D4 E4 D4",
+   "expect": [
+    {
+     "rule": "CF.CLIMAX.SINGLE",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "CF.PITCH.DOMINANT",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "CF.VARIETY",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "CF.SEQUENCE",
+     "severity": "error",
+     "bar": 7
+    }
+   ]
+  },
+  {
+   "id": "C16",
+   "description": "C4 two bars before the end: the counterpoint's C#4 in the penultimate bar would make a false relation with it (CF.CADENCE.CROSS). Five leaps (warning).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "docs/exercise-generation.md \u00a73"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 C4 E4 D4",
+   "expect": [
+    {
+     "rule": "CF.LEAP.COUNT",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "CF.CADENCE.CROSS",
+     "severity": "error",
+     "bar": 8
+    }
+   ]
+  },
+  {
+   "id": "C17",
+   "description": "A4 drops a major sixth to C4 and turns back by step: the cantus may use both sixths in either direction (the counterpoint may not). Clean.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S p.4"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 A4 C4 D4 E4 F4 E4 D4",
+   "expect": []
+  },
+  {
+   "id": "C18",
+   "description": "A4\u2013F4\u2013D4 outlines a D minor triad and then turns back: accepted, clean (the maintainer 2026-12-03).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "docs/exercise-generation.md \u00a73.1"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 A4 F4 D4 E4 F4 E4 D4",
+   "expect": []
+  },
+  {
+   "id": "C19",
+   "description": "B4 down to F4 is an augmented fourth between turning points: MEL.OUTLINE.DISSONANT (warning). A diminished fifth would be exempt.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.7\u20138"
+   ],
+   "final": "D",
+   "cf": "D4 G4 B4 A4 F4 G4 F4 E4 D4",
+   "expect": [
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 3
+    }
+   ]
+  },
+  {
+   "id": "C20",
+   "description": "Incomplete cantus: every CF rule waits for the whole line.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "counterpoint-rulebook.md T.WINDOW"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 _ E4 D4",
+   "expect": [],
+   "deferred": [
+    "CF.CADENCE.CROSS",
+    "CF.CLIMAX.POSITION",
+    "CF.CLIMAX.SINGLE",
+    "CF.END.LEAP_BEFORE",
+    "CF.END.STEP_DOWN",
+    "CF.ENDS.SAME_OCTAVE",
+    "CF.ENDS.TONIC",
+    "CF.INTERVAL",
+    "CF.LEAP.COUNT",
+    "CF.LEAP.TURN",
+    "CF.PITCH.DOMINANT",
+    "CF.RANGE",
+    "CF.REPEAT",
+    "CF.SEQUENCE",
+    "CF.VARIETY"
+   ]
+  }
+ ]
+}

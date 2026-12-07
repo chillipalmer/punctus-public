@@ -1,0 +1,21 @@
+{
+  "id": "fux-literal",
+  "version": "1.0.0",
+  "status": "active",
+  "basedOn": {
+    "id": "strict-fux-2v",
+    "version": "1.0.0"
+  },
+  "label": "Fux, literal",
+  "description": "Fux exactly as he states it: any perfect consonance may close (rule-profile-comparison.md \u00a73).",
+  "sources": ["Fux/Mann"],
+  "appliesTo": {
+    "voices": [2],
+    "species": [1],
+    "frames": ["mode"]
+  },
+  "params": {
+    "closing_classes": ["1", "5", "8"]
+  },
+  "rules": {}
+}

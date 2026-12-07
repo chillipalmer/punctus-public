@@ -1,0 +1,14 @@
+import createVerovioModule from 'verovio/wasm';
+import { VerovioToolkit } from 'verovio/esm';
+import fs from 'fs';
+const t0=Date.now(); const M=await createVerovioModule(); const tk=new VerovioToolkit(M); const t1=Date.now();
+const cpt=['d5','a4','c5','b4','d5','c5','e5','d5','cs5','d5'], cf=['d4','f4','e4','g4','f4','a4','g4','f4','e4','d4'];
+const n=(p,id)=>{const pn=p[0],acc=p.includes('s')?' accid="s"':'',oct=p.slice(-1);return `<note xml:id="${id}" pname="${pn}" oct="${oct}" dur="1"${acc}/>`};
+let measures=''; for(let i=0;i<10;i++) measures+=`<measure n="${i+1}"><staff n="1"><layer n="1">${n(cpt[i],'cpt'+i)}</layer></staff><staff n="2"><layer n="1">${n(cf[i],'cf'+i)}</layer></staff></measure>`;
+const mei=`<?xml version="1.0"?><mei xmlns="http://www.music-encoding.org/ns/mei" meiversion="5.0"><music><body><mdiv><score><scoreDef meter.count="4" meter.unit="2"><staffGrp symbol="brace"><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/><staffDef n="2" lines="5" clef.shape="C" clef.line="3"/></staffGrp></scoreDef><section>${measures}</section></score></mdiv></body></music></mei>`;
+tk.setOptions({pageWidth:1800, adjustPageHeight:true, scale:50});
+tk.loadData(mei); const svg=tk.renderToSVG(1); const t2=Date.now();
+fs.writeFileSync('vrv.svg',svg);
+console.log('init ms',t1-t0,'render ms',t2-t1,'has ids', svg.includes('id="cpt8"'), 'version', tk.getVersion());
+const t3=Date.now(); for(let k=0;k<20;k++){tk.loadData(mei); tk.renderToSVG(1);} console.log('rerender ms avg',(Date.now()-t3)/20);
+console.log(JSON.stringify(tk.getElementAttr('cpt8')), tk.getTimeForElement ? tk.getTimeForElement('cpt8'):'');

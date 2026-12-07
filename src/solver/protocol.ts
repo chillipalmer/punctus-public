@@ -1,0 +1,36 @@
+/**
+ * Messages between the app and the solver worker (architecture.md §5). Everything here is plain
+ * data, so it survives structured cloning.
+ */
+import type { Change, Correction } from "../counterpoint/corrections";
+import type { RankedSolution } from "../counterpoint/solutions";
+import type { Score } from "../model/types";
+import type { Drill } from "../library/drills";
+import type { Position, Starter } from "../library/exercises";
+import type { Generated, GeneratorConfig } from "../library/generator";
+
+export type Job =
+  | { kind: "corrections"; score: Score; findingId: string; max: number }
+  | { kind: "generate"; config: GeneratorConfig }
+  | { kind: "drill"; cantus: Starter; position: Position; seed: number }
+  | { kind: "dead-end"; score: Score }
+  | { kind: "solutions"; score: Score; count: number };
+
+export interface CorrectionResult {
+  changes: Change[];
+  completable: Correction["completable"];
+}
+
+export type JobResult =
+  | { kind: "corrections"; corrections: CorrectionResult[] }
+  | { kind: "generate"; generated: Generated | null }
+  | { kind: "drill"; drill: Drill | null }
+  | { kind: "dead-end"; deadEnd: { bar: number; half?: "first" | "second" } | null }
+  | { kind: "solutions"; solutions: RankedSolution[] };
+
+export interface Request {
+  id: number;
+  job: Job;
+}
+export type Reply =
+  { id: number; ok: true; result: JobResult } | { id: number; ok: false; error: string };

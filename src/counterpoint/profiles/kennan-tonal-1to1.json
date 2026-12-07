@@ -1,0 +1,24 @@
+{
+  "id": "kennan-tonal-1to1",
+  "version": "0.1.0",
+  "status": "draft",
+  "basedOn": {
+    "id": "strict-fux-2v",
+    "version": "1.0.0"
+  },
+  "label": "Tonal 1:1 (Kennan) \u2014 draft",
+  "description": "Course B, two-voice 1:1 in major and minor (Kennan; Gauldin 18c). Draft: it sets only the difference that rule-profile-comparison.md \u00a73 states outright (consecutive perfects by contrary motion are an error, Gauldin 18c pp.46\u201347). The rest of \u00a72 (crossing, repeated notes, leap list, cadences) needs the harmony layer and tonal frames, Phase 7.",
+  "sources": ["Kennan", "Gauldin 18c"],
+  "appliesTo": {
+    "voices": [2],
+    "species": [1],
+    "frames": ["key"]
+  },
+  "params": {},
+  "rules": {
+    "CP1.PERFECT.CONSECUTIVE_CONTRARY": {
+      "enabled": true,
+      "severity": "error"
+    }
+  }
+}

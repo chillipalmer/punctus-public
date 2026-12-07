@@ -1,0 +1,7 @@
+dist
+node_modules
+docs
+fixtures
+prototypes
+tools
+package-lock.json

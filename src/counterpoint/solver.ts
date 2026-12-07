@@ -1,0 +1,276 @@
+/**
+ * The solver (exercise-generation.md §2): a depth-first search, left to right, judged by the
+ * same analysis engine the student sees, so the solver and the checker cannot disagree. Every
+ * search has a budget and ends in one of three honest outcomes (§2.4).
+ *
+ * It works on the counterpoint's "line": one entry per note position, in order. In first species
+ * that is one per bar; in second species two per bar (one in a whole-note bar), and a rest is not
+ * a position, so the solver never fills or removes the opening rest.
+ */
+import { midi, pitch, pitchName, STEPS, type Alter, type Pitch } from "../music/pitch";
+import type { MusicEvent, Score, Voice } from "../model/types";
+import { analyse } from "./analysis";
+import { resolveProfile, type ResolvedProfile } from "./profiles";
+import type { Finding, Severity } from "./types";
+
+export interface SolveRequest {
+  score: Score;
+  /**
+   * Per line position (0-based): keep the counterpoint's current note. Positions kept as empty
+   * slots are still solved. Default: locked notes are kept, everything else is solved.
+   */
+  keep?: readonly boolean[];
+  /** Default: the counterpoint voice's range. */
+  range?: { low: Pitch; high: Pitch };
+  /** Solutions wanted (default 1). */
+  limit?: number;
+  /** Search nodes allowed (default 200,000). */
+  maxNodes?: number;
+  /** Called every few nodes; true stops the search with outcome "unknown". */
+  shouldStop?: () => boolean;
+  /** Varies the candidate order with this seed; omitted: nearest notes first, naturals first. */
+  seed?: number;
+  /**
+   * Severities a solution may not have (default: errors). Adding "warning" and "suggestion"
+   * asks for fully clean answers; the search then also prunes on those inside the prefix.
+   */
+  avoid?: readonly Severity[];
+  /** Findings already in the score that the search may keep (by finding id). */
+  ignore?: ReadonlySet<string>;
+  profile?: ResolvedProfile;
+}
+
+export type SolveResult =
+  | { outcome: "solved"; solutions: Pitch[][]; nodes: number; exhausted: boolean }
+  | {
+      outcome: "unsolvable";
+      nodes: number;
+      /** A line position no pitch can fill. */ emptyBar?: number;
+    }
+  | { outcome: "unknown"; nodes: number };
+
+/** The counterpoint voice of a two-voice exercise (written, or spot the error), or -1. */
+export function counterpointIndex(score: Score): number {
+  const type = score.context?.type;
+  if (!type || type === "compose-cantus" || score.voices.length !== 2) return -1;
+  const id = score.context?.cantusVoiceId;
+  return score.voices.findIndex((v) => (id ? v.id !== id : v.role !== "cantus"));
+}
+
+/** The counterpoint events that hold a line position: every event but a rest. */
+export function lineEvents(score: Score): MusicEvent[] {
+  const v = score.voices[counterpointIndex(score)];
+  return v ? v.events.filter((e) => e.kind !== "rest") : [];
+}
+
+/** The counterpoint's pitches, one per line position (null for an empty slot). */
+export function counterpointLine(score: Score): (Pitch | null)[] {
+  return lineEvents(score).map((e) => (e.kind === "note" ? e.pitch : null));
+}
+
+/** The 0-based bar of each line position (the bar itself in first species). */
+export function lineBars(score: Score): number[] {
+  return lineEvents(score).map((e) => Math.floor(e.onset.n / e.onset.d));
+}
+
+/**
+ * A copy of the score with the counterpoint set to these pitches, one per line position (null:
+ * an empty slot). Rests stay as they are.
+ */
+export function withLine(score: Score, line: readonly (Pitch | null)[]): Score {
+  const ci = counterpointIndex(score);
+  const v = score.voices[ci] as Voice;
+  let k = 0;
+  const events = v.events.map((e): MusicEvent => {
+    if (e.kind === "rest") return e;
+    const p = line[k++];
+    const base = { id: e.id, onset: e.onset, duration: e.duration, locked: e.locked };
+    return p ? { ...base, kind: "note", pitch: p, tieToNext: false } : { ...base, kind: "slot" };
+  });
+  const voices = score.voices.slice();
+  voices[ci] = { ...v, events };
+  return { ...score, voices };
+}
+
+const ALTERS: readonly Alter[] = [0, -1, 1];
+
+/** Every spelled pitch in the range with at most one accidental; the rules prune the rest. */
+export function candidatePitches(range: { low: Pitch; high: Pitch }): Pitch[] {
+  const lo = midi(range.low);
+  const hi = midi(range.high);
+  const out: Pitch[] = [];
+  for (let o = range.low.octave - 1; o <= range.high.octave + 1; o++)
+    for (const s of STEPS)
+      for (const a of ALTERS) {
+        const p = pitch(s, a, o);
+        if (midi(p) >= lo && midi(p) <= hi) out.push(p);
+      }
+  return out.sort((a, b) => midi(a) - midi(b) || a.alter - b.alter);
+}
+
+/** Mulberry32: small, seeded, and the same in every browser. */
+export function seeded(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const hard = (f: Finding, ignore?: ReadonlySet<string>, avoid?: readonly Severity[]) =>
+  (avoid ? avoid.includes(f.severity) : f.severity === "error") && !ignore?.has(f.id);
+
+/**
+ * Sound pruning before the search (§2.3). Step 1, node consistency: drop candidates that raise
+ * an error with the cantus alone. Step 2, arc consistency: drop a candidate when no candidate in
+ * a neighbouring free bar forms an error-free pair with it, and repeat until nothing changes.
+ * Both are only optimisations: the soundness test checks that no known valid answer loses a note.
+ */
+export function domains(
+  score: Score,
+  bars: readonly number[],
+  cands: readonly Pitch[],
+  profile: ResolvedProfile,
+): Map<number, Pitch[]> {
+  const n = counterpointLine(score).length;
+  const blank: (Pitch | null)[] = new Array<Pitch | null>(n).fill(null);
+  const clean = (trial: (Pitch | null)[]) =>
+    !analyse(withLine(score, trial), { profile }).findings.some((f) => hard(f));
+  const out = new Map<number, Pitch[]>();
+  for (const i of bars) {
+    out.set(
+      i,
+      cands.filter((c) => {
+        const trial = blank.slice();
+        trial[i] = c;
+        return clean(trial);
+      }),
+    );
+  }
+  const free = new Set(bars);
+  const pairOk = new Map<string, boolean>();
+  const legal = (i: number, a: Pitch, b: Pitch): boolean => {
+    const key = `${i}:${pitchName(a)}:${pitchName(b)}`;
+    let ok = pairOk.get(key);
+    if (ok === undefined) {
+      const trial = blank.slice();
+      trial[i] = a;
+      trial[i + 1] = b;
+      ok = clean(trial);
+      pairOk.set(key, ok);
+    }
+    return ok;
+  };
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const i of bars) {
+      const dom = out.get(i) ?? [];
+      const left = free.has(i - 1) ? (out.get(i - 1) ?? []) : null;
+      const right = free.has(i + 1) ? (out.get(i + 1) ?? []) : null;
+      const kept = dom.filter(
+        (c) =>
+          (!left || left.some((l) => legal(i - 1, l, c))) &&
+          (!right || right.some((r) => legal(i, c, r))),
+      );
+      if (kept.length < dom.length) {
+        out.set(i, kept);
+        changed = true;
+      }
+    }
+  }
+  return out;
+}
+
+export function solve(req: SolveRequest): SolveResult {
+  const { score } = req;
+  const ci = counterpointIndex(score);
+  if (ci < 0) throw new Error("The solver needs a two-voice counterpoint exercise");
+  const voice = score.voices[ci] as Voice;
+  const profile = req.profile ?? resolveProfile(score.profile);
+  const limit = req.limit ?? 1;
+  const maxNodes = req.maxNodes ?? 200_000;
+  const current = counterpointLine(score);
+  const n = current.length;
+  const keep = req.keep ?? lineEvents(score).map((e) => e.locked);
+  const barOf = lineBars(score);
+  const line: (Pitch | null)[] = current.map((p, i) => (keep[i] ? p : null));
+  const free = line.flatMap((p, i) => (p === null ? [i] : []));
+  const cands = candidatePitches(req.range ?? voice.range);
+  const doms = domains(score, free, cands, profile);
+  let nodes = 0;
+  for (const i of free)
+    if ((doms.get(i) ?? []).length === 0) return { outcome: "unsolvable", nodes, emptyBar: i };
+
+  const rand = req.seed === undefined ? null : seeded(req.seed);
+  const solutions: Pitch[][] = [];
+  let stopped = false;
+
+  /**
+   * A finding that ends before the bar of the last note of the gapless prefix can no longer be
+   * removed by later notes. One that ends in that bar may still go: a line outline, for example,
+   * grows when the next note continues in the same direction. (Finding bars count from 1.)
+   */
+  const prefixBad = (trial: (Pitch | null)[]): boolean => {
+    let filled = 0;
+    while (filled < n && trial[filled] !== null) filled++;
+    const a = analyse(withLine(score, trial), { profile });
+    if (filled === n) return a.findings.some((f) => hard(f, req.ignore, req.avoid));
+    const lastBar = filled === 0 ? 0 : (barOf[filled - 1] as number) + 1;
+    return a.findings.some((f) => hard(f, req.ignore, req.avoid) && f.bars[1] < lastBar);
+  };
+
+  const order = (k: number, trial: (Pitch | null)[]): Pitch[] => {
+    const i = free[k] as number;
+    const dom = (doms.get(i) ?? []).slice();
+    const prev = i > 0 ? trial[i - 1] : null;
+    if (rand) {
+      // seeded variety that still favours steps: distance plus a random jitter of up to a fifth
+      const key = new Map(
+        dom.map((p) => [
+          p,
+          (prev ? Math.abs(midi(p) - midi(prev)) : 0) + (p.alter !== 0 ? 3 : 0) + rand() * 7,
+        ]),
+      );
+      return dom.sort((a, b) => (key.get(a) as number) - (key.get(b) as number));
+    }
+    // nearest to the previous note first: stepwise lines come out first, as a teacher would try
+    if (!prev) return dom;
+    const m = midi(prev);
+    return dom.sort(
+      (a, b) =>
+        Number(a.alter !== 0) - Number(b.alter !== 0) ||
+        Math.abs(midi(a) - m) - Math.abs(midi(b) - m) ||
+        midi(a) - midi(b),
+    );
+  };
+
+  const rec = (k: number, trial: (Pitch | null)[]): void => {
+    if (k === free.length) {
+      solutions.push(trial.map((p) => p as Pitch));
+      return;
+    }
+    const i = free[k] as number;
+    for (const c of order(k, trial)) {
+      if (solutions.length >= limit || stopped) return;
+      nodes++;
+      if (nodes > maxNodes || ((nodes & 63) === 0 && req.shouldStop?.())) {
+        stopped = true;
+        return;
+      }
+      trial[i] = c;
+      if (!prefixBad(trial)) rec(k + 1, trial);
+      trial[i] = null;
+    }
+  };
+
+  // kept notes may already break a rule that no completion can repair
+  if (!prefixBad(line)) rec(0, line.slice());
+
+  if (solutions.length > 0)
+    return { outcome: "solved", solutions, nodes, exhausted: !stopped && solutions.length < limit };
+  return stopped ? { outcome: "unknown", nodes } : { outcome: "unsolvable", nodes };
+}

@@ -1,0 +1,71 @@
+/**
+ * Judges the single lines shown in the Melody and Cantus lessons with the app's own rules, so a
+ * lesson's "good" and "faulty" examples are proved by the same engine that marks exercises.
+ *
+ * - "melody": the line is judged as a first-species counterpoint by the melodic rules (MEL.*)
+ *   only, against a silent placeholder cantus, so no vertical or cadence rule can fire.
+ * - "cantus": the line is judged as a cantus being composed (CF.* and the shared melodic rules).
+ */
+import { analyse } from "../counterpoint/analysis";
+import { RULES } from "../counterpoint/rules";
+import type { Finding } from "../counterpoint/types";
+import { cantusFixtureToScore, fixtureToScore, secondFixtureToScore } from "../model/fixtureLoader";
+import type { Score } from "../model/types";
+import type { Step } from "../music/pitch";
+
+export type LineKind = "melody" | "cantus";
+
+const MELODIC_RULES = RULES.filter((r) => r.id.startsWith("MEL."));
+
+/** The score the rules judge (not the one shown: the placeholder cantus is never displayed). */
+export function judgedScore(kind: LineKind, final: Step, notes: string, id = "line"): Score {
+  const n = notes.trim().split(/\s+/).length;
+  if (kind === "cantus")
+    return cantusFixtureToScore({ id, description: "", final, cf: notes.trim() });
+  return fixtureToScore({
+    id,
+    description: "",
+    final,
+    cfPosition: "lower",
+    cf: Array.from({ length: n }, () => `${final}2`).join(" "),
+    cpt: notes.trim(),
+  });
+}
+
+export function judgeLine(
+  kind: LineKind,
+  final: Step,
+  notes: string,
+): { score: Score; findings: Finding[] } {
+  const score = judgedScore(kind, final, notes);
+  const a = kind === "melody" ? analyse(score, { rules: MELODIC_RULES }) : analyse(score);
+  if (a.unsupported) throw new Error(a.unsupported);
+  return { score, findings: a.findings };
+}
+
+/**
+ * Two voices judged as an exercise (or fragment) of their species with every rule. Upper voice
+ * first. In second species the counterpoint is written with bar lines ("r A4 | D5 C5 | D5").
+ */
+export function judgeDuo(
+  final: Step,
+  upper: string,
+  lower: string,
+  cantus: "upper" | "lower",
+  fragment: boolean,
+  species: 1 | 2 = 1,
+): { score: Score; findings: Finding[] } {
+  const f = {
+    id: "duo",
+    description: "",
+    final,
+    cfPosition: cantus,
+    cf: cantus === "lower" ? lower.trim() : upper.trim(),
+    cpt: cantus === "lower" ? upper.trim() : lower.trim(),
+    fragment,
+  };
+  const score = species === 2 ? secondFixtureToScore(f) : fixtureToScore(f);
+  const a = analyse(score);
+  if (a.unsupported) throw new Error(a.unsupported);
+  return { score, findings: a.findings };
+}

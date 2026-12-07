@@ -1,0 +1,574 @@
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { EXPLANATIONS } from "../feedback/explanations";
+import { recommend, type Recommendation } from "../learn/recommend";
+import { progress } from "../persistence/progress";
+import type { Store } from "../persistence/store";
+import { layoutScore } from "../engraving/layout";
+import type { Score } from "../model/types";
+import { pitchName } from "../music/pitch";
+import {
+  UNITS,
+  findLesson,
+  LESSONS,
+  type DrillSpec,
+  type Example,
+  type Lesson,
+} from "../learn/content";
+import { makeQuestions, makeSpotQuestions, type Question } from "../learn/drills";
+import { exampleScore, scoreOfExample } from "../learn/examples";
+import { ScoreView } from "./ScoreView";
+import { usePlayback, type Playback } from "./usePlayback";
+
+const noop = () => undefined;
+
+/** `**term**` → <strong>term</strong>; nothing else is interpreted. */
+function rich(text: string): ReactNode[] {
+  return text
+    .split(/(\*\*[^*]+\*\*)/)
+    .map((part, i) =>
+      part.startsWith("**") && part.endsWith("**") ? (
+        <strong key={i}>{part.slice(2, -2)}</strong>
+      ) : (
+        part
+      ),
+    );
+}
+
+interface Props {
+  lessonId: string | null;
+  onOpen: (lessonId: string | null) => void;
+  onPractice: () => void;
+  /** Where the learner's work is kept, to suggest lessons from their errors. */
+  store?: Store | null;
+}
+
+/** The Learn section (Brief §4): Course A's units, each lesson with examples to hear and drills. */
+export function Learn({ lessonId, onOpen, onPractice, store = null }: Props) {
+  const lesson = lessonId ? findLesson(lessonId) : undefined;
+  return (
+    <main className="learn">
+      {lesson ? (
+        <LessonView key={lesson.id} lesson={lesson} onOpen={onOpen} onPractice={onPractice} />
+      ) : (
+        <LearnHome onOpen={onOpen} store={store} />
+      )}
+    </main>
+  );
+}
+
+/** The lessons for the learner's most frequent errors, read from the saved work (Brief §20). */
+function useSuggestions(store: Store | null): Recommendation[] {
+  const [recs, setRecs] = useState<Recommendation[]>([]);
+  useEffect(() => {
+    if (!store) return;
+    let live = true;
+    void Promise.all([store.listWork(), store.listAttempts(), store.listSubmissions()]).then(
+      ([work, attempts, submissions]) => {
+        if (live) setRecs(recommend(progress(work, attempts, submissions)));
+      },
+    );
+    return () => {
+      live = false;
+    };
+  }, [store]);
+  return recs;
+}
+
+const ruleName = (id: string) => EXPLANATIONS[id]?.title ?? id;
+const times = (n: number) => (n === 1 ? "once" : n === 2 ? "twice" : `${n} times`);
+
+function LearnHome({ onOpen, store }: { onOpen: (id: string) => void; store: Store | null }) {
+  const suggestions = useSuggestions(store);
+  return (
+    <>
+      <header className="learn-head">
+        <h1>Learn</h1>
+        <p className="lede">Short lessons that explain each idea before the exercises test it.</p>
+      </header>
+      {suggestions.length > 0 && (
+        <section className="suggestions" data-testid="suggestions" aria-labelledby="suggest-h">
+          <h2 id="suggest-h">Suggested for you</h2>
+          <p className="unit-blurb">From the errors that came up most in your exercises.</p>
+          <ul>
+            {suggestions.map((r) => (
+              <li key={r.lessonId} data-lesson={r.lessonId}>
+                <button type="button" className="link" onClick={() => onOpen(r.lessonId)}>
+                  {r.lessonId} {r.title}
+                </button>
+                <span className="suggest-why">
+                  {r.rules.map((x) => `${ruleName(x.ruleId)} (${times(x.count)})`).join(", ")}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <ol className="units">
+        {UNITS.map((u) => (
+          <li key={u.id} className="unit" data-testid={`unit-${u.id}`}>
+            <h2>
+              Unit {u.id}. {u.title}
+            </h2>
+            <p className="unit-blurb">{u.blurb}</p>
+            {u.lessons.length ? (
+              <ol className="lesson-list">
+                {u.lessons.map((l) => (
+                  <li key={l.id}>
+                    <button type="button" className="link" onClick={() => onOpen(l.id)}>
+                      {l.id} {l.title}
+                    </button>
+                    {l.status === "draft" && <span className="badge">draft</span>}
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className="unit-soon">Lessons in preparation.</p>
+            )}
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+}
+
+function LessonView({
+  lesson,
+  onOpen,
+  onPractice,
+}: {
+  lesson: Lesson;
+  onOpen: (id: string | null) => void;
+  onPractice: () => void;
+}) {
+  const [active, setActive] = useState<{ id: string; score: Score } | null>(null);
+  const player = usePlayback(active?.score ?? EMPTY);
+  const play = (id: string, score: Score) => {
+    if (active?.id === id && player.playing) {
+      player.stop();
+      return;
+    }
+    setActive({ id, score });
+    player.playScore(score);
+  };
+  const isPlaying = (id: string) => player.playing && active?.id === id;
+  const at = LESSONS.indexOf(lesson);
+  const prev = LESSONS[at - 1];
+  const next = LESSONS[at + 1];
+
+  return (
+    <article className="lesson" aria-labelledby="lesson-title">
+      <nav className="crumbs" aria-label="Learn">
+        <button type="button" className="link" onClick={() => onOpen(null)}>
+          All lessons
+        </button>
+      </nav>
+      <header className="learn-head">
+        <h1 id="lesson-title">
+          {lesson.id} {lesson.title}
+        </h1>
+        {lesson.status === "draft" && (
+          <p className="draft-note" data-testid="draft-note">
+            Draft lesson: not yet reviewed.
+          </p>
+        )}
+      </header>
+
+      {lesson.sections.map((s, i) => (
+        <section key={i} className="lesson-section">
+          {s.heading && <h2>{s.heading}</h2>}
+          {s.body.map((b, k) =>
+            typeof b === "string" ? (
+              <p key={k}>{rich(b)}</p>
+            ) : (
+              <ExampleCard
+                key={b.example.id}
+                example={b.example}
+                playing={isPlaying(b.example.id)}
+                playhead={active?.id === b.example.id ? player.playhead : null}
+                onPlay={(score) => play(b.example.id, score)}
+              />
+            ),
+          )}
+        </section>
+      ))}
+
+      <section className="lesson-section summary">
+        <h2>In short</h2>
+        <ul>
+          {lesson.summary.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+      </section>
+
+      {lesson.drills.map((d, i) =>
+        d.kind === "spot" ? (
+          <SpotDrillCard
+            key={i}
+            id={`${lesson.id}-${i}`}
+            spec={d}
+            player={player}
+            play={play}
+            isPlaying={isPlaying}
+          />
+        ) : (
+          <DrillCard
+            key={i}
+            id={`${lesson.id}-${i}`}
+            spec={d}
+            player={player}
+            play={play}
+            isPlaying={isPlaying}
+          />
+        ),
+      )}
+
+      <section className="lesson-section sources">
+        <h2>Sources</h2>
+        <ul>
+          {lesson.sources.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+      </section>
+
+      <nav className="lesson-nav" aria-label="Lessons">
+        {prev ? (
+          <button type="button" onClick={() => onOpen(prev.id)}>
+            ← {prev.id} {prev.title}
+          </button>
+        ) : (
+          <span />
+        )}
+        {next ? (
+          <button type="button" onClick={() => onOpen(next.id)}>
+            {next.id} {next.title} →
+          </button>
+        ) : (
+          <button type="button" onClick={onPractice}>
+            Go to the exercises →
+          </button>
+        )}
+      </nav>
+    </article>
+  );
+}
+
+const EMPTY = exampleScore("empty", [{ notes: "C4" }]);
+
+function MiniScore({
+  score,
+  showIntervals = false,
+  showMotion = false,
+  playhead,
+}: {
+  score: Score;
+  showIntervals?: boolean | undefined;
+  showMotion?: boolean | undefined;
+  playhead: number | null;
+}) {
+  // a bar of two half notes needs more room than a whole note
+  const divided = score.voices.some((v) => v.events.some((e) => e.duration.n * 2 === e.duration.d));
+  const layout = useMemo(
+    () => layoutScore(score, { barWidth: divided ? 130 : 90 }),
+    [score, divided],
+  );
+  return (
+    <div className="mini-score" style={{ maxWidth: `${Math.round(layout.width * 1.35)}px` }}>
+      <ScoreView
+        score={score}
+        layout={layout}
+        selection={null}
+        preview={null}
+        onSelect={noop}
+        onPreview={noop}
+        onCommit={noop}
+        showIntervals={showIntervals}
+        showMotion={showMotion}
+        playhead={playhead}
+        readOnly
+      />
+    </div>
+  );
+}
+
+function ExampleCard({
+  example,
+  playing,
+  playhead,
+  onPlay,
+}: {
+  example: Example;
+  playing: boolean;
+  playhead: number | null;
+  onPlay: (score: Score) => void;
+}) {
+  const score = useMemo(() => scoreOfExample(example), [example]);
+  return (
+    <figure className="example" data-testid={example.id}>
+      <MiniScore
+        score={score}
+        showIntervals={example.showIntervals}
+        showMotion={example.showMotion}
+        playhead={playhead}
+      />
+      <figcaption>
+        <button type="button" className="play" aria-pressed={playing} onClick={() => onPlay(score)}>
+          {playing ? "Stop" : "Play"}
+        </button>{" "}
+        {example.verdict && (
+          <span className={`verdict ${example.verdict}`}>
+            {example.verdict === "good" ? "✓ Good" : "✗ Weak"}
+          </span>
+        )}{" "}
+        {example.caption}
+      </figcaption>
+    </figure>
+  );
+}
+
+function questionScore(q: Question, id: string): Score {
+  if (q.pair) {
+    const [u, l] = [q.pair.upper, q.pair.lower];
+    return exampleScore(id, [
+      { notes: `${pitchName(u[0])} ${pitchName(u[1])}` },
+      { notes: `${pitchName(l[0])} ${pitchName(l[1])}` },
+    ]);
+  }
+  if (q.melodic) {
+    const [a, b] = q.descending ? [q.upper, q.lower] : [q.lower, q.upper];
+    return exampleScore(id, [{ notes: `${pitchName(a)} ${pitchName(b)}` }]);
+  }
+  return exampleScore(id, [{ notes: pitchName(q.upper) }, { notes: pitchName(q.lower) }]);
+}
+
+function DrillCard({
+  id,
+  spec,
+  player,
+  play,
+  isPlaying,
+}: {
+  id: string;
+  spec: DrillSpec;
+  player: Playback;
+  play: (id: string, score: Score) => void;
+  isPlaying: (id: string) => boolean;
+}) {
+  const [seed, setSeed] = useState(() => (Date.now() ^ (id.length * 7919)) >>> 0);
+  const questions = useMemo(() => makeQuestions(spec, seed), [spec, seed]);
+  const [index, setIndex] = useState(0);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const [right, setRight] = useState(0);
+  const done = index >= questions.length;
+  const q = questions[index];
+  const qid = `${id}-q${index}`;
+  const score = useMemo(() => (q ? questionScore(q, qid) : null), [q, qid]);
+  const reveal = spec.sense === "score" || chosen !== null;
+
+  const answer = (o: string) => {
+    if (chosen !== null || !q) return;
+    setChosen(o);
+    if (o === q.answer) setRight((r) => r + 1);
+  };
+  const nextQuestion = () => {
+    setChosen(null);
+    setIndex((i) => i + 1);
+  };
+  const restart = () => {
+    setSeed((s) => (s * 1103515245 + 12345) >>> 0);
+    setIndex(0);
+    setChosen(null);
+    setRight(0);
+  };
+
+  return (
+    <section
+      className="lesson-section drill"
+      data-testid={`drill-${id}`}
+      aria-labelledby={`${id}-title`}
+    >
+      <h2 id={`${id}-title`}>
+        Drill: {spec.title}
+        {spec.sense === "ear" && <span className="badge">by ear</span>}
+      </h2>
+      {done ? (
+        <div className="drill-done" role="status">
+          <p>
+            You answered {right} of {questions.length} correctly.
+          </p>
+          <button type="button" onClick={restart}>
+            Try another set
+          </button>
+        </div>
+      ) : (
+        q &&
+        score && (
+          <>
+            <p className="drill-progress">
+              Question {index + 1} of {questions.length}
+              {q.pair
+                ? " (two voices, two bars)"
+                : q.melodic
+                  ? " (one note after the other)"
+                  : " (both notes together)"}
+            </p>
+            {reveal ? (
+              <MiniScore score={score} playhead={isPlaying(qid) ? player.playhead : null} />
+            ) : (
+              <p className="ear-hint">Listen, then choose. The notes appear after you answer.</p>
+            )}
+            <p>
+              <button
+                type="button"
+                className="play"
+                aria-pressed={isPlaying(qid)}
+                onClick={() => play(qid, score)}
+              >
+                {isPlaying(qid) ? "Stop" : "Play"}
+              </button>
+            </p>
+            <div className="options" role="group" aria-label="Answers">
+              {q.options.map((o) => (
+                <button
+                  key={o}
+                  type="button"
+                  className={
+                    chosen === null ? "" : o === q.answer ? "correct" : o === chosen ? "wrong" : ""
+                  }
+                  aria-pressed={chosen === o}
+                  disabled={chosen !== null}
+                  onClick={() => answer(o)}
+                >
+                  {o}
+                </button>
+              ))}
+            </div>
+            {chosen !== null && (
+              <div className="drill-feedback" role="status">
+                <p>
+                  {chosen === q.answer ? "Correct. " : `Not quite: it is ${article(q.answer)}. `}
+                  {q.explanation}
+                </p>
+                <button type="button" onClick={nextQuestion}>
+                  {index + 1 < questions.length ? "Next question" : "See your result"}
+                </button>
+              </div>
+            )}
+          </>
+        )
+      )}
+    </section>
+  );
+}
+
+const article = (s: string): string => {
+  const lower = s.toLowerCase();
+  if (lower.endsWith(" motion")) return lower;
+  return `${/^[aeiou]/.test(lower) ? "an" : "a"} ${lower}`;
+};
+
+function SpotDrillCard({
+  id,
+  spec,
+  player,
+  play,
+  isPlaying,
+}: {
+  id: string;
+  spec: DrillSpec;
+  player: Playback;
+  play: (id: string, score: Score) => void;
+  isPlaying: (id: string) => boolean;
+}) {
+  const [seed, setSeed] = useState(() => (Date.now() ^ (id.length * 7919)) >>> 0);
+  const questions = useMemo(() => makeSpotQuestions(spec, seed), [spec, seed]);
+  const [index, setIndex] = useState(0);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const [right, setRight] = useState(0);
+  const q = questions[index];
+  const qid = `${id}-q${index}`;
+  const score = useMemo(() => (q ? exampleScore(qid, [{ notes: q.line.notes }]) : null), [q, qid]);
+
+  const answer = (o: string) => {
+    if (chosen !== null || !q) return;
+    setChosen(o);
+    if (o === q.answer) setRight((r) => r + 1);
+  };
+  const restart = () => {
+    setSeed((s) => (s * 1103515245 + 12345) >>> 0);
+    setIndex(0);
+    setChosen(null);
+    setRight(0);
+  };
+
+  return (
+    <section
+      className="lesson-section drill"
+      data-testid={`drill-${id}`}
+      aria-labelledby={`${id}-title`}
+    >
+      <h2 id={`${id}-title`}>Drill: {spec.title}</h2>
+      {!q || !score ? (
+        <div className="drill-done" role="status">
+          <p>
+            You found {right} of {questions.length}.
+          </p>
+          <button type="button" onClick={restart}>
+            Try again
+          </button>
+        </div>
+      ) : (
+        <>
+          <p className="drill-progress">
+            Line {index + 1} of {questions.length}. Where is the weak spot?
+          </p>
+          <MiniScore score={score} playhead={isPlaying(qid) ? player.playhead : null} />
+          <p>
+            <button
+              type="button"
+              className="play"
+              aria-pressed={isPlaying(qid)}
+              onClick={() => play(qid, score)}
+            >
+              {isPlaying(qid) ? "Stop" : "Play"}
+            </button>
+          </p>
+          <div className="options" role="group" aria-label="Answers">
+            {q.options.map((o) => (
+              <button
+                key={o}
+                type="button"
+                className={
+                  chosen === null ? "" : o === q.answer ? "correct" : o === chosen ? "wrong" : ""
+                }
+                aria-pressed={chosen === o}
+                disabled={chosen !== null}
+                onClick={() => answer(o)}
+              >
+                {o}
+              </button>
+            ))}
+          </div>
+          {chosen !== null && (
+            <div className="drill-feedback" role="status">
+              <p>
+                {chosen === q.answer ? "Correct. " : `Not quite: look at ${q.answer}. `}
+                {q.explanation}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setChosen(null);
+                  setIndex((i) => i + 1);
+                }}
+              >
+                {index + 1 < questions.length ? "Next line" : "See your result"}
+              </button>
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
+}

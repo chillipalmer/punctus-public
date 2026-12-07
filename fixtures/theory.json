@@ -1,0 +1,40 @@
+{
+  "version": "0.1.0",
+  "notes": "Hand-written theory fixtures (testing-strategy.md §3.1). Expected values were written by hand from music theory, then checked against tools/fs_reference.py. Interval quality: P M m A d. Class is the strict two-voice class: perfect, imperfect or dissonant (the fourth is dissonant).",
+  "pitches": [
+    {"pitch": "C4", "midi": 60, "dia": 28},
+    {"pitch": "A4", "midi": 69, "dia": 33},
+    {"pitch": "B#3", "midi": 60, "dia": 27, "why": "enharmonic with C4 but a different staff position"},
+    {"pitch": "Cb4", "midi": 59, "dia": 28, "why": "enharmonic with B3"},
+    {"pitch": "E#4", "midi": 65, "dia": 30},
+    {"pitch": "Bb2", "midi": 46, "dia": 20},
+    {"pitch": "F##4", "midi": 67, "dia": 31}
+  ],
+  "intervals": [
+    {"a": "C4", "b": "C4", "name": "P1", "size": 1, "semis": 0, "simple": 1, "class": "perfect"},
+    {"a": "C4", "b": "C#4", "name": "A1", "size": 1, "semis": 1, "simple": 1, "class": "dissonant"},
+    {"a": "E4", "b": "F4", "name": "m2", "size": 2, "semis": 1, "simple": 2, "class": "dissonant"},
+    {"a": "E#4", "b": "F4", "name": "d2", "size": 2, "semis": 0, "simple": 2, "class": "dissonant", "why": "sounds as a unison but is spelled as a second"},
+    {"a": "C4", "b": "E4", "name": "M3", "size": 3, "semis": 4, "simple": 3, "class": "imperfect"},
+    {"a": "C4", "b": "Fb4", "name": "d4", "size": 4, "semis": 4, "simple": 4, "class": "dissonant", "why": "enharmonic with M3"},
+    {"a": "F3", "b": "Bb3", "name": "P4", "size": 4, "semis": 5, "simple": 4, "class": "dissonant", "why": "the fourth is dissonant in two voices"},
+    {"a": "F4", "b": "B4", "name": "A4", "size": 4, "semis": 6, "simple": 4, "class": "dissonant"},
+    {"a": "B3", "b": "F4", "name": "d5", "size": 5, "semis": 6, "simple": 5, "class": "dissonant"},
+    {"a": "C4", "b": "G4", "name": "P5", "size": 5, "semis": 7, "simple": 5, "class": "perfect"},
+    {"a": "C4", "b": "G#4", "name": "A5", "size": 5, "semis": 8, "simple": 5, "class": "dissonant", "why": "enharmonic with m6"},
+    {"a": "C4", "b": "Ab4", "name": "m6", "size": 6, "semis": 8, "simple": 6, "class": "imperfect"},
+    {"a": "E4", "b": "C5", "name": "m6", "size": 6, "semis": 8, "simple": 6, "class": "imperfect"},
+    {"a": "D4", "b": "C#5", "name": "M7", "size": 7, "semis": 11, "simple": 7, "class": "dissonant"},
+    {"a": "C4", "b": "C5", "name": "P8", "size": 8, "semis": 12, "simple": 8, "class": "perfect"},
+    {"a": "B2", "b": "D4", "name": "m10", "size": 10, "semis": 15, "simple": 3, "class": "imperfect"},
+    {"a": "C3", "b": "G4", "name": "P12", "size": 12, "semis": 19, "simple": 5, "class": "perfect"},
+    {"a": "C3", "b": "C5", "name": "P15", "size": 15, "semis": 24, "simple": 8, "class": "perfect"},
+    {"a": "G4", "b": "C4", "name": "P5", "size": 5, "semis": 7, "simple": 5, "class": "perfect", "why": "order of arguments does not matter"}
+  ],
+  "directions": [
+    {"a": "C4", "b": "D4", "direction": 1},
+    {"a": "D4", "b": "C4", "direction": -1},
+    {"a": "B#3", "b": "C4", "direction": 1, "why": "same sounding pitch, but written as a step up"},
+    {"a": "C4", "b": "C4", "direction": 0}
+  ]
+}

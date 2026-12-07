@@ -1,0 +1,36 @@
+# Learn section
+
+Status: milestones L1–L4 (2026-12-07), and Unit 5 Second species (stage 3). Stage 2 of the post-MVP roadmap. Brief §4 (Learn) and §5 (Course A).
+
+## What is built
+
+* **Navigation.** A Practice / Learn switch above the workspace. `#learn` opens the list of units and `#learn/1.2` opens a lesson, so lessons can be linked and the back button works. The workspace stays mounted while you read, so an exercise in progress keeps its place. A class link (`#class=`) still opens Practice.
+* **Lessons** are data in `src/learn/content.ts`: sections of short paragraphs, musical examples, a summary ("In short"), one or more drills and the sources.
+* **Examples** are ordinary scores (`src/learn/examples.ts`), engraved and played by the same code as the workspace. Two-voice examples show the interval numbers between the staves.
+* **Drills** (`src/learn/drills.ts`): count the interval, name it, or sort it into perfect, imperfect or dissonant. Each drill is either by eye (the notes are shown) or by ear (the notes appear after answering). Questions are seeded, and every answer is recomputed by the theory layer.
+
+## How correctness is kept
+
+* Every example states what it shows (interval names or consonance classes). `src/learn/learn.test.ts` checks each statement against `music/intervals`, the same code the checker uses. An example can't teach something the checker contradicts.
+* Line examples in Units 2 and 3 list every rule they break (none for a good line). The test judges each line with the app's own engine: as a counterpoint melody using only the melodic rules (`src/learn/lines.ts`), or as a cantus using the CF rules. So a "good" example is one the checker passes, and a "weak" one breaks exactly the rules the caption names.
+* "Find the weak spot" drills use curated lines where the rules find exactly one place. The explanation shown is the app's own feedback text for that rule.
+* Every drill question's answer is recomputed from its two notes, and the tests run each drill on several seeds.
+* Text is original. It paraphrases the sources and cites pages where a source is used. Rudiments that no source in the project states specifically are marked "General music theory".
+
+## Review
+
+Each lesson is `draft` until the maintainer has reviewed it (roadmap decision 2). Draft lessons show "Draft lesson: not yet reviewed" to the learner. To mark a lesson reviewed, set its `status` to `"reviewed"`.
+
+## Plan for the rest of stage 2
+
+* **L1 (this milestone):** the Learn page, and Unit 1 Intervals (lessons 1.1–1.4 with drills).
+* **L2 (done):** Unit 2 Melody (2.1–2.4) and Unit 3 The cantus firmus (3.1–3.2), with good and weak lines and "find the weak spot" drills.
+* **L3 (done):** Unit 4 First species (4.1 Note against note, 4.2 Four kinds of motion, 4.3 Parallel and hidden fifths and octaves, 4.4 The cadence), with motion drills by eye and by ear. Every example's findings are checked against the engine in learn.test.ts.
+* **L4 (done):** recommendations. The progress history counts errors by rule; `src/learn/recommend.ts` maps each rule to the lesson that teaches it (rules no lesson teaches yet are listed as untaught, and a test keeps every rule in one list or the other). The Learn page shows "Suggested for you": up to three lessons for the learner's most frequent errors (Brief §20).
+
+## Stage 3: Unit 5 Second species
+
+* **5.1 Two notes against one**, **5.2 Dissonance on the weak beat**, **5.3 Fifths and octaves in second species** (`src/learn/unit5.ts`), drafts for review like the others.
+* Examples can now divide a bar: a voice written with bar lines (`r D5 | A4 B4 | … | D5`) holds one whole note or two half notes per bar, with `r` for the opening half rest. The divided voice is the counterpoint.
+* Two-voice 2:1 examples (`duo.species: 2`) are judged by the second-species checker, and learn.test.ts checks that each raises exactly the findings listed, as in Unit 4. All examples are original.
+* Suggestions now cover second species: the CP2 rules each lesson teaches point to it; the three CP2 rules no lesson teaches yet (same interval on many downbeats, leap across the bar line, afterbeat fifths) are listed as untaught.

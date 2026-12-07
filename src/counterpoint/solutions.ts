@@ -1,0 +1,178 @@
+/**
+ * "Show other solutions" (Brief §16, §33; mvp-plan M6): several distinct valid counterpoints for
+ * the same cantus, ranked by what the textbooks ask of a good counterpoint (rulebook §4.1). The
+ * ranking never decides what is correct, only the order in which valid answers are shown.
+ */
+import { interval, melodic, motion, perfectClass } from "../music/intervals";
+import { midi, pitchName, type Pitch } from "../music/pitch";
+import type { Score } from "../model/types";
+import { analyse } from "./analysis";
+import { resolveProfile, type ResolvedProfile } from "./profiles";
+import { counterpointIndex, counterpointLine, lineBars, solve, withLine } from "./solver";
+
+export interface RankedSolution {
+  line: Pitch[];
+  /** Preference score, higher first. */
+  preference: number;
+  /** Warnings and suggestions it still raises (0 for a fully clean answer). */
+  remarks: number;
+}
+
+/**
+ * What the textbooks ask of a good first-species counterpoint, in the order of how many of them
+ * say it and how firmly (docs/counterpoint-rulebook.md §4.1). Each measure is 0 to 1, higher is
+ * better. The ingredients are stated by the sources [S]; the order and the weights are Punctus's
+ * reading of them [I] until a teacher has ranked a sample blind (Q14).
+ */
+export interface Qualities {
+  /** No warnings or suggestions left: each is already a rule with its own sources. */
+  clean: number;
+  /** Thirds and sixths rather than perfect consonances inside the exercise. */
+  imperfect: number;
+  /** Contrary motion between the voices. */
+  contrary: number;
+  /** Few repeated notes. */
+  noRepeats: number;
+  /** One highest note, reached once. */
+  climax: number;
+  /** Stepwise motion in the counterpoint. */
+  stepwise: number;
+  /** No one pitch used so often that it dominates. */
+  noDominant: number;
+}
+
+/** Weights in priority order; each step down halves, so an earlier quality usually wins. */
+export const WEIGHTS: Readonly<Record<keyof Qualities, number>> = {
+  clean: 64,
+  imperfect: 32,
+  contrary: 16,
+  noRepeats: 8,
+  climax: 4,
+  stepwise: 2,
+  noDominant: 1,
+};
+
+export function qualities(
+  score: Score,
+  line: readonly Pitch[],
+  profile?: ResolvedProfile,
+): Qualities & { remarks: number } {
+  const ci = counterpointIndex(score);
+  const cantus = score.voices[1 - ci];
+  const cf = cantus?.events.map((e) => (e.kind === "note" ? e.pitch : null)) ?? [];
+  const n = line.length;
+  const bars = cf.length;
+  const barOf = lineBars(score);
+  const above = ci === 0;
+  // vertical measures read the downbeats: the first note of each bar (every note in first
+  // species; in second species the weak-beat notes are judged by the rules, not ranked) [I]
+  const down: (Pitch | null)[] = new Array<Pitch | null>(bars).fill(null);
+  for (let i = n - 1; i >= 0; i--) down[barOf[i] as number] = line[i] as Pitch;
+  let imperfect = 0;
+  let contrary = 0;
+  let steps = 0;
+  let repeats = 0;
+  for (let b = 0; b < bars; b++) {
+    const c = cf[b];
+    const p = down[b];
+    if (!c || !p) continue;
+    const iv = above ? interval(c, p) : interval(p, c);
+    if (b > 0 && b < bars - 1 && perfectClass(iv) === null) imperfect++;
+    const c2 = cf[b + 1];
+    const p2 = down[b + 1];
+    if (c2 && p2 && motion(c, p, c2, p2) === "contrary") contrary++;
+  }
+  for (let i = 0; i + 1 < n; i++) {
+    const p = line[i] as Pitch;
+    const p2 = line[i + 1] as Pitch;
+    if (melodic(p, p2).size === 2) steps++;
+    if (pitchName(p) === pitchName(p2)) repeats++;
+  }
+  const counts = new Map<string, number>();
+  for (const p of line) counts.set(pitchName(p), (counts.get(pitchName(p)) ?? 0) + 1);
+  const high = Math.max(...line.map(midi));
+  const atTop = line.filter((p) => midi(p) === high).length;
+  const remarks = analyse(withLine(score, line), profile ? { profile } : {}).findings.filter(
+    (f) => f.severity === "warning" || f.severity === "suggestion",
+  ).length;
+  const moves = Math.max(1, n - 1);
+  const barMoves = Math.max(1, bars - 1);
+  const inner = Math.max(1, bars - 2);
+  return {
+    remarks,
+    clean: 1 / (1 + remarks),
+    imperfect: imperfect / inner,
+    contrary: contrary / barMoves,
+    stepwise: steps / moves,
+    climax: atTop === 1 ? 1 : 0,
+    noRepeats: 1 - repeats / moves,
+    // the most-used pitch's share of the line, against an even spread
+    noDominant: 1 - Math.max(...counts.values()) / n,
+  };
+}
+
+/** The preference score: the weighted sum of the qualities. */
+const weigh = (q: Qualities): number =>
+  (Object.keys(WEIGHTS) as (keyof Qualities)[]).reduce((t, k) => t + WEIGHTS[k] * q[k], 0);
+
+export function preference(
+  score: Score,
+  line: readonly Pitch[],
+  profile?: ResolvedProfile,
+): number {
+  return weigh(qualities(score, line, profile));
+}
+
+/** Bars where two lines differ by note name: a line moved by an octave counts as the same. */
+const name = (p: Pitch) => `${p.step}${p.alter}`;
+const differ = (a: readonly Pitch[], b: readonly (Pitch | null)[]) =>
+  a.filter((p, i) => !b[i] || name(p) !== name(b[i] as Pitch)).length;
+
+/**
+ * Up to `count` valid counterpoints that differ from each other, and from the student's own
+ * line, in at least `minDifference` bars. Clean answers come first; valid ones with remarks fill
+ * in when there are too few.
+ */
+export function otherSolutions(
+  score: Score,
+  options: {
+    count?: number;
+    minDifference?: number;
+    tries?: number;
+    profile?: ResolvedProfile;
+  } = {},
+): RankedSolution[] {
+  if (counterpointIndex(score) < 0) return [];
+  const profile = options.profile ?? resolveProfile(score.profile);
+  const count = options.count ?? 5;
+  const minDiff = options.minDifference ?? 3;
+  const own = counterpointLine(score);
+  const blank = withLine(
+    score,
+    own.map(() => null),
+  );
+  const pool = new Map<string, Pitch[]>();
+  const tries = options.tries ?? 24;
+  for (const avoid of [["error", "warning", "suggestion"], ["error"]] as const) {
+    for (let seed = 1; seed <= tries; seed++) {
+      const r = solve({ score: blank, seed, avoid: [...avoid], maxNodes: 4_000, profile });
+      if (r.outcome !== "solved") continue;
+      for (const s of r.solutions) pool.set(s.map(pitchName).join(" "), s);
+    }
+    if (pool.size >= count * 3) break;
+  }
+  const ranked = [...pool.entries()]
+    .map(([key, line]) => {
+      const q = qualities(score, line, profile);
+      return { key, line, remarks: q.remarks, preference: weigh(q) };
+    })
+    .sort((a, b) => b.preference - a.preference || a.key.localeCompare(b.key));
+  const picked: RankedSolution[] = [];
+  for (const r of ranked) {
+    if (picked.length >= count) break;
+    if (differ(r.line, own) < minDiff) continue;
+    if (picked.some((p) => differ(r.line, p.line) < minDiff)) continue;
+    picked.push({ line: r.line, preference: r.preference, remarks: r.remarks });
+  }
+  return picked;
+}

@@ -1,0 +1,423 @@
+import { scrollBehavior } from "./motion";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
+import {
+  barOf,
+  barWidthOf,
+  barX,
+  eventAt,
+  eventBox,
+  eventX,
+  hitTest,
+  noteX,
+  pitchForY,
+  yForPitch,
+  type Layout,
+} from "../engraving/layout";
+import { drawScore, loadVexFlow, type NoteheadPosition } from "../engraving/vexflow";
+import type { Finding, Severity } from "../counterpoint/types";
+import { noteMarks } from "../feedback/feedback";
+import type { NoteRef, Score } from "../model/types";
+import { interval, motion } from "../music/intervals";
+import { pitch as makePitch, type Pitch } from "../music/pitch";
+import { keySignature } from "../music/scales";
+
+interface Props {
+  score: Score;
+  layout: Layout;
+  selection: NoteRef | null;
+  preview: { ref: NoteRef; pitch: Pitch } | null;
+  onSelect: (ref: NoteRef) => void;
+  onPreview: (p: { ref: NoteRef; pitch: Pitch } | null) => void;
+  onCommit: (ref: NoteRef, pitch: Pitch) => void;
+  /** Findings to mark on the score (already filtered by mode), their lane rows, and the one in focus. */
+  findings?: readonly Finding[];
+  rows?: ReadonlyMap<string, number>;
+  /** Numbers shown in the markers, matching the feedback list. */
+  numbers?: ReadonlyMap<string, number>;
+  focused?: string | null;
+  onFocusFinding?: (id: string) => void;
+  showIntervals?: boolean;
+  showMotion?: boolean;
+  /** Bars from the start (fractional) while playing. */
+  playhead?: number | null;
+  /** Shows the score without accepting edits (version B in a comparison). */
+  readOnly?: boolean;
+}
+
+/** Height of one marker row, in staff spaces. */
+export const MARKER_ROW = 2.4;
+
+const MOTION_ABBR: Record<string, string> = {
+  contrary: "con",
+  similar: "sim",
+  parallel: "par",
+  oblique: "obl",
+  static: "—",
+};
+
+interface Drag {
+  ref: NoteRef;
+  pointerId: number;
+  startY: number;
+  /** The note's pitch when the drag began; null for an empty bar. */
+  original: Pitch | null;
+  current: Pitch | null;
+}
+
+/** The engraved score (VexFlow) with Punctus's own overlay layer on top for slots, selection and pointer input. */
+export function ScoreView({
+  score,
+  layout,
+  selection,
+  preview,
+  onSelect,
+  onPreview,
+  onCommit,
+  findings = [],
+  rows = new Map(),
+  numbers = new Map(),
+  focused = null,
+  onFocusFinding,
+  showIntervals = false,
+  showMotion = false,
+  playhead = null,
+  readOnly = false,
+}: Props) {
+  const host = useRef<HTMLDivElement>(null);
+  const overlay = useRef<SVGSVGElement>(null);
+  const drag = useRef<Drag | null>(null);
+  const [heads, setHeads] = useState<Map<string, NoteheadPosition>>(new Map());
+  const [ready, setReady] = useState(false);
+
+  useLayoutEffect(() => {
+    let cancelled = false;
+    void loadVexFlow().then((vf) => {
+      if (cancelled || !host.current) return;
+      const d = drawScore(vf, host.current, score, layout);
+      setHeads(d.noteheads);
+      setReady(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [score, layout]);
+
+  // keep the selected bar in view when the score is wider than the screen
+  useEffect(() => {
+    const scroller = host.current?.parentElement?.parentElement;
+    if (!scroller || !selection) return;
+    const voice = score.voices.find((v) => v.id === selection.voiceId);
+    const ev = voice?.events.find((e) => e.id === selection.eventId);
+    if (!ev || scroller.scrollWidth <= scroller.clientWidth) return;
+    const scale = scroller.scrollWidth / layout.width;
+    const x = eventX(layout, ev) * scale;
+    if (x < scroller.scrollLeft + 40 || x > scroller.scrollLeft + scroller.clientWidth - 40) {
+      scroller.scrollTo({ left: x - scroller.clientWidth / 2, behavior: scrollBehavior() });
+    }
+  }, [selection, score, layout]);
+
+  const toLayout = (e: ReactPointerEvent): { x: number; y: number } | null => {
+    const svg = overlay.current;
+    const m = svg?.getScreenCTM();
+    if (!svg || !m) return null;
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    return { x: p.x, y: p.y };
+  };
+
+  const signature = keySignature(score.frame);
+  const spell = (p: Pitch, original: Pitch | null): Pitch =>
+    original && original.step === p.step
+      ? original
+      : makePitch(p.step, signature[p.step], p.octave);
+
+  const onPointerDown = (e: ReactPointerEvent<SVGSVGElement>) => {
+    if (readOnly) return;
+    const pt = toLayout(e);
+    const hit = pt && hitTest(layout, pt.x, pt.y);
+    if (!pt || !hit) return;
+    const voice = score.voices.find((v) => v.id === hit.voiceId);
+    const event = voice ? eventAt(voice.events, hit.time) : undefined;
+    if (!voice || !event) return;
+    const ref = { voiceId: voice.id, eventId: event.id };
+    onSelect(ref);
+    if (!voice.editable || event.locked) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    e.preventDefault();
+    const original = event.kind === "note" ? event.pitch : null;
+    // an empty bar is filled where it is touched; a note moves only once it is dragged
+    const current = original ? null : spell(hit.pitch, null);
+    drag.current = { ref, pointerId: e.pointerId, startY: pt.y, original, current };
+    if (current) onPreview({ ref, pitch: current });
+  };
+
+  const onPointerMove = (e: ReactPointerEvent<SVGSVGElement>) => {
+    const d = drag.current;
+    const pt = toLayout(e);
+    if (!d || d.pointerId !== e.pointerId || !pt) return;
+    if (d.original && !d.current && Math.abs(pt.y - d.startY) < layout.space / 2) return;
+    const vi = score.voices.findIndex((v) => v.id === d.ref.voiceId);
+    const staff = layout.staves[vi];
+    if (!staff) return;
+    const p = spell(pitchForY(staff, layout.space, pt.y), d.original);
+    if (!d.current || p.step !== d.current.step || p.octave !== d.current.octave) {
+      d.current = p;
+      onPreview({ ref: d.ref, pitch: p });
+    }
+  };
+
+  const finish = (e: ReactPointerEvent<SVGSVGElement>, commit: boolean) => {
+    const d = drag.current;
+    if (!d || d.pointerId !== e.pointerId) return;
+    drag.current = null;
+    onPreview(null);
+    if (commit && d.current) onCommit(d.ref, d.current);
+  };
+
+  // overlay geometry
+  const slots: { key: string; x: number; y: number; w: number; h: number }[] = [];
+  score.voices.forEach((v, vi) => {
+    const g = layout.staves[vi];
+    if (!g || !v.editable) return;
+    v.events.forEach((ev) => {
+      if (ev.kind !== "slot") return;
+      slots.push({
+        key: ev.id,
+        x: eventX(layout, ev) - layout.space * 1.2,
+        y: g.topLineY + layout.space * 0.5,
+        w: layout.space * 2.4,
+        h: layout.space * 3,
+      });
+    });
+  });
+  let sel: { x: number; y: number; w: number; h: number } | null = null;
+  if (selection) {
+    const vi = score.voices.findIndex((v) => v.id === selection.voiceId);
+    const ev = score.voices[vi]?.events.find((e) => e.id === selection.eventId);
+    const g = layout.staves[vi];
+    if (g && ev) {
+      const box = eventBox(layout, ev);
+      sel = {
+        x: box.x + 2,
+        y: g.topLineY - layout.space * 2.5,
+        w: box.w - 4,
+        h: layout.space * 9,
+      };
+    }
+  }
+  // where the layout expects each notehead: an end-to-end test checks VexFlow put them there
+  const anchors = score.voices.flatMap((v, vi) => {
+    const g = layout.staves[vi];
+    return g
+      ? v.events.flatMap((ev) =>
+          ev.kind === "note"
+            ? [{ key: ev.id, x: eventX(layout, ev), y: yForPitch(g, layout.space, ev.pitch) }]
+            : [],
+        )
+      : [];
+  });
+  let ghost: { x: number; y: number } | null = null;
+  if (preview) {
+    const vi = score.voices.findIndex((v) => v.id === preview.ref.voiceId);
+    const ev = score.voices[vi]?.events.find((e) => e.id === preview.ref.eventId);
+    const g = layout.staves[vi];
+    if (g && ev)
+      ghost = {
+        x: heads.get(preview.ref.eventId)?.x ?? eventX(layout, ev),
+        y: yForPitch(g, layout.space, preview.pitch),
+      };
+  }
+
+  // feedback geometry
+  const sp = layout.space;
+  const barSpan = (b0: number, b1: number) => {
+    const x0 = b0 === 1 ? noteX(layout, 0) - layout.barWidth / 2 : barX(layout, b0 - 1);
+    const x1 = barX(layout, b1 - 1) + barWidthOf(layout, b1 - 1);
+    return { x0, x1 };
+  };
+  const notePos = new Map(anchors.map((a) => [a.key, a]));
+  const rings = [...noteMarks(findings)].flatMap(([id, sev]) => {
+    const a = notePos.get(id);
+    return a ? [{ id, sev, x: a.x, y: a.y }] : [];
+  });
+  const focus = findings.find((f) => f.id === focused) ?? null;
+  const bands = focus
+    ? focus.span.voices.flatMap((vid) => {
+        const g = layout.staves.find((st) => st.voiceId === vid);
+        if (!g) return [];
+        const { x0, x1 } = barSpan(focus.bars[0], focus.bars[1]);
+        return [{ key: vid, x: x0 + 2, y: g.topLineY - sp * 2, w: x1 - x0 - 4, h: sp * 8 }];
+      })
+    : [];
+  const cantus = score.voices.find((v) => v.role === "cantus");
+  const cpt = score.voices.find((v) => v.role === "counterpoint");
+  const midY = layout.splits[0] ?? layout.footerY;
+  const figures: { key: string; x: number; y: number; text: string }[] = [];
+  if (cantus && cpt && (showIntervals || showMotion)) {
+    // the cantus note sounding with each counterpoint note (one whole note per bar)
+    const against = (e: (typeof cpt.events)[number]) => eventAt(cantus.events, barOf(e) + 1e-6);
+    cpt.events.forEach((e, k) => {
+      const c = against(e);
+      if (e.kind !== "note" || c?.kind !== "note") return;
+      if (showIntervals)
+        figures.push({
+          key: `i${e.id}`,
+          x: eventX(layout, e),
+          y: midY,
+          text: String(interval(e.pitch, c.pitch).size),
+        });
+      // motion is judged where the cantus moves: across the bar line
+      const e2 = cpt.events[k + 1];
+      const c2 = e2 ? against(e2) : undefined;
+      if (showMotion && e2?.kind === "note" && c2?.kind === "note" && c2 !== c)
+        figures.push({
+          key: `m${e.id}`,
+          x: barX(layout, barOf(e2)),
+          y: midY + (showIntervals ? sp * 1.6 : 0),
+          text: MOTION_ABBR[motion(c.pitch, e.pitch, c2.pitch, e2.pitch)] ?? "",
+        });
+    });
+  }
+  const markers = findings.map((f) => {
+    const { x0, x1 } = barSpan(f.bars[0], f.bars[1]);
+    const row = rows.get(f.id) ?? 0;
+    const y = layout.footerY + sp * (MARKER_ROW * row + MARKER_ROW / 2 + 0.3);
+    const cx = f.bars[0] === f.bars[1] ? (x0 + x1) / 2 - sp * 0.6 : x0 + sp * 1.2;
+    return { f, x0: x0 + 4, x1: x1 - 4, y, cx, n: numbers.get(f.id) ?? 0 };
+  });
+  const shape = (sev: Severity, x: number, y: number, r: number) => {
+    if (sev === "error") return <rect x={x - r} y={y - r} width={2 * r} height={2 * r} />;
+    if (sev === "warning")
+      return (
+        <polygon
+          points={`${x},${y - r * 1.2} ${x + r * 1.15},${y + r * 0.85} ${x - r * 1.15},${y + r * 0.85}`}
+        />
+      );
+    return <circle cx={x} cy={y} r={r} />;
+  };
+
+  return (
+    <div
+      className="score-canvas"
+      style={{ ["--score-w" as string]: `${layout.width}` }}
+      data-ready={ready ? "true" : "false"}
+    >
+      <svg
+        className="score-underlay"
+        viewBox={`0 0 ${layout.width} ${layout.height}`}
+        aria-hidden="true"
+      >
+        {sel && (
+          <rect className="selection" x={sel.x} y={sel.y} width={sel.w} height={sel.h} rx={6} />
+        )}
+        {focus &&
+          bands.map((b) => (
+            <rect
+              key={b.key}
+              className={`focus-band sev-${focus.severity}`}
+              x={b.x}
+              y={b.y}
+              width={b.w}
+              height={b.h}
+              rx={6}
+            />
+          ))}
+      </svg>
+      <div ref={host} className="score-engraving" />
+      <svg
+        ref={overlay}
+        className="score-overlay"
+        viewBox={`0 0 ${layout.width} ${layout.height}`}
+        aria-hidden="true"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={(e) => finish(e, true)}
+        onPointerCancel={(e) => finish(e, false)}
+        data-testid="score-overlay"
+      >
+        {slots.map((s) => (
+          <rect
+            key={s.key}
+            className="slot"
+            data-slot={s.key}
+            x={s.x}
+            y={s.y}
+            width={s.w}
+            height={s.h}
+            rx={4}
+          />
+        ))}
+        {rings.map((r) => (
+          <circle
+            key={`ring-${r.id}`}
+            className={`ring sev-${r.sev}`}
+            data-ring={r.id}
+            data-severity={r.sev}
+            cx={r.x}
+            cy={r.y}
+            r={sp * 1.15}
+          />
+        ))}
+        {figures.map((t) => (
+          <text key={t.key} className="figure" x={t.x} y={t.y} dy="0.35em" textAnchor="middle">
+            {t.text}
+          </text>
+        ))}
+        {markers.map(({ f, x0, x1, y, cx, n }) => (
+          <g
+            key={f.id}
+            className={`marker sev-${f.severity}${f.id === focused ? " focused" : ""}`}
+            data-marker={f.id}
+            onPointerDown={(e) => {
+              e.stopPropagation();
+              onFocusFinding?.(f.id);
+            }}
+          >
+            <rect
+              className="marker-hit"
+              x={x0}
+              y={y - sp}
+              width={Math.max(x1 - x0, sp * 2.4)}
+              height={sp * 2}
+            />
+            {f.bars[0] !== f.bars[1] && (
+              <line x1={Math.min(cx + sp * 2.4, x1)} x2={x1} y1={y} y2={y} />
+            )}
+            <g className="marker-shape">{shape(f.severity, cx, y, sp * 0.7)}</g>
+            <text x={cx + sp * 1.1} y={y} dy="0.35em">
+              {n}
+            </text>
+          </g>
+        ))}
+        {anchors.map((a) => (
+          <circle key={a.key} className="anchor" data-anchor={a.key} cx={a.x} cy={a.y} r={1} />
+        ))}
+        {playhead !== null && layout.staves.length > 0 && (
+          <line
+            className="playhead"
+            data-testid="playhead"
+            data-bar={Math.floor(playhead) + 1}
+            x1={layout.left + layout.header + playhead * layout.barWidth}
+            x2={layout.left + layout.header + playhead * layout.barWidth}
+            y1={(layout.staves[0]?.topLineY ?? 0) - sp * 2}
+            y2={(layout.staves[layout.staves.length - 1]?.topLineY ?? 0) + sp * 6}
+          />
+        )}
+        {ghost && (
+          <ellipse
+            className="ghost"
+            cx={ghost.x}
+            cy={ghost.y}
+            rx={layout.space * 0.9}
+            ry={layout.space * 0.55}
+          />
+        )}
+      </svg>
+    </div>
+  );
+}

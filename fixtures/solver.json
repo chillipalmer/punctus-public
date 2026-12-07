@@ -1,0 +1,97 @@
+{
+ "notes": "Solver fixtures (testing-strategy.md \u00a73.4). Counts are regression values from the TypeScript solver (2026-12-06), checked against the reference checker's search; they change only when a rule changes, and the change is explained in the changelog. 'clean' means no error, warning or suggestion (notes are allowed); 'valid' means no error.",
+ "cases": [
+  {
+   "id": "S1",
+   "description": "CF1, counterpoint above",
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cfPosition": "lower",
+   "range": [
+    "C4",
+    "G5"
+   ],
+   "expect": {
+    "outcome": "solved",
+    "clean": 248,
+    "valid": 6841
+   }
+  },
+  {
+   "id": "S2",
+   "description": "CF1, counterpoint below",
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cfPosition": "upper",
+   "range": [
+    "G2",
+    "D4"
+   ],
+   "expect": {
+    "outcome": "solved",
+    "clean": 117,
+    "valid": 10203
+   }
+  },
+  {
+   "id": "S3",
+   "description": "The G-mode trap cantus (exercise-generation.md \u00a71.3), counterpoint above",
+   "final": "G",
+   "cf": "G5 A5 B5 A5 G5 D5 F5 E5 F5 A5 G5",
+   "cfPosition": "lower",
+   "range": [
+    "C5",
+    "C7"
+   ],
+   "expect": {
+    "outcome": "unsolvable"
+   }
+  },
+  {
+   "id": "S4",
+   "description": "The trap cantus, counterpoint below",
+   "final": "G",
+   "cf": "G5 A5 B5 A5 G5 D5 F5 E5 F5 A5 G5",
+   "cfPosition": "upper",
+   "range": [
+    "C4",
+    "G5"
+   ],
+   "expect": {
+    "outcome": "unsolvable"
+   }
+  },
+  {
+   "id": "S5",
+   "description": "CF1 above with bar 5 locked to a dissonance (G4 against F4, a second)",
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cfPosition": "lower",
+   "range": [
+    "C4",
+    "G5"
+   ],
+   "locked": {
+    "5": "G4"
+   },
+   "expect": {
+    "outcome": "unsolvable"
+   }
+  },
+  {
+   "id": "S6",
+   "description": "Fux's D cantus above with a budget of one node",
+   "final": "D",
+   "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+   "cfPosition": "lower",
+   "range": [
+    "C4",
+    "G5"
+   ],
+   "maxNodes": 1,
+   "expect": {
+    "outcome": "unknown"
+   }
+  }
+ ]
+}

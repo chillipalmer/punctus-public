@@ -1,0 +1,120 @@
+/**
+ * The canonical score model (docs/musical-data-model.md §2). Plain JSON-serialisable data (D9).
+ * Derived values (MIDI, bars, sounding notes, slices) are never stored here.
+ */
+import type { Pitch, Step } from "../music/pitch";
+import type { Rational } from "../music/rational";
+
+export const SCHEMA_VERSION = 1;
+
+export type EventId = string;
+export type VoiceId = string;
+
+export interface Annotation {
+  kind: "figure" | "label" | "structural" | "teacher-comment" | "analysis";
+  value: string;
+  source: "user" | "exercise" | "engine";
+}
+
+interface BaseEvent {
+  id: EventId;
+  onset: Rational;
+  duration: Rational;
+  locked: boolean;
+  annotations?: Annotation[];
+}
+export interface NoteEvent extends BaseEvent {
+  kind: "note";
+  pitch: Pitch;
+  tieToNext: boolean;
+}
+export interface RestEvent extends BaseEvent {
+  kind: "rest";
+}
+/** An unfilled exercise position (D4). Not a rest. */
+export interface SlotEvent extends BaseEvent {
+  kind: "slot";
+  allowedDurations?: Rational[];
+}
+export type MusicEvent = NoteEvent | RestEvent | SlotEvent;
+
+export interface NoteRef {
+  voiceId: VoiceId;
+  eventId: EventId;
+}
+
+export type Clef = "treble" | "treble-8vb" | "soprano" | "alto" | "tenor" | "bass";
+
+export interface Voice {
+  id: VoiceId;
+  name: string;
+  role: "cantus" | "counterpoint" | "free";
+  register: "soprano" | "alto" | "tenor" | "bass" | "custom";
+  range: { low: Pitch; high: Pitch };
+  clef: Clef;
+  editable: boolean;
+  /** Contiguous and ordered by onset (D3). */
+  events: MusicEvent[];
+  playback?: { timbre: string; volume: number; pan: number; muted: boolean };
+}
+
+export type TonalFrame =
+  | { kind: "mode"; final: Step; transposition: 0 | -1 }
+  | { kind: "key"; tonic: Step; tonicAlter: -1 | 0 | 1; quality: "major" | "minor" }
+  | { kind: "none" };
+
+export interface Metre {
+  beats: number;
+  beatUnit: Rational;
+  pickup?: Rational;
+}
+export interface Tempo {
+  onset: Rational;
+  beatsPerMinute: number;
+  beatUnit: Rational;
+}
+
+export interface ProfileRef {
+  id: string;
+  version: string;
+  overrides?: Record<string, unknown>;
+}
+
+export interface LessonConstraint {
+  id: string;
+  params?: Record<string, unknown>;
+}
+
+export interface Provenance {
+  origin: "curated" | "generated" | "user" | "imported";
+  generator?: { id: string; version: string; seed: string; config: Record<string, unknown> };
+  verifiedSolutions?: number;
+  sourceCitation?: string;
+}
+
+export interface ExerciseContext {
+  exerciseId: string;
+  type: string;
+  species: 1 | 2 | 3 | 4 | 5 | "mixed" | "free";
+  ratio?: [number, number];
+  cantusVoiceId?: VoiceId;
+  fragment: boolean;
+  practiceMode: "guided" | "traditional" | "examination" | "exploration";
+  instructions: { text: string; lessonConstraints?: LessonConstraint[] };
+  provenance: Provenance;
+}
+
+export interface Score {
+  schemaVersion: number;
+  id: string;
+  title: string;
+  /** Notated order, top staff first. Never used as registral order. */
+  voices: Voice[];
+  frame: TonalFrame;
+  metre: Metre;
+  tempi: Tempo[];
+  profile: ProfileRef;
+  context?: ExerciseContext;
+  createdAt: string;
+  modifiedAt: string;
+}

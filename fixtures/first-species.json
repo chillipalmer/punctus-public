@@ -1,0 +1,1582 @@
+{
+ "version": "0.6.0",
+ "profile": "strict-fux-2v",
+ "notes": "Pitch spelling in scientific notation (C4 = middle C). '_' = bar not yet entered. 'bar' is the first bar of the finding's range. Fragments skip opening, cadence and whole-line rules and treat every unison as interior.",
+ "changelog": [
+  "0.6.0 (2026-12-03, M2): F49A–F54 add fixtures for the six rules that had none (CP1.UNISON.LEFT_BY_SKIP both cases, MEL.REPEAT.COUNT, MEL.RANGE.AMBITUS, CP1.PROPORTION.PERFECT, CP1.CLIMAX.COINCIDENT, CP1.CROSSING.EXTENDED). No existing expectation changed.",
+  "0.5.0 (2026-12-03): consecutive-leap decision (the maintainer): octave split 4+5 accepted; MEL.LEAP.OUTLINE_NO_TURN, MEL.LEAP.RUN and option MEL.LEAP.CONSECUTIVE_STRICT added. New F44-F48; O9 gains MEL.LEAP.RUN (bars 6-9: C5-E5-A4-C#5) and O10 gains MEL.LEAP.OUTLINE_NO_TURN (G4-B4-D5 then E5)."
+ ],
+ "fixtures": [
+  {
+   "id": "X-FUX-FIG5",
+   "description": "Fux's own first species, cpt above, D mode (Fig. 5). Fux praises it; the engine must raise no errors or warnings.",
+   "provenance": "source exemplar (public-domain 1725 music, transcribed from Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.29 Fig.5",
+    "p.29-30"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "A4 A4 G4 A4 B4 C5 C5 B4 D5 C#5 D5",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 5
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 8
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG14",
+   "description": "Fux's own first species, cpt below in bass clef with voice crossing bars 4-7 (Fig. 14), praised by Aloysius.",
+   "provenance": "source exemplar (public-domain 1725 music, transcribed from Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.36 Fig.14, n.11"
+   ],
+   "final": "F",
+   "cfPosition": "upper",
+   "cf": "F3 G3 A3 F3 D3 E3 F3 C4 A3 F3 G3 F3",
+   "cpt": "F3 E3 F3 A3 Bb3 G3 A3 E3 F3 D3 E3 F3",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 5
+    }
+   ]
+  },
+  {
+   "id": "O1-ABOVE-CLEAN",
+   "description": "Original cantus CF1 (D mode) with a strict counterpoint above that raises no errors, warnings or suggestions.",
+   "provenance": "original",
+   "sources": [
+    "rulebook"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D5 A4 C5 B4 D5 C5 E5 D5 C#5 D5",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 4
+    }
+   ]
+  },
+  {
+   "id": "O2-BELOW-CLEAN",
+   "description": "Original cantus CF1 with a strict counterpoint below.",
+   "provenance": "original",
+   "sources": [
+    "rulebook"
+   ],
+   "final": "D",
+   "cfPosition": "upper",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D3 A2 C3 B2 D3 C3 E3 D3 C#3 D3",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 4
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 8
+    }
+   ]
+  },
+  {
+   "id": "O3-ABOVE-VALID-BUT-PARALLEL",
+   "description": "Valid strict counterpoint that leans on similar motion: must be accepted, with a suggestion only (acceptance criterion 9).",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.27"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "A4 D5 C5 B4 A4 C5 E5 D5 C#5 D5",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 4
+    },
+    {
+     "rule": "CP1.MOTION.SIMILAR_SHARE",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "O4-ERR-OPEN-FIFTH-BELOW",
+   "description": "Counterpoint below opens on a (compound) fifth below the final: forces the mode (Fux p.31).",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.31"
+   ],
+   "final": "D",
+   "cfPosition": "upper",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "G2 A2 C3 B2 D3 C3 E3 D3 C#3 D3",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.OPEN.INTERVAL",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 4
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 8
+    }
+   ]
+  },
+  {
+   "id": "O5-ERR-NO-LEADING-TONE",
+   "description": "Penultimate C natural: minor sixth instead of major sixth, seventh degree not raised in D mode.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.28 and n.2"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D5 A4 C5 B4 D5 C5 E5 D5 C5 D5",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 4
+    },
+    {
+     "rule": "CP1.CAD.PENULT_INTERVAL",
+     "severity": "error",
+     "bar": 9
+    },
+    {
+     "rule": "CP1.CAD.LEADING_TONE",
+     "severity": "error",
+     "bar": 9
+    }
+   ]
+  },
+  {
+   "id": "O6-ERR-CLOSE-FIFTH",
+   "description": "Ends on a fifth instead of an octave or unison. The arrival on the fifth is also a hidden (direct) fifth, and the line is leap-heavy.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.28"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D5 A4 C5 B4 D5 C5 E5 D5 C#5 A4",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 4
+    },
+    {
+     "rule": "CP1.CLOSE.INTERVAL",
+     "severity": "error",
+     "bar": 10
+    },
+    {
+     "rule": "CP1.CAD.APPROACH",
+     "severity": "error",
+     "bar": 9
+    },
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "bar": 9
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "O6B-CLOSE-FIFTH-OPTION",
+   "description": "Same line with the final fifth allowed (closing_classes includes 5): only the hidden fifth, the stepwise approach and the leap share remain.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.28"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D5 A4 C5 B4 D5 C5 E5 D5 C#5 A4",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 4
+    },
+    {
+     "rule": "CP1.CAD.APPROACH",
+     "severity": "error",
+     "bar": 9
+    },
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "bar": 9
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ],
+   "params": {
+    "closing_classes": [
+     "1",
+     "5",
+     "8"
+    ]
+   }
+  },
+  {
+   "id": "O7-INCOMPLETE-CLEAN",
+   "description": "First four bars entered. No findings; cadence, closing and whole-line checks are deferred, not failed (acceptance criterion 10).",
+   "provenance": "original",
+   "sources": [
+    "brief s.31.10"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D5 A4 C5 B4 _ _ _ _ _ _",
+   "fragment": false,
+   "expect": [],
+   "deferred": [
+    "CP1.CAD.PENULT_INTERVAL",
+    "CP1.CLOSE.INTERVAL",
+    "MEL.RANGE.AMBITUS",
+    "CP1.PROPORTION.PERFECT"
+   ]
+  },
+  {
+   "id": "O8-INCOMPLETE-LOCAL-ERROR",
+   "description": "Only bars 1-2 entered and they already contain parallel fifths: report the confirmed local error now.",
+   "provenance": "original",
+   "sources": [
+    "brief s.31.10"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "A4 C5 _ _ _ _ _ _ _ _",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "bar": 1
+    }
+   ],
+   "deferred": [
+    "CP1.CLOSE.INTERVAL"
+   ]
+  },
+  {
+   "id": "F01-PAR5-BRIEF",
+   "description": "Brief s.12/s.31.2: lower C4-D4, upper G4-A4, parallel fifths.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.32-33",
+    "Kennan p.21"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4 D4",
+   "cpt": "G4 A4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F02-PAR5-CORRECTED",
+   "description": "Suggested correction G4-F4: P5 to m3 by contrary motion.",
+   "provenance": "original",
+   "sources": [
+    "brief s.12"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4 D4",
+   "cpt": "G4 F4",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F03-PAR5-COMPOUND",
+   "description": "Twelfths to twelfths count as parallel fifths.",
+   "provenance": "original",
+   "sources": [
+    "established theory"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C3 D3",
+   "cpt": "G4 A4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F04-P5-TO-P12-SIMILAR",
+   "description": "Fifth to twelfth in similar motion is a parallel fifth.",
+   "provenance": "original",
+   "sources": [
+    "established theory"
+   ],
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "G3 A4",
+   "cpt": "C3 D3",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F05A-ANTIPARALLEL-5-DEFAULT",
+   "description": "Twelfth to fifth by contrary motion. Fux's Rule 1 (Gradus 1725, p.42) allows perfect to perfect by contrary motion, so the default profile reports nothing.",
+   "provenance": "original",
+   "sources": [
+    "Fux 1725 p.42 Regula prima"
+   ],
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "G4 A3",
+   "cpt": "C3 D3",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F05B-ANTIPARALLEL-5-OPTION",
+   "description": "Same passage with the stricter teacher option switched on (consecutive_perfect_contrary = error).",
+   "provenance": "original",
+   "sources": [
+    "Fux 1725 p.42 Regula prima"
+   ],
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "G4 A3",
+   "cpt": "C3 D3",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.PERFECT.CONSECUTIVE_CONTRARY",
+     "severity": "error",
+     "bar": 1
+    }
+   ],
+   "params": {
+    "consecutive_perfect_contrary": "error"
+   }
+  },
+  {
+   "id": "F06-PAR8-DESC",
+   "description": "Descending parallel octaves.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.20"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "E3 D3",
+   "cpt": "E4 D4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F07-PAR1",
+   "description": "Parallel unisons; both unisons are also interior unisons in a fragment.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.20",
+    "Fux/Mann p.38"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "G4 A4",
+   "cpt": "G4 A4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.VERT.UNISON_INTERIOR",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.VERT.UNISON_INTERIOR",
+     "severity": "error",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F08-DIRECT5",
+   "description": "Third to fifth in similar motion (hidden fifth).",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.32",
+    "Kennan p.21"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4 D4",
+   "cpt": "E4 A4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F09-DIRECT8",
+   "description": "Sixth to octave in similar motion (hidden octave).",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.30-32",
+    "Kennan p.21",
+    "Jeppesen p.112 rule 7"
+   ],
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "F4 D5",
+   "cpt": "A3 D4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F10-OBLIQUE-INTO-5",
+   "description": "Sixth to fifth by oblique motion is not similar motion.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.29 n.3"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4 D4",
+   "cpt": "A4 A4",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F11-CONTRARY-INTO-5",
+   "description": "Third to fifth by contrary motion.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.30"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "E4 D4",
+   "cpt": "G4 A4",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F12-D5-TO-P5",
+   "description": "Diminished fifth (dissonant) to perfect fifth in similar motion.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.33-34",
+    "Kennan p.21 Ex.3c"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "B3 C4",
+   "cpt": "F4 G4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.VERT.DISSONANCE",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F13-P5-TO-D5",
+   "description": "Perfect to diminished fifth: only the dissonance is an error in strict first species.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.21 Ex.3d (tonal profile differs)"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4 B3",
+   "cpt": "G4 F4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.VERT.DISSONANCE",
+     "severity": "error",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F14-SKIP-INTO-OCTAVE",
+   "description": "Twelfth closes to an octave while the counterpoint skips down a fourth.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.38 Fig.19"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "F3 G3",
+   "cpt": "C5 G4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.PERFECT.LEAP_INTO_OCTAVE",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F15-SKIP-INTO-OCTAVE-CF",
+   "description": "As F14 but the skip is in the fixed cantus: tolerated, reported as information.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.39 (by analogy)"
+   ],
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "C5 G4",
+   "cpt": "F3 G3",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.PERFECT.LEAP_INTO_OCTAVE",
+     "severity": "info",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F16-STEP-INTO-OCTAVE",
+   "description": "Sixth to octave by contrary stepwise motion: the normal approach.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.28"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "E4 D4",
+   "cpt": "C5 D5",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F17-BATTUTA",
+   "description": "Tenth to octave, upper voice down by step, lower up by step: Fux's battuta, left to the student's discretion.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.37-38"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4 D4",
+   "cpt": "E5 D5",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.BATTUTA",
+     "severity": "info",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F18-UNISON-INTERIOR",
+   "description": "Unison in the middle of the line.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.38"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "E4 F4 E4",
+   "cpt": "G4 F4 G4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.VERT.UNISON_INTERIOR",
+     "severity": "error",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F19-FOURTH",
+   "description": "Perfect fourth over the lower voice is dissonant in two voices.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.20 and n.1",
+    "Kennan p.32"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4",
+   "cpt": "F4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.VERT.DISSONANCE",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F20A-MAJOR-THIRD",
+   "description": "C-E is a major third.",
+   "provenance": "original",
+   "sources": [
+    "T.INTERVAL"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4",
+   "cpt": "E4",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F20B-DIM-FOURTH",
+   "description": "C-F flat sounds like a third but is a diminished fourth: dissonant and chromatic.",
+   "provenance": "original",
+   "sources": [
+    "T.INTERVAL",
+    "brief s.9"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4",
+   "cpt": "Fb4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.VERT.DISSONANCE",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.MODE.CHROMATIC",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F21-MEL-M6",
+   "description": "Melodic major sixth.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.37"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "F3 F3",
+   "cpt": "C4 A4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F22-MEL-m6-UP",
+   "description": "Ascending minor sixth is permitted.",
+   "provenance": "original",
+   "sources": [
+    "Mann n.1 p.27",
+    "Fux/Mann p.43"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "A3 A3",
+   "cpt": "E4 C5",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F23-MEL-m6-DOWN",
+   "description": "Descending minor sixth is not.",
+   "provenance": "original",
+   "sources": [
+    "Mann n.1 p.27"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "A3 A3",
+   "cpt": "C5 E4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F24-MEL-TRITONE",
+   "description": "Melodic augmented fourth (mi contra fa).",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.35"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "D4 D4",
+   "cpt": "F4 B4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F25-TRIPLE-REPEAT",
+   "description": "Same pitch three times.",
+   "provenance": "original",
+   "sources": [
+    "Mann n.3 p.29"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "F4 D4 F4",
+   "cpt": "A4 A4 A4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "MEL.REPEAT.TRIPLE",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F26-THIRDS-RUN-4",
+   "description": "Four parallel thirds in a row.",
+   "provenance": "original",
+   "sources": [
+    "Mann n.2 p.21",
+    "Kennan p.37"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4 D4 E4 F4",
+   "cpt": "E4 F4 G4 A4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.IMPERFECT.RUN",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F27-THIRDS-RUN-3",
+   "description": "Three parallel thirds are fine.",
+   "provenance": "original",
+   "sources": [
+    "Mann n.2 p.21",
+    "Kennan p.37"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4 D4 E4",
+   "cpt": "E4 F4 G4",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F28-CROSS-RELATION",
+   "description": "F in the lower voice followed by F sharp in the upper voice.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.39"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "F3 D3",
+   "cpt": "A4 F#4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.CHROMATIC",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "warning",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F29-TRITONE-OUTLINE",
+   "description": "Stepwise F-G-A-B that turns back without reaching C.",
+   "provenance": "original",
+   "sources": [
+    "Mann n.9 p.35"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "D4 E4 C4 D4 F4",
+   "cpt": "F4 G4 A4 B4 A4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "MEL.OUTLINE.TRITONE",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 4
+    }
+   ]
+  },
+  {
+   "id": "F30-TRITONE-CONTINUED",
+   "description": "Stepwise F-G-A-B continuing to C is acceptable.",
+   "provenance": "original",
+   "sources": [
+    "Mann n.9 p.35"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "D4 E4 C4 D4 E4",
+   "cpt": "F4 G4 A4 B4 C5",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F31-LEAPS-SAME-DIR",
+   "description": "Two fourths in the same direction outline no triad.",
+   "provenance": "original",
+   "sources": [
+    "Mann n.1 p.27",
+    "Kennan p.14",
+    "Salzer & Schachter pp.7-8"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "B3 E4 A4",
+   "cpt": "D4 G4 C5",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.OVERLAP",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.OVERLAP",
+     "severity": "suggestion",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F32-TRIAD-OUTLINE",
+   "description": "Two thirds in the same direction outlining a triad are tolerated.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.14"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "A3 C4 E4",
+   "cpt": "C4 E4 G4",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F33-LEAP-NOT-RECOVERED",
+   "description": "Fifth up followed by a step further up.",
+   "provenance": "original",
+   "sources": [
+    "Mann n.1 p.27",
+    "Kennan p.15"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "A3 B3 C4",
+   "cpt": "C4 G4 A4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F34-LEAP-RECOVERED",
+   "description": "Fifth up followed by a step down.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.15"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "A3 B3 A3",
+   "cpt": "C4 G4 F4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F35-WIDE-SPACING",
+   "description": "Voices more than two octaves apart.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.38"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C3",
+   "cpt": "E5",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.SPACING.WIDE",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F36-SIMULT-LEAP",
+   "description": "Both voices skip a fifth upward together (imperfect to imperfect, so no parallel perfects).",
+   "provenance": "original",
+   "sources": [
+    "Jeppesen p.112 rule 7",
+    "Salzer & Schachter p.19",
+    "Gauldin 18c p.45"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 A4",
+   "cpt": "F4 C5",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.OVERLAP",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F37-SIMULT-LEAP-OCTAVE",
+   "description": "Counterpoint leaps an octave while the cantus skips a fourth the same way. Jeppesen exempts the octave skip.",
+   "provenance": "original",
+   "sources": [
+    "Jeppesen p.112 rule 7"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "D3 G3",
+   "cpt": "B3 B4",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F38-OUTLINE-7TH",
+   "description": "A rising run with skips spans D4 to C5, a minor seventh between turning points.",
+   "provenance": "original",
+   "sources": [
+    "Salzer & Schachter pp.7-8",
+    "Gauldin 16c p.19"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "D3 C3 E3 C3 E3 D3",
+   "cpt": "D4 E4 G4 A4 C5 B4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.SPACING.SUSTAINED",
+     "severity": "suggestion",
+     "bar": 4
+    }
+   ]
+  },
+  {
+   "id": "F39-OUTLINE-DIM5-OK",
+   "description": "E4 F4 A4 Bb4 outlines a diminished fifth, the same shape as Fux Fig.14. Not flagged.",
+   "provenance": "original",
+   "sources": [
+    "Gauldin 16c p.19",
+    "Fux/Mann p.36 Fig.14"
+   ],
+   "final": "F",
+   "cfPosition": "lower",
+   "cf": "E3 D3 F3 G3 Bb3",
+   "cpt": "E4 F4 A4 Bb4 G4",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F40-SPACING-SUSTAINED",
+   "description": "Three notes in a row more than a tenth apart (one note per bar in first species).",
+   "provenance": "original",
+   "sources": [
+    "Jeppesen p.112 rule 5",
+    "S&S p.19",
+    "Open Music Theory (non-textbook, bar count)"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C3 D3 C3",
+   "cpt": "A4 B4 A4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.SPACING.SUSTAINED",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F41-SPACING-BRIEF",
+   "description": "Two notes beyond a tenth, then back: allowed.",
+   "provenance": "original",
+   "sources": [
+    "Open Music Theory (non-textbook)"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C3 D3 C3",
+   "cpt": "A4 B4 E4",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F42-OVERLAP",
+   "description": "Lower voice rises above the upper voice's previous note without crossing.",
+   "provenance": "original",
+   "sources": [
+    "S&S p.19"
+   ],
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "D4 G4",
+   "cpt": "B3 E4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.OVERLAP",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "O9-LT-SKIP-UP",
+   "description": "Leading tone C#5 reached by an ascending skip from A4.",
+   "provenance": "original",
+   "sources": [
+    "Jeppesen p.111"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D5 A4 C5 B4 D5 C5 E5 A4 C#5 D5",
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 4
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.LEADING_TONE.SKIP_UP",
+     "severity": "warning",
+     "bar": 8
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 6
+    }
+   ]
+  },
+  {
+   "id": "O10-LT-CLIMAX",
+   "description": "The line peaks on the leading tone B5 (C mode).",
+   "provenance": "original",
+   "sources": [
+    "S&S p.8"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4 D4 F4 E4 G4 A4 G4 E4 D4 C4",
+   "cpt": "G4 B4 D5 E5 D5 C5 B4 B5 B4 C5",
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 2
+    },
+    {
+     "rule": "MEL.CLIMAX.LEADING_TONE",
+     "severity": "warning",
+     "bar": 8
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "O2B-TWELFTH-OPTION",
+   "description": "The clean line below the cantus (O2) with Gauldin's twelfth limit switched on: its three 13ths are flagged.",
+   "provenance": "original",
+   "sources": [
+    "Gauldin 16c p.29"
+   ],
+   "final": "D",
+   "cfPosition": "upper",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D3 A2 C3 B2 D3 C3 E3 D3 C#3 D3",
+   "params": {
+    "spacing_max_twelfth": "warning"
+   },
+   "expect": [
+    {
+     "rule": "CP1.SPACING.TWELFTH",
+     "severity": "warning",
+     "bar": 2
+    },
+    {
+     "rule": "CP1.SPACING.TWELFTH",
+     "severity": "warning",
+     "bar": 4
+    },
+    {
+     "rule": "CP1.SPACING.TWELFTH",
+     "severity": "warning",
+     "bar": 6
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 4
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 8
+    }
+   ]
+  },
+  {
+   "id": "F43-TWELFTH-EXACT",
+   "description": "Exactly a twelfth is allowed under the twelfth option.",
+   "provenance": "original",
+   "sources": [
+    "Gauldin 16c p.29"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C3 D3",
+   "cpt": "G4 F4",
+   "fragment": true,
+   "params": {
+    "spacing_max_twelfth": "warning"
+   },
+   "expect": []
+  },
+  {
+   "id": "F44-OUTLINE-NO-TURN",
+   "description": "Two thirds outline a C triad upwards, and the line keeps rising: the outline should turn back.",
+   "provenance": "original",
+   "sources": [
+    "Gauldin 16c p.18"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "E3 C3 E3 C3",
+   "cpt": "C4 E4 G4 A4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F45-OUTLINE-TURNS",
+   "description": "The same triad outline followed by a step back down: accepted.",
+   "provenance": "original",
+   "sources": [
+    "Gauldin 16c p.18",
+    "Kennan p.14"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "E3 C3 E3 D3",
+   "cpt": "C4 E4 G4 F4",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F46-OCTAVE-SPLIT",
+   "description": "A fourth and a fifth upwards fill an octave (D-G-D), then the line turns: accepted.",
+   "provenance": "original",
+   "sources": [
+    "Gauldin 16c p.18"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "D3 E3 D3 E3",
+   "cpt": "D4 G4 D5 C5",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F47-THREE-SKIPS",
+   "description": "Three skips in a row (down, up, down): a suggestion only.",
+   "provenance": "original",
+   "sources": [
+    "S&S p.7"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "E3 G3 F3 D3",
+   "cpt": "G4 E4 A4 F4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F48-STRICT-DOUBLE-LEAP-OPTION",
+   "description": "F46 with the Salzer & Schachter option on: any same-direction double leap other than two thirds gets a suggestion.",
+   "provenance": "original",
+   "sources": [
+    "S&S pp.6-7"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "D3 E3 D3 E3",
+   "cpt": "D4 G4 D5 C5",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "MEL.LEAP.CONSECUTIVE_STRICT",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ],
+   "params": {
+    "double_leap_strict": "suggestion"
+   }
+  },
+  {
+   "id": "F49A-UNISON-LEFT-BY-SKIP",
+   "description": "Leaving a unison by a skip in the counterpoint (D4 up a fifth to A4), in contrary motion. In a fragment the unison also counts as interior.",
+   "provenance": "original",
+   "sources": [
+    "Fux 1725 p.39 (Mann p.38)"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 C4",
+   "cpt": "D4 A4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.VERT.UNISON_INTERIOR",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.UNISON.LEFT_BY_SKIP",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F49B-UNISON-LEFT-BY-CF-SKIP",
+   "description": "The same, but only the fixed cantus skips (D4 down to A3) while the counterpoint steps: tolerated, info only. The fragment's unison is also flagged as interior.",
+   "provenance": "original",
+   "sources": [
+    "Fux 1725 p.39 (Mann p.38)"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 A3",
+   "cpt": "D4 C4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.VERT.UNISON_INTERIOR",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.UNISON.LEFT_BY_SKIP",
+     "severity": "info",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F50-REPEAT-COUNT",
+   "description": "Three repeated notes in all (A4 A4, G4 G4, A4 A4), none three in a row: more than max_repetitions_total = 2.",
+   "provenance": "original",
+   "sources": [
+    "Mann n.3 p.29"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 C4 F4 D4",
+   "cpt": "A4 A4 G4 G4 A4 A4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "MEL.REPEAT.COUNT",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F51-AMBITUS-WIDE",
+   "description": "Counterpoint below CF1 spanning G4 down to C#3 (18 semitones, beyond a M10): MEL.RANGE.AMBITUS warning. It starts in unison, then crosses above the cantus briefly. Leaving the opening unison while only the cantus skips is info.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.11",
+    "Fux p.79"
+   ],
+   "final": "D",
+   "cfPosition": "upper",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D4 D4 G4 E4 D4 D3 E3 D3 C#3 D3",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.UNISON.LEFT_BY_SKIP",
+     "severity": "info",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 8
+    },
+    {
+     "rule": "MEL.RANGE.AMBITUS",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F52-PROPORTION-PERFECT",
+   "description": "Counterpoint above CF1 with as many perfect as imperfect consonances inside the line (4 and 4): CP1.PROPORTION.PERFECT warning. Every other rule is satisfied.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.28"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D5 D5 E5 E5 F5 E5 G5 D5 C#5 D5",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.PROPORTION.PERFECT",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F53-CLIMAX-COINCIDENT",
+   "description": "Both voices reach their high point in bar 3 (G4 and E5): CP1.CLIMAX.COINCIDENT suggestion. Short original cantus.",
+   "provenance": "original",
+   "sources": [
+    "rulebook CP1.CLIMAX.COINCIDENT"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 G4 E4 D4",
+   "cpt": "D5 C5 E5 C#5 D5",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 3
+    },
+    {
+     "rule": "CP1.CLIMAX.COINCIDENT",
+     "severity": "suggestion",
+     "bar": 3
+    }
+   ]
+  },
+  {
+   "id": "F54-CROSSING-EXTENDED",
+   "description": "The counterpoint, written above, stays below the cantus for five bars (2–6): CP1.CROSSING.EXTENDED suggestion. Crossing itself is allowed (Fux Fig.14). Original cantus.",
+   "provenance": "original",
+   "sources": [
+    "Fux 1725 p.36 Fig.14"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 G4 A4 C5 B4 A4 F4 E4 D4",
+   "cpt": "D5 D4 E4 C4 E4 E4 E5 D5 C#5 D5",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CROSSING.EXTENDED",
+     "severity": "suggestion",
+     "bar": 2
+    }
+   ]
+  }
+ ]
+}
