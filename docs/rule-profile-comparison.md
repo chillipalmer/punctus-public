@@ -169,3 +169,23 @@ Added 2026-12-08 with `rulebook-fourth-species.md`. Pages are given in the ruleb
 | Cadential suspension | 7-6 / 2-3 "should" | "The rule" | Most effective; 9-10 too | "Invariably" | `cad_suspension`: warning / warning / suggestion |
 
 **Tonal suspensions.** Kennan and Gauldin 18c judge suspensions against an implied harmony, with upward and ornamental resolutions. That waits for Phase 7.
+
+## 7. Where the sources disagree on fifth species (florid counterpoint)
+
+Added 2026-12-08 with `rulebook-fifth-species.md`. Pages are given in the rulebook chapter; this table only lines the positions up.
+
+| Question | Fux/Mann | Jeppesen | S&S | Cherubini | Setting and defaults (S / L / R) |
+|---|---|---|---|---|---|
+| Rest at the start | Always (figures) | – | Preferable; half rest, or quarter rest and three quarters | As in fourth species | `open_rest`: suggestion / suggestion / off |
+| Whole note before the last bar | Not used | Used in his examples | Excluded | – | `whole`: warning / warning / off |
+| Two quarters before an untied half | Advice: tie or add quarters | Preferably not | Must not | – | `short_long`: error / suggestion / warning |
+| Pairs of eighths in a bar | Figures | Rules on p.94 | One | Two, split between the halves | `eighth_count`: error / warning / warning |
+| Leap into an eighth | – | By step | Very occasionally | Conjunct | `eighth_leap_in`: suggestion / suggestion / warning |
+| Resolution on the second quarter | Used | Wrong; not Palestrina | Not recommended | – | `early_resolution`: suggestion / off / error |
+| Dissonant decorating quarter | – | Only a consonant third below, rarely | Not allowed | – | Error everywhere |
+| Dissonant half after a quarter | – | Not allowed | – | – | `half_after_quarter`: error / off / error |
+| Dissonant third quarter | Passing (third species) | Only after an accented half, falling | – | – | `third_quarter`: passing / passing / after_half_descending |
+| Upper auxiliary dissonance | – | Before a half or whole note | Both neighbours (third species) | – | Lower, or upper before a long note / none / as S |
+| Accented perfects, a half between | – | – | Octaves no; fifths not emphasised | – | `accented_octaves`, `accented_fifths`: warning / off / warning, suggestion |
+| Afterbeat perfects, one quarter between | – | – | By step only | – | `afterbeat_perfects`: warning / off / warning |
+| Cadential suspension | Figures | – | By far the best ending | As in fourth species | `cad_suspension`: warning / warning / suggestion |
