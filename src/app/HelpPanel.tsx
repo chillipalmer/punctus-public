@@ -145,9 +145,9 @@ export function Solutions({
           <p className="hint">
             {complete
               ? "Every cantus has many correct counterpoints. See a few others, to compare with yours."
-              : "Finish your counterpoint first; then you can compare it with other correct ones."}
+              : "Every cantus has many correct counterpoints. You can see a few at any time, though you learn more by trying your own first."}
           </p>
-          <button type="button" disabled={!complete} onClick={onAsk} data-testid="ask-solutions">
+          <button type="button" onClick={onAsk} data-testid="ask-solutions">
             Show other solutions
           </button>
         </>

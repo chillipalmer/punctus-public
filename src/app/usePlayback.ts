@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { playbackEvents, type PlaybackScore } from "../audio/events";
 import { Scheduler } from "../audio/scheduler";
+import { getSound, subscribeSound, type Sound } from "../audio/sound";
 import { browserTimer, gains, WebAudioOut, type VoiceMix } from "../audio/synth";
 import type { Score } from "../model/types";
 
@@ -28,11 +29,16 @@ declare global {
       gains: Record<string, number>;
       barSeconds: number;
       position: () => number | null;
+      /** The sound the last note started with. */
+      sound: () => Sound | null;
     };
   }
 }
 
 const DEFAULT_MIX: VoiceMix = { volume: 0.8, muted: false, solo: false };
+
+/** The sound chosen for the whole app (audio/sound.ts), as React state. */
+export const useSound = (): Sound => useSyncExternalStore(subscribeSound, getSound, getSound);
 
 /**
  * Plays `score` (architecture.md §6). Changing the score or the tempo while playing swaps the
@@ -46,6 +52,7 @@ export function usePlayback(score: Score): Playback {
   const [loop, setLoopState] = useState(false);
   const [bpm, setBpm] = useState(96);
   const [mixState, setMixState] = useState<Record<string, VoiceMix>>({});
+  const sound = useSound();
 
   const mix = useMemo(
     () => Object.fromEntries(score.voices.map((v) => [v.id, mixState[v.id] ?? DEFAULT_MIX])),
@@ -83,11 +90,20 @@ export function usePlayback(score: Score): Playback {
     return () => cancelAnimationFrame(raf);
   }, [playing, events.barSeconds]);
 
+  // a new sound applies from the next note, once its recordings have loaded
+  useEffect(() => {
+    const o = out.current;
+    if (!o) return;
+    o.sound = sound;
+    void o.load(sound);
+  }, [sound]);
+
   useEffect(() => () => sched.current?.stop(), []);
 
   const ensure = (): Scheduler => {
     if (sched.current) return sched.current;
     const o = new WebAudioOut();
+    o.sound = getSound();
     out.current = o;
     const s = new Scheduler(o, browserTimer, o);
     s.onEnd = () => setPlaying(false);
@@ -99,6 +115,7 @@ export function usePlayback(score: Score): Playback {
       gains: g,
       barSeconds: events.barSeconds,
       position: () => s.position(),
+      sound: () => o.lastSound,
     };
     return s;
   };
@@ -120,15 +137,17 @@ export function usePlayback(score: Score): Playback {
     pending.current = true;
     setPlaying(true);
     // Schedule only once the context is running: until then its clock stands still, and
-    // notes timed from it would land late once it starts (WebKit).
-    void Promise.resolve(out.current?.resume())
-      .catch(() => undefined)
-      .then(() => {
+    // notes timed from it would land late once it starts (WebKit). A sampled sound waits for its
+    // recordings too, so the first notes are not the plain tone.
+    const o = out.current;
+    void Promise.all([Promise.resolve(o?.resume()).catch(() => undefined), o?.load(o.sound)]).then(
+      () => {
         if (token !== starting.current) return;
         pending.current = false;
         s.loop = loop;
         s.play(ev);
-      });
+      },
+    );
   };
 
   const toggle = () => {

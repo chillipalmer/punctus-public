@@ -102,3 +102,15 @@ test("AC4: two different valid solutions are both accepted, and others can be sh
   await expect(page.getByTestId("showing-solution")).toHaveCount(0);
   await expect(page.getByTestId("score-text")).toHaveText(text ?? "");
 });
+
+test("other solutions can be shown before the counterpoint is finished", async ({ page }) => {
+  await openCf1Above(page);
+  await enter(page, "A4 A4 G4");
+  await expect(page.getByTestId("ask-solutions")).toBeEnabled();
+  await page.getByTestId("ask-solutions").click();
+  await expect(page.getByTestId("view-solution").first()).toBeVisible({ timeout: 20_000 });
+  await page.getByTestId("view-solution").first().click();
+  await expect(page.getByTestId("showing-solution")).toContainText("Showing solution 1");
+  await page.getByTestId("back-to-mine").click();
+  await expect(page.getByTestId("score-text")).toContainText("A 4, A 4, G 4");
+});

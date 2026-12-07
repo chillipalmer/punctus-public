@@ -17,6 +17,7 @@ import {
 import { makeQuestions, makeSpotQuestions, type Question } from "../learn/drills";
 import { exampleScore, scoreOfExample } from "../learn/examples";
 import { ScoreView } from "./ScoreView";
+import { SoundPicker } from "./SoundPicker";
 import { usePlayback, type Playback } from "./usePlayback";
 
 const noop = () => undefined;
@@ -171,6 +172,7 @@ function LessonView({
             Draft lesson: not yet reviewed.
           </p>
         )}
+        <SoundPicker />
       </header>
 
       {lesson.sections.map((s, i) => (

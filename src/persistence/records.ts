@@ -5,6 +5,7 @@
  */
 import type { Finding } from "../counterpoint/types";
 import { DEFAULT_PROFILE, PROFILES } from "../counterpoint/profiles";
+import { isSound, type Sound } from "../audio/sound";
 
 export const RECORD_VERSION = 2;
 
@@ -32,6 +33,8 @@ export interface Settings {
   theme: Theme;
   motion: Motion;
   textSize: TextSize;
+  /** The sound all music plays with. */
+  sound: Sound;
   class: ClassSettings | null;
 }
 
@@ -43,6 +46,7 @@ export const DEFAULT_SETTINGS: Settings = {
   theme: "system",
   motion: "system",
   textSize: "normal",
+  sound: "tone",
   class: null,
 };
 
@@ -139,6 +143,7 @@ export function readSettings(raw: unknown): Settings {
     theme: pick(r.theme, ["system", "light", "dark"], d.theme),
     motion: pick(r.motion, ["system", "reduce", "full"], d.motion),
     textSize: pick(r.textSize, ["normal", "large", "larger"], d.textSize),
+    sound: isSound(r.sound) ? r.sound : d.sound,
     class: readClass(r.class),
   };
 }

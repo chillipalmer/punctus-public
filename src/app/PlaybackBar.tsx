@@ -1,4 +1,5 @@
 import type { Voice } from "../model/types";
+import { SoundPicker } from "./SoundPicker";
 import type { Playback } from "./usePlayback";
 
 interface Props {
@@ -11,7 +12,7 @@ interface Props {
   onHear: (v: "A" | "B") => void;
 }
 
-/** Play, stop, loop, tempo, the per-voice mixer and A/B comparison (Brief §18, AC6). */
+/** Play, stop, loop, tempo, the sound, the per-voice mixer and A/B comparison (Brief §18, AC6). */
 export function PlaybackBar({ player, voices, kept, hear, onKeep, onHear }: Props) {
   return (
     <section className="playback" aria-label="Playback">
@@ -46,6 +47,7 @@ export function PlaybackBar({ player, voices, kept, hear, onKeep, onHear }: Prop
           />{" "}
           <output>{player.bpm} half notes a minute</output>
         </label>
+        <SoundPicker />
       </div>
 
       <details className="playback-more">

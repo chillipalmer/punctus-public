@@ -10,7 +10,8 @@ import { ExercisePicker, type Loaded } from "./ExercisePicker";
 import { MARKER_ROW, ScoreView } from "./ScoreView";
 import { FeedbackPanel } from "./FeedbackPanel";
 import { PlaybackBar } from "./PlaybackBar";
-import { usePlayback } from "./usePlayback";
+import { usePlayback, useSound } from "./usePlayback";
+import { setSound } from "../audio/sound";
 import { analyse } from "../counterpoint/analysis";
 import type { Finding } from "../counterpoint/types";
 import { LISTED, markerRows, pending, summarise, type Mode } from "../feedback/feedback";
@@ -136,12 +137,21 @@ export function Workspace({ boot }: { boot: Boot }) {
     saver.schedule(work.current);
   };
 
-  const [settings, setSettings] = useState<Settings>(boot.settings);
+  const [settings, setSettings] = useState<Settings>(() => {
+    setSound(boot.settings.sound);
+    return boot.settings;
+  });
   const updateSettings = (patch: Partial<Settings>) => {
     const next = { ...settings, ...patch };
     setSettings(next);
     void store.putSettings(next);
   };
+  // the sound is chosen wherever music plays (audio/sound.ts); keep it with the settings
+  const sound = useSound();
+  useEffect(() => {
+    if (sound !== settings.sound) updateSettings({ sound });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sound]);
   const cls = settings.class;
   const profileId = cls?.profileId ?? settings.profileId;
   const mode: Mode = cls?.mode ?? settings.mode;

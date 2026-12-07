@@ -3,6 +3,7 @@ import { profileDifferences } from "../counterpoint/profileDiff";
 import { PROFILES } from "../counterpoint/profiles";
 import { EXPLANATIONS } from "../feedback/explanations";
 import { LIBRARY } from "../library/cantus";
+import { SoundPicker } from "./SoundPicker";
 import { classHash } from "../persistence/classLink";
 import type {
   ClassSettings,
@@ -293,6 +294,15 @@ export function SettingsPanel({
         ]}
         onChange={(textSize) => onChange({ textSize })}
       />
+      <fieldset className="sound">
+        <legend>Sound</legend>
+        <SoundPicker />
+        <p className="hint">
+          The piano is the Salamander Grand Piano by Alexander Holm; the violin is from the
+          tonejs-instruments sample set. Both are recordings shared under the Creative Commons
+          Attribution 3.0 licence. Each loads the first time you choose it.
+        </p>
+      </fieldset>
       <ClassLinkMaker />
     </details>
   );

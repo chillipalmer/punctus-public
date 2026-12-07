@@ -147,3 +147,23 @@ test("AC6: isolate voices and compare two versions at the same tempo", async ({ 
   await expect(page.getByTestId("score-text")).toContainText("Counterpoint: A 4, F 4, B 4, A 4");
   await page.getByTestId("play").click();
 });
+
+test("plays with the chosen sound, and remembers it", async ({ page }) => {
+  await enter(page, ["A", "ArrowRight", "F"]);
+  await fast(page);
+  await page.getByTestId("sound").first().selectOption("piano");
+  await page.getByTestId("play").click();
+  await expect
+    .poll(() => page.evaluate(() => window.__punctusAudio?.sound() ?? null), { timeout: 10_000 })
+    .toBe("piano");
+  await page.getByTestId("play").click();
+  await page.reload();
+  await ready(page);
+  await expect(page.getByTestId("sound").first()).toHaveValue("piano");
+  await page.getByTestId("sound").first().selectOption("violin");
+  await page.getByTestId("play").click();
+  await expect
+    .poll(() => page.evaluate(() => window.__punctusAudio?.sound() ?? null), { timeout: 10_000 })
+    .toBe("violin");
+  await page.getByTestId("play").click();
+});

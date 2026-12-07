@@ -84,7 +84,7 @@ Each milestone ends with a demo build, its tests green, and a check-in with the 
 * The solver from `exercise-generation.md` §2 in a Web Worker, with budgets, cancellation and the three honest outcomes (solved, proven unsolvable, unknown).
 * Hints: the five levels of Brief §15. Level 5 is always a validated correction.
 * Corrections: local repair first, then small windows; ranked; every proposal re-validated by the analysis engine; the "locally legal but leads nowhere" warning for incomplete exercises, from the solver.
-* "Show other solutions": several distinct valid counterpoints for the same cantus, ranked by the draft quality ranking (Q14).
+* "Show other solutions": several distinct valid counterpoints for the same cantus, ranked by the draft quality ranking (Q14). Available at any time, not only once the counterpoint is finished (the project owner, 2026-12-08).
 * **Exit:** property tests (every solver output analyses clean; locks are kept; corrections remove the target finding and add no errors); AC3, AC4.
 
 ### M7. Library and generator (M)
