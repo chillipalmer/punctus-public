@@ -2,7 +2,7 @@
 // (fixtures/fifth-species.json; rulebook-fifth-species.md §6), as tools/s5_reference.py does,
 // and agrees with the reference checker on random inputs.
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   parsePitch,
@@ -13,6 +13,15 @@ import {
   type Pitch,
   type Step,
 } from "../../music/pitch";
+import { analyse } from "../analysis";
+import { resolveProfile } from "../profiles";
+import type { Finding } from "../types";
+import { checkInvariants } from "../../model/invariants";
+import { fifthFixtureToScore } from "../../model/fixtureLoader";
+import { EXPLANATIONS, explain } from "../../feedback/explanations";
+import { EXPLANATIONS3 } from "../../feedback/third";
+import { EXPLANATIONS4 } from "../../feedback/fourth";
+import { EXPLANATIONS5, MESSAGES5 } from "../../feedback/fifth";
 import { analyse5, parseBars5 } from "./analyse5";
 import { DEFAULT_PARAMS5, PROFILES5, params5, type Params5 } from "./params";
 
@@ -268,5 +277,125 @@ describe("fifth species against the reference checker", () => {
       expect(mine, label).toEqual(theirs[i]?.keys);
       expect([...deferred].sort(), label).toEqual(theirs[i]?.deferred);
     });
+  });
+});
+
+const scoreOf = (fx: Fx5) =>
+  fifthFixtureToScore({
+    id: fx.id,
+    final: fx.final,
+    cf: fx.cf,
+    cpt: fx.cpt,
+    cfPosition: fx.cfPosition,
+    ...(fx.fragment ? { fragment: true } : {}),
+    ...(fx.profile ? { profile: fx.profile } : {}),
+  } as Parameters<typeof fifthFixtureToScore>[0]);
+
+describe("fifth species on the score model", () => {
+  const held = FIXTURES.filter((f) => !f.params && scoreOf(f));
+  it("holds nearly every fixture", () => expect(held.length).toBeGreaterThan(70));
+
+  it.each(held.map((f) => [f.id, f] as const))(
+    "%s: the engine reports the fixture's findings, each pointing at notes",
+    (_id, fx) => {
+      const score = scoreOf(fx);
+      if (!score) throw new Error("not held");
+      expect(checkInvariants(score)).toEqual([]);
+      const r = analyse(score, { profile: resolveProfile(score.profile) });
+      expect(r.unsupported).toBeUndefined();
+      const got = [...new Set(r.findings.map((f) => `${f.ruleId}|${f.severity}|${f.bars[0]}`))];
+      const want = (fx.expect ?? []).map((e) => `${e.rule}|${e.severity}|${e.bar}`);
+      expect(got.sort()).toEqual([...new Set(want)].sort());
+      expect(r.deferred.map((d) => d.ruleId).sort()).toEqual(
+        expect.arrayContaining([...(fx.deferred ?? [])].sort()),
+      );
+      const ids = new Set(score.voices.flatMap((v) => v.events.map((e) => e.id)));
+      for (const f of r.findings) {
+        for (const n of f.span.notes) expect(ids).toContain(n.eventId);
+        if (!/RHYTHM|COUNT|SHARE|AMBITUS|REPEATED|CROSSING|SUSPENDED|CAD.SUSPENSION/.test(f.ruleId))
+          expect(f.span.notes.length, f.ruleId).toBeGreaterThan(0);
+      }
+    },
+  );
+
+  it("leaves a profile without fifth-species settings unsupported", () => {
+    const score = scoreOf(FIXTURES[0] as Fx5);
+    if (!score) throw new Error("not held");
+    const r = analyse({ ...score, profile: { id: "kennan-tonal-1to1", version: "1.0.0" } });
+    expect(r.unsupported).toMatch(/fifth-species/);
+  });
+});
+
+describe("fifth-species feedback", () => {
+  const emitted = [
+    ...new Set(
+      [
+        ...readFileSync("src/counterpoint/fifth/analyse5.ts", "utf8").matchAll(
+          /"((?:CP1|CP3|CP4|CP5|MEL)\.[A-Z_.]+)"/g,
+        ),
+        ...readFileSync("src/counterpoint/second/analyse2.ts", "utf8").matchAll(
+          /"(MEL\.[A-Z_.]+)"/g,
+        ),
+      ].map((m) => m[1] as string),
+    ),
+  ];
+
+  it("explains every rule the analysis can report", () => {
+    expect(emitted.length).toBeGreaterThan(50);
+    for (const id of emitted) {
+      expect(MESSAGES5[id], id).toBeDefined();
+      const ex = EXPLANATIONS[id] ?? EXPLANATIONS5[id] ?? EXPLANATIONS4[id] ?? EXPLANATIONS3[id];
+      expect(ex?.sources.length, id).toBeGreaterThan(0);
+    }
+    for (const id of Object.keys(EXPLANATIONS5)) expect(id.startsWith("CP5.")).toBe(true);
+  });
+
+  it.each(FIXTURES.filter((f) => scoreOf(f)).map((f) => [f.id, f] as const))(
+    "%s: every message names real notes and reads naturally",
+    (_id, fx) => {
+      const score = scoreOf(fx);
+      if (!score) throw new Error("not held");
+      const r = run(fx);
+      const cpt = score.voices.find((v) => v.role === "counterpoint");
+      const findings = fx.params
+        ? r.findings.map((f) => ({
+            id: f.rule,
+            ruleId: f.rule,
+            severity: f.severity,
+            bars: f.bars,
+            span: {
+              notes: f.events.flatMap((e) => {
+                const ev = cpt?.events.find(
+                  (x) =>
+                    Math.floor(x.onset.n / x.onset.d) === e.bar &&
+                    Math.round(((x.onset.n % x.onset.d) / x.onset.d) * 8) === e.pos,
+                );
+                return ev && cpt ? [{ voiceId: cpt.id, eventId: ev.id }] : [];
+              }),
+            },
+            message: { key: f.rule, args: { detail: f.detail } },
+          }))
+        : analyse(score).findings;
+      for (const f of findings) {
+        const { title, text } = explain(score, f as Finding);
+        expect(title, f.id).not.toBe(f.ruleId);
+        expect(text, f.id).not.toMatch(
+          /undefined|NaN|this note|\binterval\b(?! before)|\b[aA] [aeio]|half of the (bar|second)/,
+        );
+        expect(text.length, f.id).toBeGreaterThan(20);
+      }
+    },
+  );
+
+  it("prints a sample of messages", () => {
+    const out: string[] = [];
+    for (const fx of FIXTURES.filter((f) => !f.params)) {
+      const score = scoreOf(fx);
+      if (!score) continue;
+      for (const f of analyse(score).findings)
+        out.push(`${fx.id} ${f.ruleId}: ${explain(score, f).text}`);
+    }
+    if (process.env.PRINT5) writeFileSync(process.env.PRINT5, out.join("\n"));
+    expect(out.length).toBeGreaterThan(40);
   });
 });

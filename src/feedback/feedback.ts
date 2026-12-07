@@ -9,6 +9,7 @@ import { EXPLANATIONS } from "./explanations";
 import { EXPLANATIONS2 } from "./second";
 import { EXPLANATIONS3 } from "./third";
 import { EXPLANATIONS4 } from "./fourth";
+import { EXPLANATIONS5 } from "./fifth";
 
 export type Mode = "guided" | "traditional";
 
@@ -101,6 +102,7 @@ export function pending(analysis: Analysis): PendingGroup[] {
       EXPLANATIONS2[d.ruleId]?.title ??
       EXPLANATIONS3[d.ruleId]?.title ??
       EXPLANATIONS4[d.ruleId]?.title ??
+      EXPLANATIONS5[d.ruleId]?.title ??
       d.ruleId;
     const list = groups.get(d.needs) ?? [];
     if (!list.includes(t)) list.push(t);
