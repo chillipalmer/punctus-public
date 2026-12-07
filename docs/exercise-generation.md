@@ -28,7 +28,7 @@ Domain filtering removes candidates that fail a single-bar rule against the fixe
 | CF1 | above | more than 2,000 (stopped) | 313 |
 | CF1 | below | more than 2,000 (stopped) | 152 |
 
-Recounted in M6 (2026-12-06) under the current rules, with the TypeScript solver and the corrected reference search: CF1 above has 6,841 valid and 248 clean answers, below 10,203 valid and 117 clean (testing-strategy §3.4).
+Recounted in M6 (2026-12-06) under the current rules, with the TypeScript solver and the corrected reference search: CF1 above has 6,841 valid and 248 clean answers, below 10,203 valid and 117 clean (testing-strategy §3.4). After MEL.FLAT.MIXED (2026-12-07): 232 and 113 clean; valid unchanged.
 | Fux's D cantus | above | more than 2,000 (stopped) | 1,014 |
 | Fux's D cantus | below | more than 2,000 (stopped) | 774 |
 

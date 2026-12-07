@@ -4,7 +4,7 @@ import { STARTERS, starterScore, type Starter } from "../app/exercises";
 import { parsePitch, pitchName } from "../music/pitch";
 import { analyse } from "./analysis";
 import { otherSolutions, preference, qualities, WEIGHTS } from "./solutions";
-import { withLine } from "./solver";
+import { flatCorrective, withLine } from "./solver";
 
 const cf1 = STARTERS.find((s) => s.id === "cf1") as Starter;
 const line = (s: string) => s.split(" ").map(parsePitch);
@@ -50,5 +50,44 @@ describe("other solutions", () => {
     expect(qualities(score, a).imperfect).toBeGreaterThan(qualities(score, b).imperfect);
     expect(preference(score, a)).toBeGreaterThan(preference(score, b));
     expect(a.map(pitchName)).toHaveLength(10);
+  });
+});
+
+describe("B-flat in the answers shown (Q11)", () => {
+  const none = () => null;
+  it("counts a B-flat as a correction only against an F", () => {
+    const at = (s: string) => line(s);
+    // B-natural would outline the tritone F4-B4 in a rising run
+    expect(flatCorrective(at("F4 G4 A4 Bb4"), 3, none, false)).toBe(true);
+    // ...or in a falling run down to F4
+    expect(flatCorrective(at("C5 Bb4 A4 G4 F4"), 1, none, false)).toBe(true);
+    // against a cantus F
+    expect(flatCorrective(at("D5 Bb4 A4"), 1, () => parsePitch("F3"), false)).toBe(true);
+    // no F anywhere in its motion: a colour, not a correction
+    expect(flatCorrective(at("D5 C5 Bb4 A4 B4"), 2, none, false)).toBe(false);
+    // a cantus that uses B-flat itself
+    expect(flatCorrective(at("D5 C5 Bb4 A4"), 2, none, true)).toBe(true);
+  });
+
+  it("is undecided while the line runs on into empty slots", () => {
+    expect(flatCorrective([...line("D5 C5 Bb4"), null], 2, () => null, false)).toBeNull();
+  });
+
+  it("never offers a B-flat that corrects nothing", { timeout: 120_000 }, () => {
+    for (const st of STARTERS)
+      for (const pos of ["above", "below"] as const) {
+        const score = starterScore(st, pos);
+        const cf = score.voices.find((v) => v.role === "cantus");
+        const cfPitches = (cf?.events ?? []).flatMap((e) => (e.kind === "note" ? [e.pitch] : []));
+        const hasFlat = cfPitches.some((p) => p.step === "B" && p.alter === -1);
+        for (const s of otherSolutions(score, { count: 3 }))
+          s.line.forEach((p, i) => {
+            if (p.step === "B" && p.alter === -1)
+              expect(
+                flatCorrective(s.line, i, (x) => cfPitches[x] ?? null, hasFlat),
+                `${st.id} ${pos}: ${s.line.map(pitchName).join(" ")}`,
+              ).toBe(true);
+          });
+      }
   });
 });

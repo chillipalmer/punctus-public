@@ -300,6 +300,12 @@ An **accepted outline** is two skips in one direction that either outline a majo
 * Why the d5 is exempt: Fux's approved Fig.14 rises E3–F3–A3–B♭3, a d5 outline, and Gauldin calls the d5 less crucial. The floor check keeps it unflagged.
 * Fixtures: F38, F39 (negative, the Fig.14 shape), F31 (also two fourths).
 
+**MEL.FLAT.MIXED: B♭ and B♮ close together in one line** (Q11, added 2026-12-07)
+* Principle: B♭ is an occasional correction, used "nonessentially" (Fux/Mann p.54 [S]); a tritone is always corrected with B♭ (Gauldin 16c p.19 [S]). A line that moves between B♭ and B♮ within a few notes sounds chromatic, which the style avoids [I].
+* Detection: a B♭ and a B♮ (any octave) in the counterpoint with at most `flat_mixed_window` notes between their positions, counting notes, so it carries into later species [P]. Each note is compared with the nearest earlier B.
+* Severity: warning (parameter `flat_mixed`, or off). `flat_mixed_window` = 4 [P].
+* Fixtures: F55 (three notes apart), F56 (five apart: nothing); second species F2-20.
+
 **MEL.LEADING_TONE.SKIP_UP: leading tone reached by an ascending skip** (Q18, adopted 2026-12-03)
 * Principle: "it is not so good to approach the seventh degree (leading tone) by an ascending skip … but it is permissible to approach it by a descending skip of a third" (Jeppesen p.111 [S]).
 * Window: anchored (cadence). Detection: the counterpoint's penultimate note is a semitone below the final, and the note before it skips up to it. Severity: warning.
@@ -364,14 +370,15 @@ Lesson constraints tighten the style for one exercise without changing the profi
 
 ## 4. What the rules do not yet judge (honest limits)
 
-* **Musical quality beyond these indicators.** A search with the checker found **248** counterpoints above and **117** below the original cantus CF1 (range C4–G5, and G2–D4) that raise no error, warning or suggestion (recounted 2026-12-06; 313 and 152 in Phase 0, 571 and 694 in draft 1; see testing-strategy §3.4). Many of them are dull. Ranking good from merely legal needs preference scoring (Brief §16–17). "Show other solutions" ranks by the textbooks' own priorities (§4.1); a teacher should still rank a sample blind (Q14).
-* A line that uses B♭ and then B♮ a few notes later is not yet flagged.
+* **Musical quality beyond these indicators.** A search with the checker found **232** counterpoints above and **113** below the original cantus CF1 (range C4–G5, and G2–D4) that raise no error, warning or suggestion (recounted 2026-12-07 after MEL.FLAT.MIXED; 248 and 117 on 2026-12-06, 313 and 152 in Phase 0, 571 and 694 in draft 1; see testing-strategy §3.4). Many of them are dull. Ranking good from merely legal needs preference scoring (Brief §16–17). "Show other solutions" ranks by the textbooks' own priorities (§4.1); a teacher should still rank a sample blind (Q14).
 * Tonal cantus (Kennan) needs the harmony layer, which is not specified here.
 * Cantus length (8 to 16 notes, S&S p.4) is a generator setting, not a rule.
 
 ### 4.1 Ranking valid answers ("Show other solutions")
 
 None of the sources ranks its recommendations against each other. Punctus orders them by how many of the sources in hand state each one and how firmly, reading them for the default profile (Fux). The ingredients are stated by the sources; the **order and weights are Punctus's reading [I]**. Each weight is half the one above it, so an earlier quality usually decides (`src/counterpoint/solutions.ts`). The ranking only orders valid answers; it never decides what is correct.
+
+The answers shown use B♭ only as a correction: where B♮ would form a tritone with an F, against the cantus or within the line's motion in one direction, or where the cantus itself uses B♭ (Fux/Mann p.54 [S]; Gauldin 16c p.19 [S]; Q11). The student may still write B♭ anywhere; the dead-end check and repairs search with B♭ allowed everywhere, so they never miss a completion.
 
 | # | Quality | Sources | Why it is here |
 |---|---|---|---|
@@ -398,6 +405,7 @@ None of the sources ranks its recommendations against each other. Punctus orders
 | `simultaneous_leap_max_semis` | 5 | Jeppesen p.112; S&S p.19 |
 | `outline_dissonant` | warning | S&S pp.7–8; Gauldin 16c p.19 |
 | `double_leap_strict` | off (option) | S&S pp.6–7; the maintainer 2026-12-03 |
+| `flat_mixed` / `flat_mixed_window` | warning / 4 notes | Fux/Mann p.54; Gauldin 16c p.19; window P (Q11) |
 | `overlap` | suggestion | S&S p.19; the maintainer (Q16) |
 | `spacing_max_twelfth` | off (option) | Gauldin 16c p.29; the maintainer (Q17) |
 | `spacing_suggest_semis` / `spacing_suggest_notes` | 16 / 2 | Jeppesen p.112; S&S p.19; bar count non-textbook (Open Music Theory) |

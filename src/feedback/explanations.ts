@@ -354,6 +354,12 @@ export const EXPLANATIONS: Record<string, Explanation> = {
     why: "A tritone filled in by step is avoided unless the line keeps going by step in the same direction.",
     sources: [Sed("Mann n.9 p.35")],
   },
+  "MEL.FLAT.MIXED": {
+    title: "B-flat and B-natural close together",
+    message: (v) => `${range(v)}: the line has ${v.detail} within a few notes.`,
+    why: "B-flat is an occasional correction of the tritone with F, not a second colour for B. Moving between B-flat and B-natural within a few notes sounds chromatic, which this style avoids.",
+    sources: [S("Fux/Mann p.54"), S("Gauldin 16c p.19"), P("the window of four notes")],
+  },
   "MEL.OUTLINE.DISSONANT": {
     title: "Dissonant outline",
     message: (v) =>

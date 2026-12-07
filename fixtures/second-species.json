@@ -1257,6 +1257,27 @@
      "bar": 2
     }
    ]
+  },
+  {
+   "id": "F2-20",
+   "description": "B♭4, A4, B♮4: the flat and the natural two notes apart (MEL.FLAT.MIXED, Q11).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann p.54",
+    "Gauldin 16c p.19"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4",
+   "cpt": "F4 Bb4 | A4 B4 | C5 G4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
   }
  ]
 }

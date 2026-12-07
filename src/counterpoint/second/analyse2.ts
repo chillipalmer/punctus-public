@@ -23,7 +23,7 @@ import {
   type Pitch,
   type Step,
 } from "../../music/pitch";
-import { acceptedOutline } from "../rules/melody";
+import { acceptedOutline, flatMixed } from "../rules/melody";
 import { CADENTIAL_RAISE, name } from "../rules/util";
 import type { Severity } from "../types";
 import { DEFAULT_PARAMS2, type Params2, type Sev } from "./params";
@@ -694,6 +694,20 @@ function melodicRules(
   const leaps = moves.filter(([a, b]) => melodic(a, b).size >= 3).length;
   if (complete && moves.length && leaps / moves.length > params.leap_share_suggest)
     add("MEL.STEPWISE.SHARE", "suggestion", [0, n - 1]);
+
+  // B-flat and B-natural close together in one line (Q11) [P]; the window counts notes
+  if (params.flat_mixed !== "off")
+    for (const [k, j] of flatMixed(
+      notes.map(([, p], x) => [x, p] as const),
+      params.flat_mixed_window,
+    ))
+      add(
+        "MEL.FLAT.MIXED",
+        params.flat_mixed,
+        [b_(k), b_(j)],
+        `${name(p_(k) as Pitch)} and ${name(p_(j) as Pitch)}`,
+        ev(k, j),
+      );
 
   // stepwise tritone outline not continued (Mann n.9 p.35)
   let k = 0;

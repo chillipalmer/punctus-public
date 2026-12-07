@@ -1577,6 +1577,41 @@
      "bar": 2
     }
    ]
+  },
+  {
+   "id": "F55-FLAT-MIXED",
+   "description": "B♭4 and B♮4 three notes apart in one line: MEL.FLAT.MIXED warning (open question Q11). Original.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.54",
+    "Gauldin 16c p.19"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 C4 D4 F4 E4 G4",
+   "cpt": "A4 C5 Bb4 A4 G4 B4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "warning",
+     "bar": 3
+    }
+   ]
+  },
+  {
+   "id": "F56-FLAT-APART",
+   "description": "B♭4 and B♮4 five notes apart: no finding. Original.",
+   "provenance": "original",
+   "sources": [
+    "Gauldin 16c p.19"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 C4 D4 F4 E4 G4",
+   "cpt": "Bb4 C5 A4 D5 C5 B4",
+   "fragment": true,
+   "expect": []
   }
  ]
 }

@@ -23,7 +23,8 @@
     "crossing_suggest_bars": 4,
     "closing_classes": ["1", "8"],
     "leap_share_suggest": 0.5,
-    "simultaneous_leap_max_semis": 5
+    "simultaneous_leap_max_semis": 5,
+    "flat_mixed_window": 4
   },
   "rules": {
     "CP1.VERT.DISSONANCE": {
@@ -133,6 +134,10 @@
       "severity": "warning"
     },
     "MEL.OUTLINE.DISSONANT": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "MEL.FLAT.MIXED": {
       "enabled": true,
       "severity": "warning"
     },

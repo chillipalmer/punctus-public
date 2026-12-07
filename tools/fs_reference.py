@@ -170,6 +170,28 @@ class Params:
     outline_dissonant: str = "warning"          # MEL.OUTLINE.DISSONANT severity, or "off"
     # Added 2026-12-03, the maintainer's decision on consecutive leaps (exercise-generation.md 3.1)
     double_leap_strict: str = "off"            # MEL.LEAP.CONSECUTIVE_STRICT: off|suggestion|warning. S&S pp.6-7
+    # Added 2026-12-07 (Q11): B-flat and B-natural close together in one line [P]
+    flat_mixed: str = "warning"                # MEL.FLAT.MIXED: off|suggestion|warning
+    flat_mixed_window: int = 4                 # ...when they are at most this many notes apart
+
+
+def flat_mixed(line, window: int):
+    """MEL.FLAT.MIXED: B-flat and B-natural at most `window` notes apart in one line (Q11) [P].
+    line: list of (position, pitch or None), positions counting notes. Returns (k, j) index pairs
+    into line, one for each note whose nearest earlier B of the other kind is within the window."""
+    out = []
+    for j, (pj, q) in enumerate(line):
+        if q is None or q.step != "B" or q.alter not in (0, -1):
+            continue
+        for k in range(j - 1, -1, -1):
+            pk, p = line[k]
+            if pj - pk > window:
+                break
+            if p is not None and p.step == "B" and p.alter in (0, -1):
+                if p.alter != q.alter:
+                    out.append((k, j))
+                break
+    return out
 
 
 def accepted_outline(p: Pitch, q: Pitch, r: Pitch) -> bool:
@@ -373,6 +395,11 @@ def analyse(final: str, cf, cpt, cf_position: str, fragment: bool = False, param
         add("MEL.STEPWISE.SHARE", "suggestion", [1, n], f"{leaps}/{len(moves)} moves are skips")
     if reps > params.max_repetitions_total:
         add("MEL.REPEAT.COUNT", "warning", [1, n], f"{reps} repetitions")
+
+    # B-flat and B-natural close together in one line (Q11) [P]
+    if params.flat_mixed != "off":
+        for k, j in flat_mixed(notes, params.flat_mixed_window):
+            add("MEL.FLAT.MIXED", params.flat_mixed, [notes[k][0] + 1, notes[j][0] + 1], f"{notes[k][1]} and {notes[j][1]}")
 
     # stepwise tritone outline not continued (Mann n.9 p.35)
     k = 0

@@ -41,7 +41,7 @@ Rules for fixtures:
 |---|---|---|
 | `fixtures/first-species.json` | v0.6.0, 71 fixtures, all pass the oracle | 2 Fux exemplars, 16 full exercises, 53 fragments; 5 fixtures test profile options |
 | `fixtures/cantus.json` | v0.1.0, 27 fixtures, all pass the oracle | Fux's five cantus and two Cherubini subjects, 20 original cases, one or more per CF rule |
-| `fixtures/solver-solutions.json` | 400 cases, generated | Clean counterpoints from the oracle's `search()`; the differential test checks the engine agrees and finds them clean |
+| `fixtures/solver-solutions.json` | 384 cases, generated | Clean counterpoints from the oracle's `search()`; the differential test checks the engine agrees and finds them clean |
 | `fixtures/theory.json` | v0.1.0, 30 cases, all pass the oracle | Hand-written spelled-pitch, interval and direction cases (§3.1) |
 | `fixtures/cantus.json` | To write in M2 | Fux's five cantus, Cherubini's, original cantus, and CF rule cases (§3.3) |
 | `fixtures/solver.json` | To write in M6 | Solvable, unsolvable and budget cases (§3.4) |
@@ -119,7 +119,7 @@ The counts are regression values. They change only when a rule changes, and the 
 
 `tools/fs_reference.py` was written straight from the rulebook during Phase 0 and is dependency-free. From M2 onwards:
 
-* **Corpus (built in M2, `src/counterpoint/differential.test.ts`):** all fixtures; 10,000 seeded random exercises (both positions, random modes and lengths, accidentals, empty slots, fragments and profile options); the 400 clean solutions in `fixtures/solver-solutions.json`; 1,600 near misses made from them by changing one or two notes, half of them cut off part-way as unfinished exercises; 3,000 random cantus lines. The test also checks that the random inputs make every counterpoint rule fire at least once.
+* **Corpus (built in M2, `src/counterpoint/differential.test.ts`):** all fixtures; 10,000 seeded random exercises (both positions, random modes and lengths, accidentals, empty slots, fragments and profile options); the 384 clean solutions in `fixtures/solver-solutions.json`; 1,600 near misses made from them by changing one or two notes, half of them cut off part-way as unfinished exercises; 3,000 random cantus lines. The test also checks that the random inputs make every counterpoint rule fire at least once.
 * **Comparison:** the full finding list (rule, severity, first and last bar) and the deferred list must be identical. The whole corpus runs on every commit (about ten seconds). Solver output from the TypeScript solver was added in M6 (seeded answers for every starter cantus, both positions). Still to add: every cantus in the library (M7).
 * **Resolving a difference:** the rulebook decides. Fix whichever side is wrong; if the rulebook was unclear, clarify it and add a fixture that pins the case down.
 

@@ -15,6 +15,7 @@ export interface Params2 extends Params {
   consecutive_perfect_contrary: Sev;
   outline_dissonant: Sev;
   double_leap_strict: Sev;
+  flat_mixed: Sev;
   accented_perfects: Sev;
   accented_save_leap: number;
   accented_direct: Sev;
@@ -46,11 +47,13 @@ export const DEFAULT_PARAMS2: Params2 = {
   closing_classes: ["1", "8"],
   leap_share_suggest: 0.5,
   simultaneous_leap_max_semis: 5,
+  flat_mixed_window: 4,
   spacing_max_twelfth: "off",
   overlap: "suggestion",
   consecutive_perfect_contrary: "off",
   outline_dissonant: "warning",
   double_leap_strict: "off",
+  flat_mixed: "warning",
   accented_perfects: "error",
   accented_save_leap: 4,
   accented_direct: "error",
