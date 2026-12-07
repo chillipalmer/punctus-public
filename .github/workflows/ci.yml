@@ -9,6 +9,8 @@ jobs:
   oracle:
     name: Reference checker and fixtures
     runs-on: ubuntu-latest
+    # The private mirror (chillipalmer/punctus) has no Actions minutes; run only here.
+    if: github.repository == 'chillipalmer/punctus-public'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,6 +25,8 @@ jobs:
   web:
     name: Lint, typecheck, unit tests, build
     runs-on: ubuntu-latest
+    # The private mirror (chillipalmer/punctus) has no Actions minutes; run only here.
+    if: github.repository == 'chillipalmer/punctus-public'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,6 +43,8 @@ jobs:
   e2e:
     name: End-to-end (Playwright)
     runs-on: ubuntu-latest
+    # The private mirror (chillipalmer/punctus) has no Actions minutes; run only here.
+    if: github.repository == 'chillipalmer/punctus-public'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -52,6 +58,8 @@ jobs:
   e2e-browsers:
     name: End-to-end on Firefox and WebKit
     runs-on: ubuntu-latest
+    # The private mirror (chillipalmer/punctus) has no Actions minutes; run only here.
+    if: github.repository == 'chillipalmer/punctus-public'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
