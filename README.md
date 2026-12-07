@@ -6,31 +6,31 @@ An interactive counterpoint tutor (working name, from _punctus contra punctum_, 
 
 Punctus teaches two-voice species counterpoint in the strict style of Fux's _Gradus ad Parnassum_ (1725), with a Renaissance vocal profile after Jeppesen and Gauldin. A tonal profile after Kennan and Gauldin is planned.
 
-- **Workspace.** Write a counterpoint above or below a cantus firmus in first, second or third species, and get feedback as you go: each finding is explained, with graded hints and a suggested correction.
+- **Workspace.** Write a counterpoint above or below a cantus firmus in first, second, third or fourth species, and get feedback as you go: each finding is explained, with graded hints and a suggested correction.
 - **Solutions.** See other correct counterpoints to the same cantus, ranked by the textbooks' priorities.
 - **Playback** of the exercise, and of the original against a correction.
 - **Library.** Historical cantus firmi (Fux, Cherubini) and original ones, a cantus generator, "spot the error" exercises and composing your own cantus.
-- **Learn.** Short lessons with engraved, playable examples and drills, from intervals through first, second and third species, with suggestions based on the mistakes you make.
+- **Learn.** Short lessons with engraved, playable examples and drills, from intervals through the first four species, with suggestions based on the mistakes you make.
 - **Progress** is kept in the browser and works offline. A backup file moves it between devices; there are no accounts and no server.
 
 Every rule is cited to the page in the sources (see `docs/source-review.md`). Explanations and examples are original; only public-domain music (Fux 1725, Cherubini) is reproduced.
 
-| Document                                                           | What it is                                              |
-| ------------------------------------------------------------------ | ------------------------------------------------------- |
-| [docs/source-review.md](docs/source-review.md)                     | The sources and citation conventions                    |
-| [docs/rule-profile-comparison.md](docs/rule-profile-comparison.md) | How the traditions differ; the rule profiles            |
-| [docs/counterpoint-rulebook.md](docs/counterpoint-rulebook.md)     | First-species rulebook                                  |
-| [docs/rulebook-second-species.md](docs/rulebook-second-species.md) | Second-species rulebook                                 |
-| [docs/rulebook-third-species.md](docs/rulebook-third-species.md)   | Third-species rulebook                                  |
-| [docs/rulebook-fourth-species.md](docs/rulebook-fourth-species.md) | Fourth-species rulebook (reference checker only so far) |
-| [docs/open-questions.md](docs/open-questions.md)                   | Open musical questions and decisions taken              |
-| [docs/musical-data-model.md](docs/musical-data-model.md)           | Musical data model                                      |
-| [docs/architecture.md](docs/architecture.md)                       | Technical architecture                                  |
-| [docs/exercise-generation.md](docs/exercise-generation.md)         | Solver, generator and cantus-firmus rules               |
-| [docs/cantus-sources.md](docs/cantus-sources.md)                   | Public-domain cantus firmus sources                     |
-| [docs/learn-section.md](docs/learn-section.md)                     | The Learn section                                       |
-| [docs/mvp-plan.md](docs/mvp-plan.md)                               | MVP plan and milestones                                 |
-| [docs/testing-strategy.md](docs/testing-strategy.md)               | Testing strategy                                        |
+| Document                                                           | What it is                                   |
+| ------------------------------------------------------------------ | -------------------------------------------- |
+| [docs/source-review.md](docs/source-review.md)                     | The sources and citation conventions         |
+| [docs/rule-profile-comparison.md](docs/rule-profile-comparison.md) | How the traditions differ; the rule profiles |
+| [docs/counterpoint-rulebook.md](docs/counterpoint-rulebook.md)     | First-species rulebook                       |
+| [docs/rulebook-second-species.md](docs/rulebook-second-species.md) | Second-species rulebook                      |
+| [docs/rulebook-third-species.md](docs/rulebook-third-species.md)   | Third-species rulebook                       |
+| [docs/rulebook-fourth-species.md](docs/rulebook-fourth-species.md) | Fourth-species rulebook                      |
+| [docs/open-questions.md](docs/open-questions.md)                   | Open musical questions and decisions taken   |
+| [docs/musical-data-model.md](docs/musical-data-model.md)           | Musical data model                           |
+| [docs/architecture.md](docs/architecture.md)                       | Technical architecture                       |
+| [docs/exercise-generation.md](docs/exercise-generation.md)         | Solver, generator and cantus-firmus rules    |
+| [docs/cantus-sources.md](docs/cantus-sources.md)                   | Public-domain cantus firmus sources          |
+| [docs/learn-section.md](docs/learn-section.md)                     | The Learn section                            |
+| [docs/mvp-plan.md](docs/mvp-plan.md)                               | MVP plan and milestones                      |
+| [docs/testing-strategy.md](docs/testing-strategy.md)               | Testing strategy                             |
 
 ## Development
 

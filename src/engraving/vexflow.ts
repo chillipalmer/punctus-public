@@ -174,6 +174,37 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
     });
   }
 
+  // ties: a curve from notehead to notehead, away from the other voice (above in the upper
+  // voice, below in the lower), drawn as a thin crescent as engravers do
+  const NS = "http://www.w3.org/2000/svg";
+  score.voices.forEach((voice, vi) => {
+    const up = score.voices.length > 1 ? vi === 0 : true;
+    voice.events.forEach((e, k) => {
+      const next = voice.events[k + 1];
+      if (e.kind !== "note" || !e.tieToNext || next?.kind !== "note") return;
+      const a = noteheads.get(e.id);
+      const b = noteheads.get(next.id);
+      if (!a || !b) return;
+      const sp = layout.space;
+      const dir = up ? -1 : 1;
+      const x1 = a.x + sp * 0.75;
+      const x2 = b.x - sp * 0.75;
+      const y = a.y + dir * sp * 0.6;
+      const mx = (x1 + x2) / 2;
+      const outer = y + dir * sp * 1.1;
+      const inner = y + dir * sp * 0.85;
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute(
+        "d",
+        `M${x1.toFixed(2)} ${y.toFixed(2)} Q${mx.toFixed(2)} ${(2 * outer - y).toFixed(2)} ${x2.toFixed(2)} ${y.toFixed(2)} ` +
+          `Q${mx.toFixed(2)} ${(2 * inner - y).toFixed(2)} ${x1.toFixed(2)} ${y.toFixed(2)}Z`,
+      );
+      path.setAttribute("class", "tie");
+      path.setAttribute("data-tie", `${e.id}-${next.id}`);
+      svg.appendChild(path);
+    });
+  });
+
   if (firstStaves.length > 1) {
     const top = firstStaves[0] as InstanceType<VF["Stave"]>;
     const bottom = firstStaves[firstStaves.length - 1] as InstanceType<VF["Stave"]>;

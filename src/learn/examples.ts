@@ -50,6 +50,14 @@ function voiceFrom(
         duration: rat(1, per),
         locked: true,
       };
+      // fourth species: "~" is the note before, tied over
+      if (tok === "~") {
+        const prev = events[events.length - 1];
+        if (prev?.kind !== "note") throw new RangeError(`bar ${b + 1} ties from nothing`);
+        events[events.length - 1] = { ...prev, tieToNext: true };
+        events.push({ ...base, kind: "note", pitch: prev.pitch, tieToNext: false });
+        return;
+      }
       events.push(
         tok === "r"
           ? { ...base, kind: "rest" }

@@ -8,7 +8,14 @@ import { midi, pitchName, type Pitch } from "../music/pitch";
 import type { Score } from "../model/types";
 import { analyse } from "./analysis";
 import { resolveProfile, type ResolvedProfile } from "./profiles";
-import { counterpointIndex, counterpointLine, lineBars, solve, withLine } from "./solver";
+import {
+  counterpointIndex,
+  counterpointLine,
+  lineBars,
+  solve,
+  tiePositions,
+  withLine,
+} from "./solver";
 
 export interface RankedSolution {
   line: Pitch[];
@@ -54,20 +61,34 @@ export const WEIGHTS: Readonly<Record<keyof Qualities, number>> = {
 
 export function qualities(
   score: Score,
-  line: readonly Pitch[],
+  full: readonly Pitch[],
   profile?: ResolvedProfile,
 ): Qualities & { remarks: number } {
+  let line = full;
   const ci = counterpointIndex(score);
   const cantus = score.voices[1 - ci];
   const cf = cantus?.events.map((e) => (e.kind === "note" ? e.pitch : null)) ?? [];
-  const n = line.length;
   const bars = cf.length;
-  const barOf = lineBars(score);
   const above = ci === 0;
+  const fourth = score.context?.species === 4;
   // vertical measures read the downbeats: the first note of each bar (every note in first
-  // species; in second species the weak-beat notes are judged by the rules, not ranked) [I]
+  // species; in second species the weak-beat notes are judged by the rules, not ranked) [I].
+  // Fourth species reads its reduction instead: the second halves, with the ties left out
+  // (rulebook-fourth-species.md T4.REDUCTION), and its melody is the struck notes [I].
   const down: (Pitch | null)[] = new Array<Pitch | null>(bars).fill(null);
-  for (let i = n - 1; i >= 0; i--) down[barOf[i] as number] = line[i] as Pitch;
+  const allBars = lineBars(score);
+  if (fourth)
+    line.forEach((p, i) => {
+      down[allBars[i] as number] = p;
+    });
+  else for (let i = line.length - 1; i >= 0; i--) down[allBars[i] as number] = line[i] as Pitch;
+  if (fourth) {
+    const ties = tiePositions(score);
+    line = line.filter(
+      (p, i) => !(ties.has(i) && line[i - 1] && pitchName(line[i - 1] as Pitch) === pitchName(p)),
+    );
+  }
+  const n = line.length;
   let imperfect = 0;
   let contrary = 0;
   let steps = 0;
@@ -92,7 +113,7 @@ export function qualities(
   for (const p of line) counts.set(pitchName(p), (counts.get(pitchName(p)) ?? 0) + 1);
   const high = Math.max(...line.map(midi));
   const atTop = line.filter((p) => midi(p) === high).length;
-  const remarks = analyse(withLine(score, line), profile ? { profile } : {}).findings.filter(
+  const remarks = analyse(withLine(score, full), profile ? { profile } : {}).findings.filter(
     (f) => f.severity === "warning" || f.severity === "suggestion",
   ).length;
   const moves = Math.max(1, n - 1);

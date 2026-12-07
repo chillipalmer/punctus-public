@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fixtureToScore } from "../model/fixtureLoader";
+import { fixtureToScore, fourthFixtureToScore } from "../model/fixtureLoader";
 import { checkInvariants } from "../model/invariants";
 import type { NoteRef, Score, Voice } from "../model/types";
 import { secondSpeciesExercise, STARTERS } from "../library/exercises";
@@ -196,5 +196,75 @@ describe("second species editing", () => {
     });
     s = reduce(s, { type: "toggle-rest" });
     expect(s.notice).toMatch(/Only the first half/);
+  });
+});
+
+describe("fourth species editing", () => {
+  const four = (cptLine: string) => {
+    const s = fourthFixtureToScore({
+      id: "t",
+      description: "",
+      final: "D",
+      cfPosition: "lower",
+      cf: "D4 F4 E4 D4",
+      cpt: cptLine,
+    });
+    if (!s) throw new Error("not held");
+    return s;
+  };
+  const ref = (id: string): NoteRef => ({ voiceId: "cpt", eventId: id });
+  const ev = (s: Score, id: string) => s.voices[0]?.events.find((e) => e.id === id);
+  const tied = (s: Score, id: string) => {
+    const e = ev(s, id);
+    return e?.kind === "note" && e.tieToNext;
+  };
+  const p = (s: Score, id: string) => {
+    const e = ev(s, id);
+    return e?.kind === "note" ? pitchName(e.pitch) : e?.kind;
+  };
+
+  it("ties a second half over into an empty downbeat as it is entered", () => {
+    const s = run(initialState(four("r _ | _ _ | _ _ | _")), {
+      type: "set-pitch",
+      ref: ref("cpt1b"),
+      pitch: parsePitch("A4"),
+    });
+    expect(p(s.score, "cpt2a")).toBe("A4");
+    expect(tied(s.score, "cpt1b")).toBe(true);
+    expect(checkInvariants(s.score)).toEqual([]);
+    // undone as one step
+    expect(p(run(s, { type: "undo" }).score, "cpt2a")).toBe("slot");
+  });
+
+  it("carries the tie when a tied note changes, and breaks it when the held note changes", () => {
+    let s = initialState(four("r A4 | ~ G4 | ~ F4 | _"));
+    s = run(s, { type: "select", ref: ref("cpt1b") }, { type: "step", delta: 1 });
+    expect([p(s.score, "cpt1b"), p(s.score, "cpt2a"), tied(s.score, "cpt1b")]).toEqual([
+      "B4",
+      "B4",
+      true,
+    ]);
+    s = run(s, { type: "select", ref: ref("cpt3a") }, { type: "letter", step: "E" });
+    expect(tied(s.score, "cpt2b")).toBe(false);
+    expect(p(s.score, "cpt2b")).toBe("G4");
+    expect(checkInvariants(s.score)).toEqual([]);
+  });
+
+  it("toggles a tie from either side of the bar line", () => {
+    let s = initialState(four("r A4 | ~ G4 | ~ F4 | _"));
+    s = run(s, { type: "select", ref: ref("cpt2a") }, { type: "toggle-tie" });
+    expect(tied(s.score, "cpt1b")).toBe(false);
+    expect(p(s.score, "cpt2a")).toBe("A4");
+    s = run(s, { type: "select", ref: ref("cpt1b") }, { type: "toggle-tie" });
+    expect(tied(s.score, "cpt1b")).toBe(true);
+    s = run(s, { type: "select", ref: ref("cpt2a") }, { type: "clear" });
+    expect(tied(s.score, "cpt1b")).toBe(false);
+    expect(p(s.score, "cpt2a")).toBe("slot");
+    expect(checkInvariants(s.score)).toEqual([]);
+  });
+
+  it("refuses a tie outside fourth species", () => {
+    const s = run(initialState(score("D5 _ _ _ _ _ _ _ _ _")), { type: "toggle-tie" });
+    expect(s.notice).toMatch(/fourth species/);
   });
 });

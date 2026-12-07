@@ -198,3 +198,26 @@ export function thirdSpeciesExercise(s: Starter, position: Position): Score {
     },
   };
 }
+
+/**
+ * A fourth-species (syncopation) exercise on the same cantus (rulebook-fourth-species.md
+ * T4.BAR): two half notes against each cantus note, the second tied over into the next bar,
+ * starting with the half rest the sources show, and one whole note in the last bar. The editor
+ * ties each second half over as it is entered.
+ */
+export function fourthSpeciesExercise(s: Starter, position: Position): Score {
+  const second = secondSpeciesExercise(s, position);
+  return {
+    ...second,
+    id: `${s.id}-${position}-4`,
+    title: `Fourth species ${position}, ${s.name}`,
+    context: {
+      ...(second.context as NonNullable<Score["context"]>),
+      species: 4,
+      ratio: [2, 1],
+      instructions: {
+        text: `Write a syncopated line ${position} the cantus: each second half is tied over into the next bar, and one whole note ends the exercise. A tied note that clashes with the new cantus note is a suspension: it must step down to a consonance. Enter the second halves; each is tied over for you (press T to break or restore a tie, R for the opening rest).`,
+      },
+    },
+  };
+}

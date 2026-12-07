@@ -11,6 +11,7 @@ import type { Score, Voice } from "../model/types";
 import { spokenInterval } from "../editor/describe";
 import { EXPLANATIONS2, MESSAGES2, viewOf2 } from "./second";
 import { EXPLANATIONS3, MESSAGES3, viewOf3 } from "./third";
+import { EXPLANATIONS4, MESSAGES4, viewOf4 } from "./fourth";
 
 /** Claim types (source-review.md §1). */
 export type Claim = "S" | "S-ed" | "S-ex" | "E" | "I" | "P";
@@ -574,6 +575,12 @@ export function explain(
     const message = MESSAGES3[f.ruleId];
     if (ex && message)
       return { title: ex.title, text: fixArticles(message(viewOf3(score, f))), ex };
+  }
+  if (score.context?.species === 4) {
+    const ex = EXPLANATIONS[f.ruleId] ?? EXPLANATIONS4[f.ruleId];
+    const message = MESSAGES4[f.ruleId];
+    if (ex && message)
+      return { title: ex.title, text: fixArticles(message(viewOf4(score, f))), ex };
   }
   const ex = EXPLANATIONS[f.ruleId];
   if (!ex)

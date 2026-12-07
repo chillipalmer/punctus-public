@@ -82,6 +82,10 @@ export function describeSelection(score: Score, ref: NoteRef | null): string {
   const parts = [
     `Bar ${bar + 1} of ${barCount(score)}${half}, ${voice.name.toLowerCase()}: ${contentOf(voice, index)}.`,
   ];
+  const before = voice.events[index - 1];
+  if (event.kind === "note" && before?.kind === "note" && before.tieToNext)
+    parts.push("Tied over from the note before.");
+  if (event.kind === "note" && event.tieToNext) parts.push("Tied over into the next bar.");
   const time = event.onset.n / event.onset.d + 1e-6;
   for (const other of score.voices) {
     if (other.id === voice.id) continue;
@@ -98,7 +102,13 @@ export function describeScore(score: Score): string {
   return score.voices
     .map(
       (v) =>
-        `${v.name}${v.editable ? "" : " (given)"}: ${v.events.map((_, i) => contentOf(v, i)).join(", ")}.`,
+        `${v.name}${v.editable ? "" : " (given)"}: ${v.events
+          .map((_, i) => {
+            const prev = v.events[i - 1];
+            const tied = prev?.kind === "note" && prev.tieToNext;
+            return tied ? `${contentOf(v, i)} tied` : contentOf(v, i);
+          })
+          .join(", ")}.`,
     )
     .join(" ");
 }

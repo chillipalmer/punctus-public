@@ -64,6 +64,8 @@ Every pruning step is an optimisation. It must never remove a valid solution or 
 2. **Arc consistency between adjacent slots.** For each pair of neighbouring slots, drop a pitch if no pitch in the neighbour's domain forms a legal pair with it (motion into perfects, leap into an octave, forbidden melodic intervals). Repeat until nothing changes.
 3. **Validator pruning during search**, as in §2.2.
 
+**Fourth species.** A downbeat judged without the note before it reads as struck, so a suspension would look unprepared, and the filters above would not be sound there. The solver therefore searches twice. First every free downbeat after a second half is tied over (the species proper): only the struck notes are searched, and their domains are pruned with each trial note held over into the next downbeat, which judges every suspension with its preparation. If that search has no answer, a second search lets the syncopation break, without the filters. Answers are ranked on their reduction: the second halves against the cantus, and the struck notes as the line (rulebook-fourth-species.md T4.REDUCTION).
+
 Each derived filter has a soundness test: on every fixture cantus and a seeded sample of generated ones, the full solution set must be identical with and without the filter (architecture §5.3).
 
 ### 2.4 Budgets and honest answers

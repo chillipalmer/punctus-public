@@ -159,7 +159,7 @@ test("second-species lessons engrave half notes and the opening rest, and play t
   await expect(page.getByRole("button", { name: /6\.1 Four notes against one/ })).toBeVisible();
 });
 
-test("third-species lessons engrave quarter notes and lead to the exercises", async ({ page }) => {
+test("third-species lessons engrave quarter notes", async ({ page }) => {
   await page.goto("/#learn/6.1");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("6.1 Four notes against one");
   const ex = page.getByTestId("ex-6.1-whole");
@@ -171,5 +171,19 @@ test("third-species lessons engrave quarter notes and lead to the exercises", as
   await expect(page.getByTestId("ex-6.2-upper")).toContainText("✗ Weak");
   await page.goto("/#learn/6.3");
   await expect(page.getByTestId("ex-6.3-near")).toContainText("✗ Weak");
+});
+
+test("fourth-species lessons engrave ties and lead to the exercises", async ({ page }) => {
+  await page.goto("/#learn/7.1");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("7.1 Syncopation");
+  const ex = page.getByTestId("ex-7.1-whole");
+  await expect(ex).toContainText("✓ Good");
+  // eight ties: every second half but the last is held over
+  await expect(ex.locator("svg path.tie")).toHaveCount(8);
+  await page.goto("/#learn/7.2");
+  await expect(page.getByTestId("ex-7.2-sevensix")).toContainText("✓ Good");
+  await expect(page.getByTestId("ex-7.2-unprepared")).toContainText("✗ Weak");
+  await page.goto("/#learn/7.3");
+  await expect(page.getByTestId("ex-7.3-suspended")).toContainText("✗ Weak");
   await expect(page.getByRole("button", { name: /Go to the exercises/ })).toBeVisible();
 });
