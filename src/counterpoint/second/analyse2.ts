@@ -601,14 +601,38 @@ export function analyse2(
 
 type Note = readonly [number, Pitch | null];
 
-/** The first-species melodic rules (rulebook §3.5) applied to the line of half notes. */
-function melodicRules(
+/** The parameters the melodic rules read. */
+export type MelodicParams = Pick<
+  Params2,
+  | "leap_recovery_min_semis"
+  | "mel_leap_severity"
+  | "double_leap_strict"
+  | "leap_share_suggest"
+  | "flat_mixed"
+  | "flat_mixed_window"
+  | "outline_dissonant"
+  | "ambitus_warn_semis"
+  | "ambitus_error_semis"
+>;
+
+/**
+ * The first-species melodic rules (rulebook §3.5) applied to a line of shorter notes: half notes
+ * here, quarters in third species (tools/ss_reference.py `melodic_rules`). `evs[k]` is the event
+ * of `notes[k]`, passed back to `add` so a finding can point at its notes.
+ */
+export function melodicRules<E>(
   notes: readonly Note[],
-  evs: readonly Ev2[],
+  evs: readonly E[],
   n: number,
   complete: boolean,
-  params: Params2,
-  add: Add,
+  params: MelodicParams,
+  add: (
+    rule: string,
+    sev: Sev,
+    bars: readonly number[],
+    detail?: string,
+    events?: readonly (E | null | undefined)[],
+  ) => void,
 ) {
   const ev = (...ks: number[]) => ks.map((k) => evs[k]);
   const p_ = (k: number) => (notes[k] as Note)[1];

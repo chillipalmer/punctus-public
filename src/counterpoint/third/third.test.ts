@@ -1,0 +1,229 @@
+// Third species: the engine reproduces every fixture of the shared contract
+// (fixtures/third-species.json; rulebook-third-species.md §6), as tools/ts_reference.py does,
+// and agrees with the reference checker on random inputs.
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import {
+  parsePitch,
+  pitch,
+  pitchName,
+  STEPS,
+  stepBy,
+  type Pitch,
+  type Step,
+} from "../../music/pitch";
+import { analyse3, parseBars } from "./analyse3";
+import { params3, type Params3 } from "./params";
+
+interface Fx3 {
+  id: string;
+  final: Step;
+  cf: string;
+  cpt: string;
+  cfPosition: "lower" | "upper";
+  fragment?: boolean;
+  profile?: string;
+  params?: Partial<Params3>;
+  expect?: { rule: string; severity: string; bar: number }[];
+  deferred?: string[];
+}
+
+const FIXTURES = (
+  JSON.parse(readFileSync("fixtures/third-species.json", "utf8")) as { fixtures: Fx3[] }
+).fixtures;
+
+const line = (s: string) =>
+  s
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((t) => (t === "_" || t === "?" ? null : parsePitch(t)));
+
+describe("third-species fixtures", () => {
+  it("has the 55 fixtures of the contract", () => expect(FIXTURES.length).toBe(55));
+
+  it.each(FIXTURES.map((f) => [f.id, f] as const))("%s", (_id, fx) => {
+    const { findings, deferred } = analyse3(
+      fx.final,
+      line(fx.cf),
+      parseBars(fx.cpt),
+      fx.cfPosition,
+      fx.fragment ?? false,
+      params3(fx.profile ?? "strict-fux-2v", fx.params ?? {}),
+    );
+    const key = (r: string, s: string, b: number) => `${r}|${s}|${b}`;
+    const got = [...new Set(findings.map((f) => key(f.rule, f.severity, f.bars[0])))].sort();
+    const want = [...new Set((fx.expect ?? []).map((e) => key(e.rule, e.severity, e.bar)))].sort();
+    expect(got).toEqual(want);
+    for (const d of fx.deferred ?? []) expect([...deferred], d).toContain(d);
+  });
+
+  it("points every note-level finding at counterpoint notes", () => {
+    for (const fx of FIXTURES) {
+      const { findings } = analyse3(
+        fx.final,
+        line(fx.cf),
+        parseBars(fx.cpt),
+        fx.cfPosition,
+        fx.fragment ?? false,
+        params3(fx.profile ?? "strict-fux-2v", fx.params ?? {}),
+      );
+      for (const f of findings) {
+        if (f.rule.startsWith("CP3.RHYTHM") || /SHARE|AMBITUS|REPEATED|COUNT|CROSSING/.test(f.rule))
+          continue;
+        expect(f.events.length, `${fx.id} ${f.rule}`).toBeGreaterThan(0);
+        // the notes lie in the finding's bars, or next to them (a neighbour note's resolution)
+        const inside = f.events.filter((e) => e.bar + 1 >= f.bars[0] && e.bar + 1 <= f.bars[1]);
+        expect(inside.length, `${fx.id} ${f.rule}`).toBeGreaterThan(0);
+        for (const e of f.events) {
+          expect(e.bar + 1, `${fx.id} ${f.rule}`).toBeGreaterThanOrEqual(f.bars[0] - 1);
+          expect(e.bar + 1, `${fx.id} ${f.rule}`).toBeLessThanOrEqual(f.bars[1] + 1);
+        }
+      }
+    }
+  });
+});
+
+interface Case {
+  final: string;
+  cf: string;
+  cpt: string;
+  cfPosition: "lower" | "upper";
+  fragment: boolean;
+  profile: string;
+  params: Record<string, unknown>;
+}
+
+/** Runs tools/ts_reference.py on many cases in one Python process. */
+function oracle3(cases: Case[]): { keys: string[]; deferred: string[] }[] {
+  const script = [
+    "import importlib.util, json, sys",
+    "sys.path.insert(0, 'tools')",
+    "spec = importlib.util.spec_from_file_location('ts', 'tools/ts_reference.py')",
+    "ts = importlib.util.module_from_spec(spec); spec.loader.exec_module(ts)",
+    "out = []",
+    "for c in json.load(sys.stdin):",
+    "    prm = ts.profile_params(c['profile'], {k: (tuple(v) if isinstance(v, list) else v) for k, v in c['params'].items()})",
+    "    f, d = ts.analyse3(c['final'], ts.parse_line(c['cf']), ts.parse_bars(c['cpt']), c['cfPosition'], c['fragment'], prm)",
+    "    out.append({'keys': sorted(f'{x.rule}|{x.severity}|{x.bars[0]}|{x.bars[-1]}' for x in f), 'deferred': sorted(d)})",
+    "print(json.dumps(out))",
+  ].join("\n");
+  const raw = execFileSync("python3", ["-I", "-c", script], {
+    input: JSON.stringify(cases),
+    encoding: "utf8",
+    maxBuffer: 256 << 20,
+  });
+  return JSON.parse(raw) as { keys: string[]; deferred: string[] }[];
+}
+
+/** Small seeded PRNG (mulberry32), so a failure can be replayed. */
+function rng(seed: number) {
+  let a = seed >>> 0;
+  const next = () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  return {
+    int: (lo: number, hi: number) => lo + Math.floor(next() * (hi - lo + 1)),
+    pick: <T>(xs: readonly T[]): T => xs[Math.floor(next() * xs.length)] as T,
+    chance: (p: number) => next() < p,
+  };
+}
+
+describe("third species against the reference checker", () => {
+  it("reports the same findings and deferred rules on 800 random inputs", () => {
+    const r = rng(2027);
+    const FINALS = ["D", "E", "F", "G", "A", "C"] as const;
+    const walk = (start: Pitch, n: number, accidentals: boolean, steps: number): Pitch[] => {
+      const out = [start];
+      for (let i = 1; i < n; i++) {
+        const prev = out[i - 1] as Pitch;
+        const move = r.chance(steps) ? r.pick([-1, 1]) : r.pick([-4, -3, -2, 0, 2, 3, 4, 5, 7]);
+        let p = stepBy(pitch(prev.step, 0, prev.octave), move);
+        if (accidentals && r.chance(0.05)) p = pitch(p.step, r.pick([-1, 1] as const), p.octave);
+        out.push(p);
+      }
+      return out;
+    };
+    const cases: Case[] = [];
+    for (let c = 0; c < 800; c++) {
+      const final = r.pick(FINALS);
+      const n = r.int(4, 11);
+      const cf = walk(pitch(final, 0, 4), n, false, 0.6);
+      const cfPosition = r.pick(["lower", "upper"] as const);
+      const fragment = r.chance(0.2);
+      const notes = walk(
+        pitch(r.pick(STEPS), 0, cfPosition === "lower" ? 4 : 3),
+        4 * n,
+        true,
+        0.75,
+      );
+      const tok = (k: number) => (r.chance(0.03) ? "_" : pitchName(notes[k] as Pitch));
+      const bars: string[] = [];
+      for (let i = 0; i < n; i++) {
+        const q = [0, 1, 2, 3].map((j) => tok(4 * i + j));
+        if (i === n - 1 && !fragment && r.chance(0.95)) bars.push(tok(4 * i));
+        else if (i === n - 2 && r.chance(0.2)) bars.push(r.chance(0.5) ? q[0]! : `${q[0]} ${q[2]}`);
+        else if (r.chance(0.02)) bars.push(`${q[0]} ${q[1]}`);
+        else {
+          if (i === 0 && r.chance(0.4)) {
+            const lead = r.pick([1, 1, 1, 2, 3]);
+            for (let j = 0; j < lead; j++) q[j] = "r";
+          } else if (r.chance(0.01)) q[r.int(0, 3)] = "r";
+          bars.push(q.join(" "));
+        }
+      }
+      const profile = r.pick(["strict-fux-2v", "fux-literal", "renaissance-vocal"]);
+      const params: Record<string, unknown> = {};
+      if (r.chance(0.15)) params.dissonant_neighbour = r.pick(["none", "lower", "both"]);
+      if (r.chance(0.15)) params.cambiata_up = r.pick(["off", "warning"]);
+      if (r.chance(0.1)) params.consecutive_perfect_contrary = "warning";
+      cases.push({
+        final,
+        cf: cf.map(pitchName).join(" "),
+        cpt: bars.join(" | "),
+        cfPosition,
+        fragment,
+        profile,
+        params,
+      });
+    }
+    const theirs = oracle3(cases);
+    // the inputs reach most rules, so agreement means something
+    const rules = new Set(theirs.flatMap((t) => t.keys.map((k) => k.split("|")[0])));
+    for (const id of [
+      "CP3.VERT.DOWNBEAT_DISSONANCE",
+      "CP3.VERT.THIRD_BEAT",
+      "CP3.VERT.WEAK_DISSONANCE",
+      "CP3.CAMBIATA.UP",
+      "CP3.PERFECT.NEAR",
+      "CP3.PERFECT.DOWNBEAT_RUN",
+      "CP3.MEL.REPEAT",
+      "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+      "CP3.MEL.LOWER_THIRD_RECOVERY",
+      "CP3.MEL.LEAP_AFTER_RUN",
+      "CP3.RHYTHM.REST",
+      "CP3.RHYTHM.BAR",
+      "CP1.PERFECT.SIMILAR",
+      "MEL.LEAP.CONSECUTIVE_STRICT",
+    ])
+      expect(rules, id).toContain(id);
+    cases.forEach((c, i) => {
+      const { findings, deferred } = analyse3(
+        c.final as Step,
+        line(c.cf),
+        parseBars(c.cpt),
+        c.cfPosition,
+        c.fragment,
+        params3(c.profile, c.params as Partial<Params3>),
+      );
+      const mine = findings.map((x) => `${x.rule}|${x.severity}|${x.bars[0]}|${x.bars[1]}`).sort();
+      const label = `${c.final} | ${c.cf} | ${c.cpt} | ${c.cfPosition} ${c.profile} ${JSON.stringify(c.params)}${c.fragment ? " fragment" : ""}`;
+      expect(mine, label).toEqual(theirs[i]?.keys);
+      expect([...deferred].sort(), label).toEqual(theirs[i]?.deferred);
+    });
+  });
+});

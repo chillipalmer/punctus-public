@@ -1,0 +1,111 @@
+/**
+ * Third-species (4:1) parameters (rulebook-third-species.md §5). The names match
+ * tools/ts_reference.py's `Params3`, so a fixture's `params` mean the same thing in both.
+ * Third species inherits every first-species parameter; as in second species, the severity
+ * options that first species keeps as rule settings are plain parameters here.
+ */
+import type { Params } from "../params";
+import type { Sev } from "../second/params";
+
+export type { Sev };
+export type PenultShape = "quarters" | "halves" | "whole";
+
+export interface Params3 extends Params {
+  spacing_max_twelfth: Sev;
+  overlap: Sev;
+  consecutive_perfect_contrary: Sev;
+  outline_dissonant: Sev;
+  flat_mixed: Sev;
+  /** CP3.RHYTHM.REST: the longest opening rest, in quarters. */
+  rest_quarters: number;
+  /** CP3.RHYTHM.BAR: the shapes allowed in the penultimate bar. */
+  penult_shapes: readonly PenultShape[];
+  /** CP3.VERT.THIRD_BEAT: "passing" is Fux's licence (pp.50–51); "never" is Jeppesen's. */
+  third_beat: "passing" | "never";
+  /** CP3.VERT.WEAK_DISSONANCE: which dissonant neighbour notes a weak quarter may hold. */
+  dissonant_neighbour: "none" | "lower" | "both";
+  cambiata_up: Sev;
+  near_perfects: Sev;
+  downbeat_perfect_run: Sev;
+  open_imperfect_after_rest: boolean;
+  double_leap_strict: Sev;
+  skip_up_accented: Sev;
+  weak_third_down: Sev;
+  leap_after_run: Sev;
+  repeat: "error" | "warning" | "inherit";
+  mel_leap_severity: Sev;
+  lt_skip_up: Sev;
+}
+
+/** The reference checker's defaults: the strict profile. */
+export const DEFAULT_PARAMS3: Params3 = {
+  max_parallel_imperfect_run: 3,
+  leap_recovery_min_semis: 6,
+  ambitus_warn_semis: 17,
+  ambitus_error_semis: 19,
+  spacing_warn_semis: 24,
+  spacing_suggest_semis: 16,
+  spacing_suggest_notes: 2,
+  similar_share_suggest: 0.5,
+  max_repetitions_total: 2,
+  crossing_suggest_bars: 4,
+  closing_classes: ["1", "8"],
+  leap_share_suggest: 0.5,
+  simultaneous_leap_max_semis: 5,
+  flat_mixed_window: 4,
+  spacing_max_twelfth: "off",
+  overlap: "suggestion",
+  consecutive_perfect_contrary: "off",
+  outline_dissonant: "warning",
+  flat_mixed: "warning",
+  rest_quarters: 1,
+  penult_shapes: ["quarters"],
+  third_beat: "passing",
+  dissonant_neighbour: "lower",
+  cambiata_up: "error",
+  near_perfects: "error",
+  downbeat_perfect_run: "warning",
+  open_imperfect_after_rest: false,
+  double_leap_strict: "warning",
+  skip_up_accented: "suggestion",
+  weak_third_down: "suggestion",
+  leap_after_run: "suggestion",
+  repeat: "error",
+  mel_leap_severity: "warning",
+  lt_skip_up: "warning",
+};
+
+/** Third-species settings of each profile, as overrides on the defaults (rulebook §5). */
+export const PROFILES3: Readonly<Record<string, Partial<Params3>>> = {
+  "strict-fux-2v": {},
+  "fux-literal": {
+    closing_classes: ["1", "5", "8"],
+    dissonant_neighbour: "none",
+    near_perfects: "off",
+    downbeat_perfect_run: "off",
+    double_leap_strict: "off",
+    skip_up_accented: "off",
+    weak_third_down: "off",
+    leap_after_run: "off",
+    repeat: "inherit",
+    mel_leap_severity: "suggestion",
+    outline_dissonant: "off",
+  },
+  "renaissance-vocal": {
+    rest_quarters: 3,
+    penult_shapes: ["quarters", "halves", "whole"],
+    third_beat: "never",
+    near_perfects: "warning",
+    downbeat_perfect_run: "off",
+    open_imperfect_after_rest: true,
+    skip_up_accented: "warning",
+    weak_third_down: "warning",
+    leap_after_run: "off",
+  },
+};
+
+export function params3(profile: string, extra: Partial<Params3> = {}): Params3 {
+  const p = PROFILES3[profile];
+  if (!p) throw new Error(`Profile ${profile} has no third-species settings`);
+  return { ...DEFAULT_PARAMS3, ...p, ...extra };
+}
