@@ -23,6 +23,7 @@ Every rule is cited to the page in the sources (see `docs/source-review.md`). Ex
 | [docs/rulebook-second-species.md](docs/rulebook-second-species.md) | Second-species rulebook                      |
 | [docs/rulebook-third-species.md](docs/rulebook-third-species.md)   | Third-species rulebook                       |
 | [docs/rulebook-fourth-species.md](docs/rulebook-fourth-species.md) | Fourth-species rulebook                      |
+| [docs/rulebook-fifth-species.md](docs/rulebook-fifth-species.md)   | Fifth-species rulebook                       |
 | [docs/open-questions.md](docs/open-questions.md)                   | Open musical questions and decisions taken   |
 | [docs/musical-data-model.md](docs/musical-data-model.md)           | Musical data model                           |
 | [docs/architecture.md](docs/architecture.md)                       | Technical architecture                       |
@@ -45,7 +46,7 @@ npm run test:e2e     # Playwright end-to-end tests
 
 ## Reference checkers
 
-`tools/fs_reference.py`, `tools/ss_reference.py`, `tools/ts_reference.py` and `tools/s4_reference.py` are dependency-free Python versions of the first- to fourth-species rulebooks. They are the oracle the TypeScript engine is tested against (`npm run oracle`).
+`tools/fs_reference.py`, `tools/ss_reference.py`, `tools/ts_reference.py`, `tools/s4_reference.py` and `tools/s5_reference.py` are dependency-free Python versions of the first- to fifth-species rulebooks. They are the oracle the TypeScript engine is tested against (`npm run oracle`).
 
 ```
 python3 -I tools/fs_reference.py fixtures/first-species.json
