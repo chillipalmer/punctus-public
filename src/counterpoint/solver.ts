@@ -94,6 +94,22 @@ export function withLine(score: Score, line: readonly (Pitch | null)[]): Score {
     const base = { id: e.id, onset: e.onset, duration: e.duration, locked: e.locked };
     return p ? { ...base, kind: "note", pitch: p, tieToNext: false } : { ...base, kind: "slot" };
   });
+  // fourth species: a second half followed by the same pitch on the next downbeat is a tie,
+  // since the species never strikes a note again (rulebook-fourth-species.md CP4.MEL.REPEAT)
+  if (score.context?.species === 4)
+    events.forEach((e, i) => {
+      const next = events[i + 1];
+      if (
+        e.kind === "note" &&
+        next?.kind === "note" &&
+        e.onset.n % e.onset.d !== 0 &&
+        next.onset.n % next.onset.d === 0 &&
+        next.duration.n * 2 === next.duration.d &&
+        midi(next.pitch) === midi(e.pitch) &&
+        next.pitch.step === e.pitch.step
+      )
+        events[i] = { ...e, tieToNext: true };
+    });
   const voices = score.voices.slice();
   voices[ci] = { ...v, events };
   return { ...score, voices };
@@ -194,6 +210,9 @@ export function domains(
   cands: readonly Pitch[],
   profile: ResolvedProfile,
 ): Map<number, Pitch[]> {
+  // fourth species: a downbeat judged without the note before it reads as struck, so a
+  // suspension would look unprepared; pruning there would not be sound, so the search does it all
+  if (score.context?.species === 4) return new Map(bars.map((i) => [i, cands.slice()]));
   const n = counterpointLine(score).length;
   const blank: (Pitch | null)[] = new Array<Pitch | null>(n).fill(null);
   const clean = (trial: (Pitch | null)[]) =>
@@ -287,6 +306,109 @@ export function settled(score: Score, f: Finding, filled: number): boolean {
   return mine.length > 0 && mine.every((r) => (index.get(r.eventId) ?? Infinity) < filled);
 }
 
+/**
+ * Fourth species: the line positions on a downbeat half that follows a second half, where the
+ * species ties the note over.
+ */
+export function tiePositions(score: Score): Set<number> {
+  const out = new Set<number>();
+  if (score.context?.species !== 4) return out;
+  const evs = lineEvents(score);
+  evs.forEach((e, i) => {
+    const prev = evs[i - 1];
+    if (
+      prev &&
+      e.onset.n % e.onset.d === 0 &&
+      e.duration.n * 2 === e.duration.d &&
+      prev.onset.n % prev.onset.d !== 0
+    )
+      out.add(i);
+  });
+  return out;
+}
+
+/**
+ * Fourth species with every free downbeat tied over: the domains of the other positions (the
+ * struck notes), pruned as `domains` does, where each trial note is also held over into the
+ * downbeat after it. With the tie in place a suspension is judged with its preparation, so the
+ * pruning is sound for the tied search; the search with broken ties does not use it.
+ */
+export function tiedDomains(
+  score: Score,
+  free: readonly number[],
+  cands: readonly Pitch[],
+  profile: ResolvedProfile,
+  tieAt: ReadonlySet<number>,
+): Map<number, Pitch[]> {
+  const n = counterpointLine(score).length;
+  const freeSet = new Set(free);
+  const tied = (i: number) => tieAt.has(i) && freeSet.has(i);
+  const heads = free.filter((i) => !tied(i));
+  const blank: (Pitch | null)[] = new Array<Pitch | null>(n).fill(null);
+  const put = (trial: (Pitch | null)[], i: number, p: Pitch) => {
+    trial[i] = p;
+    if (tied(i + 1)) trial[i + 1] = p;
+  };
+  const clean = (trial: (Pitch | null)[]) =>
+    !analyse(withLine(score, trial), { profile }).findings.some((f) => hard(f));
+  const out = new Map<number, Pitch[]>();
+  for (const i of heads)
+    out.set(
+      i,
+      cands.filter((c) => {
+        const trial = blank.slice();
+        put(trial, i, c);
+        return clean(trial);
+      }),
+    );
+  // the next struck position after i, if it is free
+  const nextHead = (i: number) => {
+    const j = tied(i + 1) ? i + 2 : i + 1;
+    return out.has(j) ? j : null;
+  };
+  const prevHead = new Map<number, number>();
+  for (const i of heads) {
+    const j = nextHead(i);
+    if (j !== null) prevHead.set(j, i);
+  }
+  const pairOk = new Map<string, boolean>();
+  const legal = (i: number, j: number, a: Pitch, b: Pitch): boolean => {
+    const key = `${i}:${pitchName(a)}:${pitchName(b)}`;
+    let ok = pairOk.get(key);
+    if (ok === undefined) {
+      const trial = blank.slice();
+      put(trial, i, a);
+      put(trial, j, b);
+      ok = clean(trial);
+      pairOk.set(key, ok);
+    }
+    return ok;
+  };
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const i of heads) {
+      const dom = out.get(i) ?? [];
+      const l = prevHead.get(i);
+      const r = nextHead(i);
+      const left = l === undefined ? null : (out.get(l) ?? []);
+      const right = r === null ? null : (out.get(r) ?? []);
+      const kept = dom.filter(
+        (c) =>
+          (!left || l === undefined || left.some((x) => legal(l, i, x, c))) &&
+          (!right || r === null || right.some((x) => legal(i, r, c, x))),
+      );
+      if (kept.length < dom.length) {
+        out.set(i, kept);
+        changed = true;
+      }
+    }
+  }
+  return out;
+}
+
+const tiedCache = new WeakMap<Score, Map<string, Map<number, Pitch[]>>>();
+
 export function solve(req: SolveRequest): SolveResult {
   const { score } = req;
   const ci = counterpointIndex(score);
@@ -308,6 +430,18 @@ export function solve(req: SolveRequest): SolveResult {
     if ((doms.get(i) ?? []).length === 0) return { outcome: "unsolvable", nodes, emptyBar: i };
 
   const rand = req.seed === undefined ? null : seeded(req.seed);
+  // fourth species: the line positions on a downbeat half after a second half, where a tie goes
+  const tieAt = tiePositions(score);
+  let tiedDoms: Map<number, Pitch[]> | null = null;
+  if (tieAt.size > 0) {
+    const key = [free.join(","), profile.id, profile.version, JSON.stringify(profile.rules)].join(
+      "|",
+    );
+    let byKey = tiedCache.get(score);
+    if (!byKey) tiedCache.set(score, (byKey = new Map()));
+    tiedDoms = byKey.get(key) ?? null;
+    if (!tiedDoms) byKey.set(key, (tiedDoms = tiedDomains(score, free, cands, profile, tieAt)));
+  }
   const solutions: Pitch[][] = [];
   let stopped = false;
 
@@ -351,7 +485,7 @@ export function solve(req: SolveRequest): SolveResult {
 
   const order = (k: number, trial: (Pitch | null)[]): Pitch[] => {
     const i = free[k] as number;
-    const dom = (doms.get(i) ?? []).slice();
+    const dom = ((forceTie && tiedDoms?.get(i)) || doms.get(i) || []).slice();
     const prev = i > 0 ? trial[i - 1] : null;
     if (rand) {
       // seeded variety that still favours steps: distance plus a random jitter of up to a fifth
@@ -361,11 +495,20 @@ export function solve(req: SolveRequest): SolveResult {
           (prev ? Math.abs(midi(p) - midi(prev)) : 0) + (p.alter !== 0 ? 3 : 0) + rand() * 7,
         ]),
       );
-      return dom.sort((a, b) => (key.get(a) as number) - (key.get(b) as number));
+      const sorted = dom.sort((a, b) => (key.get(a) as number) - (key.get(b) as number));
+      if (!prev || !tieAt.has(i)) return sorted;
+      const same = sorted.filter((p) => midi(p) === midi(prev) && p.step === prev.step);
+      return [...same, ...sorted.filter((p) => !same.includes(p))];
     }
     // nearest to the previous note first: stepwise lines come out first, as a teacher would try
     if (!prev) return dom;
     const m = midi(prev);
+    if (tieAt.has(i)) {
+      // fourth species: the tie (the same note held over) first
+      const same = dom.filter((p) => midi(p) === m && p.step === prev.step);
+      const rest = dom.filter((p) => !same.includes(p));
+      return [...same, ...rest.sort((a, b) => Math.abs(midi(a) - m) - Math.abs(midi(b) - m))];
+    }
     return dom.sort(
       (a, b) =>
         Number(a.alter !== 0) - Number(b.alter !== 0) ||
@@ -380,7 +523,9 @@ export function solve(req: SolveRequest): SolveResult {
       return;
     }
     const i = free[k] as number;
-    for (const c of order(k, trial)) {
+    const prev = i > 0 ? trial[i - 1] : null;
+    const cs = forceTie && tieAt.has(i) && prev ? [prev] : order(k, trial);
+    for (const c of cs) {
       if (solutions.length >= limit || stopped) return;
       nodes++;
       if (nodes > maxNodes || ((nodes & 63) === 0 && req.shouldStop?.())) {
@@ -394,7 +539,16 @@ export function solve(req: SolveRequest): SolveResult {
   };
 
   // kept notes may already break a rule that no completion can repair
-  if (!prefixBad(line)) rec(0, line.slice());
+  // fourth species: first every downbeat tied over (the species proper), then, if that has no
+  // answer, with the syncopation broken where needed
+  let forceTie = tieAt.size > 0;
+  if (!prefixBad(line)) {
+    rec(0, line.slice());
+    if (forceTie && solutions.length === 0 && !stopped) {
+      forceTie = false;
+      rec(0, line.slice());
+    }
+  }
 
   if (solutions.length > 0)
     return { outcome: "solved", solutions, nodes, exhausted: !stopped && solutions.length < limit };

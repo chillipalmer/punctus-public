@@ -19,6 +19,7 @@ import { exampleIntervals, scoreOfExample } from "./examples";
 import { RULES } from "../counterpoint/rules";
 import { EXPLANATIONS2 } from "../feedback/second";
 import { EXPLANATIONS3 } from "../feedback/third";
+import { EXPLANATIONS4 } from "../feedback/fourth";
 import type { Progress } from "../persistence/progress";
 import { RULE_LESSON, UNTAUGHT, recommend } from "./recommend";
 
@@ -35,8 +36,8 @@ describe("lesson content", () => {
     expect(findLesson("1.1")?.title).toBe("Counting intervals");
   });
 
-  it("lists units 1-6 of Course A in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual([1, 2, 3, 4, 5, 6]);
+  it("lists units 1-7 of Course A in order", () => {
+    expect(UNITS.map((u) => u.id)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(UNITS.every((u) => u.lessons.length > 0)).toBe(true);
   });
 
@@ -210,6 +211,7 @@ describe("recommendations from progress", () => {
       ...RULES.map((r) => r.id),
       ...Object.keys(EXPLANATIONS2),
       ...Object.keys(EXPLANATIONS3),
+      ...Object.keys(EXPLANATIONS4),
     ];
     for (const id of ids) {
       const mapped = id in RULE_LESSON;

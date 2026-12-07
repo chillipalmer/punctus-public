@@ -3,7 +3,7 @@
 Status: draft 1 (2026-12-08), first part of stage 5 of the roadmap (research). Executable twin: `tools/s4_reference.py`. Shared contract: `fixtures/fourth-species.json`. The first-, second- and third-species chapters still apply wherever this chapter does not say otherwise. Their fixtures pass unchanged, because none of their reference checkers was touched.
 Citation and claim-type tags (S, S-ed, S-ex, E, I, P, U): see `source-review.md` §1. "Fux/Mann" pages are Mann's 1965 translation; figure numbers are Mann's. "S&S" is Salzer and Schachter, *Counterpoint in Composition*.
 
-As before, the Python checker is a research instrument that proves the fixtures. It is not the product engine. The TypeScript engine (a later step of this stage) must reproduce every fixture result exactly.
+As before, the Python checker is a research instrument that proves the fixtures. It is not the product engine. The TypeScript engine (`src/counterpoint/fourth/`) reproduces every fixture result exactly, and a random differential test compares the two on 1,000 more inputs.
 
 Sources read for this chapter:
 

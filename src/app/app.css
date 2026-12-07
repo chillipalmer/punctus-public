@@ -183,6 +183,10 @@ body {
   color: var(--locked-ink);
 }
 
+.score-engraving svg path.tie {
+  stroke-width: 0.4;
+}
+
 .score-underlay,
 .score-overlay {
   position: absolute;

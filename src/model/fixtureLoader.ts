@@ -231,3 +231,74 @@ export function thirdFixtureToScore(f: SecondSpeciesFixture): Score {
     },
   };
 }
+
+/**
+ * A syncopated exercise from the fourth-species fixture format: bars separated by "|", each
+ * holding two half notes or one whole note; "r" is the opening half rest, "~" the previous note
+ * tied over and "_" a note not yet entered. Returns null for a fixture the score model cannot
+ * hold (a tie from nothing, or from a rest or empty slot).
+ */
+export function fourthFixtureToScore(f: SecondSpeciesFixture): Score | null {
+  const cfTokens = f.cf.split(" ");
+  const base = fixtureToScore({ ...f, cpt: cfTokens.map(() => "_").join(" ") });
+  const events: MusicEvent[] = [];
+  let ok = true;
+  f.cpt.split("|").forEach((bar, i) => {
+    const toks = bar.trim().split(/\s+/);
+    const per = toks.length === 1 ? 1 : 2;
+    toks.forEach((tok, beat) => {
+      const base = {
+        id: `cpt${i + 1}${per === 1 ? "" : "ab"[beat]}`,
+        onset: rat(per * i + beat, per),
+        duration: rat(1, per),
+        locked: false,
+      };
+      if (tok === "~") {
+        const prev = events[events.length - 1];
+        if (prev?.kind !== "note") {
+          ok = false;
+          return;
+        }
+        events[events.length - 1] = { ...prev, tieToNext: true };
+        events.push({ ...base, kind: "note", pitch: prev.pitch, tieToNext: false });
+        return;
+      }
+      events.push(
+        tok === "_"
+          ? { ...base, kind: "slot" }
+          : tok === "r"
+            ? { ...base, kind: "rest" }
+            : { ...base, kind: "note", pitch: parsePitch(tok), tieToNext: false },
+      );
+    });
+  });
+  if (!ok) return null;
+  // a fragment shorter than the cantus: the bars still to write are empty
+  for (let i = f.cpt.split("|").length; i < cfTokens.length; i++) {
+    const last = i === cfTokens.length - 1 && !f.fragment;
+    for (let beat = 0; beat < (last ? 1 : 2); beat++)
+      events.push({
+        id: `cpt${i + 1}${last ? "" : "ab"[beat]}`,
+        onset: last ? rat(i) : rat(2 * i + beat, 2),
+        duration: last ? rat(1) : rat(1, 2),
+        locked: false,
+        kind: "slot",
+      });
+  }
+  const cpt = base.voices.find((v) => v.role === "counterpoint") as Voice;
+  const voice: Voice = {
+    ...cpt,
+    ...fitRegister(events.flatMap((e) => (e.kind === "note" ? [e.pitch] : []))),
+    events,
+  };
+  return {
+    ...base,
+    voices: base.voices.map((v) => (v.role === "counterpoint" ? voice : v)),
+    profile: { id: f.profile ?? "strict-fux-2v", version: "1.0.0" },
+    context: {
+      ...(base.context as NonNullable<Score["context"]>),
+      species: 4,
+      ratio: [2, 1],
+    },
+  };
+}

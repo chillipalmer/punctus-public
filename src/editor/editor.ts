@@ -42,6 +42,8 @@ export type Command =
   | { type: "clear" }
   /** Second species: the opening half rest, or back to a note, on the first half of bar 1. */
   | { type: "toggle-rest" }
+  /** Fourth species: tie the note over the bar line, or strike it again. */
+  | { type: "toggle-tie" }
   | { type: "undo" }
   | { type: "redo" };
 
@@ -114,6 +116,61 @@ function run(state: EditorState, op: Op): EditorState {
   return { ...state, score: c.score, history: c.history, notice: null };
 }
 
+const fourth = (score: Score) => score.context?.species === 4;
+const onBeat = (e: MusicEvent) => e.onset.n % e.onset.d === 0;
+const isHalf = (e: MusicEvent) => e.duration.n * 2 === e.duration.d;
+const refOf = (voice: Voice, e: MusicEvent): NoteRef => ({ voiceId: voice.id, eventId: e.id });
+
+/**
+ * Fourth species: one operation that writes these pitches (null clears) and keeps the ties
+ * right. A tied second half carries its tie: the note it is tied to follows it. Changing a
+ * tied-over note strikes it afresh, so its tie is broken. A second half entered before an empty
+ * downbeat is tied over into it, since that is what the species writes.
+ */
+function edit4(score: Score, changes: readonly { ref: NoteRef; pitch: Pitch | null }[]): Op {
+  const pre: Op[] = [];
+  const mid: Op[] = [];
+  const post: Op[] = [];
+  const touched = new Set(changes.map((c) => c.ref.eventId));
+  for (const c of changes) {
+    const at = locate(score, c.ref);
+    if (!at) continue;
+    const { voice, index, event } = at;
+    const prev = voice.events[index - 1];
+    const next = voice.events[index + 1];
+    if (prev?.kind === "note" && prev.tieToNext && !touched.has(prev.id))
+      pre.push({ type: "toggleTie", ref: refOf(voice, prev) });
+    if (c.pitch === null) {
+      if (event.kind === "note" && event.tieToNext) pre.push({ type: "toggleTie", ref: c.ref });
+      mid.push({ type: "clear", ref: c.ref });
+      continue;
+    }
+    mid.push({ type: "setPitch", ref: c.ref, pitch: c.pitch });
+    const carry =
+      next &&
+      !touched.has(next.id) &&
+      ((event.kind === "note" && event.tieToNext) ||
+        (!onBeat(event) && next.kind === "slot" && isHalf(next) && !next.locked));
+    if (event.kind === "note" && event.tieToNext) pre.push({ type: "toggleTie", ref: c.ref });
+    if (carry && next) {
+      mid.push({ type: "setPitch", ref: refOf(voice, next), pitch: c.pitch });
+      post.push({ type: "toggleTie", ref: c.ref });
+    }
+  }
+  return { type: "group", ops: [...pre, ...mid, ...post] };
+}
+
+/** Writes pitches as one undoable step; in fourth species the ties follow (see edit4). */
+function write(state: EditorState, changes: readonly { ref: NoteRef; pitch: Pitch | null }[]) {
+  if (fourth(state.score)) return run(state, edit4(state.score, changes));
+  const ops: Op[] = changes.map((c) =>
+    c.pitch === null
+      ? { type: "clear", ref: c.ref }
+      : { type: "setPitch", ref: c.ref, pitch: c.pitch },
+  );
+  return run(state, ops.length === 1 && ops[0] ? ops[0] : { type: "group", ops });
+}
+
 function canEdit(state: EditorState, ref: NoteRef): string | null {
   const at = locate(state.score, ref);
   if (!at) return REASONS["not-found"];
@@ -151,19 +208,18 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
       ) {
         return { ...state, selection: cmd.ref, notice: null };
       }
-      return {
-        ...run(state, { type: "setPitch", ref: cmd.ref, pitch: cmd.pitch }),
-        selection: cmd.ref,
-      };
+      return { ...write(state, [{ ref: cmd.ref, pitch: cmd.pitch }]), selection: cmd.ref };
     }
     case "set-pitches": {
       const first = cmd.changes[0];
       if (!first) return state;
       return {
-        ...run(state, {
-          type: "group",
-          ops: cmd.changes.map((c) => ({ type: "setPitch", ref: c.ref, pitch: c.pitch })),
-        }),
+        ...(fourth(state.score)
+          ? write(state, cmd.changes)
+          : run(state, {
+              type: "group",
+              ops: cmd.changes.map((c) => ({ type: "setPitch", ref: c.ref, pitch: c.pitch })),
+            })),
         selection: first.ref,
       };
     }
@@ -189,14 +245,17 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
 
   switch (cmd.type) {
     case "letter":
-      return run(state, {
-        type: "setPitch",
-        ref,
-        pitch: nearestWithLetter(cmd.step, referencePitch(voice, index), voice, state.score),
-      });
+      return write(state, [
+        {
+          ref,
+          pitch: nearestWithLetter(cmd.step, referencePitch(voice, index), voice, state.score),
+        },
+      ]);
     case "step":
       if (event.kind !== "note")
-        return run(state, { type: "setPitch", ref, pitch: referencePitch(voice, index) });
+        return write(state, [{ ref, pitch: referencePitch(voice, index) }]);
+      if (fourth(state.score))
+        return write(state, [{ ref, pitch: stepBy(event.pitch, cmd.delta) }]);
       return run(state, { type: "stepBy", ref, steps: cmd.delta });
     case "chromatic": {
       if (event.kind !== "note") return { ...state, notice: REASONS["not-a-note"] };
@@ -207,19 +266,42 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
           notice: "Punctus writes at most one sharp or flat in a strict exercise.",
         };
       }
+      if (fourth(state.score)) return write(state, [{ ref, pitch: { ...event.pitch, alter } }]);
       return run(state, { type: "setAlter", ref, alter });
     }
     case "accidental": {
       if (event.kind !== "note") return { ...state, notice: REASONS["not-a-note"] };
-      return run(state, {
-        type: "setAlter",
-        ref,
-        alter: event.pitch.alter === cmd.alter ? 0 : cmd.alter,
-      });
+      const alter = event.pitch.alter === cmd.alter ? 0 : cmd.alter;
+      if (fourth(state.score)) return write(state, [{ ref, pitch: { ...event.pitch, alter } }]);
+      return run(state, { type: "setAlter", ref, alter });
     }
     case "clear":
       if (event.kind !== "note") return { ...state, notice: null };
+      if (fourth(state.score)) return write(state, [{ ref, pitch: null }]);
       return run(state, { type: "clear", ref });
+    case "toggle-tie": {
+      if (!fourth(state.score))
+        return { ...state, notice: "Ties belong to fourth species exercises." };
+      const prev = voice.events[index - 1];
+      const next = voice.events[index + 1];
+      // on a downbeat: the tie into this note; on a second half: the tie out of it
+      const [from, to] = onBeat(event) ? [prev, event] : [event, next];
+      if (!from || !to || from.locked || to.locked || from.kind !== "note")
+        return {
+          ...state,
+          notice: onBeat(event)
+            ? "There is no note before this one to tie over."
+            : "Enter this note first, then tie it over the bar line.",
+        };
+      if (from.tieToNext) return run(state, { type: "toggleTie", ref: refOf(voice, from) });
+      return run(state, {
+        type: "group",
+        ops: [
+          { type: "setPitch", ref: refOf(voice, to), pitch: from.pitch },
+          { type: "toggleTie", ref: refOf(voice, from) },
+        ],
+      });
+    }
     case "toggle-rest": {
       const half = event.duration.n * 2 === event.duration.d;
       const quarter = event.duration.n * 4 === event.duration.d;

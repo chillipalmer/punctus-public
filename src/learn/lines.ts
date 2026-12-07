@@ -14,6 +14,7 @@ import {
   fixtureToScore,
   secondFixtureToScore,
   thirdFixtureToScore,
+  fourthFixtureToScore,
 } from "../model/fixtureLoader";
 import type { Score } from "../model/types";
 import type { Step } from "../music/pitch";
@@ -58,7 +59,7 @@ export function judgeDuo(
   lower: string,
   cantus: "upper" | "lower",
   fragment: boolean,
-  species: 1 | 2 | 3 = 1,
+  species: 1 | 2 | 3 | 4 = 1,
 ): { score: Score; findings: Finding[] } {
   const f = {
     id: "duo",
@@ -69,8 +70,11 @@ export function judgeDuo(
     cpt: cantus === "lower" ? upper.trim() : lower.trim(),
     fragment,
   };
-  const score =
-    species === 3
+  const fourth = species === 4 ? fourthFixtureToScore(f) : null;
+  if (species === 4 && !fourth) throw new Error("a fourth-species example ties from nothing");
+  const score = fourth
+    ? fourth
+    : species === 3
       ? thirdFixtureToScore(f)
       : species === 2
         ? secondFixtureToScore(f)

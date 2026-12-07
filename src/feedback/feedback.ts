@@ -7,6 +7,8 @@ import type { Finding, Severity } from "../counterpoint/types";
 import type { Score } from "../model/types";
 import { EXPLANATIONS } from "./explanations";
 import { EXPLANATIONS2 } from "./second";
+import { EXPLANATIONS3 } from "./third";
+import { EXPLANATIONS4 } from "./fourth";
 
 export type Mode = "guided" | "traditional";
 
@@ -94,7 +96,12 @@ const PENDING_WHAT: Record<string, string> = {
 export function pending(analysis: Analysis): PendingGroup[] {
   const groups = new Map<string, string[]>();
   for (const d of analysis.deferred) {
-    const t = EXPLANATIONS[d.ruleId]?.title ?? EXPLANATIONS2[d.ruleId]?.title ?? d.ruleId;
+    const t =
+      EXPLANATIONS[d.ruleId]?.title ??
+      EXPLANATIONS2[d.ruleId]?.title ??
+      EXPLANATIONS3[d.ruleId]?.title ??
+      EXPLANATIONS4[d.ruleId]?.title ??
+      d.ruleId;
     const list = groups.get(d.needs) ?? [];
     if (!list.includes(t)) list.push(t);
     groups.set(d.needs, list);
