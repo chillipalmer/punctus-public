@@ -250,6 +250,7 @@ Each operation is a pure function `(Score, args) → Score | Rejection`, plus it
 | `transpose(refs, {diatonic} or {chromatic})` | Diatonic keeps the mode's pitch classes; chromatic chooses spelling from the frame. |
 | `clear(ref)` | A note becomes a slot again (exercise) or a rest (studio). |
 | `setDuration(ref, dur)` / `split(ref, at)` / `merge(refA, refB)` | Keeps voice contiguity: the neighbouring slot or rest absorbs or supplies time. |
+| `splice(voice, start, count, events)` | Built (fifth species): replaces a run of events, so one undoable step can give a note a new value. The editor's `set-duration` command uses it: the events the note now covers are dropped and a gap it leaves becomes empty slots on the beat. The inverse is the splice that puts the old events back. |
 | `toggleTie(ref)` | Validates invariant 2. |
 | `insertEvent` / `deleteEvent` | Studio only. Exercises have a fixed rhythmic grid until second species. |
 | `setLocked`, `addVoice`, `setFrame`, `setMetre`, `setProfileOverrides` | Setup and studio. |

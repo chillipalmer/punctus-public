@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { EXPLANATIONS } from "../feedback/explanations";
 import { recommend, type Recommendation } from "../learn/recommend";
 import { progress } from "../persistence/progress";
@@ -272,10 +272,15 @@ function MiniScore({
     1,
     ...score.voices.flatMap((v) => v.events.map((e) => Math.round(e.duration.d / e.duration.n))),
   );
-  const barWidth = shortest >= 8 ? 290 : shortest >= 4 ? 210 : shortest >= 2 ? 130 : 90;
+  const barWidth = shortest >= 8 ? 250 : shortest >= 4 ? 210 : shortest >= 2 ? 130 : 90;
   const layout = useMemo(() => layoutScore(score, { barWidth }), [score, barWidth]);
+  // eighths stay readable: a long florid example keeps a minimum size and scrolls sideways
+  const style: CSSProperties & Record<"--mini-min", string> = {
+    maxWidth: `${Math.round(layout.width * 1.35)}px`,
+    "--mini-min": shortest >= 8 ? `${Math.round(layout.width * 0.6)}px` : "0px",
+  };
   return (
-    <div className="mini-score" style={{ maxWidth: `${Math.round(layout.width * 1.35)}px` }}>
+    <div className="mini-score" style={style}>
       <ScoreView
         score={score}
         layout={layout}

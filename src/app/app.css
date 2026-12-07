@@ -1064,8 +1064,12 @@ body {
   color: var(--muted);
 }
 
+.mini-score {
+  overflow-x: auto;
+}
+
 .mini-score .score-canvas {
-  min-width: 0;
+  min-width: var(--mini-min, 0);
 }
 
 .learn button.play,

@@ -14,6 +14,7 @@ import { lesson41, lesson42, lesson43, lesson44 } from "./unit4";
 import { lesson51, lesson52, lesson53 } from "./unit5";
 import { lesson61, lesson62, lesson63 } from "./unit6";
 import { lesson71, lesson72, lesson73 } from "./unit7";
+import { lesson81, lesson82, lesson83 } from "./unit8";
 import { lesson21, lesson22, lesson23, lesson24, lesson31, lesson32 } from "./units23";
 
 export type LessonStatus = "draft" | "reviewed";
@@ -56,7 +57,7 @@ export interface Example {
    * species). `cantus` says which voice is the cantus; a fragment skips the opening, cadence and
    * whole-line rules.
    */
-  duo?: { final: Step; cantus: "upper" | "lower"; fragment: boolean; species?: 1 | 2 | 3 | 4 };
+  duo?: { final: Step; cantus: "upper" | "lower"; fragment: boolean; species?: 1 | 2 | 3 | 4 | 5 };
   /** The motion between each pair of bars (two voices). Checked by the tests. */
   motions?: Motion[];
   /** Show motion labels between the bars. */
@@ -467,6 +468,13 @@ export const UNITS: Unit[] = [
     blurb:
       "Syncopation: ties over the bar line, prepared and resolved suspensions, and the cadence.",
     lessons: [lesson71, lesson72, lesson73],
+  },
+  {
+    id: 8,
+    title: "Fifth species",
+    blurb:
+      "Florid counterpoint: the earlier species combined, eighths, decorated suspensions and the cadence.",
+    lessons: [lesson81, lesson82, lesson83],
   },
 ];
 

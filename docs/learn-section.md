@@ -1,6 +1,6 @@
 # Learn section
 
-Status: milestones L1–L4 (2026-12-07), Unit 5 Second species (stage 3) Unit 6 Third species (stage 4) and Unit 7 Fourth species (stage 5). Stage 2 of the post-MVP roadmap. Brief §4 (Learn) and §5 (Course A).
+Status: milestones L1–L4 (2026-12-07), Unit 5 Second species (stage 3) Unit 6 Third species (stage 4) Unit 7 Fourth species (stage 5) and Unit 8 Fifth species (stage 6). Stage 2 of the post-MVP roadmap. Brief §4 (Learn) and §5 (Course A).
 
 ## What is built
 
@@ -48,3 +48,10 @@ Each lesson is `draft` until the maintainer has reviewed it (roadmap decision 2)
 * Examples can hold ties: `~` on the first half of a bar is the note before, tied over (`r A4 | ~ D5 | ~ C5`), and the engraving draws the tie.
 * Two-voice examples with `duo.species: 4` are judged by the fourth-species checker, and learn.test.ts checks that each raises exactly the findings listed. All examples are original Punctus fixtures (`fixtures/fourth-species.json`).
 * Suggestions cover fourth species: every CP4 rule points to the lesson that teaches it.
+
+## Stage 6: Unit 8 Fifth species
+
+* **8.1 Mixing the values**, **8.2 Dissonance and the decorated suspension**, **8.3 Fifths, octaves and the florid cadence** (`src/learn/unit8.ts`), drafts for review like the others.
+* A fifth-species example gives each note its value, as the fixtures do: `r/2 A4/2 | ~/4 B4/8 C5/8 D5/2`, where `~` is the note before tied over. Long florid examples keep a readable size and scroll sideways.
+* Two-voice examples with `duo.species: 5` are judged by the fifth-species checker, and learn.test.ts checks that each raises exactly the findings listed. All examples are original Punctus fixtures (`fixtures/fifth-species.json`).
+* Suggestions cover fifth species: every CP5 rule points to the lesson that teaches it.
