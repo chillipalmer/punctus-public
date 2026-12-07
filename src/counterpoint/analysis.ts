@@ -8,6 +8,7 @@ import { buildContext, type AnalysisContext } from "./context";
 import { resolveProfile, type ResolvedProfile } from "./profiles";
 import { RULES } from "./rules";
 import { analyseSecond } from "./second/score";
+import { analyseThird } from "./third/score";
 import {
   SEVERITIES,
   type AnalysisResult,
@@ -82,6 +83,7 @@ export function analyse(score: Score, options: AnalyseOptions = {}): Analysis {
     deferred: [],
   };
   if (score.context?.species === 2) return analyseSecond(score, profile, ENGINE_VERSION);
+  if (score.context?.species === 3) return analyseThird(score, profile, ENGINE_VERSION);
   const built = buildContext(score);
   if (!built.ok) return { ...base, unsupported: built.problem };
   const ctx = built.ctx;

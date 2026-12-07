@@ -5,6 +5,7 @@
 import { interval, type Interval } from "../music/intervals";
 import type { Pitch } from "../music/pitch";
 import type { NoteRef, Score, Voice } from "../model/types";
+import { placeOf } from "../model/place";
 import { locate } from "./editor";
 import { barCount, barOf, eventAt } from "../engraving/layout";
 
@@ -72,9 +73,11 @@ export function describeSelection(score: Score, ref: NoteRef | null): string {
   if (!at) return "No bar selected.";
   const { voice, index, event } = at;
   const bar = barOf(event);
-  const half =
-    event.duration.n * 2 === event.duration.d
-      ? `, ${event.onset.n % event.onset.d === 0 ? "first" : "second"} half`
+  const place = placeOf(event);
+  const half = place.quarter
+    ? `, ${place.quarter} quarter`
+    : place.half
+      ? `, ${place.half} half`
       : "";
   const parts = [
     `Bar ${bar + 1} of ${barCount(score)}${half}, ${voice.name.toLowerCase()}: ${contentOf(voice, index)}.`,

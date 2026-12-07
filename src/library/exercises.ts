@@ -152,3 +152,49 @@ export function secondSpeciesExercise(s: Starter, position: Position): Score {
     },
   };
 }
+
+/**
+ * A third-species (4:1) exercise on the same cantus (rulebook-third-species.md T3.BAR): four
+ * quarters against each cantus note, starting with the quarter rest Fux and S&S show (the student
+ * can turn it into a note), and one whole note in the last bar.
+ */
+export function thirdSpeciesExercise(s: Starter, position: Position): Score {
+  const first = starterScore(s, position);
+  const n = s.cf.split(" ").length;
+  const events: MusicEvent[] = [];
+  for (let i = 0; i < n; i++) {
+    if (i === n - 1) {
+      events.push({
+        id: `cpt${i + 1}`,
+        onset: rat(i),
+        duration: rat(1),
+        locked: false,
+        kind: "slot",
+      });
+      continue;
+    }
+    for (const beat of [0, 1, 2, 3]) {
+      const base = {
+        id: `cpt${i + 1}${"abcd"[beat]}`,
+        onset: rat(4 * i + beat, 4),
+        duration: rat(1, 4),
+        locked: false,
+      };
+      events.push(i === 0 && beat === 0 ? { ...base, kind: "rest" } : { ...base, kind: "slot" });
+    }
+  }
+  return {
+    ...first,
+    id: `${s.id}-${position}-3`,
+    title: `Third species ${position}, ${s.name}`,
+    voices: first.voices.map((v) => (v.role === "counterpoint" ? { ...v, events } : v)),
+    context: {
+      ...(first.context as NonNullable<Score["context"]>),
+      species: 3,
+      ratio: [4, 1],
+      instructions: {
+        text: `Write four quarter notes in each bar ${position} the cantus, and one whole note in the last bar. Every downbeat is consonant; a dissonance on another quarter must move by step (the cambiata is the one exception). You may begin after a quarter rest (press R on the first quarter to switch it).`,
+      },
+    },
+  };
+}

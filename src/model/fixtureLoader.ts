@@ -185,3 +185,49 @@ export function secondFixtureToScore(f: SecondSpeciesFixture): Score {
     },
   };
 }
+
+/**
+ * A 4:1 exercise from the third-species fixture format: bars separated by "|", each holding four
+ * quarters, two half notes or one whole note; "r" is an opening quarter rest and "_" a note not
+ * yet entered.
+ */
+export function thirdFixtureToScore(f: SecondSpeciesFixture): Score {
+  const cfTokens = f.cf.split(" ");
+  const base = fixtureToScore({ ...f, cpt: cfTokens.map(() => "_").join(" ") });
+  const events: MusicEvent[] = [];
+  f.cpt.split("|").forEach((bar, i) => {
+    const toks = bar.trim().split(/\s+/);
+    const per = toks.length === 1 ? 1 : toks.length === 2 ? 2 : 4;
+    toks.forEach((tok, beat) => {
+      const base = {
+        id: `cpt${i + 1}${per === 1 ? "" : "abcd"[beat]}`,
+        onset: rat(per * i + beat, per),
+        duration: rat(1, per),
+        locked: false,
+      };
+      events.push(
+        tok === "_"
+          ? { ...base, kind: "slot" }
+          : tok === "r"
+            ? { ...base, kind: "rest" }
+            : { ...base, kind: "note", pitch: parsePitch(tok), tieToNext: false },
+      );
+    });
+  });
+  const cpt = base.voices.find((v) => v.role === "counterpoint") as Voice;
+  const voice: Voice = {
+    ...cpt,
+    ...fitRegister(events.flatMap((e) => (e.kind === "note" ? [e.pitch] : []))),
+    events,
+  };
+  return {
+    ...base,
+    voices: base.voices.map((v) => (v.role === "counterpoint" ? voice : v)),
+    profile: { id: f.profile ?? "strict-fux-2v", version: "1.0.0" },
+    context: {
+      ...(base.context as NonNullable<Score["context"]>),
+      species: 3,
+      ratio: [4, 1],
+    },
+  };
+}

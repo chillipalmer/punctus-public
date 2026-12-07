@@ -153,13 +153,17 @@ export function otherSolutions(
   );
   const pool = new Map<string, Pitch[]>();
   const tries = options.tries ?? 24;
+  // third species: a seed that does not find an answer quickly rarely finds one at all, and each
+  // node costs more (four notes a bar), so give each seed less and stop once the pool is full
+  const quarters = score.context?.species === 3;
   for (const avoid of [["error", "warning", "suggestion"], ["error"]] as const) {
     for (let seed = 1; seed <= tries; seed++) {
+      if (quarters && pool.size >= count * 3) break;
       const r = solve({
         score: blank,
         seed,
         avoid: [...avoid],
-        maxNodes: 4_000,
+        maxNodes: quarters ? 1_500 : 4_000,
         profile,
         flats: "corrective",
       });

@@ -176,6 +176,9 @@ export function seeded(seed: number): () => number {
   };
 }
 
+/** Rules whose finding can change or vanish when the line goes on: they judge a whole run. */
+const GROWABLE = new Set(["MEL.OUTLINE.TRITONE", "MEL.OUTLINE.DISSONANT"]);
+
 const hard = (f: Finding, ignore?: ReadonlySet<string>, avoid?: readonly Severity[]) =>
   (avoid ? avoid.includes(f.severity) : f.severity === "error") && !ignore?.has(f.id);
 
@@ -241,6 +244,33 @@ export function domains(
   return out;
 }
 
+/**
+ * The domains depend only on the score, the free positions, the candidates and the profile, so a
+ * caller that solves the same score many times (other solutions: one search per seed) computes
+ * them once. Keyed by the score object, which is never mutated.
+ */
+const domainCache = new WeakMap<Score, Map<string, Map<number, Pitch[]>>>();
+function cachedDomains(
+  score: Score,
+  free: readonly number[],
+  cands: readonly Pitch[],
+  profile: ResolvedProfile,
+): Map<number, Pitch[]> {
+  const key = [
+    free.join(","),
+    cands.map(pitchName).join(","),
+    profile.id,
+    profile.version,
+    JSON.stringify(profile.rules),
+    JSON.stringify(profile.params ?? null),
+  ].join("|");
+  let byKey = domainCache.get(score);
+  if (!byKey) domainCache.set(score, (byKey = new Map()));
+  let doms = byKey.get(key);
+  if (!doms) byKey.set(key, (doms = domains(score, free, cands, profile)));
+  return doms;
+}
+
 export function solve(req: SolveRequest): SolveResult {
   const { score } = req;
   const ci = counterpointIndex(score);
@@ -256,7 +286,7 @@ export function solve(req: SolveRequest): SolveResult {
   const line: (Pitch | null)[] = current.map((p, i) => (keep[i] ? p : null));
   const free = line.flatMap((p, i) => (p === null ? [i] : []));
   const cands = candidatePitches(req.range ?? voice.range);
-  const doms = domains(score, free, cands, profile);
+  const doms = cachedDomains(score, free, cands, profile);
   let nodes = 0;
   for (const i of free)
     if ((doms.get(i) ?? []).length === 0) return { outcome: "unsolvable", nodes, emptyBar: i };
@@ -291,6 +321,17 @@ export function solve(req: SolveRequest): SolveResult {
     return false;
   };
 
+  const lineIndex = new Map(lineEvents(score).map((e, k) => [e.id, k]));
+  /**
+   * A finding about notes that all lie inside the gapless prefix is final too, unless later notes
+   * can extend what it judges (a run's outline). This prunes inside a bar, which third species
+   * needs: four quarters per bar would otherwise wait for the bar line.
+   */
+  const settled = (f: Finding, filled: number): boolean => {
+    if (GROWABLE.has(f.ruleId)) return false;
+    const mine = f.span.notes.filter((r) => r.voiceId === voice.id);
+    return mine.length > 0 && mine.every((r) => (lineIndex.get(r.eventId) ?? n) < filled);
+  };
   const prefixBad = (trial: (Pitch | null)[]): boolean => {
     let filled = 0;
     while (filled < n && trial[filled] !== null) filled++;
@@ -298,7 +339,9 @@ export function solve(req: SolveRequest): SolveResult {
     const a = analyse(withLine(score, trial), { profile });
     if (filled === n) return a.findings.some((f) => hard(f, req.ignore, req.avoid));
     const lastBar = filled === 0 ? 0 : (barOf[filled - 1] as number) + 1;
-    return a.findings.some((f) => hard(f, req.ignore, req.avoid) && f.bars[1] < lastBar);
+    return a.findings.some(
+      (f) => hard(f, req.ignore, req.avoid) && (f.bars[1] < lastBar || settled(f, filled)),
+    );
   };
 
   const order = (k: number, trial: (Pitch | null)[]): Pitch[] => {

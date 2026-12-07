@@ -10,6 +10,7 @@ import type { Finding } from "../counterpoint/types";
 import type { Score, Voice } from "../model/types";
 import { spokenInterval } from "../editor/describe";
 import { EXPLANATIONS2, MESSAGES2, viewOf2 } from "./second";
+import { EXPLANATIONS3, MESSAGES3, viewOf3 } from "./third";
 
 /** Claim types (source-review.md §1). */
 export type Claim = "S" | "S-ed" | "S-ex" | "E" | "I" | "P";
@@ -567,6 +568,12 @@ export function explain(
     const message = MESSAGES2[f.ruleId];
     if (ex && message)
       return { title: ex.title, text: fixArticles(message(viewOf2(score, f))), ex };
+  }
+  if (score.context?.species === 3) {
+    const ex = EXPLANATIONS[f.ruleId] ?? EXPLANATIONS3[f.ruleId];
+    const message = MESSAGES3[f.ruleId];
+    if (ex && message)
+      return { title: ex.title, text: fixArticles(message(viewOf3(score, f))), ex };
   }
   const ex = EXPLANATIONS[f.ruleId];
   if (!ex)

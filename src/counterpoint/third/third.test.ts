@@ -13,6 +13,13 @@ import {
   type Pitch,
   type Step,
 } from "../../music/pitch";
+import { analyse } from "../analysis";
+import { resolveProfile } from "../profiles";
+import type { Finding } from "../types";
+import { checkInvariants } from "../../model/invariants";
+import { thirdFixtureToScore } from "../../model/fixtureLoader";
+import { EXPLANATIONS, explain } from "../../feedback/explanations";
+import { EXPLANATIONS3, MESSAGES3 } from "../../feedback/third";
 import { analyse3, parseBars } from "./analyse3";
 import { params3, type Params3 } from "./params";
 
@@ -226,4 +233,108 @@ describe("third species against the reference checker", () => {
       expect([...deferred].sort(), label).toEqual(theirs[i]?.deferred);
     });
   });
+});
+
+describe("third species on the score model", () => {
+  it.each(FIXTURES.filter((f) => !f.params).map((f) => [f.id, f] as const))(
+    "%s: the engine reports the fixture's findings, each pointing at notes",
+    (_id, fx) => {
+      const score = thirdFixtureToScore({ ...fx, description: fx.id });
+      expect(checkInvariants(score)).toEqual([]);
+      const r = analyse(score, { profile: resolveProfile(score.profile) });
+      expect(r.unsupported).toBeUndefined();
+      const got = [...new Set(r.findings.map((f) => `${f.ruleId}|${f.severity}|${f.bars[0]}`))];
+      const want = (fx.expect ?? []).map((e) => `${e.rule}|${e.severity}|${e.bar}`);
+      expect(got.sort()).toEqual([...new Set(want)].sort());
+      const ids = new Set(score.voices.flatMap((v) => v.events.map((e) => e.id)));
+      for (const f of r.findings) {
+        for (const n of f.span.notes) expect(ids).toContain(n.eventId);
+        if (
+          !f.ruleId.startsWith("CP3.RHYTHM") &&
+          !/SHARE|AMBITUS|REPEATED|COUNT|CROSSING/.test(f.ruleId)
+        )
+          expect(f.span.notes.length, f.ruleId).toBeGreaterThan(0);
+      }
+    },
+  );
+
+  it("leaves a profile without third-species settings unsupported", () => {
+    const fx = FIXTURES[0] as Fx3;
+    const score = thirdFixtureToScore({ ...fx, description: fx.id });
+    const r = analyse({ ...score, profile: { id: "kennan-tonal-1to1", version: "1.0.0" } });
+    expect(r.unsupported).toMatch(/third-species/);
+  });
+});
+
+describe("third-species feedback", () => {
+  const emitted = [
+    ...new Set(
+      [
+        ...readFileSync("src/counterpoint/third/analyse3.ts", "utf8").matchAll(
+          /"((?:CP1|CP3|MEL)\.[A-Z_.]+)"/g,
+        ),
+        ...readFileSync("src/counterpoint/second/analyse2.ts", "utf8").matchAll(
+          /"(MEL\.[A-Z_.]+)"/g,
+        ),
+      ].map((m) => m[1] as string),
+    ),
+  ];
+
+  it("explains every rule the analysis can report", () => {
+    expect(emitted.length).toBeGreaterThan(40);
+    for (const id of emitted) {
+      expect(MESSAGES3[id], id).toBeDefined();
+      const ex = EXPLANATIONS[id] ?? EXPLANATIONS3[id];
+      expect(ex?.sources.length, id).toBeGreaterThan(0);
+    }
+    for (const id of Object.keys(EXPLANATIONS3)) expect(id.startsWith("CP3.")).toBe(true);
+    for (const id of Object.keys(MESSAGES3)) expect(id.startsWith("CP2."), id).toBe(false);
+  });
+
+  it.each(FIXTURES.map((f) => [f.id, f] as const))(
+    "%s: every message names real notes and reads naturally",
+    (_id, fx) => {
+      const score = thirdFixtureToScore({ ...fx, description: fx.id });
+      const r = analyse3(
+        fx.final,
+        line(fx.cf),
+        parseBars(fx.cpt),
+        fx.cfPosition,
+        fx.fragment ?? false,
+        params3(fx.profile ?? "strict-fux-2v", fx.params ?? {}),
+      );
+      // fixtures with their own params are judged by the engine directly; their findings still
+      // go through the score model's message path
+      const findings = fx.params
+        ? r.findings.map((f) => ({
+            id: f.rule,
+            ruleId: f.rule,
+            severity: f.severity,
+            bars: f.bars,
+            span: {
+              notes: f.events.flatMap((e) => {
+                const ev = score.voices
+                  .flatMap((v) => (v.role === "counterpoint" ? v.events : []))
+                  .find(
+                    (x) =>
+                      Math.floor(x.onset.n / x.onset.d) === e.bar &&
+                      Math.round(((x.onset.n % x.onset.d) / x.onset.d) * 4) === e.beat,
+                  );
+                const cpt = score.voices.find((v) => v.role === "counterpoint");
+                return ev && cpt ? [{ voiceId: cpt.id, eventId: ev.id }] : [];
+              }),
+            },
+            message: { key: f.rule, args: { detail: f.detail } },
+          }))
+        : analyse(score).findings;
+      for (const f of findings) {
+        const { title, text } = explain(score, f as Finding);
+        expect(title, f.id).not.toBe(f.ruleId);
+        expect(text, f.id).not.toMatch(
+          /undefined|NaN|this note|\binterval\b(?! before)|\b[aA] [aeio]|half of the (bar|second)/,
+        );
+        expect(text.length, f.id).toBeGreaterThan(20);
+      }
+    },
+  );
 });

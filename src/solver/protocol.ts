@@ -2,7 +2,7 @@
  * Messages between the app and the solver worker (architecture.md §5). Everything here is plain
  * data, so it survives structured cloning.
  */
-import type { Change, Correction } from "../counterpoint/corrections";
+import type { Change, Correction, Place } from "../counterpoint/corrections";
 import type { RankedSolution } from "../counterpoint/solutions";
 import type { Score } from "../model/types";
 import type { Drill } from "../library/drills";
@@ -25,7 +25,7 @@ export type JobResult =
   | { kind: "corrections"; corrections: CorrectionResult[] }
   | { kind: "generate"; generated: Generated | null }
   | { kind: "drill"; drill: Drill | null }
-  | { kind: "dead-end"; deadEnd: { bar: number; half?: "first" | "second" } | null }
+  | { kind: "dead-end"; deadEnd: Place | null }
   | { kind: "solutions"; solutions: RankedSolution[] };
 
 export interface Request {
