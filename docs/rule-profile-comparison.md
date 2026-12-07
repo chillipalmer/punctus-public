@@ -148,3 +148,24 @@ Added 2026-12-07 with `rulebook-second-species.md`. The maintainer's rule (2026-
 **What the floor check changed.** Fux's Fig.35 (counterpoint below) breaks three first-species leap rules and outlines a seventh into the cadence. In `fux-literal` the leap rules drop to suggestions, and in every profile a run that ends on the final is no longer judged for a dissonant outline [I]. Fig.37 spans an eleventh, so the ambitus warning moved up by a semitone [P].
 
 **Tonal 2:1.** Kennan and Gauldin 18c allow neighbour notes and some accented dissonance against an implied harmony. That is a different style and waits for Phase 7.
+
+## 6. Where the sources disagree on fourth species (syncopation)
+
+Added 2026-12-08 with `rulebook-fourth-species.md`. Pages are given in the rulebook chapter; this table only lines the positions up.
+
+| Question | Fux/Mann | Jeppesen | S&S | Cherubini | Setting and defaults (S / L / R) |
+|---|---|---|---|---|---|
+| Half rest at the start | Always (figures) | Upbeat start allowed | Always | Allowed | `open_rest`: suggestion / suggestion / off |
+| Whole note in the penultimate bar | Not used | Where the cantus demands | Not used | Not used | `penult_whole`: no / no / yes |
+| 9-8 above | Listed | Disregard | Only when the line needs it | Avoid the ninth | `susp_9_8`: suggestion / off / error |
+| 2-1 above | Listed; used by the masters | Disregard | Emergencies only | – | `susp_2_1`: warning / off / error |
+| 4-5 below | Listed | Disregard | Less than satisfactory | Avoid the fourth | `susp_4_5`: suggestion / off / error |
+| 7-8 below | Omitted | Disregard | Excluded | – | `susp_7_8`: error everywhere |
+| Augmented or diminished suspension | – | Avoid | Acceptable | – | `susp_altered`: off / off / warning |
+| Perfects separated only by a dissonance (8 9-8) | Forbidden | – | Forbidden | Forbidden | Error everywhere |
+| Perfects on consecutive second halves, consonance between | Mitigated (Mann's notes) | – | Two, or three by step | Forbidden (leave out the syncopation) | `weak_perfect_run`: warning / off / warning |
+| Breaking the syncopation | Where no ligature is possible | Second-species episodes | To a minimum | One or two bars at most | Warning after 2 bars, everywhere |
+| Unisons | Used | Free | Free, not as a resolution | – | Free when tied or on the second half; struck interior unison an error |
+| Cadential suspension | 7-6 / 2-3 "should" | "The rule" | Most effective; 9-10 too | "Invariably" | `cad_suspension`: warning / warning / suggestion |
+
+**Tonal suspensions.** Kennan and Gauldin 18c judge suspensions against an implied harmony, with upward and ornamental resolutions. That waits for Phase 7.
