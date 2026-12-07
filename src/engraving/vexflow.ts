@@ -145,6 +145,8 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
           const note = new vf.StaveNote({
             keys: [keyOf(e.pitch, voice)],
             duration: code,
+            // stems down from the middle line up, as engraved music has them
+            autoStem: true,
             clef: VF_CLEF[voice.clef],
           });
           const line = `${e.pitch.step}${e.pitch.octave}`;

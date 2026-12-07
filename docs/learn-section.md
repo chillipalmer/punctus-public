@@ -1,6 +1,6 @@
 # Learn section
 
-Status: milestones L1–L4 (2026-12-07), and Unit 5 Second species (stage 3). Stage 2 of the post-MVP roadmap. Brief §4 (Learn) and §5 (Course A).
+Status: milestones L1–L4 (2026-12-07), Unit 5 Second species (stage 3) and Unit 6 Third species (stage 4). Stage 2 of the post-MVP roadmap. Brief §4 (Learn) and §5 (Course A).
 
 ## What is built
 
@@ -34,3 +34,10 @@ Each lesson is `draft` until the maintainer has reviewed it (roadmap decision 2)
 * Examples can now divide a bar: a voice written with bar lines (`r D5 | A4 B4 | … | D5`) holds one whole note or two half notes per bar, with `r` for the opening half rest. The divided voice is the counterpoint.
 * Two-voice 2:1 examples (`duo.species: 2`) are judged by the second-species checker, and learn.test.ts checks that each raises exactly the findings listed, as in Unit 4. All examples are original.
 * Suggestions now cover second species: the CP2 rules each lesson teaches point to it; the three CP2 rules no lesson teaches yet (same interval on many downbeats, leap across the bar line, afterbeat fifths) are listed as untaught.
+
+## Stage 4: Unit 6 Third species
+
+* **6.1 Four notes against one**, **6.2 Dissonance in quarters**, **6.3 Fifths, octaves and the line in quarters** (`src/learn/unit6.ts`), drafts for review like the others.
+* Examples can hold four quarters per bar. A one-bar third-species counterpoint needs no bar line (`A4 G4 A4 B4`); `duo.cantus` says which voice is the cantus.
+* Two-voice 4:1 examples (`duo.species: 3`) are judged by the third-species checker, and learn.test.ts checks that each raises exactly the findings listed. All examples are original Punctus fixtures (`fixtures/third-species.json`).
+* Suggestions cover third species: every CP3 rule points to the lesson that teaches it.

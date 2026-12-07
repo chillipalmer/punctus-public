@@ -271,6 +271,22 @@ function cachedDomains(
   return doms;
 }
 
+/**
+ * Third species: a finding about counterpoint notes that all lie inside the gapless prefix (the
+ * first `filled` line positions) cannot be removed by later notes, unless it judges a run that
+ * can grow (an outline). The 4:1 analysis defers every other rule until the notes it needs are
+ * written (rulebook-third-species.md), so the search may prune on it inside a bar, which four
+ * quarters per bar need. The other species keep the bar-line test.
+ */
+export function settled(score: Score, f: Finding, filled: number): boolean {
+  if (score.context?.species !== 3 || GROWABLE.has(f.ruleId)) return false;
+  const ci = counterpointIndex(score);
+  const id = score.voices[ci]?.id;
+  const index = new Map(lineEvents(score).map((e, k) => [e.id, k]));
+  const mine = f.span.notes.filter((r) => r.voiceId === id);
+  return mine.length > 0 && mine.every((r) => (index.get(r.eventId) ?? Infinity) < filled);
+}
+
 export function solve(req: SolveRequest): SolveResult {
   const { score } = req;
   const ci = counterpointIndex(score);
@@ -321,17 +337,6 @@ export function solve(req: SolveRequest): SolveResult {
     return false;
   };
 
-  const lineIndex = new Map(lineEvents(score).map((e, k) => [e.id, k]));
-  /**
-   * A finding about notes that all lie inside the gapless prefix is final too, unless later notes
-   * can extend what it judges (a run's outline). This prunes inside a bar, which third species
-   * needs: four quarters per bar would otherwise wait for the bar line.
-   */
-  const settled = (f: Finding, filled: number): boolean => {
-    if (GROWABLE.has(f.ruleId)) return false;
-    const mine = f.span.notes.filter((r) => r.voiceId === voice.id);
-    return mine.length > 0 && mine.every((r) => (lineIndex.get(r.eventId) ?? n) < filled);
-  };
   const prefixBad = (trial: (Pitch | null)[]): boolean => {
     let filled = 0;
     while (filled < n && trial[filled] !== null) filled++;
@@ -340,7 +345,7 @@ export function solve(req: SolveRequest): SolveResult {
     if (filled === n) return a.findings.some((f) => hard(f, req.ignore, req.avoid));
     const lastBar = filled === 0 ? 0 : (barOf[filled - 1] as number) + 1;
     return a.findings.some(
-      (f) => hard(f, req.ignore, req.avoid) && (f.bars[1] < lastBar || settled(f, filled)),
+      (f) => hard(f, req.ignore, req.avoid) && (f.bars[1] < lastBar || settled(score, f, filled)),
     );
   };
 

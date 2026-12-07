@@ -20,6 +20,7 @@ import { checkInvariants } from "../../model/invariants";
 import { thirdFixtureToScore } from "../../model/fixtureLoader";
 import { EXPLANATIONS, explain } from "../../feedback/explanations";
 import { EXPLANATIONS3, MESSAGES3 } from "../../feedback/third";
+import { counterpointLine, settled, withLine } from "../solver";
 import { analyse3, parseBars } from "./analyse3";
 import { params3, type Params3 } from "./params";
 
@@ -337,4 +338,46 @@ describe("third-species feedback", () => {
       }
     },
   );
+});
+
+describe("third-species solver pruning", () => {
+  it("prunes only on findings that every completion keeps", () => {
+    // random complete lines: every error the solver would prune on inside a prefix (settled)
+    // must still be there when the line is finished, whatever the finish
+    const r = rng(77);
+    const fx = FIXTURES.find((f) => f.id === "O3-01") as Fx3;
+    let checked = 0;
+    for (let c = 0; c < 120; c++) {
+      const notes: string[] = [];
+      let p = pitch(r.pick(["G", "A", "B", "C", "D"] as const), 0, r.pick([4, 5]));
+      for (let k = 0; k < 36; k++) {
+        notes.push(pitchName(p));
+        p = stepBy(p, r.chance(0.7) ? r.pick([-1, 1]) : r.pick([-4, -3, -2, 2, 3, 4]));
+        if (r.chance(0.04)) p = pitch(p.step, r.pick([-1, 1] as const), p.octave);
+        else p = pitch(p.step, 0, p.octave);
+      }
+      const bars = ["r " + notes.slice(0, 3).join(" ")];
+      for (let b = 0; b < 8; b++) bars.push(notes.slice(3 + 4 * b, 7 + 4 * b).join(" "));
+      bars.push(notes[35] as string);
+      const full = thirdFixtureToScore({ ...fx, cpt: bars.join(" | "), description: "x" });
+      const line = counterpointLine(full);
+      const keys = new Set(
+        analyse(full).findings.map((f) => `${f.ruleId}|${f.severity}|${f.bars[0]}|${f.bars[1]}`),
+      );
+      for (let k = 1; k < line.length; k++) {
+        const prefix = withLine(
+          full,
+          line.map((q, i) => (i < k ? q : null)),
+        );
+        for (const f of analyse(prefix).findings) {
+          if (f.severity !== "error" || !settled(prefix, f, k)) continue;
+          checked++;
+          expect(keys, `${bars.join(" | ")} prefix ${k}`).toContain(
+            `${f.ruleId}|${f.severity}|${f.bars[0]}|${f.bars[1]}`,
+          );
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(200);
+  });
 });

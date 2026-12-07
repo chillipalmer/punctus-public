@@ -3,7 +3,7 @@
 Status: draft 1 (2026-12-07), stage 4 of the post-MVP roadmap (research). Executable twin: `tools/ts_reference.py`. Shared contract: `fixtures/third-species.json`. The first- and second-species chapters (`counterpoint-rulebook.md`, `rulebook-second-species.md`) still apply wherever this chapter does not say otherwise. Their fixtures pass unchanged, because neither reference checker was touched.
 Citation and claim-type tags (S, S-ed, S-ex, E, I, P, U): see `source-review.md` §1. "Fux/Mann" pages are Mann's 1965 translation; figure numbers are Mann's. "S&S" is Salzer and Schachter, *Counterpoint in Composition*.
 
-As before, the Python checker is a research instrument that proves the fixtures. It is not the product engine. The TypeScript engine (a later stage) must reproduce every fixture result exactly.
+As before, the Python checker is a research instrument that proves the fixtures. It is not the product engine. The TypeScript engine (`src/counterpoint/third/analyse3.ts`) reproduces every fixture result exactly, and agrees with the checker on random inputs (`third.test.ts`).
 
 Sources read for this chapter:
 

@@ -54,6 +54,21 @@ export const RULE_LESSON: Readonly<Record<string, string>> = {
   "CP2.VERT.UNISON_DOWNBEAT": "5.3",
   "CP2.UNISON.WEAK_EXIT": "5.3",
   "CP2.MEL.REPEAT": "5.3",
+  "CP3.RHYTHM.LAST_BAR": "6.1",
+  "CP3.RHYTHM.REST": "6.1",
+  "CP3.RHYTHM.BAR": "6.1",
+  "CP3.OPEN.INTERVAL": "6.1",
+  "CP3.VERT.DOWNBEAT_DISSONANCE": "6.1",
+  "CP3.VERT.THIRD_BEAT": "6.2",
+  "CP3.VERT.WEAK_DISSONANCE": "6.2",
+  "CP3.CAMBIATA.UP": "6.2",
+  "CP3.PERFECT.NEAR": "6.3",
+  "CP3.PERFECT.DOWNBEAT_RUN": "6.3",
+  "CP3.VERT.UNISON_DOWNBEAT": "6.3",
+  "CP3.MEL.REPEAT": "6.3",
+  "CP3.MEL.SKIP_UP_FROM_ACCENTED": "6.3",
+  "CP3.MEL.LOWER_THIRD_RECOVERY": "6.3",
+  "CP3.MEL.LEAP_AFTER_RUN": "6.3",
 };
 
 /** Rules no lesson teaches yet. Each needs a lesson before it can be recommended. */
