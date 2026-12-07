@@ -1,7 +1,7 @@
 name: Mirror to private repo
 
 # Copies main to the private chillipalmer/punctus repository after every push.
-# Needs the MIRROR_TOKEN secret: a fine-grained token with Contents: read and write
+# Needs the MIRROR_TOKEN secret: a fine-grained token with Contents and Workflows: read and write
 # on chillipalmer/punctus only. Skips quietly until the secret exists.
 
 on:
