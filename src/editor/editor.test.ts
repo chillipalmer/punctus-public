@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fixtureToScore, fourthFixtureToScore } from "../model/fixtureLoader";
+import { fifthFixtureToScore, fixtureToScore, fourthFixtureToScore } from "../model/fixtureLoader";
 import { checkInvariants } from "../model/invariants";
 import type { NoteRef, Score, Voice } from "../model/types";
 import { secondSpeciesExercise, STARTERS } from "../library/exercises";
@@ -265,6 +265,94 @@ describe("fourth species editing", () => {
 
   it("refuses a tie outside fourth species", () => {
     const s = run(initialState(score("D5 _ _ _ _ _ _ _ _ _")), { type: "toggle-tie" });
-    expect(s.notice).toMatch(/fourth species/);
+    expect(s.notice).toMatch(/fourth and fifth species/);
+  });
+});
+
+describe("fifth species editing", () => {
+  const five = (cptLine: string) => {
+    const s = fifthFixtureToScore({
+      id: "t",
+      description: "",
+      final: "D",
+      cfPosition: "lower",
+      cf: "D4 F4 E4 D4",
+      cpt: cptLine,
+    });
+    if (!s) throw new Error("not held");
+    return s;
+  };
+  const ref = (id: string): NoteRef => ({ voiceId: "cpt", eventId: id });
+  const shape = (s: Score) =>
+    s.voices[0]?.events
+      .map((e) => {
+        const x = e.kind === "note" ? pitchName(e.pitch) : e.kind === "rest" ? "r" : "_";
+        const d = ({ 8: "1", 6: "2.", 4: "2", 2: "4", 1: "8" } as Record<number, string>)[
+          (e.duration.n * 8) / e.duration.d
+        ];
+        return `${x}/${d}${e.kind === "note" && e.tieToNext ? "~" : ""}`;
+      })
+      .join(" ");
+
+  it("splits a half into quarters and fills the gap with an empty slot", () => {
+    let s = initialState(five("r/2 A4/2 | _/2 _/2 | _/2 _/2 | _/1"));
+    s = run(s, { type: "select", ref: ref("cpt2p0") }, { type: "set-duration", eighths: 2 });
+    expect(s.notice).toBeNull();
+    expect(shape(s.score)).toBe("r/2 A4/2 _/4 _/4 _/2 _/2 _/2 _/1");
+    expect(checkInvariants(s.score)).toEqual([]);
+    s = run(s, { type: "move-selection", delta: 1 }, { type: "set-duration", eighths: 1 });
+    expect(shape(s.score)).toBe("r/2 A4/2 _/4 _/8 _/8 _/2 _/2 _/2 _/1");
+    // undone one step at a time
+    s = run(s, { type: "undo" }, { type: "undo" });
+    expect(shape(s.score)).toBe("r/2 A4/2 _/2 _/2 _/2 _/2 _/1");
+  });
+
+  it("lengthens a note over the ones it now covers, keeping the note", () => {
+    let s = initialState(five("r/2 A4/2 | B4/4 C5/4 D5/2 | _/2 _/2 | _/1"));
+    s = run(s, { type: "select", ref: ref("cpt2p0") }, { type: "set-duration", eighths: 6 });
+    expect(shape(s.score)).toBe("r/2 A4/2 B4/2. _/4 _/2 _/2 _/1");
+    s = run(s, { type: "set-duration", eighths: 8 });
+    expect(shape(s.score)).toBe("r/2 A4/2 B4/1 _/2 _/2 _/1");
+    expect(checkInvariants(s.score)).toEqual([]);
+  });
+
+  it("refuses a value that would cross the bar line", () => {
+    let s = initialState(five("r/2 A4/2 | _/2 _/2 | _/2 _/2 | _/1"));
+    s = run(s, { type: "select", ref: ref("cpt2p4") }, { type: "set-duration", eighths: 6 });
+    expect(s.notice).toMatch(/cross the bar line/);
+    expect(shape(s.score)).toBe("r/2 A4/2 _/2 _/2 _/2 _/2 _/1");
+  });
+
+  it("ties a half over into a quarter, and drops the tie when the next note goes", () => {
+    let s = initialState(five("r/2 A4/2 | _/2 _/2 | _/2 _/2 | _/1"));
+    s = run(s, { type: "select", ref: ref("cpt2p0") }, { type: "set-duration", eighths: 2 });
+    s = run(s, { type: "select", ref: ref("cpt1p4") }, { type: "toggle-tie" });
+    expect(shape(s.score)).toBe("r/2 A4/2~ A4/4 _/4 _/2 _/2 _/2 _/1");
+    // entering a pitch does not tie on its own in fifth species
+    s = run(s, { type: "select", ref: ref("cpt2p4") }, { type: "letter", step: "F" });
+    expect(shape(s.score)).toBe("r/2 A4/2~ A4/4 _/4 F4/2 _/2 _/2 _/1");
+    // changing the tied note carries the tie along
+    s = run(s, { type: "select", ref: ref("cpt1p4") }, { type: "step", delta: 1 });
+    expect(shape(s.score)).toBe("r/2 B4/2~ B4/4 _/4 F4/2 _/2 _/2 _/1");
+    // a shorter tied note keeps its tie; a longer one that covers its partner loses it
+    s = run(s, { type: "select", ref: ref("cpt2p0") }, { type: "set-duration", eighths: 4 });
+    expect(shape(s.score)).toBe("r/2 B4/2~ B4/2 F4/2 _/2 _/2 _/1");
+    expect(checkInvariants(s.score)).toEqual([]);
+  });
+
+  it("makes the opening of bar 1 a rest, and nothing else", () => {
+    let s = initialState(five("A4/2 B4/2 | _/2 _/2 | _/2 _/2 | _/1"));
+    s = run(s, { type: "select", ref: ref("cpt1p0") }, { type: "toggle-rest" });
+    expect(shape(s.score)).toBe("r/2 B4/2 _/2 _/2 _/2 _/2 _/1");
+    s = run(s, { type: "select", ref: ref("cpt2p0") }, { type: "toggle-rest" });
+    expect(s.notice).toMatch(/start of the first bar/);
+  });
+
+  it("changes values only in fifth species", () => {
+    const s = run(initialState(score("D5 _ _ _ _ _ _ _ _ _")), {
+      type: "set-duration",
+      eighths: 4,
+    });
+    expect(s.notice).toMatch(/fifth species/);
   });
 });

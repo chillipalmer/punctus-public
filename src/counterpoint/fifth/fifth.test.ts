@@ -22,6 +22,11 @@ import { EXPLANATIONS, explain } from "../../feedback/explanations";
 import { EXPLANATIONS3 } from "../../feedback/third";
 import { EXPLANATIONS4 } from "../../feedback/fourth";
 import { EXPLANATIONS5, MESSAGES5 } from "../../feedback/fifth";
+import { fifthSpeciesExercise, STARTERS, type Starter } from "../../library/exercises";
+import { otherSolutions } from "../solutions";
+import { counterpointLine, seeded, settled, solve, withLine } from "../solver";
+import { fifthInput } from "./score";
+import { fifthRhythm, withRhythm } from "./rhythms";
 import { analyse5, parseBars5 } from "./analyse5";
 import { DEFAULT_PARAMS5, PROFILES5, params5, type Params5 } from "./params";
 
@@ -397,5 +402,85 @@ describe("fifth-species feedback", () => {
     }
     if (process.env.PRINT5) writeFileSync(process.env.PRINT5, out.join("\n"));
     expect(out.length).toBeGreaterThan(40);
+  });
+});
+
+describe("fifth-species solver", () => {
+  const RANK = ["error", "warning", "suggestion", "info"];
+
+  it("prunes no prefix whose line could still be valid", () => {
+    // a settled finding in a prefix must leave a finding at least as severe in the whole line
+    const lines = [
+      ...FIXTURES.filter((f) => !f.params),
+      ...randomCases5(77, 600)
+        .filter((c) => Object.keys(c.params).length === 0)
+        .map((c, i) => ({ ...c, id: `r${i}` }) as unknown as Fx5),
+    ];
+    const bad: string[] = [];
+    for (const fx of lines) {
+      const score = scoreOf(fx);
+      if (!score) continue;
+      const profile = resolveProfile(score.profile);
+      const line = counterpointLine(score);
+      const worst = Math.min(
+        9,
+        ...analyse(score, { profile }).findings.map((f) => RANK.indexOf(f.severity)),
+      );
+      for (let k = 0; k < line.length && line[k] !== null; k++) {
+        const trial = line.map((p, i) => (i <= k ? p : null));
+        for (const f of analyse(withLine(score, trial), { profile }).findings)
+          if (settled(score, f, k + 1) && worst > RANK.indexOf(f.severity))
+            bad.push(`${fx.id} after ${k + 1} notes: ${f.ruleId} ${f.bars.join("-")}`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it("completes a clean line it is given most of", () => {
+    for (const id of ["O5-01", "O5-02"]) {
+      const fx = FIXTURES.find((f) => f.id === id) as Fx5;
+      const score = scoreOf(fx);
+      if (!score) throw new Error("not held");
+      const n = counterpointLine(score).length;
+      const r = solve({ score, keep: counterpointLine(score).map((_, i) => i < n - 6) });
+      expect(r.outcome, id).toBe("solved");
+    }
+  });
+
+  it("finds other answers, each with its own rhythm and free of errors", () => {
+    const ex = fifthSpeciesExercise(STARTERS[0] as Starter, "above");
+    const sols = otherSolutions(ex, { count: 3, tries: 8 });
+    expect(sols.length).toBeGreaterThanOrEqual(3);
+    const rhythms = new Set<string>();
+    for (const s of sols) {
+      if (!s.score) throw new Error("no score");
+      expect(checkInvariants(s.score)).toEqual([]);
+      const a = analyse(s.score);
+      expect(a.findings.filter((f) => f.severity === "error")).toEqual([]);
+      expect(s.bars?.length).toBe(s.line.length);
+      const read = fifthInput(s.score);
+      if (!read.ok) throw new Error(read.problem);
+      expect(read.input.bars[0]?.[0]).toBe("r/2");
+      expect(read.input.bars[read.input.bars.length - 1]).toEqual([
+        `${pitchName(s.line[s.line.length - 1] as Pitch)}/1`,
+      ]);
+      rhythms.add(read.input.bars.map((b) => b.map((t) => t.split("/")[1]).join(" ")).join("|"));
+    }
+    expect(rhythms.size).toBeGreaterThan(1);
+  }, 60_000);
+
+  it("builds rhythms that follow the rules of rhythm", () => {
+    for (let seed = 1; seed <= 40; seed++) {
+      const ex = fifthSpeciesExercise(STARTERS[seed % STARTERS.length] as Starter, "above");
+      const ci = ex.voices.findIndex((v) => v.role === "counterpoint");
+      const bars = ex.voices[1 - ci]?.events.length ?? 0;
+      const rhythm = fifthRhythm(bars, seeded(seed));
+      expect(rhythm.length).toBe(bars);
+      const blank = withRhythm(ex, ci, rhythm);
+      expect(checkInvariants(blank)).toEqual([]);
+      const ids = analyse(blank).findings.map((f) => f.ruleId);
+      for (const id of ids)
+        expect(id.startsWith("CP5.RHYTHM") || id.startsWith("CP5.TIE")).toBe(false);
+    }
   });
 });

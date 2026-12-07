@@ -68,6 +68,17 @@ export function commandForKey(
       return { type: "toggle-rest" };
     case "T":
       return { type: "toggle-tie" };
+    // fifth species: note values (the editor refuses them elsewhere)
+    case "1":
+      return { type: "set-duration", eighths: 8 };
+    case "2":
+      return { type: "set-duration", eighths: 4 };
+    case ".":
+      return { type: "set-duration", eighths: 6 };
+    case "4":
+      return { type: "set-duration", eighths: 2 };
+    case "8":
+      return { type: "set-duration", eighths: 1 };
     default:
       return null;
   }
@@ -170,7 +181,7 @@ export function Workspace({ boot }: { boot: Boot }) {
   const solutionList = solutions !== "idle" && solutions ? solutions : null;
   const viewed = viewing !== null ? solutionList?.[viewing] : undefined;
   const solutionScore = useMemo(
-    () => (viewed ? withLine(state.score, viewed.line) : null),
+    () => (viewed ? (viewed.score ?? withLine(state.score, viewed.line)) : null),
     [state.score, viewed],
   );
   const readOnly = onB || solutionScore !== null;
@@ -314,6 +325,7 @@ export function Workspace({ boot }: { boot: Boot }) {
   const second = species === 2;
   const third = species === 3;
   const fourth = species === 4;
+  const fifth = species === 5;
   const hidden = answer !== null && !spotted; // spot the error: no feedback until found
   const visible = !hidden && (mode === "guided" || submitted === state.score) ? analysis : null;
   const summary = useMemo(
@@ -390,7 +402,9 @@ export function Workspace({ boot }: { boot: Boot }) {
         ? { barWidth: space * 12 }
         : state.score.context?.species === 3
           ? { barWidth: space * 20 }
-          : {}),
+          : state.score.context?.species === 5
+            ? { barWidth: space * 28 }
+            : {}),
       footer: rowCount ? space * (MARKER_ROW * rowCount + 0.6) : 0,
     });
   }, [state.score, rowCount]);
@@ -458,13 +472,15 @@ export function Workspace({ boot }: { boot: Boot }) {
       <header className="workspace-head">
         <h1>Punctus</h1>
         <p className="lede">
-          {fourth
-            ? "Fourth species: syncopation and suspensions."
-            : third
-              ? "Third species: four notes against one."
-              : second
-                ? "Second species: two notes against one."
-                : "First species: note against note."}
+          {fifth
+            ? "Fifth species: florid counterpoint, the earlier species combined."
+            : fourth
+              ? "Fourth species: syncopation and suspensions."
+              : third
+                ? "Third species: four notes against one."
+                : second
+                  ? "Second species: two notes against one."
+                  : "First species: note against note."}
         </p>
       </header>
 
@@ -492,13 +508,15 @@ export function Workspace({ boot }: { boot: Boot }) {
           kind: start.work.kind,
           source: start.work.source,
           species:
-            start.score.context?.species === 4
-              ? 4
-              : start.score.context?.species === 3
-                ? 3
-                : start.score.context?.species === 2
-                  ? 2
-                  : 1,
+            start.score.context?.species === 5
+              ? 5
+              : start.score.context?.species === 4
+                ? 4
+                : start.score.context?.species === 3
+                  ? 3
+                  : start.score.context?.species === 2
+                    ? 2
+                    : 1,
         }}
         classExercises={cls?.exercises ?? []}
       />
@@ -634,6 +652,14 @@ export function Workspace({ boot }: { boot: Boot }) {
         {fourth && button("Rest", { type: "toggle-rest" }, "Rest or note on the first half (R)")}
         {fourth &&
           button("Tie", { type: "toggle-tie" }, "Tie over the bar line, or strike again (T)")}
+        {fifth && button("Rest", { type: "toggle-rest" }, "Rest or note at the start of bar 1 (R)")}
+        {fifth &&
+          button("Tie", { type: "toggle-tie" }, "Tie to the next note, or strike again (T)")}
+        {fifth && button("Whole", { type: "set-duration", eighths: 8 }, "Whole note (1)")}
+        {fifth && button("Dotted half", { type: "set-duration", eighths: 6 }, "Dotted half (.)")}
+        {fifth && button("Half", { type: "set-duration", eighths: 4 }, "Half note (2)")}
+        {fifth && button("Quarter", { type: "set-duration", eighths: 2 }, "Quarter note (4)")}
+        {fifth && button("Eighth", { type: "set-duration", eighths: 1 }, "Eighth note (8)")}
         {button("↶", { type: "undo" }, "Undo")}
         {button("↷", { type: "redo" }, "Redo")}
       </div>

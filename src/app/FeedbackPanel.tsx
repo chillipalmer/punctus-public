@@ -77,7 +77,7 @@ export function FeedbackPanel({
       : "Correct: no errors, warnings or suggestions."
     : summary.complete
       ? countsText(summary.counts)
-      : score.context?.species === 2 || score.context?.species === 3 || score.context?.species === 4
+      : [2, 3, 4, 5].includes(Number(score.context?.species))
         ? `${countsText(summary.counts)} so far. ${summary.emptyBars} ${summary.emptyBars === 1 ? "note" : "notes"} still to write.`
         : `${countsText(summary.counts)} so far. ${summary.emptyBars} ${summary.emptyBars === 1 ? "bar is" : "bars are"} still empty.`;
 

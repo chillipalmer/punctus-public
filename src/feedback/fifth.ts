@@ -6,7 +6,8 @@
  */
 import { classify, interval } from "../music/intervals";
 import type { Finding } from "../counterpoint/types";
-import type { MusicEvent, Score, Voice } from "../model/types";
+import type { Score, Voice } from "../model/types";
+import { where5 } from "../model/place";
 import type { Explanation, Source } from "./explanations";
 import {
   articled,
@@ -336,21 +337,6 @@ export const MESSAGES5: Record<string, (v: View2) => string> = {
     const [e, f] = v.notes;
     return `${at(e)} to ${at(f)}: ${move(e, f)} from a short note. As a rule, a large leap comes from a half.`;
   },
-};
-
-const ORD = ["first", "second", "third", "fourth"];
-
-/** "bar 3, second quarter", "bar 4, first half", "bar 2, second eighth of the fourth quarter". */
-export const where5 = (e: MusicEvent): string => {
-  const bar = Math.floor(e.onset.n / e.onset.d) + 1;
-  const pos = Math.round(((e.onset.n % e.onset.d) / e.onset.d) * 8);
-  const len = Math.round((e.duration.n / e.duration.d) * 8);
-  if (len === 8) return `bar ${bar}`;
-  if (len === 6) return `bar ${bar}, dotted half`;
-  if (len === 4) return `bar ${bar}, ${pos === 0 ? "first" : pos === 4 ? "second" : "middle"} half`;
-  if (len === 1)
-    return `bar ${bar}, ${pos % 2 ? "second" : "first"} eighth of the ${ORD[Math.floor(pos / 2)] ?? "first"} quarter`;
-  return `bar ${bar}, ${ORD[Math.floor(pos / 2)] ?? "first"} quarter`;
 };
 
 /** The view a fifth-species message reads. */

@@ -14,6 +14,8 @@ import {
   type Rejection,
 } from "../model/operations";
 import type { MusicEvent, NoteRef, ProfileRef, Score, Voice } from "../model/types";
+import { id5 } from "../model/fixtureLoader";
+import { rat } from "../music/rational";
 import { isAlter, midi, pitch, stepBy, type Pitch, type Step } from "../music/pitch";
 import { keySignature } from "../music/scales";
 
@@ -42,8 +44,10 @@ export type Command =
   | { type: "clear" }
   /** Second species: the opening half rest, or back to a note, on the first half of bar 1. */
   | { type: "toggle-rest" }
-  /** Fourth species: tie the note over the bar line, or strike it again. */
+  /** Fourth and fifth species: tie the note over the bar line, or strike it again. */
   | { type: "toggle-tie" }
+  /** Fifth species: the selected note's value, in eighths of a bar (8, 6, 4, 2 or 1). */
+  | { type: "set-duration"; eighths: number }
   | { type: "undo" }
   | { type: "redo" };
 
@@ -117,6 +121,9 @@ function run(state: EditorState, op: Op): EditorState {
 }
 
 const fourth = (score: Score) => score.context?.species === 4;
+const fifth = (score: Score) => score.context?.species === 5;
+/** Species whose pitch edits keep ties right (see edit4). */
+const tied = (score: Score) => fourth(score) || fifth(score);
 const onBeat = (e: MusicEvent) => e.onset.n % e.onset.d === 0;
 const isHalf = (e: MusicEvent) => e.duration.n * 2 === e.duration.d;
 const refOf = (voice: Voice, e: MusicEvent): NoteRef => ({ voiceId: voice.id, eventId: e.id });
@@ -128,6 +135,8 @@ const refOf = (voice: Voice, e: MusicEvent): NoteRef => ({ voiceId: voice.id, ev
  * downbeat is tied over into it, since that is what the species writes.
  */
 function edit4(score: Score, changes: readonly { ref: NoteRef; pitch: Pitch | null }[]): Op {
+  // fifth species ties only where the student asks for one
+  const autoCarry = fourth(score);
   const pre: Op[] = [];
   const mid: Op[] = [];
   const post: Op[] = [];
@@ -150,7 +159,7 @@ function edit4(score: Score, changes: readonly { ref: NoteRef; pitch: Pitch | nu
       next &&
       !touched.has(next.id) &&
       ((event.kind === "note" && event.tieToNext) ||
-        (!onBeat(event) && next.kind === "slot" && isHalf(next) && !next.locked));
+        (autoCarry && !onBeat(event) && next.kind === "slot" && isHalf(next) && !next.locked));
     if (event.kind === "note" && event.tieToNext) pre.push({ type: "toggleTie", ref: c.ref });
     if (carry && next) {
       mid.push({ type: "setPitch", ref: refOf(voice, next), pitch: c.pitch });
@@ -160,9 +169,9 @@ function edit4(score: Score, changes: readonly { ref: NoteRef; pitch: Pitch | nu
   return { type: "group", ops: [...pre, ...mid, ...post] };
 }
 
-/** Writes pitches as one undoable step; in fourth species the ties follow (see edit4). */
+/** Writes pitches as one undoable step; in fourth and fifth species the ties follow (see edit4). */
 function write(state: EditorState, changes: readonly { ref: NoteRef; pitch: Pitch | null }[]) {
-  if (fourth(state.score)) return run(state, edit4(state.score, changes));
+  if (tied(state.score)) return run(state, edit4(state.score, changes));
   const ops: Op[] = changes.map((c) =>
     c.pitch === null
       ? { type: "clear", ref: c.ref }
@@ -214,7 +223,7 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
       const first = cmd.changes[0];
       if (!first) return state;
       return {
-        ...(fourth(state.score)
+        ...(tied(state.score)
           ? write(state, cmd.changes)
           : run(state, {
               type: "group",
@@ -254,8 +263,7 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
     case "step":
       if (event.kind !== "note")
         return write(state, [{ ref, pitch: referencePitch(voice, index) }]);
-      if (fourth(state.score))
-        return write(state, [{ ref, pitch: stepBy(event.pitch, cmd.delta) }]);
+      if (tied(state.score)) return write(state, [{ ref, pitch: stepBy(event.pitch, cmd.delta) }]);
       return run(state, { type: "stepBy", ref, steps: cmd.delta });
     case "chromatic": {
       if (event.kind !== "note") return { ...state, notice: REASONS["not-a-note"] };
@@ -266,22 +274,22 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
           notice: "Punctus writes at most one sharp or flat in a strict exercise.",
         };
       }
-      if (fourth(state.score)) return write(state, [{ ref, pitch: { ...event.pitch, alter } }]);
+      if (tied(state.score)) return write(state, [{ ref, pitch: { ...event.pitch, alter } }]);
       return run(state, { type: "setAlter", ref, alter });
     }
     case "accidental": {
       if (event.kind !== "note") return { ...state, notice: REASONS["not-a-note"] };
       const alter = event.pitch.alter === cmd.alter ? 0 : cmd.alter;
-      if (fourth(state.score)) return write(state, [{ ref, pitch: { ...event.pitch, alter } }]);
+      if (tied(state.score)) return write(state, [{ ref, pitch: { ...event.pitch, alter } }]);
       return run(state, { type: "setAlter", ref, alter });
     }
     case "clear":
       if (event.kind !== "note") return { ...state, notice: null };
-      if (fourth(state.score)) return write(state, [{ ref, pitch: null }]);
+      if (tied(state.score)) return write(state, [{ ref, pitch: null }]);
       return run(state, { type: "clear", ref });
     case "toggle-tie": {
-      if (!fourth(state.score))
-        return { ...state, notice: "Ties belong to fourth species exercises." };
+      if (!tied(state.score))
+        return { ...state, notice: "Ties belong to fourth and fifth species exercises." };
       const prev = voice.events[index - 1];
       const next = voice.events[index + 1];
       // on a downbeat: the tie into this note; on a second half: the tie out of it
@@ -302,7 +310,46 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
         ],
       });
     }
+    case "set-duration":
+      return setDuration(state, voice, index, cmd.eighths);
     case "toggle-rest": {
+      if (fifth(state.score)) {
+        const before = voice.events.slice(0, index);
+        const after = voice.events[index + 1];
+        const short =
+          event.duration.n * 2 === event.duration.d || event.duration.n * 4 === event.duration.d;
+        const opening =
+          short &&
+          event.onset.n < event.onset.d &&
+          before.every((e) => e.kind === "rest") &&
+          (event.kind !== "rest" || after?.kind !== "rest");
+        if (!opening)
+          return {
+            ...state,
+            notice: "Only a half or quarter at the start of the first bar can be a rest.",
+          };
+        const { id, onset, duration, locked } = event;
+        const prev = voice.events[index - 1];
+        return run(state, {
+          type: "group",
+          ops: [
+            ...(event.kind === "note" && event.tieToNext
+              ? [{ type: "toggleTie", ref } as const]
+              : []),
+            ...(prev?.kind === "note" && prev.tieToNext
+              ? [{ type: "toggleTie", ref: refOf(voice, prev) } as const]
+              : []),
+            {
+              type: "restore",
+              ref,
+              event:
+                event.kind === "rest"
+                  ? { id, onset, duration, locked, kind: "slot" }
+                  : { id, onset, duration, locked, kind: "rest" },
+            },
+          ],
+        });
+      }
       const half = event.duration.n * 2 === event.duration.d;
       const quarter = event.duration.n * 4 === event.duration.d;
       const before = voice.events.slice(0, index);
@@ -333,6 +380,77 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
       });
     }
   }
+}
+
+const VALUE_NAME: Record<number, string> = {
+  8: "whole note",
+  6: "dotted half",
+  4: "half note",
+  2: "quarter",
+  1: "eighth",
+};
+const eighthsOf = (r: { n: number; d: number }) => (r.n * 8) / r.d;
+
+/**
+ * Fifth species: gives the selected event a new value. Events before it in the bar stay; events
+ * it now covers are dropped; a gap it leaves is filled with empty slots on the beat (halves on
+ * the half, quarters on the quarter, then eighths). A tie out of the note stays only while the
+ * same note still follows it. One undoable step.
+ */
+function setDuration(state: EditorState, voice: Voice, index: number, len: number): EditorState {
+  if (!fifth(state.score))
+    return { ...state, notice: "Note values change only in fifth species exercises." };
+  const event = voice.events[index] as MusicEvent;
+  const bar = Math.floor(event.onset.n / event.onset.d);
+  const pos = eighthsOf(event.onset) - 8 * bar;
+  const name = VALUE_NAME[len];
+  if (!name || !Number.isInteger(pos)) return { ...state, notice: "That value is not available." };
+  if (eighthsOf(event.duration) === len) return { ...state, notice: null };
+  if (pos + len > 8)
+    return {
+      ...state,
+      notice: `A ${name} does not fit here: it would cross the bar line. Shorten the notes before it first.`,
+    };
+  // the events of this bar from the selected one on
+  let end = index;
+  while (
+    end < voice.events.length &&
+    Math.floor(eighthsOf((voice.events[end] as MusicEvent).onset) / 8) === bar
+  )
+    end++;
+  const rest = voice.events.slice(index + 1, end);
+  if (rest.some((e) => e.locked)) return { ...state, notice: REASONS.locked };
+  const kept = rest.filter((e) => eighthsOf(e.onset) - 8 * bar >= pos + len);
+  const firstKept = kept[0] ? eighthsOf(kept[0].onset) - 8 * bar : 8;
+  const fill: MusicEvent[] = [];
+  for (let q = pos + len; q < firstKept;) {
+    const room = firstKept - q;
+    const d = q % 4 === 0 && room >= 4 ? 4 : q % 2 === 0 && room >= 2 ? 2 : 1;
+    fill.push({
+      id: id5(bar, q),
+      onset: rat(8 * bar + q, 8),
+      duration: rat(d, 8),
+      locked: false,
+      kind: "slot",
+    });
+    q += d;
+  }
+  const after = [...fill, ...kept];
+  const oldNext = voice.events[index + 1];
+  const keepsTie = (after[0] ?? voice.events[end])?.id === oldNext?.id;
+  const resized: MusicEvent = {
+    ...event,
+    duration: rat(len, 8),
+    ...(event.kind === "note" ? { tieToNext: event.tieToNext && keepsTie } : {}),
+  } as MusicEvent;
+  const r = run(state, {
+    type: "splice",
+    voiceId: voice.id,
+    start: index,
+    deleteCount: end - index,
+    events: [resized, ...after],
+  });
+  return r.notice ? r : { ...r, notice: null };
 }
 
 /** Applies an operation without touching history (used for drag previews). */

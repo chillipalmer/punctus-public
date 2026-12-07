@@ -2,7 +2,7 @@
  * Starter exercises for the editor until the library arrives (M7): historical cantus first,
  * then Punctus's own (mvp-plan.md §2.1). Each can be set above or below.
  */
-import { fixtureToScore, REGISTER_RANGES } from "../model/fixtureLoader";
+import { fixtureToScore, id5, REGISTER_RANGES } from "../model/fixtureLoader";
 import { rat } from "../music/rational";
 import type { MusicEvent } from "../model/types";
 import { dia, midi, parsePitch, type Pitch } from "../music/pitch";
@@ -217,6 +217,35 @@ export function fourthSpeciesExercise(s: Starter, position: Position): Score {
       ratio: [2, 1],
       instructions: {
         text: `Write a syncopated line ${position} the cantus: each second half is tied over into the next bar, and one whole note ends the exercise. A tied note that clashes with the new cantus note is a suspension: it must step down to a consonance. Enter the second halves; each is tied over for you (press T to break or restore a tie, R for the opening rest).`,
+      },
+    },
+  };
+}
+
+/**
+ * A fifth-species (florid) exercise on the same cantus (rulebook-fifth-species.md T5.VALUES):
+ * each bar starts as two empty half notes, the first a half rest as the sources begin, and one
+ * whole note ends the exercise. The student changes values with the number keys.
+ */
+export function fifthSpeciesExercise(s: Starter, position: Position): Score {
+  const second = secondSpeciesExercise(s, position);
+  const events: MusicEvent[] = (
+    second.voices.find((v) => v.role === "counterpoint")?.events ?? []
+  ).map((e) => {
+    const eighths = (e.onset.n * 8) / e.onset.d;
+    return { ...e, id: id5(Math.floor(eighths / 8), eighths % 8) };
+  });
+  const context = { ...(second.context as NonNullable<Score["context"]>), species: 5 as const };
+  delete context.ratio;
+  return {
+    ...second,
+    id: `${s.id}-${position}-5`,
+    title: `Fifth species ${position}, ${s.name}`,
+    voices: second.voices.map((v) => (v.role === "counterpoint" ? { ...v, events } : v)),
+    context: {
+      ...context,
+      instructions: {
+        text: `Write a florid line ${position} the cantus, mixing the values of the earlier species: halves, quarters, a pair of eighths on a weak quarter, a dotted half, and halves tied over the bar line into suspensions. End on a whole note. Select a note and press 2 (half), 4 (quarter), 8 (eighth), . (dotted half) or 1 (whole) to change its value; T ties it to the next note, R makes the opening a rest.`,
       },
     },
   };

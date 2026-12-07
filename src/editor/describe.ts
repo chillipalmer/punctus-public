@@ -5,9 +5,17 @@
 import { interval, type Interval } from "../music/intervals";
 import type { Pitch } from "../music/pitch";
 import type { NoteRef, Score, Voice } from "../model/types";
-import { placeOf } from "../model/place";
+import { placeOf, where5 } from "../model/place";
 import { locate } from "./editor";
 import { barCount, barOf, eventAt } from "../engraving/layout";
+
+const VALUE5: Record<number, string> = {
+  8: "whole note",
+  6: "dotted half",
+  4: "half note",
+  2: "quarter",
+  1: "eighth",
+};
 
 const ACC: Record<number, string> = {
   [-2]: " double flat",
@@ -74,18 +82,30 @@ export function describeSelection(score: Score, ref: NoteRef | null): string {
   const { voice, index, event } = at;
   const bar = barOf(event);
   const place = placeOf(event);
-  const half = place.quarter
-    ? `, ${place.quarter} quarter`
-    : place.half
-      ? `, ${place.half} half`
-      : "";
+  const half =
+    score.context?.species === 5
+      ? `${where5(event)
+          .replace(/^bar \d+/, "")
+          .replace(", dotted half", "")}, ${
+          VALUE5[(event.duration.n * 8) / event.duration.d] ?? "note"
+        }`
+      : place.quarter
+        ? `, ${place.quarter} quarter`
+        : place.half
+          ? `, ${place.half} half`
+          : "";
   const parts = [
     `Bar ${bar + 1} of ${barCount(score)}${half}, ${voice.name.toLowerCase()}: ${contentOf(voice, index)}.`,
   ];
   const before = voice.events[index - 1];
   if (event.kind === "note" && before?.kind === "note" && before.tieToNext)
     parts.push("Tied over from the note before.");
-  if (event.kind === "note" && event.tieToNext) parts.push("Tied over into the next bar.");
+  if (event.kind === "note" && event.tieToNext)
+    parts.push(
+      score.context?.species === 5
+        ? "Tied over into the next note."
+        : "Tied over into the next bar.",
+    );
   const time = event.onset.n / event.onset.d + 1e-6;
   for (const other of score.voices) {
     if (other.id === voice.id) continue;

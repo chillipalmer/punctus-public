@@ -90,8 +90,9 @@ export const placeText = (p: {
   bar: number;
   half?: "first" | "second" | undefined;
   quarter?: string | undefined;
+  eighth?: "first" | "second" | undefined;
 }): string =>
-  `bar ${p.bar + 1}${p.quarter ? `, ${p.quarter} quarter` : p.half ? `, ${p.half} half` : ""}`;
+  `bar ${p.bar + 1}${p.eighth ? `, ${p.eighth} eighth of the ${p.quarter ?? "first"} quarter` : p.quarter ? `, ${p.quarter} quarter` : p.half ? `, ${p.half} half` : ""}`;
 
 export function changeText(changes: readonly Change[]): string {
   const parts = changes.map(

@@ -110,9 +110,31 @@ export function withLine(score: Score, line: readonly (Pitch | null)[]): Score {
       )
         events[i] = { ...e, tieToNext: true };
     });
+  // fifth species: a half on the third quarter held over into the next downbeat (T5.TIE) is
+  // tied when the pitch is the same; a tie the score already has stays while the pitch does
+  if (score.context?.species === 5)
+    events.forEach((e, i) => {
+      const next = events[i + 1];
+      if (e.kind !== "note" || next?.kind !== "note") return;
+      if (midi(next.pitch) !== midi(e.pitch) || next.pitch.step !== e.pitch.step) return;
+      const old = v.events[i];
+      if ((old?.kind === "note" && old.tieToNext) || tieable5(e, next))
+        events[i] = { ...e, tieToNext: true };
+    });
   const voices = score.voices.slice();
   voices[ci] = { ...v, events };
   return { ...score, voices };
+}
+
+const eighths = (r: { n: number; d: number }) => (r.n * 8) / r.d;
+/** Fifth species: a half on the third quarter, then a half or quarter on the next downbeat. */
+function tieable5(e: MusicEvent, next: MusicEvent): boolean {
+  return (
+    eighths(e.duration) === 4 &&
+    eighths(e.onset) % 8 === 4 &&
+    eighths(next.onset) % 8 === 0 &&
+    (eighths(next.duration) === 4 || eighths(next.duration) === 2)
+  );
 }
 
 const isF = (p: Pitch | null | undefined): p is Pitch => !!p && p.step === "F" && p.alter === 0;
@@ -212,7 +234,8 @@ export function domains(
 ): Map<number, Pitch[]> {
   // fourth species: a downbeat judged without the note before it reads as struck, so a
   // suspension would look unprepared; pruning there would not be sound, so the search does it all
-  if (score.context?.species === 4) return new Map(bars.map((i) => [i, cands.slice()]));
+  if (score.context?.species === 4 || score.context?.species === 5)
+    return new Map(bars.map((i) => [i, cands.slice()]));
   const n = counterpointLine(score).length;
   const blank: (Pitch | null)[] = new Array<Pitch | null>(n).fill(null);
   const clean = (trial: (Pitch | null)[]) =>
@@ -291,17 +314,31 @@ function cachedDomains(
 }
 
 /**
- * Third species: a finding about counterpoint notes that all lie inside the gapless prefix (the
+ * Third and fifth species: a finding about counterpoint notes that all lie inside the gapless prefix (the
  * first `filled` line positions) cannot be removed by later notes, unless it judges a run that
  * can grow (an outline). The 4:1 analysis defers every other rule until the notes it needs are
  * written (rulebook-third-species.md), so the search may prune on it inside a bar, which four
  * quarters per bar need. The other species keep the bar-line test.
  */
 export function settled(score: Score, f: Finding, filled: number): boolean {
-  if (score.context?.species !== 3 || GROWABLE.has(f.ruleId)) return false;
+  const sp = score.context?.species;
+  if ((sp !== 3 && sp !== 5) || GROWABLE.has(f.ruleId)) return false;
+  const evs = lineEvents(score);
+  if (sp === 5) {
+    // the cadential sharp is judged with the whole second-last bar
+    if (f.ruleId === "CP1.MODE.FICTA_NONCADENTIAL") return false;
+    // a dissonance in a bar that begins with a tie may turn out to decorate the resolution of a
+    // suspension, where eighths may be dissonant (T5.SUSPENSION): wait for the bar to be complete
+    if (/^CP5\.VERT\.(WEAK_DISSONANCE|THIRD_QUARTER)$/.test(f.ruleId)) {
+      const ties = tiePositions(score);
+      const head = evs.findIndex((e) => Math.floor(e.onset.n / e.onset.d) === f.bars[0] - 1);
+      const end = evs.findIndex((e) => Math.floor(e.onset.n / e.onset.d) >= f.bars[0]);
+      if (ties.has(head) && (end < 0 ? evs.length : end) > filled) return false;
+    }
+  }
   const ci = counterpointIndex(score);
   const id = score.voices[ci]?.id;
-  const index = new Map(lineEvents(score).map((e, k) => [e.id, k]));
+  const index = new Map(evs.map((e, k) => [e.id, k]));
   const mine = f.span.notes.filter((r) => r.voiceId === id);
   return mine.length > 0 && mine.every((r) => (index.get(r.eventId) ?? Infinity) < filled);
 }
@@ -312,8 +349,15 @@ export function settled(score: Score, f: Finding, filled: number): boolean {
  */
 export function tiePositions(score: Score): Set<number> {
   const out = new Set<number>();
-  if (score.context?.species !== 4) return out;
   const evs = lineEvents(score);
+  if (score.context?.species === 5) {
+    evs.forEach((e, i) => {
+      const prev = evs[i - 1];
+      if (prev && (tieable5(prev, e) || (prev.kind === "note" && prev.tieToNext))) out.add(i);
+    });
+    return out;
+  }
+  if (score.context?.species !== 4) return out;
   evs.forEach((e, i) => {
     const prev = evs[i - 1];
     if (

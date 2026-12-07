@@ -272,7 +272,7 @@ function MiniScore({
     1,
     ...score.voices.flatMap((v) => v.events.map((e) => Math.round(e.duration.d / e.duration.n))),
   );
-  const barWidth = shortest >= 4 ? 210 : shortest >= 2 ? 130 : 90;
+  const barWidth = shortest >= 8 ? 290 : shortest >= 4 ? 210 : shortest >= 2 ? 130 : 90;
   const layout = useMemo(() => layoutScore(score, { barWidth }), [score, barWidth]);
   return (
     <div className="mini-score" style={{ maxWidth: `${Math.round(layout.width * 1.35)}px` }}>
