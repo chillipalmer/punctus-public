@@ -1,0 +1,174 @@
+/**
+ * Fifth-species (florid counterpoint) parameters (rulebook-fifth-species.md §5). The names match
+ * tools/s5_reference.py's `Params5`, so a fixture's `params` mean the same thing in both.
+ */
+import type { Params } from "../params";
+import type { Sev } from "../second/params";
+
+export type { Sev };
+
+export interface Params5 extends Params {
+  spacing_max_twelfth: Sev;
+  overlap: Sev;
+  consecutive_perfect_contrary: Sev;
+  outline_dissonant: Sev;
+  double_leap_strict: Sev;
+  flat_mixed: Sev;
+  /** CP5.RHYTHM.OPEN_REST (S&S p.107). */
+  open_rest: Sev;
+  /** CP5.RHYTHM.WHOLE (S&S p.101). */
+  whole: Sev;
+  /** CP5.RHYTHM.SHORT_LONG (S&S p.103; Jeppesen p.140; Fux p.67). */
+  short_long: Sev;
+  /** CP5.RHYTHM.UNIFORM: one value for more than this many eighths (S&S pp.102–104); 0 = off. */
+  uniform_max: number;
+  uniform: Sev;
+  /** CP5.RHYTHM.REPEAT (S&S p.103). */
+  rhythm_repeat: Sev;
+  /** CP5.EIGHTH.COUNT (S&S p.103; Cherubini p.19). */
+  eighth_count: Sev;
+  /** CP5.EIGHTH.MOTION: a leap into the first eighth (S&S p.103). */
+  eighth_leap_in: Sev;
+  /** CP5.EIGHTH.MOTION: the upper eighth turning back (Jeppesen p.94). */
+  eighth_upper_neighbour: Sev;
+  /** CP5.SUSP.DECORATION: an upward leap from the suspension (S&S p.104). */
+  decoration_leap_up: Sev;
+  /** CP5.SUSP.EARLY_RESOLUTION (S&S p.104; Jeppesen pp.143, 148). */
+  early_resolution: Sev;
+  susp_9_8: Sev;
+  susp_2_1: Sev;
+  susp_4_5: Sev;
+  susp_7_8: Sev;
+  susp_altered: Sev;
+  /** CP5.VERT.WEAK_DISSONANCE: a dissonant half after a quarter (Jeppesen p.142). */
+  half_after_quarter: Sev;
+  /** Dissonant neighbour quarters allowed (Jeppesen p.144). */
+  dissonant_neighbour: "none" | "lower" | "lower_or_upper_before_long";
+  /** CP5.VERT.THIRD_QUARTER (Fux pp.50–51; Jeppesen pp.143–144). */
+  third_quarter: "passing" | "after_half_descending";
+  cambiata_up: Sev;
+  /** CP5.VERT.UNISON: a weak unison left by skip (S&S p.106). */
+  unison_exit: Sev;
+  /** CP5.PERFECT.ACCENTED (S&S p.106). */
+  accented_octaves: Sev;
+  accented_fifths: Sev;
+  /** CP5.PERFECT.AFTERBEAT (S&S p.106). */
+  afterbeat_perfects: Sev;
+  near_perfects: Sev;
+  /** CP5.MEL.LEAP_FROM_QUARTER (S&S p.107). */
+  leap_from_quarter: Sev;
+  cad_suspension: Sev;
+  open_imperfect_after_rest: boolean;
+  repeat: "error" | "warning" | "inherit";
+  mel_leap_severity: Sev;
+  lt_skip_up: Sev;
+}
+
+/** The reference checker's defaults: the strict profile. */
+export const DEFAULT_PARAMS5: Params5 = {
+  max_parallel_imperfect_run: 3,
+  leap_recovery_min_semis: 6,
+  ambitus_warn_semis: 17,
+  ambitus_error_semis: 19,
+  spacing_warn_semis: 24,
+  spacing_suggest_semis: 16,
+  spacing_suggest_notes: 2,
+  similar_share_suggest: 0.5,
+  max_repetitions_total: 2,
+  crossing_suggest_bars: 4,
+  closing_classes: ["1", "8"],
+  leap_share_suggest: 0.5,
+  simultaneous_leap_max_semis: 5,
+  flat_mixed_window: 4,
+  spacing_max_twelfth: "off",
+  overlap: "suggestion",
+  consecutive_perfect_contrary: "off",
+  outline_dissonant: "warning",
+  double_leap_strict: "off",
+  flat_mixed: "warning",
+  open_rest: "suggestion",
+  whole: "warning",
+  short_long: "error",
+  uniform_max: 20,
+  uniform: "warning",
+  rhythm_repeat: "suggestion",
+  eighth_count: "error",
+  eighth_leap_in: "suggestion",
+  eighth_upper_neighbour: "off",
+  decoration_leap_up: "suggestion",
+  early_resolution: "suggestion",
+  susp_9_8: "suggestion",
+  susp_2_1: "warning",
+  susp_4_5: "suggestion",
+  susp_7_8: "error",
+  susp_altered: "off",
+  half_after_quarter: "error",
+  dissonant_neighbour: "lower_or_upper_before_long",
+  third_quarter: "passing",
+  cambiata_up: "error",
+  unison_exit: "warning",
+  accented_octaves: "warning",
+  accented_fifths: "warning",
+  afterbeat_perfects: "warning",
+  near_perfects: "error",
+  leap_from_quarter: "suggestion",
+  cad_suspension: "warning",
+  open_imperfect_after_rest: false,
+  repeat: "error",
+  mel_leap_severity: "warning",
+  lt_skip_up: "warning",
+};
+
+/** Fifth-species settings of each profile, as overrides on the defaults (rulebook §5). */
+export const PROFILES5: Readonly<Record<string, Partial<Params5>>> = {
+  "strict-fux-2v": {},
+  "fux-literal": {
+    closing_classes: ["1", "5", "8"],
+    short_long: "suggestion",
+    uniform: "off",
+    rhythm_repeat: "off",
+    eighth_count: "warning",
+    decoration_leap_up: "off",
+    early_resolution: "off",
+    susp_9_8: "off",
+    susp_2_1: "off",
+    susp_4_5: "off",
+    half_after_quarter: "off",
+    dissonant_neighbour: "none",
+    unison_exit: "off",
+    afterbeat_perfects: "off",
+    accented_octaves: "off",
+    accented_fifths: "off",
+    near_perfects: "off",
+    leap_from_quarter: "off",
+    repeat: "inherit",
+    mel_leap_severity: "suggestion",
+    outline_dissonant: "off",
+  },
+  "renaissance-vocal": {
+    open_rest: "off",
+    whole: "off",
+    short_long: "warning",
+    uniform: "suggestion",
+    eighth_count: "warning",
+    eighth_leap_in: "warning",
+    eighth_upper_neighbour: "warning",
+    early_resolution: "error",
+    susp_9_8: "error",
+    susp_2_1: "error",
+    susp_4_5: "error",
+    susp_altered: "warning",
+    third_quarter: "after_half_descending",
+    accented_fifths: "suggestion",
+    near_perfects: "warning",
+    cad_suspension: "suggestion",
+    open_imperfect_after_rest: true,
+    mel_leap_severity: "suggestion",
+  },
+};
+
+export function params5(profile: string, extra: Partial<Params5> = {}): Params5 {
+  const p = PROFILES5[profile];
+  if (!p) throw new Error(`Profile ${profile} has no fifth-species settings`);
+  return { ...DEFAULT_PARAMS5, ...p, ...extra };
+}
