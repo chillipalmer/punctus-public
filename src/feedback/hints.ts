@@ -85,9 +85,13 @@ function tryThis(g: Group): string {
 }
 
 /** "Change bar 2 from A4 to F4." */
-/** "bar 4", or "bar 4, second half" in a bar of two half notes. */
-export const placeText = (p: { bar: number; half?: "first" | "second" | undefined }): string =>
-  `bar ${p.bar + 1}${p.half ? `, ${p.half} half` : ""}`;
+/** "bar 4", "bar 4, second half" in a bar of two half notes, "bar 4, third quarter" in quarters. */
+export const placeText = (p: {
+  bar: number;
+  half?: "first" | "second" | undefined;
+  quarter?: string | undefined;
+}): string =>
+  `bar ${p.bar + 1}${p.quarter ? `, ${p.quarter} quarter` : p.half ? `, ${p.half} half` : ""}`;
 
 export function changeText(changes: readonly Change[]): string {
   const parts = changes.map(

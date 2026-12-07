@@ -126,11 +126,12 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
         .filter((x) => barOf(x) === i)
         .forEach((e: MusicEvent) => {
           if (e.kind === "slot") return;
-          const half = e.duration.n * 2 === e.duration.d;
+          const code =
+            e.duration.n * 4 === e.duration.d ? "q" : e.duration.n * 2 === e.duration.d ? "h" : "w";
           if (e.kind === "rest") {
             const rest = new vf.StaveNote({
               keys: [restKey(voice)],
-              duration: half ? "hr" : "wr",
+              duration: `${code}r`,
               clef: VF_CLEF[voice.clef],
             });
             rest.setAttribute("id", `ev-${e.id}`);
@@ -143,7 +144,9 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
           }
           const note = new vf.StaveNote({
             keys: [keyOf(e.pitch, voice)],
-            duration: half ? "h" : "w",
+            duration: code,
+            // stems down from the middle line up, as engraved music has them
+            autoStem: true,
             clef: VF_CLEF[voice.clef],
           });
           const line = `${e.pitch.step}${e.pitch.octave}`;

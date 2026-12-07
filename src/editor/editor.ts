@@ -221,12 +221,24 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
       if (event.kind !== "note") return { ...state, notice: null };
       return run(state, { type: "clear", ref });
     case "toggle-rest": {
+      const half = event.duration.n * 2 === event.duration.d;
+      const quarter = event.duration.n * 4 === event.duration.d;
+      const before = voice.events.slice(0, index);
+      const after = voice.events[index + 1];
+      // second species: the first half; third species: the opening quarters, growing from the
+      // start (rests stay together at the beginning of bar 1; the profile judges their length)
       const opening =
-        index === 0 && event.onset.n === 0 && event.duration.n * 2 === event.duration.d;
+        (half && index === 0 && event.onset.n === 0) ||
+        (quarter &&
+          index < 3 &&
+          before.every((e) => e.kind === "rest") &&
+          (event.kind !== "rest" || after?.kind !== "rest"));
       if (!opening)
         return {
           ...state,
-          notice: "Only the first half of the first bar can be a rest.",
+          notice: quarter
+            ? "Only the opening quarters of the first bar can be rests, starting from the first."
+            : "Only the first half of the first bar can be a rest.",
         };
       const { id, onset, duration, locked } = event;
       return run(state, {

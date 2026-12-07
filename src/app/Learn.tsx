@@ -267,12 +267,13 @@ function MiniScore({
   showMotion?: boolean | undefined;
   playhead: number | null;
 }) {
-  // a bar of two half notes needs more room than a whole note
-  const divided = score.voices.some((v) => v.events.some((e) => e.duration.n * 2 === e.duration.d));
-  const layout = useMemo(
-    () => layoutScore(score, { barWidth: divided ? 130 : 90 }),
-    [score, divided],
+  // a bar of two half notes needs more room than a whole note, four quarters more still
+  const shortest = Math.max(
+    1,
+    ...score.voices.flatMap((v) => v.events.map((e) => Math.round(e.duration.d / e.duration.n))),
   );
+  const barWidth = shortest >= 4 ? 210 : shortest >= 2 ? 130 : 90;
+  const layout = useMemo(() => layoutScore(score, { barWidth }), [score, barWidth]);
   return (
     <div className="mini-score" style={{ maxWidth: `${Math.round(layout.width * 1.35)}px` }}>
       <ScoreView

@@ -5,6 +5,7 @@
  */
 import { useEffect, useState } from "react";
 import type { Analysis } from "../counterpoint/analysis";
+import type { Place } from "../counterpoint/corrections";
 import type { RankedSolution } from "../counterpoint/solutions";
 import { counterpointLine } from "../counterpoint/solver";
 import type { Score } from "../model/types";
@@ -65,11 +66,7 @@ export function useFixes(
  * The "leads nowhere" check, for an unfinished exercise whose notes so far break no rule. Waits
  * a moment after the last edit so that typing stays smooth.
  */
-export function useDeadEnd(
-  score: Score,
-  analysis: Analysis,
-  enabled: boolean,
-): { bar: number; half?: "first" | "second" } | null {
+export function useDeadEnd(score: Score, analysis: Analysis, enabled: boolean): Place | null {
   const line = counterpointLine(score);
   const applies =
     enabled &&

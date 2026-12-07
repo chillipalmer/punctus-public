@@ -19,8 +19,8 @@ const P = (cite: string): Source => ({ cite, claim: "P" });
 const FUX = "Fux, trans. Mann (1965)";
 
 const ACC: Record<number, string> = { [-2]: "𝄫", [-1]: "♭", 0: "", 1: "♯", 2: "𝄪" };
-const shown = (p: Pitch) => `${p.step}${ACC[p.alter] ?? ""}${p.octave}`;
-const articled = (s: string) => (/^[aeiou]/.test(s) ? `an ${s}` : `a ${s}`);
+export const shown = (p: Pitch) => `${p.step}${ACC[p.alter] ?? ""}${p.octave}`;
+export const articled = (s: string) => (/^[aeiou]/.test(s) ? `an ${s}` : `a ${s}`);
 
 /** A counterpoint note a finding is about. */
 export interface Note2 {
@@ -42,24 +42,24 @@ export interface View2 {
   readonly notes: readonly Note2[];
 }
 
-const at = (n: Note2 | undefined) => (n ? `${shown(n.pitch)} (${n.where})` : "this note");
-const vertical = (n: Note2 | undefined) =>
+export const at = (n: Note2 | undefined) => (n ? `${shown(n.pitch)} (${n.where})` : "this note");
+export const vertical = (n: Note2 | undefined) =>
   n && n.cf ? spokenInterval(interval(n.pitch, n.cf)) : "interval";
-const move = (a: Note2 | undefined, b: Note2 | undefined) => {
+export const move = (a: Note2 | undefined, b: Note2 | undefined) => {
   if (!a || !b) return "by an interval";
   const m = melodic(a.pitch, b.pitch);
   if (m.direction === 0) return "nowhere (a repeated note)";
   return `${articled(spokenInterval(m))} ${m.direction > 0 ? "up" : "down"}`;
 };
-const span = (v: View2) =>
+export const span = (v: View2) =>
   v.bars[0] === v.bars[1] ? `Bar ${v.bars[0]}` : `Bars ${v.bars[0]}–${v.bars[1]}`;
-const fromTo = (v: View2) => {
+export const fromTo = (v: View2) => {
   const a = v.notes[0];
   const b = v.notes[v.notes.length - 1];
   return a && b && a !== b ? `From ${at(a)} to ${at(b)}` : span(v);
 };
-const first = (v: View2) => v.notes[0];
-const second = (v: View2) => v.notes[1];
+export const first = (v: View2) => v.notes[0];
+export const second = (v: View2) => v.notes[1];
 
 /** Explanations of the rules that only second species has (rulebook-second-species.md §3). */
 export const EXPLANATIONS2: Record<string, Explanation> = {

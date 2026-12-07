@@ -1,8 +1,9 @@
 /**
  * Turns lesson examples and drill questions into ordinary scores, so the Learn section uses the
  * same engraving and playback as the workspace. Every note is locked. A voice is one whole note
- * per bar, or, with bar lines ("r A4 | D5 C5 | D5"), one or two notes per bar as in second
- * species, where "r" is the opening half rest.
+ * per bar, or, with bar lines ("r A4 | D5 C5 | D5"), one, two or four notes per bar as in second
+ * and third species, where "r" is an opening rest. A third-species counterpoint of a single bar
+ * needs no bar line ("A4 G4 A4 B4").
  */
 import { fitRegister } from "../model/fixtureLoader";
 import { SCHEMA_VERSION, type MusicEvent, type Score, type Voice } from "../model/types";
@@ -13,27 +14,40 @@ import type { Example, ExampleVoice } from "./content";
 
 const STAMP = "1970-01-01T00:00:00.000Z";
 
-/** The bars of a voice: each one token (a whole note) or two (half notes, or the rest and a note). */
-export const barsOf = (notes: string): string[][] =>
-  notes.includes("|")
-    ? notes.split("|").map((b) => b.trim().split(/\s+/))
-    : notes
-        .trim()
-        .split(/\s+/)
-        .map((t) => [t]);
+/**
+ * The bars of a voice: each one token (a whole note), two (half notes) or four (quarters), "r"
+ * being a rest. `oneBar`: without bar lines, all the tokens make one bar.
+ */
+export const barsOf = (notes: string, oneBar = false): string[][] =>
+  oneBar && !notes.includes("|")
+    ? [notes.trim().split(/\s+/)]
+    : notes.includes("|")
+      ? notes.split("|").map((b) => b.trim().split(/\s+/))
+      : notes
+          .trim()
+          .split(/\s+/)
+          .map((t) => [t]);
 
 /** Does this voice divide its bars (second species)? */
 export const isDivided = (v: ExampleVoice): boolean => barsOf(v.notes).some((b) => b.length > 1);
 
-function voiceFrom(v: ExampleVoice, i: number, count: number, cantusIndex: number): Voice {
+function voiceFrom(
+  v: ExampleVoice,
+  i: number,
+  count: number,
+  cantusIndex: number,
+  oneBar: boolean,
+): Voice {
   const events: MusicEvent[] = [];
-  barsOf(v.notes).forEach((bar, b) => {
-    if (bar.length > 2) throw new RangeError(`bar ${b + 1} holds more than two notes`);
+  barsOf(v.notes, oneBar).forEach((bar, b) => {
+    const per = bar.length;
+    if (per !== 1 && per !== 2 && per !== 4)
+      throw new RangeError(`bar ${b + 1} holds ${per} notes, not one, two or four`);
     bar.forEach((tok, k) => {
       const base = {
         id: `v${i}-${events.length}`,
-        onset: bar.length === 1 ? rat(b) : rat(2 * b + k, 2),
-        duration: bar.length === 1 ? rat(1) : rat(1, 2),
+        onset: rat(per * b + k, per),
+        duration: rat(1, per),
         locked: true,
       };
       events.push(
@@ -57,14 +71,24 @@ function voiceFrom(v: ExampleVoice, i: number, count: number, cantusIndex: numbe
   };
 }
 
-/** A read-only score for an example: top voice first, one whole note per bar. */
-export function exampleScore(id: string, voices: ExampleVoice[], title = ""): Score {
-  // the divided voice is the counterpoint; otherwise the lower voice is the cantus
+/**
+ * A read-only score for an example: top voice first. `cantus` names the cantus voice when the
+ * example says so (a third-species counterpoint of one bar needs it); otherwise the divided voice
+ * is the counterpoint, or the lower voice is the cantus.
+ */
+export function exampleScore(
+  id: string,
+  voices: ExampleVoice[],
+  title = "",
+  cantus?: "upper" | "lower",
+  quarters = false,
+): Score {
   const divided = voices.findIndex(isDivided);
-  const cantusIndex = divided < 0 ? 1 : 1 - divided;
-  const vs = voices.map((v, i) => voiceFrom(v, i, voices.length, cantusIndex));
-  const bars = barsOf(voices[0]?.notes ?? "").length;
-  if (voices.some((v) => barsOf(v.notes).length !== bars))
+  const cantusIndex = cantus ? (cantus === "upper" ? 0 : 1) : divided < 0 ? 1 : 1 - divided;
+  const oneBar = (i: number) => quarters && i !== cantusIndex;
+  const vs = voices.map((v, i) => voiceFrom(v, i, voices.length, cantusIndex, oneBar(i)));
+  const bars = barsOf(voices[0]?.notes ?? "", oneBar(0)).length;
+  if (voices.some((v, i) => barsOf(v.notes, oneBar(i)).length !== bars))
     throw new RangeError(`${id}: voices differ in length`);
   return {
     schemaVersion: SCHEMA_VERSION,
@@ -80,7 +104,8 @@ export function exampleScore(id: string, voices: ExampleVoice[], title = ""): Sc
   };
 }
 
-export const scoreOfExample = (ex: Example): Score => exampleScore(ex.id, ex.voices, ex.caption);
+export const scoreOfExample = (ex: Example): Score =>
+  exampleScore(ex.id, ex.voices, ex.caption, ex.duo?.cantus, ex.duo?.species === 3);
 
 const notesOf = (v: ExampleVoice): Pitch[] => v.notes.trim().split(/\s+/).map(parsePitch);
 

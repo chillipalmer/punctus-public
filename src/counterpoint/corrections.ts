@@ -23,12 +23,15 @@ import {
   withLine,
 } from "./solver";
 import type { Finding } from "./types";
+import { placeOf, type Ordinal, type Place } from "../model/place";
 
 export interface Change {
   /** 0-based bar. */
   bar: number;
   /** In a bar of two half notes, which half; absent for a whole note. */
   half?: "first" | "second";
+  /** In a bar of four quarters, which quarter. */
+  quarter?: Ordinal;
   /** The counterpoint event changed. */
   eventId: string;
   from: Pitch;
@@ -90,11 +93,10 @@ function* product(lists: readonly (readonly Pitch[])[]): Generator<Pitch[]> {
 
 const SOFT = { error: 0, warning: 3, suggestion: 1, info: 0 } as const;
 
-/** Where an event is, for a change: its bar, and the half in a bar of two half notes. */
-function where(e: MusicEvent): Pick<Change, "bar" | "half" | "eventId"> {
-  const bar = Math.floor(e.onset.n / e.onset.d);
-  if (e.duration.n * 2 !== e.duration.d) return { bar, eventId: e.id };
-  return { bar, half: e.onset.n % e.onset.d === 0 ? "first" : "second", eventId: e.id };
+export type { Ordinal, Place };
+
+function where(e: MusicEvent): Pick<Change, "bar" | "half" | "quarter" | "eventId"> {
+  return { ...placeOf(e), eventId: e.id };
 }
 
 export function corrections(
@@ -223,7 +225,7 @@ export function corrections(
 export function deadEnd(
   score: Score,
   options: { profile?: ResolvedProfile; maxNodes?: number } = {},
-): { bar: number; half?: "first" | "second" } | null {
+): Place | null {
   const line = counterpointLine(score);
   if (line.every((p) => p !== null) || line.every((p) => p === null)) return null;
   const profile = options.profile ?? resolveProfile(score.profile);
@@ -243,8 +245,7 @@ export function deadEnd(
   for (let i = 0; i < line.length; i++) {
     if (line[i] === null) continue;
     if (run(i) === "unsolvable") {
-      const { bar, half } = where(lineEvents(score)[i] as MusicEvent);
-      return half ? { bar, half } : { bar };
+      return placeOf(lineEvents(score)[i] as MusicEvent);
     }
   }
   return null;

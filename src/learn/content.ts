@@ -12,6 +12,7 @@ import type { ConsonanceClass, Motion } from "../music/intervals";
 import type { Step } from "../music/pitch";
 import { lesson41, lesson42, lesson43, lesson44 } from "./unit4";
 import { lesson51, lesson52, lesson53 } from "./unit5";
+import { lesson61, lesson62, lesson63 } from "./unit6";
 import { lesson21, lesson22, lesson23, lesson24, lesson31, lesson32 } from "./units23";
 
 export type LessonStatus = "draft" | "reviewed";
@@ -54,7 +55,7 @@ export interface Example {
    * species). `cantus` says which voice is the cantus; a fragment skips the opening, cadence and
    * whole-line rules.
    */
-  duo?: { final: Step; cantus: "upper" | "lower"; fragment: boolean; species?: 1 | 2 };
+  duo?: { final: Step; cantus: "upper" | "lower"; fragment: boolean; species?: 1 | 2 | 3 };
   /** The motion between each pair of bars (two voices). Checked by the tests. */
   motions?: Motion[];
   /** Show motion labels between the bars. */
@@ -451,6 +452,13 @@ export const UNITS: Unit[] = [
     blurb:
       "Two notes against one: the weak beat, passing dissonance, and fifths between downbeats.",
     lessons: [lesson51, lesson52, lesson53],
+  },
+  {
+    id: 6,
+    title: "Third species",
+    blurb:
+      "Four notes against one: passing and neighbour notes, the cambiata, and a stricter line.",
+    lessons: [lesson61, lesson62, lesson63],
   },
 ];
 

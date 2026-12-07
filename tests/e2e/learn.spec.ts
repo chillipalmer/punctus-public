@@ -156,5 +156,20 @@ test("second-species lessons engrave half notes and the opening rest, and play t
   await expect(page.getByTestId("ex-5.2-neighbour")).toContainText("✗ Weak");
   await page.goto("/#learn/5.3");
   await expect(page.getByTestId("ex-5.3-saved")).toContainText("✓ Good");
+  await expect(page.getByRole("button", { name: /6\.1 Four notes against one/ })).toBeVisible();
+});
+
+test("third-species lessons engrave quarter notes and lead to the exercises", async ({ page }) => {
+  await page.goto("/#learn/6.1");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("6.1 Four notes against one");
+  const ex = page.getByTestId("ex-6.1-whole");
+  await expect(ex).toContainText("✓ Good");
+  // the rest, 36 quarters and the final whole note, plus 10 cantus notes
+  await expect(ex.locator("svg .vf-stavenote")).toHaveCount(47);
+  await page.goto("/#learn/6.2");
+  await expect(page.getByTestId("ex-6.2-lower")).toContainText("✓ Good");
+  await expect(page.getByTestId("ex-6.2-upper")).toContainText("✗ Weak");
+  await page.goto("/#learn/6.3");
+  await expect(page.getByTestId("ex-6.3-near")).toContainText("✗ Weak");
   await expect(page.getByRole("button", { name: /Go to the exercises/ })).toBeVisible();
 });

@@ -9,7 +9,12 @@
 import { analyse } from "../counterpoint/analysis";
 import { RULES } from "../counterpoint/rules";
 import type { Finding } from "../counterpoint/types";
-import { cantusFixtureToScore, fixtureToScore, secondFixtureToScore } from "../model/fixtureLoader";
+import {
+  cantusFixtureToScore,
+  fixtureToScore,
+  secondFixtureToScore,
+  thirdFixtureToScore,
+} from "../model/fixtureLoader";
 import type { Score } from "../model/types";
 import type { Step } from "../music/pitch";
 
@@ -53,7 +58,7 @@ export function judgeDuo(
   lower: string,
   cantus: "upper" | "lower",
   fragment: boolean,
-  species: 1 | 2 = 1,
+  species: 1 | 2 | 3 = 1,
 ): { score: Score; findings: Finding[] } {
   const f = {
     id: "duo",
@@ -64,7 +69,12 @@ export function judgeDuo(
     cpt: cantus === "lower" ? upper.trim() : lower.trim(),
     fragment,
   };
-  const score = species === 2 ? secondFixtureToScore(f) : fixtureToScore(f);
+  const score =
+    species === 3
+      ? thirdFixtureToScore(f)
+      : species === 2
+        ? secondFixtureToScore(f)
+        : fixtureToScore(f);
   const a = analyse(score);
   if (a.unsupported) throw new Error(a.unsupported);
   return { score, findings: a.findings };

@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { LIBRARY } from "../library/cantus";
 import { cantusExercise } from "../library/drills";
-import { counterpointExercise, secondSpeciesExercise } from "../library/exercises";
+import {
+  counterpointExercise,
+  secondSpeciesExercise,
+  thirdSpeciesExercise,
+} from "../library/exercises";
 import { BANDS, FINALS, type Band } from "../library/generator";
 import type { Score } from "../model/types";
 import type { Step } from "../music/pitch";
@@ -37,6 +41,9 @@ const BAND_LABEL: Record<Band, string> = {
   challenging: "Challenging",
 };
 
+/** The species the picker offers. */
+export type Species = 1 | 2 | 3;
+
 const newSeed = () => Math.floor(Math.random() * 1_000_000);
 
 /** Chooses the exercise: library or generated cantus, and the kind of exercise (Brief §17). */
@@ -46,12 +53,12 @@ export function ExercisePicker({
   classExercises = [],
 }: {
   onLoad: (l: Loaded) => void;
-  initial?: { kind: Kind; source: string; species?: 1 | 2 };
+  initial?: { kind: Kind; source: string; species?: Species };
   /** Library ids a teacher chose for the class, listed first. */
   classExercises?: readonly string[];
 }) {
   const [kind, setKind] = useState<Kind>(initial?.kind ?? "above");
-  const [species, setSpecies] = useState<1 | 2>(initial?.species ?? 1);
+  const [species, setSpecies] = useState<Species>(initial?.species ?? 1);
   const [source, setSource] = useState<string>(initial?.source ?? LIBRARY[0]?.id ?? "");
   const [final, setFinal] = useState<Step>("D");
   const [length, setLength] = useState(10);
@@ -61,7 +68,7 @@ export function ExercisePicker({
 
   const entry = LIBRARY.find((e) => e.id === source);
 
-  const load = async (k: Kind, src: string, sp: 1 | 2 = species) => {
+  const load = async (k: Kind, src: string, sp: Species = species) => {
     setMessage(null);
     const e = LIBRARY.find((x) => x.id === src);
     if (k === "cantus") {
@@ -94,7 +101,12 @@ export function ExercisePicker({
     if (src === GENERATE) return; // waits for the Generate button
     if (e)
       onLoad({
-        score: sp === 2 ? secondSpeciesExercise(e, k) : counterpointExercise(e, k),
+        score:
+          sp === 3
+            ? thirdSpeciesExercise(e, k)
+            : sp === 2
+              ? secondSpeciesExercise(e, k)
+              : counterpointExercise(e, k),
         kind: k,
         source: src,
       });
@@ -168,7 +180,7 @@ export function ExercisePicker({
               </option>
             ))}
           </optgroup>
-          {kind !== "spot" && !(counterpoint && species === 2) && (
+          {kind !== "spot" && !(counterpoint && species !== 1) && (
             <option value={GENERATE}>Generate a new cantus…</option>
           )}
         </select>
@@ -180,16 +192,17 @@ export function ExercisePicker({
             data-testid="species"
             value={species}
             onChange={(e) => {
-              const sp = Number(e.target.value) as 1 | 2;
+              const sp = Number(e.target.value) as Species;
               setSpecies(sp);
               // generated cantus are first species only for now
-              const src = sp === 2 && source === GENERATE ? (LIBRARY[0]?.id ?? "") : source;
+              const src = sp !== 1 && source === GENERATE ? (LIBRARY[0]?.id ?? "") : source;
               setSource(src);
               void load(kind, src, sp);
             }}
           >
             <option value={1}>First (note against note)</option>
             <option value={2}>Second (two notes against one)</option>
+            <option value={3}>Third (four notes against one)</option>
           </select>
         </label>
       )}

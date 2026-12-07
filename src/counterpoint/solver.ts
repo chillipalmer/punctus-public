@@ -176,6 +176,9 @@ export function seeded(seed: number): () => number {
   };
 }
 
+/** Rules whose finding can change or vanish when the line goes on: they judge a whole run. */
+const GROWABLE = new Set(["MEL.OUTLINE.TRITONE", "MEL.OUTLINE.DISSONANT"]);
+
 const hard = (f: Finding, ignore?: ReadonlySet<string>, avoid?: readonly Severity[]) =>
   (avoid ? avoid.includes(f.severity) : f.severity === "error") && !ignore?.has(f.id);
 
@@ -241,6 +244,49 @@ export function domains(
   return out;
 }
 
+/**
+ * The domains depend only on the score, the free positions, the candidates and the profile, so a
+ * caller that solves the same score many times (other solutions: one search per seed) computes
+ * them once. Keyed by the score object, which is never mutated.
+ */
+const domainCache = new WeakMap<Score, Map<string, Map<number, Pitch[]>>>();
+function cachedDomains(
+  score: Score,
+  free: readonly number[],
+  cands: readonly Pitch[],
+  profile: ResolvedProfile,
+): Map<number, Pitch[]> {
+  const key = [
+    free.join(","),
+    cands.map(pitchName).join(","),
+    profile.id,
+    profile.version,
+    JSON.stringify(profile.rules),
+    JSON.stringify(profile.params ?? null),
+  ].join("|");
+  let byKey = domainCache.get(score);
+  if (!byKey) domainCache.set(score, (byKey = new Map()));
+  let doms = byKey.get(key);
+  if (!doms) byKey.set(key, (doms = domains(score, free, cands, profile)));
+  return doms;
+}
+
+/**
+ * Third species: a finding about counterpoint notes that all lie inside the gapless prefix (the
+ * first `filled` line positions) cannot be removed by later notes, unless it judges a run that
+ * can grow (an outline). The 4:1 analysis defers every other rule until the notes it needs are
+ * written (rulebook-third-species.md), so the search may prune on it inside a bar, which four
+ * quarters per bar need. The other species keep the bar-line test.
+ */
+export function settled(score: Score, f: Finding, filled: number): boolean {
+  if (score.context?.species !== 3 || GROWABLE.has(f.ruleId)) return false;
+  const ci = counterpointIndex(score);
+  const id = score.voices[ci]?.id;
+  const index = new Map(lineEvents(score).map((e, k) => [e.id, k]));
+  const mine = f.span.notes.filter((r) => r.voiceId === id);
+  return mine.length > 0 && mine.every((r) => (index.get(r.eventId) ?? Infinity) < filled);
+}
+
 export function solve(req: SolveRequest): SolveResult {
   const { score } = req;
   const ci = counterpointIndex(score);
@@ -256,7 +302,7 @@ export function solve(req: SolveRequest): SolveResult {
   const line: (Pitch | null)[] = current.map((p, i) => (keep[i] ? p : null));
   const free = line.flatMap((p, i) => (p === null ? [i] : []));
   const cands = candidatePitches(req.range ?? voice.range);
-  const doms = domains(score, free, cands, profile);
+  const doms = cachedDomains(score, free, cands, profile);
   let nodes = 0;
   for (const i of free)
     if ((doms.get(i) ?? []).length === 0) return { outcome: "unsolvable", nodes, emptyBar: i };
@@ -298,7 +344,9 @@ export function solve(req: SolveRequest): SolveResult {
     const a = analyse(withLine(score, trial), { profile });
     if (filled === n) return a.findings.some((f) => hard(f, req.ignore, req.avoid));
     const lastBar = filled === 0 ? 0 : (barOf[filled - 1] as number) + 1;
-    return a.findings.some((f) => hard(f, req.ignore, req.avoid) && f.bars[1] < lastBar);
+    return a.findings.some(
+      (f) => hard(f, req.ignore, req.avoid) && (f.bars[1] < lastBar || settled(score, f, filled)),
+    );
   };
 
   const order = (k: number, trial: (Pitch | null)[]): Pitch[] => {

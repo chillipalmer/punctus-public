@@ -308,7 +308,9 @@ export function Workspace({ boot }: { boot: Boot }) {
   // analysis on every committed edit (architecture.md §4): the whole score, every time
   const analysis = useMemo(() => analyse(state.score), [state.score]);
   const isCantus = state.score.context?.type === "compose-cantus";
-  const second = state.score.context?.species === 2;
+  const species = state.score.context?.species;
+  const second = species === 2;
+  const third = species === 3;
   const hidden = answer !== null && !spotted; // spot the error: no feedback until found
   const visible = !hidden && (mode === "guided" || submitted === state.score) ? analysis : null;
   const summary = useMemo(
@@ -380,7 +382,12 @@ export function Workspace({ boot }: { boot: Boot }) {
     return layoutScore(state.score, {
       space,
       // two half notes need room for an accidental each
-      ...(state.score.context?.species === 2 ? { barWidth: space * 12 } : {}),
+      // four quarters need more
+      ...(state.score.context?.species === 2
+        ? { barWidth: space * 12 }
+        : state.score.context?.species === 3
+          ? { barWidth: space * 20 }
+          : {}),
       footer: rowCount ? space * (MARKER_ROW * rowCount + 0.6) : 0,
     });
   }, [state.score, rowCount]);
@@ -448,7 +455,11 @@ export function Workspace({ boot }: { boot: Boot }) {
       <header className="workspace-head">
         <h1>Punctus</h1>
         <p className="lede">
-          {second ? "Second species: two notes against one." : "First species: note against note."}
+          {third
+            ? "Third species: four notes against one."
+            : second
+              ? "Second species: two notes against one."
+              : "First species: note against note."}
         </p>
       </header>
 
@@ -475,7 +486,8 @@ export function Workspace({ boot }: { boot: Boot }) {
         initial={{
           kind: start.work.kind,
           source: start.work.source,
-          species: start.score.context?.species === 2 ? 2 : 1,
+          species:
+            start.score.context?.species === 3 ? 3 : start.score.context?.species === 2 ? 2 : 1,
         }}
         classExercises={cls?.exercises ?? []}
       />
@@ -607,6 +619,7 @@ export function Workspace({ boot }: { boot: Boot }) {
         {button("♭", { type: "accidental", alter: -1 }, "Flat (press again for natural)")}
         {button("✕", { type: "clear" }, "Clear the note")}
         {second && button("Rest", { type: "toggle-rest" }, "Rest or note on the first half (R)")}
+        {third && button("Rest", { type: "toggle-rest" }, "Rest or note on an opening quarter (R)")}
         {button("↶", { type: "undo" }, "Undo")}
         {button("↷", { type: "redo" }, "Redo")}
       </div>

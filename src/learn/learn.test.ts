@@ -18,6 +18,7 @@ import { parsePitch as pp } from "../music/pitch";
 import { exampleIntervals, scoreOfExample } from "./examples";
 import { RULES } from "../counterpoint/rules";
 import { EXPLANATIONS2 } from "../feedback/second";
+import { EXPLANATIONS3 } from "../feedback/third";
 import type { Progress } from "../persistence/progress";
 import { RULE_LESSON, UNTAUGHT, recommend } from "./recommend";
 
@@ -34,8 +35,8 @@ describe("lesson content", () => {
     expect(findLesson("1.1")?.title).toBe("Counting intervals");
   });
 
-  it("lists units 1-5 of Course A in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual([1, 2, 3, 4, 5]);
+  it("lists units 1-6 of Course A in order", () => {
+    expect(UNITS.map((u) => u.id)).toEqual([1, 2, 3, 4, 5, 6]);
     expect(UNITS.every((u) => u.lessons.length > 0)).toBe(true);
   });
 
@@ -204,8 +205,12 @@ describe("drills", () => {
 
 describe("recommendations from progress", () => {
   it("places every rule either with a lesson that exists or among the untaught", () => {
-    // first-species rules and the second-species rules (CP2.*)
-    const ids = [...RULES.map((r) => r.id), ...Object.keys(EXPLANATIONS2)];
+    // first-species rules and the second- and third-species rules (CP2.*, CP3.*)
+    const ids = [
+      ...RULES.map((r) => r.id),
+      ...Object.keys(EXPLANATIONS2),
+      ...Object.keys(EXPLANATIONS3),
+    ];
     for (const id of ids) {
       const mapped = id in RULE_LESSON;
       expect(mapped !== UNTAUGHT.includes(id), id).toBe(true);
