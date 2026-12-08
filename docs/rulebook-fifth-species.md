@@ -114,13 +114,14 @@ The general rule: each value follows the dissonance treatment of its own species
 **CP5.SUSP.EARLY_RESOLUTION: the suspension resolved on the second quarter**
 * Principle: Fux uses it, as Jeppesen notes (p.148 [S]); S&S: "valid in itself" but it shifts the pulse to the quarter, "we do not recommend its use" (p.104 [S]); Jeppesen: "wrong" (p.143 [S]) and "positively not in the style of Palestrina", taken by Fux from the music of his own day (p.148 [S]).
 * Detection: the suspension shortened to a quarter, the second quarter a step lower and consonant, and the third quarter not the resolution. The note on the third quarter is then judged as any other.
+* An early resolution may also be the first of two eighths on the second quarter, as in Fux's Fig.85 (lower voice, bar 2; Q58).
 * Severity: `early_resolution`: S = suggestion, L = off, R = error. Fixtures F5-EARLY (-LIT, -REN), F5-EARLY-THEN-DISSONANCE.
 
 **CP4.SUSP.KIND, CP4.SUSP.ALTERED**: as in fourth species, with the same profile values. Fixtures F5-KIND-9-8, F5-KIND-9-8-REN.
 
 **CP5.VERT.WEAK_DISSONANCE: dissonances off the downbeat**
 * A weak half: a passing note by second-species rules, after a tie or a half (Jeppesen p.142 [S]). Not after a quarter (Jeppesen p.142 [S]): `half_after_quarter`: S = error, L = off, R = error.
-* A weak quarter (second or fourth): third-species rules (passing note, lower neighbour, cambiata), plus the upper neighbour before a half or whole note (Jeppesen p.144 [S]) and the anticipation (T5.ANTICIPATION). `dissonant_neighbour`: S and R = lower, or upper before a half or whole note; L = none (Fux shows none).
+* A weak quarter (second or fourth): third-species rules (passing note, lower neighbour, cambiata), plus the upper neighbour before a half or whole note (Jeppesen p.144 [S]) and the anticipation (T5.ANTICIPATION). `dissonant_neighbour`: S and R = lower, or upper before a half or whole note; L = lower (Fux writes one in Fig.86, lower voice, bar 7; Q59, the maintainer 2026-12-08; his third species shows none, so third species keeps none there).
 * An eighth: free, because it moves on by step (CP5.EIGHTH.MOTION); a dissonant first eighth reached by a leap is an error [I].
 * A dissonant note tied over (it would be an unprepared suspension): error.
 * If the next note is not entered, the rule waits.
@@ -209,9 +210,10 @@ All earlier parameters still apply. CP2 rules and the CP3 rules not named above 
 | `eighth_upper_neighbour` | off | off | warning | Jeppesen p.94 |
 | `decoration_leap_up` | suggestion | off | suggestion | S&S p.104 |
 | `early_resolution` | suggestion | off | error | S&S p.104; Jeppesen pp.143, 148 |
+| `suspended_fifths_4_5`, `minor_sixth_down` | as fourth species | as fourth species | as fourth species | Fux Figs.57, 75, 76 (Q56, Q57) |
 | `susp_9_8`, `susp_2_1`, `susp_4_5`, `susp_7_8`, `susp_altered` | as fourth species | as fourth species | as fourth species | rulebook-fourth-species.md §5 |
 | `half_after_quarter` | error | off | error | Jeppesen p.142 |
-| `dissonant_neighbour` | lower, or upper before a long note | none | lower, or upper before a long note | Jeppesen p.144; Fux |
+| `dissonant_neighbour` | lower, or upper before a long note | lower (Q59) | lower, or upper before a long note | Jeppesen p.144; Fux |
 | `third_quarter` | passing | passing | after_half_descending | Fux pp.50–51; Jeppesen pp.143–144 |
 | `cambiata_up` | error | error | error | Jeppesen p.146 |
 | `unison_exit` | warning | off | warning | S&S p.106 |
@@ -229,10 +231,10 @@ The defaults the maintainer's view would most change are open questions Q47 (two
 
 ## 6. Fixtures
 
-`fixtures/fifth-species.json` (v0.2.0), 109 fixtures. Verify with `python3 -I tools/s5_reference.py fixtures/fifth-species.json` (also part of `npm run oracle`).
+`fixtures/fifth-species.json` (v0.3.0), 109 fixtures. Verify with `python3 -I tools/s5_reference.py fixtures/fifth-species.json` (also part of `npm run oracle`).
 
 * **Original full exercises** on CF1 (D4 F4 E4 G4 F4 A4 G4 F4 E4 D4): above (O5-01) and below (O5-02), each clean in all three profiles. Variants: no opening rest (O5-03), too many halves in a row (O5-04), a cadence without a suspension (O5-05), a final of two halves (O5-06), incomplete input (O5-07).
 * **Original fragments**, at least one for every CP5 rule, with positive and negative cases and the profile options.
-* **Fux's Figs.82–88** (X-FUX-FIG82, -FIG83, and -FIG84A/B to -FIG88A/B for the counterpoints above and below in Figs.84–88, each under strict-fux-2v and fux-literal), source exemplars for internal regression only, never displayed. Transcribed 2026-12-08 from Gotham's CC0 encoding of the Gradus figures (fourscoreandmore.org/species, Part I) and checked against the Mann page images. The encoding drops one tie at a system break (Fig.86 upper voice, bars 11–12), restored from the page image. Findings worth knowing: Fig.88's N.B. bar (two quarters, then an untied half) is the CP5.RHYTHM.SHORT_LONG error of the strict profile and a suggestion in fux-literal, as Fux himself calls it advice (Q47); Fig.85's lower voice resolves a suspension on an eighth of the second quarter, which CP5.SUSP.RESOLUTION reads as a skip (Q58), and strikes D3 again across bars 9–10 (an error in the strict profile only); Fig.86's lower voice has a dissonant lower neighbour (bar 7), an error in fux-literal (Q59). Fig.89 is a fragment and is not a fixture.
+* **Fux's Figs.82–88** (X-FUX-FIG82, -FIG83, and -FIG84A/B to -FIG88A/B for the counterpoints above and below in Figs.84–88, each under strict-fux-2v and fux-literal), source exemplars for internal regression only, never displayed. Transcribed 2026-12-08 from Gotham's CC0 encoding of the Gradus figures (fourscoreandmore.org/species, Part I) and checked against the Mann page images. The encoding drops one tie at a system break (Fig.86 upper voice, bars 11–12), restored from the page image. Findings worth knowing: Fig.88's N.B. bar (two quarters, then an untied half) is the CP5.RHYTHM.SHORT_LONG error of the strict profile and a suggestion in fux-literal, as Fux himself calls it advice (Q47); Fig.85's lower voice resolves a suspension on an eighth of the second quarter, which now counts as an early resolution, as a quarter there does (Q58, Q49), and strikes D3 again across bars 9–10 (an error in the strict profile only); Fig.86's lower voice has a dissonant lower neighbour (bar 7), which fux-literal now allows in fifth species (Q59). No figure raises an error in fux-literal. Fig.89 is a fragment and is not a fixture.
 
 Each fixture lists all expected findings by rule, severity and bar; "no other findings" is part of the expectation.

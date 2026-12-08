@@ -68,11 +68,15 @@ class Params3(Params):
     mel_leap_severity: str = "warning"
     ambitus_warn_semis: int = 17
     lt_skip_up: str = "warning"
+    # MEL.INTERVAL.FORBIDDEN for a descending minor sixth (open question Q56; the maintainer
+    # 2026-12-08): Fux writes it (Figs.57, 75), so a warning here, off in fux-literal.
+    minor_sixth_down: str = "warning"
 
 
 PROFILES3 = {
     "strict-fux-2v": {},
     "fux-literal": {
+        "minor_sixth_down": "off",
         "closing_classes": ("1", "5", "8"),
         "dissonant_neighbour": "none",
         "near_perfects": "off",
@@ -86,6 +90,7 @@ PROFILES3 = {
         "outline_dissonant": "off",
     },
     "renaissance-vocal": {
+        "minor_sixth_down": "error",
         "rest_quarters": 3,
         "penult_shapes": ("quarters", "halves", "whole"),
         "third_beat": "never",

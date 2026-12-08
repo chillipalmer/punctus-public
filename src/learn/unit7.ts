@@ -293,7 +293,7 @@ export const lesson73: Lesson = {
   sections: [
     {
       body: [
-        "A dissonance cannot separate two perfect intervals. An octave followed by a 9-8 into another octave, or a fifth followed by a 4-5 into another fifth, is a thinly disguised parallel: take the tie away and the two octaves or fifths follow directly (Fux/Mann p.57, Fig.65; S&S p.84; Cherubini p.18).",
+        "A dissonance cannot separate two perfect intervals. An octave followed by a 9-8 into another octave, or a fifth followed by a 4-5 into another fifth, is a thinly disguised parallel: take the tie away and the two octaves or fifths follow directly (Fux/Mann p.57, Fig.65; S&S p.84; Cherubini p.18). Fux himself writes the fifths around a 4-5 below the cantus (Fig.76), so Punctus marks that case as a warning, not an error.",
         duo4(
           "ex-7.3-suspended",
           "F5 is an octave over F4. Held over, it is a ninth over E4 and resolves to E5, another octave. The 9-8 also earns a suggestion of its own (Lesson 7.2).",

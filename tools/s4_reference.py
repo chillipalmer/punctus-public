@@ -77,11 +77,19 @@ class Params4(Params):
     repeat: str = "error"                      # error | warning | inherit
     mel_leap_severity: str = "warning"         # warning | suggestion
     lt_skip_up: str = "warning"
+    # MEL.INTERVAL.FORBIDDEN for a descending minor sixth (open question Q56; the maintainer
+    # 2026-12-08): Fux writes it (Figs.57, 75), so a warning here, off in fux-literal.
+    minor_sixth_down: str = "warning"
+    # CP4.PERFECT.SUSPENDED where the dissonance is a 4-5 suspension below and the perfects are
+    # fifths (open question Q57; the maintainer 2026-12-08): Fux writes it (Fig.76).
+    suspended_fifths_4_5: str = "warning"
 
 
 PROFILES4 = {
     "strict-fux-2v": {},
     "fux-literal": {
+        "minor_sixth_down": "off",
+        "suspended_fifths_4_5": "off",
         "closing_classes": ("1", "5", "8"),
         "susp_9_8": "off",
         "susp_2_1": "off",
@@ -95,6 +103,8 @@ PROFILES4 = {
         "outline_dissonant": "off",
     },
     "renaissance-vocal": {
+        "minor_sixth_down": "error",
+        "suspended_fifths_4_5": "error",
         "open_rest": "off",
         "penult_whole": True,
         "susp_9_8": "error",
@@ -334,7 +344,10 @@ def analyse4(final: str, cf, bars, cf_position: str, fragment: bool = False, par
             continue
         pa = perfect_class(ia)
         if pa and pa == perfect_class(ib) and diss(mid) and mid.tied:
-            add("CP4.PERFECT.SUSPENDED", "error", [i, i + 1], f"{ia.name}, {iv_of(mid).name}-{ib.name}: the dissonance does not separate them")
+            sev = params.suspended_fifths_4_5 if pa == "5" and forms.get(i + 1) == "4-5" else "error"
+            if sev == "off":
+                continue
+            add("CP4.PERFECT.SUSPENDED", sev, [i, i + 1], f"{ia.name}, {iv_of(mid).name}-{ib.name}: the dissonance does not separate them")
     if params.weak_perfect_run:
         i = 0
         while i < len(bars):

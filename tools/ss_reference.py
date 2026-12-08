@@ -477,8 +477,13 @@ def melodic_rules(notes, sounding, n, complete, params, add):
             or (iv.name == "m6" and d > 0)
         if iv.size == 1 and iv.quality != "P":
             ok = False
-        if not ok:
-            add("MEL.INTERVAL.FORBIDDEN", "error", [i, j], f"{iv.name} {'up' if d > 0 else 'down'}")
+        sev = "error"
+        if not ok and iv.name == "m6" and d < 0:
+            # Q56: Fux leaps down a minor sixth in his third- and fourth-species figures
+            # (Figs.57, 75); species 3-5 set this per profile, species 1-2 keep the error.
+            sev = getattr(params, "minor_sixth_down", "error")
+        if not ok and sev != "off":
+            add("MEL.INTERVAL.FORBIDDEN", sev, [i, j], f"{iv.name} {'up' if d > 0 else 'down'}")
         if iv.semis > params.leap_recovery_min_semis and k + 2 < len(notes) and notes[k + 2][1] is not None:
             r = notes[k + 2][1]
             _, d2 = melodic(q, r)
