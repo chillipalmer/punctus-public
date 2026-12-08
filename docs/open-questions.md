@@ -100,7 +100,7 @@ Status: Phase 0 draft 3 (2026-12-03); second-species questions Q20–Q28 and thi
 
 | ID | Question | Evidence | Current default | Recommendation |
 |---|---|---|---|---|
-| Q66 ★ | When does the student see the "Musical shape" panel? | Quality can only be judged on a whole line; the brief keeps it apart from correctness (Brief §3). | Not shown yet (prototype only). | Once the line is finished and free of errors; on Fux's solutions always. |
+| ~~Q66~~ ✓ | **Decided by the project owner (2026-12-08).** When does the student see the "Musical shape" panel? | Quality can only be judged on a whole line; the brief keeps it apart from correctness (Brief §3). | Once the line is finished and free of errors; on Fux's solutions always. | Done in the design; build with the panel. |
 | Q67 | Where do the quality settings live? | Rules are versioned per profile (`ruleVersion`); taste should not move a rule version. | One constant, `QUALITY_PARAMS`, `QUALITY_VERSION` 0.1.0. | In each profile, versioned separately from the rules. |
 | Q68 | Should non-Fux profiles add the measures Fux's figures fail (vertical variety and repeated groups in later species, unrelieved contrary motion)? | S&S pp.17–18, p.84; Jeppesen p.114; Gauldin 16c p.27 ask for them; Fux's figures do not follow them (`quality-analysis.md` §5). | Off everywhere. | On in `renaissance-vocal` (Jeppesen) and a later S&S-style profile; off in `strict-fux-2v` and `fux-literal`. |
 | Q69 | Should "other solutions" be ranked by these measures instead of the interim list (rulebook §4.1)? | The two overlap (imperfect share, contrary motion, climax). | Interim list. | Yes, once the panel is agreed, so that what Punctus recommends and what it explains agree. |

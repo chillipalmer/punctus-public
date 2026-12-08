@@ -82,7 +82,7 @@ There is deliberately no upper limit on contrary motion in the default profile: 
 ## 4. How it would look (for review, not built)
 
 * A **"Musical shape"** panel, below the rule feedback and visually distinct from it: no red, no warning icons, no counts of problems.
-* It appears once the line is finished and has no errors (Q66). Until then it says what it is waiting for.
+* It appears once the line is finished and has no errors (Q66, decided by the project owner 2026-12-08). Until then it says what it is waiting for.
 * Five lines, one per aspect, each with its word and one sentence, for example: *Climax: reads well. The high point, A, comes in bar 7, two thirds of the way through.* Aspects with nothing measured in this species are left out.
 * Each line opens to show the working (the counts, the threshold, the bars highlighted in the score) and "Why this matters", with the sources quoted and cited.
 * Where a suggestion rule already covers something, the panel says so and links to that finding rather than repeating it.
@@ -127,7 +127,7 @@ These are added to `open-questions.md` as Q66–Q70.
 
 | Id | Question | Proposed default |
 |---|---|---|
-| Q66 | When does the student see the panel? | Once the line is finished and free of errors; Fux's solutions always. |
+| Q66 ✓ | When does the student see the panel? | **Decided 2026-12-08:** once the line is finished and free of errors; Fux's solutions always. |
 | Q67 | Do the quality settings live in the profiles, versioned separately from the rules? | Yes. |
 | Q68 | Should a non-Fux profile add the measures Fux fails (vertical variety in later species, unrelieved contrary motion, repeated groups in second species)? | Yes for `renaissance-vocal` (Jeppesen) and a later S&S-style profile; not in `strict-fux-2v`. |
 | Q69 | Should "other solutions" be ranked by these measures? | Yes, after the panel is agreed. |
