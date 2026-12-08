@@ -1,11 +1,23 @@
 /** Runs one solver job. The worker calls this; so do tests and browsers without workers. */
 import { analyse } from "../counterpoint/analysis";
 import { corrections, deadEnd } from "../counterpoint/corrections";
-import { otherSolutions } from "../counterpoint/solutions";
+import { otherSolutions, runSeed } from "../counterpoint/solutions";
 import { verifyElaboration } from "../counterpoint/linkSolve";
 import { errorDrill } from "../library/drills";
 import { generateExercise } from "../library/generator";
+import type { Score } from "../model/types";
 import type { Job, JobResult } from "./protocol";
+
+/**
+ * The score of the last seed job, by its content: each job arrives as a fresh copy, and reusing
+ * one object lets the solver's caches (kept by score object) serve every seed of a request.
+ */
+let lastScore: { key: string; score: Score } | null = null;
+function sameScore(score: Score): Score {
+  const key = JSON.stringify(score);
+  if (lastScore?.key !== key) lastScore = { key, score };
+  return lastScore.score;
+}
 
 export function runJob(job: Job): JobResult {
   switch (job.kind) {
@@ -31,6 +43,8 @@ export function runJob(job: Job): JobResult {
           ...(job.tries ? { tries: job.tries } : {}),
         }),
       };
+    case "solution-seed":
+      return { kind: "solution-seed", found: runSeed(sameScore(job.score), job.job) };
     case "elaborate": {
       const r = verifyElaboration(job.score);
       return { kind: "elaborate", outcome: r.outcome, noRest: r.noRest ?? false };

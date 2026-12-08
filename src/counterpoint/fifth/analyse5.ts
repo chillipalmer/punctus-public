@@ -178,10 +178,17 @@ export function analyse5(
   const direct = (m: string) => m === "similar" || m === "parallel";
 
   const complete = !fragment && evs.every((e) => e.pitch !== null || e.rest) && bars.length === n;
-  const inBar = (i: number) => evs.filter((e) => e.bar === i);
-  const at = new Map<string, Ev5>();
-  for (const e of evs) at.set(`${e.bar}:${e.pos}`, e);
-  const atp = (bar: number, pos: number) => at.get(`${bar}:${pos}`);
+  // each bar's events, and each event by bar and position, built once: the solver analyses a
+  // line at every step of its search, so these lookups are its innermost loop
+  const byBar: Ev5[][] = [];
+  const at = new Map<number, Ev5>();
+  for (const e of evs) {
+    (byBar[e.bar] ??= []).push(e);
+    at.set(e.bar * 1024 + e.pos, e);
+  }
+  const none: readonly Ev5[] = [];
+  const inBar = (i: number): readonly Ev5[] => byBar[i] ?? none;
+  const atp = (bar: number, pos: number) => at.get(bar * 1024 + pos);
   const index = new Map(evs.map((e, k) => [e, k] as const));
   const before = (e: Ev5) => {
     const k = index.get(e) as number;

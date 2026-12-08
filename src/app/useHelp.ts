@@ -9,7 +9,7 @@ import type { Place } from "../counterpoint/corrections";
 import type { RankedSolution } from "../counterpoint/solutions";
 import { counterpointLine } from "../counterpoint/solver";
 import type { Score } from "../model/types";
-import { Cancelled, run } from "../solver/client";
+import { Cancelled, run, runSolutions } from "../solver/client";
 import type { CorrectionResult } from "../solver/protocol";
 
 /** undefined: working; null: the search failed. */
@@ -84,7 +84,5 @@ export function useDeadEnd(score: Score, analysis: Analysis, enabled: boolean): 
 
 /** Other solutions for the same cantus, once asked for. */
 export function useSolutions(score: Score, asked: boolean): Pending<RankedSolution[]> | "idle" {
-  return useJob(score, asked ? "solutions" : null, (s) =>
-    run({ kind: "solutions", score: s, count: 5 }).then((r) => r.solutions),
-  );
+  return useJob(score, asked ? "solutions" : null, (s) => runSolutions(s, 5));
 }

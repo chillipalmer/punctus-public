@@ -3,7 +3,7 @@
  * data, so it survives structured cloning.
  */
 import type { Change, Correction, Place } from "../counterpoint/corrections";
-import type { RankedSolution } from "../counterpoint/solutions";
+import type { RankedSolution, SeedJob, SeedResult } from "../counterpoint/solutions";
 import type { Elaboration } from "../counterpoint/linkSolve";
 import type { Score } from "../model/types";
 import type { Drill } from "../library/drills";
@@ -16,6 +16,8 @@ export type Job =
   | { kind: "drill"; cantus: Starter; position: Position; seed: number }
   | { kind: "dead-end"; score: Score }
   | { kind: "solutions"; score: Score; count: number; tries?: number }
+  /** One of the searches behind other solutions; the app runs several side by side. */
+  | { kind: "solution-seed"; score: Score; job: SeedJob }
   | { kind: "elaborate"; score: Score };
 
 export interface CorrectionResult {
@@ -29,6 +31,7 @@ export type JobResult =
   | { kind: "drill"; drill: Drill | null }
   | { kind: "dead-end"; deadEnd: Place | null }
   | { kind: "solutions"; solutions: RankedSolution[] }
+  | { kind: "solution-seed"; found: SeedResult }
   | { kind: "elaborate"; outcome: Elaboration["outcome"]; noRest: boolean };
 
 export interface Request {
