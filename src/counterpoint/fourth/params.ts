@@ -46,6 +46,10 @@ export interface Params4 extends Params {
   repeat: "error" | "warning" | "inherit";
   mel_leap_severity: Sev;
   lt_skip_up: Sev;
+  /** MEL.INTERVAL.FORBIDDEN for a descending minor sixth (Q56): Fux writes it (Figs.57, 75). */
+  minor_sixth_down: Sev;
+  /** CP4.PERFECT.SUSPENDED around a 4-5 suspension below, as fifths (Q57): Fux writes it (Fig.76). */
+  suspended_fifths_4_5: Sev;
 }
 
 /** The reference checker's defaults: the strict profile. */
@@ -90,12 +94,16 @@ export const DEFAULT_PARAMS4: Params4 = {
   repeat: "error",
   mel_leap_severity: "warning",
   lt_skip_up: "warning",
+  minor_sixth_down: "warning",
+  suspended_fifths_4_5: "warning",
 };
 
 /** Fourth-species settings of each profile, as overrides on the defaults (rulebook §5). */
 export const PROFILES4: Readonly<Record<string, Partial<Params4>>> = {
   "strict-fux-2v": {},
   "fux-literal": {
+    minor_sixth_down: "off",
+    suspended_fifths_4_5: "off",
     closing_classes: ["1", "5", "8"],
     susp_9_8: "off",
     susp_2_1: "off",
@@ -109,6 +117,8 @@ export const PROFILES4: Readonly<Record<string, Partial<Params4>>> = {
     outline_dissonant: "off",
   },
   "renaissance-vocal": {
+    minor_sixth_down: "error",
+    suspended_fifths_4_5: "error",
     open_rest: "off",
     penult_whole: true,
     susp_9_8: "error",

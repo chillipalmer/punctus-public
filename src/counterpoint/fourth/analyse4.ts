@@ -380,10 +380,14 @@ export function analyse4(
     const ib = ivOf(b);
     if (!ia || !ib || !mid || mid.pitch === null) continue;
     const pa = perfectClass(ia);
-    if (pa && pa === perfectClass(ib) && diss(mid) && mid.tied)
+    if (!(pa && pa === perfectClass(ib) && diss(mid) && mid.tied)) continue;
+    // Q57: fifths around a 4-5 suspension below, as Fux writes them (Fig.76)
+    const sev: Sev =
+      pa === "5" && forms.get(i + 1) === "4-5" ? params.suspended_fifths_4_5 : "error";
+    if (sev !== "off")
       add(
         "CP4.PERFECT.SUSPENDED",
-        "error",
+        sev,
         [i, i + 1],
         `${ivName(ia)}, ${ivName(ivOf(mid) as Interval)}-${ivName(ib)}: the dissonance does not separate them`,
         [a, mid, b],

@@ -125,7 +125,7 @@ Severity columns name the three profiles: **S** = `strict-fux-2v` (the default),
 **CP4.PERFECT.SUSPENDED: the same perfect interval in consecutive bars, separated only by the dissonance**
 * Principle: 8 9-8, 5 4-5, 1 2-1 and 8 7-8 are thinly disguised parallels: the dissonance cannot separate the two perfect intervals (S&S p.84 [S]); the retardation removed, two unisons or octaves would follow directly (Fux/Mann p.57, Fig.65 [S]); Cherubini forbids a succession of seconds to unisons or ninths to octaves (p.18 [S]).
 * Detection: the second halves of bars i and i+1 form the same perfect class, and the first half of bar i+1 is a dissonant suspension.
-* Severity: error in every profile. Fixtures F4-14, F4-15.
+* Severity: error in every profile, except fifths around a 4-5 suspension below the cantus, which Fux writes himself (Fig.76): parameter `suspended_fifths_4_5`, S = warning, L = off, R = error (open question Q57, the maintainer 2026-12-08). Fixtures F4-14, F4-15 (-LIT, -REN), X-FUX-FIG76.
 
 **CP4.PERFECT.WEAK_RUN: the same perfect interval on many second halves in a row**
 * Principle: separated by a consonance, perfect intervals in consecutive bars "may occur", but when one is reached by a leap no more than two in a row; only the stepwise 5-6 and 6-5 series may run to three (S&S p.84 [S]). Cherubini's test of leaving out the syncopation would reject even two (p.18 [S], Ex.73). Mann notes that the retardation "can mitigate the effect" of fifths (n.1 p.57 [S-ed]), and that the perfect consonances in Figs.75 and 77 are "to be considered more indulgently" (n.4 p.62 [S-ed]).
@@ -192,6 +192,8 @@ All earlier parameters still apply. CP2 and CP3 rules do not apply to fourth spe
 | `open_rest` | suggestion | suggestion | off | Fux Figs.74–78; S&S p.87; Jeppesen p.133; Cherubini p.18 |
 | `penult_whole` | no | no | yes | Jeppesen p.134 |
 | `max_untied_run` / `broken_run` | 2 / warning | 2 / warning | 2 / warning | Cherubini p.18 |
+| `suspended_fifths_4_5` | warning | off | error | Fux Fig.76 (Q57) |
+| `minor_sixth_down` (also third and fifth species) | warning | off | error | Fux Figs.57, 75 (Q56) |
 | `sync_share` | suggestion (below 3/4) | off | suggestion | [P] |
 | `susp_9_8` | suggestion | off | error | S&S p.81; Fux pp.56–57; Jeppesen p.132 |
 | `susp_2_1` | warning | off | error | S&S p.81; Fux pp.56–57, 59; Jeppesen p.132 |
@@ -209,11 +211,11 @@ The defaults the maintainer's view would most change are open questions Q38 (the
 
 ## 6. Fixtures
 
-`fixtures/fourth-species.json` (v0.2.0), 64 fixtures. Verify with `python3 -I tools/s4_reference.py fixtures/fourth-species.json` (also part of `npm run oracle`).
+`fixtures/fourth-species.json` (v0.3.0), 67 fixtures. Verify with `python3 -I tools/s4_reference.py fixtures/fourth-species.json` (also part of `npm run oracle`).
 
 * **Original full exercises** on CF1 (D4 F4 E4 G4 F4 A4 G4 F4 E4 D4): above (O4-01) and below (O4-02), each clean in the strict profile and run under the other profiles; no opening rest (O4-03); broken syncopation for two and three bars (O4-04, O4-05); a whole note in the penultimate bar (O4-06); a tied final (O4-07); incomplete input (O4-08); an unraised leading tone (O4-09); the opening interval (O4-11); a misplaced rest (O4-12); fifths on the second halves (O4-13); a cadence without a suspension, on a short original cantus (O4-14).
 * **Original fragments**, at least one for every CP4 rule, with positive and negative cases and the profile options.
-* **Fux's Figs.73–78** (X-FUX-FIG73 to -FIG78, each under strict-fux-2v and fux-literal), source exemplars for internal regression only, never displayed. Transcribed 2026-12-08 from Gotham's CC0 encoding of the Gradus figures (fourscoreandmore.org/species, Part I) and checked against the Mann page images; Fig.73 also against Mann's printed intervals. Fig.75 breaks a ligature with a descending minor sixth (bar 4, Q56), and Fig.76's 4-5 suspensions below put a fifth on each side of the suspended fourth (bars 3–4 and 6–7), which CP4.PERFECT.SUSPENDED marks as errors in every profile (Q57). Figs.75 and 77 raise no CP4.PERFECT.WEAK_RUN finding, so Mann's note on their perfect consonances (Q40) needs no change.
+* **Fux's Figs.73–78** (X-FUX-FIG73 to -FIG78, each under strict-fux-2v and fux-literal), source exemplars for internal regression only, never displayed. Transcribed 2026-12-08 from Gotham's CC0 encoding of the Gradus figures (fourscoreandmore.org/species, Part I) and checked against the Mann page images; Fig.73 also against Mann's printed intervals. Fig.75 breaks a ligature with a descending minor sixth (bar 4, Q56), and Fig.76's 4-5 suspensions below put a fifth on each side of the suspended fourth (bars 3–4 and 6–7), which CP4.PERFECT.SUSPENDED now marks as a warning in the strict profile, accepts in fux-literal and keeps as an error in renaissance-vocal (parameter `suspended_fifths_4_5`, Q57); the descending minor sixth follows Q56. No figure raises an error in fux-literal. Figs.75 and 77 raise no CP4.PERFECT.WEAK_RUN finding, so Mann's note on their perfect consonances (Q40) needs no change.
 
 Each fixture lists all expected findings by rule, severity and bar; "no other findings" is part of the expectation.
 

@@ -35,6 +35,8 @@ export interface Params3 extends Params {
   repeat: "error" | "warning" | "inherit";
   mel_leap_severity: Sev;
   lt_skip_up: Sev;
+  /** MEL.INTERVAL.FORBIDDEN for a descending minor sixth (Q56): Fux writes it (Figs.57, 75). */
+  minor_sixth_down: Sev;
 }
 
 /** The reference checker's defaults: the strict profile. */
@@ -73,12 +75,14 @@ export const DEFAULT_PARAMS3: Params3 = {
   repeat: "error",
   mel_leap_severity: "warning",
   lt_skip_up: "warning",
+  minor_sixth_down: "warning",
 };
 
 /** Third-species settings of each profile, as overrides on the defaults (rulebook §5). */
 export const PROFILES3: Readonly<Record<string, Partial<Params3>>> = {
   "strict-fux-2v": {},
   "fux-literal": {
+    minor_sixth_down: "off",
     closing_classes: ["1", "5", "8"],
     dissonant_neighbour: "none",
     near_perfects: "off",
@@ -92,6 +96,7 @@ export const PROFILES3: Readonly<Record<string, Partial<Params3>>> = {
     outline_dissonant: "off",
   },
   "renaissance-vocal": {
+    minor_sixth_down: "error",
     rest_quarters: 3,
     penult_shapes: ["quarters", "halves", "whole"],
     third_beat: "never",

@@ -452,7 +452,8 @@ export function analyse5(
       const early =
         d0 !== null &&
         m0 !== null &&
-        d0.dur === 2 &&
+        // a quarter, or (Q58, Fux Fig.85) the first of two eighths, on the second quarter
+        (d0.dur === 2 || d0.dur === 1) &&
         m0.size === 2 &&
         m0.direction < 0 &&
         !diss(d0);
@@ -504,10 +505,14 @@ export function analyse5(
   for (const [i, [prep, res]] of suspensions) {
     const a = ivOf(prep);
     const b = ivOf(res);
-    if (a && b && perfectClass(a) && perfectClass(a) === perfectClass(b))
+    if (!(a && b && perfectClass(a) && perfectClass(a) === perfectClass(b))) continue;
+    // Q57: fifths around a 4-5 suspension below, as Fux writes them (Fig.76)
+    const sev: Sev =
+      perfectClass(a) === "5" && forms.get(i) === "4-5" ? params.suspended_fifths_4_5 : "error";
+    if (sev !== "off")
       add(
         "CP4.PERFECT.SUSPENDED",
-        "error",
+        sev,
         [i - 1, i],
         `${ivName(a)}, then ${ivName(b)}: the dissonance does not separate them`,
         [prep, res],

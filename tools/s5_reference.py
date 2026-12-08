@@ -99,11 +99,19 @@ class Params5(Params):
     mel_leap_severity: str = "warning"
     ambitus_warn_semis: int = 17
     lt_skip_up: str = "warning"
+    # MEL.INTERVAL.FORBIDDEN for a descending minor sixth (open question Q56; the maintainer
+    # 2026-12-08): Fux writes it (Figs.57, 75), so a warning here, off in fux-literal.
+    minor_sixth_down: str = "warning"
+    # CP4.PERFECT.SUSPENDED where the dissonance is a 4-5 suspension below and the perfects are
+    # fifths (open question Q57; the maintainer 2026-12-08): Fux writes it (Fig.76).
+    suspended_fifths_4_5: str = "warning"
 
 
 PROFILES5 = {
     "strict-fux-2v": {},
     "fux-literal": {
+        "minor_sixth_down": "off",
+        "suspended_fifths_4_5": "off",
         "closing_classes": ("1", "5", "8"),
         "short_long": "suggestion",
         "uniform": "off",
@@ -115,7 +123,7 @@ PROFILES5 = {
         "susp_2_1": "off",
         "susp_4_5": "off",
         "half_after_quarter": "off",
-        "dissonant_neighbour": "none",
+        "dissonant_neighbour": "lower",   # Q59: Fux Fig.86 (lower voice, bar 7)
         "unison_exit": "off",
         "afterbeat_perfects": "off",
         "accented_octaves": "off",
@@ -127,6 +135,8 @@ PROFILES5 = {
         "outline_dissonant": "off",
     },
     "renaissance-vocal": {
+        "minor_sixth_down": "error",
+        "suspended_fifths_4_5": "error",
         "open_rest": "off",
         "whole": "off",
         "short_long": "warning",
@@ -426,7 +436,8 @@ def analyse5(final: str, cf, bars, cf_position: str, fragment: bool = False, par
                     add("CP5.SUSP.DECORATION", params.decoration_leap_up, [e.bar], f"{e.pitch} leaps up to {decor[0].pitch}")
         else:
             d0 = decor[0] if decor else None
-            early = d0 is not None and d0.dur == 2 and melodic(e.pitch, d0.pitch)[0].size == 2 \
+            # a quarter, or (Q58, Fux Fig.85) the first of two eighths, on the second quarter
+            early = d0 is not None and d0.dur in (1, 2) and melodic(e.pitch, d0.pitch)[0].size == 2 \
                 and melodic(e.pitch, d0.pitch)[1] < 0 and not diss(d0)
             if early:
                 add("CP5.SUSP.EARLY_RESOLUTION", params.early_resolution, [e.bar], f"{iv.name} resolves on the second quarter")
@@ -452,7 +463,10 @@ def analyse5(final: str, cf, bars, cf_position: str, fragment: bool = False, par
     for i, (prep, res) in suspensions.items():
         a, b = iv_of(prep), iv_of(res)
         if a is not None and b is not None and perfect_class(a) and perfect_class(a) == perfect_class(b):
-            add("CP4.PERFECT.SUSPENDED", "error", [i - 1, i], f"{a.name}, then {b.name}: the dissonance does not separate them")
+            sev = params.suspended_fifths_4_5 if perfect_class(a) == "5" and forms.get(i) == "4-5" else "error"
+            if sev == "off":
+                continue
+            add("CP4.PERFECT.SUSPENDED", sev, [i - 1, i], f"{a.name}, then {b.name}: the dissonance does not separate them")
 
     # ---- other dissonances ----------------------------------------------------
     def cambiata(e, up):
