@@ -376,13 +376,14 @@ Lesson constraints tighten the style for one exercise without changing the profi
 
 ### 4.1 Ranking valid answers ("Show other solutions")
 
-None of the sources ranks its recommendations against each other. Punctus orders them by how many of the sources in hand state each one and how firmly, reading them for the default profile (Fux). The ingredients are stated by the sources; the **order and weights are Punctus's reading [I]**. Each weight is half the one above it, so an earlier quality usually decides (`src/counterpoint/solutions.ts`). The ranking only orders valid answers; it never decides what is correct. The separate musical-quality analysis, which describes a finished line to the student, is designed in `quality-analysis.md`; Q69 proposes ranking by its measures once it is agreed.
+None of the sources ranks its recommendations against each other. Punctus orders them by how many of the sources in hand state each one and how firmly, reading them for the default profile (Fux). The ingredients are stated by the sources; the **order and weights are Punctus's reading [I]**. Each weight is half the one above it, so an earlier quality usually decides (`src/counterpoint/solutions.ts`). The ranking only orders valid answers; it never decides what is correct. The separate musical-quality analysis, which describes a finished line to the student, is designed in `quality-analysis.md`; Since 2026-12-08 the ranking uses its reading second, after the rules (Q69).
 
 The answers shown use B♭ only as a correction: where B♮ would form a tritone with an F, against the cantus or within the line's motion in one direction, or where the cantus itself uses B♭ (Fux/Mann p.54 [S]; Gauldin 16c p.19 [S]; Q11). The student may still write B♭ anywhere; the dead-end check and repairs search with B♭ allowed everywhere, so they never miss a completion.
 
 | # | Quality | Sources | Why it is here |
 |---|---|---|---|
 | 1 | No warnings or suggestions left | each rule's own sources (§3) | These are already the sources' rules, so a fully clean answer comes first. |
+| 1a | The musical-shape reading (added 2026-12-08, Q69) | `quality-analysis.md` §3 | The measures the student is shown, so that what Punctus recommends and what it explains agree. The qualities below remain as finer tie-breaks. |
 | 2 | Thirds and sixths inside the exercise, rather than fifths and octaves | Fux p.28 [S]; S&S p.19 [S]; Kennan p.37 [S] | All three state it; Fux states it as a rule of first species. |
 | 3 | Contrary motion | Fux p.27 [S] ("as often as possible"); Jeppesen p.112 rule 8 [S] | Two sources, both firm. |
 | 4 | Few repeated notes | Mann n.3 p.29 [S-ed]; Jeppesen p.111 [S]; S&S p.19 [S]; Kennan p.38 [S] | Four sources, but three allow an occasional repetition, so it ranks below the two firm rules. |

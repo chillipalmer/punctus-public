@@ -32,6 +32,7 @@ describe("other solutions", () => {
     const w = Object.values(WEIGHTS);
     expect(Object.keys(WEIGHTS)).toEqual([
       "clean",
+      "shape",
       "imperfect",
       "contrary",
       "noRepeats",
@@ -40,6 +41,14 @@ describe("other solutions", () => {
       "noDominant",
     ]);
     for (let i = 1; i < w.length; i++) expect(w[i]).toBe((w[i - 1] as number) / 2);
+  });
+
+  it("ranks by the musical-shape reading after the rules (Q69)", () => {
+    const score = starterScore(cf1, "above");
+    // both clean; the second climbs to its high point in the penultimate bar (worth another look)
+    const good = line("D5 D5 C5 B4 D5 C5 E5 D5 C#5 D5");
+    const late = line("A4 A4 B4 C5 B4 A4 B4 C5 E5 D5");
+    expect(qualities(score, good).shape).toBeGreaterThan(qualities(score, late).shape);
   });
 
   it("prefers thirds and sixths to fifths and octaves, all else equal-ish", () => {

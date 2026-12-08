@@ -11,6 +11,7 @@ import { analyse } from "./analysis";
 import { linkOf, parseFrame } from "./link";
 import { withFrame } from "./linkSolve";
 import { resolveProfile, type ResolvedProfile } from "./profiles";
+import { assessQuality } from "./quality";
 import {
   counterpointIndex,
   counterpointLine,
@@ -45,6 +46,11 @@ export interface RankedSolution {
 export interface Qualities {
   /** No warnings or suggestions left: each is already a rule with its own sources. */
   clean: number;
+  /**
+   * The musical-shape reading (docs/quality-analysis.md, Q69): 1 when every measure reads well,
+   * less for each "mixed" (half) and "worth another look" (a whole), shared over the measures.
+   */
+  shape: number;
   /** Thirds and sixths rather than perfect consonances inside the exercise. */
   imperfect: number;
   /** Contrary motion between the voices. */
@@ -61,7 +67,8 @@ export interface Qualities {
 
 /** Weights in priority order; each step down halves, so an earlier quality usually wins. */
 export const WEIGHTS: Readonly<Record<keyof Qualities, number>> = {
-  clean: 64,
+  clean: 128,
+  shape: 64,
   imperfect: 32,
   contrary: 16,
   noRepeats: 8,
@@ -137,6 +144,15 @@ export function qualities(
   for (const p of line) counts.set(pitchName(p), (counts.get(pitchName(p)) ?? 0) + 1);
   const high = Math.max(...line.map(midi));
   const atTop = line.filter((p) => midi(p) === high).length;
+  const report = assessQuality(withLine(score, full), profile);
+  const shape = report?.observations.length
+    ? 1 -
+      report.observations.reduce(
+        (t, o) => t + (o.level === "look" ? 2 : o.level === "mixed" ? 1 : 0),
+        0,
+      ) /
+        (2 * report.observations.length)
+    : 0.5;
   const remarks = analyse(withLine(score, full), profile ? { profile } : {}).findings.filter(
     (f) => f.severity === "warning" || f.severity === "suggestion",
   ).length;
@@ -146,6 +162,7 @@ export function qualities(
   return {
     remarks,
     clean: 1 / (1 + remarks),
+    shape,
     imperfect: imperfect / inner,
     contrary: contrary / barMoves,
     stepwise: steps / moves,

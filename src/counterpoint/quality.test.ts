@@ -13,7 +13,7 @@ describe("musical-quality analysis", () => {
   it("reads every one of Fux's figures", () => {
     for (const { m, r } of reports) {
       expect(r, m.id).not.toBeNull();
-      expect(r?.version).toBe(`${QUALITY_VERSION}/1.0.0`);
+      expect(r?.version).toBe(`${QUALITY_VERSION}/1.1.0`);
     }
   });
 

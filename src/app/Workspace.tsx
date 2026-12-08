@@ -264,6 +264,13 @@ export function Workspace({ boot }: { boot: Boot }) {
     [state.score, viewed, shownModel],
   );
   const readOnly = onB || solutionScore !== null;
+  // the score the musical-shape panel reads, and the bars of the observation shown on it
+  const shapeScore = solutionScore && viewingRef === null ? solutionScore : state.score;
+  const [shapeShown, setShapeShown] = useState<{
+    id: string;
+    bars: readonly number[];
+    score: Score;
+  } | null>(null);
   const player = usePlayback(solutionScore ?? (onB ? kept : state.score));
 
   const open = (l: Loaded, score: Score, w: WorkRecord) => {
@@ -794,6 +801,7 @@ export function Workspace({ boot }: { boot: Boot }) {
           showMotion={showMotion}
           playhead={player.playhead}
           readOnly={readOnly}
+          shapeBars={shapeShown?.score === shapeScore ? shapeShown.bars : []}
         />
       </div>
       {shownModel && viewingRef !== null && (
@@ -901,6 +909,10 @@ export function Workspace({ boot }: { boot: Boot }) {
 
       {!isCantus && !hidden && link?.id !== "link.passage" && (
         <QualityPanel
+          shown={shapeShown?.score === shapeScore ? shapeShown.id : null}
+          onShow={(o) =>
+            setShapeShown(o && shapeScore ? { id: o.id, bars: o.bars, score: shapeScore } : null)
+          }
           {...(solutionScore && viewingRef === null
             ? {
                 score: solutionScore,

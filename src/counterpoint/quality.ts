@@ -15,7 +15,7 @@ import { analyse } from "./analysis";
 import { frameBars } from "./link";
 import { resolveProfile, type ResolvedProfile } from "./profiles";
 
-export const QUALITY_VERSION = "1.0.0";
+export const QUALITY_VERSION = "1.1.0";
 
 export type Aspect = "contour" | "climax" | "independence" | "variety" | "cadence";
 export const ASPECTS: readonly Aspect[] = [
@@ -36,7 +36,7 @@ export interface Observation {
   level: Level;
   /** The measured value (a share, a count, a position), as shown in "show the working". */
   value: number;
-  /** 1-based bars the observation points at (may be empty for a whole-line measure). */
+  /** Every 1-based bar the observation points at (empty for a whole-line measure). */
   bars: number[];
   /** A short plain-English reading, for the prototype; the app will use message keys. */
   text: string;
@@ -99,7 +99,15 @@ interface Note {
   at: number;
   /** On the downbeat or the half-bar. */
   strong: boolean;
+  /** How long it sounds, in whole notes, ties included. */
+  length: number;
+  /** Its own written value, in whole notes (the first part of a tied note). */
+  value: number;
 }
+
+/** Every bar from a to b, inclusive. */
+const span = (a: number, b: number): number[] =>
+  Array.from({ length: Math.max(0, b - a + 1) }, (_, k) => a + k);
 
 const sign = (a: Pitch, b: Pitch) => Math.sign(midi(b) - midi(a));
 const isStep = (a: Pitch, b: Pitch) => {
@@ -140,16 +148,22 @@ export function assessQuality(score: Score, profile?: ResolvedProfile): QualityR
   const frame = bars.map((b) => b.canonical);
   if (frame.some((p) => !p)) return null;
   const fr = frame as Pitch[];
-  const surface: Note[] = bars.flatMap((b) =>
-    b.notes
-      .filter((x) => x.struck)
-      .map((x) => ({
-        pitch: x.pitch,
-        bar: b.bar,
-        at: b.bar - 1 + x.pos / 8,
-        strong: x.pos === 0 || x.pos === 4,
-      })),
-  );
+  const surface: Note[] = [];
+  for (const b of bars)
+    for (const x of b.notes) {
+      const d = x.event.duration.n / x.event.duration.d;
+      const last = surface[surface.length - 1];
+      if (!x.struck && last) last.length += d;
+      else if (x.struck)
+        surface.push({
+          pitch: x.pitch,
+          bar: b.bar,
+          at: b.bar - 1 + x.pos / 8,
+          strong: x.pos === 0 || x.pos === 4,
+          length: d,
+          value: d,
+        });
+    }
   const line = surface.map((s) => s.pitch);
   const above = fr.reduce((t, p, i) => t + midi(p) - midi(cf[i] as Pitch), 0) >= 0;
   const obs: Observation[] = [];
@@ -186,7 +200,7 @@ export function assessQuality(score: Score, profile?: ResolvedProfile): QualityR
       aspect: "contour",
       level: best > max + 2 ? "look" : best > max ? "mixed" : "clear",
       value: best,
-      bars: best > max ? [surface[bestEnd - best + 1]?.bar ?? 1, endBar] : [],
+      bars: best > max ? span(surface[bestEnd - best + 1]?.bar ?? 1, endBar) : [],
       text: `Longest motion in one direction: ${best} notes (up to ${max} reads as balanced).`,
     });
   }
@@ -214,7 +228,7 @@ export function assessQuality(score: Score, profile?: ResolvedProfile): QualityR
       aspect: "contour",
       level,
       value: len,
-      bars: level === "clear" ? [] : longest,
+      bars: level === "clear" ? [] : span(longest[0], longest[1]),
       text:
         leaps === 0
           ? "The line never leaps: a leap now and then gives it relief and profile."
@@ -301,6 +315,47 @@ export function assessQuality(score: Score, profile?: ResolvedProfile): QualityR
       bars: [bar],
       text: `The ${c.high ? "high" : "low"} point comes in bar ${bar}, ${Math.round(c.pos * 100)} % of the way through.`,
     });
+    // a subsidiary high (or low) point before or after the main one (S&S p.43 for second
+    // species; "essential" in third, p.66): a turn of the same kind, on another pitch, at least
+    // two bars from the climax
+    {
+      const kind = c.high ? "peak" : "trough";
+      const cBar = surface[c.idx]?.bar ?? 1;
+      const top = line[c.idx] as Pitch;
+      const sub = turns(line).find(
+        (t) =>
+          t.kind === kind &&
+          midi(line[t.i] as Pitch) !== midi(top) &&
+          Math.abs((surface[t.i]?.bar ?? 0) - cBar) >= 2,
+      );
+      const subBar = sub ? (surface[sub.i]?.bar ?? 1) : 0;
+      add({
+        id: "Q.CLIMAX.SUBSIDIARY",
+        aspect: "climax",
+        level: sub ? "clear" : "mixed",
+        value: sub ? 1 : 0,
+        bars: sub ? [subBar] : [],
+        text: sub
+          ? `A smaller ${c.high ? "high" : "low"} point in bar ${subBar} prepares or answers the main one.`
+          : `There is no smaller ${c.high ? "high" : "low"} point to prepare or answer the main one, so the long line has a single arch.`,
+      });
+    }
+    // fifth species: the climax given time, a half or longer (Jeppesen p.137, the line dwells on
+    // its high notes; S&S p.107, quarters lead up to it)
+    {
+      const len = surface[c.idx]?.length ?? 1;
+      add({
+        id: "Q.RHYTHM.CLIMAX",
+        aspect: "climax",
+        level: len >= 0.5 ? "clear" : "mixed",
+        value: len,
+        bars: len >= 0.5 ? [] : [surface[c.idx]?.bar ?? 1],
+        text:
+          len >= 0.5
+            ? "The climax is held long enough to be felt."
+            : "The climax goes by as a quick note, so it is passed over rather than reached.",
+      });
+    }
     // isolated by leaps on both sides (S&S p.21)
     const i = c.idx;
     const before = line[i - 1];
@@ -334,6 +389,78 @@ export function assessQuality(score: Score, profile?: ResolvedProfile): QualityR
           : "The climax falls on a weak beat, where it carries less weight.",
       });
     }
+  }
+
+  // ---- later species: the line in time ------------------------------------------------------
+  // the frame standing still from bar to bar: decoration without progress (S&S p.66, Ex.3-35;
+  // S&S p.106, guide 2)
+  {
+    const still: number[] = [];
+    for (let k = 0; k + 1 < n - 1; k++)
+      if (midi(fr[k] as Pitch) === midi(fr[k + 1] as Pitch)) still.push(k + 2);
+    const share = still.length / Math.max(1, n - 2);
+    add({
+      id: "Q.CONTOUR.STATIC",
+      aspect: "contour",
+      level: share > 0.4 ? "look" : share > 0.25 ? "mixed" : "clear",
+      value: Math.round(share * 100) / 100,
+      bars: share > 0.25 ? still : [],
+      text: still.length
+        ? `The main note stays the same from one bar to the next ${still.length} time${still.length > 1 ? "s" : ""}, so the line decorates more than it moves.`
+        : "From bar to bar the line keeps moving on.",
+    });
+  }
+  // fourth species: consonant syncopations give relief from the falling chain of suspensions,
+  // but should not predominate (S&S p.83)
+  {
+    const held = bars.filter((b) => b.notes.some((x) => x.pos === 0 && !x.struck));
+    const cons = held.filter((b) => b.notes.some((x) => x.pos === 0 && !x.struck && x.consonant));
+    const share = held.length ? cons.length / held.length : 0;
+    const level: Level =
+      held.length >= 4 && cons.length === 0 ? "mixed" : share > 0.6 ? "mixed" : "clear";
+    add({
+      id: "Q.VARIETY.SYNCOPATION",
+      aspect: "variety",
+      level,
+      value: Math.round(share * 100) / 100,
+      bars: [],
+      text:
+        cons.length === 0
+          ? `All ${held.length} syncopations are dissonant suspensions; a consonant one now and then would vary the line.`
+          : `${cons.length} of ${held.length} syncopations are consonant.`,
+    });
+  }
+  // fifth species: rhythm shaping the contour (S&S pp.106-107)
+  {
+    // guide 4: the note before a large leap is a half rather than a quarter
+    const quick: number[] = [];
+    for (let k = 0; k + 1 < surface.length; k++) {
+      const a = surface[k] as Note;
+      const b = surface[k + 1] as Note;
+      if (Math.abs(midi(b.pitch) - midi(a.pitch)) > 5 && a.length < 0.5) quick.push(a.bar);
+    }
+    add({
+      id: "Q.RHYTHM.LEAP",
+      aspect: "contour",
+      level: quick.length >= 2 ? "mixed" : "clear",
+      value: quick.length,
+      bars: quick.length >= 2 ? quick : [],
+      text: quick.length
+        ? `${quick.length} large leap${quick.length > 1 ? "s are" : " is"} taken from a quick note; a singer needs a longer note to prepare a leap.`
+        : "Large leaps are taken from longer notes, as a singer needs.",
+    });
+    // guide 5: begin with half notes and steps, and let the motion grow
+    const early = surface.filter((x) => x.bar <= 2 && x.value < 0.5).length;
+    add({
+      id: "Q.RHYTHM.OPENING",
+      aspect: "contour",
+      level: early > 0 ? "mixed" : "clear",
+      value: early,
+      bars: early > 0 ? [1, 2] : [],
+      text: early
+        ? "The line starts with quick notes, which leaves less room to build up."
+        : "The line starts calmly, in longer notes, and has room to grow.",
+    });
   }
 
   // ---- independence (frame) ------------------------------------------------------------------
@@ -440,7 +567,7 @@ export function assessQuality(score: Score, profile?: ResolvedProfile): QualityR
       aspect: "variety",
       level: best >= lim + 2 ? "look" : best >= lim ? "mixed" : "clear",
       value: best,
-      bars: best >= lim ? [end - best + 2, end + 1] : [],
+      bars: best >= lim ? span(end - best + 2, end + 1) : [],
       text: `At most ${best} bars in a row on the same interval.`,
     });
   }

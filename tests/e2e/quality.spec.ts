@@ -25,6 +25,14 @@ test("describes a finished, correct line and Fux's own solution", async ({ page 
   await panel.locator('[data-aspect="climax"] summary').click();
   await expect(panel.locator('[data-measure="Q.CLIMAX.PLACE"]')).toContainText("bar 9");
   await expect(panel.locator('[data-aspect="climax"]')).toContainText("Kennan p.5");
+  // "Show on the score" shades the bar it talks about, and hides it again
+  const show = panel.locator('[data-measure="Q.CLIMAX.PLACE"]').getByTestId("show-bars");
+  await show.click();
+  await expect(page.getByTestId("shape-band")).toHaveCount(1);
+  await show.click();
+  await expect(page.getByTestId("shape-band")).toHaveCount(0);
+  await show.click();
+  await expect(page.getByTestId("shape-band")).toHaveCount(1);
   // nothing in the panel is an error
   await expect(panel.locator(".sev-error, .finding")).toHaveCount(0);
 
@@ -32,6 +40,7 @@ test("describes a finished, correct line and Fux's own solution", async ({ page 
   await page.getByTestId("score").focus();
   await page.keyboard.press("B");
   await expect(panel.getByTestId("quality-waiting")).toBeVisible();
+  await expect(page.getByTestId("shape-band")).toHaveCount(0);
 
   // Fux's own solution is always described
   await page.getByTestId("model-solution").getByTestId("view-model").click();
