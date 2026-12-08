@@ -6,6 +6,7 @@
 import type { MusicEvent, Score, Voice } from "../model/types";
 import { type Pitch } from "../music/pitch";
 import { keySignature, signatureFifths } from "../music/scales";
+import { isTernary } from "../model/ternary";
 import { barOf, barWidthOf, barX, eventX, writtenOctaveShift, type Layout } from "./layout";
 
 type VF = typeof import("vexflow/bravura").default;
@@ -93,6 +94,8 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
   svg.setAttribute("aria-hidden", "true");
 
   const signature = keySignature(score.frame);
+  // 3:1 counts time in bars (model/ternary.ts): a third is a half note, the bar a dotted whole
+  const ternary = isTernary(score);
   const fifths = signatureFifths(score.frame);
   const noteheads = new Map<string, NoteheadPosition>();
   const firstStaves: InstanceType<VF["Stave"]>[] = [];
@@ -109,6 +112,7 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
           voice.clef === "treble-8vb" ? "8vb" : undefined,
         );
         if (fifths !== 0) stave.addKeySignature(KEY_FOR_FIFTHS[fifths] ?? "C");
+        if (ternary) stave.addTimeSignature("3/2");
         firstStaves.push(stave);
       }
       if (i === layout.bars - 1) stave.setEndBarType(vf.BarlineType.END);
@@ -126,11 +130,13 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
         .filter((x) => barOf(x) === i)
         .forEach((e: MusicEvent) => {
           if (e.kind === "slot") return;
-          const eighths = (e.duration.n * 8) / e.duration.d;
+          const eighths = ternary
+            ? (e.duration.n * 12) / e.duration.d
+            : (e.duration.n * 8) / e.duration.d;
           // fifth species adds eighths (drawn with flags, as in a vocal part) and the dotted half
           const code =
             eighths === 1 ? "8" : eighths === 2 ? "q" : eighths === 4 || eighths === 6 ? "h" : "w";
-          const dotted = eighths === 6;
+          const dotted = eighths === 6 || eighths === 12;
           if (e.kind === "rest") {
             const rest = new vf.StaveNote({
               keys: [restKey(voice)],

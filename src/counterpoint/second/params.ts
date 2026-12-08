@@ -32,6 +32,11 @@ export interface Params2 extends Params {
   lt_skip_up: Sev;
   /** MEL.INTERVAL.FORBIDDEN for a descending minor sixth (Q56): Fux writes it in Figs.41 and 42. */
   minor_sixth_down: Sev;
+  /**
+   * Ternary 3:1 (rulebook §8): which weak beats (2 = the middle note, 3 = the last) may hold a
+   * passing dissonance. Fux p.49: the middle only; S&S pp.76-77: either; Jeppesen p.119: none.
+   */
+  ternary_dissonant_beats: readonly number[];
 }
 
 /** The reference checker's defaults: the strict profile. */
@@ -71,6 +76,7 @@ export const DEFAULT_PARAMS2: Params2 = {
   mel_leap_severity: "warning",
   lt_skip_up: "warning",
   minor_sixth_down: "warning",
+  ternary_dissonant_beats: [2],
 };
 
 /** Second-species settings of each profile, as overrides on the defaults (rulebook §5). */
@@ -86,6 +92,8 @@ export const PROFILES2: Readonly<Record<string, Partial<Params2>>> = {
     mel_leap_severity: "suggestion",
     outline_dissonant: "off",
     minor_sixth_down: "off",
+    // Fux's Fig.46 leaves a weak-beat unison by a skip of a fifth (bar 1 to 2)
+    weak_unison_skip: "suggestion",
   },
   "renaissance-vocal": {
     minor_sixth_down: "error",
@@ -96,6 +104,7 @@ export const PROFILES2: Readonly<Record<string, Partial<Params2>>> = {
     whole_note_bars: ["penultimate", "antepenultimate"],
     downbeat_same_run_severity: "off",
     leap_across_bar: "off",
+    ternary_dissonant_beats: [],
   },
 };
 

@@ -11,7 +11,7 @@ import type { Clef } from "../model/types";
 import type { ConsonanceClass, Motion } from "../music/intervals";
 import type { Step } from "../music/pitch";
 import { lesson41, lesson42, lesson43, lesson44 } from "./unit4";
-import { lesson51, lesson52, lesson53 } from "./unit5";
+import { lesson51, lesson52, lesson53, lesson54 } from "./unit5";
 import { lesson61, lesson62, lesson63 } from "./unit6";
 import { lesson71, lesson72, lesson73 } from "./unit7";
 import { lesson81, lesson82, lesson83 } from "./unit8";
@@ -464,7 +464,7 @@ export const UNITS: Unit[] = [
     title: "Second species",
     blurb:
       "Two notes against one: the weak beat, passing dissonance, and fifths between downbeats.",
-    lessons: [lesson51, lesson52, lesson53],
+    lessons: [lesson51, lesson52, lesson53, lesson54],
   },
   {
     id: 6,

@@ -15,6 +15,9 @@ Usage:
 
 Counterpoint notation: bars separated by "|". A bar holds two half notes, or one whole note.
 "r" is a half rest (first bar only). "_" is a note not yet entered.
+
+Ternary 3:1 (rulebook §8): a fixture with "ratio": [3, 1] holds three half notes per bar against a
+dotted-whole cantus, or one dotted whole note. Beat 0 is the downbeat; beats 1 and 2 are weak.
 """
 import json
 import os
@@ -72,6 +75,10 @@ class Params2(Params):
     # MEL.INTERVAL.FORBIDDEN for a descending minor sixth (open question Q56, extended to second
     # species 2026-12-08): Fux writes it in Figs.41 and 42, so a warning here, off in fux-literal.
     minor_sixth_down: str = "warning"          # off | warning | error
+    # Ternary 3:1 (rulebook §8). Which weak beats (2 = the middle note, 3 = the last) may hold a
+    # passing dissonance: Fux p.49 and the Gran lectures, the middle note only; S&S pp.76-77, either
+    # weak beat; Jeppesen p.119, none (every half note consonant).
+    ternary_dissonant_beats: tuple = (2,)
 
 
 # Profiles for second species (rulebook §5). Each is a set of overrides on Params2().
@@ -87,6 +94,8 @@ PROFILES2 = {
         "mel_leap_severity": "suggestion",
         "outline_dissonant": "off",
         "minor_sixth_down": "off",
+        # Fux's Fig.46 leaves a weak-beat unison by a skip of a fifth (bar 1 to 2).
+        "weak_unison_skip": "suggestion",
     },
     "renaissance-vocal": {
         "minor_sixth_down": "error",
@@ -97,6 +106,7 @@ PROFILES2 = {
         "whole_note_bars": ("penultimate", "antepenultimate"),
         "downbeat_same_run_severity": "off",
         "leap_across_bar": "off",
+        "ternary_dissonant_beats": (),
     },
 }
 
@@ -109,7 +119,7 @@ def profile_params(name: str, extra: dict = None) -> Params2:
 @dataclass
 class Ev:
     bar: int          # 0-based bar index
-    beat: int         # 0 = downbeat, 1 = weak beat (second half note)
+    beat: int         # 0 = downbeat, 1 = weak beat (second half note), 2 = third half note (3:1)
     pitch: Pitch      # None = rest or not yet entered
     rest: bool = False
     whole: bool = False
@@ -120,26 +130,30 @@ def parse_bars(s: str):
     return [b.split() for b in s.split("|")]
 
 
-def events_from(bars):
+def events_from(bars, beats=2):
     evs = []
     for i, toks in enumerate(bars):
         if len(toks) == 1:
             t = toks[0]
             evs.append(Ev(i, 0, None if t in ("_", "?") else P(t), whole=True))
         else:
-            for beat, t in enumerate(toks[:2]):
+            for beat, t in enumerate(toks[:beats]):
                 rest = t == "r"
                 evs.append(Ev(i, beat, None if t in ("r", "_", "?") else P(t), rest=rest))
     return evs
 
 
-def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, params: Params2 = None):
+def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, params: Params2 = None,
+             beats: int = 2):
     """cf: list of Pitch (or None). bars: list of token lists (see parse_bars).
+    beats: half notes per bar, 2 (2:1) or 3 (ternary 3:1, rulebook §8).
     Returns (findings, deferred_rule_ids). Bar numbers in findings are 1-based."""
     params = params or Params2()
     F, deferred = [], set()
     n = len(cf)
-    evs = events_from(bars)
+    evs = events_from(bars, beats)
+    ternary = beats == 3
+    halves = "three half notes" if ternary else "two half notes"
 
     def add(rule, sev, bar_list, detail=""):
         if sev != "off":
@@ -162,16 +176,16 @@ def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         last = i == n - 1 and not fragment
         if last:
             if len(toks) != 1:
-                add("CP2.RHYTHM.LAST_BAR", "error", [i], "the last bar holds one whole note")
+                add("CP2.RHYTHM.LAST_BAR", "error", [i], "the last bar holds one note")
             continue
         if "r" in toks[1:] or ("r" in toks and i > 0) or (len(toks) == 1 and toks[0] == "r"):
             add("CP2.RHYTHM.REST", "error", [i], "only the first half of the first bar may be a rest")
         if len(toks) == 1:
             kind = "penultimate" if i == n - 2 else "antepenultimate" if i == n - 3 else None
             if fragment or kind not in params.whole_note_bars:
-                add("CP2.RHYTHM.WHOLE_NOTE", "error", [i], "two half notes expected")
-        elif len(toks) != 2:
-            add("CP2.RHYTHM.WHOLE_NOTE", "error", [i], "two half notes expected")
+                add("CP2.RHYTHM.WHOLE_NOTE", "error", [i], f"{halves} expected")
+        elif len(toks) != beats:
+            add("CP2.RHYTHM.WHOLE_NOTE", "error", [i], f"{halves} expected")
 
     sounding = [e for e in evs if not e.rest]
 
@@ -183,7 +197,10 @@ def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         diss = classify(iv) == "dissonant"
         if diss and (e.beat == 0):
             add("CP2.VERT.DOWNBEAT_DISSONANCE", "error", [e.bar], iv.name)
-        if diss and e.beat == 1:
+        if diss and e.beat >= 1 and ternary and (e.beat + 1) not in params.ternary_dissonant_beats:
+            where = "middle" if e.beat == 1 else "last"
+            add("CP2.TERNARY.DISSONANT_BEAT", "error", [e.bar], f"{iv.name} on the {where} note of the bar")
+        elif diss and e.beat >= 1:
             prev = sounding[k - 1] if k > 0 else None
             nxt = sounding[k + 1] if k + 1 < len(sounding) else None
             if prev is None or prev.pitch is None or nxt is None or nxt.pitch is None:
@@ -208,7 +225,7 @@ def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, par
     # ---- weak-beat unisons (Jeppesen pp.116-117; S&S p.41) --------------------
     for k, e in enumerate(sounding):
         iv = iv_of(e)
-        if iv is None or iv.size != 1 or e.beat != 1 or k == 0:
+        if iv is None or iv.size != 1 or e.beat == 0 or k == 0:
             continue                      # an opening unison after the rest is a beginning, not a weak-beat unison
         prev = sounding[k - 1] if k > 0 else None
         nxt = sounding[k + 1] if k + 1 < len(sounding) else None
@@ -275,7 +292,13 @@ def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, par
 
     # ---- downbeat to downbeat (Fux pp.42-44; Jeppesen p.117; S&S pp.41-42; Cherubini pp.13-14) ----
     down = {e.bar: e for e in sounding if e.beat == 0}
-    weak = {e.bar: e for e in sounding if e.beat == 1}
+    weak = {}                             # the last weak-beat note of each bar
+    for e in sounding:
+        if e.beat >= 1:
+            weak[e.bar] = e
+    inner = {}                            # every note of each bar, in order
+    for e in sounding:
+        inner.setdefault(e.bar, []).append(e)
     for i in range(n - 1):
         e, f = down.get(i), down.get(i + 1)
         if e is None or f is None or e.pitch is None or f.pitch is None or cf[i] is None or cf[i + 1] is None:
@@ -290,7 +313,7 @@ def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         if mo not in ("similar", "parallel"):
             continue
         w = weak.get(i)
-        if w is not None and w.pitch is None:
+        if w is not None and any(x.pitch is None for x in inner[i]):
             deferred.add("CP2.PERFECT.ACCENTED")
             continue
         # the move into the second downbeat is already judged by CP1.PERFECT.SIMILAR
@@ -298,7 +321,10 @@ def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, par
             wl, wu = low_up(w)
             if motion(wl, wu, lo2, up2) in ("similar", "parallel"):
                 continue
-            leap = melodic(e.pitch, w.pitch)[0].size
+            # a skip of a fourth or more inside the bar saves them (Fux pp.43-44); in 3:1 any of
+            # the bar's two moves counts [I, rulebook §8]
+            bar_notes = [x for x in inner[i]]
+            leap = max(melodic(x.pitch, y.pitch)[0].size for x, y in zip(bar_notes, bar_notes[1:]))
             if params.accented_save_leap and leap >= params.accented_save_leap:
                 continue
         elif w is None:
@@ -360,7 +386,7 @@ def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, par
     if params.leap_across_bar != "off":
         for k in range(len(sounding) - 2):
             e, f, g = sounding[k], sounding[k + 1], sounding[k + 2]
-            if e.beat != 1 or f.bar != e.bar + 1 or None in (e.pitch, f.pitch, g.pitch):
+            if e.beat != beats - 1 or f.bar != e.bar + 1 or None in (e.pitch, f.pitch, g.pitch):
                 continue
             iv, d = melodic(e.pitch, f.pitch)
             iv2, d2 = melodic(f.pitch, g.pitch)
@@ -431,16 +457,18 @@ def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, par
     else:
         deferred.update({"CP1.CAD.PENULT_INTERVAL", "CP1.CAD.APPROACH", "CP1.CAD.LEADING_TONE"})
     # a fifth on the first half of the penultimate bar, where the fifth is diatonic (Fux p.42, p.46)
+    # no source gives a ternary cadence formula, so it is not applied in 3:1 [I, rulebook §8]
     pd, pw = down.get(n - 2), weak.get(n - 2)
-    if pd is not None and pw is not None and pd.pitch is not None and cf[n - 2] is not None:
+    if not ternary and pd is not None and pw is not None and pd.pitch is not None and cf[n - 2] is not None:
         if perfect_class(iv_of(pd)) != "5" and fifth_available(cf[n - 2], cf_position):
             add("CP2.CAD.PENULT_FIFTH", params.penult_fifth, [n - 2], f"{iv_of(pd).name} where a fifth was available")
     lt_pc = (P(final + "4").midi - 1) % 12
     if last_pen is not None and last_pen.pitch is not None and last_pen.pitch.midi % 12 == lt_pc:
         k = sounding.index(last_pen)
         # the skip inside the penultimate bar (fifth, then third or sixth) is Fux's own formula
-        # (p.42 Fig.25; Fig.35), so only a skip from the bar before is judged
-        if k > 0 and sounding[k - 1].pitch is not None and sounding[k - 1].bar != last_pen.bar:
+        # (p.42 Fig.25; Fig.35), so only a skip from the bar before is judged. 3:1 has no such
+        # formula, so every skip up into the leading tone is judged [I, rulebook §8].
+        if k > 0 and sounding[k - 1].pitch is not None and (ternary or sounding[k - 1].bar != last_pen.bar):
             liv, ld = melodic(sounding[k - 1].pitch, last_pen.pitch)
             if liv.size >= 3 and ld > 0:
                 add("MEL.LEADING_TONE.SKIP_UP", params.lt_skip_up, [sounding[k - 1].bar, n - 2], f"{sounding[k - 1].pitch} up to {last_pen.pitch}")
@@ -595,7 +623,8 @@ def run_fixtures(path):
         cf = parse_line(fx["cf"])
         extra = {k: (tuple(v) if isinstance(v, list) else v) for k, v in fx.get("params", {}).items()}
         prm = profile_params(fx.get("profile", "strict-fux-2v"), extra)
-        found, deferred = analyse2(fx["final"], cf, parse_bars(fx["cpt"]), fx["cfPosition"], fx.get("fragment", False), prm)
+        beats = fx.get("ratio", [2, 1])[0]
+        found, deferred = analyse2(fx["final"], cf, parse_bars(fx["cpt"]), fx["cfPosition"], fx.get("fragment", False), prm, beats)
         got = {(f.rule, f.severity, f.bars[0]) for f in found}
         exp = {(e["rule"], e["severity"], e["bar"]) for e in fx.get("expect", [])}
         ok = got == exp
@@ -619,7 +648,8 @@ if __name__ == "__main__":
     if len(sys.argv) >= 2 and sys.argv[1] == "--analyse":
         final, cf, cpt, pos = sys.argv[2], parse_line(sys.argv[3]), parse_bars(sys.argv[4]), sys.argv[5]
         prof = sys.argv[6] if len(sys.argv) > 6 else "strict-fux-2v"
-        f, d = analyse2(final, cf, cpt, pos, params=profile_params(prof))
+        beats = max(len(b) for b in cpt)
+        f, d = analyse2(final, cf, cpt, pos, params=profile_params(prof), beats=max(beats, 2))
         for x in sorted(f, key=lambda x: x.bars):
             print(x.severity.ljust(10), x.rule.ljust(30), x.bars, x.detail)
         print("deferred:", sorted(d))

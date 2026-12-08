@@ -54,6 +54,7 @@ export const RULE_LESSON: Readonly<Record<string, string>> = {
   "CP2.VERT.UNISON_DOWNBEAT": "5.3",
   "CP2.UNISON.WEAK_EXIT": "5.3",
   "CP2.MEL.REPEAT": "5.3",
+  "CP2.TERNARY.DISSONANT_BEAT": "5.4",
   "CP3.RHYTHM.LAST_BAR": "6.1",
   "CP3.RHYTHM.REST": "6.1",
   "CP3.RHYTHM.BAR": "6.1",

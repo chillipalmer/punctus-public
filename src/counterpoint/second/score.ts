@@ -12,6 +12,7 @@ import type { ResolvedProfile } from "../profiles";
 import { SEVERITIES, type AnalysisResult, type Finding } from "../types";
 import { analyse2, type Ev2 } from "./analyse2";
 import { PROFILES2, params2 } from "./params";
+import { isTernary, isThird } from "../../model/ternary";
 
 export interface SecondInput {
   cantus: Voice;
@@ -20,7 +21,9 @@ export interface SecondInput {
   bars: string[][];
   cfPosition: "lower" | "upper";
   /** The counterpoint event at each (bar, beat); beat 0 also holds a whole note. */
-  eventAt: (bar: number, beat: 0 | 1) => MusicEvent | undefined;
+  eventAt: (bar: number, beat: 0 | 1 | 2) => MusicEvent | undefined;
+  /** Half notes per bar: 2, or 3 in ternary 3:1 (rulebook §8). */
+  beats: 2 | 3;
 }
 
 const floorOf = (r: Rational) => Math.floor(r.n / r.d);
@@ -54,17 +57,22 @@ export function secondInput(
   const bars = byBar.map((evs) =>
     evs.map((e) => (e.kind === "note" ? pitchName(e.pitch) : e.kind === "rest" ? "r" : "_")),
   );
+  const beats = isTernary(score) ? 3 : 2;
+  const fits = beats === 3 ? isThird : isHalf;
   if (
     byBar.some(
       (evs) =>
         evs.length === 0 ||
-        evs.length > 2 ||
-        (evs.length === 2 && !evs.every((e) => isHalf(e.duration))),
+        evs.length > beats ||
+        (evs.length > 1 && !evs.every((e) => fits(e.duration))),
     )
   )
     return {
       ok: false,
-      problem: "each bar of the counterpoint holds two half notes or one whole note",
+      problem:
+        beats === 3
+          ? "each bar of the counterpoint holds three half notes or one dotted whole note"
+          : "each bar of the counterpoint holds two half notes or one whole note",
     };
   return {
     ok: true,
@@ -75,6 +83,7 @@ export function secondInput(
       bars,
       cfPosition: ci === 1 ? "lower" : "upper",
       eventAt: (bar, beat) => byBar[bar]?.[beat],
+      beats,
     },
   };
 }
@@ -97,11 +106,11 @@ export function analyseSecond(
     return { ...base, unsupported: `the ${profile.id} profile has no second-species settings yet` };
   const read = secondInput(score);
   if (!read.ok) return { ...base, unsupported: read.problem };
-  const { cantus, cpt, cf, bars, cfPosition, eventAt } = read.input;
+  const { cantus, cpt, cf, bars, cfPosition, eventAt, beats } = read.input;
   if (score.frame.kind !== "mode")
     return { ...base, unsupported: "second species needs a modal frame" };
   const fragment = score.context?.fragment ?? false;
-  const r = analyse2(score.frame.final, cf, bars, cfPosition, fragment, params2(profile.id));
+  const r = analyse2(score.frame.final, cf, bars, cfPosition, fragment, params2(profile.id), beats);
 
   const refOf = (e: Ev2): NoteRef | null => {
     const m = eventAt(e.bar, e.beat);
@@ -127,7 +136,7 @@ export function analyseSecond(
     return {
       id: "",
       ruleId: f.rule,
-      ruleVersion: "2.1.0",
+      ruleVersion: "2.2.0",
       severity: f.severity,
       origin: "style",
       status: "confirmed",

@@ -6,6 +6,7 @@
  */
 import type { DrillSpec, Example, Lesson } from "./content";
 import type { Step } from "../music/pitch";
+import type { Voice } from "../model/types";
 
 const CF1 = "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4";
 
@@ -20,6 +21,8 @@ const duo2 = (
     findings?: string[];
     verdict: "good" | "faulty";
     final?: Step;
+    /** Clefs of the upper and lower staves, where the register needs them. */
+    clefs?: [Voice["clef"], Voice["clef"]];
   },
 ): { example: Example } => {
   const cantus = opts.cantus ?? "lower";
@@ -28,8 +31,16 @@ const duo2 = (
       id,
       caption,
       voices: [
-        { notes: upper, name: cantus === "upper" ? "Cantus" : "Counterpoint" },
-        { notes: lower, name: cantus === "lower" ? "Cantus" : "Counterpoint" },
+        {
+          notes: upper,
+          name: cantus === "upper" ? "Cantus" : "Counterpoint",
+          ...(opts.clefs ? { clef: opts.clefs[0] } : {}),
+        },
+        {
+          notes: lower,
+          name: cantus === "lower" ? "Cantus" : "Counterpoint",
+          ...(opts.clefs ? { clef: opts.clefs[1] } : {}),
+        },
       ],
       duo: { final: opts.final ?? "D", cantus, fragment: opts.fragment ?? true, species: 2 },
       findings: opts.findings ?? [],
@@ -273,5 +284,85 @@ export const lesson53: Lesson = {
     "Fifths and octaves on successive downbeats: Fux/Mann p.43, Fig.26; saved by a skip of a fourth: pp.43–44, Figs.27–30; Jeppesen p.117; S&S pp.41–42",
     "Unisons: Fux/Mann p.46, Fig.36; Jeppesen p.116; S&S p.41",
     "Repeated notes: Jeppesen p.114; S&S p.42",
+  ],
+};
+
+export const lesson54: Lesson = {
+  id: "5.4",
+  title: "Three notes against one (3:1)",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "Fux closes his chapter on second species with **ternary time**: three half notes against each note of the cantus, in 3/2, the cantus in dotted whole notes (Fux/Mann p.49). He thought it too simple for a chapter of its own and gave one short example. The rules of two notes against one still hold; what changes is the middle of the bar.",
+        'The first note of each bar is consonant. The **middle note may be dissonant**, but only as a passing note, "because all three of them move stepwise" (Fux/Mann p.49). The last note of the bar is consonant.',
+        duo2(
+          "ex-5.4-fux",
+          "Fux's own example, Fig.46 (first two bars): A3 and C4 are a second and a fourth over the held G3, each passing by step between consonances. Fux leaves the unison at the end of bar 1 by a skip of a fifth; later writers prefer a step, so the strict profile warns.",
+          "B3 A3 G3 | D4 C4 B3",
+          "G3 G3",
+          {
+            final: "G",
+            findings: ["CP2.UNISON.WEAK_EXIT"],
+            verdict: "good",
+            clefs: ["treble-8vb", "bass"],
+          },
+        ),
+        duo2(
+          "ex-5.4-passing",
+          "C5 over D4 is a seventh and D5 over E4 another: both pass by step between consonances on the first and last notes of the bar.",
+          "D5 C5 B4 | C5 D5 E5",
+          "D4 E4",
+          { verdict: "good" },
+        ),
+      ],
+    },
+    {
+      heading: "What does not pass",
+      body: [
+        "A dissonance on the last note of the bar is not what Fux allows. Salzer and Schachter would accept a passing note there too (S&S pp.76–77); Jeppesen wants all three notes consonant (p.119). Your profile decides; the strict one follows Fux.",
+        duo2(
+          "ex-5.4-last",
+          "C5 over D4 is a seventh on the last note of bar 1, passing up to D5.",
+          "A4 B4 C5 | D5 C5 A4",
+          "D4 F4",
+          { findings: ["CP2.TERNARY.DISSONANT_BEAT"], verdict: "faulty" },
+        ),
+        "As in two notes against one, a dissonant neighbour note does not pass.",
+        duo2(
+          "ex-5.4-neighbour",
+          "G4 over D4 is a fourth that steps down from A4 and back: a neighbour note.",
+          "A4 G4 A4 | D5 C5 A4",
+          "D4 F4",
+          { findings: ["CP2.VERT.WEAK_DISSONANCE"], verdict: "faulty" },
+        ),
+        "Fifths and octaves on successive downbeats are still heard. A skip of a fourth or more anywhere in the bar saves them, as in Lesson 5.3.",
+        duo2(
+          "ex-5.4-accented",
+          "Octaves on the downbeats of bars 1 and 2, with only steps between them.",
+          "D5 C5 B4 | C5 A4 G4",
+          "D4 C4",
+          { findings: ["CP2.PERFECT.ACCENTED"], verdict: "faulty" },
+        ),
+        duo2(
+          "ex-5.4-saved",
+          "The same octaves, saved by the skip of a fourth from D5 down to A4.",
+          "D5 A4 B4 | C5 A4 G4",
+          "D4 C4",
+          { verdict: "good" },
+        ),
+      ],
+    },
+  ],
+  summary: [
+    "Three half notes against each cantus note, in 3/2.",
+    "The first and last notes of the bar are consonant; the middle one may pass by step as a dissonance.",
+    "The other rules of second species apply unchanged.",
+  ],
+  drills: [CLASS_BY_EYE],
+  sources: [
+    "Ternary time: Fux/Mann p.49, Fig.46",
+    "Either weak beat: S&S pp.73, 76–77; every half note consonant: Jeppesen p.119",
+    "Rules: rulebook-second-species §8",
   ],
 };

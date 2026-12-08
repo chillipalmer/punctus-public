@@ -1,7 +1,7 @@
 {
- "version": "0.2.0",
+ "version": "0.3.0",
  "profile": "strict-fux-2v",
- "notes": "Second species (2:1), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; each bar holds two half notes, one whole note (only where the profile allows it, and always in the last bar), or 'r' plus a half note in the first bar. '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/ss_reference.py. Fux's figures (except Joseph's uncorrected Fig.26 and Fig.42, whose cantus is not in the library) are also shown in the app as model solutions (src/library/models.ts).",
+ "notes": "Second species (2:1), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; each bar holds two half notes, one whole note (only where the profile allows it, and always in the last bar), or 'r' plus a half note in the first bar. A fixture with \"ratio\": [3, 1] is ternary 3:1 (rulebook §8): three half notes per bar against a dotted-whole cantus, 'r' plus two half notes in the first bar, one dotted whole note in the last. '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/ss_reference.py. Fux's figures (except Joseph's uncorrected Fig.26 and Fig.42, whose cantus is not in the library) are also shown in the app as model solutions (src/library/models.ts).",
  "changelog": [
   {
    "version": "0.1.0",
@@ -12,6 +12,11 @@
    "version": "0.2.0",
    "date": "2026-12-08",
    "change": "Fux's remaining second-species figures (Figs.38-45, strict and fux-literal) from Gotham's CC0 encoding, checked against Mann 1965. Q56 extended to second species: a descending minor sixth (Figs.41, 42) is a warning in strict-fux-2v, off in fux-literal and an error in renaissance-vocal (ruleVersion 2.1.0). No existing expectation changed."
+  },
+  {
+   "version": "0.3.0",
+   "date": "2026-12-08",
+   "change": "Ternary 3:1 (rulebook §8): Fux's Fig.46 (both halves, strict, fux-literal, renaissance-vocal), three original exercises on CF1 and six original fragments. Fixtures with \"ratio\": [3, 1] hold three half notes per bar. fux-literal lowers CP2.UNISON.WEAK_EXIT (left by skip) to a suggestion because of Fig.46. No existing expectation changed."
   }
  ],
  "fixtures": [
@@ -2060,6 +2065,443 @@
      "rule": "MEL.LEAP.RECOVERY",
      "severity": "suggestion",
      "bar": 10
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG46A",
+   "description": "Fux Fig.46, bars 1-2 (ternary 3:1, counterpoint above a held G): the middle note of each bar is a passing dissonance. The weak-beat unison at the end of bar 1 is left by a skip of a fifth, which Jeppesen and S&S advise against (a warning in strict).",
+   "provenance": "source exemplar (public-domain 1725 music, read from the Mann 1965 page image)",
+   "sources": [
+    "Fux/Mann p.49 Fig.46",
+    "Jeppesen pp.116-117",
+    "S&S p.41"
+   ],
+   "final": "G",
+   "cfPosition": "lower",
+   "cf": "G3 G3",
+   "cpt": "B3 A3 G3 | D4 C4 B3",
+   "fragment": true,
+   "ratio": [
+    3,
+    1
+   ],
+   "expect": [
+    {
+     "rule": "CP2.UNISON.WEAK_EXIT",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG46A-LIT",
+   "description": "Fux Fig.46, bars 1-2, under fux-literal: no errors or warnings (the unison exit is a suggestion).",
+   "provenance": "source exemplar",
+   "sources": [
+    "Fux/Mann p.49 Fig.46"
+   ],
+   "profile": "fux-literal",
+   "final": "G",
+   "cfPosition": "lower",
+   "cf": "G3 G3",
+   "cpt": "B3 A3 G3 | D4 C4 B3",
+   "fragment": true,
+   "ratio": [
+    3,
+    1
+   ],
+   "expect": [
+    {
+     "rule": "CP2.UNISON.WEAK_EXIT",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG46B",
+   "description": "Fux Fig.46, bars 3-4 (counterpoint below a held C): passing sevenths and fourths in the middle of each bar.",
+   "provenance": "source exemplar (public-domain 1725 music, read from the Mann 1965 page image)",
+   "sources": [
+    "Fux/Mann p.49 Fig.46"
+   ],
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "C4 C4",
+   "cpt": "E3 D3 C3 | F3 G3 A3",
+   "fragment": true,
+   "ratio": [
+    3,
+    1
+   ],
+   "expect": [
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG46B-LIT",
+   "description": "Fux Fig.46, bars 3-4, under fux-literal: nothing.",
+   "provenance": "source exemplar",
+   "sources": [
+    "Fux/Mann p.49 Fig.46"
+   ],
+   "profile": "fux-literal",
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "C4 C4",
+   "cpt": "E3 D3 C3 | F3 G3 A3",
+   "fragment": true,
+   "ratio": [
+    3,
+    1
+   ],
+   "expect": []
+  },
+  {
+   "id": "X-FUX-FIG46B-REN",
+   "description": "Fux Fig.46, bars 3-4, under renaissance-vocal: Jeppesen wants every half note consonant in triple time (p.119), so both passing dissonances are errors.",
+   "provenance": "source exemplar",
+   "sources": [
+    "Fux/Mann p.49 Fig.46",
+    "Jeppesen p.119"
+   ],
+   "profile": "renaissance-vocal",
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "C4 C4",
+   "cpt": "E3 D3 C3 | F3 G3 A3",
+   "fragment": true,
+   "ratio": [
+    3,
+    1
+   ],
+   "expect": [
+    {
+     "rule": "CP2.TERNARY.DISSONANT_BEAT",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "CP2.TERNARY.DISSONANT_BEAT",
+     "severity": "error",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "O3T-01",
+   "description": "Original 3:1 exercise on CF1, counterpoint above: passing dissonances on the middle note only.",
+   "provenance": "original",
+   "sources": [
+    "rulebook-second-species.md §8"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D5 C5 B4 | A4 C5 D5 | C5 D5 E5 | B4 C5 D5 | F5 E5 D5 | C5 D5 E5 | B4 C5 D5 | A4 B4 C5 | G4 B4 C#5 | D5",
+   "ratio": [
+    3,
+    1
+   ],
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 1
+    },
+    {
+     "rule": "CP2.DOWNBEAT.SAME_RUN",
+     "severity": "suggestion",
+     "bar": 6
+    }
+   ]
+  },
+  {
+   "id": "O3T-01-REN",
+   "description": "O3T-01 under renaissance-vocal: every middle-note dissonance is an error (Jeppesen p.119).",
+   "provenance": "original",
+   "sources": [
+    "Jeppesen p.119"
+   ],
+   "profile": "renaissance-vocal",
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D5 C5 B4 | A4 C5 D5 | C5 D5 E5 | B4 C5 D5 | F5 E5 D5 | C5 D5 E5 | B4 C5 D5 | A4 B4 C5 | G4 B4 C#5 | D5",
+   "ratio": [
+    3,
+    1
+   ],
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP2.TERNARY.DISSONANT_BEAT",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 1
+    },
+    {
+     "rule": "CP2.TERNARY.DISSONANT_BEAT",
+     "severity": "error",
+     "bar": 3
+    },
+    {
+     "rule": "CP2.TERNARY.DISSONANT_BEAT",
+     "severity": "error",
+     "bar": 4
+    },
+    {
+     "rule": "CP2.TERNARY.DISSONANT_BEAT",
+     "severity": "error",
+     "bar": 5
+    },
+    {
+     "rule": "CP2.TERNARY.DISSONANT_BEAT",
+     "severity": "error",
+     "bar": 6
+    },
+    {
+     "rule": "CP2.TERNARY.DISSONANT_BEAT",
+     "severity": "error",
+     "bar": 7
+    },
+    {
+     "rule": "CP2.TERNARY.DISSONANT_BEAT",
+     "severity": "error",
+     "bar": 8
+    }
+   ]
+  },
+  {
+   "id": "O3T-02",
+   "description": "Original 3:1 exercise on CF1, counterpoint below.",
+   "provenance": "original",
+   "sources": [
+    "rulebook-second-species.md §8"
+   ],
+   "final": "D",
+   "cfPosition": "upper",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D4 C4 B3 | A3 G3 F3 | C4 B3 A3 | B3 A3 G3 | A3 G3 F3 | C4 B3 A3 | E4 D4 C4 | A3 G3 F3 | A3 B3 C#4 | D4",
+   "ratio": [
+    3,
+    1
+   ],
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "bar": 5
+    },
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 7
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 7
+    },
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 8
+    }
+   ]
+  },
+  {
+   "id": "O3T-03",
+   "description": "3:1 with a half rest at the start (S&S p.77) and a dotted whole note in the penultimate bar, which strict allows.",
+   "provenance": "original",
+   "sources": [
+    "S&S p.77"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r A4 B4 | A4 C5 D5 | C5 D5 E5 | B4 C5 D5 | F5 E5 D5 | C5 D5 E5 | B4 C5 D5 | F5 E5 D5 | C#5 | D5",
+   "ratio": [
+    3,
+    1
+   ],
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.OUTLINE.TRITONE",
+     "severity": "warning",
+     "bar": 8
+    }
+   ]
+  },
+  {
+   "id": "F3T-01",
+   "description": "3:1: a passing dissonance on the last note of the bar. Fux allows only the middle note (p.49), so strict reports it.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.49 Fig.46"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4",
+   "cpt": "A4 B4 C5 | D5 C5 A4",
+   "fragment": true,
+   "ratio": [
+    3,
+    1
+   ],
+   "expect": [
+    {
+     "rule": "CP2.TERNARY.DISSONANT_BEAT",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F3T-01-SS",
+   "description": "F3T-01 with S&S's option (either weak beat may pass, pp.76-77): nothing.",
+   "provenance": "original",
+   "sources": [
+    "S&S pp.76-77"
+   ],
+   "params": {
+    "ternary_dissonant_beats": [
+     2,
+     3
+    ]
+   },
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4",
+   "cpt": "A4 B4 C5 | D5 C5 A4",
+   "fragment": true,
+   "ratio": [
+    3,
+    1
+   ],
+   "expect": []
+  },
+  {
+   "id": "F3T-02",
+   "description": "3:1: a dissonant neighbour note in the middle of the bar is an error (it must pass).",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.49 Fig.46",
+    "S&S p.76"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4",
+   "cpt": "A4 G4 A4 | D5 C5 A4",
+   "fragment": true,
+   "ratio": [
+    3,
+    1
+   ],
+   "expect": [
+    {
+     "rule": "CP2.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F3T-03",
+   "description": "3:1: octaves on successive downbeats with only steps between them.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.43",
+    "S&S p.77"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 C4",
+   "cpt": "D5 C5 B4 | C5 A4 G4",
+   "fragment": true,
+   "ratio": [
+    3,
+    1
+   ],
+   "expect": [
+    {
+     "rule": "CP2.PERFECT.ACCENTED",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F3T-04",
+   "description": "3:1: the same octaves saved by a skip of a fourth inside the bar (Fux pp.43-44, read for three notes).",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann pp.43-44"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 C4",
+   "cpt": "D5 A4 B4 | C5 A4 G4",
+   "fragment": true,
+   "ratio": [
+    3,
+    1
+   ],
+   "expect": []
+  },
+  {
+   "id": "F3T-05",
+   "description": "3:1: a bar of two half notes is not a 3:1 bar.",
+   "provenance": "original",
+   "sources": [
+    "S&S p.73"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4",
+   "cpt": "A4 B4 | D5 C5 A4",
+   "fragment": true,
+   "ratio": [
+    3,
+    1
+   ],
+   "expect": [
+    {
+     "rule": "CP2.RHYTHM.WHOLE_NOTE",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 1
     }
    ]
   }

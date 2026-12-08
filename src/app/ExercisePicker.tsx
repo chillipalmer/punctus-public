@@ -130,7 +130,7 @@ export function ExercisePicker({
   profile,
 }: {
   onLoad: (l: Loaded) => void;
-  initial?: { kind: Kind; source: string; species?: Species };
+  initial?: { kind: Kind; source: string; species?: Species; ternary?: boolean };
   /** Library ids a teacher chose for the class, listed first. */
   classExercises?: readonly string[];
   /** The student's own finished work on an exercise (by its id), if there is one. */
@@ -144,6 +144,8 @@ export function ExercisePicker({
       ? (parseReduce(initial.source).species ?? 2)
       : (initial?.species ?? 1),
   );
+  // second species as 3:1 (rulebook-second-species.md §8)
+  const [ternary, setTernary] = useState<boolean>(initial?.ternary ?? false);
   const elab = initial?.kind === "elaborate" ? parseElaborate(initial.source) : null;
   const red = initial?.kind === "reduce" ? parseReduce(initial.source) : null;
   const [source, setSource] = useState<string>(
@@ -298,7 +300,7 @@ export function ExercisePicker({
           sp === 1 ? 2 : sp,
         );
 
-  const load = async (k: Kind, src: string, sp: Species = species) => {
+  const load = async (k: Kind, src: string, sp: Species = species, tern: boolean = ternary) => {
     setMessage(null);
     if (k === "elaborate") {
       const s = src === GENERATE ? (LIBRARY[0]?.id ?? "") : src;
@@ -340,7 +342,7 @@ export function ExercisePicker({
     if (src === GENERATE) return; // waits for the Generate button
     if (e)
       onLoad({
-        score: speciesExercise(e, k, sp),
+        score: speciesExercise(e, k, sp, tern),
         kind: k,
         source: src,
       });
@@ -354,7 +356,7 @@ export function ExercisePicker({
     try {
       const r = await run({
         kind: "generate",
-        config: { final, length, position: kind, band, seed, species },
+        config: { final, length, position: kind, band, seed, species, ternary },
       });
       if (r.generated) {
         const g = r.generated;
@@ -529,6 +531,35 @@ export function ExercisePicker({
                 </label>
               );
             })}
+          </div>
+        </fieldset>
+      )}
+      {counterpoint && species === 2 && (
+        <fieldset className="field ratio" data-testid="ratio">
+          <legend className="eyebrow">Notes per bar</legend>
+          <div className="seg">
+            {([false, true] as const).map((t) => (
+              <label
+                key={String(t)}
+                title={
+                  t
+                    ? "Three half notes against one (Fux's ternary time)"
+                    : "Two half notes against one"
+                }
+              >
+                <input
+                  type="radio"
+                  name="ratio"
+                  value={t ? "3:1" : "2:1"}
+                  checked={ternary === t}
+                  onChange={() => {
+                    setTernary(t);
+                    void load(kind, source, species, t);
+                  }}
+                />
+                {t ? "3:1" : "2:1"}
+              </label>
+            ))}
           </div>
         </fieldset>
       )}

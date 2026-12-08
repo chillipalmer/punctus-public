@@ -20,6 +20,7 @@ import {
   fifthSpeciesExercise,
   fourthSpeciesExercise,
   secondSpeciesExercise,
+  ternaryExercise,
   thirdSpeciesExercise,
   type Position,
   type Starter,
@@ -44,6 +45,8 @@ export interface GeneratorConfig {
   seed: number;
   /** The species of the exercise (default 1). */
   species?: GeneratedSpecies;
+  /** Species 2 as ternary 3:1 (rulebook-second-species.md §8). */
+  ternary?: boolean;
 }
 
 const EXERCISE: Record<GeneratedSpecies, (s: Starter, p: Position) => Score> = {
@@ -284,14 +287,21 @@ export function generateExercise(config: GeneratorConfig, tries = 40): Generated
     if (valid.outcome !== "solved") continue; // unsolvable or unknown: never shown
     const d = difficulty(first);
     if (d.band !== config.band) continue;
-    const score = species === 1 ? first : EXERCISE[species](starter, config.position);
+    const score =
+      species === 1
+        ? first
+        : species === 2 && config.ternary
+          ? ternaryExercise(starter, config.position)
+          : EXERCISE[species](starter, config.position);
     if (species !== 1 && !quickAnswer(score)) continue;
     const ctx = score.context;
     if (!ctx) continue;
     const title =
       species === 1
         ? `Counterpoint ${config.position}, generated cantus in ${config.final}`
-        : `${ORDINAL[species]} species ${config.position}, generated cantus in ${config.final}`;
+        : species === 2 && config.ternary
+          ? `3:1 ${config.position}, generated cantus in ${config.final}`
+          : `${ORDINAL[species]} species ${config.position}, generated cantus in ${config.final}`;
     return {
       cantus,
       difficulty: d,

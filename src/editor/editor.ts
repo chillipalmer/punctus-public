@@ -18,6 +18,7 @@ import { id5 } from "../model/fixtureLoader";
 import { rat } from "../music/rational";
 import { isAlter, midi, pitch, stepBy, type Pitch, type Step } from "../music/pitch";
 import { keySignature } from "../music/scales";
+import { isThird } from "../model/ternary";
 
 export interface EditorState {
   score: Score;
@@ -364,7 +365,8 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
           ],
         });
       }
-      const half = event.duration.n * 2 === event.duration.d;
+      // a half note: in 3:1 it lasts a third of the bar (model/ternary.ts)
+      const half = event.duration.n * 2 === event.duration.d || isThird(event.duration);
       const quarter = event.duration.n * 4 === event.duration.d;
       const before = voice.events.slice(0, index);
       const after = voice.events[index + 1];

@@ -93,7 +93,9 @@ export function describeSelection(score: Score, ref: NoteRef | null): string {
         ? `, ${place.quarter} quarter`
         : place.half
           ? `, ${place.half} half`
-          : "";
+          : place.beat
+            ? `, ${place.beat} beat`
+            : "";
   const parts = [
     `Bar ${bar + 1} of ${barCount(score)}${half}, ${voice.name.toLowerCase()}: ${contentOf(voice, index)}.`,
   ];

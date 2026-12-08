@@ -4,6 +4,7 @@
  */
 import { midi, parsePitch, type Pitch, type Step } from "../music/pitch";
 import { rat, ZERO } from "../music/rational";
+import { TERNARY_METRE, THIRD } from "./ternary";
 import { SCHEMA_VERSION, type Clef, type MusicEvent, type Score, type Voice } from "./types";
 
 export interface FirstSpeciesFixture {
@@ -139,6 +140,8 @@ export function cantusFixtureToScore(f: CantusFixture): Score {
 
 export interface SecondSpeciesFixture extends FirstSpeciesFixture {
   profile?: string;
+  /** [3, 1]: a ternary 3:1 exercise (rulebook-second-species.md §8). */
+  ratio?: [number, number];
 }
 
 /**
@@ -148,15 +151,16 @@ export interface SecondSpeciesFixture extends FirstSpeciesFixture {
 export function secondFixtureToScore(f: SecondSpeciesFixture): Score {
   const cfTokens = f.cf.split(" ");
   const base = fixtureToScore({ ...f, cpt: cfTokens.map(() => "_").join(" ") });
-  const half = rat(1, 2);
+  // 3:1 counts its half notes as thirds of the bar (model/ternary.ts)
+  const per = f.ratio?.[0] === 3 ? 3 : 2;
   const events: MusicEvent[] = [];
   f.cpt.split("|").forEach((bar, i) => {
     const toks = bar.trim().split(/\s+/);
     toks.forEach((tok, beat) => {
       const base = {
-        id: `cpt${i + 1}${toks.length === 1 ? "" : beat === 0 ? "a" : "b"}`,
-        onset: toks.length === 1 ? rat(i) : rat(2 * i + beat, 2),
-        duration: toks.length === 1 ? rat(1) : half,
+        id: `cpt${i + 1}${toks.length === 1 ? "" : "abc"[beat]}`,
+        onset: toks.length === 1 ? rat(i) : rat(per * i + beat, per),
+        duration: toks.length === 1 ? rat(1) : rat(1, per),
         locked: false,
       };
       events.push(
@@ -178,10 +182,13 @@ export function secondFixtureToScore(f: SecondSpeciesFixture): Score {
     ...base,
     voices: base.voices.map((v) => (v.role === "counterpoint" ? voice : v)),
     profile: { id: f.profile ?? "strict-fux-2v", version: "1.0.0" },
+    ...(per === 3
+      ? { metre: TERNARY_METRE, tempi: [{ onset: ZERO, beatsPerMinute: 120, beatUnit: THIRD }] }
+      : {}),
     context: {
       ...(base.context as NonNullable<Score["context"]>),
       species: 2,
-      ratio: [2, 1],
+      ratio: [per, 1],
     },
   };
 }

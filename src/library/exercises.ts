@@ -7,6 +7,7 @@ import { rat } from "../music/rational";
 import type { MusicEvent } from "../model/types";
 import { dia, midi, parsePitch, type Pitch } from "../music/pitch";
 import type { Clef, Score } from "../model/types";
+import { TERNARY_METRE, THIRD } from "../model/ternary";
 
 export interface Starter {
   id: string;
@@ -154,6 +155,55 @@ export function secondSpeciesExercise(s: Starter, position: Position): Score {
 }
 
 /**
+ * A ternary 3:1 exercise on the same cantus (rulebook-second-species.md §8): three half notes
+ * against each dotted-whole cantus note, starting with the half rest S&S allow (p.77; the student
+ * can turn it into a note), and one dotted whole note in the last bar. Time is counted in bars
+ * (model/ternary.ts), so each half note lasts a third.
+ */
+export function ternaryExercise(s: Starter, position: Position): Score {
+  const first = starterScore(s, position);
+  const n = s.cf.split(" ").length;
+  const events: MusicEvent[] = [];
+  for (let i = 0; i < n; i++) {
+    if (i === n - 1) {
+      events.push({
+        id: `cpt${i + 1}`,
+        onset: rat(i),
+        duration: rat(1),
+        locked: false,
+        kind: "slot",
+      });
+      continue;
+    }
+    for (const beat of [0, 1, 2]) {
+      const base = {
+        id: `cpt${i + 1}${"abc"[beat]}`,
+        onset: rat(3 * i + beat, 3),
+        duration: THIRD,
+        locked: false,
+      };
+      events.push(i === 0 && beat === 0 ? { ...base, kind: "rest" } : { ...base, kind: "slot" });
+    }
+  }
+  return {
+    ...first,
+    id: `${s.id}-${position}-2t`,
+    title: `3:1 ${position}, ${s.name}`,
+    voices: first.voices.map((v) => (v.role === "counterpoint" ? { ...v, events } : v)),
+    metre: TERNARY_METRE,
+    tempi: [{ onset: rat(0), beatsPerMinute: 120, beatUnit: THIRD }],
+    context: {
+      ...(first.context as NonNullable<Score["context"]>),
+      species: 2,
+      ratio: [3, 1],
+      instructions: {
+        text: `Write three half notes in each bar ${position} the cantus (3/2 time), and one dotted whole note in the last bar. Every downbeat is consonant; the middle note may be a dissonance only as a passing note, moving by step from one consonance to the next (Fux's "ternary time"). You may begin after a half rest (press R on the first note to switch it).`,
+      },
+    },
+  };
+}
+
+/**
  * A third-species (4:1) exercise on the same cantus (rulebook-third-species.md T3.BAR): four
  * quarters against each cantus note, starting with the quarter rest Fux and S&S show (the student
  * can turn it into a note), and one whole note in the last bar.
@@ -251,8 +301,14 @@ export function fifthSpeciesExercise(s: Starter, position: Position): Score {
   };
 }
 
-/** The usual exercise of a species on this cantus and side. */
-export function speciesExercise(s: Starter, position: Position, species: 1 | 2 | 3 | 4 | 5): Score {
+/** The usual exercise of a species on this cantus and side; `ternary` makes species 2 a 3:1. */
+export function speciesExercise(
+  s: Starter,
+  position: Position,
+  species: 1 | 2 | 3 | 4 | 5,
+  ternary = false,
+): Score {
+  if (species === 2 && ternary) return ternaryExercise(s, position);
   return species === 5
     ? fifthSpeciesExercise(s, position)
     : species === 4
