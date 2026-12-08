@@ -11,6 +11,8 @@ export interface Place {
   quarter?: Ordinal;
   /** Fifth species: which eighth of a pair on the quarter. */
   eighth?: "first" | "second";
+  /** 3:1: which of the bar's three half notes (rulebook-second-species.md §8). */
+  beat?: Ordinal;
 }
 
 /** Where an event is: its bar, and the half or quarter in a bar of shorter notes. */
@@ -34,6 +36,9 @@ export function placeOf(e: Pick<MusicEvent, "onset" | "duration">): Place {
     // fifth species: a half that starts on the second or fourth quarter (CP5.RHYTHM.PLACE)
     return { bar, quarter };
   }
+  // 3:1 counts its half notes as thirds of the bar (model/ternary.ts)
+  if (e.duration.n * 3 === e.duration.d)
+    return { bar, beat: ORDINALS[Math.round(within * 3)] ?? "first" };
   // fifth species: a dotted half after a quarter
   if (within > 0) return { bar, quarter };
   return { bar };

@@ -93,6 +93,12 @@ export const EXPLANATIONS2: Record<string, Explanation> = {
     why: "On the second half of a bar a dissonance is allowed only as a passing note: it is reached by step from a consonance and left by step, in the same direction, to the next consonance. A dissonant neighbour note (step away and back) is kept for third species.",
     sources: [S(`${FUX} p.41`), S("Jeppesen p.116"), S("S&S p.40"), S("Gauldin 16c p.30")],
   },
+  "CP2.TERNARY.DISSONANT_BEAT": {
+    title: "Dissonance on a beat that must be consonant",
+    message: () => "",
+    why: 'In 3:1 Fux lets only the middle of the three notes be dissonant, as a passing note: "the middle note may be dissonant because all three of them move stepwise". Schachter also allows it on the third beat; Jeppesen wants all three consonant. Your profile decides which beats are open.',
+    sources: [S(`${FUX} p.49, Fig.46`), S("S&S pp.76–77"), S("Jeppesen p.119")],
+  },
   "CP2.VERT.UNISON_DOWNBEAT": {
     title: "Unison on a downbeat",
     message: () => "",
@@ -167,15 +173,20 @@ export const MESSAGES2: Record<string, (v: View2) => string> = {
   "CP2.RHYTHM.REST": (v) =>
     `Bar ${v.bars[0]}: a rest is allowed only as the first half of the first bar.`,
   "CP2.RHYTHM.WHOLE_NOTE": (v) =>
-    `Bar ${v.bars[0]}: write two half notes here. A whole note belongs in the last bar, and in the bars just before it only where your settings allow.`,
+    `Bar ${v.bars[0]}: write ${v.detail.startsWith("three") ? "three" : "two"} half notes here. A whole note belongs in the last bar, and in the bars just before it only where your settings allow.`,
   "CP2.VERT.DOWNBEAT_DISSONANCE": (v) =>
-    `${at(first(v))}: ${articled(vertical(first(v)))} on the first half of the bar is a dissonance. Every downbeat must be consonant.`,
+    `${at(first(v))}: ${articled(vertical(first(v)))} on the ${first(v)?.where.endsWith("beat") ? "first beat" : "first half"} of the bar is a dissonance. Every downbeat must be consonant.`,
+  "CP2.TERNARY.DISSONANT_BEAT": (v) =>
+    v.detail.includes("middle")
+      ? `${at(first(v))}: ${articled(vertical(first(v)))} is a dissonance. With your settings every note of a 3:1 bar must be consonant.`
+      : `${at(first(v))}: ${articled(vertical(first(v)))} on the last note of the bar is a dissonance. In 3:1 only the middle note may be dissonant, as a passing note.`,
   "CP2.VERT.WEAK_DISSONANCE": (v) => {
-    const d = v.notes.find((n) => n.bar === v.bars[0] && n.where.endsWith("second half"));
+    // the dissonant note is the second of [before, it, after] or the last of [before, it]
+    const d = v.notes.length === 3 ? v.notes[1] : v.notes[v.notes.length - 1];
     const how = v.detail.includes("neighbour")
       ? "steps away and comes back (a neighbour note)"
       : "is reached or left by a skip";
-    return `${at(d)}: ${articled(vertical(d))} is a dissonance that ${how}. A dissonance on the second half must pass by step from one consonance to the next, in one direction.`;
+    return `${at(d)}: ${articled(vertical(d))} is a dissonance that ${how}. A dissonance on a weak beat must pass by step from one consonance to the next, in one direction.`;
   },
   "CP2.VERT.UNISON_DOWNBEAT": (v) =>
     `${at(first(v))}: a unison on the first half of the bar. Inside the exercise a unison belongs only on the second half.`,
@@ -302,6 +313,9 @@ export const MESSAGES2: Record<string, (v: View2) => string> = {
 const whereOf = (e: MusicEvent): string => {
   const bar = Math.floor(e.onset.n / e.onset.d) + 1;
   if (e.duration.n === e.duration.d) return `bar ${bar}`;
+  // 3:1: a bar of three half notes (the score counts time in bars, model/ternary.ts)
+  if (e.duration.n * 3 === e.duration.d)
+    return `bar ${bar}, ${["first", "second", "third"][Math.round(((e.onset.n % e.onset.d) / e.onset.d) * 3)] ?? "first"} beat`;
   return `bar ${bar}, ${e.onset.n % e.onset.d === 0 ? "first" : "second"} half`;
 };
 

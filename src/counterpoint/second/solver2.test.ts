@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { pitchName, type Pitch } from "../../music/pitch";
 import { LIBRARY } from "../../library/cantus";
-import { secondSpeciesExercise } from "../../library/exercises";
+import { secondSpeciesExercise, ternaryExercise } from "../../library/exercises";
 import { secondFixtureToScore, type SecondSpeciesFixture } from "../../model/fixtureLoader";
 import { analyse } from "../analysis";
 import { corrections, deadEnd } from "../corrections";
@@ -78,6 +78,25 @@ describe("the solver in second species", () => {
             expect(errors(withLine(score, r.solutions[0] as Pitch[])), `${e.id} ${pos}`).toEqual(
               [],
             );
+        }
+    },
+  );
+
+  it(
+    "solves every library cantus above and below in 3:1, and each answer checks clean of errors",
+    { timeout: 120_000 },
+    () => {
+      for (const e of LIBRARY)
+        for (const pos of ["above", "below"] as const) {
+          const score = ternaryExercise(e, pos);
+          expect(lineBars(score).slice(0, 3)).toEqual([0, 0, 1]); // the rest, then two notes
+          const r = solve({ score, maxNodes: 50_000 });
+          expect(r.outcome, `${e.id} ${pos} 3:1`).toBe("solved");
+          if (r.outcome === "solved")
+            expect(
+              errors(withLine(score, r.solutions[0] as Pitch[])),
+              `${e.id} ${pos} 3:1`,
+            ).toEqual([]);
         }
     },
   );

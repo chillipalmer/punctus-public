@@ -30,7 +30,7 @@ Each lesson is `draft` until the maintainer has reviewed it (roadmap decision 2)
 
 ## Stage 3: Unit 5 Second species
 
-* **5.1 Two notes against one**, **5.2 Dissonance on the weak beat**, **5.3 Fifths and octaves in second species** (`src/learn/unit5.ts`), drafts for review like the others.
+* **5.1 Two notes against one**, **5.2 Dissonance on the weak beat**, **5.3 Fifths and octaves in second species**, **5.4 Three notes against one (3:1)** (`src/learn/unit5.ts`), drafts for review like the others.
 * Examples can now divide a bar: a voice written with bar lines (`r D5 | A4 B4 | … | D5`) holds one whole note or two half notes per bar, with `r` for the opening half rest. The divided voice is the counterpoint.
 * Two-voice 2:1 examples (`duo.species: 2`) are judged by the second-species checker, and learn.test.ts checks that each raises exactly the findings listed, as in Unit 4. All examples are original.
 * Suggestions now cover second species: the CP2 rules each lesson teaches point to it; the three CP2 rules no lesson teaches yet (same interval on many downbeats, leap across the bar line, afterbeat fifths) are listed as untaught.

@@ -156,6 +156,12 @@ test("second-species lessons engrave half notes and the opening rest, and play t
   await expect(page.getByTestId("ex-5.2-neighbour")).toContainText("✗ Weak");
   await page.goto("/#learn/5.3");
   await expect(page.getByTestId("ex-5.3-saved")).toContainText("✓ Good");
+  await expect(page.getByRole("button", { name: /5\.4 Three notes against one/ })).toBeVisible();
+  // 3:1: Fux's Fig.46 in 3/2, three half notes a bar over dotted whole notes
+  await page.goto("/#learn/5.4");
+  const fux = page.getByTestId("ex-5.4-fux");
+  await expect(fux.locator("svg .vf-stavenote")).toHaveCount(8);
+  await expect(fux.locator("svg .vf-timesignature")).toHaveCount(2);
   await expect(page.getByRole("button", { name: /6\.1 Four notes against one/ })).toBeVisible();
 });
 

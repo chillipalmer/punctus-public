@@ -202,7 +202,7 @@ As in first species. The cadential raise is accepted only on the last note of th
 * **The proportion of imperfect consonances, and runs of imperfect consonances** (first-species CP1.IMPERFECT.*). Not applied in second species. Fux's Fig.36 would fail the proportion rule, and the weak beats change the picture: CP2.DOWNBEAT.SAME_RUN covers the useful part.
 * **The subdivided interval** (S&S p.44 [S]): when a skip on the downbeat is filled in by the weak beat, the filled interval must not be dissonant, and its goal should be followed by contrary motion. The dissonance half is already covered by CP2.VERT.WEAK_DISSONANCE and MEL.OUTLINE.DISSONANT. The "followed by contrary motion" half is not yet judged; it needs a teacher's view on how strict it is (open question Q24).
 * **Cherubini's accented discord** (pp.12–15 [S]) and **his saving of accented perfects by contrary motion** (pp.13–14): he calls both licences for rare use. No profile adopts them yet.
-* **Ternary 3:1** (Fux/Mann pp.48–49 [S]): a later stage. The bar model here holds two notes.
+* **Ternary 3:1** (Fux/Mann pp.48–49 [S]): adopted as a variant of this species, §8.
 
 ## 5. Profile parameters
 
@@ -226,6 +226,8 @@ All first-species parameters still apply (first-species chapter §5), except as 
 | `ambitus_warn_semis` | 17 | 17 | 17 | Fig.37 [P] |
 | `lt_skip_up` | warning | warning | warning | Jeppesen p.111; S&S p.8 |
 | `closing_classes` | {1,8} | {1,5,8} | {1,8} | as first species |
+| `weak_unison_skip` (fux-literal) | warning | **suggestion** | warning | Fux Fig.46 (added with §8) |
+| `ternary_dissonant_beats` (3:1 only) | {2} | {2} | {} | Fux p.49; S&S pp.76–77 = {2, 3}; Jeppesen p.119 = {} |
 
 `kennan-tonal-1to1` has no second-species settings. Tonal 2:1 belongs to Phase 7 (§7).
 
@@ -240,8 +242,65 @@ All first-species parameters still apply (first-species chapter §5), except as 
 * **11 original full exercises** on CF1 (D4 F4 E4 G4 F4 A4 G4 F4 E4 D4), with profile variants: clean lines above and below, a whole-note penultimate, the missing cadential fifth, a wrong opening, an unraised leading tone and an incomplete input.
 * **23 original fragments** (F2-01 to F2-19 and variants), at least one for every CP2 rule, with positive and negative cases and the profile options.
 
-Each fixture lists all expected findings by rule, severity and bar; "no other findings" is part of the expectation. Still to add: Fux's ternary examples (Fig.46 on), and an independent teacher review.
+* **15 ternary 3:1 fixtures** (v0.3.0, `"ratio": [3, 1]`, §8): Fux's Fig.46 in its two halves under each profile, three original exercises on CF1 and six original fragments.
+
+Each fixture lists all expected findings by rule, severity and bar; "no other findings" is part of the expectation. Still to add: an independent teacher review.
 
 ## 7. Tonal second species (Phase 7 note)
 
 Kennan (pp.38–46) and Gauldin 18c (pp.57–65) allow more on the weak beat than the modal sources: neighbour notes, and in some cases appoggiatura-like accented dissonance, judged against an implied harmony. These need the harmony layer and belong to the `kennan-tonal-1to1` line in Phase 7. Nothing in this chapter should be read as a tonal rule.
+
+## 8. Ternary 3:1 (three notes against one)
+
+Status: added 2026-12-08, second-species ruleVersion 2.2.0. The project owner asked for it after the comparison with Jacob Gran's lecture series (Part 5, 2019), which teaches 3:1 between second and third species. Everything in §1–§7 applies unless this section says otherwise. The reference checker and the engine take it as an argument (`beats = 3`), and fixtures mark it with `"ratio": [3, 1]`.
+
+### 8.1 Sources
+
+| Source | Pages | What it gives |
+|---|---|---|
+| Fux/Mann | p.49, Fig.46 | "Ternary time": three notes against one. "The middle note may be dissonant because all three of them move stepwise"; if a note moved by skip, all three would have to be consonant. He gives it no chapter, only this fragment (four bars, counterpoint first above, then below). |
+| S&S | pp.73, 76–77, Exs.3-46 to 3-49 | Not an essential part of the study, offered for variety. After second species, dissonances are passing tones only; taken with third species, the dissonant neighbour too. No dissonance on the first beat, but one may fall on the second **or** the third beat (both are weak). Fifths and octaves follow second species; accented ones may occasionally occur, "by no means as freely as in third species". The exercise may begin with a one-beat rest; the penultimate bar holds three notes, the third being the leading tone. Metre 3/1 or 3/2. |
+| Jeppesen | pp.118–119 | In triple time with the half note as the unit, every half note is consonant in the Palestrina style. He rejects Bellermann's and Haller's licence for dissonant second and third halves, and sees no reason to treat triple time before third species. |
+| Kennan | p.35 | Puts 3:1 under his second species, in a tonal setting (Q15). Not used here: tonal rules belong to Phase 7. |
+| Gran lectures | Part 5 (2019) | The second beat may be a passing dissonance between consonant first and third beats; otherwise all three are consonant. |
+
+### 8.2 Definitions
+
+**T2.BAR in 3:1.** The cantus holds one dotted whole note per bar (metre 3/2, as in Fig.46). The counterpoint holds three half notes; in the first bar a half rest and two half notes (S&S p.77 [S]); in the last bar one dotted whole note; in the penultimate (or antepenultimate) bar a dotted whole note only where `whole_note_bars` allows it, as in 2:1.
+
+**T2.BEAT in 3:1.** The first half note is the downbeat; the second ("middle") and third are both weak (S&S p.77 [S]).
+
+### 8.3 Rules that change
+
+**CP2.TERNARY.DISSONANT_BEAT: a dissonance on a weak beat that the profile does not open**
+* Principle: Fux allows a dissonance on the middle note only (p.49 [S]); so do the lectures. S&S allows it on either weak beat (pp.76–77 [S]); Jeppesen on neither (p.119 [S]).
+* Detection: a dissonant half note on beat 2 or 3 whose beat number is not in `ternary_dissonant_beats`.
+* Severity: error. `ternary_dissonant_beats`: S = {2}, L = {2}, R = {} (every half note consonant). An S&S-style setting is {2, 3}.
+* Fixtures: F3T-01 (last beat, error), F3T-01-SS (allowed by {2, 3}), X-FUX-FIG46B-REN and O3T-01-REN (Jeppesen).
+
+**CP2.VERT.WEAK_DISSONANCE in 3:1.** A dissonance on a beat the profile opens must still pass by step in one direction between consonances: Fux's "all three of them move stepwise". The dissonant neighbour stays an error, since 3:1 is taken here after second species (S&S p.73 [S]). Fixture F3T-02.
+
+**CP2.UNISON.WEAK_EXIT in 3:1.** Applies to a unison on either weak beat. Fux's Fig.46 bar 1 ends on a unison and leaves it by a skip of a fifth, so `fux-literal` lowers `weak_unison_skip` to a suggestion (by the standing principle that Fux's figures raise no errors or warnings in that profile). The strict profile keeps the warning, because Jeppesen and S&S object (§3.2). Fixtures X-FUX-FIG46A and X-FUX-FIG46A-LIT.
+
+**CP2.PERFECT.ACCENTED and CP2.PERFECT.ACCENTED_DIRECT in 3:1.** As in 2:1, judged between successive downbeats. The saving skip of a fourth or more may come anywhere inside the first bar, between beats 1 and 2 or between beats 2 and 3 [I: Fux's reason, that the skip lets the ear forget the first downbeat (pp.43–44), does not depend on which half note skips]. The move from the third beat into the next downbeat is judged by CP1.PERFECT.SIMILAR as before. Fixtures F3T-03 (error) and F3T-04 (saved).
+
+**Weak-beat rules read "the last note of the bar".** CP2.PERFECT.AFTERBEAT (an option, off) compares the third beats of successive bars, and CP2.MEL.LEAP_ACROSS_BAR judges the skip from the third beat into the next downbeat.
+
+**CP2.CAD.PENULT_FIFTH is not applied in 3:1** [I]: no source gives a ternary cadence formula. The cadence itself is unchanged: the **last** note of the penultimate bar makes the major sixth (counterpoint above) or minor third (below), with the raised leading tone, and moves by step to the final (S&S p.77 [S]).
+
+**MEL.LEADING_TONE.SKIP_UP in 3:1.** Every skip up into the leading tone is judged, including one inside the penultimate bar, because the exemption in §3.4 exists only for Fux's 2:1 formula [I].
+
+**CP2.RHYTHM.WHOLE_NOTE in 3:1.** A bar that holds anything other than three half notes (or the allowed dotted whole note) is an error, "three half notes expected". Fixture F3T-05.
+
+Every other rule (§3.2–§3.7) is unchanged and reads the line of half notes as in 2:1.
+
+### 8.4 Considered and not adopted
+
+* **The dissonant neighbour note in 3:1** (S&S p.73, when 3:1 is taken with third species). Not adopted: Punctus places 3:1 after second species. A later profile may open it.
+* **Fux's literal "if one note or the other moved by skip, all three notes would have to be consonant"** read as a whole-bar rule (any skip in the bar makes a dissonance anywhere in it an error). In practice it is the passing-note condition on the dissonant note itself, which CP2.VERT.WEAK_DISSONANCE already checks; no figure distinguishes the two readings.
+* **Teaching order.** Jeppesen would put triple time after third species; S&S allows either. Punctus follows Fux and the lectures and offers it after second species, labelled "3:1" in the lessons.
+
+### 8.5 Fixtures
+
+X-FUX-FIG46A (bars 1–2 of Fig.46, counterpoint above a held G: B3 A3 G3 | D4 C4 B3) and X-FUX-FIG46B (bars 3–4, counterpoint below a held C: E3 D3 C3 | F3 G3 A3), read from the Mann page image (p.49), each under strict, fux-literal and (for B) renaissance-vocal. The figure is a fragment, not an exercise, so it is not shown as a model solution. O3T-01 to O3T-03 are original full exercises on CF1 (above, below, with the opening rest and a dotted whole note before the final); F3T-01 to F3T-05 are original fragments for each rule above.
+

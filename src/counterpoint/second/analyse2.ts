@@ -1,5 +1,6 @@
 /**
- * Second-species (2:1) analysis (rulebook-second-species.md). A line-by-line port of
+ * Second-species (2:1) analysis (rulebook-second-species.md), and its ternary 3:1 variant
+ * (rulebook §8: three half notes against a dotted whole, `beats` = 3). A line-by-line port of
  * tools/ss_reference.py's `analyse2`, which is the executable twin of the rulebook; the two must
  * report the same findings on every input (second.test.ts runs the fixtures and a random
  * differential comparison). Bars are 0-based inside and 1-based in findings.
@@ -31,8 +32,8 @@ import { DEFAULT_PARAMS2, type Params2, type Sev } from "./params";
 /** One position of the counterpoint: a half note, a whole note or the opening rest. */
 export interface Ev2 {
   bar: number;
-  /** 0 = downbeat (or a whole note), 1 = weak beat. */
-  beat: 0 | 1;
+  /** 0 = downbeat (or a whole note), 1 = weak beat, 2 = the third half note in 3:1. */
+  beat: 0 | 1 | 2;
   /** Null: a rest, or a note not yet entered. */
   pitch: Pitch | null;
   rest: boolean;
@@ -70,7 +71,7 @@ export const parseBars = (s: string): string[][] =>
 
 const EMPTY = new Set(["_", "?"]);
 
-export function eventsFrom(bars: readonly BarTokens[]): Ev2[] {
+export function eventsFrom(bars: readonly BarTokens[], beats: 2 | 3 = 2): Ev2[] {
   const evs: Ev2[] = [];
   bars.forEach((toks, i) => {
     if (toks.length === 1) {
@@ -83,11 +84,11 @@ export function eventsFrom(bars: readonly BarTokens[]): Ev2[] {
         whole: true,
       });
     } else {
-      toks.slice(0, 2).forEach((t, beat) => {
+      toks.slice(0, beats).forEach((t, beat) => {
         const rest = t === "r";
         evs.push({
           bar: i,
-          beat: beat as 0 | 1,
+          beat: beat as 0 | 1 | 2,
           pitch: rest || EMPTY.has(t) ? null : parsePitch(t),
           rest,
           whole: false,
@@ -123,11 +124,14 @@ export function analyse2(
   cfPosition: "lower" | "upper",
   fragment = false,
   params: Params2 = DEFAULT_PARAMS2,
+  beats: 2 | 3 = 2,
 ): Analysis2 {
   const F: Finding2[] = [];
   const deferred = new Set<string>();
   const n = cf.length;
-  const evs = eventsFrom(bars);
+  const evs = eventsFrom(bars, beats);
+  const ternary = beats === 3;
+  const halves = ternary ? "three half notes" : "two half notes";
 
   const add: Add = (rule, sev, barList, detail = "", events = []) => {
     if (sev === "off") return;
@@ -158,7 +162,7 @@ export function analyse2(
     const last = i === n - 1 && !fragment;
     if (last) {
       if (toks.length !== 1)
-        add("CP2.RHYTHM.LAST_BAR", "error", [i], "the last bar holds one whole note");
+        add("CP2.RHYTHM.LAST_BAR", "error", [i], "the last bar holds one note");
       return;
     }
     if (
@@ -170,9 +174,9 @@ export function analyse2(
     if (toks.length === 1) {
       const kind = i === n - 2 ? "penultimate" : i === n - 3 ? "antepenultimate" : null;
       if (fragment || kind === null || !params.whole_note_bars.includes(kind))
-        add("CP2.RHYTHM.WHOLE_NOTE", "error", [i], "two half notes expected");
-    } else if (toks.length !== 2)
-      add("CP2.RHYTHM.WHOLE_NOTE", "error", [i], "two half notes expected");
+        add("CP2.RHYTHM.WHOLE_NOTE", "error", [i], `${halves} expected`);
+    } else if (toks.length !== beats)
+      add("CP2.RHYTHM.WHOLE_NOTE", "error", [i], `${halves} expected`);
   });
 
   const sounding = evs.filter((e) => !e.rest);
@@ -185,7 +189,15 @@ export function analyse2(
     const diss = classify(iv) === "dissonant";
     if (diss && e.beat === 0)
       add("CP2.VERT.DOWNBEAT_DISSONANCE", "error", [e.bar], ivName(iv), [e]);
-    if (diss && e.beat === 1) {
+    if (diss && e.beat >= 1 && ternary && !params.ternary_dissonant_beats.includes(e.beat + 1))
+      add(
+        "CP2.TERNARY.DISSONANT_BEAT",
+        "error",
+        [e.bar],
+        `${ivName(iv)} on the ${e.beat === 1 ? "middle" : "last"} note of the bar`,
+        [e],
+      );
+    else if (diss && e.beat >= 1) {
       const prev = k > 0 ? sounding[k - 1] : undefined;
       const nxt = sounding[k + 1];
       if (!prev || prev.pitch === null || !nxt || nxt.pitch === null) {
@@ -226,7 +238,7 @@ export function analyse2(
   sounding.forEach((e, k) => {
     const iv = ivOf(e);
     // an opening unison after the rest is a beginning, not a weak-beat unison
-    if (!iv || iv.size !== 1 || e.beat !== 1 || k === 0) return;
+    if (!iv || iv.size !== 1 || e.beat === 0 || k === 0) return;
     const p = e.pitch as Pitch;
     const prev = sounding[k - 1];
     const nxt = sounding[k + 1];
@@ -347,8 +359,12 @@ export function analyse2(
 
   // ---- downbeat to downbeat (Fux pp.42-44; Jeppesen p.117; S&S pp.41-42) ----
   const down = new Map<number, Ev2>();
-  const weak = new Map<number, Ev2>();
-  for (const e of sounding) (e.beat === 0 ? down : weak).set(e.bar, e);
+  const weak = new Map<number, Ev2>(); // the last weak-beat note of each bar
+  const inner = new Map<number, Ev2[]>(); // every note of each bar, in order
+  for (const e of sounding) {
+    (e.beat === 0 ? down : weak).set(e.bar, e);
+    inner.set(e.bar, [...(inner.get(e.bar) ?? []), e]);
+  }
   for (let i = 0; i + 1 < n; i++) {
     const e = down.get(i);
     const f = down.get(i + 1);
@@ -362,7 +378,8 @@ export function analyse2(
     const mo = motion(lo1, up1, lo2, up2);
     if (mo !== "similar" && mo !== "parallel") continue;
     const w = weak.get(i);
-    if (w && w.pitch === null) {
+    const barNotes = inner.get(i) ?? [];
+    if (w && barNotes.some((x) => x.pitch === null)) {
       deferred.add("CP2.PERFECT.ACCENTED");
       continue;
     }
@@ -371,7 +388,14 @@ export function analyse2(
     const [wl, wu] = lowUp(w);
     const wm = motion(wl, wu, lo2, up2);
     if (wm === "similar" || wm === "parallel") continue;
-    const leap = melodic(e.pitch, w.pitch as Pitch).size;
+    // a skip of a fourth or more inside the bar saves them (Fux pp.43-44); in 3:1 either of the
+    // bar's two moves counts [I, rulebook §8]
+    let leap = 0;
+    for (let x = 0; x + 1 < barNotes.length; x++)
+      leap = Math.max(
+        leap,
+        melodic((barNotes[x] as Ev2).pitch as Pitch, (barNotes[x + 1] as Ev2).pitch as Pitch).size,
+      );
     if (params.accented_save_leap && leap >= params.accented_save_leap) continue;
     if (perfectClass(a) === pcB)
       add(
@@ -470,7 +494,7 @@ export function analyse2(
   if (params.leap_across_bar !== "off") {
     for (let k = 0; k + 2 < sounding.length; k++) {
       const [e, f, g] = [sounding[k], sounding[k + 1], sounding[k + 2]] as [Ev2, Ev2, Ev2];
-      if (e.beat !== 1 || f.bar !== e.bar + 1 || !e.pitch || !f.pitch || !g.pitch) continue;
+      if (e.beat !== beats - 1 || f.bar !== e.bar + 1 || !e.pitch || !f.pitch || !g.pitch) continue;
       const a = melodic(e.pitch, f.pitch);
       const b = melodic(f.pitch, g.pitch);
       if (a.size >= 3 && b.direction === a.direction)
@@ -550,7 +574,8 @@ export function analyse2(
   const pd = down.get(n - 2);
   const pw = weak.get(n - 2);
   const cfPen = cf[n - 2];
-  if (pd && pw && pd.pitch && cfPen) {
+  // no source gives a ternary cadence formula, so it is not applied in 3:1 [I, rulebook §8]
+  if (!ternary && pd && pw && pd.pitch && cfPen) {
     const iv = ivOf(pd) as Interval;
     if (perfectClass(iv) !== "5" && fifthAvailable(cfPen, cfPosition))
       add(
@@ -565,8 +590,9 @@ export function analyse2(
   if (lastPen && lastPen.pitch && midi(lastPen.pitch) % 12 === ltPc) {
     const k = sounding.indexOf(lastPen);
     const before = k > 0 ? (sounding[k - 1] as Ev2) : null;
-    // the skip inside the penultimate bar (fifth, then third or sixth) is Fux's own formula
-    if (before && before.pitch && before.bar !== lastPen.bar) {
+    // the skip inside the penultimate bar (fifth, then third or sixth) is Fux's own formula; 3:1
+    // has no such formula, so every skip up into the leading tone is judged [I, rulebook §8]
+    if (before && before.pitch && (ternary || before.bar !== lastPen.bar)) {
       const l = melodic(before.pitch, lastPen.pitch);
       if (l.size >= 3 && l.direction > 0)
         add("MEL.LEADING_TONE.SKIP_UP", params.lt_skip_up, [before.bar, n - 2], "", [

@@ -12,6 +12,7 @@ import { interval, melodic, type Interval } from "../music/intervals";
 import { parsePitch, type Pitch } from "../music/pitch";
 import { rat, ZERO } from "../music/rational";
 import type { Example, ExampleVoice } from "./content";
+import { TERNARY_METRE, THIRD } from "../model/ternary";
 
 const STAMP = "1970-01-01T00:00:00.000Z";
 const VALUE5: Record<string, number> = { "1": 8, "2.": 6, "2": 4, "4": 2, "8": 1 };
@@ -73,8 +74,9 @@ function voiceFrom(
       return;
     }
     const per = bar.length;
-    if (per !== 1 && per !== 2 && per !== 4)
-      throw new RangeError(`bar ${b + 1} holds ${per} notes, not one, two or four`);
+    // three is 3:1, counted in thirds of the bar (model/ternary.ts)
+    if (per !== 1 && per !== 2 && per !== 3 && per !== 4)
+      throw new RangeError(`bar ${b + 1} holds ${per} notes, not one, two, three or four`);
     bar.forEach((tok, k) => {
       const base = {
         id: `v${i}-${events.length}`,
@@ -130,14 +132,22 @@ export function exampleScore(
   const bars = barsOf(voices[0]?.notes ?? "", oneBar(0)).length;
   if (voices.some((v, i) => barsOf(v.notes, oneBar(i)).length !== bars))
     throw new RangeError(`${id}: voices differ in length`);
+  const ternary = voices.some((v, i) => barsOf(v.notes, oneBar(i)).some((b) => b.length === 3));
   return {
     schemaVersion: SCHEMA_VERSION,
     id: `learn-${id}`,
     title,
     voices: vs,
     frame: { kind: "mode", final: "C", transposition: 0 },
-    metre: { beats: 2, beatUnit: rat(1, 2) },
-    tempi: [{ onset: ZERO, beatsPerMinute: 120, beatUnit: rat(1, 2) }],
+    ...(ternary
+      ? {
+          metre: TERNARY_METRE,
+          tempi: [{ onset: ZERO, beatsPerMinute: 120, beatUnit: THIRD }],
+        }
+      : {
+          metre: { beats: 2, beatUnit: rat(1, 2) },
+          tempi: [{ onset: ZERO, beatsPerMinute: 120, beatUnit: rat(1, 2) }],
+        }),
     profile: { id: "strict-fux-2v", version: "1.0.0" },
     createdAt: STAMP,
     modifiedAt: STAMP,

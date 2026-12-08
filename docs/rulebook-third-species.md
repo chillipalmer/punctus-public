@@ -199,7 +199,7 @@ As in second species.
 * **Two dissonances in succession** (S&S p.57 [S]; Cherubini p.16 [S]): a diminished fifth and a perfect fourth filling a fourth by step. Both sources allow it; the passing-note rule above accepts each note as passing as long as the run is stepwise in one direction. Not separately judged.
 * **Climax placement** (S&S pp.65–66 [S]; Jeppesen p.122 [S]): the climax should fall on a strong quarter, and toward the end rather than at the very end. These are matters of quality, not correctness: they belong to the solution ranking.
 * **Cherubini's tritone outlines at the extremes of a run** (p.16 [S]): MEL.OUTLINE.TRITONE already covers the stepwise case.
-* **Triple time, 3:1 and 6:1** (Jeppesen pp.118–119, 128–129; S&S p.73): a later stage.
+* **Triple time, 3:1 and 6:1** (Jeppesen pp.118–119, 128–129; S&S p.73): 3:1 is now a variant of second species (`rulebook-second-species.md` §8); 6:1 is a later stage.
 
 ## 5. Profile parameters
 

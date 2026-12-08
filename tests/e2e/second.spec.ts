@@ -76,3 +76,16 @@ test("other 2:1 solutions are listed bar by bar", async ({ page }) => {
   await expect(page.getByTestId("showing-solution")).toContainText("Showing solution 1");
   await expect(page.getByTestId("score-text")).toContainText("Counterpoint: rest,");
 });
+
+test("3:1: three half notes a bar in 3/2, and a dissonant neighbour is reported", async ({
+  page,
+}) => {
+  await page.getByTestId("ratio").locator('input[value="3:1"]').check();
+  await ready(page);
+  await expect(page.getByTestId("exercise-heading")).toContainText("Three notes against one");
+  await expect(page.getByTestId("status")).toContainText("Bar 1 of 10, second beat");
+  // after the opening rest, bar 1 A4 B4; bar 2 over F4: A4 G4 A4, G4 a dissonant neighbour
+  await enter(page, "A4 B4 A4 G4 A4");
+  await expect(page.locator(".feedback")).toContainText("steps away and comes back");
+  await expect(page.locator(".score-canvas svg .vf-timesignature")).toHaveCount(2);
+});

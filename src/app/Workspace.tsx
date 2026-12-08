@@ -55,6 +55,7 @@ import { Cancelled } from "../solver/client";
 import { shownPitch } from "../feedback/explanations";
 import type { Position } from "../library/exercises";
 import { SettingsPanel } from "./SettingsPanel";
+import { isTernary } from "../model/ternary";
 
 const FIRST = LIBRARY[0] as Starter;
 
@@ -107,7 +108,8 @@ export function commandForKey(
 const now = () => new Date().toISOString();
 
 /** Room per bar: two half notes need room for an accidental each, four quarters more. */
-function barWidthFor(species: unknown, space: number): number {
+function barWidthFor(species: unknown, space: number, ternary = false): number {
+  if (species === 2 && ternary) return space * 16; // 3:1: three half notes
   if (species === 2 || species === 4) return space * 12;
   if (species === 3) return space * 20;
   if (species === 5) return space * 28;
@@ -676,14 +678,17 @@ export function Workspace({
     const space = 10;
     return layoutScore(state.score, {
       space,
-      barWidth: barWidthFor(layoutSpecies, space),
+      barWidth: barWidthFor(layoutSpecies, space, isTernary(state.score)),
       footer: rowCount ? space * (MARKER_ROW * rowCount + 0.6) : 0,
     });
   }, [state.score, rowCount, layoutSpecies]);
   const referenceLayout = useMemo(
     () =>
       reference
-        ? layoutScore(reference, { space: 10, barWidth: barWidthFor(layoutSpecies, 10) })
+        ? layoutScore(reference, {
+            space: 10,
+            barWidth: barWidthFor(layoutSpecies, 10, isTernary(reference)),
+          })
         : null,
     [reference, layoutSpecies],
   );
@@ -691,7 +696,10 @@ export function Workspace({
   const previousLayout = useMemo(
     () =>
       previousStep
-        ? layoutScore(previousStep, { space: 10, barWidth: barWidthFor(layoutSpecies, 10) })
+        ? layoutScore(previousStep, {
+            space: 10,
+            barWidth: barWidthFor(layoutSpecies, 10, isTernary(previousStep)),
+          })
         : null,
     [previousStep, layoutSpecies],
   );
@@ -790,7 +798,9 @@ export function Workspace({
         : third
           ? "Four notes against one"
           : second
-            ? "Two notes against one"
+            ? isTernary(state.score)
+              ? "Three notes against one (3:1)"
+              : "Two notes against one"
             : "Note against note";
     return { eyebrow: `Species counterpoint · ${n}`, title: `${name} species`, sub };
   })();
@@ -861,6 +871,7 @@ export function Workspace({
                   : state.score.context?.species === 2
                     ? 2
                     : 1,
+          ternary: isTernary(state.score),
         }}
         classExercises={cls?.exercises ?? []}
         ownFinished={ownFinished}

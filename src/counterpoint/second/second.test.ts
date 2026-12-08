@@ -30,6 +30,8 @@ interface Fx2 {
   fragment?: boolean;
   profile?: string;
   params?: Partial<Params2>;
+  /** Ternary 3:1 (rulebook §8) when [3, 1]. */
+  ratio?: [number, number];
   expect?: { rule: string; severity: string; bar: number }[];
   deferred?: string[];
 }
@@ -45,7 +47,7 @@ const line = (s: string) =>
     .map((t) => (t === "_" || t === "?" ? null : parsePitch(t)));
 
 describe("second-species fixtures", () => {
-  it("has the 58 fixtures of the contract", () => expect(FIXTURES.length).toBe(58));
+  it("has the 73 fixtures of the contract", () => expect(FIXTURES.length).toBe(73));
 
   it.each(FIXTURES.map((f) => [f.id, f] as const))("%s", (_id, fx) => {
     const { findings, deferred } = analyse2(
@@ -55,6 +57,7 @@ describe("second-species fixtures", () => {
       fx.cfPosition,
       fx.fragment ?? false,
       params2(fx.profile ?? "strict-fux-2v", fx.params ?? {}),
+      fx.ratio?.[0] === 3 ? 3 : 2,
     );
     const key = (r: string, s: string, b: number) => `${r}|${s}|${b}`;
     const got = [...new Set(findings.map((f) => key(f.rule, f.severity, f.bars[0])))].sort();
@@ -74,6 +77,7 @@ function oracle2(
     fragment: boolean;
     profile: string;
     params: Record<string, unknown>;
+    beats?: 2 | 3;
   }[],
 ): { keys: string[]; deferred: string[] }[] {
   const script = [
@@ -84,7 +88,7 @@ function oracle2(
     "out = []",
     "for c in json.load(sys.stdin):",
     "    prm = ss.profile_params(c['profile'], {k: (tuple(v) if isinstance(v, list) else v) for k, v in c['params'].items()})",
-    "    f, d = ss.analyse2(c['final'], ss.parse_line(c['cf']), ss.parse_bars(c['cpt']), c['cfPosition'], c['fragment'], prm)",
+    "    f, d = ss.analyse2(c['final'], ss.parse_line(c['cf']), ss.parse_bars(c['cpt']), c['cfPosition'], c['fragment'], prm, c.get('beats', 2))",
     "    out.append({'keys': sorted(f'{x.rule}|{x.severity}|{x.bars[0]}|{x.bars[-1]}' for x in f), 'deferred': sorted(d)})",
     "print(json.dumps(out))",
   ].join("\n");
@@ -144,7 +148,7 @@ describe("second species on the score model", () => {
 });
 
 describe("second species against the reference checker", () => {
-  it("reports the same findings and deferred rules on 600 random inputs", () => {
+  it("reports the same findings and deferred rules on 900 random inputs (2:1 and 3:1)", () => {
     const r = rng(2026);
     const FINALS = ["D", "E", "F", "G", "A", "C"] as const;
     const walk = (start: Pitch, n: number, accidentals: boolean): Pitch[] => {
@@ -159,26 +163,33 @@ describe("second species against the reference checker", () => {
       return out;
     };
     const cases = [];
-    for (let c = 0; c < 600; c++) {
+    for (let c = 0; c < 900; c++) {
+      const beats: 2 | 3 = c < 600 ? 2 : 3;
       const final = r.pick(FINALS);
       const n = r.int(4, 12);
       const cf = walk(pitch(final, 0, 4), n, false);
       const cfPosition = r.pick(["lower", "upper"] as const);
       const fragment = r.chance(0.2);
-      const line = walk(pitch(r.pick(STEPS), 0, cfPosition === "lower" ? 4 : 3), 2 * n, true);
+      const line = walk(pitch(r.pick(STEPS), 0, cfPosition === "lower" ? 4 : 3), beats * n, true);
       const bars: string[] = [];
       for (let i = 0; i < n; i++) {
         const tok = (k: number) => (r.chance(0.04) ? "_" : pitchName(line[k] as Pitch));
-        if ((i === n - 1 && !fragment && r.chance(0.95)) || r.chance(0.07)) bars.push(tok(2 * i));
+        if ((i === n - 1 && !fragment && r.chance(0.95)) || r.chance(0.07))
+          bars.push(tok(beats * i));
         else {
-          const first = i === 0 && r.chance(0.4) ? "r" : r.chance(0.01) ? "r" : tok(2 * i);
-          bars.push(`${first} ${tok(2 * i + 1)}`);
+          const first = i === 0 && r.chance(0.4) ? "r" : r.chance(0.01) ? "r" : tok(beats * i);
+          const rest = Array.from(
+            { length: beats - (beats === 3 && r.chance(0.03) ? 2 : 1) },
+            (_, k) => tok(beats * i + k + 1),
+          );
+          bars.push([first, ...rest].join(" "));
         }
       }
       const profile = r.pick(["strict-fux-2v", "fux-literal", "renaissance-vocal"]);
       const params: Record<string, unknown> = r.chance(0.2)
         ? { afterbeat_perfects: "warning", consecutive_perfect_contrary: "warning" }
         : {};
+      if (beats === 3 && r.chance(0.3)) params.ternary_dissonant_beats = [2, 3];
       cases.push({
         final,
         cf: cf.map(pitchName).join(" "),
@@ -187,6 +198,7 @@ describe("second species against the reference checker", () => {
         fragment,
         profile,
         params,
+        beats,
       });
     }
     const theirs = oracle2(cases);
@@ -200,6 +212,7 @@ describe("second species against the reference checker", () => {
       "CP2.MEL.REPEAT",
       "CP2.RHYTHM.REST",
       "CP2.CAD.PENULT_FIFTH",
+      "CP2.TERNARY.DISSONANT_BEAT",
       "CP1.PERFECT.SIMILAR",
       "MEL.LEAP.RECOVERY",
     ])
@@ -212,6 +225,7 @@ describe("second species against the reference checker", () => {
         c.cfPosition,
         c.fragment,
         params2(c.profile, c.params as Partial<Params2>),
+        c.beats,
       );
       const mine = findings.map((x) => `${x.rule}|${x.severity}|${x.bars[0]}|${x.bars[1]}`).sort();
       const label = `${c.final} | ${c.cf} | ${c.cpt} | ${c.cfPosition} ${c.profile}`;
@@ -262,7 +276,10 @@ describe("second-species feedback", () => {
 // student's work on the same exercise would be. Both checkers must agree on each; and a figure
 // only partly entered must raise no error that the whole figure does not.
 describe("second species near Fux's own figures", () => {
-  const figures = FIXTURES.filter((f) => f.id.startsWith("X-FUX")) as unknown as FuxFixture[];
+  // 2:1 figures only: Fig.46's 3:1 fragments are covered by the random 3:1 cases above
+  const figures = FIXTURES.filter(
+    (f) => f.id.startsWith("X-FUX") && !("ratio" in f),
+  ) as unknown as FuxFixture[];
   const cases = nearFux(figures, 2002, 30);
   const mine = (c: (typeof cases)[number]) =>
     analyse2(

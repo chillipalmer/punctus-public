@@ -7,6 +7,7 @@
 import { dia, parsePitch, pitch, STEPS, type Pitch, type Step } from "../music/pitch";
 import type { Clef, MusicEvent, Score, VoiceId } from "../model/types";
 import type { Rational } from "../music/rational";
+import { isTernary } from "../model/ternary";
 
 /** The written pitch on each clef's top line. treble-8vb is written as treble, sounding an octave lower. */
 const TOP_LINE: Readonly<Record<Clef, Pitch>> = {
@@ -70,7 +71,7 @@ function reach(v: Score["voices"][number]): { up: number; down: number } {
 
 const num = (r: Rational) => r.n / r.d;
 
-/** Bars are whole notes (2/2 time): as many as the longest voice fills. */
+/** Bars last 1 (a whole note in 2/2, a dotted whole in 3:1): as many as the longest voice fills. */
 export function barCount(score: Score): number {
   let end = 0;
   for (const v of score.voices)
@@ -82,7 +83,8 @@ export function layoutScore(score: Score, opts: LayoutOptions = {}): Layout {
   const space = opts.space ?? 10;
   const barWidth = opts.barWidth ?? space * 8;
   const left = space;
-  const header = space * 7;
+  // a 3:1 score also shows its 3/2 time signature (model/ternary.ts)
+  const header = isTernary(score) ? space * 9 : space * 7;
   const bars = barCount(score);
   const staffHeight = space * 4;
   const margin = space * 2;

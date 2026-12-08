@@ -72,6 +72,11 @@ export function judgeDuo(
     cf: cantus === "lower" ? lower.trim() : upper.trim(),
     cpt: cantus === "lower" ? upper.trim() : lower.trim(),
     fragment,
+    // a counterpoint with three notes in a bar is 3:1 (rulebook-second-species.md §8)
+    ratio: (species === 2 &&
+    (cantus === "lower" ? upper : lower).split("|").some((b) => b.trim().split(/\s+/).length === 3)
+      ? [3, 1]
+      : [2, 1]) as [number, number],
   };
   const fourth = species === 4 ? fourthFixtureToScore(f) : null;
   if (species === 4 && !fourth) throw new Error("a fourth-species example ties from nothing");
