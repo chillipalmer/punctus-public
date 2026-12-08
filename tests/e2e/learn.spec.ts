@@ -232,3 +232,25 @@ test("linking lessons show a frame through the species, and the frame drill expl
   await expect(page.getByTestId("ex-9.2-reduced")).toContainText("✓ Good");
   await expect(page.getByRole("button", { name: /Go to the exercises/ })).toBeVisible();
 });
+
+test("a lesson's margins carry its terms and references", async ({ page }) => {
+  await page.setViewportSize({ width: 1400, height: 900 });
+  await page.goto("/#learn/5.1");
+  const first = page.locator(".lesson .prose").first();
+  await expect(first.getByTestId("gloss")).toHaveText(/second species.*downbeat.*weak beat/);
+  const ref = first.getByTestId("margin-ref").first();
+  await expect(ref).toHaveText("(Fux/Mann p.41)", { useInnerText: false });
+  // the reference sits in the right margin, beside the text, not in it
+  const [p, r] = await Promise.all([first.boundingBox(), ref.boundingBox()]);
+  expect(r!.x).toBeGreaterThan(p!.x + p!.width);
+  // the gloss in the left margin
+  const g = await first.getByTestId("gloss").boundingBox();
+  expect(g!.x + g!.width).toBeLessThan(p!.x);
+
+  // on a phone the reference stays in its parentheses and the gloss is left out
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(first.getByTestId("gloss")).toBeHidden();
+  const [p2, r2] = await Promise.all([first.boundingBox(), ref.boundingBox()]);
+  expect(r2!.x + r2!.width).toBeLessThanOrEqual(p2!.x + p2!.width + 1);
+  await expect(first).toContainText("the cantus (Fux/Mann p.41).");
+});

@@ -24,6 +24,7 @@ import { counterpointLine, lineBars, withLine } from "../counterpoint/solver";
 import { placeText } from "../feedback/hints";
 import type { CorrectionResult } from "../solver/protocol";
 import { Fixes, HintCard, ModelSolution, Solutions } from "./HelpPanel";
+import { HintPopover } from "./HintPopover";
 import { modelScore, modelsFor } from "../library/models";
 import { useDeadEnd, useFixes, useSolutions } from "./useHelp";
 import type { Boot } from "./boot";
@@ -258,6 +259,8 @@ export function Workspace({
   // help from the solver (M6): hints, repairs, the dead-end check and other solutions
   const [hint, setHint] = useState<{ findingId: string | null; level: number } | null>(null);
   const [fixTarget, setFixTarget] = useState<string | null>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const hintButton = useRef<HTMLButtonElement>(null);
   const [solutionsFor, setSolutionsFor] = useState<Score | null>(null);
   const [viewing, setViewing] = useState<number | null>(null);
   // Fux's own counterpoint for this exercise, when he wrote one (library/models.ts)
@@ -652,11 +655,18 @@ export function Workspace({
             a.bars[0] - b.bars[0],
         )[0];
     setHint({ findingId: best?.id ?? null, level: 1 });
+    // mark the bars the hint is about, as a click on its marker would
+    if (best && numbers.has(best.id)) setFocused(best.id);
     touch({ hints: work.current.hints + 1 });
   };
   const hintFinding = hint?.findingId
     ? (analysis.findings.find((f) => f.id === hint.findingId) ?? null)
     : null;
+  /** Closes the hint from inside it, giving focus back to the Hint button. */
+  const closeHint = () => {
+    setHint(null);
+    hintButton.current?.focus();
+  };
 
   const applyFix = (c: CorrectionResult) => {
     const voice = state.score.voices.find((v) => v.role === "counterpoint");
@@ -826,6 +836,26 @@ export function Workspace({
     </button>
   );
 
+  // a hint about a place in the score opens beside those bars; otherwise it stays in the inspector
+  const hintBeside = hintFinding !== null && !readOnly;
+  const hintCard = hint && (
+    <HintCard
+      score={state.score}
+      finding={hintFinding}
+      gone={hint.findingId !== null && hintFinding === null}
+      level={hint.level}
+      fixes={fixTarget === hint.findingId ? fixes : "idle"}
+      onMore={() => {
+        const level = hint.level + 1;
+        setHint({ ...hint, level });
+        touch({ hints: work.current.hints + 1 });
+        if (level >= 5) setFixTarget(hint.findingId);
+      }}
+      onApply={applyFix}
+      onClose={closeHint}
+      maxLevel={isCantus ? 4 : 5}
+    />
+  );
   return (
     <main className="workspace" aria-busy={loading > 0 ? true : undefined}>
       <header className="workspace-head">
@@ -1099,6 +1129,7 @@ export function Workspace({
           )}
 
           <div
+            ref={scrollerRef}
             className="score-scroller"
             tabIndex={0}
             role="application"
@@ -1127,6 +1158,16 @@ export function Workspace({
               shapeBars={shapeShown?.score === shapeScore ? shapeShown.bars : []}
             />
           </div>
+          {hint && hintBeside && hintFinding && (
+            <HintPopover
+              scroller={scrollerRef}
+              layout={layout}
+              bars={hintFinding.bars}
+              onClose={closeHint}
+            >
+              {hintCard}
+            </HintPopover>
+          )}
           {shownModel && viewingRef !== null && (
             <p className="legend" data-testid="showing-reference">
               Showing {viewingRef === "reduction" ? "the frame Punctus reads" : reference?.title},
@@ -1201,6 +1242,7 @@ export function Workspace({
               )}{" "}
               <button
                 type="button"
+                ref={hintButton}
                 className="hint-button"
                 aria-expanded={hint !== null}
                 onClick={askHint}
@@ -1214,24 +1256,7 @@ export function Workspace({
 
         <aside className="inspector" aria-label="Inspector">
           {!readOnly && <SelectionCard score={state.score} selection={state.selection} />}
-          {hint && (
-            <HintCard
-              score={state.score}
-              finding={hintFinding}
-              gone={hint.findingId !== null && hintFinding === null}
-              level={hint.level}
-              fixes={fixTarget === hint.findingId ? fixes : "idle"}
-              onMore={() => {
-                const level = hint.level + 1;
-                setHint({ ...hint, level });
-                touch({ hints: work.current.hints + 1 });
-                if (level >= 5) setFixTarget(hint.findingId);
-              }}
-              onApply={applyFix}
-              onClose={() => setHint(null)}
-              maxLevel={isCantus ? 4 : 5}
-            />
-          )}
+          {hint && !hintBeside && hintCard}
 
           <FeedbackPanel
             mode={mode}

@@ -102,6 +102,15 @@ From the top:
   - **The inspector**: the selected bar (bar, both notes, the interval and its class, read
     from the score; the rules' verdict stays in Feedback), the hint card, Feedback, Musical
     shape, other solutions and Fux's own. On wide screens it stays in view as the page scrolls.
+- **Hints by the notes**: Hint opens its card just under the score, with a small pointer under
+  the bars the hint is about; those bars are marked on the score as a click on their marker
+  would. The card follows the score as it scrolls sideways, never covers the music, and is the
+  width of the screen on a phone. It is a labelled group ("Hint about bars 1 to 2"); Esc or
+  Close shuts it and gives focus back to the Hint button. A hint with no place to point at
+  ("Nothing to fix so far") and a hint asked while a solution is on show stay in the inspector.
+  The card works in full screen too.
+
+![A hint beside its bars](img/interface-hint-popover.png)
 - **Full screen** hides everything but the score, its toolbar, playback and the footer, and
   asks the browser for full screen; Esc leaves it.
 
@@ -141,6 +150,17 @@ Learn reads like a published treatise: Source Serif 4 for the prose, EB Garamond
   hairlines on score paper, with the caption in italic beside the play button. "In short"
   becomes numbered principles (01, 02, …). Drills sit on the control surface. Sources close
   the page as notes in a smaller size.
+
+- **Margin notes**: on a page 1,220 px or wider, as in a printed treatise, the terms a paragraph
+  defines (its bold words) stand in the left margin in burgundy italic, and its references
+  (Fux/Mann p.41) move to the right margin beside their line, behind a brass hairline. Nothing
+  is written by hand (`src/learn/margin.ts`): only a parenthesis that holds references and
+  nothing else moves, and only when it names its source, since a bare "(p.114)" belongs to the
+  source the sentence names. Narrower, the bold terms alone mark the definitions and the
+  references stay in their parentheses in a quieter type. Screen readers read the text as
+  written; the gloss is hidden from them, since it repeats the bold terms.
+
+![Margin notes in a lesson](img/interface-learn-margins.png)
 
 ![A lesson](img/interface-learn-lesson.png)
 ![The contents](img/interface-learn-contents.png)
