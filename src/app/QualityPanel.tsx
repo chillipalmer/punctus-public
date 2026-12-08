@@ -20,12 +20,17 @@ export function QualityPanel({
   score,
   whose,
   waiting,
+  shown = null,
+  onShow,
 }: {
   /** The finished, error-free score to read; null shows `waiting` instead. */
   score: Score | null;
   /** "your counterpoint", "Fux's Fig.5", "solution 2". */
   whose: string;
   waiting?: string;
+  /** The observation whose bars are shaded on the score, and how to change it. */
+  shown?: string | null;
+  onShow?: (o: Observation | null) => void;
 }) {
   const report = useMemo(() => (score ? assessQuality(score) : null), [score]);
   return (
@@ -59,6 +64,17 @@ export function QualityPanel({
                       {obs.map((o) => (
                         <li key={o.id} data-measure={o.id} data-level={o.level}>
                           {o.text}{" "}
+                          {onShow && o.bars.length > 0 && (
+                            <button
+                              type="button"
+                              className="link-button"
+                              aria-pressed={shown === o.id}
+                              data-testid="show-bars"
+                              onClick={() => onShow(shown === o.id ? null : o)}
+                            >
+                              {shown === o.id ? "Hide on the score" : "Show on the score"}
+                            </button>
+                          )}{" "}
                           <span className="hint">
                             ({LEVEL_WORD[o.level].toLowerCase()}. {MEASURE_RULE[o.id]})
                           </span>

@@ -48,6 +48,8 @@ interface Props {
   playhead?: number | null;
   /** Shows the score without accepting edits (version B in a comparison). */
   readOnly?: boolean;
+  /** Bars (1-based) a musical-shape observation points at, shaded on the counterpoint staff. */
+  shapeBars?: readonly number[];
 }
 
 /** Height of one marker row, in staff spaces. */
@@ -88,6 +90,7 @@ export function ScoreView({
   showMotion = false,
   playhead = null,
   readOnly = false,
+  shapeBars = [],
 }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const overlay = useRef<SVGSVGElement>(null);
@@ -256,6 +259,26 @@ export function ScoreView({
     : [];
   const cantus = score.voices.find((v) => v.role === "cantus");
   const cpt = score.voices.find((v) => v.role === "counterpoint");
+  // musical-shape bars: neutral bands on the counterpoint staff, one per run of adjacent bars
+  const shapeStaff = layout.staves.find((st) => st.voiceId === cpt?.id);
+  const shapeRuns: [number, number][] = [];
+  for (const b of [...new Set(shapeBars)].sort((x, y) => x - y)) {
+    const last = shapeRuns[shapeRuns.length - 1];
+    if (last && b === last[1] + 1) last[1] = b;
+    else shapeRuns.push([b, b]);
+  }
+  const shapeBands = shapeStaff
+    ? shapeRuns.map(([b0, b1]) => {
+        const { x0, x1 } = barSpan(b0, b1);
+        return {
+          key: `${b0}-${b1}`,
+          x: x0 + 2,
+          y: shapeStaff.topLineY - sp * 2,
+          w: x1 - x0 - 4,
+          h: sp * 8,
+        };
+      })
+    : [];
   const midY = layout.splits[0] ?? layout.footerY;
   const figures: { key: string; x: number; y: number; text: string }[] = [];
   if (cantus && cpt && (showIntervals || showMotion)) {
@@ -315,6 +338,18 @@ export function ScoreView({
         {sel && (
           <rect className="selection" x={sel.x} y={sel.y} width={sel.w} height={sel.h} rx={6} />
         )}
+        {shapeBands.map((b) => (
+          <rect
+            key={`shape-${b.key}`}
+            className="shape-band"
+            data-testid="shape-band"
+            x={b.x}
+            y={b.y}
+            width={b.w}
+            height={b.h}
+            rx={6}
+          />
+        ))}
         {focus &&
           bands.map((b) => (
             <rect

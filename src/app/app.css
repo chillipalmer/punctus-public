@@ -1205,3 +1205,23 @@ body {
 .quality-aspects li[data-level="mixed"] .quality-level {
   color: var(--ink);
 }
+.shape-band {
+  fill: var(--accent-soft);
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+.quality .link-button {
+  font: inherit;
+  font-size: 0.85rem;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+.quality .link-button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
