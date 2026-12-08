@@ -114,6 +114,8 @@ export const RULE_LESSON: Readonly<Record<string, string>> = {
   "CP5.PERFECT.AFTERBEAT": "8.3",
   "CP5.OPEN.INTERVAL": "8.3",
   "CP5.CAD.SUSPENSION": "8.3",
+  "LINK.REDUCE.FRAME_NOTE": "9.1",
+  "LINK.ELABORATE.FRAME_KEPT": "9.2",
 };
 
 /** Rules no lesson teaches yet. Each needs a lesson before it can be recommended. */

@@ -1,6 +1,6 @@
 # Exercises that link the species
 
-Status: draft 1 (2026-12-08). Implemented in `src/counterpoint/link.ts` (the frame reading and the checks), `src/counterpoint/linkSolve.ts` (the solver for elaborate exercises), `src/library/linking.ts` (the exercises) and `src/app/LinkPanel.tsx`. Shared contract: `fixtures/linking.json` (the frame of all 35 of Fux's florid two-voice figures, 9 reduce cases, 5 elaborate cases, and which of his 10 first-species figures can be elaborated into each species), run by `src/counterpoint/link.test.ts`. Check version: `LINK_VERSION` 1.0.0.
+Status: draft 2 (2026-12-08). Implemented in `src/counterpoint/link.ts` (the frame reading and the checks), `src/counterpoint/linkSolve.ts` (the solver for elaborate exercises), `src/library/linking.ts` (the exercises), `src/app/elaborate.ts` and `src/app/LinkPanel.tsx`; the Learn unit is `src/learn/unit9.ts` with its drill in `src/learn/frameDrill.ts`. Shared contract: `fixtures/linking.json` (the frame of all 35 of Fux's florid two-voice figures, 9 reduce cases, 5 elaborate cases, and which of his 10 first-species figures can be elaborated into each species), run by `src/counterpoint/link.test.ts`. Check version: `LINK_VERSION` 1.0.0.
 Citation and claim-type tags (S, S-ed, S-ex, E, I, P, U): see `source-review.md` §1.
 
 Two kinds of exercise join the species to each other, as the project owner's standing direction asks (roadmap item 3):
@@ -59,7 +59,15 @@ In second and third species the frame notes are entered and locked on the downbe
 
 ## 4. Reduce to the frame
 
-**The exercise.** A first-species exercise on the figure's cantus (one whole note per bar), with the figure shown above it at the same bar width. The figures are all of Fux's florid two-voice figures in the library: Figs.33–45 (second species), 55–60 (third), 73–78 (fourth) and 82–88 (fifth).
+**The exercise.** A first-species exercise on the passage's cantus (one whole note per bar), with the passage shown above it at the same bar width. The passage comes from one of three places, which the student chooses:
+
+1. one of Fux's florid two-voice figures in the library: Figs.33–45 (second species), 55–60 (third), 73–78 (fourth) and 82–88 (fifth);
+2. a florid line Punctus's solver writes on any library cantus, side and species (the best-ranked of its "Other solutions", from a short search);
+3. the student's own finished counterpoint in that species on that cantus and side.
+
+The passage is stored in the fixture notation of its species (`passageText` in link.ts writes a score back in that notation; a test checks it reproduces all 45 of Fux's figures exactly), so all three are checked the same way.
+
+**Historical passages other than Fux's [I].** Cherubini's two-part examples of the later orders are written on his tonal subject Ex.29 (`cantus-sources.md` §3A), which the strict library keeps out, so they are not offered yet; they belong with the tonal profile. Mozart's Attwood studies wait for three and four voices (§3D).
 
 **LINK.REDUCE.FRAME_NOTE** (error). Each note of the student's frame must be accepted for its bar (§2). The message says which kind of mistake it is, and for the first three what the frame is:
 
@@ -77,14 +85,19 @@ In second and third species the frame notes are entered and locked on the downbe
 
 ## 5. In the app
 
-* Practice → **Elaborate a frame**: cantus, target species (second to fifth), side, and where the frame comes from. **Reduce to the frame**: one of Fux's figures, grouped by species.
+* Practice → **Elaborate a frame**: cantus, target species (second to fifth), side, and where the frame comes from. **Reduce to the frame**: where the passage comes from (Fux's figures, a line Punctus writes, or the student's own finished work), then one of Fux's figures grouped by species, or the cantus, species and side.
+* **Step by step through the species.** One frame taken through second, third, fourth and fifth species in turn. It starts either from a finished first-species exercise on a library cantus (whose line becomes the frame) or from any elaborate exercise. A bar of steps shows which are finished on this same frame (a step counts only if its frame is identical), opens any step, and offers "Next step" once the current one is finished without errors. From the third step on, the student's own finished previous step is shown under the frame. Each step is an ordinary elaborate exercise (`chainStepId` in library/linking.ts names it), checked by the solver before it opens, so the chain needs no new record type.
 * The frame or passage is drawn above the exercise, read-only; a button puts it in the main score so it can be played.
 * Feedback, hints (with their own wording for both checks), repairs, the dead-end check and progress work as in the other exercises, since the checks are part of the analysis. A reduce exercise shows "The frame Punctus reads" instead of "Other solutions".
 * The exercise is stored as an ordinary score: the frame or passage is a lesson constraint on its context (`link.frame` with the frame's notes, or `link.passage` with the figure in its species' fixture notation), so saved work, backups and history need no new record type.
 
-## 6. Not done yet
+## 6. Learn: Unit 9
 
-* A Learn lesson on the frame (Unit 9), drafted for the project owner's review like the others.
-* Reduce exercises from passages other than Fux's: Punctus's own florid answers, or later historical figures (Cherubini's are in major and minor keys; Mozart's Attwood studies wait for three and four voices, `cantus-sources.md` §3D).
-* A step-by-step chain through the species on one frame (second, then third, then fourth, then fifth), with the student's own previous step shown beside the frame.
+* **9.1 The frame under the line** and **9.2 Elaborating and reducing** (`src/learn/unit9.ts`), drafts for the maintainer's review like the other lessons. One original frame above CF1 is shown elaborated into every species; every example is judged by its species' checker and, where it says so, by the linking checks, so a test proves each raises exactly the findings listed.
+* **Find the frame** drills: a bar of one of Fux's florid figures with the bar before it; the learner picks the note that carries the frame. The answer is the same reading as §2 (every accepted note counts), and each wrong option is explained as a dissonance, a note held over, or a consonance on a weaker beat. 9.1 asks about second and third species, 9.2 about fourth and fifth (305 bars in all).
+* Lesson suggestions: LINK.REDUCE.FRAME_NOTE points to 9.1, LINK.ELABORATE.FRAME_KEPT to 9.2.
+
+## 7. Not done yet
+
+* Historical passages other than Fux's for reduce (§4).
 * Open questions Q61–Q65 were answered on 2026-12-08: the maintainer kept every default.

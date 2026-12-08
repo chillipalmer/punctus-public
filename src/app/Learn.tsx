@@ -16,6 +16,7 @@ import {
 } from "../learn/content";
 import { makeQuestions, makeSpotQuestions, type Question } from "../learn/drills";
 import { exampleScore, scoreOfExample } from "../learn/examples";
+import { makeFrameQuestions } from "../learn/frameDrill";
 import { ScoreView } from "./ScoreView";
 import { SoundPicker } from "./SoundPicker";
 import { usePlayback, type Playback } from "./usePlayback";
@@ -204,7 +205,16 @@ function LessonView({
       </section>
 
       {lesson.drills.map((d, i) =>
-        d.kind === "spot" ? (
+        d.kind === "frame" ? (
+          <FrameDrillCard
+            key={i}
+            id={`${lesson.id}-${i}`}
+            spec={d}
+            player={player}
+            play={play}
+            isPlaying={isPlaying}
+          />
+        ) : d.kind === "spot" ? (
           <SpotDrillCard
             key={i}
             id={`${lesson.id}-${i}`}
@@ -572,6 +582,118 @@ function SpotDrillCard({
                 }}
               >
                 {index + 1 < questions.length ? "Next line" : "See your result"}
+              </button>
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
+function FrameDrillCard({
+  id,
+  spec,
+  player,
+  play,
+  isPlaying,
+}: {
+  id: string;
+  spec: DrillSpec;
+  player: Playback;
+  play: (id: string, score: Score) => void;
+  isPlaying: (id: string) => boolean;
+}) {
+  const [seed, setSeed] = useState(() => (Date.now() ^ (id.length * 7919)) >>> 0);
+  const questions = useMemo(() => makeFrameQuestions(spec, seed), [spec, seed]);
+  const [index, setIndex] = useState(0);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const [right, setRight] = useState(0);
+  const q = questions[index];
+  const qid = `${id}-q${index}`;
+  const correct = q !== undefined && chosen !== null && q.accepted.includes(chosen);
+
+  const answer = (o: string) => {
+    if (chosen !== null || !q) return;
+    setChosen(o);
+    if (q.accepted.includes(o)) setRight((r) => r + 1);
+  };
+  const restart = () => {
+    setSeed((s) => (s * 1103515245 + 12345) >>> 0);
+    setIndex(0);
+    setChosen(null);
+    setRight(0);
+  };
+
+  return (
+    <section
+      className="lesson-section drill"
+      data-testid={`drill-${id}`}
+      aria-labelledby={`${id}-title`}
+    >
+      <h2 id={`${id}-title`}>Drill: {spec.title}</h2>
+      {!q ? (
+        <div className="drill-done" role="status">
+          <p>
+            You found {right} of {questions.length}.
+          </p>
+          <button type="button" onClick={restart}>
+            Try another set
+          </button>
+        </div>
+      ) : (
+        <>
+          <p className="drill-progress">
+            Question {index + 1} of {questions.length}: {q.source}. Which note carries the frame of
+            the second bar?
+          </p>
+          <MiniScore score={q.score} playhead={isPlaying(qid) ? player.playhead : null} />
+          <p>
+            <button
+              type="button"
+              className="play"
+              aria-pressed={isPlaying(qid)}
+              onClick={() => play(qid, q.score)}
+            >
+              {isPlaying(qid) ? "Stop" : "Play"}
+            </button>
+          </p>
+          <div className="options" role="group" aria-label="Answers">
+            {q.options.map((o) => (
+              <button
+                key={o}
+                type="button"
+                className={
+                  chosen === null
+                    ? ""
+                    : q.accepted.includes(o)
+                      ? "correct"
+                      : o === chosen
+                        ? "wrong"
+                        : ""
+                }
+                aria-pressed={chosen === o}
+                disabled={chosen !== null}
+                onClick={() => answer(o)}
+              >
+                {o}
+              </button>
+            ))}
+          </div>
+          {chosen !== null && (
+            <div className="drill-feedback" role="status">
+              <p>
+                {correct ? "Correct. " : `Not quite: ${q.why[chosen] ?? ""} `}
+                {q.explanation}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setChosen(null);
+                  setIndex((i) => i + 1);
+                }}
+              >
+                {index + 1 < questions.length ? "Next question" : "See your result"}
               </button>
             </div>
           )}

@@ -260,6 +260,33 @@ export function linkOf(score: Score): LinkConstraint | null {
 export const parseFrame = (s: string): Pitch[] => s.trim().split(/\s+/).map(parsePitch);
 export const frameText = (ps: readonly Pitch[]): string => ps.map(pitchName).join(" ");
 
+const VALUE_TOKEN: Record<number, string> = { 8: "1", 6: "2.", 4: "2", 2: "4", 1: "8" };
+
+/**
+ * A score's counterpoint in the fixture notation of its species, the inverse of the fixture
+ * loaders: bars separated by "|", "r" a rest, "_" a note not yet entered, "~" the note before
+ * tied over; in fifth species each token carries its value ("D5/2", "~/4"). Lets a florid line
+ * written by the solver or the student become a reduce exercise's passage.
+ */
+export function passageText(score: Score): string | null {
+  const vs = voicesOf(score);
+  if (!vs) return null;
+  const florid = score.context?.species === 5;
+  const bars: string[][] = [];
+  let tied = false;
+  for (const e of vs.cpt.events) {
+    const tok = e.kind === "rest" ? "r" : e.kind === "slot" ? "_" : tied ? "~" : pitchName(e.pitch);
+    tied = e.kind === "note" && e.tieToNext;
+    const value = VALUE_TOKEN[Math.round((e.duration.n / e.duration.d) * 8)];
+    if (florid && !value) return null;
+    (bars[barIndex(e)] ??= []).push(florid ? `${tok}/${value}` : tok);
+  }
+  // first species: one whole note a bar, written without bar lines
+  return score.context?.species === 1
+    ? bars.map((b) => b.join(" ")).join(" ")
+    : bars.map((b) => b.join(" ")).join(" | ");
+}
+
 /** The fixture a score's cantus and position make with this counterpoint. */
 function fixtureOf(score: Score, cpt: string): SecondSpeciesFixture | null {
   const vs = voicesOf(score);

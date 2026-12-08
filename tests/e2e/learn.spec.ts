@@ -199,5 +199,30 @@ test("fifth-species lessons engrave mixed values and lead to the exercises", asy
   await expect(page.getByTestId("ex-8.2-decoration-dissonant")).toContainText("✗ Weak");
   await page.goto("/#learn/8.3");
   await expect(page.getByTestId("ex-8.3-cadence-below")).toContainText("✓ Good");
+  await expect(page.getByRole("button", { name: /9\.1 The frame under the line/ })).toBeVisible();
+});
+
+test("linking lessons show a frame through the species, and the frame drill explains", async ({
+  page,
+}) => {
+  await page.goto("/#learn/9.1");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("9.1 The frame under the line");
+  for (const id of [
+    "ex-9.1-frame",
+    "ex-9.1-second",
+    "ex-9.1-third",
+    "ex-9.1-fourth",
+    "ex-9.1-fifth",
+  ])
+    await expect(page.getByTestId(id)).toContainText("✓ Good");
+  const drill = page.getByTestId("drill-9.1-0");
+  await expect(drill).toContainText("Question 1 of 8");
+  await expect(drill.locator("svg").first()).toBeVisible();
+  await drill.locator(".options button").first().click();
+  await expect(drill.getByRole("status")).toContainText(/Correct|Not quite/);
+  await expect(drill.getByRole("status")).toContainText("The frame of this bar is");
+  await page.goto("/#learn/9.2");
+  await expect(page.getByTestId("ex-9.2-displaced")).toContainText("✗ Weak");
+  await expect(page.getByTestId("ex-9.2-reduced")).toContainText("✓ Good");
   await expect(page.getByRole("button", { name: /Go to the exercises/ })).toBeVisible();
 });

@@ -18,6 +18,11 @@ export class Autosave<T> {
     this.timer = setTimeout(() => void this.flush(), this.delay);
   }
 
+  /** Resolves once every write already started has finished, without writing what is pending. */
+  settled(): Promise<void> {
+    return this.writing;
+  }
+
   /** Writes anything pending; resolves once every write so far has finished. */
   flush(): Promise<void> {
     if (this.timer) clearTimeout(this.timer);

@@ -15,7 +15,7 @@ export type Job =
   | { kind: "generate"; config: GeneratorConfig }
   | { kind: "drill"; cantus: Starter; position: Position; seed: number }
   | { kind: "dead-end"; score: Score }
-  | { kind: "solutions"; score: Score; count: number }
+  | { kind: "solutions"; score: Score; count: number; tries?: number }
   | { kind: "elaborate"; score: Score };
 
 export interface CorrectionResult {

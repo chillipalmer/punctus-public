@@ -139,35 +139,114 @@ export function reducibleName(m: HistoricalModel): string {
   return `${m.figure}: ${ORDINAL[m.species as FloridSpecies]} species ${m.position}, ${mode}`;
 }
 
+/** Where a reduce exercise's passage comes from. */
+export type PassageOrigin = "fux" | "punctus" | "own";
+
 /**
- * A reduce exercise: a first-species exercise on the figure's cantus, whose answer is the
- * figure's frame, one whole note per bar from the notes Fux's counterpoint sounds in that bar.
+ * A reduce exercise: a first-species exercise on the cantus, whose answer is the passage's frame,
+ * one whole note per bar from the notes the passage's counterpoint sounds in that bar. The
+ * passage is in the fixture notation of its species (link.ts `passageText`).
  */
-export function reduceExercise(m: HistoricalModel): Score {
-  const c = LIBRARY.find((x) => x.id === m.cantusId);
-  if (!c) throw new RangeError(`${m.id}: no library cantus ${m.cantusId}`);
-  const base = counterpointExercise(c, m.position);
+export function reducePassageExercise(
+  c: Starter,
+  position: Position,
+  passage: {
+    id: string;
+    species: FloridSpecies;
+    cpt: string;
+    /** How the passage is named: "Fux, Fig.33 (second species)". */
+    origin: string;
+    /** The exercise's title and the passage's name in the instructions. */
+    title: string;
+    name: string;
+    citation?: string;
+  },
+): Score {
+  const base = counterpointExercise(c, position);
   const constraint: PassageConstraint = {
     id: "link.passage",
-    params: {
-      species: m.species as FloridSpecies,
-      cpt: m.cpt,
-      origin: `Fux, ${m.figure} (${ORDINAL[m.species as FloridSpecies]} species)`,
-    },
+    params: { species: passage.species, cpt: passage.cpt, origin: passage.origin },
   };
   const context = base.context as NonNullable<Score["context"]>;
   return {
     ...base,
-    id: `reduce-${m.id}`,
-    title: `Reduce Fux's ${m.figure} to its frame`,
+    id: passage.id,
+    title: passage.title,
     context: {
       ...context,
       type: "reduce",
       instructions: {
-        text: `Find the note-against-note frame of Fux's ${m.figure}, shown above the exercise: one whole note in each bar, chosen from the notes his counterpoint sounds in that bar. Leave out the passing notes, neighbours and suspensions; keep the consonance each bar is built on.`,
+        text: `Find the note-against-note frame of ${passage.name}, shown above the exercise: one whole note in each bar, chosen from the notes its counterpoint sounds in that bar. Leave out the passing notes, neighbours and suspensions; keep the consonance each bar is built on.`,
         lessonConstraints: [constraint],
       },
-      provenance: { origin: "curated", sourceCitation: modelCitation(m) },
+      ...(passage.citation
+        ? { provenance: { origin: "curated" as const, sourceCitation: passage.citation } }
+        : {}),
     },
   };
+}
+
+/** A reduce exercise on one of Fux's florid figures. */
+export function reduceExercise(m: HistoricalModel): Score {
+  const c = LIBRARY.find((x) => x.id === m.cantusId);
+  if (!c) throw new RangeError(`${m.id}: no library cantus ${m.cantusId}`);
+  const species = m.species as FloridSpecies;
+  return reducePassageExercise(c, m.position, {
+    id: `reduce-${m.id}`,
+    species,
+    cpt: m.cpt,
+    origin: `Fux, ${m.figure} (${ORDINAL[species]} species)`,
+    title: `Reduce Fux's ${m.figure} to its frame`,
+    name: `Fux's ${m.figure}`,
+    citation: modelCitation(m),
+  });
+}
+
+/**
+ * A reduce exercise on a florid line that is not Fux's: one Punctus's solver wrote for this
+ * cantus, or the student's own finished counterpoint in that species.
+ */
+export function reduceLineExercise(
+  c: Starter,
+  position: Position,
+  species: FloridSpecies,
+  cpt: string,
+  origin: Exclude<PassageOrigin, "fux">,
+): Score {
+  const whose = origin === "own" ? "your own" : "Punctus's";
+  return reducePassageExercise(c, position, {
+    id: `reduce-${origin}-${c.id}-${position}-${species}`,
+    species,
+    cpt,
+    origin:
+      origin === "own"
+        ? `your own ${ORDINAL[species]} species ${position} this cantus`
+        : `a ${ORDINAL[species]}-species line Punctus wrote ${position} this cantus`,
+    title: `Reduce ${whose} ${ORDINAL[species]} species ${position} ${c.name} to its frame`,
+    name: origin === "own" ? "your own counterpoint" : "the line Punctus wrote",
+  });
+}
+
+// ---------------------------------------------------------------------------------------------
+// Step by step through the species (docs/linking-species.md §6): one frame, elaborated in turn
+// into second, third, fourth and fifth species. Each step is an ordinary exercise; this names
+// them, so the app can find which steps the student has finished.
+
+export const CHAIN: readonly (1 | FloridSpecies)[] = [1, 2, 3, 4, 5];
+
+/**
+ * The exercise id of one step: the first-species exercise itself when the frame is the student's
+ * own, else the elaborate exercise on that frame.
+ */
+export function chainStepId(
+  cantusId: string,
+  position: Position,
+  origin: FrameOrigin,
+  species: 1 | FloridSpecies,
+): string | null {
+  if (species === 1) {
+    const c = LIBRARY.find((x) => x.id === cantusId);
+    return origin === "own" && c ? counterpointExercise(c, position).id : null;
+  }
+  return `${cantusId}-${position}-e${species}-${origin}`;
 }

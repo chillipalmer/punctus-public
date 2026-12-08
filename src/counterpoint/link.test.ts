@@ -12,12 +12,24 @@ import {
 } from "../model/fixtureLoader";
 import type { Score } from "../model/types";
 import { LIBRARY } from "../library/cantus";
-import { elaborateExercise, fuxFrame, REDUCIBLE, reduceExercise } from "../library/linking";
+import {
+  CHAIN,
+  chainStepId,
+  elaborateExercise,
+  fuxFrame,
+  REDUCIBLE,
+  reduceExercise,
+  reduceLineExercise,
+} from "../library/linking";
 import { MODELS, modelScore } from "../library/models";
 import { analyse } from "./analysis";
-import { frameBars, LINK_VERSION, parseFrame } from "./link";
+import { frameBars, LINK_VERSION, parseFrame, passageText } from "./link";
 import { verifyElaboration } from "./linkSolve";
 import { withLine } from "./solver";
+
+/** Unit 8's fifth-species line above CF1 (O5-01). */
+const FLORID_CF1 =
+  "r/2 A4/2 | ~/4 B4/8 C5/8 D5/2 | ~/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | D5/4 E5/4 F5/2 | ~/4 E5/4 C5/2 | E5/2 D5/2 | ~/4 C5/4 D5/2 | ~/4 C#5/8 B4/8 C#5/2 | D5/1";
 
 interface Expect {
   bar: number;
@@ -186,4 +198,43 @@ describe("which of Fux's frames can be elaborated (checked before an exercise is
     },
     60_000,
   );
+});
+
+describe("florid lines as passages (passageText)", () => {
+  it("writes every one of Fux's figures back in its own fixture notation", () => {
+    const norm = (s: string) =>
+      s
+        .replace(/\s*\|\s*/g, " | ")
+        .replace(/\s+/g, " ")
+        .trim();
+    for (const m of MODELS) expect(norm(passageText(modelScore(m)) ?? ""), m.id).toBe(norm(m.cpt));
+  });
+
+  it("makes a reduce exercise of a line that is not Fux's, with the same frame reading", () => {
+    const cf1 = LIBRARY.find((c) => c.id === "cf1");
+    if (!cf1) throw new Error("cf1 missing");
+    const ex = reduceLineExercise(cf1, "above", 5, FLORID_CF1, "punctus");
+    expect(ex.id).toBe("reduce-punctus-cf1-above-5");
+    expect(ex.context?.type).toBe("reduce");
+    // the frame Punctus reads is accepted with no error; a passing note is not
+    const right = analyse(withLine(ex, parseFrame("A4 D5 C5 B4 D5 C5 E5 D5 C#5 D5")));
+    expect(right.findings.filter((f) => f.severity !== "info")).toEqual([]);
+    const wrong = analyse(withLine(ex, parseFrame("A4 B4 C5 B4 D5 C5 E5 D5 C#5 D5")));
+    expect(wrong.findings.map((f) => f.ruleId)).toContain("LINK.REDUCE.FRAME_NOTE");
+  });
+});
+
+describe("step by step through the species", () => {
+  it("names each step's exercise: the student's first species, then the frame elaborated", () => {
+    expect(CHAIN).toEqual([1, 2, 3, 4, 5]);
+    expect(chainStepId("fux-d", "above", "own", 1)).toBe("fixture-fux-d-above");
+    expect(chainStepId("fux-d", "above", "fux", 1)).toBeNull();
+    const cantus = LIBRARY.find((c) => c.id === "fux-d");
+    const frame = cantus && fuxFrame("fux-d", "above");
+    if (!cantus || !frame) throw new Error("Fux's D cantus and Fig.5 are in the library");
+    for (const sp of [2, 3, 4, 5] as const)
+      expect(elaborateExercise(cantus, "above", sp, frame).id).toBe(
+        chainStepId("fux-d", "above", "fux", sp),
+      );
+  });
 });

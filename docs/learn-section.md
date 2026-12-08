@@ -1,6 +1,6 @@
 # Learn section
 
-Status: milestones L1–L4 (2026-12-07), Unit 5 Second species (stage 3) Unit 6 Third species (stage 4) Unit 7 Fourth species (stage 5) and Unit 8 Fifth species (stage 6). Stage 2 of the post-MVP roadmap. Brief §4 (Learn) and §5 (Course A).
+Status: milestones L1–L4 (2026-12-07), Unit 5 Second species (stage 3) Unit 6 Third species (stage 4) Unit 7 Fourth species (stage 5), Unit 8 Fifth species (stage 6) and Unit 9 Linking the species (2026-12-08). Stage 2 of the post-MVP roadmap. Brief §4 (Learn) and §5 (Course A).
 
 ## What is built
 
@@ -55,3 +55,10 @@ Each lesson is `draft` until the maintainer has reviewed it (roadmap decision 2)
 * A fifth-species example gives each note its value, as the fixtures do: `r/2 A4/2 | ~/4 B4/8 C5/8 D5/2`, where `~` is the note before tied over. Long florid examples keep a readable size and scroll sideways.
 * Two-voice examples with `duo.species: 5` are judged by the fifth-species checker, and learn.test.ts checks that each raises exactly the findings listed. All examples are original Punctus fixtures (`fixtures/fifth-species.json`).
 * Suggestions cover fifth species: every CP5 rule points to the lesson that teaches it.
+
+## Unit 9 Linking the species
+
+* **9.1 The frame under the line**, **9.2 Elaborating and reducing** (`src/learn/unit9.ts`), drafts for review like the others. Design: `linking-species.md` §6.
+* An example can carry `link`: the frame it keeps, or the florid passage it is the frame of. It is then judged as an elaborate or reduce exercise too, so its findings include the LINK.* checks, and learn.test.ts checks them like any other.
+* A new drill kind, `frame` ("Find the frame", `src/learn/frameDrill.ts`), asks which note of a bar from Fux's florid figures carries the frame; `DrillSpec.species` chooses the species. Its answers come from the frame reading in `counterpoint/link.ts`, and frameDrill.test.ts checks every question on several seeds.
+

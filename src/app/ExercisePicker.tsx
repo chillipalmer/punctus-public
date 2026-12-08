@@ -1,28 +1,25 @@
 import { useState } from "react";
 import { LIBRARY } from "../library/cantus";
 import { cantusExercise } from "../library/drills";
-import {
-  counterpointExercise,
-  secondSpeciesExercise,
-  thirdSpeciesExercise,
-  fifthSpeciesExercise,
-  fourthSpeciesExercise,
-} from "../library/exercises";
+import { counterpointExercise, speciesExercise } from "../library/exercises";
 import { BANDS, FINALS, type Band } from "../library/generator";
 import {
-  elaborateExercise,
   fuxFrame,
   REDUCIBLE,
   reduceExercise,
+  reduceLineExercise,
   reducibleName,
   type FloridSpecies,
   type Frame,
   type FrameOrigin,
+  type PassageOrigin,
 } from "../library/linking";
 import type { Position } from "../library/exercises";
 import type { Pitch } from "../music/pitch";
 import type { ProfileRef, Score } from "../model/types";
-import { withoutOpeningRest } from "../counterpoint/linkSolve";
+import { passageText } from "../counterpoint/link";
+import { counterpointLine, withLine } from "../counterpoint/solver";
+import { ORDINAL_NAME, parseElaborate, prepareElaborate } from "./elaborate";
 import type { Step } from "../music/pitch";
 import type { Finding } from "../counterpoint/types";
 import { Cancelled, run } from "../solver/client";
@@ -52,28 +49,42 @@ const KINDS: readonly [Kind, string][] = [
   ["reduce", "Reduce to the frame"],
 ];
 
-const ORDINAL_NAME: Record<number, string> = { 2: "second", 3: "third", 4: "fourth", 5: "fifth" };
-
 const FRAME_LABEL: Record<FrameOrigin, string> = {
   fux: "Fux's own first species",
   own: "My finished first species",
   punctus: "A first species Punctus writes",
 };
 
-/** An elaborate exercise's picker settings, kept in the work record's source. */
-export function elaborateSource(cantusId: string, position: Position, origin: FrameOrigin) {
-  return `${cantusId}|${position}|${origin}`;
+const PASSAGE_LABEL: Record<PassageOrigin, string> = {
+  fux: "Fux's figures",
+  punctus: "A line Punctus writes",
+  own: "My finished florid work",
+};
+
+/** A reduce exercise's picker settings: a Fux figure's id, or "punctus|cantus|side|species". */
+export function reduceSource(
+  origin: Exclude<PassageOrigin, "fux">,
+  cantusId: string,
+  position: Position,
+  species: FloridSpecies,
+) {
+  return `${origin}|${cantusId}|${position}|${species}`;
 }
-function parseElaborate(src: string): {
-  cantusId: string;
-  position: Position;
-  origin: FrameOrigin;
+function parseReduce(src: string): {
+  origin: PassageOrigin;
+  cantusId?: string;
+  position?: Position;
+  species?: FloridSpecies;
+  figure?: string;
 } {
-  const [cantusId = "", position = "above", origin = "fux"] = src.split("|");
+  if (!src.includes("|")) return { origin: "fux", figure: src };
+  const [origin, cantusId = "", position, species] = src.split("|");
+  const sp = Number(species);
   return {
+    origin: origin === "own" ? "own" : "punctus",
     cantusId,
     position: position === "below" ? "below" : "above",
-    origin: origin === "own" || origin === "punctus" ? origin : "fux",
+    species: sp === 3 || sp === 4 || sp === 5 ? sp : 2,
   };
 }
 
@@ -93,32 +104,37 @@ export function ExercisePicker({
   onLoad,
   initial,
   classExercises = [],
-  ownFrame,
+  ownFinished,
   profile,
 }: {
   onLoad: (l: Loaded) => void;
   initial?: { kind: Kind; source: string; species?: Species };
   /** Library ids a teacher chose for the class, listed first. */
   classExercises?: readonly string[];
-  /** The student's own finished first-species line on this cantus and side, if there is one. */
-  ownFrame?: (cantusId: string, position: Position) => Promise<Pitch[] | null>;
+  /** The student's own finished work on an exercise (by its id), if there is one. */
+  ownFinished?: (exerciseId: string) => Promise<Score | null>;
   /** The rules the exercise will be checked with, so the check before showing it uses them. */
   profile?: ProfileRef;
 }) {
   const [kind, setKind] = useState<Kind>(initial?.kind ?? "above");
-  const [species, setSpecies] = useState<Species>(initial?.species ?? 1);
+  const [species, setSpecies] = useState<Species>(
+    initial?.kind === "reduce" && initial.source.includes("|")
+      ? (parseReduce(initial.source).species ?? 2)
+      : (initial?.species ?? 1),
+  );
   const elab = initial?.kind === "elaborate" ? parseElaborate(initial.source) : null;
+  const red = initial?.kind === "reduce" ? parseReduce(initial.source) : null;
   const [source, setSource] = useState<string>(
     elab?.cantusId ??
+      red?.cantusId ??
       (initial?.kind === "reduce" ? undefined : initial?.source) ??
       LIBRARY[0]?.id ??
       "",
   );
-  const [position, setPosition] = useState<Position>(elab?.position ?? "above");
+  const [position, setPosition] = useState<Position>(elab?.position ?? red?.position ?? "above");
   const [origin, setOrigin] = useState<FrameOrigin>(elab?.origin ?? "fux");
-  const [figure, setFigure] = useState<string>(
-    initial?.kind === "reduce" ? initial.source : (REDUCIBLE[0]?.id ?? ""),
-  );
+  const [figure, setFigure] = useState<string>(red?.figure ?? REDUCIBLE[0]?.id ?? "");
+  const [passageFrom, setPassageFrom] = useState<PassageOrigin>(red?.origin ?? "fux");
   const [final, setFinal] = useState<Step>("D");
   const [length, setLength] = useState(10);
   const [band, setBand] = useState<Band>("introductory");
@@ -144,7 +160,10 @@ export function ExercisePicker({
       return f;
     }
     if (from === "own") {
-      const line = ownFrame ? await ownFrame(cantusId, pos) : null;
+      // the student's first-species exercise on this cantus and side, by its own id
+      const own = ownFinished ? await ownFinished(counterpointExercise(e, pos).id) : null;
+      const raw = own?.context?.species === 1 ? counterpointLine(own) : null;
+      const line = raw?.every((p): p is Pitch => p !== null) ? raw : null;
       if (!line)
         setMessage(
           `You have not finished a first-species counterpoint ${pos} this cantus yet. Write one first (Counterpoint ${pos}, first species), or choose another frame.`,
@@ -174,30 +193,11 @@ export function ExercisePicker({
     if (!e) return;
     const frame = await frameFor(cantusId, pos, from);
     if (!frame) return;
-    // shown only once the solver has found a way to keep every frame note without an error
-    const built = elaborateExercise(e, pos, target, frame);
-    const score = profile ? { ...built, profile } : built;
     setBusy("Checking that this frame can be elaborated…");
     try {
-      const r = await run({ kind: "elaborate", score });
-      if (r.outcome !== "solved") {
-        setMessage(
-          r.outcome === "unsolvable"
-            ? `This frame cannot be elaborated into ${ORDINAL_NAME[target]} species without breaking a rule somewhere: some pair of its notes has no way between them. Try another species, side or frame.`
-            : `No way to elaborate this frame into ${ORDINAL_NAME[target]} species was found within the search limit, so it is not offered. Try another species, side or frame.`,
-        );
-        return;
-      }
-      onLoad({
-        score: r.noRest ? withoutOpeningRest(score) : score,
-        kind: "elaborate",
-        source: elaborateSource(cantusId, pos, from),
-        ...(r.noRest
-          ? {
-              note: "With the opening rest this frame cannot be elaborated without breaking a rule (in Fux’s frames, the first note would be repeated into bar 2), so this exercise begins on the downbeat.",
-            }
-          : {}),
-      });
+      const r = await prepareElaborate(e, pos, target, frame, profile);
+      if ("message" in r) setMessage(r.message);
+      else onLoad(r.loaded);
     } catch (err) {
       if (!(err instanceof Cancelled)) setMessage("Something went wrong checking the frame.");
     } finally {
@@ -211,6 +211,69 @@ export function ExercisePicker({
     if (m) onLoad({ score: reduceExercise(m), kind: "reduce", source: m.id });
   };
 
+  /** Reduce a florid line that is not Fux's: one the solver writes, or the student's own. */
+  const loadReduceLine = async (
+    from: Exclude<PassageOrigin, "fux">,
+    cantusId: string,
+    pos: Position,
+    sp: FloridSpecies,
+  ) => {
+    setMessage(null);
+    const e = LIBRARY.find((x) => x.id === cantusId);
+    if (!e) return;
+    const exercise = speciesExercise(e, pos, sp);
+    let line: Score | null = null;
+    if (from === "own") {
+      line = ownFinished ? await ownFinished(exercise.id) : null;
+      if (!line) {
+        setMessage(
+          `You have not finished a ${ORDINAL_NAME[sp]}-species counterpoint ${pos} this cantus yet. Write one first (Counterpoint ${pos}, ${ORDINAL_NAME[sp]} species), or choose another passage.`,
+        );
+        return;
+      }
+    } else {
+      setBusy(`Writing a ${ORDINAL_NAME[sp]}-species line…`);
+      let replaced = false;
+      try {
+        const scored = profile ? { ...exercise, profile } : exercise;
+        // a few seeds are enough for one good line, and keep the wait short
+        const r = await run({ kind: "solutions", score: scored, count: 1, tries: 6 });
+        const best = r.solutions[0];
+        line = best ? (best.score ?? withLine(scored, best.line)) : null;
+        if (!line) setMessage(`No ${ORDINAL_NAME[sp]}-species line was found for this cantus.`);
+      } catch (err) {
+        // a newer choice replaced this one, and shows its own progress
+        if (err instanceof Cancelled) replaced = true;
+        else setMessage("Something went wrong writing the line.");
+      } finally {
+        if (!replaced) setBusy(null);
+      }
+    }
+    const cpt = line ? passageText(line) : null;
+    if (!cpt) return;
+    onLoad({
+      score: reduceLineExercise(e, pos, sp, cpt, from),
+      kind: "reduce",
+      source: reduceSource(from, cantusId, pos, sp),
+    });
+  };
+
+  const reduceNow = (
+    from: PassageOrigin,
+    cantusId: string,
+    pos: Position,
+    sp: Species,
+    fig: string,
+  ) =>
+    from === "fux"
+      ? loadReduce(fig)
+      : loadReduceLine(
+          from,
+          cantusId === GENERATE ? (LIBRARY[0]?.id ?? "") : cantusId,
+          pos,
+          sp === 1 ? 2 : sp,
+        );
+
   const load = async (k: Kind, src: string, sp: Species = species) => {
     setMessage(null);
     if (k === "elaborate") {
@@ -218,7 +281,10 @@ export function ExercisePicker({
       if (sp === 1) setSpecies(2);
       return loadElaborate(s, position, origin, sp);
     }
-    if (k === "reduce") return loadReduce(figure);
+    if (k === "reduce") {
+      if (sp === 1) setSpecies(2);
+      return reduceNow(passageFrom, src, position, sp, figure);
+    }
     const e = LIBRARY.find((x) => x.id === src);
     if (k === "cantus") {
       onLoad({ score: cantusExercise(final, length), kind: k, source: src });
@@ -250,16 +316,7 @@ export function ExercisePicker({
     if (src === GENERATE) return; // waits for the Generate button
     if (e)
       onLoad({
-        score:
-          sp === 5
-            ? fifthSpeciesExercise(e, k)
-            : sp === 4
-              ? fourthSpeciesExercise(e, k)
-              : sp === 3
-                ? thirdSpeciesExercise(e, k)
-                : sp === 2
-                  ? secondSpeciesExercise(e, k)
-                  : counterpointExercise(e, k),
+        score: speciesExercise(e, k, sp),
         kind: k,
         source: src,
       });
@@ -303,10 +360,33 @@ export function ExercisePicker({
 
   const elaborate = kind === "elaborate";
   const reduce = kind === "reduce";
+  const reduceLine = reduce && passageFrom !== "fux";
 
   return (
     <section className="picker" aria-label="Exercise">
-      {reduce ? (
+      {reduce && (
+        <label>
+          From{" "}
+          <select
+            data-testid="passage-origin"
+            value={passageFrom}
+            onChange={(e) => {
+              const from = e.target.value as PassageOrigin;
+              setPassageFrom(from);
+              const sp = species === 1 ? 2 : species;
+              if (sp !== species) setSpecies(sp);
+              void reduceNow(from, source, position, sp, figure);
+            }}
+          >
+            {(Object.keys(PASSAGE_LABEL) as PassageOrigin[]).map((o) => (
+              <option key={o} value={o}>
+                {PASSAGE_LABEL[o]}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {reduce && !reduceLine ? (
         <label>
           Passage{" "}
           <select
@@ -365,18 +445,18 @@ export function ExercisePicker({
                 </option>
               ))}
             </optgroup>
-            {kind !== "spot" && !elaborate && (
+            {kind !== "spot" && !elaborate && !reduce && (
               <option value={GENERATE}>Generate a new cantus…</option>
             )}
           </select>
         </label>
       )}
-      {(counterpoint || elaborate) && (
+      {(counterpoint || elaborate || reduceLine) && (
         <label>
           {elaborate ? "Into" : "Species"}{" "}
           <select
             data-testid="species"
-            value={elaborate && species === 1 ? 2 : species}
+            value={(elaborate || reduceLine) && species === 1 ? 2 : species}
             onChange={(e) => {
               const sp = Number(e.target.value) as Species;
               setSpecies(sp);
@@ -384,7 +464,7 @@ export function ExercisePicker({
               void load(kind, source, sp);
             }}
           >
-            {!elaborate && <option value={1}>First (note against note)</option>}
+            {!elaborate && !reduceLine && <option value={1}>First (note against note)</option>}
             <option value={2}>Second (two notes against one)</option>
             <option value={3}>Third (four notes against one)</option>
             <option value={4}>Fourth (syncopation)</option>
@@ -392,23 +472,27 @@ export function ExercisePicker({
           </select>
         </label>
       )}
+      {(elaborate || reduceLine) && (
+        <label>
+          Side{" "}
+          <select
+            data-testid="position"
+            value={position}
+            onChange={(e) => {
+              const pos = e.target.value === "below" ? "below" : "above";
+              setPosition(pos);
+              void (elaborate
+                ? loadElaborate(source, pos, origin, species)
+                : reduceNow(passageFrom, source, pos, species, figure));
+            }}
+          >
+            <option value="above">Above the cantus</option>
+            <option value="below">Below the cantus</option>
+          </select>
+        </label>
+      )}
       {elaborate && (
         <>
-          <label>
-            Side{" "}
-            <select
-              data-testid="position"
-              value={position}
-              onChange={(e) => {
-                const pos = e.target.value === "below" ? "below" : "above";
-                setPosition(pos);
-                void loadElaborate(source, pos, origin, species);
-              }}
-            >
-              <option value="above">Above the cantus</option>
-              <option value="below">Below the cantus</option>
-            </select>
-          </label>
           <label>
             Frame{" "}
             <select
@@ -507,7 +591,7 @@ export function ExercisePicker({
           {message}
         </p>
       )}
-      {entry && kind !== "cantus" && kind !== "reduce" && entry.origin === "original" && (
+      {entry && kind !== "cantus" && !(reduce && !reduceLine) && entry.origin === "original" && (
         <p className="hint">This cantus is Punctus's own; a teacher has not reviewed it yet.</p>
       )}
     </section>
