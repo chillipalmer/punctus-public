@@ -1,1643 +1,2329 @@
 {
-  "version": "0.1.0",
-  "profile": "strict-fux-2v",
-  "notes": "Fifth species (florid counterpoint), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'. Each token is 'x/d': x is a pitch, 'r' (a rest), '~' (the previous note tied over) or '_' (a note not yet entered); d is the value: 1 whole, 2 half, 2. dotted half, 4 quarter, 8 eighth. A bar holds eight eighths. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/s5_reference.py. All fixtures are original; Fux's Figs.82-89 are still to be transcribed and will be internal regression fixtures only, never displayed.",
-  "changelog": [
+ "version": "0.2.0",
+ "profile": "strict-fux-2v",
+ "notes": "Fifth species (florid counterpoint), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'. Each token is 'x/d': x is a pitch, 'r' (a rest), '~' (the previous note tied over) or '_' (a note not yet entered); d is the value: 1 whole, 2 half, 2. dotted half, 4 quarter, 8 eighth. A bar holds eight eighths. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/s5_reference.py. The X-FUX fixtures are Fux's Figs.82-88 (open question Q53; Figs.84-88 each hold a counterpoint above and one below, suffixed A and B), internal regression fixtures only, never displayed; the rest are original.",
+ "changelog": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-08",
+   "change": "First fifth-species fixture set: original exercises on CF1 above and below, with profile variants, and original fragments for every fifth-species rule."
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-12-08",
+   "change": "Fux's own figures added as source exemplars under strict-fux-2v and fux-literal (24 fixtures), transcribed from Gotham's CC0 encoding and checked against the Mann page images."
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "X-FUX-FIG82",
+   "description": "Fux Fig.82: D mode, counterpoint above. Unisons left by skip (bars 3, 4) and a B-flat close to a B-natural are warnings in the strict profile.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.64 Fig.82",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r/2 A4/2 | ~/4 D4/4 E4/4 F4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 D4/4 D5/2 | ~/4 C5/4 Bb4/4 G4/4 | A4/4 B4/4 C5/2 | ~/2 F5/2 | ~/4 E5/8 D5/8 E5/2 | ~/4 A4/4 D5/2 | ~/2 C#5/2 | D5/1",
+   "fragment": false,
+   "expect": [
     {
-      "version": "0.1.0",
-      "date": "2026-12-08",
-      "change": "First fifth-species fixture set: original exercises on CF1 above and below, with profile variants, and original fragments for every fifth-species rule."
+     "rule": "CP5.VERT.UNISON",
+     "severity": "warning",
+     "bar": 3
+    },
+    {
+     "rule": "CP5.VERT.UNISON",
+     "severity": "warning",
+     "bar": 4
+    },
+    {
+     "rule": "CP5.MEL.LEAP_FROM_QUARTER",
+     "severity": "suggestion",
+     "bar": 4
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "warning",
+     "bar": 5
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 5
+    },
+    {
+     "rule": "CP1.CLIMAX.COINCIDENT",
+     "severity": "suggestion",
+     "bar": 7
     }
-  ],
-  "fixtures": [
-    {
-      "id": "O5-01",
-      "description": "Counterpoint above CF1, clean in the strict profile. It opens after a half rest, mixes halves, quarters and one pair of eighths per decorated bar, uses consonant syncopations (bars 2, 6, 8), the one in bar 2 shortened to a quarter (S&S Ex.5-11), a 7-6 (bar 3), a 4-3 decorated with eighths (bar 4) and a cadential 7-6 decorated with eighths into the raised leading tone.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67",
-        "Jeppesen pp.135-151",
-        "S&S pp.101-110",
-        "Cherubini p.19"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
-      "cpt": "r/2 A4/2 | ~/4 B4/8 C5/8 D5/2 | ~/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | D5/4 E5/4 F5/2 | ~/4 E5/4 C5/2 | E5/2 D5/2 | ~/4 C5/4 D5/2 | ~/4 C#5/8 B4/8 C#5/2 | D5/1",
-      "cfPosition": "lower",
-      "expect": []
-    },
-    {
-      "id": "O5-01-LIT",
-      "description": "O5-01 under fux-literal: nothing.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67",
-        "Jeppesen pp.135-151",
-        "S&S pp.101-110",
-        "Cherubini p.19"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
-      "cpt": "r/2 A4/2 | ~/4 B4/8 C5/8 D5/2 | ~/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | D5/4 E5/4 F5/2 | ~/4 E5/4 C5/2 | E5/2 D5/2 | ~/4 C5/4 D5/2 | ~/4 C#5/8 B4/8 C#5/2 | D5/1",
-      "cfPosition": "lower",
-      "profile": "fux-literal",
-      "expect": []
-    },
-    {
-      "id": "O5-01-REN",
-      "description": "O5-01 under renaissance-vocal: nothing.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67",
-        "Jeppesen pp.135-151",
-        "S&S pp.101-110",
-        "Cherubini p.19"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
-      "cpt": "r/2 A4/2 | ~/4 B4/8 C5/8 D5/2 | ~/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | D5/4 E5/4 F5/2 | ~/4 E5/4 C5/2 | E5/2 D5/2 | ~/4 C5/4 D5/2 | ~/4 C#5/8 B4/8 C#5/2 | D5/1",
-      "cfPosition": "lower",
-      "profile": "renaissance-vocal",
-      "expect": []
-    },
-    {
-      "id": "O5-02",
-      "description": "Counterpoint below CF1, clean in the strict profile: 2-3 suspensions in bars 3, 8 and the penultimate bar, the one in bar 8 decorated by an anticipation of its resolution (Jeppesen pp.148-149; S&S p.104), passing dissonances on weak quarters and eighths.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67",
-        "Jeppesen pp.135-151",
-        "S&S pp.101-110",
-        "Cherubini p.19"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
-      "cpt": "r/2 D3/2 | ~/4 A3/4 D4/2 | ~/2 C4/2 | ~/4 B3/8 A3/8 B3/2 | D4/2 A3/2 | ~/4 B3/4 C4/2 | B3/4 C4/4 E4/2 | ~/4 D4/4 D4/2 | ~/2 C#4/2 | D4/1",
-      "cfPosition": "upper",
-      "expect": []
-    },
-    {
-      "id": "O5-02-LIT",
-      "description": "O5-02 under fux-literal: nothing.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67",
-        "Jeppesen pp.135-151",
-        "S&S pp.101-110",
-        "Cherubini p.19"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
-      "cpt": "r/2 D3/2 | ~/4 A3/4 D4/2 | ~/2 C4/2 | ~/4 B3/8 A3/8 B3/2 | D4/2 A3/2 | ~/4 B3/4 C4/2 | B3/4 C4/4 E4/2 | ~/4 D4/4 D4/2 | ~/2 C#4/2 | D4/1",
-      "cfPosition": "upper",
-      "profile": "fux-literal",
-      "expect": []
-    },
-    {
-      "id": "O5-02-REN",
-      "description": "O5-02 under renaissance-vocal: nothing.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67",
-        "Jeppesen pp.135-151",
-        "S&S pp.101-110",
-        "Cherubini p.19"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
-      "cpt": "r/2 D3/2 | ~/4 A3/4 D4/2 | ~/2 C4/2 | ~/4 B3/8 A3/8 B3/2 | D4/2 A3/2 | ~/4 B3/4 C4/2 | B3/4 C4/4 E4/2 | ~/4 D4/4 D4/2 | ~/2 C#4/2 | D4/1",
-      "cfPosition": "upper",
-      "profile": "renaissance-vocal",
-      "expect": []
-    },
-    {
-      "id": "O5-03",
-      "description": "O5-01 begun without the opening rest (D5 A4 in bar 1): the strict profile suggests a rest (S&S p.107).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67",
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
-      "cpt": "D5/2 A4/2 | ~/4 B4/8 C5/8 D5/2 | ~/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | D5/4 E5/4 F5/2 | ~/4 E5/4 C5/2 | E5/2 D5/2 | ~/4 C5/4 D5/2 | ~/4 C#5/8 B4/8 C#5/2 | D5/1",
-      "cfPosition": "lower",
-      "expect": [
-        {
-          "rule": "CP5.RHYTHM.OPEN_REST",
-          "severity": "suggestion",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "O5-03-REN",
-      "description": "O5-03 under renaissance-vocal: the opening rest is a permission, not a rule.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
-      "cpt": "D5/2 A4/2 | ~/4 B4/8 C5/8 D5/2 | ~/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | D5/4 E5/4 F5/2 | ~/4 E5/4 C5/2 | E5/2 D5/2 | ~/4 C5/4 D5/2 | ~/4 C#5/8 B4/8 C#5/2 | D5/1",
-      "cfPosition": "lower",
-      "profile": "renaissance-vocal",
-      "expect": []
-    },
-    {
-      "id": "O5-04",
-      "description": "O5-02 with bar 4 in plain halves: three and a half bars of half notes in a row (bars 2-5) exceed the limit of about two bars of one value (S&S pp.102-104; this checker allows two and a half).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
-      "cpt": "r/2 D3/2 | ~/4 A3/4 D4/2 | ~/2 C4/2 | ~/2 B3/2 | D4/2 A3/2 | ~/4 B3/4 C4/2 | B3/4 C4/4 E4/2 | ~/4 D4/4 D4/2 | ~/2 C#4/2 | D4/1",
-      "cfPosition": "upper",
-      "expect": [
-        {
-          "rule": "CP5.RHYTHM.UNIFORM",
-          "severity": "warning",
-          "bar": 2
-        }
-      ]
-    },
-    {
-      "id": "O5-04-REN",
-      "description": "O5-04 under renaissance-vocal: a suggestion (Jeppesen p.140 rule 1 asks only for variety).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151",
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
-      "cpt": "r/2 D3/2 | ~/4 A3/4 D4/2 | ~/2 C4/2 | ~/2 B3/2 | D4/2 A3/2 | ~/4 B3/4 C4/2 | B3/4 C4/4 E4/2 | ~/4 D4/4 D4/2 | ~/2 C#4/2 | D4/1",
-      "cfPosition": "upper",
-      "profile": "renaissance-vocal",
-      "expect": [
-        {
-          "rule": "CP5.RHYTHM.UNIFORM",
-          "severity": "suggestion",
-          "bar": 2
-        }
-      ]
-    },
-    {
-      "id": "O5-04-LIT",
-      "description": "O5-04 under fux-literal: nothing (Fux gives no limit).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
-      "cpt": "r/2 D3/2 | ~/4 A3/4 D4/2 | ~/2 C4/2 | ~/2 B3/2 | D4/2 A3/2 | ~/4 B3/4 C4/2 | B3/4 C4/4 E4/2 | ~/4 D4/4 D4/2 | ~/2 C#4/2 | D4/1",
-      "cfPosition": "upper",
-      "profile": "fux-literal",
-      "expect": []
-    },
-    {
-      "id": "O5-05",
-      "description": "O5-01 ending without a suspension in the penultimate bar (E5 D5 C#5 struck): the strict profile warns (S&S p.107 'by far the best ending'; Fux Figs.82-89; Cherubini p.19 Rule XXXIII).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67",
-        "S&S pp.101-110",
-        "Cherubini p.19"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
-      "cpt": "r/2 A4/2 | ~/4 B4/8 C5/8 D5/2 | ~/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | D5/4 E5/4 F5/2 | ~/4 E5/4 C5/2 | E5/2 D5/2 | ~/4 C5/4 D5/2 | E5/4 D5/4 C#5/2 | D5/1",
-      "cfPosition": "lower",
-      "expect": [
-        {
-          "rule": "CP5.CAD.SUSPENSION",
-          "severity": "warning",
-          "bar": 9
-        }
-      ]
-    },
-    {
-      "id": "O5-05-REN",
-      "description": "O5-05 under renaissance-vocal: a suggestion.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
-      "cpt": "r/2 A4/2 | ~/4 B4/8 C5/8 D5/2 | ~/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | D5/4 E5/4 F5/2 | ~/4 E5/4 C5/2 | E5/2 D5/2 | ~/4 C5/4 D5/2 | E5/4 D5/4 C#5/2 | D5/1",
-      "cfPosition": "lower",
-      "profile": "renaissance-vocal",
-      "expect": [
-        {
-          "rule": "CP5.CAD.SUSPENSION",
-          "severity": "suggestion",
-          "bar": 9
-        }
-      ]
-    },
-    {
-      "id": "O5-06",
-      "description": "O5-01 with a final of two half notes (D5 then a rest): the last bar holds one whole note.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
-      "cpt": "r/2 A4/2 | ~/4 B4/8 C5/8 D5/2 | ~/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | D5/4 E5/4 F5/2 | ~/4 E5/4 C5/2 | E5/2 D5/2 | ~/4 C5/4 D5/2 | ~/4 C#5/8 B4/8 C#5/2 | D5/2 r/2",
-      "cfPosition": "lower",
-      "expect": [
-        {
-          "rule": "CP5.RHYTHM.LAST_BAR",
-          "severity": "error",
-          "bar": 10
-        }
-      ]
-    },
-    {
-      "id": "F5-VALUE",
-      "description": "A dotted quarter is not a fifth-species value, and the eighth after it stands alone.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110",
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "F4 E4",
-      "cpt": "A4/4. B4/8 C5/2 | G4/2 B4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.RHYTHM.VALUE",
-          "severity": "error",
-          "bar": 1
-        },
-        {
-          "rule": "CP5.RHYTHM.PLACE",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-BAR",
-      "description": "A bar that holds only six eighths.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "F4 E4",
-      "cpt": "A4/2 F4/4 | G4/2 C5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.RHYTHM.BAR",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-PLACE-HALF",
-      "description": "A half note on the second quarter (S&S pp.102-103, Ex.5-3: must not occur).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "F4 E4",
-      "cpt": "A4/4 C5/2 A4/4 | G4/2 B4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.RHYTHM.PLACE",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-PLACE-EIGHTH",
-      "description": "Eighths on the downbeat (S&S p.103: only on the second or fourth quarter).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110",
-        "Cherubini p.19"
-      ],
-      "final": "D",
-      "cf": "F4 E4",
-      "cpt": "A4/8 B4/8 C5/4 A4/2 | G4/2 B4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.RHYTHM.PLACE",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-REST",
-      "description": "A rest in the middle of the line.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 F4",
-      "cpt": "A4/2 r/2 | D5/2 A4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.RHYTHM.REST",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-WHOLE",
-      "description": "A whole note in an inner bar (S&S p.101: only the whole note of first species is excluded).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4",
-      "cpt": "A4/2 D5/2 | C5/1 | G4/2 B4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.RHYTHM.WHOLE",
-          "severity": "warning",
-          "bar": 2
-        }
-      ]
-    },
-    {
-      "id": "F5-WHOLE-REN",
-      "description": "F5-WHOLE under renaissance-vocal: nothing.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4",
-      "cpt": "A4/2 D5/2 | C5/1 | G4/2 B4/2",
-      "cfPosition": "lower",
-      "profile": "renaissance-vocal",
-      "fragment": true,
-      "expect": []
-    },
-    {
-      "id": "F5-SHORT-LONG",
-      "description": "Two quarters, then a half that is not tied over (S&S p.103, Ex.5-4 'must not'; Jeppesen p.140 rule 3d; Fux p.67).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67",
-        "Jeppesen pp.135-151",
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "F4 E4",
-      "cpt": "A4/4 B4/4 C5/2 | G4/2 B4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.RHYTHM.SHORT_LONG",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-SHORT-LONG-LIT",
-      "description": "F5-SHORT-LONG under fux-literal: a suggestion (Fux p.67 gives it 'not as a rule but by way of advice').",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67"
-      ],
-      "final": "D",
-      "cf": "F4 E4",
-      "cpt": "A4/4 B4/4 C5/2 | G4/2 B4/2",
-      "cfPosition": "lower",
-      "profile": "fux-literal",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.RHYTHM.SHORT_LONG",
-          "severity": "suggestion",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-SHORT-LONG-REN",
-      "description": "F5-SHORT-LONG under renaissance-vocal: a warning (Jeppesen p.140 rule 3d 'should not').",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "F4 E4",
-      "cpt": "A4/4 B4/4 C5/2 | G4/2 B4/2",
-      "cfPosition": "lower",
-      "profile": "renaissance-vocal",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.RHYTHM.SHORT_LONG",
-          "severity": "warning",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-SHORT-LONG-TIED",
-      "description": "The same two quarters with the half tied over (S&S p.103, Ex.5-5; Fux p.67, Fig.89): nothing.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67",
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "F4 E4",
-      "cpt": "A4/4 B4/4 C5/2 | ~/2 B4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": []
-    },
-    {
-      "id": "F5-RHYTHM-REPEAT",
-      "description": "The same rhythm (half, quarter, quarter) in two bars in a row (S&S p.103, Ex.5-7).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4",
-      "cpt": "A4/2 B4/4 C5/4 | D5/2 E5/4 F5/4 | G5/2 E5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.RHYTHM.REPEAT",
-          "severity": "suggestion",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-TIE-QUARTER",
-      "description": "A quarter tied over the bar line (Jeppesen p.141 rule 5a: the smallest value tied over is a half).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151",
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4",
-      "cpt": "F5/2 E5/4 D5/4 | ~/4 C5/4 D5/2 | ~/2 C5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.TIE.VALUE",
-          "severity": "error",
-          "bar": 2
-        }
-      ]
-    },
-    {
-      "id": "F5-TIE-WHOLE",
-      "description": "A half tied to a whole note (Jeppesen p.141 rule 5a: no shorter note tied to a longer one).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151",
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4",
-      "cpt": "A4/2 D5/2 | ~/1 | C5/2 B4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.TIE.VALUE",
-          "severity": "error",
-          "bar": 2
-        },
-        {
-          "rule": "CP5.RHYTHM.WHOLE",
-          "severity": "warning",
-          "bar": 2
-        }
-      ]
-    },
-    {
-      "id": "F5-TIE-INSIDE",
-      "description": "A tie inside the bar (a whole note written as two tied halves).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151",
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 F4",
-      "cpt": "A4/2 ~/2 | D5/2 A4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.TIE.VALUE",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-EIGHTH-COUNT",
-      "description": "Two pairs of eighths in one bar (S&S p.103: one pair per bar).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110",
-        "Cherubini p.19"
-      ],
-      "final": "D",
-      "cf": "D4 F4",
-      "cpt": "A4/4 B4/8 C5/8 D5/4 C5/8 B4/8 | A4/2 C5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.EIGHTH.COUNT",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-EIGHTH-COUNT-LIT",
-      "description": "F5-EIGHTH-COUNT under fux-literal: a warning (Cherubini p.19 Rule XXX allows two pairs when split between the weak halves).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Cherubini p.19"
-      ],
-      "final": "D",
-      "cf": "D4 F4",
-      "cpt": "A4/4 B4/8 C5/8 D5/4 C5/8 B4/8 | A4/2 C5/2",
-      "cfPosition": "lower",
-      "profile": "fux-literal",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.EIGHTH.COUNT",
-          "severity": "warning",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-EIGHTH-LEAP-FROM",
-      "description": "A leap from an eighth (S&S p.103: never).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110",
-        "Jeppesen pp.92-95"
-      ],
-      "final": "D",
-      "cf": "D4 G4",
-      "cpt": "F5/4 E5/8 D5/8 B4/2 | ~/2 D5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.EIGHTH.MOTION",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-EIGHTH-LEAP-IN",
-      "description": "A leap into the first eighth (S&S p.103: very occasionally possible).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 G4",
-      "cpt": "F5/4 D5/8 C5/8 B4/2 | ~/2 D5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.EIGHTH.MOTION",
-          "severity": "suggestion",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-EIGHTH-LEAP-IN-REN",
-      "description": "F5-EIGHTH-LEAP-IN under renaissance-vocal: a warning (Jeppesen pp.93-94: eighths move by step).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.92-95"
-      ],
-      "final": "D",
-      "cf": "D4 G4",
-      "cpt": "F5/4 D5/8 C5/8 B4/2 | ~/2 D5/2",
-      "cfPosition": "lower",
-      "profile": "renaissance-vocal",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.EIGHTH.MOTION",
-          "severity": "warning",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-EIGHTH-UPPER",
-      "description": "The second eighth above the first, then turning back down: nothing in the strict profile.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 G4",
-      "cpt": "A4/4 B4/8 C5/8 B4/2 | ~/2 D5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": []
-    },
-    {
-      "id": "F5-EIGHTH-UPPER-REN",
-      "description": "The same under renaissance-vocal: a warning (Jeppesen p.94: the second eighth lies above the first only when the line continues upward).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.92-95"
-      ],
-      "final": "D",
-      "cf": "D4 G4",
-      "cpt": "A4/4 B4/8 C5/8 B4/2 | ~/2 D5/2",
-      "cfPosition": "lower",
-      "profile": "renaissance-vocal",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.EIGHTH.MOTION",
-          "severity": "warning",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-REPEAT",
-      "description": "A note struck again (Jeppesen p.94; S&S p.101: each value follows the rules of its species).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.92-95",
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 F4",
-      "cpt": "D5/2 D5/2 | C5/2 A4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.MEL.REPEAT",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-REPEAT-LIT",
-      "description": "F5-REPEAT under fux-literal: one repetition is allowed by the first-species rules.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67"
-      ],
-      "final": "D",
-      "cf": "D4 F4",
-      "cpt": "D5/2 D5/2 | C5/2 A4/2",
-      "cfPosition": "lower",
-      "profile": "fux-literal",
-      "fragment": true,
-      "expect": []
-    },
-    {
-      "id": "F5-ANTICIPATION",
-      "description": "A dissonant anticipation: an unaccented quarter reached by step from above and struck again on the downbeat (Jeppesen p.94, pp.148-149): nothing.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.92-95",
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "E4 F4",
-      "cpt": "C5/2 B4/4 A4/4 | A4/2 C5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": []
-    },
-    {
-      "id": "F5-ANTICIPATION-BAD",
-      "description": "The same dissonant quarter reached from below: neither an anticipation nor a passing note, and the note struck again is a repetition.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.92-95",
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "E4 F4",
-      "cpt": "C5/2 G4/4 A4/4 | A4/2 C5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.VERT.WEAK_DISSONANCE",
-          "severity": "error",
-          "bar": 1
-        },
-        {
-          "rule": "CP5.MEL.REPEAT",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-DECORATION-LEAP",
-      "description": "A 7-6 suspension shortened to a quarter and decorated by a consonant quarter a leap below (S&S p.104, Ex.5-9): nothing.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110",
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "D4 E4",
-      "cpt": "B4/4 C5/4 D5/2 | ~/4 G4/4 C5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": []
-    },
-    {
-      "id": "F5-DECORATION-UP",
-      "description": "A 4-3 suspension decorated by a leap up (S&S p.104: less smooth).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 F4",
-      "cpt": "D5/4 C5/4 B4/2 | ~/4 D5/4 A4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.SUSP.DECORATION",
-          "severity": "suggestion",
-          "bar": 2
-        }
-      ]
-    },
-    {
-      "id": "F5-DECORATION-DISSONANT",
-      "description": "A dissonant decorating quarter (S&S p.104: not allowed).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 E4",
-      "cpt": "B4/4 C5/4 D5/2 | ~/4 A4/4 C5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.SUSP.DECORATION",
-          "severity": "error",
-          "bar": 2
-        }
-      ]
-    },
-    {
-      "id": "F5-EARLY",
-      "description": "A 7-6 resolved on the second quarter (Fux's figure; S&S p.104 'not recommended').",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67",
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 E4",
-      "cpt": "A4/2 D5/2 | ~/4 C5/4 G4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.SUSP.EARLY_RESOLUTION",
-          "severity": "suggestion",
-          "bar": 2
-        }
-      ]
-    },
-    {
-      "id": "F5-EARLY-LIT",
-      "description": "F5-EARLY under fux-literal: nothing (Fux writes it).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67"
-      ],
-      "final": "D",
-      "cf": "D4 E4",
-      "cpt": "A4/2 D5/2 | ~/4 C5/4 G4/2",
-      "cfPosition": "lower",
-      "profile": "fux-literal",
-      "fragment": true,
-      "expect": []
-    },
-    {
-      "id": "F5-EARLY-REN",
-      "description": "F5-EARLY under renaissance-vocal: an error (Jeppesen p.143 'wrong', p.148 'positively not in the style of Palestrina').",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "D4 E4",
-      "cpt": "A4/2 D5/2 | ~/4 C5/4 G4/2",
-      "cfPosition": "lower",
-      "profile": "renaissance-vocal",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.SUSP.EARLY_RESOLUTION",
-          "severity": "error",
-          "bar": 2
-        }
-      ]
-    },
-    {
-      "id": "F5-EARLY-THEN-DISSONANCE",
-      "description": "An early resolution followed by a dissonant half on the third quarter reached by skip: both are reported.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110",
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "D4 E4",
-      "cpt": "A4/2 D5/2 | ~/4 C5/4 A4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.SUSP.EARLY_RESOLUTION",
-          "severity": "suggestion",
-          "bar": 2
-        },
-        {
-          "rule": "CP5.VERT.WEAK_DISSONANCE",
-          "severity": "error",
-          "bar": 2
-        }
-      ]
-    },
-    {
-      "id": "F5-RESOLUTION-UP",
-      "description": "A suspension that moves up.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67",
-        "Jeppesen pp.135-151",
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 E4",
-      "cpt": "A4/2 D5/2 | ~/2 E5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.SUSP.RESOLUTION",
-          "severity": "error",
-          "bar": 2
-        }
-      ]
-    },
-    {
-      "id": "F5-KIND-9-8",
-      "description": "A 9-8 suspension decorated with eighths: the fourth-species judgement of the form applies.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110",
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "G4 D4",
-      "cpt": "B4/2 E5/2 | ~/4 F5/8 E5/8 D5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP4.SUSP.KIND",
-          "severity": "suggestion",
-          "bar": 2
-        }
-      ]
-    },
-    {
-      "id": "F5-KIND-9-8-REN",
-      "description": "F5-KIND-9-8 under renaissance-vocal: an error (as in fourth species).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "G4 D4",
-      "cpt": "B4/2 E5/2 | ~/4 F5/8 E5/8 D5/2",
-      "cfPosition": "lower",
-      "profile": "renaissance-vocal",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP4.SUSP.KIND",
-          "severity": "error",
-          "bar": 2
-        }
-      ]
-    },
-    {
-      "id": "F5-SUSPENDED-OCTAVES",
-      "description": "Octaves before and after a 9-8 (as in fourth species, Fux p.57).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67",
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "E4 D4",
-      "cpt": "C5/2 E5/2 | ~/2 D5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP4.SUSP.KIND",
-          "severity": "suggestion",
-          "bar": 2
-        },
-        {
-          "rule": "CP4.PERFECT.SUSPENDED",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-UNPREPARED",
-      "description": "A dissonance struck on the downbeat.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67",
-        "Jeppesen pp.135-151",
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 E4",
-      "cpt": "A4/2 B4/2 | D5/2 C5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.VERT.DOWNBEAT_DISSONANCE",
-          "severity": "error",
-          "bar": 2
-        }
-      ]
-    },
-    {
-      "id": "F5-PREPARATION-DISSONANT",
-      "description": "A dissonant half tied over: a suspension is prepared by a consonance.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67",
-        "Jeppesen pp.135-151",
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 E4",
-      "cpt": "A4/2 C5/2 | ~/2 B4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.VERT.WEAK_DISSONANCE",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-HALF-AFTER-QUARTER",
-      "description": "A passing dissonant half preceded by a quarter (Jeppesen p.142: not allowed).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "D4 F4 C4",
-      "cpt": "F5/2 D5/2 | ~/4 C5/4 B4/2 | A4/2 C5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.VERT.WEAK_DISSONANCE",
-          "severity": "error",
-          "bar": 2
-        }
-      ]
-    },
-    {
-      "id": "F5-HALF-AFTER-QUARTER-LIT",
-      "description": "F5-HALF-AFTER-QUARTER under fux-literal: nothing.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67"
-      ],
-      "final": "D",
-      "cf": "D4 F4 C4",
-      "cpt": "F5/2 D5/2 | ~/4 C5/4 B4/2 | A4/2 C5/2",
-      "cfPosition": "lower",
-      "profile": "fux-literal",
-      "fragment": true,
-      "expect": []
-    },
-    {
-      "id": "F5-HALF-NEIGHBOUR",
-      "description": "A dissonant neighbour half (second-species rules, Jeppesen p.142).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "D4 F4 A4",
-      "cpt": "A4/2 D5/2 | C5/2 B4/2 | C5/2. E5/4",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.VERT.WEAK_DISSONANCE",
-          "severity": "error",
-          "bar": 2
-        }
-      ]
-    },
-    {
-      "id": "F5-THIRD-UP",
-      "description": "A dissonant third quarter rising after an accented half: allowed as a passing note in the strict profile (Fux's licence, as in third species).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67"
-      ],
-      "final": "D",
-      "cf": "F4 A4",
-      "cpt": "D5/2 E5/4 F5/4 | E5/2 C5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": []
-    },
-    {
-      "id": "F5-THIRD-UP-REN",
-      "description": "F5-THIRD-UP under renaissance-vocal: an error (Jeppesen pp.143-144: rising, only the second of the two quarters may dissonate).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "F4 A4",
-      "cpt": "D5/2 E5/4 F5/4 | E5/2 C5/2",
-      "cfPosition": "lower",
-      "profile": "renaissance-vocal",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.VERT.THIRD_QUARTER",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-THIRD-DOWN-REN",
-      "description": "A dissonant third quarter falling after an accented half: allowed in renaissance-vocal (Jeppesen pp.143-144).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "F4 E4",
-      "cpt": "C5/2 B4/4 A4/4 | G4/2 B4/2",
-      "cfPosition": "lower",
-      "profile": "renaissance-vocal",
-      "fragment": true,
-      "expect": []
-    },
-    {
-      "id": "F5-THIRD-AFTER-QUARTERS",
-      "description": "A dissonant third quarter falling after quarters: a passing note in the strict profile.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67"
-      ],
-      "final": "D",
-      "cf": "F4 E4",
-      "cpt": "D5/4 C5/4 B4/4 A4/4 | G4/2 B4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": []
-    },
-    {
-      "id": "F5-THIRD-AFTER-QUARTERS-REN",
-      "description": "F5-THIRD-AFTER-QUARTERS under renaissance-vocal: an error (Jeppesen p.143: only after an accented half).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "F4 E4",
-      "cpt": "D5/4 C5/4 B4/4 A4/4 | G4/2 B4/2",
-      "cfPosition": "lower",
-      "profile": "renaissance-vocal",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.VERT.THIRD_QUARTER",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-LOWER-NEIGHBOUR",
-      "description": "A dissonant lower neighbour on the fourth quarter: nothing in the strict profile.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151",
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "F4 A4",
-      "cpt": "A4/2 C5/4 B4/4 | C5/2 E5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": []
-    },
-    {
-      "id": "F5-LOWER-NEIGHBOUR-LIT",
-      "description": "F5-LOWER-NEIGHBOUR under fux-literal: an error (Fux shows no dissonant neighbour notes).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67"
-      ],
-      "final": "D",
-      "cf": "F4 A4",
-      "cpt": "A4/2 C5/4 B4/4 | C5/2 E5/2",
-      "cfPosition": "lower",
-      "profile": "fux-literal",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.VERT.WEAK_DISSONANCE",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-UPPER-NEIGHBOUR-LONG",
-      "description": "A dissonant upper neighbour before a half note (Jeppesen p.144): nothing.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "F4 C4",
-      "cpt": "C5/2 A4/4 B4/4 | A4/2 C5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": []
-    },
-    {
-      "id": "F5-UPPER-NEIGHBOUR-SHORT",
-      "description": "A dissonant upper neighbour before a quarter (Jeppesen p.144: only before a half or whole note).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "F4 C4",
-      "cpt": "C5/2 A4/4 B4/4 | A4/4 G4/4 E4/4 G4/4",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.VERT.WEAK_DISSONANCE",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-CAMBIATA",
-      "description": "A cambiata on the fourth quarter whose third note is a half (Jeppesen pp.144-145): nothing.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "A4 G4 F4",
-      "cpt": "C5/2 E5/4 D5/4 | B4/2. C5/4 | D5/2 A4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": []
-    },
-    {
-      "id": "F5-CAMBIATA-UP",
-      "description": "An ascending cambiata (Jeppesen p.146: it disappears from the style).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "A4 F4",
-      "cpt": "E5/2 C5/4 D5/4 | F5/2 E5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP3.CAMBIATA.UP",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-SKIP",
-      "description": "A dissonant quarter left by skip.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67",
-        "Jeppesen pp.135-151",
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "F4 E4",
-      "cpt": "A4/2 D5/4 E5/4 | C5/2 B4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.VERT.WEAK_DISSONANCE",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-UNISON-STRUCK",
-      "description": "A unison struck on the downbeat of an inner bar (S&S p.106: only through a suspension).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 E4 F4",
-      "cpt": "A4/2 F4/2 | E4/2 G4/2 | A4/2. C5/4",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.VERT.UNISON",
-          "severity": "error",
-          "bar": 2
-        }
-      ]
-    },
-    {
-      "id": "F5-UNISON-SKIP",
-      "description": "A weak unison left by skip (S&S p.106: tied over or followed by step).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 E4",
-      "cpt": "F4/2 E4/4 D4/4 | G4/2 B4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.VERT.UNISON",
-          "severity": "warning",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-PARALLEL",
-      "description": "Parallel fifths into a struck downbeat (first-species rules across the bar line).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67",
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 E4",
-      "cpt": "F4/2 A4/2 | B4/2 C5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP1.PERFECT.SIMILAR",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-ACCENTED-OCTAVES",
-      "description": "Octaves on two downbeats with only a half between (S&S p.106: should not occur).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 E4",
-      "cpt": "D5/2 F5/2 | E5/2 C5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.PERFECT.ACCENTED",
-          "severity": "warning",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-ACCENTED-OCTAVES-LIT",
-      "description": "F5-ACCENTED-OCTAVES under fux-literal: nothing.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67"
-      ],
-      "final": "D",
-      "cf": "D4 E4",
-      "cpt": "D5/2 F5/2 | E5/2 C5/2",
-      "cfPosition": "lower",
-      "profile": "fux-literal",
-      "fragment": true,
-      "expect": []
-    },
-    {
-      "id": "F5-ACCENTED-FIFTHS",
-      "description": "Fifths on two downbeats with only a half between, the second reached by a leap (S&S p.106: fifths must not be emphasised).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 E4",
-      "cpt": "A4/2 D5/2 | B4/2 C5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.PERFECT.ACCENTED",
-          "severity": "warning",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-ACCENTED-FIFTHS-REN",
-      "description": "F5-ACCENTED-FIFTHS under renaissance-vocal: a suggestion.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151",
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 E4",
-      "cpt": "A4/2 D5/2 | B4/2 C5/2",
-      "cfPosition": "lower",
-      "profile": "renaissance-vocal",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.PERFECT.ACCENTED",
-          "severity": "suggestion",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-AFTERBEAT",
-      "description": "A fifth on the third quarter, a consonant syncopation shortened to a quarter, then a fifth reached by a leap (S&S p.106, Ex.5-15: should be avoided).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 F4",
-      "cpt": "D5/2 A4/2 | ~/4 C5/4 D5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.PERFECT.AFTERBEAT",
-          "severity": "warning",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-AFTERBEAT-STEP",
-      "description": "The same with the second fifth reached by step, 5 6-5 (S&S p.106, Ex.5-14: good): nothing.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 C4",
-      "cpt": "B4/2 A4/2 | ~/4 G4/4 E4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": []
-    },
-    {
-      "id": "F5-AFTERBEAT-LIT",
-      "description": "F5-AFTERBEAT under fux-literal: nothing.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67"
-      ],
-      "final": "D",
-      "cf": "D4 F4",
-      "cpt": "D5/2 A4/2 | ~/4 C5/4 D5/2",
-      "cfPosition": "lower",
-      "profile": "fux-literal",
-      "fragment": true,
-      "expect": []
-    },
-    {
-      "id": "F5-NEAR",
-      "description": "A fifth on the third quarter, then a fifth on the next downbeat in similar motion (third-species rule; S&S p.106: each value follows its own species).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 C4",
-      "cpt": "D5/2 A4/4 F4/4 | G4/2 E4/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP3.PERFECT.NEAR",
-          "severity": "error",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-NEAR-REN",
-      "description": "F5-NEAR under renaissance-vocal: a warning.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "D4 C4",
-      "cpt": "D5/2 A4/4 F4/4 | G4/2 E4/2",
-      "cfPosition": "lower",
-      "profile": "renaissance-vocal",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP3.PERFECT.NEAR",
-          "severity": "warning",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-LEAP-FROM-QUARTER",
-      "description": "A leap of a sixth out of a quarter (S&S p.107: as a rule a half before a large leap).",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 E4",
-      "cpt": "D5/2 A4/4 F5/4 | E5/2 C5/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [
-        {
-          "rule": "CP5.MEL.LEAP_FROM_QUARTER",
-          "severity": "suggestion",
-          "bar": 1
-        }
-      ]
-    },
-    {
-      "id": "F5-LEAP-FROM-QUARTER-LIT",
-      "description": "F5-LEAP-FROM-QUARTER under fux-literal: nothing.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67"
-      ],
-      "final": "D",
-      "cf": "D4 E4",
-      "cpt": "D5/2 A4/4 F5/4 | E5/2 C5/2",
-      "cfPosition": "lower",
-      "profile": "fux-literal",
-      "fragment": true,
-      "expect": []
-    },
-    {
-      "id": "F5-PENDING-RESOLUTION",
-      "description": "A suspension whose resolution is not yet entered: the judgement waits.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "S&S pp.101-110"
-      ],
-      "final": "D",
-      "cf": "D4 E4",
-      "cpt": "A4/2 D5/2 | ~/4 _/4 _/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [],
-      "deferred": [
-        "CP5.SUSP.RESOLUTION"
-      ]
-    },
-    {
-      "id": "F5-PENDING-WEAK",
-      "description": "A dissonant quarter approached by step whose next note is not yet entered: the judgement waits.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Jeppesen pp.135-151"
-      ],
-      "final": "D",
-      "cf": "F4 A4",
-      "cpt": "A4/2 C5/4 B4/4 | _/2 _/2",
-      "cfPosition": "lower",
-      "fragment": true,
-      "expect": [],
-      "deferred": [
-        "CP5.VERT.WEAK_DISSONANCE"
-      ]
-    },
-    {
-      "id": "O5-07",
-      "description": "O5-01 with its last four bars not yet entered: only what is decidable is reported; whole-line rules wait.",
-      "provenance": "original (Punctus)",
-      "sources": [
-        "Fux/Mann pp.64-67",
-        "Jeppesen pp.135-151",
-        "S&S pp.101-110",
-        "Cherubini p.19"
-      ],
-      "final": "D",
-      "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
-      "cpt": "r/2 A4/2 | ~/4 B4/8 C5/8 D5/2 | ~/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | D5/4 E5/4 F5/2 | ~/4 E5/4 C5/2 | _/2 _/2 | _/2 _/2 | _/2 _/2 | _/1",
-      "cfPosition": "lower",
-      "expect": [],
-      "deferred": [
-        "CP1.CLOSE.INTERVAL",
-        "CP5.CAD.SUSPENSION",
-        "MEL.RANGE.AMBITUS"
-      ]
+   ]
+  },
+  {
+   "id": "X-FUX-FIG82-LIT",
+   "description": "Fux Fig.82 under fux-literal. No errors.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.64 Fig.82",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r/2 A4/2 | ~/4 D4/4 E4/4 F4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 D4/4 D5/2 | ~/4 C5/4 Bb4/4 G4/4 | A4/4 B4/4 C5/2 | ~/2 F5/2 | ~/4 E5/8 D5/8 E5/2 | ~/4 A4/4 D5/2 | ~/2 C#5/2 | D5/1",
+   "fragment": false,
+   "profile": "fux-literal",
+   "expect": [
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "warning",
+     "bar": 5
+    },
+    {
+     "rule": "CP1.CLIMAX.COINCIDENT",
+     "severity": "suggestion",
+     "bar": 7
     }
-  ]
+   ]
+  },
+  {
+   "id": "X-FUX-FIG83",
+   "description": "Fux Fig.83: D mode, counterpoint below. No finding above suggestion.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.64 Fig.83",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "D",
+   "cfPosition": "upper",
+   "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r/2 D4/2 | ~/2 A3/4 B3/4 | C4/4 G3/4 C4/2 | ~/4 B3/8 A3/8 B3/4 A3/4 | G3/4 A3/4 B3/4 C4/4 | D4/4 A3/4 D4/2 | ~/4 E4/4 F4/2 | ~/4 E4/8 D4/8 E4/2 | ~/4 A3/4 D4/2 | ~/2 C#4/2 | D4/1",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CLIMAX.COINCIDENT",
+     "severity": "suggestion",
+     "bar": 7
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG83-LIT",
+   "description": "Fux Fig.83 under fux-literal. No errors.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.64 Fig.83",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "D",
+   "cfPosition": "upper",
+   "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r/2 D4/2 | ~/2 A3/4 B3/4 | C4/4 G3/4 C4/2 | ~/4 B3/8 A3/8 B3/4 A3/4 | G3/4 A3/4 B3/4 C4/4 | D4/4 A3/4 D4/2 | ~/4 E4/4 F4/2 | ~/4 E4/8 D4/8 E4/2 | ~/4 A3/4 D4/2 | ~/2 C#4/2 | D4/1",
+   "fragment": false,
+   "profile": "fux-literal",
+   "expect": [
+    {
+     "rule": "CP1.CLIMAX.COINCIDENT",
+     "severity": "suggestion",
+     "bar": 7
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG84A",
+   "description": "Fux Fig.84 (upper counterpoint): E mode, counterpoint above. The descending runs outline a ninth and a seventh, warnings in the strict profile.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.65 Fig.84",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "E",
+   "cfPosition": "lower",
+   "cf": "E4 C4 D4 C4 A3 A4 G4 E4 F4 E4",
+   "cpt": "r/2 E5/2 | ~/4 D5/4 C5/4 B4/4 | A4/4 G4/4 F4/4 D4/4 | E4/4 G4/4 C5/2 | ~/4 B4/4 A4/4 G4/4 | F4/2 C5/2 | ~/4 B4/8 A4/8 B4/4 A4/4 | G4/4 E4/4 E5/2 | ~/2 D5/2 | E5/1",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 3
+    },
+    {
+     "rule": "CP5.VERT.UNISON",
+     "severity": "warning",
+     "bar": 8
+    },
+    {
+     "rule": "CP5.MEL.LEAP_FROM_QUARTER",
+     "severity": "suggestion",
+     "bar": 8
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG84A-LIT",
+   "description": "Fux Fig.84 (upper counterpoint) under fux-literal. No errors.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.65 Fig.84",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "E",
+   "cfPosition": "lower",
+   "cf": "E4 C4 D4 C4 A3 A4 G4 E4 F4 E4",
+   "cpt": "r/2 E5/2 | ~/4 D5/4 C5/4 B4/4 | A4/4 G4/4 F4/4 D4/4 | E4/4 G4/4 C5/2 | ~/4 B4/4 A4/4 G4/4 | F4/2 C5/2 | ~/4 B4/8 A4/8 B4/4 A4/4 | G4/4 E4/4 E5/2 | ~/2 D5/2 | E5/1",
+   "fragment": false,
+   "profile": "fux-literal",
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG84B",
+   "description": "Fux Fig.84 (lower counterpoint): E mode, counterpoint below. No finding above warning.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.65 Fig.84",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "E",
+   "cfPosition": "upper",
+   "cf": "E4 C4 D4 C4 A3 A4 G4 E4 F4 E4",
+   "cpt": "r/2 E3/2 | A3/4 B3/4 C4/2 | ~/4 B3/8 A3/8 B3/4 G3/4 | A3/2 E3/2 | F3/4 D3/4 F3/2 | ~/4 G3/4 A3/4 B3/4 | C4/4 B3/4 C4/2 | ~/4 D4/4 E4/2 | ~/2 D4/2 | E4/1",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 5
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG84B-LIT",
+   "description": "Fux Fig.84 (lower counterpoint) under fux-literal. No errors.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.65 Fig.84",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "E",
+   "cfPosition": "upper",
+   "cf": "E4 C4 D4 C4 A3 A4 G4 E4 F4 E4",
+   "cpt": "r/2 E3/2 | A3/4 B3/4 C4/2 | ~/4 B3/8 A3/8 B3/4 G3/4 | A3/2 E3/2 | F3/4 D3/4 F3/2 | ~/4 G3/4 A3/4 B3/4 | C4/4 B3/4 C4/2 | ~/4 D4/4 E4/2 | ~/2 D4/2 | E4/1",
+   "fragment": false,
+   "profile": "fux-literal",
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG85A",
+   "description": "Fux Fig.85 (upper counterpoint): F mode, counterpoint above. A unison left by skip (bar 3), a warning in the strict profile.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.65 Fig.85",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "F",
+   "cfPosition": "lower",
+   "cf": "F3 G3 A3 F3 D3 E3 F3 C4 A3 F3 G3 F3",
+   "cpt": "r/2 F4/2 | ~/2 E4/4 D4/4 | C4/4 A3/4 C4/2 | ~/4 A3/4 D4/2 | ~/4 C4/4 Bb3/4 A3/4 | G3/2 C4/4 Bb3/4 | A3/2 A4/2 | ~/2 G4/2 | A4/4 G4/4 F4/4 E4/4 | D4/4 C4/4 F4/2 | ~/2 E4/2 | F4/1",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP5.VERT.UNISON",
+     "severity": "warning",
+     "bar": 3
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 3
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG85A-LIT",
+   "description": "Fux Fig.85 (upper counterpoint) under fux-literal. No errors.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.65 Fig.85",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "F",
+   "cfPosition": "lower",
+   "cf": "F3 G3 A3 F3 D3 E3 F3 C4 A3 F3 G3 F3",
+   "cpt": "r/2 F4/2 | ~/2 E4/4 D4/4 | C4/4 A3/4 C4/2 | ~/4 A3/4 D4/2 | ~/4 C4/4 Bb3/4 A3/4 | G3/2 C4/4 Bb3/4 | A3/2 A4/2 | ~/2 G4/2 | A4/4 G4/4 F4/4 E4/4 | D4/4 C4/4 F4/2 | ~/2 E4/2 | F4/1",
+   "fragment": false,
+   "profile": "fux-literal",
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 3
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG85B",
+   "description": "Fux Fig.85 (lower counterpoint): F mode, counterpoint below. Bar 2 resolves the 2-3 suspension on the first eighth of the second quarter (F3 tied, E3 D3 eighths, C3), which CP5.SUSP.RESOLUTION reads as a resolution by skip (open question Q58). Bar 10 strikes D3 again after the half D3 of bar 9 (checked against the page image), an error in the strict profile only.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.65 Fig.85",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "F",
+   "cfPosition": "upper",
+   "cf": "F3 G3 A3 F3 D3 E3 F3 C4 A3 F3 G3 F3",
+   "cpt": "r/2 F3/2 | ~/4 E3/8 D3/8 C3/4 Bb2/4 | A2/4 G2/4 F2/2 | ~/4 A2/4 Bb2/2 | ~/4 C3/4 D3/2 | ~/2 C3/4 Bb2/4 | A2/2 F3/2 | E3/2 F3/2 | ~/4 E3/4 D3/2 | D3/4 E3/4 F3/2 | ~/2 E3/2 | F3/1",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP5.SUSP.RESOLUTION",
+     "severity": "error",
+     "bar": 2
+    },
+    {
+     "rule": "CP5.RHYTHM.REPEAT",
+     "severity": "suggestion",
+     "bar": 4
+    },
+    {
+     "rule": "CP5.MEL.REPEAT",
+     "severity": "error",
+     "bar": 9
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG85B-LIT",
+   "description": "Fux Fig.85 (lower counterpoint) under fux-literal. The suspension resolved on an eighth in bar 2 is still an error (Q58).",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.65 Fig.85",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "F",
+   "cfPosition": "upper",
+   "cf": "F3 G3 A3 F3 D3 E3 F3 C4 A3 F3 G3 F3",
+   "cpt": "r/2 F3/2 | ~/4 E3/8 D3/8 C3/4 Bb2/4 | A2/4 G2/4 F2/2 | ~/4 A2/4 Bb2/2 | ~/4 C3/4 D3/2 | ~/2 C3/4 Bb2/4 | A2/2 F3/2 | E3/2 F3/2 | ~/4 E3/4 D3/2 | D3/4 E3/4 F3/2 | ~/2 E3/2 | F3/1",
+   "fragment": false,
+   "profile": "fux-literal",
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP5.SUSP.RESOLUTION",
+     "severity": "error",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG86A",
+   "description": "Fux Fig.86 (upper counterpoint): G mode, counterpoint above. The tie from bar 11 into bar 12 (A4, a 7-6 suspension resolved on the second quarter) falls at a system break in Mann and is restored here from the page image.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.66 Fig.86",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "G",
+   "cfPosition": "lower",
+   "cf": "G3 C4 B3 G3 C4 E4 D4 G4 E4 C4 D4 B3 A3 G3",
+   "cpt": "r/2 G4/2 | ~/4 F4/4 E4/4 D4/8 C4/8 | D4/2 G4/4 A4/4 | B4/4 C5/4 D5/4 B4/4 | E5/4 D5/4 C5/2 | ~/4 B4/4 A4/4 G4/4 | A4/4 B4/8 C5/8 D5/4 C5/4 | B4/4 G4/4 B4/2 | ~/4 A4/4 G4/2 | ~/4 F4/4 E4/4 G4/4 | F#4/4 G4/4 A4/2 | ~/4 G4/4 G4/2 | ~/2 F#4/2 | G4/1",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 2
+    },
+    {
+     "rule": "CP5.VERT.UNISON",
+     "severity": "warning",
+     "bar": 8
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "warning",
+     "bar": 11
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG86A-LIT",
+   "description": "Fux Fig.86 (upper counterpoint) under fux-literal. No errors.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.66 Fig.86",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "G",
+   "cfPosition": "lower",
+   "cf": "G3 C4 B3 G3 C4 E4 D4 G4 E4 C4 D4 B3 A3 G3",
+   "cpt": "r/2 G4/2 | ~/4 F4/4 E4/4 D4/8 C4/8 | D4/2 G4/4 A4/4 | B4/4 C5/4 D5/4 B4/4 | E5/4 D5/4 C5/2 | ~/4 B4/4 A4/4 G4/4 | A4/4 B4/8 C5/8 D5/4 C5/4 | B4/4 G4/4 B4/2 | ~/4 A4/4 G4/2 | ~/4 F4/4 E4/4 G4/4 | F#4/4 G4/4 A4/2 | ~/4 G4/4 G4/2 | ~/2 F#4/2 | G4/1",
+   "fragment": false,
+   "profile": "fux-literal",
+   "expect": [
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "warning",
+     "bar": 11
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG86B",
+   "description": "Fux Fig.86 (lower counterpoint): G mode, counterpoint below. Bar 7 has a dissonant lower neighbour on the fourth quarter (A3 under D4, between two B3s), allowed in the strict profile.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.66 Fig.86",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "G",
+   "cfPosition": "upper",
+   "cf": "G3 C4 B3 G3 C4 E4 D4 G4 E4 C4 D4 B3 A3 G3",
+   "cpt": "r/2 G3/2 | E3/2 A3/2 | ~/2 G3/4 F3/4 | E3/4 C3/4 E3/2 | ~/2 A3/2 | ~/4 B3/4 C4/2 | ~/2 B3/4 A3/4 | B3/2 E4/4 D4/4 | C4/4 B3/4 A3/2 | ~/4 B3/4 C4/2 | ~/2 B3/4 A3/4 | G3/4 D3/4 G3/2 | ~/2 F#3/2 | G3/1",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP5.VERT.UNISON",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 4
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "bar": 4
+    },
+    {
+     "rule": "CP1.CLIMAX.COINCIDENT",
+     "severity": "suggestion",
+     "bar": 8
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 10
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG86B-LIT",
+   "description": "Fux Fig.86 (lower counterpoint) under fux-literal. The dissonant lower neighbour in bar 7 is an error in fux-literal, which follows Fux's third species, where he shows none (Q33; open question Q59).",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.66 Fig.86",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "G",
+   "cfPosition": "upper",
+   "cf": "G3 C4 B3 G3 C4 E4 D4 G4 E4 C4 D4 B3 A3 G3",
+   "cpt": "r/2 G3/2 | E3/2 A3/2 | ~/2 G3/4 F3/4 | E3/4 C3/4 E3/2 | ~/2 A3/2 | ~/4 B3/4 C4/2 | ~/2 B3/4 A3/4 | B3/2 E4/4 D4/4 | C4/4 B3/4 A3/2 | ~/4 B3/4 C4/2 | ~/2 B3/4 A3/4 | G3/4 D3/4 G3/2 | ~/2 F#3/2 | G3/1",
+   "fragment": false,
+   "profile": "fux-literal",
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 4
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "suggestion",
+     "bar": 4
+    },
+    {
+     "rule": "CP5.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 7
+    },
+    {
+     "rule": "CP1.CLIMAX.COINCIDENT",
+     "severity": "suggestion",
+     "bar": 8
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG87A",
+   "description": "Fux Fig.87 (upper counterpoint): A mode, counterpoint above. No finding above suggestion.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.66 Fig.87",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "A",
+   "cfPosition": "lower",
+   "cf": "A3 C4 B3 D4 C4 E4 F4 E4 D4 C4 B3 A3",
+   "cpt": "r/2 A4/2 | ~/2 G4/4 A4/4 | B4/4 G4/4 B4/2 | ~/2 A4/4 B4/4 | C5/4 G4/4 C5/2 | ~/4 B4/8 A4/8 B4/4 C5/4 | D5/4 A4/4 D5/2 | ~/4 C5/4 C5/2 | ~/4 B4/8 A4/8 B4/2 | ~/4 E4/4 A4/2 | ~/2 G#4/2 | A4/1",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.CLIMAX.COINCIDENT",
+     "severity": "suggestion",
+     "bar": 7
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG87A-LIT",
+   "description": "Fux Fig.87 (upper counterpoint) under fux-literal. No errors.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.66 Fig.87",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "A",
+   "cfPosition": "lower",
+   "cf": "A3 C4 B3 D4 C4 E4 F4 E4 D4 C4 B3 A3",
+   "cpt": "r/2 A4/2 | ~/2 G4/4 A4/4 | B4/4 G4/4 B4/2 | ~/2 A4/4 B4/4 | C5/4 G4/4 C5/2 | ~/4 B4/8 A4/8 B4/4 C5/4 | D5/4 A4/4 D5/2 | ~/4 C5/4 C5/2 | ~/4 B4/8 A4/8 B4/2 | ~/4 E4/4 A4/2 | ~/2 G#4/2 | A4/1",
+   "fragment": false,
+   "profile": "fux-literal",
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.CLIMAX.COINCIDENT",
+     "severity": "suggestion",
+     "bar": 7
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG87B",
+   "description": "Fux Fig.87 (lower counterpoint): A mode, counterpoint below. No finding above suggestion.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.66 Fig.87",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "A",
+   "cfPosition": "upper",
+   "cf": "A3 C4 B3 D4 C4 E4 F4 E4 D4 C4 B3 A3",
+   "cpt": "r/2 A3/2 | ~/4 G3/4 E3/4 F3/4 | G3/4 D3/4 G3/2 | ~/4 A3/4 B3/2 | ~/2 A3/2 | ~/4 B3/4 C4/4 B3/4 | A3/2 D4/2 | ~/4 C4/4 C4/2 | ~/4 B3/8 A3/8 B3/2 | ~/4 E3/4 A3/2 | ~/2 G#3/2 | A3/1",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CLIMAX.COINCIDENT",
+     "severity": "suggestion",
+     "bar": 7
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG87B-LIT",
+   "description": "Fux Fig.87 (lower counterpoint) under fux-literal. No errors.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.66 Fig.87",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "A",
+   "cfPosition": "upper",
+   "cf": "A3 C4 B3 D4 C4 E4 F4 E4 D4 C4 B3 A3",
+   "cpt": "r/2 A3/2 | ~/4 G3/4 E3/4 F3/4 | G3/4 D3/4 G3/2 | ~/4 A3/4 B3/2 | ~/2 A3/2 | ~/4 B3/4 C4/4 B3/4 | A3/2 D4/2 | ~/4 C4/4 C4/2 | ~/4 B3/8 A3/8 B3/2 | ~/4 E3/4 A3/2 | ~/2 G#3/2 | A3/1",
+   "fragment": false,
+   "profile": "fux-literal",
+   "expect": [
+    {
+     "rule": "CP1.CLIMAX.COINCIDENT",
+     "severity": "suggestion",
+     "bar": 7
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG88A",
+   "description": "Fux Fig.88 (upper counterpoint): C mode, counterpoint above. Bar 5 has two quarters and then an untied half, the very spot Fux marks N.B. and improves in Fig.89 (p.67): an error in the strict profile (Q47), a suggestion in fux-literal.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.66 Fig.88",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4 D4 F4 E4 G4 F4 E4 D4 C4",
+   "cpt": "r/2 C5/2 | ~/2 B4/2 | A4/4 B4/4 C5/4 D5/4 | E5/2 D5/4 C5/4 | B4/4 A4/4 G4/2 | A4/2 D5/2 | ~/4 G4/4 C5/2 | ~/2 B4/2 | C5/1",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP5.RHYTHM.SHORT_LONG",
+     "severity": "error",
+     "bar": 5
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 6
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG88A-LIT",
+   "description": "Fux Fig.88 (upper counterpoint) under fux-literal. No errors.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.66 Fig.88",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4 D4 F4 E4 G4 F4 E4 D4 C4",
+   "cpt": "r/2 C5/2 | ~/2 B4/2 | A4/4 B4/4 C5/4 D5/4 | E5/2 D5/4 C5/4 | B4/4 A4/4 G4/2 | A4/2 D5/2 | ~/4 G4/4 C5/2 | ~/2 B4/2 | C5/1",
+   "fragment": false,
+   "profile": "fux-literal",
+   "expect": [
+    {
+     "rule": "CP5.RHYTHM.SHORT_LONG",
+     "severity": "suggestion",
+     "bar": 5
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 6
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG88B",
+   "description": "Fux Fig.88 (lower counterpoint): C mode, counterpoint below. No finding above suggestion.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.66 Fig.88",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "C4 D4 F4 E4 G4 F4 E4 D4 C4",
+   "cpt": "r/2 C4/2 | ~/2 B3/2 | A3/2 D4/2 | ~/4 C4/8 B3/8 C4/2 | ~/4 D4/4 E4/2 | ~/4 A3/4 D4/2 | ~/4 C4/4 C4/2 | ~/2 B3/2 | C4/1",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CLIMAX.COINCIDENT",
+     "severity": "suggestion",
+     "bar": 5
+    },
+    {
+     "rule": "CP5.RHYTHM.REPEAT",
+     "severity": "suggestion",
+     "bar": 5
+    },
+    {
+     "rule": "CP5.RHYTHM.REPEAT",
+     "severity": "suggestion",
+     "bar": 6
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG88B-LIT",
+   "description": "Fux Fig.88 (lower counterpoint) under fux-literal. No errors.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+   "sources": [
+    "Fux/Mann p.66 Fig.88",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "C4 D4 F4 E4 G4 F4 E4 D4 C4",
+   "cpt": "r/2 C4/2 | ~/2 B3/2 | A3/2 D4/2 | ~/4 C4/8 B3/8 C4/2 | ~/4 D4/4 E4/2 | ~/4 A3/4 D4/2 | ~/4 C4/4 C4/2 | ~/2 B3/2 | C4/1",
+   "fragment": false,
+   "profile": "fux-literal",
+   "expect": [
+    {
+     "rule": "CP1.CLIMAX.COINCIDENT",
+     "severity": "suggestion",
+     "bar": 5
+    }
+   ]
+  },
+  {
+   "id": "O5-01",
+   "description": "Counterpoint above CF1, clean in the strict profile. It opens after a half rest, mixes halves, quarters and one pair of eighths per decorated bar, uses consonant syncopations (bars 2, 6, 8), the one in bar 2 shortened to a quarter (S&S Ex.5-11), a 7-6 (bar 3), a 4-3 decorated with eighths (bar 4) and a cadential 7-6 decorated with eighths into the raised leading tone.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67",
+    "Jeppesen pp.135-151",
+    "S&S pp.101-110",
+    "Cherubini p.19"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r/2 A4/2 | ~/4 B4/8 C5/8 D5/2 | ~/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | D5/4 E5/4 F5/2 | ~/4 E5/4 C5/2 | E5/2 D5/2 | ~/4 C5/4 D5/2 | ~/4 C#5/8 B4/8 C#5/2 | D5/1",
+   "cfPosition": "lower",
+   "expect": []
+  },
+  {
+   "id": "O5-01-LIT",
+   "description": "O5-01 under fux-literal: nothing.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67",
+    "Jeppesen pp.135-151",
+    "S&S pp.101-110",
+    "Cherubini p.19"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r/2 A4/2 | ~/4 B4/8 C5/8 D5/2 | ~/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | D5/4 E5/4 F5/2 | ~/4 E5/4 C5/2 | E5/2 D5/2 | ~/4 C5/4 D5/2 | ~/4 C#5/8 B4/8 C#5/2 | D5/1",
+   "cfPosition": "lower",
+   "profile": "fux-literal",
+   "expect": []
+  },
+  {
+   "id": "O5-01-REN",
+   "description": "O5-01 under renaissance-vocal: nothing.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67",
+    "Jeppesen pp.135-151",
+    "S&S pp.101-110",
+    "Cherubini p.19"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r/2 A4/2 | ~/4 B4/8 C5/8 D5/2 | ~/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | D5/4 E5/4 F5/2 | ~/4 E5/4 C5/2 | E5/2 D5/2 | ~/4 C5/4 D5/2 | ~/4 C#5/8 B4/8 C#5/2 | D5/1",
+   "cfPosition": "lower",
+   "profile": "renaissance-vocal",
+   "expect": []
+  },
+  {
+   "id": "O5-02",
+   "description": "Counterpoint below CF1, clean in the strict profile: 2-3 suspensions in bars 3, 8 and the penultimate bar, the one in bar 8 decorated by an anticipation of its resolution (Jeppesen pp.148-149; S&S p.104), passing dissonances on weak quarters and eighths.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67",
+    "Jeppesen pp.135-151",
+    "S&S pp.101-110",
+    "Cherubini p.19"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r/2 D3/2 | ~/4 A3/4 D4/2 | ~/2 C4/2 | ~/4 B3/8 A3/8 B3/2 | D4/2 A3/2 | ~/4 B3/4 C4/2 | B3/4 C4/4 E4/2 | ~/4 D4/4 D4/2 | ~/2 C#4/2 | D4/1",
+   "cfPosition": "upper",
+   "expect": []
+  },
+  {
+   "id": "O5-02-LIT",
+   "description": "O5-02 under fux-literal: nothing.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67",
+    "Jeppesen pp.135-151",
+    "S&S pp.101-110",
+    "Cherubini p.19"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r/2 D3/2 | ~/4 A3/4 D4/2 | ~/2 C4/2 | ~/4 B3/8 A3/8 B3/2 | D4/2 A3/2 | ~/4 B3/4 C4/2 | B3/4 C4/4 E4/2 | ~/4 D4/4 D4/2 | ~/2 C#4/2 | D4/1",
+   "cfPosition": "upper",
+   "profile": "fux-literal",
+   "expect": []
+  },
+  {
+   "id": "O5-02-REN",
+   "description": "O5-02 under renaissance-vocal: nothing.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67",
+    "Jeppesen pp.135-151",
+    "S&S pp.101-110",
+    "Cherubini p.19"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r/2 D3/2 | ~/4 A3/4 D4/2 | ~/2 C4/2 | ~/4 B3/8 A3/8 B3/2 | D4/2 A3/2 | ~/4 B3/4 C4/2 | B3/4 C4/4 E4/2 | ~/4 D4/4 D4/2 | ~/2 C#4/2 | D4/1",
+   "cfPosition": "upper",
+   "profile": "renaissance-vocal",
+   "expect": []
+  },
+  {
+   "id": "O5-03",
+   "description": "O5-01 begun without the opening rest (D5 A4 in bar 1): the strict profile suggests a rest (S&S p.107).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67",
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D5/2 A4/2 | ~/4 B4/8 C5/8 D5/2 | ~/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | D5/4 E5/4 F5/2 | ~/4 E5/4 C5/2 | E5/2 D5/2 | ~/4 C5/4 D5/2 | ~/4 C#5/8 B4/8 C#5/2 | D5/1",
+   "cfPosition": "lower",
+   "expect": [
+    {
+     "rule": "CP5.RHYTHM.OPEN_REST",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "O5-03-REN",
+   "description": "O5-03 under renaissance-vocal: the opening rest is a permission, not a rule.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D5/2 A4/2 | ~/4 B4/8 C5/8 D5/2 | ~/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | D5/4 E5/4 F5/2 | ~/4 E5/4 C5/2 | E5/2 D5/2 | ~/4 C5/4 D5/2 | ~/4 C#5/8 B4/8 C#5/2 | D5/1",
+   "cfPosition": "lower",
+   "profile": "renaissance-vocal",
+   "expect": []
+  },
+  {
+   "id": "O5-04",
+   "description": "O5-02 with bar 4 in plain halves: three and a half bars of half notes in a row (bars 2-5) exceed the limit of about two bars of one value (S&S pp.102-104; this checker allows two and a half).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r/2 D3/2 | ~/4 A3/4 D4/2 | ~/2 C4/2 | ~/2 B3/2 | D4/2 A3/2 | ~/4 B3/4 C4/2 | B3/4 C4/4 E4/2 | ~/4 D4/4 D4/2 | ~/2 C#4/2 | D4/1",
+   "cfPosition": "upper",
+   "expect": [
+    {
+     "rule": "CP5.RHYTHM.UNIFORM",
+     "severity": "warning",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "O5-04-REN",
+   "description": "O5-04 under renaissance-vocal: a suggestion (Jeppesen p.140 rule 1 asks only for variety).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151",
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r/2 D3/2 | ~/4 A3/4 D4/2 | ~/2 C4/2 | ~/2 B3/2 | D4/2 A3/2 | ~/4 B3/4 C4/2 | B3/4 C4/4 E4/2 | ~/4 D4/4 D4/2 | ~/2 C#4/2 | D4/1",
+   "cfPosition": "upper",
+   "profile": "renaissance-vocal",
+   "expect": [
+    {
+     "rule": "CP5.RHYTHM.UNIFORM",
+     "severity": "suggestion",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "O5-04-LIT",
+   "description": "O5-04 under fux-literal: nothing (Fux gives no limit).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r/2 D3/2 | ~/4 A3/4 D4/2 | ~/2 C4/2 | ~/2 B3/2 | D4/2 A3/2 | ~/4 B3/4 C4/2 | B3/4 C4/4 E4/2 | ~/4 D4/4 D4/2 | ~/2 C#4/2 | D4/1",
+   "cfPosition": "upper",
+   "profile": "fux-literal",
+   "expect": []
+  },
+  {
+   "id": "O5-05",
+   "description": "O5-01 ending without a suspension in the penultimate bar (E5 D5 C#5 struck): the strict profile warns (S&S p.107 'by far the best ending'; Fux Figs.82-89; Cherubini p.19 Rule XXXIII).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67",
+    "S&S pp.101-110",
+    "Cherubini p.19"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r/2 A4/2 | ~/4 B4/8 C5/8 D5/2 | ~/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | D5/4 E5/4 F5/2 | ~/4 E5/4 C5/2 | E5/2 D5/2 | ~/4 C5/4 D5/2 | E5/4 D5/4 C#5/2 | D5/1",
+   "cfPosition": "lower",
+   "expect": [
+    {
+     "rule": "CP5.CAD.SUSPENSION",
+     "severity": "warning",
+     "bar": 9
+    }
+   ]
+  },
+  {
+   "id": "O5-05-REN",
+   "description": "O5-05 under renaissance-vocal: a suggestion.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r/2 A4/2 | ~/4 B4/8 C5/8 D5/2 | ~/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | D5/4 E5/4 F5/2 | ~/4 E5/4 C5/2 | E5/2 D5/2 | ~/4 C5/4 D5/2 | E5/4 D5/4 C#5/2 | D5/1",
+   "cfPosition": "lower",
+   "profile": "renaissance-vocal",
+   "expect": [
+    {
+     "rule": "CP5.CAD.SUSPENSION",
+     "severity": "suggestion",
+     "bar": 9
+    }
+   ]
+  },
+  {
+   "id": "O5-06",
+   "description": "O5-01 with a final of two half notes (D5 then a rest): the last bar holds one whole note.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r/2 A4/2 | ~/4 B4/8 C5/8 D5/2 | ~/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | D5/4 E5/4 F5/2 | ~/4 E5/4 C5/2 | E5/2 D5/2 | ~/4 C5/4 D5/2 | ~/4 C#5/8 B4/8 C#5/2 | D5/2 r/2",
+   "cfPosition": "lower",
+   "expect": [
+    {
+     "rule": "CP5.RHYTHM.LAST_BAR",
+     "severity": "error",
+     "bar": 10
+    }
+   ]
+  },
+  {
+   "id": "F5-VALUE",
+   "description": "A dotted quarter is not a fifth-species value, and the eighth after it stands alone.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110",
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "F4 E4",
+   "cpt": "A4/4. B4/8 C5/2 | G4/2 B4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.RHYTHM.VALUE",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "CP5.RHYTHM.PLACE",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-BAR",
+   "description": "A bar that holds only six eighths.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "F4 E4",
+   "cpt": "A4/2 F4/4 | G4/2 C5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.RHYTHM.BAR",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-PLACE-HALF",
+   "description": "A half note on the second quarter (S&S pp.102-103, Ex.5-3: must not occur).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "F4 E4",
+   "cpt": "A4/4 C5/2 A4/4 | G4/2 B4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.RHYTHM.PLACE",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-PLACE-EIGHTH",
+   "description": "Eighths on the downbeat (S&S p.103: only on the second or fourth quarter).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110",
+    "Cherubini p.19"
+   ],
+   "final": "D",
+   "cf": "F4 E4",
+   "cpt": "A4/8 B4/8 C5/4 A4/2 | G4/2 B4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.RHYTHM.PLACE",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-REST",
+   "description": "A rest in the middle of the line.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 F4",
+   "cpt": "A4/2 r/2 | D5/2 A4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.RHYTHM.REST",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-WHOLE",
+   "description": "A whole note in an inner bar (S&S p.101: only the whole note of first species is excluded).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4",
+   "cpt": "A4/2 D5/2 | C5/1 | G4/2 B4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.RHYTHM.WHOLE",
+     "severity": "warning",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F5-WHOLE-REN",
+   "description": "F5-WHOLE under renaissance-vocal: nothing.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4",
+   "cpt": "A4/2 D5/2 | C5/1 | G4/2 B4/2",
+   "cfPosition": "lower",
+   "profile": "renaissance-vocal",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F5-SHORT-LONG",
+   "description": "Two quarters, then a half that is not tied over (S&S p.103, Ex.5-4 'must not'; Jeppesen p.140 rule 3d; Fux p.67).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67",
+    "Jeppesen pp.135-151",
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "F4 E4",
+   "cpt": "A4/4 B4/4 C5/2 | G4/2 B4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.RHYTHM.SHORT_LONG",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-SHORT-LONG-LIT",
+   "description": "F5-SHORT-LONG under fux-literal: a suggestion (Fux p.67 gives it 'not as a rule but by way of advice').",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67"
+   ],
+   "final": "D",
+   "cf": "F4 E4",
+   "cpt": "A4/4 B4/4 C5/2 | G4/2 B4/2",
+   "cfPosition": "lower",
+   "profile": "fux-literal",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.RHYTHM.SHORT_LONG",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-SHORT-LONG-REN",
+   "description": "F5-SHORT-LONG under renaissance-vocal: a warning (Jeppesen p.140 rule 3d 'should not').",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "F4 E4",
+   "cpt": "A4/4 B4/4 C5/2 | G4/2 B4/2",
+   "cfPosition": "lower",
+   "profile": "renaissance-vocal",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.RHYTHM.SHORT_LONG",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-SHORT-LONG-TIED",
+   "description": "The same two quarters with the half tied over (S&S p.103, Ex.5-5; Fux p.67, Fig.89): nothing.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67",
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "F4 E4",
+   "cpt": "A4/4 B4/4 C5/2 | ~/2 B4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F5-RHYTHM-REPEAT",
+   "description": "The same rhythm (half, quarter, quarter) in two bars in a row (S&S p.103, Ex.5-7).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4",
+   "cpt": "A4/2 B4/4 C5/4 | D5/2 E5/4 F5/4 | G5/2 E5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.RHYTHM.REPEAT",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-TIE-QUARTER",
+   "description": "A quarter tied over the bar line (Jeppesen p.141 rule 5a: the smallest value tied over is a half).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151",
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4",
+   "cpt": "F5/2 E5/4 D5/4 | ~/4 C5/4 D5/2 | ~/2 C5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.TIE.VALUE",
+     "severity": "error",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F5-TIE-WHOLE",
+   "description": "A half tied to a whole note (Jeppesen p.141 rule 5a: no shorter note tied to a longer one).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151",
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4",
+   "cpt": "A4/2 D5/2 | ~/1 | C5/2 B4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.TIE.VALUE",
+     "severity": "error",
+     "bar": 2
+    },
+    {
+     "rule": "CP5.RHYTHM.WHOLE",
+     "severity": "warning",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F5-TIE-INSIDE",
+   "description": "A tie inside the bar (a whole note written as two tied halves).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151",
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 F4",
+   "cpt": "A4/2 ~/2 | D5/2 A4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.TIE.VALUE",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-EIGHTH-COUNT",
+   "description": "Two pairs of eighths in one bar (S&S p.103: one pair per bar).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110",
+    "Cherubini p.19"
+   ],
+   "final": "D",
+   "cf": "D4 F4",
+   "cpt": "A4/4 B4/8 C5/8 D5/4 C5/8 B4/8 | A4/2 C5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.EIGHTH.COUNT",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-EIGHTH-COUNT-LIT",
+   "description": "F5-EIGHTH-COUNT under fux-literal: a warning (Cherubini p.19 Rule XXX allows two pairs when split between the weak halves).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Cherubini p.19"
+   ],
+   "final": "D",
+   "cf": "D4 F4",
+   "cpt": "A4/4 B4/8 C5/8 D5/4 C5/8 B4/8 | A4/2 C5/2",
+   "cfPosition": "lower",
+   "profile": "fux-literal",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.EIGHTH.COUNT",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-EIGHTH-LEAP-FROM",
+   "description": "A leap from an eighth (S&S p.103: never).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110",
+    "Jeppesen pp.92-95"
+   ],
+   "final": "D",
+   "cf": "D4 G4",
+   "cpt": "F5/4 E5/8 D5/8 B4/2 | ~/2 D5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.EIGHTH.MOTION",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-EIGHTH-LEAP-IN",
+   "description": "A leap into the first eighth (S&S p.103: very occasionally possible).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 G4",
+   "cpt": "F5/4 D5/8 C5/8 B4/2 | ~/2 D5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.EIGHTH.MOTION",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-EIGHTH-LEAP-IN-REN",
+   "description": "F5-EIGHTH-LEAP-IN under renaissance-vocal: a warning (Jeppesen pp.93-94: eighths move by step).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.92-95"
+   ],
+   "final": "D",
+   "cf": "D4 G4",
+   "cpt": "F5/4 D5/8 C5/8 B4/2 | ~/2 D5/2",
+   "cfPosition": "lower",
+   "profile": "renaissance-vocal",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.EIGHTH.MOTION",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-EIGHTH-UPPER",
+   "description": "The second eighth above the first, then turning back down: nothing in the strict profile.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 G4",
+   "cpt": "A4/4 B4/8 C5/8 B4/2 | ~/2 D5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F5-EIGHTH-UPPER-REN",
+   "description": "The same under renaissance-vocal: a warning (Jeppesen p.94: the second eighth lies above the first only when the line continues upward).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.92-95"
+   ],
+   "final": "D",
+   "cf": "D4 G4",
+   "cpt": "A4/4 B4/8 C5/8 B4/2 | ~/2 D5/2",
+   "cfPosition": "lower",
+   "profile": "renaissance-vocal",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.EIGHTH.MOTION",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-REPEAT",
+   "description": "A note struck again (Jeppesen p.94; S&S p.101: each value follows the rules of its species).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.92-95",
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 F4",
+   "cpt": "D5/2 D5/2 | C5/2 A4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.MEL.REPEAT",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-REPEAT-LIT",
+   "description": "F5-REPEAT under fux-literal: one repetition is allowed by the first-species rules.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67"
+   ],
+   "final": "D",
+   "cf": "D4 F4",
+   "cpt": "D5/2 D5/2 | C5/2 A4/2",
+   "cfPosition": "lower",
+   "profile": "fux-literal",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F5-ANTICIPATION",
+   "description": "A dissonant anticipation: an unaccented quarter reached by step from above and struck again on the downbeat (Jeppesen p.94, pp.148-149): nothing.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.92-95",
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "E4 F4",
+   "cpt": "C5/2 B4/4 A4/4 | A4/2 C5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F5-ANTICIPATION-BAD",
+   "description": "The same dissonant quarter reached from below: neither an anticipation nor a passing note, and the note struck again is a repetition.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.92-95",
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "E4 F4",
+   "cpt": "C5/2 G4/4 A4/4 | A4/2 C5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "CP5.MEL.REPEAT",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-DECORATION-LEAP",
+   "description": "A 7-6 suspension shortened to a quarter and decorated by a consonant quarter a leap below (S&S p.104, Ex.5-9): nothing.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110",
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "D4 E4",
+   "cpt": "B4/4 C5/4 D5/2 | ~/4 G4/4 C5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F5-DECORATION-UP",
+   "description": "A 4-3 suspension decorated by a leap up (S&S p.104: less smooth).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 F4",
+   "cpt": "D5/4 C5/4 B4/2 | ~/4 D5/4 A4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.SUSP.DECORATION",
+     "severity": "suggestion",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F5-DECORATION-DISSONANT",
+   "description": "A dissonant decorating quarter (S&S p.104: not allowed).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 E4",
+   "cpt": "B4/4 C5/4 D5/2 | ~/4 A4/4 C5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.SUSP.DECORATION",
+     "severity": "error",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F5-EARLY",
+   "description": "A 7-6 resolved on the second quarter (Fux's figure; S&S p.104 'not recommended').",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67",
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 E4",
+   "cpt": "A4/2 D5/2 | ~/4 C5/4 G4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.SUSP.EARLY_RESOLUTION",
+     "severity": "suggestion",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F5-EARLY-LIT",
+   "description": "F5-EARLY under fux-literal: nothing (Fux writes it).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67"
+   ],
+   "final": "D",
+   "cf": "D4 E4",
+   "cpt": "A4/2 D5/2 | ~/4 C5/4 G4/2",
+   "cfPosition": "lower",
+   "profile": "fux-literal",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F5-EARLY-REN",
+   "description": "F5-EARLY under renaissance-vocal: an error (Jeppesen p.143 'wrong', p.148 'positively not in the style of Palestrina').",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "D4 E4",
+   "cpt": "A4/2 D5/2 | ~/4 C5/4 G4/2",
+   "cfPosition": "lower",
+   "profile": "renaissance-vocal",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.SUSP.EARLY_RESOLUTION",
+     "severity": "error",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F5-EARLY-THEN-DISSONANCE",
+   "description": "An early resolution followed by a dissonant half on the third quarter reached by skip: both are reported.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110",
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "D4 E4",
+   "cpt": "A4/2 D5/2 | ~/4 C5/4 A4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.SUSP.EARLY_RESOLUTION",
+     "severity": "suggestion",
+     "bar": 2
+    },
+    {
+     "rule": "CP5.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F5-RESOLUTION-UP",
+   "description": "A suspension that moves up.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67",
+    "Jeppesen pp.135-151",
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 E4",
+   "cpt": "A4/2 D5/2 | ~/2 E5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.SUSP.RESOLUTION",
+     "severity": "error",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F5-KIND-9-8",
+   "description": "A 9-8 suspension decorated with eighths: the fourth-species judgement of the form applies.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110",
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "G4 D4",
+   "cpt": "B4/2 E5/2 | ~/4 F5/8 E5/8 D5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP4.SUSP.KIND",
+     "severity": "suggestion",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F5-KIND-9-8-REN",
+   "description": "F5-KIND-9-8 under renaissance-vocal: an error (as in fourth species).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "G4 D4",
+   "cpt": "B4/2 E5/2 | ~/4 F5/8 E5/8 D5/2",
+   "cfPosition": "lower",
+   "profile": "renaissance-vocal",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP4.SUSP.KIND",
+     "severity": "error",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F5-SUSPENDED-OCTAVES",
+   "description": "Octaves before and after a 9-8 (as in fourth species, Fux p.57).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67",
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "E4 D4",
+   "cpt": "C5/2 E5/2 | ~/2 D5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP4.SUSP.KIND",
+     "severity": "suggestion",
+     "bar": 2
+    },
+    {
+     "rule": "CP4.PERFECT.SUSPENDED",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-UNPREPARED",
+   "description": "A dissonance struck on the downbeat.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67",
+    "Jeppesen pp.135-151",
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 E4",
+   "cpt": "A4/2 B4/2 | D5/2 C5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.VERT.DOWNBEAT_DISSONANCE",
+     "severity": "error",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F5-PREPARATION-DISSONANT",
+   "description": "A dissonant half tied over: a suspension is prepared by a consonance.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67",
+    "Jeppesen pp.135-151",
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 E4",
+   "cpt": "A4/2 C5/2 | ~/2 B4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-HALF-AFTER-QUARTER",
+   "description": "A passing dissonant half preceded by a quarter (Jeppesen p.142: not allowed).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "D4 F4 C4",
+   "cpt": "F5/2 D5/2 | ~/4 C5/4 B4/2 | A4/2 C5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F5-HALF-AFTER-QUARTER-LIT",
+   "description": "F5-HALF-AFTER-QUARTER under fux-literal: nothing.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67"
+   ],
+   "final": "D",
+   "cf": "D4 F4 C4",
+   "cpt": "F5/2 D5/2 | ~/4 C5/4 B4/2 | A4/2 C5/2",
+   "cfPosition": "lower",
+   "profile": "fux-literal",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F5-HALF-NEIGHBOUR",
+   "description": "A dissonant neighbour half (second-species rules, Jeppesen p.142).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "D4 F4 A4",
+   "cpt": "A4/2 D5/2 | C5/2 B4/2 | C5/2. E5/4",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F5-THIRD-UP",
+   "description": "A dissonant third quarter rising after an accented half: allowed as a passing note in the strict profile (Fux's licence, as in third species).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67"
+   ],
+   "final": "D",
+   "cf": "F4 A4",
+   "cpt": "D5/2 E5/4 F5/4 | E5/2 C5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F5-THIRD-UP-REN",
+   "description": "F5-THIRD-UP under renaissance-vocal: an error (Jeppesen pp.143-144: rising, only the second of the two quarters may dissonate).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "F4 A4",
+   "cpt": "D5/2 E5/4 F5/4 | E5/2 C5/2",
+   "cfPosition": "lower",
+   "profile": "renaissance-vocal",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.VERT.THIRD_QUARTER",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-THIRD-DOWN-REN",
+   "description": "A dissonant third quarter falling after an accented half: allowed in renaissance-vocal (Jeppesen pp.143-144).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "F4 E4",
+   "cpt": "C5/2 B4/4 A4/4 | G4/2 B4/2",
+   "cfPosition": "lower",
+   "profile": "renaissance-vocal",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F5-THIRD-AFTER-QUARTERS",
+   "description": "A dissonant third quarter falling after quarters: a passing note in the strict profile.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67"
+   ],
+   "final": "D",
+   "cf": "F4 E4",
+   "cpt": "D5/4 C5/4 B4/4 A4/4 | G4/2 B4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F5-THIRD-AFTER-QUARTERS-REN",
+   "description": "F5-THIRD-AFTER-QUARTERS under renaissance-vocal: an error (Jeppesen p.143: only after an accented half).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "F4 E4",
+   "cpt": "D5/4 C5/4 B4/4 A4/4 | G4/2 B4/2",
+   "cfPosition": "lower",
+   "profile": "renaissance-vocal",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.VERT.THIRD_QUARTER",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-LOWER-NEIGHBOUR",
+   "description": "A dissonant lower neighbour on the fourth quarter: nothing in the strict profile.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151",
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "F4 A4",
+   "cpt": "A4/2 C5/4 B4/4 | C5/2 E5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F5-LOWER-NEIGHBOUR-LIT",
+   "description": "F5-LOWER-NEIGHBOUR under fux-literal: an error (Fux shows no dissonant neighbour notes).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67"
+   ],
+   "final": "D",
+   "cf": "F4 A4",
+   "cpt": "A4/2 C5/4 B4/4 | C5/2 E5/2",
+   "cfPosition": "lower",
+   "profile": "fux-literal",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-UPPER-NEIGHBOUR-LONG",
+   "description": "A dissonant upper neighbour before a half note (Jeppesen p.144): nothing.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "F4 C4",
+   "cpt": "C5/2 A4/4 B4/4 | A4/2 C5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F5-UPPER-NEIGHBOUR-SHORT",
+   "description": "A dissonant upper neighbour before a quarter (Jeppesen p.144: only before a half or whole note).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "F4 C4",
+   "cpt": "C5/2 A4/4 B4/4 | A4/4 G4/4 E4/4 G4/4",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-CAMBIATA",
+   "description": "A cambiata on the fourth quarter whose third note is a half (Jeppesen pp.144-145): nothing.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "A4 G4 F4",
+   "cpt": "C5/2 E5/4 D5/4 | B4/2. C5/4 | D5/2 A4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F5-CAMBIATA-UP",
+   "description": "An ascending cambiata (Jeppesen p.146: it disappears from the style).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "A4 F4",
+   "cpt": "E5/2 C5/4 D5/4 | F5/2 E5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP3.CAMBIATA.UP",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-SKIP",
+   "description": "A dissonant quarter left by skip.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67",
+    "Jeppesen pp.135-151",
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "F4 E4",
+   "cpt": "A4/2 D5/4 E5/4 | C5/2 B4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-UNISON-STRUCK",
+   "description": "A unison struck on the downbeat of an inner bar (S&S p.106: only through a suspension).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 E4 F4",
+   "cpt": "A4/2 F4/2 | E4/2 G4/2 | A4/2. C5/4",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.VERT.UNISON",
+     "severity": "error",
+     "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "F5-UNISON-SKIP",
+   "description": "A weak unison left by skip (S&S p.106: tied over or followed by step).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 E4",
+   "cpt": "F4/2 E4/4 D4/4 | G4/2 B4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.VERT.UNISON",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-PARALLEL",
+   "description": "Parallel fifths into a struck downbeat (first-species rules across the bar line).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67",
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 E4",
+   "cpt": "F4/2 A4/2 | B4/2 C5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-ACCENTED-OCTAVES",
+   "description": "Octaves on two downbeats with only a half between (S&S p.106: should not occur).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 E4",
+   "cpt": "D5/2 F5/2 | E5/2 C5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.PERFECT.ACCENTED",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-ACCENTED-OCTAVES-LIT",
+   "description": "F5-ACCENTED-OCTAVES under fux-literal: nothing.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67"
+   ],
+   "final": "D",
+   "cf": "D4 E4",
+   "cpt": "D5/2 F5/2 | E5/2 C5/2",
+   "cfPosition": "lower",
+   "profile": "fux-literal",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F5-ACCENTED-FIFTHS",
+   "description": "Fifths on two downbeats with only a half between, the second reached by a leap (S&S p.106: fifths must not be emphasised).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 E4",
+   "cpt": "A4/2 D5/2 | B4/2 C5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.PERFECT.ACCENTED",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-ACCENTED-FIFTHS-REN",
+   "description": "F5-ACCENTED-FIFTHS under renaissance-vocal: a suggestion.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151",
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 E4",
+   "cpt": "A4/2 D5/2 | B4/2 C5/2",
+   "cfPosition": "lower",
+   "profile": "renaissance-vocal",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.PERFECT.ACCENTED",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-AFTERBEAT",
+   "description": "A fifth on the third quarter, a consonant syncopation shortened to a quarter, then a fifth reached by a leap (S&S p.106, Ex.5-15: should be avoided).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 F4",
+   "cpt": "D5/2 A4/2 | ~/4 C5/4 D5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.PERFECT.AFTERBEAT",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-AFTERBEAT-STEP",
+   "description": "The same with the second fifth reached by step, 5 6-5 (S&S p.106, Ex.5-14: good): nothing.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 C4",
+   "cpt": "B4/2 A4/2 | ~/4 G4/4 E4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F5-AFTERBEAT-LIT",
+   "description": "F5-AFTERBEAT under fux-literal: nothing.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67"
+   ],
+   "final": "D",
+   "cf": "D4 F4",
+   "cpt": "D5/2 A4/2 | ~/4 C5/4 D5/2",
+   "cfPosition": "lower",
+   "profile": "fux-literal",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F5-NEAR",
+   "description": "A fifth on the third quarter, then a fifth on the next downbeat in similar motion (third-species rule; S&S p.106: each value follows its own species).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 C4",
+   "cpt": "D5/2 A4/4 F4/4 | G4/2 E4/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP3.PERFECT.NEAR",
+     "severity": "error",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-NEAR-REN",
+   "description": "F5-NEAR under renaissance-vocal: a warning.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "D4 C4",
+   "cpt": "D5/2 A4/4 F4/4 | G4/2 E4/2",
+   "cfPosition": "lower",
+   "profile": "renaissance-vocal",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP3.PERFECT.NEAR",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-LEAP-FROM-QUARTER",
+   "description": "A leap of a sixth out of a quarter (S&S p.107: as a rule a half before a large leap).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 E4",
+   "cpt": "D5/2 A4/4 F5/4 | E5/2 C5/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP5.MEL.LEAP_FROM_QUARTER",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "F5-LEAP-FROM-QUARTER-LIT",
+   "description": "F5-LEAP-FROM-QUARTER under fux-literal: nothing.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67"
+   ],
+   "final": "D",
+   "cf": "D4 E4",
+   "cpt": "D5/2 A4/4 F5/4 | E5/2 C5/2",
+   "cfPosition": "lower",
+   "profile": "fux-literal",
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "F5-PENDING-RESOLUTION",
+   "description": "A suspension whose resolution is not yet entered: the judgement waits.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S pp.101-110"
+   ],
+   "final": "D",
+   "cf": "D4 E4",
+   "cpt": "A4/2 D5/2 | ~/4 _/4 _/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [],
+   "deferred": [
+    "CP5.SUSP.RESOLUTION"
+   ]
+  },
+  {
+   "id": "F5-PENDING-WEAK",
+   "description": "A dissonant quarter approached by step whose next note is not yet entered: the judgement waits.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.135-151"
+   ],
+   "final": "D",
+   "cf": "F4 A4",
+   "cpt": "A4/2 C5/4 B4/4 | _/2 _/2",
+   "cfPosition": "lower",
+   "fragment": true,
+   "expect": [],
+   "deferred": [
+    "CP5.VERT.WEAK_DISSONANCE"
+   ]
+  },
+  {
+   "id": "O5-07",
+   "description": "O5-01 with its last four bars not yet entered: only what is decidable is reported; whole-line rules wait.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann pp.64-67",
+    "Jeppesen pp.135-151",
+    "S&S pp.101-110",
+    "Cherubini p.19"
+   ],
+   "final": "D",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r/2 A4/2 | ~/4 B4/8 C5/8 D5/2 | ~/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | D5/4 E5/4 F5/2 | ~/4 E5/4 C5/2 | _/2 _/2 | _/2 _/2 | _/2 _/2 | _/1",
+   "cfPosition": "lower",
+   "expect": [],
+   "deferred": [
+    "CP1.CLOSE.INTERVAL",
+    "CP5.CAD.SUSPENSION",
+    "MEL.RANGE.AMBITUS"
+   ]
+  }
+ ]
 }

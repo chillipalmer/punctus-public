@@ -191,7 +191,7 @@ CP1.CLIMAX.COINCIDENT, CP1.CROSSING.EXTENDED and the mode rules apply as in thir
 * **The guides to contour** (S&S pp.106–107 [S]: small values for scalewise motion, quarters and eighths to decorate a stationary tone, varied decorations in a series of suspensions): matters of quality, for the separate musical-quality analysis, not rules.
 * **Two pairs of eighths split between the halves** (Cherubini p.19 Rule XXX [S]): a warning, not an error, in L and R (CP5.EIGHTH.COUNT).
 * **A quarter tied from a weak half as a dissonance** (Jeppesen p.143 [S], "should rarely be used"): only the decorated resolution uses it, and that is CP5.SUSP.DECORATION and CP5.SUSP.EARLY_RESOLUTION.
-* **The third-species melodic rules for quarters** (CP3.MEL.*): not applied to fifth species yet [I]; to be reviewed against Fux's figures (Q53).
+* **The third-species melodic rules for quarters** (CP3.MEL.*): not applied to fifth species [I]. Fux's figures are now fixtures, so the effect of applying them can be measured on his own music (Q53).
 
 ## 5. Profile parameters
 
@@ -229,10 +229,10 @@ The defaults the maintainer's view would most change are open questions Q47 (two
 
 ## 6. Fixtures
 
-`fixtures/fifth-species.json` (v0.1.0), 85 fixtures. Verify with `python3 -I tools/s5_reference.py fixtures/fifth-species.json` (also part of `npm run oracle`).
+`fixtures/fifth-species.json` (v0.2.0), 109 fixtures. Verify with `python3 -I tools/s5_reference.py fixtures/fifth-species.json` (also part of `npm run oracle`).
 
 * **Original full exercises** on CF1 (D4 F4 E4 G4 F4 A4 G4 F4 E4 D4): above (O5-01) and below (O5-02), each clean in all three profiles. Variants: no opening rest (O5-03), too many halves in a row (O5-04), a cadence without a suspension (O5-05), a final of two halves (O5-06), incomplete input (O5-07).
 * **Original fragments**, at least one for every CP5 rule, with positive and negative cases and the profile options.
-* **Still to add:** Fux's Figs.82–89 as source exemplars (internal regression only, never displayed), transcribed note by note from the page images (Q53). They will test the profile choices that depend on Fux's own practice: the resolution on the second quarter, the eighths, and the dotted half.
+* **Fux's Figs.82–88** (X-FUX-FIG82, -FIG83, and -FIG84A/B to -FIG88A/B for the counterpoints above and below in Figs.84–88, each under strict-fux-2v and fux-literal), source exemplars for internal regression only, never displayed. Transcribed 2026-12-08 from Gotham's CC0 encoding of the Gradus figures (fourscoreandmore.org/species, Part I) and checked against the Mann page images. The encoding drops one tie at a system break (Fig.86 upper voice, bars 11–12), restored from the page image. Findings worth knowing: Fig.88's N.B. bar (two quarters, then an untied half) is the CP5.RHYTHM.SHORT_LONG error of the strict profile and a suggestion in fux-literal, as Fux himself calls it advice (Q47); Fig.85's lower voice resolves a suspension on an eighth of the second quarter, which CP5.SUSP.RESOLUTION reads as a skip (Q58), and strikes D3 again across bars 9–10 (an error in the strict profile only); Fig.86's lower voice has a dissonant lower neighbour (bar 7), an error in fux-literal (Q59). Fig.89 is a fragment and is not a fixture.
 
 Each fixture lists all expected findings by rule, severity and bar; "no other findings" is part of the expectation.

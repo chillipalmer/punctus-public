@@ -207,7 +207,7 @@ export const MESSAGES3: Record<string, (v: View2) => string> = {
 
   // first-species rules whose second-species wording does not fit quarters
   "CP1.MODE.FICTA_NONCADENTIAL": (v) =>
-    `${at(first(v))}: a sharp outside the cadence. Raise this note only in the second-last bar, where the line leads to the final.`,
+    `${at(first(v))}: a sharp outside the cadence. Keep sharps for the second-last bar, where the line leads to the final.`,
   "MEL.LEAP.CONSECUTIVE_STRICT": (v) =>
     `${fromTo(v)}: two skips in a row in the same direction. In quarters, take at most one skip in a direction before turning or stepping.`,
 };

@@ -293,7 +293,7 @@ export const EXPLANATIONS: Record<string, Explanation> = {
   "MEL.INTERVAL.FORBIDDEN": {
     title: "Forbidden melodic interval",
     message: (v) =>
-      `${pair(v)}: the counterpoint moves ${v.move(v.bars[0])}, which is not a singable interval in this style.`,
+      `${pair(v)}: the counterpoint moves ${v.move(v.bars[0])}, which is not a singable leap in this style.`,
     why: "Allowed moves are steps, thirds, the fourth, fifth and octave, and the ascending minor sixth. Augmented and diminished intervals, the major sixth, sevenths, the descending minor sixth and anything larger than an octave are forbidden.",
     sources: [S(`${FUX} pp.35, 37, 79`), Sed("Mann n.1")],
   },

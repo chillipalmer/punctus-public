@@ -252,7 +252,7 @@ export const MESSAGES2: Record<string, (v: View2) => string> = {
   "CP1.CROSSING.EXTENDED": (v) =>
     `Bars ${v.bars[0]}–${v.bars[1]}: the voices stay crossed for a long stretch.`,
   "CP1.MODE.FICTA_NONCADENTIAL": (v) =>
-    `${at(first(v))}: a sharp outside the cadence. Raise this note only on the second half of the second-last bar.`,
+    `${at(first(v))}: a sharp outside the cadence. Keep sharps for the second half of the second-last bar, where the line leads to the final.`,
   "CP1.MODE.CHROMATIC": (v) => `${at(first(v))}: this note is outside the mode.`,
   "CP1.CLOSE.INTERVAL": (v) =>
     `${at(first(v))}: the last note makes ${articled(vertical(first(v)))}. End on an octave or unison (or the perfect consonances your teacher allows).`,
@@ -272,7 +272,7 @@ export const MESSAGES2: Record<string, (v: View2) => string> = {
   "MEL.CLIMAX.LEADING_TONE": (v) =>
     `${at(first(v))}: the high point is the leading tone, which pulls up to the final instead of standing as a peak.`,
   "MEL.INTERVAL.FORBIDDEN": (v) =>
-    `${fromTo(v)}: the counterpoint moves ${move(first(v), second(v))}, which is not a singable interval in this style.`,
+    `${fromTo(v)}: the counterpoint moves ${move(first(v), second(v))}, which is not a singable leap in this style.`,
   "MEL.LEAP.RECOVERY": (v) =>
     `${fromTo(v)}: after a skip of ${move(first(v), second(v))}, the line does not turn back.`,
   "MEL.LEAP.CONSECUTIVE_SAME_DIR": (v) =>

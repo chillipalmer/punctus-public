@@ -199,6 +199,8 @@ export const EXPLANATIONS5: Record<string, Explanation> = {
 export const MESSAGES5: Record<string, (v: View2) => string> = {
   ...MESSAGES4,
   "CP3.CAMBIATA.UP": MESSAGES3["CP3.CAMBIATA.UP"] as (v: View2) => string,
+  "CP1.MODE.FICTA_NONCADENTIAL": (v) =>
+    `${at(first(v))}: a sharp outside the cadence. Keep sharps for the second-last bar, where the line leads to the final.`,
   "CP3.PERFECT.NEAR": (v) => {
     const a = first(v);
     const f = last(v);

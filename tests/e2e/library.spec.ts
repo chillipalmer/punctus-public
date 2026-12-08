@@ -38,6 +38,24 @@ test("AC5: a generated cantus is checked solvable before it is shown", async ({ 
   await expect(page.getByTestId("generated-note")).toContainText("Checked solvable");
 });
 
+test("a generated cantus works in the later species too", async ({ page }) => {
+  test.setTimeout(150_000);
+  await page.getByTestId("species").selectOption("4");
+  await ready(page);
+  await page.selectOption("select", "generate");
+  const gen = page.getByTestId("generator");
+  await gen.getByLabel("Mode").selectOption("D");
+  await gen.getByLabel("Notes").selectOption("9");
+  await gen.getByLabel("Level").selectOption("standard");
+  await page.getByTestId("generate").click();
+  await expect(page.getByTestId("generated-note")).toContainText(
+    "Checked solvable in this species",
+    { timeout: 120_000 },
+  );
+  await ready(page);
+  await expect(page.getByText("Fourth species: syncopation and suspensions.")).toBeVisible();
+});
+
 test("spot the error: feedback stays hidden until the bar is found", async ({ page }) => {
   test.setTimeout(90_000);
   await page.selectOption("select", "fux-d");

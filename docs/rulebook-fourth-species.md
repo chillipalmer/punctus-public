@@ -209,11 +209,11 @@ The defaults the maintainer's view would most change are open questions Q38 (the
 
 ## 6. Fixtures
 
-`fixtures/fourth-species.json` (v0.1.0), 52 fixtures. Verify with `python3 -I tools/s4_reference.py fixtures/fourth-species.json` (also part of `npm run oracle`).
+`fixtures/fourth-species.json` (v0.2.0), 64 fixtures. Verify with `python3 -I tools/s4_reference.py fixtures/fourth-species.json` (also part of `npm run oracle`).
 
 * **Original full exercises** on CF1 (D4 F4 E4 G4 F4 A4 G4 F4 E4 D4): above (O4-01) and below (O4-02), each clean in the strict profile and run under the other profiles; no opening rest (O4-03); broken syncopation for two and three bars (O4-04, O4-05); a whole note in the penultimate bar (O4-06); a tied final (O4-07); incomplete input (O4-08); an unraised leading tone (O4-09); the opening interval (O4-11); a misplaced rest (O4-12); fifths on the second halves (O4-13); a cadence without a suspension, on a short original cantus (O4-14).
 * **Original fragments**, at least one for every CP4 rule, with positive and negative cases and the profile options.
-* **Still to add:** Fux's Figs.74–78 as source exemplars (internal regression only, never displayed), transcribed note by note from the page images (Q44). Fig.74 carries Mann's warning about dependence on the cantus (n.3 p.62), and Figs.75 and 77 his note on perfect consonances (n.4 p.62), so they will test CP4.PERFECT.WEAK_RUN against Fux's own practice.
+* **Fux's Figs.73–78** (X-FUX-FIG73 to -FIG78, each under strict-fux-2v and fux-literal), source exemplars for internal regression only, never displayed. Transcribed 2026-12-08 from Gotham's CC0 encoding of the Gradus figures (fourscoreandmore.org/species, Part I) and checked against the Mann page images; Fig.73 also against Mann's printed intervals. Fig.75 breaks a ligature with a descending minor sixth (bar 4, Q56), and Fig.76's 4-5 suspensions below put a fifth on each side of the suspended fourth (bars 3–4 and 6–7), which CP4.PERFECT.SUSPENDED marks as errors in every profile (Q57). Figs.75 and 77 raise no CP4.PERFECT.WEAK_RUN finding, so Mann's note on their perfect consonances (Q40) needs no change.
 
 Each fixture lists all expected findings by rule, severity and bar; "no other findings" is part of the expectation.
 
