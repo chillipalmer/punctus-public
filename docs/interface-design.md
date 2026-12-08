@@ -108,6 +108,43 @@ From the top:
 ![Progress sheet](img/interface-progress-sheet.png)
 ![Full screen](img/interface-full-screen.png)
 
+## Phones
+
+Under 700 px the notation toolbar stays pinned at the top of the score area and scrolls sideways
+rather than wrapping; the footer stays pinned at the bottom with a play button, the line on
+where the exercise stands and Hint. The inspector follows the score as a panel. The exercise
+strip scrolls sideways too, and the top bar tightens down to a 320 px screen with nothing
+spilling over the edge. Scrolling to something (a finding's marker, a bar) leaves room for the
+pinned bars (`scroll-padding`).
+
+![Practice on a phone](img/interface-practice-phone.png)
+![Progress on a phone](img/interface-progress-phone.png)
+
+## Finishing details
+
+- **Completion**: when the exercise is complete with no errors, the footer's line turns to an
+  italic Garamond "Complete, with no errors." after a short burgundy rule. No confetti.
+- **Progress**: the five species as milestones, I to V, each with the number of exercises
+  finished in it (`species` on each exercise in `persistence/progress.ts`, read from the stored
+  score).
+- **Motion**: transitions of about 160 ms; the Settings choice "Reduce motion" (or the
+  device's, when Settings follows it) turns transitions and animations off.
+
+## Learn
+
+Learn reads like a published treatise: Source Serif 4 for the prose, EB Garamond for titles.
+
+- **Contents**: each unit under a burgundy Roman numeral, its lessons listed beneath with their
+  numbers in old-style figures.
+- **A lesson**: a small capitals line with the unit ("Unit IV · First species"), the lesson
+  number above an EB Garamond title, then the prose. Musical examples are figures between
+  hairlines on score paper, with the caption in italic beside the play button. "In short"
+  becomes numbered principles (01, 02, …). Drills sit on the control surface. Sources close
+  the page as notes in a smaller size.
+
+![A lesson](img/interface-learn-lesson.png)
+![The contents](img/interface-learn-contents.png)
+
 ## The exercise picker
 
 Three rows, each a labelled control with a small capitals label above it:

@@ -254,6 +254,7 @@ describe("recommendations from progress", () => {
     exercises: errors.map((e, k) => ({
       key: `x${k}`,
       title: `Exercise ${k}`,
+      species: 1,
       attempts: 1,
       completions: 0,
       done: false,

@@ -91,10 +91,20 @@
   color-scheme: light;
 }
 
+/* motion follows the device unless Settings chooses */
 @media (prefers-reduced-motion: reduce) {
-  :root {
+  :root:not([data-motion="full"]) {
     --ease: 0ms linear;
   }
+}
+
+:root[data-motion="reduce"] {
+  --ease: 0ms linear;
+}
+
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] ::backdrop {
+  animation: none !important;
 }
 
 /* text size (Settings): the layout is in rem, so it scales with the root */
