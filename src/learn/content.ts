@@ -15,6 +15,7 @@ import { lesson51, lesson52, lesson53 } from "./unit5";
 import { lesson61, lesson62, lesson63 } from "./unit6";
 import { lesson71, lesson72, lesson73 } from "./unit7";
 import { lesson81, lesson82, lesson83 } from "./unit8";
+import { lesson91, lesson92 } from "./unit9";
 import { lesson21, lesson22, lesson23, lesson24, lesson31, lesson32 } from "./units23";
 
 export type LessonStatus = "draft" | "reviewed";
@@ -58,6 +59,12 @@ export interface Example {
    * whole-line rules.
    */
   duo?: { final: Step; cantus: "upper" | "lower"; fragment: boolean; species?: 1 | 2 | 3 | 4 | 5 };
+  /**
+   * Linking the species (Unit 9): the duo is judged as an exercise that keeps this first-species
+   * frame, or as the frame of this florid passage (its counterpoint in the fixture notation of
+   * its species), so `findings` includes the LINK.* checks.
+   */
+  link?: { frame: string } | { passage: { species: 2 | 3 | 4 | 5; cpt: string } };
   /** The motion between each pair of bars (two voices). Checked by the tests. */
   motions?: Motion[];
   /** Show motion labels between the bars. */
@@ -81,7 +88,9 @@ export type DrillKind =
   /** Point at the weak spot in a line (uses `lines`, not `pool`). */
   | "spot"
   /** Contrary, similar, parallel or oblique, between two bars in two voices. */
-  | "motion";
+  | "motion"
+  /** Pick the note that carries a florid bar's frame (Fux's figures; uses no `pool`). */
+  | "frame";
 
 export interface DrillSpec {
   kind: DrillKind;
@@ -94,6 +103,8 @@ export interface DrillSpec {
   questions: number;
   title: string;
   lines?: SpotLine[];
+  /** "Find the frame": the species of Fux's figures to ask about (default all). */
+  species?: (2 | 3 | 4 | 5)[];
 }
 
 export interface Lesson {
@@ -475,6 +486,13 @@ export const UNITS: Unit[] = [
     blurb:
       "Florid counterpoint: the earlier species combined, eighths, decorated suspensions and the cadence.",
     lessons: [lesson81, lesson82, lesson83],
+  },
+  {
+    id: 9,
+    title: "Linking the species",
+    blurb:
+      "The note-against-note frame under every florid line: finding it, and elaborating it through the species.",
+    lessons: [lesson91, lesson92],
   },
 ];
 

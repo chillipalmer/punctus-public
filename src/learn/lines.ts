@@ -18,6 +18,7 @@ import {
   fourthFixtureToScore,
 } from "../model/fixtureLoader";
 import type { Score } from "../model/types";
+import type { Example } from "./content";
 import type { Step } from "../music/pitch";
 
 export type LineKind = "melody" | "cantus";
@@ -61,6 +62,7 @@ export function judgeDuo(
   cantus: "upper" | "lower",
   fragment: boolean,
   species: 1 | 2 | 3 | 4 | 5 = 1,
+  link?: Example["link"],
 ): { score: Score; findings: Finding[] } {
   const f = {
     id: "duo",
@@ -84,7 +86,24 @@ export function judgeDuo(
         : species === 2
           ? secondFixtureToScore(f)
           : fixtureToScore(f);
-  const a = analyse(score);
+  const linked = link ? withLink(score, link) : score;
+  const a = analyse(linked);
   if (a.unsupported) throw new Error(a.unsupported);
-  return { score, findings: a.findings };
+  return { score: linked, findings: a.findings };
+}
+
+/** The score as an exercise that links the species: its frame or passage as a lesson constraint. */
+function withLink(score: Score, link: NonNullable<Example["link"]>): Score {
+  const constraint =
+    "frame" in link
+      ? { id: "link.frame", params: { frame: link.frame, origin: "the example's frame" } }
+      : {
+          id: "link.passage",
+          params: { species: link.passage.species, cpt: link.passage.cpt, origin: "the passage" },
+        };
+  const context = score.context as NonNullable<Score["context"]>;
+  return {
+    ...score,
+    context: { ...context, instructions: { text: "", lessonConstraints: [constraint] } },
+  };
 }

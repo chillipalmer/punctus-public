@@ -250,3 +250,16 @@ export function fifthSpeciesExercise(s: Starter, position: Position): Score {
     },
   };
 }
+
+/** The usual exercise of a species on this cantus and side. */
+export function speciesExercise(s: Starter, position: Position, species: 1 | 2 | 3 | 4 | 5): Score {
+  return species === 5
+    ? fifthSpeciesExercise(s, position)
+    : species === 4
+      ? fourthSpeciesExercise(s, position)
+      : species === 3
+        ? thirdSpeciesExercise(s, position)
+        : species === 2
+          ? secondSpeciesExercise(s, position)
+          : counterpointExercise(s, position);
+}

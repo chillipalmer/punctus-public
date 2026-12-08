@@ -23,6 +23,7 @@ import { EXPLANATIONS4 } from "../feedback/fourth";
 import { EXPLANATIONS5 } from "../feedback/fifth";
 import type { Progress } from "../persistence/progress";
 import { RULE_LESSON, UNTAUGHT, recommend } from "./recommend";
+import { EXPLANATIONS_LINK } from "../feedback/link";
 
 const examples: Example[] = LESSONS.flatMap((l) =>
   l.sections.flatMap((s) => s.body.flatMap((b) => (typeof b === "string" ? [] : [b.example]))),
@@ -37,8 +38,8 @@ describe("lesson content", () => {
     expect(findLesson("1.1")?.title).toBe("Counting intervals");
   });
 
-  it("lists units 1-8 of Course A in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  it("lists units 1-9 of Course A in order", () => {
+    expect(UNITS.map((u) => u.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
     expect(UNITS.every((u) => u.lessons.length > 0)).toBe(true);
   });
 
@@ -74,6 +75,7 @@ describe("lesson content", () => {
           ex.duo.cantus,
           ex.duo.fragment,
           ex.duo.species,
+          ex.link,
         ).findings.map((f) => f.ruleId);
         expect([...new Set(found)].sort()).toEqual([...(ex.findings ?? [])].sort());
         return;
@@ -128,7 +130,9 @@ describe("interval names", () => {
 
 describe("drills", () => {
   const all = LESSONS.flatMap((l) => l.drills.map((d) => [`${l.id} ${d.title}`, d] as const));
-  const specs = all.filter(([, d]) => d.kind !== "spot" && d.kind !== "motion");
+  const specs = all.filter(
+    ([, d]) => d.kind !== "spot" && d.kind !== "motion" && d.kind !== "frame",
+  );
   const motions = all.filter(([, d]) => d.kind === "motion");
   const spots = all.filter(([, d]) => d.kind === "spot");
 
@@ -214,6 +218,7 @@ describe("recommendations from progress", () => {
       ...Object.keys(EXPLANATIONS3),
       ...Object.keys(EXPLANATIONS4),
       ...Object.keys(EXPLANATIONS5),
+      ...Object.keys(EXPLANATIONS_LINK),
     ];
     for (const id of ids) {
       const mapped = id in RULE_LESSON;

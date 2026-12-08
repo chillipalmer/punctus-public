@@ -24,7 +24,13 @@ export function runJob(job: Job): JobResult {
     case "drill":
       return { kind: "drill", drill: errorDrill(job.cantus, job.position, job.seed) };
     case "solutions":
-      return { kind: "solutions", solutions: otherSolutions(job.score, { count: job.count }) };
+      return {
+        kind: "solutions",
+        solutions: otherSolutions(job.score, {
+          count: job.count,
+          ...(job.tries ? { tries: job.tries } : {}),
+        }),
+      };
     case "elaborate": {
       const r = verifyElaboration(job.score);
       return { kind: "elaborate", outcome: r.outcome, noRest: r.noRest ?? false };

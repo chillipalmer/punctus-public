@@ -16,6 +16,7 @@ export function LinkReference({
   label,
   playing,
   onPlay,
+  previous,
 }: {
   kind: "frame" | "passage";
   score: Score;
@@ -24,6 +25,8 @@ export function LinkReference({
   label: string;
   playing: boolean;
   onPlay: (on: boolean) => void;
+  /** Step by step: the student's own finished previous step on the same frame. */
+  previous?: { score: Score; layout: Layout; label: string } | null;
 }) {
   return (
     <section className="link-reference" aria-label={kind === "frame" ? "The frame" : "The passage"}>
@@ -59,7 +62,108 @@ export function LinkReference({
           readOnly
         />
       </div>
+      {previous && (
+        <>
+          <p className="legend">
+            <strong>Your previous step</strong>: {previous.label}.
+          </p>
+          <div className="score-scroller reference" data-testid="previous-step">
+            <ScoreView
+              score={previous.score}
+              layout={previous.layout}
+              selection={null}
+              preview={null}
+              onSelect={noop}
+              onPreview={noop}
+              onCommit={noop}
+              readOnly
+            />
+          </div>
+        </>
+      )}
     </section>
+  );
+}
+
+const ORDINAL = ["", "First", "Second", "Third", "Fourth", "Fifth"];
+
+export type StepState = "given" | "done" | "current" | "todo";
+
+/**
+ * Step by step through the species (docs/linking-species.md §5): the same frame elaborated into
+ * second, third, fourth and fifth species in turn. Every step can be opened at any time; "Next
+ * step" appears once the current one is finished without errors.
+ */
+export function ChainBar({
+  steps,
+  current,
+  finished,
+  busy,
+  message,
+  onOpen,
+}: {
+  steps: readonly { species: number; state: StepState }[];
+  current: number;
+  /** The current step is complete and has no errors. */
+  finished: boolean;
+  busy: boolean;
+  message: string | null;
+  onOpen: (species: number) => void;
+}) {
+  const next = steps.find((s) => s.species === current + 1);
+  return (
+    <nav className="chain" aria-label="Step by step through the species" data-testid="chain">
+      <p className="legend">
+        <strong>Step by step</strong>: one frame through every species. Each step keeps the same
+        frame.
+      </p>
+      <ol className="chain-steps">
+        {steps.map((s) => (
+          <li key={s.species} className={s.state}>
+            <button
+              type="button"
+              disabled={busy || s.state === "given" || s.species === current}
+              aria-current={s.species === current ? "step" : undefined}
+              data-testid={`chain-step-${s.species}`}
+              onClick={() => onOpen(s.species)}
+            >
+              {s.species}. {ORDINAL[s.species]} species
+              {s.state === "given" ? " (the frame)" : s.state === "done" ? " ✓" : ""}
+            </button>
+          </li>
+        ))}
+      </ol>
+      {finished && next ? (
+        <p>
+          <button
+            type="button"
+            disabled={busy}
+            data-testid="chain-next"
+            onClick={() => onOpen(next.species)}
+          >
+            Next step: {ORDINAL[next.species]?.toLowerCase()} species →
+          </button>
+        </p>
+      ) : finished ? (
+        <p className="hint" role="status">
+          You have taken this frame through every species.
+        </p>
+      ) : (
+        <p className="hint">
+          Finish this step without errors to go on to the next, or open any step above.
+        </p>
+      )}
+      {busy && (
+        <p className="hint" role="status">
+          Checking that the frame can be elaborated…
+        </p>
+      )}
+      {message && (
+        <p className="hint" role="status">
+          {message}
+        </p>
+      )}
+    </nav>
   );
 }
 

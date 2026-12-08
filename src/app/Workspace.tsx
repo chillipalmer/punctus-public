@@ -37,8 +37,18 @@ import {
   type WorkRecord,
 } from "../persistence/records";
 import { ProgressPanel } from "./ProgressPanel";
-import { LinkReference, ReductionAnswer } from "./LinkPanel";
-import { frameBars, frameScore, linkOf, passageScore } from "../counterpoint/link";
+import { ChainBar, LinkReference, ReductionAnswer, type StepState } from "./LinkPanel";
+import {
+  frameBars,
+  frameScore,
+  frameText,
+  linkOf,
+  parseFrame,
+  passageScore,
+} from "../counterpoint/link";
+import { CHAIN, chainStepId, type FloridSpecies, type FrameOrigin } from "../library/linking";
+import { ORDINAL_NAME, parseElaborate, prepareElaborate } from "./elaborate";
+import { Cancelled } from "../solver/client";
 import { shownPitch } from "../feedback/explanations";
 import type { Position } from "../library/exercises";
 import { SettingsPanel } from "./SettingsPanel";
@@ -155,15 +165,13 @@ export function Workspace({ boot }: { boot: Boot }) {
     setSound(boot.settings.sound);
     return boot.settings;
   });
-  /** The student's own finished first-species line on a cantus, as a frame to elaborate. */
-  const ownFrame = async (cantusId: string, position: Position): Promise<Pitch[] | null> => {
+  /** The student's own finished work on an exercise: a frame to elaborate, a line to reduce. */
+  const ownFinished = async (exerciseId: string): Promise<Score | null> => {
     await saver.flush();
-    const w = await store.getWork(`${cantusId}-${position}`);
+    const w = await store.getWork(exerciseId);
     if (!w?.completedAt) return null;
     const r = deserialise(w.score);
-    if (!r.ok || r.score.context?.species !== 1) return null;
-    const line = counterpointLine(r.score);
-    return line.every((p): p is Pitch => p !== null) ? line : null;
+    return r.ok ? r.score : null;
   };
   const updateSettings = (patch: Partial<Settings>) => {
     const next = { ...settings, ...patch };
@@ -239,6 +247,12 @@ export function Workspace({ boot }: { boot: Boot }) {
     [state.score.id, link?.id, link?.params.origin],
   );
   const [viewingRef, setViewingRef] = useState<"reference" | "reduction" | null>(null);
+  // step by step through the species: which steps are finished, and the one before this
+  const [chainSteps, setChainSteps] = useState<{ species: number; state: StepState }[]>([]);
+  const [previousStep, setPreviousStep] = useState<Score | null>(null);
+  const [chainBusy, setChainBusy] = useState(false);
+  const [chainMessage, setChainMessage] = useState<string | null>(null);
+  const [pickerKey, setPickerKey] = useState(0);
   const reductionScore = useMemo(() => {
     if (viewingRef !== "reduction" || !reference || link?.id !== "link.passage") return null;
     const frame = frameBars(reference).map((b) => b.canonical);
@@ -289,6 +303,7 @@ export function Workspace({ boot }: { boot: Boot }) {
     setViewing(null);
     setViewingModel(false);
     setViewingRef(null);
+    setChainMessage(null);
     setAnswer(w.answer);
     setSpotted(w.spotted);
     setGuess(null);
@@ -444,6 +459,140 @@ export function Workspace({ boot }: { boot: Boot }) {
   const deadEnd = useDeadEnd(state.score, analysis, mode === "guided");
   const complete = counterpointLine(state.score).every((p) => p !== null);
 
+  // step by step through the species (docs/linking-species.md §5): an elaborate exercise, or a
+  // finished first-species exercise on a library cantus, whose line becomes the frame
+  const finishedNow = useMemo(
+    () => complete && !isCantus && answer === null && summarise(state.score, analysis).correct,
+    [complete, isCantus, answer, state.score, analysis],
+  );
+  const chain = useMemo((): {
+    cantus: Starter;
+    position: Position;
+    origin: FrameOrigin;
+    label: string;
+    frame: Pitch[] | null;
+    current: number;
+  } | null => {
+    const sp = Number(state.score.context?.species ?? 0);
+    if (exerciseKind === "elaborate" && link?.id === "link.frame") {
+      const e = parseElaborate(work.current.source);
+      const c = LIBRARY.find((x) => x.id === e.cantusId);
+      return c && sp >= 2
+        ? {
+            cantus: c,
+            position: e.position,
+            origin: e.origin,
+            label: link.params.origin,
+            frame: parseFrame(link.params.frame),
+            current: sp,
+          }
+        : null;
+    }
+    if ((exerciseKind === "above" || exerciseKind === "below") && sp === 1 && !link) {
+      const c = LIBRARY.find((x) => x.id === work.current.source);
+      if (!c || state.score.id !== counterpointExercise(c, exerciseKind).id) return null;
+      const line = counterpointLine(state.score);
+      return {
+        cantus: c,
+        position: exerciseKind,
+        origin: "own",
+        label: "your own first species",
+        frame: finishedNow && line.every((p): p is Pitch => p !== null) ? line : null,
+        current: 1,
+      };
+    }
+    return null;
+  }, [state.score, link, finishedNow, exerciseKind]);
+  const chainKey = chain
+    ? `${chain.cantus.id}|${chain.position}|${chain.origin}|${chain.frame ? frameText(chain.frame) : ""}|${chain.current}|${finishedNow}`
+    : "";
+  useEffect(() => {
+    if (!chain) {
+      setChainSteps([]);
+      setPreviousStep(null);
+      return;
+    }
+    let live = true;
+    // the step left last is written when it is left (open() flushes): wait for that write, but
+    // leave this exercise's own save to its usual schedule
+    void (async () => {
+      await saver.settled();
+      const want = chain.frame ? frameText(chain.frame) : null;
+      const steps: { species: number; state: StepState }[] = [];
+      let prev: Score | null = null;
+      for (const sp of CHAIN) {
+        if (sp === chain.current) {
+          steps.push({ species: sp, state: finishedNow ? "done" : "current" });
+          continue;
+        }
+        const id = chainStepId(chain.cantus.id, chain.position, chain.origin, sp);
+        if (!id) {
+          steps.push({ species: sp, state: "given" });
+          continue;
+        }
+        const w = await store.getWork(id);
+        const r = w?.completedAt ? deserialise(w.score) : null;
+        let same = false;
+        if (r?.ok && want) {
+          if (sp === 1) {
+            const line = counterpointLine(r.score);
+            same = line.every((p): p is Pitch => p !== null) && frameText(line) === want;
+          } else {
+            const l = linkOf(r.score);
+            same = l?.id === "link.frame" && l.params.frame === want;
+          }
+        }
+        steps.push({ species: sp, state: same ? "done" : "todo" });
+        if (same && r?.ok && sp >= 2 && sp === chain.current - 1) prev = r.score;
+      }
+      if (live) {
+        setChainSteps(steps);
+        setPreviousStep(prev);
+      }
+    })();
+    return () => {
+      live = false;
+    };
+    // the chain depends only on the exercise, its frame and whether it is finished
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chainKey]);
+
+  /** Opens a step of the chain: the first-species exercise, or the frame elaborated. */
+  const openStep = async (sp: number) => {
+    if (!chain) return;
+    setChainMessage(null);
+    if (sp === 1) {
+      if (chain.origin !== "own") return;
+      await load({
+        score: counterpointExercise(chain.cantus, chain.position),
+        kind: chain.position,
+        source: chain.cantus.id,
+      });
+      setPickerKey((k) => k + 1);
+      return;
+    }
+    if (!chain.frame) return;
+    setChainBusy(true);
+    try {
+      const r = await prepareElaborate(
+        chain.cantus,
+        chain.position,
+        sp as FloridSpecies,
+        { origin: chain.origin, pitches: chain.frame, label: chain.label },
+        state.score.profile,
+      );
+      if ("message" in r) setChainMessage(r.message);
+      else {
+        await load(r.loaded);
+        setPickerKey((k) => k + 1);
+      }
+    } catch (err) {
+      if (!(err instanceof Cancelled)) setChainMessage("Something went wrong checking the frame.");
+    } finally {
+      setChainBusy(false);
+    }
+  };
+
   const askHint = () => {
     if (hint) {
       setHint(null);
@@ -497,6 +646,14 @@ export function Workspace({ boot }: { boot: Boot }) {
         ? layoutScore(reference, { space: 10, barWidth: barWidthFor(layoutSpecies, 10) })
         : null,
     [reference, layoutSpecies],
+  );
+
+  const previousLayout = useMemo(
+    () =>
+      previousStep
+        ? layoutScore(previousStep, { space: 10, barWidth: barWidthFor(layoutSpecies, 10) })
+        : null,
+    [previousStep, layoutSpecies],
   );
 
   const focusFinding = (f: Finding) => {
@@ -597,23 +754,24 @@ export function Workspace({ boot }: { boot: Boot }) {
       )}
 
       <ExercisePicker
+        key={pickerKey}
         onLoad={(l) => void load(l)}
         initial={{
-          kind: start.work.kind,
-          source: start.work.source,
+          kind: work.current.kind,
+          source: work.current.source,
           species:
-            start.score.context?.species === 5
+            state.score.context?.species === 5
               ? 5
-              : start.score.context?.species === 4
+              : state.score.context?.species === 4
                 ? 4
-                : start.score.context?.species === 3
+                : state.score.context?.species === 3
                   ? 3
-                  : start.score.context?.species === 2
+                  : state.score.context?.species === 2
                     ? 2
                     : 1,
         }}
         classExercises={cls?.exercises ?? []}
-        ownFrame={ownFrame}
+        ownFinished={ownFinished}
         profile={state.score.profile}
       />
 
@@ -760,6 +918,16 @@ export function Workspace({ boot }: { boot: Boot }) {
         {button("↷", { type: "redo" }, "Redo")}
       </div>
 
+      {chain && (chain.current > 1 || finishedNow) && chainSteps.length > 0 && (
+        <ChainBar
+          steps={chainSteps}
+          current={chain.current}
+          finished={finishedNow}
+          busy={chainBusy}
+          message={chainMessage}
+          onOpen={(sp) => void openStep(sp)}
+        />
+      )}
       {reference && referenceLayout && link && (
         <LinkReference
           kind={link.id === "link.frame" ? "frame" : "passage"}
@@ -767,6 +935,15 @@ export function Workspace({ boot }: { boot: Boot }) {
           layout={referenceLayout}
           label={link.params.origin}
           playing={viewingRef === "reference"}
+          previous={
+            previousStep && previousLayout && chain
+              ? {
+                  score: previousStep,
+                  layout: previousLayout,
+                  label: `your ${ORDINAL_NAME[chain.current - 1]} species on this frame (step ${chain.current - 1})`,
+                }
+              : null
+          }
           onPlay={(on) => {
             setViewing(null);
             setViewingModel(false);
