@@ -16,6 +16,16 @@ export interface RuleSetting {
   cases?: Record<string, Severity>;
 }
 
+/**
+ * The musical-quality analysis's settings (docs/quality-analysis.md §6, Q67): which measures run
+ * in which species. Versioned on their own, so a change of taste never moves the profile's
+ * rule version.
+ */
+export interface QualitySettings {
+  version: string;
+  measures: Record<string, number[]>;
+}
+
 export interface Profile {
   id: string;
   version: string;
@@ -27,6 +37,7 @@ export interface Profile {
   appliesTo: { voices: number[]; species: (number | string)[]; frames: string[] };
   params: Partial<Params>;
   rules: Record<string, Partial<RuleSetting>>;
+  quality?: Partial<QualitySettings>;
 }
 
 export interface ProfileOverrides {
@@ -40,6 +51,7 @@ export interface ResolvedProfile {
   version: string;
   params: Params;
   rules: Record<string, RuleSetting>;
+  quality: QualitySettings;
 }
 
 export const PROFILES: Readonly<Record<string, Profile>> = Object.fromEntries(
@@ -48,7 +60,7 @@ export const PROFILES: Readonly<Record<string, Profile>> = Object.fromEntries(
 
 export const DEFAULT_PROFILE: ProfileRef = { id: "strict-fux-2v", version: strict.version };
 
-function merge(base: Omit<ResolvedProfile, "id" | "version">, delta: ProfileOverrides) {
+function merge(base: Pick<ResolvedProfile, "params" | "rules">, delta: ProfileOverrides) {
   const rules: Record<string, RuleSetting> = { ...base.rules };
   for (const [id, s] of Object.entries(delta.rules ?? {})) {
     const old = rules[id] ?? { enabled: false };
@@ -73,8 +85,16 @@ export function resolveProfile(
     cur = cur.basedOn ? profiles[cur.basedOn.id] : undefined;
   }
   let acc = { params: {} as Params, rules: {} as Record<string, RuleSetting> };
-  for (const p of chain) acc = merge(acc, p);
+  let quality: QualitySettings = { version: "0.0.0", measures: {} };
+  for (const p of chain) {
+    acc = merge(acc, p);
+    if (p.quality)
+      quality = {
+        version: p.quality.version ?? quality.version,
+        measures: { ...quality.measures, ...p.quality.measures },
+      };
+  }
   if (ref.overrides) acc = merge(acc, ref.overrides as ProfileOverrides);
   const top = chain[chain.length - 1] as Profile;
-  return { id: top.id, version: top.version, ...acc };
+  return { id: top.id, version: top.version, ...acc, quality };
 }

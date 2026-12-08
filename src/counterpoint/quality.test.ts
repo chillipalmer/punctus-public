@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { MODELS, modelScore } from "../library/models";
 import { analyse } from "./analysis";
+import { resolveProfile } from "./profiles";
 import { ASPECTS, assessQuality, QUALITY_VERSION } from "./quality";
 import { parsePitch } from "../music/pitch";
 import { counterpointLine, withLine } from "./solver";
@@ -12,7 +13,7 @@ describe("musical-quality analysis", () => {
   it("reads every one of Fux's figures", () => {
     for (const { m, r } of reports) {
       expect(r, m.id).not.toBeNull();
-      expect(r?.version).toBe(QUALITY_VERSION);
+      expect(r?.version).toBe(`${QUALITY_VERSION}/1.0.0`);
     }
   });
 
@@ -56,5 +57,20 @@ describe("musical-quality analysis", () => {
     expect(level("Q.CLIMAX.PLACE")).toMatchObject({ level: "look", bars: [10] });
     expect(level("Q.CADENCE.EARLY")).toMatchObject({ level: "mixed", bars: [4] });
     expect(r?.aspects.climax).toBe("look");
+  });
+
+  it("takes its measures from the profile, without moving the rule version", () => {
+    const strict = resolveProfile({ id: "strict-fux-2v", version: "1.0.0" });
+    const ren = resolveProfile({ id: "renaissance-vocal", version: "0.1.0" });
+    expect(strict.quality.measures["Q.CONTOUR.REPEAT"]).toEqual([1]);
+    // Jeppesen (p.114) also asks it of second species (Q68)
+    expect(ren.quality.measures["Q.CONTOUR.REPEAT"]).toEqual([1, 2]);
+    expect(ren.quality.measures["Q.CLIMAX.PLACE"]).toEqual([1, 2, 3, 4, 5]);
+    expect(strict.version).toBe("1.0.0");
+    const m = MODELS.find((x) => x.species === 2) as (typeof MODELS)[number];
+    const s = modelScore(m);
+    const ids = (p: typeof strict) => assessQuality(s, p)?.observations.map((o) => o.id) ?? [];
+    expect(ids(strict)).not.toContain("Q.CONTOUR.REPEAT");
+    expect(ids(ren)).toContain("Q.CONTOUR.REPEAT");
   });
 });

@@ -7,6 +7,7 @@ An interactive counterpoint tutor (working name, from _punctus contra punctum_, 
 Punctus teaches two-voice species counterpoint in the strict style of Fux's _Gradus ad Parnassum_ (1725), with a Renaissance vocal profile after Jeppesen and Gauldin. A tonal profile after Kennan and Gauldin is planned.
 
 - **Workspace.** Write a counterpoint above or below a cantus firmus in any of the five species, and get feedback as you go: each finding is explained, with graded hints and a suggested correction.
+- **Musical shape.** Once a counterpoint is correct, a separate panel describes how it sounds as music (contour, climax, independence, variety and the cadence), with the working and the sources. These are observations, never errors ([docs/quality-analysis.md](docs/quality-analysis.md)).
 - **Solutions.** See other correct counterpoints to the same cantus, ranked by the textbooks' priorities.
 - **Playback** of the exercise, and of the original against a correction, with a plain tone, a sampled piano or a sampled violin (credits in [docs/sound-credits.md](docs/sound-credits.md)).
 - **Library.** Historical cantus firmi (Fux, Cherubini) and original ones, a cantus generator, "spot the error" exercises and composing your own cantus.
@@ -30,7 +31,7 @@ Every rule is cited to the page in the sources (see `docs/source-review.md`). Ex
 | [docs/exercise-generation.md](docs/exercise-generation.md)         | Solver, generator and cantus-firmus rules    |
 | [docs/cantus-sources.md](docs/cantus-sources.md)                   | Public-domain cantus firmus sources          |
 | [docs/learn-section.md](docs/learn-section.md)                     | The Learn section                            |
-| [docs/quality-analysis.md](docs/quality-analysis.md)               | Musical-quality analysis (design draft)      |
+| [docs/quality-analysis.md](docs/quality-analysis.md)               | Musical-quality analysis                     |
 | [docs/mvp-plan.md](docs/mvp-plan.md)                               | MVP plan and milestones                      |
 | [docs/testing-strategy.md](docs/testing-strategy.md)               | Testing strategy                             |
 

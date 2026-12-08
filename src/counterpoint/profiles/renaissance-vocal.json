@@ -6,8 +6,8 @@
     "id": "strict-fux-2v",
     "version": "1.0.0"
   },
-  "label": "Renaissance vocal \u2014 draft",
-  "description": "Repertoire style (Jeppesen; Gauldin 16c). In first species it agrees with strict-fux-2v (rule-profile-comparison.md \u00a73); it will differ in rhythm, text setting and free dissonance, which come later.",
+  "label": "Renaissance vocal — draft",
+  "description": "Repertoire style (Jeppesen; Gauldin 16c). In first species it agrees with strict-fux-2v (rule-profile-comparison.md §3); it will differ in rhythm, text setting and free dissonance, which come later.",
   "sources": ["Jeppesen", "Gauldin 16c"],
   "appliesTo": {
     "voices": [2],
@@ -15,5 +15,11 @@
     "frames": ["mode"]
   },
   "params": {},
-  "rules": {}
+  "rules": {},
+  "quality": {
+    "version": "1.0.0",
+    "measures": {
+      "Q.CONTOUR.REPEAT": [1, 2]
+    }
+  }
 }
