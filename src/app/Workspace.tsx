@@ -1167,7 +1167,18 @@ export function Workspace({
             onHear={setHear}
           />
 
-          <footer className="stage-foot">
+          <footer className={summary?.correct ? "stage-foot complete" : "stage-foot"}>
+            {/* on a phone, playback stays at hand in the pinned footer */}
+            <button
+              type="button"
+              className="icon primary foot-play"
+              aria-pressed={player.playing}
+              aria-label="Hear the music"
+              title={player.playing ? "Stop (Space)" : "Play (Space)"}
+              onClick={player.toggle}
+            >
+              <Icon name={player.playing ? "stop" : "play"} />
+            </button>
             <p className="stage-state" data-testid="exercise-state">
               {stageState}
             </p>

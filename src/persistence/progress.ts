@@ -9,6 +9,8 @@ import { touched } from "./records";
 export interface ExerciseHistory {
   key: string;
   title: string;
+  /** The species of the exercise (1 to 5), or null for a cantus or an unreadable score. */
+  species: 1 | 2 | 3 | 4 | 5 | null;
   /** Attempts with anything in them: earlier ones kept in the history, plus the current one. */
   attempts: number;
   /** Attempts finished with no error. */
@@ -32,6 +34,17 @@ export interface Progress {
   hints: number;
   /** Every exercise tried, most recently active first. */
   exercises: ExerciseHistory[];
+}
+
+/** The species a stored score is in, read without loading the whole score. */
+function speciesOf(score: string | undefined): ExerciseHistory["species"] {
+  try {
+    const sp: unknown = (JSON.parse(score ?? "null") as { context?: { species?: unknown } } | null)
+      ?.context?.species;
+    return sp === 1 || sp === 2 || sp === 3 || sp === 4 || sp === 5 ? sp : null;
+  } catch {
+    return null;
+  }
 }
 
 const ranked = (m: Map<string, number>) =>
@@ -69,6 +82,7 @@ export function progress(
     exercises.push({
       key,
       title: latest?.title ?? key,
+      species: latest?.kind === "cantus" ? null : speciesOf(latest?.score),
       attempts: all.length,
       completions: all.filter((w) => w.completedAt).length,
       done: Boolean(latest?.completedAt),

@@ -216,6 +216,16 @@ describe("progress", () => {
     ]);
     expect(p.hints).toBe(4);
   });
+
+  it("knows each exercise's species, for the milestones; none for a cantus or a bad score", () => {
+    const p = progress([
+      work("a", { hints: 1 }),
+      work("b", { kind: "cantus", hints: 1 }),
+      work("c", { score: "not json", hints: 1 }),
+    ]);
+    const sp = Object.fromEntries(p.exercises.map((e) => [e.key, e.species]));
+    expect(sp).toEqual({ a: 1, b: null, c: null });
+  });
 });
 
 describe("history", () => {

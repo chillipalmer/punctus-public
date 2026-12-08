@@ -23,6 +23,9 @@ import { usePlayback, type Playback } from "./usePlayback";
 
 const noop = () => undefined;
 
+const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+const roman = (n: number) => ROMAN[n] ?? String(n);
+
 /** `**term**` → <strong>term</strong>; nothing else is interpreted. */
 function rich(text: string): ReactNode[] {
   return text
@@ -83,7 +86,8 @@ function LearnHome({ onOpen, store }: { onOpen: (id: string) => void; store: Sto
   const suggestions = useSuggestions(store);
   return (
     <>
-      <header className="learn-head">
+      <header className="learn-head book-head">
+        <p className="eyebrow">Punctus · A course in species counterpoint</p>
         <h1>Learn</h1>
         <p className="lede">Short lessons that explain each idea before the exercises test it.</p>
       </header>
@@ -109,7 +113,11 @@ function LearnHome({ onOpen, store }: { onOpen: (id: string) => void; store: Sto
         {UNITS.map((u) => (
           <li key={u.id} className="unit" data-testid={`unit-${u.id}`}>
             <h2>
-              Unit {u.id}. {u.title}
+              <span className="unit-num" aria-hidden="true">
+                {roman(u.id)}
+              </span>
+              <span className="visually-hidden">Unit {u.id}. </span>
+              {u.title}
             </h2>
             <p className="unit-blurb">{u.blurb}</p>
             {u.lessons.length ? (
@@ -117,7 +125,7 @@ function LearnHome({ onOpen, store }: { onOpen: (id: string) => void; store: Sto
                 {u.lessons.map((l) => (
                   <li key={l.id}>
                     <button type="button" className="link" onClick={() => onOpen(l.id)}>
-                      {l.id} {l.title}
+                      <span className="lesson-num">{l.id}</span> {l.title}
                     </button>
                     {l.status === "draft" && <span className="badge">draft</span>}
                   </li>
@@ -154,6 +162,7 @@ function LessonView({
   };
   const isPlaying = (id: string) => player.playing && active?.id === id;
   const at = LESSONS.indexOf(lesson);
+  const unit = UNITS.find((u) => u.lessons.includes(lesson));
   const prev = LESSONS[at - 1];
   const next = LESSONS[at + 1];
 
@@ -164,9 +173,14 @@ function LessonView({
           All lessons
         </button>
       </nav>
-      <header className="learn-head">
+      <header className="learn-head lesson-head">
+        {unit && (
+          <p className="eyebrow">
+            Unit {roman(unit.id)} · {unit.title}
+          </p>
+        )}
         <h1 id="lesson-title">
-          {lesson.id} {lesson.title}
+          <span className="lesson-num">{lesson.id}</span> {lesson.title}
         </h1>
         {lesson.status === "draft" && (
           <p className="draft-note" data-testid="draft-note">
@@ -197,11 +211,16 @@ function LessonView({
 
       <section className="lesson-section summary">
         <h2>In short</h2>
-        <ul>
-          {lesson.summary.map((s) => (
-            <li key={s}>{s}</li>
+        <ol className="principles">
+          {lesson.summary.map((s, i) => (
+            <li key={s}>
+              <span className="principle-n" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span>{s}</span>
+            </li>
           ))}
-        </ul>
+        </ol>
       </section>
 
       {lesson.drills.map((d, i) =>

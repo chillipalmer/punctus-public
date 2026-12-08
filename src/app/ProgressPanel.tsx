@@ -105,6 +105,24 @@ export function ProgressPanel({ store, flush }: { store: Store; flush: () => Pro
         <p className="hint">Loading…</p>
       ) : (
         <>
+          <ol className="milestones" aria-label="Species" data-testid="milestones">
+            {([1, 2, 3, 4, 5] as const).map((sp) => {
+              const done = p.exercises.filter((e) => e.species === sp && e.completions > 0).length;
+              return (
+                <li key={sp} className={done > 0 ? "reached" : undefined}>
+                  <span className="milestone-n" aria-hidden="true">
+                    {["", "I", "II", "III", "IV", "V"][sp]}
+                  </span>
+                  <span className="milestone-what">
+                    <span className="visually-hidden">
+                      {["", "First", "Second", "Third", "Fourth", "Fifth"][sp]} species:{" "}
+                    </span>
+                    {done === 0 ? "not yet" : `${done} finished`}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
           <p data-testid="progress-summary">
             {finished} of {plural(p.started, "exercise")} completed. {plural(p.hints, "hint")} used.
             Hints are there to be used; they never count against you.
