@@ -30,6 +30,7 @@ Every rule is cited to the page in the sources (see `docs/source-review.md`). Ex
 | [docs/exercise-generation.md](docs/exercise-generation.md)         | Solver, generator and cantus-firmus rules    |
 | [docs/cantus-sources.md](docs/cantus-sources.md)                   | Public-domain cantus firmus sources          |
 | [docs/learn-section.md](docs/learn-section.md)                     | The Learn section                            |
+| [docs/quality-analysis.md](docs/quality-analysis.md)               | Musical-quality analysis (design draft)      |
 | [docs/mvp-plan.md](docs/mvp-plan.md)                               | MVP plan and milestones                      |
 | [docs/testing-strategy.md](docs/testing-strategy.md)               | Testing strategy                             |
 
