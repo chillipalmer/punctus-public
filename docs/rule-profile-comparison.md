@@ -62,7 +62,7 @@ Salzer & Schachter (S&S), Jeppesen, and Gauldin's two books were added on 2026-1
 | Profile ID | Purpose | Status |
 |---|---|---|
 | `strict-fux-2v` | **The MVP profile.** Fux-inspired strict modal species in two voices. | Specified in `counterpoint-rulebook.md` and executable in the reference checker. |
-| `fux-literal` | Fux exactly as he states it, for comparison and research. It differs from the strict profile only where Punctus adds a convention, such as allowing any perfect final (`closing_classes` = {1,5,8}). | A delta on `strict-fux-2v` |
+| `fux-literal` | Fux exactly as he states it, for comparison and research. It differs from the strict profile only where Punctus adds a convention, such as allowing any perfect final (`closing_classes` = {1,5,8}), and wherever Fux's own figures break a rule that later sources state (for example a note held for three bars, Fig.15, Q60). | A delta on `strict-fux-2v` |
 | `kennan-tonal-1to1` | Course B, two-voice 1:1 in major and minor. Sources: Kennan and Gauldin 18c. | The differences are listed in §2 and §2A. `consecutive_perfect_contrary` = error (Gauldin 18c pp.46–47). Needs the harmony layer (Phase 7). |
 | `renaissance-vocal` | Repertoire style, not species pedagogy. Sources: Jeppesen (species checked against Palestrina) and Gauldin 16c (direct writing with text). | Later. Differs from `strict-fux-2v` mainly in rhythm, text setting and free dissonance, not in first-species rules, where the three agree. |
 | `free-composition` | Course C, built on Belkin's principles: errors become warnings and suggestions with an explanation of why | Later |

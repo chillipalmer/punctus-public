@@ -1,13 +1,13 @@
 {
   "id": "fux-literal",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "active",
   "basedOn": {
     "id": "strict-fux-2v",
     "version": "1.0.0"
   },
   "label": "Fux, literal",
-  "description": "Fux exactly as he states it: any perfect consonance may close (rule-profile-comparison.md \u00a73).",
+  "description": "Fux exactly as he states and writes it: any perfect consonance may close (rule-profile-comparison.md \u00a73), and a note held for three bars, as in his own Fig.15, is a warning (open question Q60).",
   "sources": ["Fux/Mann"],
   "appliesTo": {
     "voices": [2],
@@ -17,5 +17,9 @@
   "params": {
     "closing_classes": ["1", "5", "8"]
   },
-  "rules": {}
+  "rules": {
+    "MEL.REPEAT.TRIPLE": {
+      "severity": "warning"
+    }
+  }
 }

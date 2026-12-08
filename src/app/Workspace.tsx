@@ -19,7 +19,8 @@ import { SEVERITIES } from "../counterpoint/types";
 import { counterpointLine, lineBars, withLine } from "../counterpoint/solver";
 import { placeText } from "../feedback/hints";
 import type { CorrectionResult } from "../solver/protocol";
-import { Fixes, HintCard, Solutions } from "./HelpPanel";
+import { Fixes, HintCard, ModelSolution, Solutions } from "./HelpPanel";
+import { modelScore, modelsFor } from "../library/models";
 import { useDeadEnd, useFixes, useSolutions } from "./useHelp";
 import type { Boot } from "./boot";
 import { PROFILES } from "../counterpoint/profiles";
@@ -186,13 +187,28 @@ export function Workspace({ boot }: { boot: Boot }) {
   const [fixTarget, setFixTarget] = useState<string | null>(null);
   const [solutionsFor, setSolutionsFor] = useState<Score | null>(null);
   const [viewing, setViewing] = useState<number | null>(null);
+  // Fux's own counterpoint for this exercise, when he wrote one (library/models.ts)
+  const exerciseKind = work.current.kind;
+  const model =
+    exerciseKind === "above" || exerciseKind === "below"
+      ? (modelsFor(
+          work.current.source,
+          Number(state.score.context?.species ?? 1),
+          exerciseKind,
+        )[0] ?? null)
+      : null;
+  const [viewingModel, setViewingModel] = useState(false);
+  const shownModel = useMemo(
+    () => (viewingModel && model ? modelScore(model) : null),
+    [viewingModel, model],
+  );
   const fixes = useFixes(state.score, fixTarget);
   const solutions = useSolutions(state.score, solutionsFor === state.score);
   const solutionList = solutions !== "idle" && solutions ? solutions : null;
   const viewed = viewing !== null ? solutionList?.[viewing] : undefined;
   const solutionScore = useMemo(
-    () => (viewed ? (viewed.score ?? withLine(state.score, viewed.line)) : null),
-    [state.score, viewed],
+    () => shownModel ?? (viewed ? (viewed.score ?? withLine(state.score, viewed.line)) : null),
+    [state.score, viewed, shownModel],
   );
   const readOnly = onB || solutionScore !== null;
   const player = usePlayback(solutionScore ?? (onB ? kept : state.score));
@@ -211,6 +227,7 @@ export function Workspace({ boot }: { boot: Boot }) {
     setFixTarget(null);
     setSolutionsFor(null);
     setViewing(null);
+    setViewingModel(false);
     setAnswer(w.answer);
     setSpotted(w.spotted);
     setGuess(null);
@@ -702,7 +719,15 @@ export function Workspace({ boot }: { boot: Boot }) {
           readOnly={readOnly}
         />
       </div>
-      {solutionScore && viewing !== null && (
+      {shownModel && model && (
+        <p className="legend" data-testid="showing-model">
+          Showing Fux&rsquo;s {model.figure}, read-only.{" "}
+          <button type="button" onClick={() => setViewingModel(false)}>
+            Back to your version
+          </button>
+        </p>
+      )}
+      {solutionScore && !shownModel && viewing !== null && (
         <p className="legend" data-testid="showing-solution">
           Showing solution {viewing + 1}, read-only.{" "}
           <button type="button" onClick={() => setViewing(null)}>
@@ -798,7 +823,21 @@ export function Workspace({ boot }: { boot: Boot }) {
             setSolutionsFor(state.score);
             setViewing(null);
           }}
-          onView={setViewing}
+          onView={(i) => {
+            setViewingModel(false);
+            setViewing(i);
+          }}
+        />
+      )}
+
+      {!isCantus && !hidden && model && (
+        <ModelSolution
+          model={model}
+          viewing={viewingModel}
+          onView={(on) => {
+            setViewing(null);
+            setViewingModel(on);
+          }}
         />
       )}
 

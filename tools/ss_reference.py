@@ -69,6 +69,9 @@ class Params2(Params):
     # moves from beyond a tenth (first species) to beyond an eleventh [P]; the error stays at a twelfth.
     ambitus_warn_semis: int = 17
     lt_skip_up: str = "warning"                # off | suggestion | warning
+    # MEL.INTERVAL.FORBIDDEN for a descending minor sixth (open question Q56, extended to second
+    # species 2026-12-08): Fux writes it in Figs.41 and 42, so a warning here, off in fux-literal.
+    minor_sixth_down: str = "warning"          # off | warning | error
 
 
 # Profiles for second species (rulebook §5). Each is a set of overrides on Params2().
@@ -83,8 +86,10 @@ PROFILES2 = {
         "leap_across_bar": "off",
         "mel_leap_severity": "suggestion",
         "outline_dissonant": "off",
+        "minor_sixth_down": "off",
     },
     "renaissance-vocal": {
+        "minor_sixth_down": "error",
         "accented_perfects": "warning",
         "accented_save_leap": 0,
         "accented_direct": "off",
@@ -479,8 +484,8 @@ def melodic_rules(notes, sounding, n, complete, params, add):
             ok = False
         sev = "error"
         if not ok and iv.name == "m6" and d < 0:
-            # Q56: Fux leaps down a minor sixth in his third- and fourth-species figures
-            # (Figs.57, 75); species 3-5 set this per profile, species 1-2 keep the error.
+            # Q56: Fux leaps down a minor sixth in his second-, third- and fourth-species figures
+            # (Figs.41, 42, 57, 75); species 2-5 set this per profile, first species keeps the error.
             sev = getattr(params, "minor_sixth_down", "error")
         if not ok and sev != "off":
             add("MEL.INTERVAL.FORBIDDEN", sev, [i, j], f"{iv.name} {'up' if d > 0 else 'down'}")

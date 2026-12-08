@@ -25,7 +25,7 @@ Status: Phase 0 draft 1 (2026-12-03). Implements Brief §35 item 10. The MVP is 
 
 In order of priority (`exercise-generation.md` §4.1, `cantus-sources.md`):
 
-1. **Historical public-domain cantus firmi first.** Fux's five, transcribed from the 1725 Latin print (D, E, F, G, A; the C cantus is still to be found), and those from other public-domain treatises as they are transcribed. Cherubini's nine-note C cantus is already transcribed and checked. Each entry stores its source, page and edition in its provenance.
+1. **Historical public-domain cantus firmi first.** Fux's five, transcribed from the 1725 Latin print (D, E, F, G, A; his C cantus was found in second species on 2026-12-08 and added), and those from other public-domain treatises as they are transcribed. Cherubini's nine-note C cantus is already transcribed and checked. Each entry stores its source, page and edition in its provenance.
 2. **Original cantus firmi** written for Punctus, checked by the CF rules and the solver.
 3. **The generator** as a supplement for unlimited practice.
 

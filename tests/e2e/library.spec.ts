@@ -11,7 +11,7 @@ test("the library lists historical cantus firmi first, then Punctus's own", asyn
   const groups = page.locator(".picker select").first().locator("optgroup");
   await expect(groups).toHaveCount(2);
   await expect(groups.nth(0)).toHaveAttribute("label", "Historical");
-  await expect(groups.nth(0).locator("option")).toHaveCount(6);
+  await expect(groups.nth(0).locator("option")).toHaveCount(7);
   await expect(groups.nth(1)).toHaveAttribute("label", "Punctus originals");
   await page.selectOption("select", "fux-e");
   await ready(page);
@@ -87,4 +87,27 @@ test("compose a cantus: a blank line with the cantus rules", async ({ page }) =>
   await ready(page);
   await expect(page.getByText("Write a cantus firmus of 11 notes in the A mode.")).toBeVisible();
   await expect(page.getByTestId("solutions")).toHaveCount(0);
+});
+
+test("Fux's own solution can be seen beside an exercise on his cantus", async ({ page }) => {
+  await page.selectOption("select", "fux-d");
+  await page.getByTestId("species").selectOption("3");
+  await ready(page);
+  const model = page.getByTestId("model-solution");
+  await expect(model).toContainText("Fig.55");
+  await expect(model).toContainText("Mann's translation (1965), p.53");
+  await model.getByTestId("view-model").click();
+  await expect(page.getByTestId("showing-model")).toContainText("Showing Fux’s Fig.55, read-only.");
+  await page.getByTestId("showing-model").getByRole("button").click();
+  await expect(page.getByTestId("showing-model")).toHaveCount(0);
+  // Fux wrote no third-species counterpoint on the G cantus, and none on Punctus's own
+  await page.selectOption("select", "fux-g");
+  await ready(page);
+  await expect(page.getByTestId("model-solution")).toHaveCount(0);
+  await page.getByTestId("species").selectOption("1");
+  await ready(page);
+  await expect(page.getByTestId("model-solution")).toContainText("Fig.15");
+  await page.selectOption("select", "cf1");
+  await ready(page);
+  await expect(page.getByTestId("model-solution")).toHaveCount(0);
 });

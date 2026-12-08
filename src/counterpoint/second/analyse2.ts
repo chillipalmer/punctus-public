@@ -652,8 +652,8 @@ export function melodicRules<E>(
       (iv.quality === "P" && [1, 4, 5, 8].includes(iv.size)) ||
       (intervalName(iv) === "m6" && d > 0);
     if (iv.size === 1 && iv.quality !== "P") ok = false;
-    // Q56: Fux leaps down a minor sixth in his third- and fourth-species figures (Figs.57, 75);
-    // species 3-5 set this per profile, species 1-2 keep the error
+    // Q56: Fux leaps down a minor sixth in his second-, third- and fourth-species figures
+    // (Figs.41, 42, 57, 75); species 2-5 set this per profile, first species keeps the error
     const sev: Sev =
       !ok && intervalName(iv) === "m6" && d < 0
         ? ((params as { minor_sixth_down?: Sev }).minor_sixth_down ?? "error")

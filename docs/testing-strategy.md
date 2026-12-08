@@ -32,7 +32,7 @@ Fixtures are JSON files in `fixtures/`, shared by the Python oracle and the Type
 Rules for fixtures:
 * Each expected finding is justified by a rulebook rule and its source citation, never by "the code said so".
 * Every rule has at least: one violating case, one clean near-miss, one boundary case, one fragment case and, where it has options, one case per option value.
-* Provenance is recorded. Fixtures transcribed from modern books are internal regression tests and are never shown in the app. Public-domain and original fixtures may become lesson material.
+* Provenance is recorded. Fixtures transcribed from modern books are internal regression tests and are never shown in the app. Public-domain and original fixtures may become lesson material; Fux's own figures are shown in the app as model solutions (`src/library/models.ts`).
 * A fixture is changed only with a rulebook change and a changelog line in the fixture file.
 
 ### 2.1 Files

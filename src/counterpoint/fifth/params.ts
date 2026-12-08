@@ -14,6 +14,8 @@ export interface Params5 extends Params {
   outline_dissonant: Sev;
   double_leap_strict: Sev;
   flat_mixed: Sev;
+  /** MEL.REPEAT.TRIPLE's first-species setting (Q60); fifth species uses `repeat` instead. */
+  repeat_triple: Sev;
   /** CP5.RHYTHM.OPEN_REST (S&S p.107). */
   open_rest: Sev;
   /** CP5.RHYTHM.WHOLE (S&S p.101). */
@@ -90,6 +92,7 @@ export const DEFAULT_PARAMS5: Params5 = {
   outline_dissonant: "warning",
   double_leap_strict: "off",
   flat_mixed: "warning",
+  repeat_triple: "error",
   open_rest: "suggestion",
   whole: "warning",
   short_long: "error",

@@ -30,6 +30,8 @@ export interface Params2 extends Params {
   leap_across_bar: Sev;
   mel_leap_severity: Sev;
   lt_skip_up: Sev;
+  /** MEL.INTERVAL.FORBIDDEN for a descending minor sixth (Q56): Fux writes it in Figs.41 and 42. */
+  minor_sixth_down: Sev;
 }
 
 /** The reference checker's defaults: the strict profile. */
@@ -68,6 +70,7 @@ export const DEFAULT_PARAMS2: Params2 = {
   leap_across_bar: "suggestion",
   mel_leap_severity: "warning",
   lt_skip_up: "warning",
+  minor_sixth_down: "warning",
 };
 
 /** Second-species settings of each profile, as overrides on the defaults (rulebook §5). */
@@ -82,8 +85,10 @@ export const PROFILES2: Readonly<Record<string, Partial<Params2>>> = {
     leap_across_bar: "off",
     mel_leap_severity: "suggestion",
     outline_dissonant: "off",
+    minor_sixth_down: "off",
   },
   "renaissance-vocal": {
+    minor_sixth_down: "error",
     accented_perfects: "warning",
     accented_save_leap: 0,
     accented_direct: "off",
