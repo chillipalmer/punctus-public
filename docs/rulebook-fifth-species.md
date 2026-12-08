@@ -102,7 +102,7 @@ Severity columns name the three profiles: **S** = `strict-fux-2v` (the default),
 
 The general rule: each value follows the dissonance treatment of its own species (S&S p.105 [S]; Jeppesen p.142 [S]).
 
-**CP5.VERT.DOWNBEAT_DISSONANCE: no dissonance struck on the downbeat.** A dissonant downbeat must be a suspension. Error. Fixture F5-UNPREPARED.
+**CP5.VERT.DOWNBEAT_DISSONANCE: no dissonance struck on the downbeat.** A dissonant downbeat must be a suspension. Error. Fixture F5-UNPREPARED. While the note before it is not entered the rule waits, since that note may still be tied over into it (F5-PENDING-PREPARATION).
 
 **CP5.SUSP.RESOLUTION: the suspension resolves down by step to a consonance on the third quarter.** As in fourth species. Error. Fixture F5-RESOLUTION-UP.
 
@@ -173,6 +173,7 @@ The first-species melodic rules apply to the struck notes, with the cadential-de
 
 **CP5.MEL.REPEAT: a note struck again**
 * Principle: each value follows the rules of its species, and every earlier species except first forbids the struck repetition (S&S p.101 [S]; Jeppesen p.94 [S]). The anticipation is the one exception (T5.ANTICIPATION).
+* Detection: a quarter on a weak beat struck again by the next note waits while the note before it is not entered, since it may still be an anticipation (F5-PENDING-ANTICIPATION).
 * Severity: S = error, R = error; in L the first-species repetition rules apply instead. Fixtures F5-REPEAT, F5-REPEAT-LIT, F5-ANTICIPATION, F5-ANTICIPATION-BAD.
 
 **CP5.MEL.LEAP_FROM_QUARTER: a large leap out of a short note**

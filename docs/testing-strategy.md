@@ -122,6 +122,7 @@ The counts are regression values. They change only when a rule changes, and the 
 
 * **Corpus (built in M2, `src/counterpoint/differential.test.ts`):** all fixtures; 10,000 seeded random exercises (both positions, random modes and lengths, accidentals, empty slots, fragments and profile options); the 384 clean solutions in `fixtures/solver-solutions.json`; 1,600 near misses made from them by changing one or two notes, half of them cut off part-way as unfinished exercises; 3,000 random cantus lines. The test also checks that the random inputs make every counterpoint rule fire at least once.
 * **Comparison:** the full finding list (rule, severity, first and last bar) and the deferred list must be identical. The whole corpus runs on every commit (about ten seconds). Solver output from the TypeScript solver was added in M6 (seeded answers for every starter cantus, both positions). Still to add: every cantus in the library (M7).
+* **Near Fux's own figures (reliability pass, 2026-12-08):** for species 2 to 5, each species test file also runs both checkers on 30 variants of every Fux figure in its fixture file (`tests/support/nearFux.ts`): one or two notes moved, a few notes emptied (a held note whose note before is emptied is struck, as the editor leaves it), and the line cut off part-way. Variants that move no note must raise no error that the whole figure does not raise. This found three rules that judged a note before its neighbour was entered (F4-26, F5-PENDING-PREPARATION, F5-PENDING-ANTICIPATION).
 * **Resolving a difference:** the rulebook decides. Fix whichever side is wrong; if the rulebook was unclear, clarify it and add a fixture that pins the case down.
 
 ## 5. Property tests
@@ -131,7 +132,8 @@ The counts are regression values. They change only when a rule changes, and the 
 | Model | Every operation followed by its inverse returns the original score. Invariants hold after any sequence of operations. Save then load gives an identical score. |
 | Analysis | Findings are deterministic and sorted the same way each time. Transposing an exercise by an octave leaves the findings unchanged, apart from the register and range rules. Swapping which voice is "upper" mirrors the position-dependent rules only. A fragment never reports an error that adding notes later could remove. |
 | Solver | Every answer analyses with no errors. Locked notes are never changed. "Unsolvable" is only reported when the search is complete. |
-| Corrections | The target finding is gone. No new error appears. Locked material is unchanged. |
+| Corrections | The target finding is gone. No new error appears. Locked material is unchanged. In every species, the changes a repair names (place, old pitch, new pitch) are exactly the repair (`corrections.test.ts`). |
+| Fux's figures | Each of the 45 figures, entered note by note from the start, raises no error in `fux-literal` and never triggers the "leads nowhere" warning (`models.test.ts`). |
 | Generator | Every generated exercise is solvable at the stated position. Same seed and versions give the same exercise. Error drills contain exactly the intended findings and have a repair. |
 | Editor | Pointer → staff step → pointer round-trips at each zoom level. Undo after any input sequence restores the previous state. |
 

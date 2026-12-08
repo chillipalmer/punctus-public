@@ -260,6 +260,10 @@ def analyse4(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         if not e.tied:
             if e.whole and i == n - 1:
                 continue      # the final is judged by the close rules
+            before = weak.get(i - 1)
+            if before is not None and not before.rest and before.pitch is None:
+                deferred.add("CP4.SUSP.UNPREPARED")   # the note before may still be tied over
+                continue
             add("CP4.SUSP.UNPREPARED", "error", [i], f"{iv.name} struck, not tied over from a consonance")
             continue
         prep = weak.get(i - 1)

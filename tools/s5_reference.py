@@ -388,6 +388,14 @@ def analyse5(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         iv, d = melodic(p.pitch, e.pitch)
         return iv.size == 2 and d < 0 and same(e.pitch, q.pitch)
 
+    def anticipation_open(e):
+        """Could e still be an anticipation, once the empty note before it is entered?"""
+        if e.dur != 2 or e.pos not in (2, 6) or e.tied:
+            return False
+        p, q = s_prev(e), s_next(e)
+        return (p is not None and q is not None and p.pitch is None and e.pitch is not None
+                and not q.tied and same(e.pitch, q.pitch))
+
     # ---- eighths (S&S p.103; Jeppesen pp.93-94; Cherubini p.19 Rule XXX) ----
     for e in sounding:
         if e.dur != 1 or e.pitch is None:
@@ -500,6 +508,10 @@ def analyse5(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         if e.pos == 0:
             if not fragment and e.bar == n - 1:
                 continue      # the final is judged by the close rules
+            before = s_prev(e)
+            if before is not None and before.pitch is None:
+                deferred.add("CP5.VERT.DOWNBEAT_DISSONANCE")   # the note before may still be tied over
+                continue
             add("CP5.VERT.DOWNBEAT_DISSONANCE", "error", [e.bar], f"{iv.name} struck, not tied over from a consonance")
             continue
         prev, nxt = s_prev(e), s_next(e)
@@ -719,6 +731,9 @@ def analyse5(final: str, cf, bars, cf_position: str, fragment: bool = False, par
             if p is None or not same(p.pitch, e.pitch):
                 continue
             if anticipation(p):
+                continue
+            if anticipation_open(p):
+                deferred.add("CP5.MEL.REPEAT")   # an anticipation waits for the note before it
                 continue
             how = "tie it over" if e.pos == 0 else "repeated"
             add("CP5.MEL.REPEAT", params.repeat, [p.bar, e.bar], f"{e.pitch} struck again; {how}")

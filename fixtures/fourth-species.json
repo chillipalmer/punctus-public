@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "profile": "strict-fux-2v",
   "notes": "Fourth species (syncopation), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; a bar holds two half notes; the last bar one whole note; the penultimate bar one whole note only where the profile allows it. 'r' = a half rest (first half of the first bar only). '~' on the first half of a bar = the previous note tied over (a ligature); a pitch there is struck again. '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/s4_reference.py. The X-FUX fixtures are Fux's Figs.73-78 (open question Q44), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
@@ -17,6 +17,11 @@
       "version": "0.3.0",
       "date": "2026-12-08",
       "change": "Open questions Q56-Q59 decided by the maintainer: fux-literal accepts what Fux writes in his own figures; the strict profile marks the descending minor sixth and the fifths around a 4-5 suspension below as warnings, and an early resolution on an eighth as on a quarter."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-08",
+      "change": "Reliability pass: CP4.SUSP.UNPREPARED waits while the second half before the dissonance is empty, since the student may still tie it over (F4-26). Found by entering Fux's figures with notes missing."
     }
   ],
   "fixtures": [
@@ -1540,6 +1545,21 @@
       "expect": [],
       "deferred": [
         "CP4.VERT.WEAK_DISSONANCE"
+      ]
+    },
+    {
+      "id": "F4-26",
+      "description": "A dissonant first half after a second half not yet entered: it may still be tied over from it, so the rule waits.",
+      "provenance": "original (Punctus)",
+      "sources": [],
+      "final": "D",
+      "cf": "D4 F4",
+      "cpt": "r _ | G4 A4",
+      "cfPosition": "lower",
+      "fragment": true,
+      "expect": [],
+      "deferred": [
+        "CP4.SUSP.UNPREPARED"
       ]
     }
   ]

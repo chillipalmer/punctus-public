@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "profile": "strict-fux-2v",
   "notes": "Fifth species (florid counterpoint), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'. Each token is 'x/d': x is a pitch, 'r' (a rest), '~' (the previous note tied over) or '_' (a note not yet entered); d is the value: 1 whole, 2 half, 2. dotted half, 4 quarter, 8 eighth. A bar holds eight eighths. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/s5_reference.py. The X-FUX fixtures are Fux's Figs.82-88 (open question Q53; Figs.84-88 each hold a counterpoint above and one below, suffixed A and B), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
@@ -17,6 +17,11 @@
       "version": "0.3.0",
       "date": "2026-12-08",
       "change": "Open questions Q56-Q59 decided by the maintainer: fux-literal accepts what Fux writes in his own figures; the strict profile marks the descending minor sixth and the fifths around a 4-5 suspension below as warnings, and an early resolution on an eighth as on a quarter."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-08",
+      "change": "Reliability pass: CP5.VERT.DOWNBEAT_DISSONANCE and CP5.MEL.REPEAT wait while the note before is empty, since it may still tie over or make an anticipation (F5-PENDING-PREPARATION, F5-PENDING-ANTICIPATION). Found by entering Fux's figures with notes missing."
     }
   ],
   "fixtures": [
@@ -2291,6 +2296,40 @@
       "expect": [],
       "deferred": [
         "CP5.VERT.WEAK_DISSONANCE"
+      ]
+    },
+    {
+      "id": "F5-PENDING-PREPARATION",
+      "description": "A dissonance on the downbeat after a note not yet entered: it may still be tied over from it, so the rule waits.",
+      "provenance": "original (Punctus)",
+      "sources": [
+        "Jeppesen pp.135-151"
+      ],
+      "final": "D",
+      "cf": "F4 A4",
+      "cpt": "A4/2 _/2 | B4/2 A4/2",
+      "cfPosition": "lower",
+      "fragment": true,
+      "expect": [],
+      "deferred": [
+        "CP5.VERT.DOWNBEAT_DISSONANCE"
+      ]
+    },
+    {
+      "id": "F5-PENDING-ANTICIPATION",
+      "description": "A quarter struck again by the next note, after a note not yet entered: it may still be an anticipation, so the rule waits.",
+      "provenance": "original (Punctus)",
+      "sources": [
+        "Jeppesen p.94, pp.148-149"
+      ],
+      "final": "D",
+      "cf": "C4 E4",
+      "cpt": "A4/2 _/4 G4/4 | G4/2 C5/2",
+      "cfPosition": "lower",
+      "fragment": true,
+      "expect": [],
+      "deferred": [
+        "CP5.MEL.REPEAT"
       ]
     },
     {

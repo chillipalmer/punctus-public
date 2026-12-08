@@ -1,6 +1,9 @@
 // "Show other solutions": valid, distinct, ranked by the textbooks' priorities (rulebook §4.1).
 import { describe, expect, it } from "vitest";
 import { STARTERS, starterScore, type Starter } from "../app/exercises";
+import { LIBRARY } from "../library/cantus";
+import { speciesExercise } from "../library/exercises";
+import { PROFILES } from "./profiles";
 import { parsePitch, pitchName } from "../music/pitch";
 import { analyse } from "./analysis";
 import { otherSolutions, preference, qualities, WEIGHTS } from "./solutions";
@@ -98,5 +101,39 @@ describe("B-flat in the answers shown (Q11)", () => {
               ).toBe(true);
           });
       }
+  });
+});
+
+describe("an answer for every library exercise (reliability pass)", () => {
+  // fourth species below the low F cantus: the short searches find nothing, the longer one does
+  it("finds one where the short searches miss it", { timeout: 60_000 }, () => {
+    const e = LIBRARY.find((x) => x.id === "punctus-f1");
+    expect(e).toBeDefined();
+    const score = speciesExercise(e!, "below", 4);
+    const answers = otherSolutions(score, { count: 5 });
+    expect(answers.length).toBeGreaterThan(0);
+    for (const a of answers)
+      expect(
+        analyse(withLine(score, a.line)).findings.filter((f) => f.severity === "error"),
+      ).toEqual([]);
+  });
+
+  // every cantus, species, side and profile a student can choose: about 30 minutes (SLOW=1)
+  it.runIf(process.env.SLOW)("in every species, side and profile", { timeout: 3_600_000 }, () => {
+    const missing: string[] = [];
+    for (const id of ["strict-fux-2v", "fux-literal", "renaissance-vocal"]) {
+      const ref = { id, version: PROFILES[id]?.version ?? "" };
+      for (const e of LIBRARY)
+        for (const pos of ["above", "below"] as const)
+          for (const sp of [1, 2, 3, 4, 5] as const) {
+            const score = { ...speciesExercise(e, pos, sp), profile: ref };
+            const a = otherSolutions(score, { count: 1 })[0];
+            const full = a && (a.score ?? withLine(score, a.line));
+            const r = full && analyse(full);
+            if (!r || r.findings.some((f) => f.severity === "error") || r.deferred.length)
+              missing.push(`${id} ${e.id} ${pos} ${sp}`);
+          }
+    }
+    expect(missing).toEqual([]);
   });
 });

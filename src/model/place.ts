@@ -27,7 +27,15 @@ export function placeOf(e: Pick<MusicEvent, "onset" | "duration">): Place {
   }
   if (e.duration.n * 4 === e.duration.d)
     return { bar, quarter: ORDINALS[Math.round(within * 4)] ?? "first" };
-  if (e.duration.n * 2 === e.duration.d) return { bar, half: within === 0 ? "first" : "second" };
+  const quarter = (ORDINALS[Math.floor(within * 4)] ?? "first") as Ordinal;
+  if (e.duration.n * 2 === e.duration.d) {
+    if (within === 0) return { bar, half: "first" };
+    if (within * 2 === 1) return { bar, half: "second" };
+    // fifth species: a half that starts on the second or fourth quarter (CP5.RHYTHM.PLACE)
+    return { bar, quarter };
+  }
+  // fifth species: a dotted half after a quarter
+  if (within > 0) return { bar, quarter };
   return { bar };
 }
 
