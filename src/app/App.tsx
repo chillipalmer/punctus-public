@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { startup, type Boot } from "./boot";
 import { Learn } from "./Learn";
+import { Icon } from "./icons";
+import type { SheetName } from "./Sheet";
 import { Workspace } from "./Workspace";
 
 type View = { kind: "practice" } | { kind: "learn"; lesson: string | null };
@@ -14,6 +16,7 @@ function viewFromHash(hash: string): View {
 export function App() {
   const [boot, setBoot] = useState<Boot | null>(null);
   const [view, setView] = useState<View>(() => viewFromHash(location.hash));
+  const [sheet, setSheet] = useState<SheetName | null>(null);
   useEffect(() => {
     let live = true;
     void startup().then((b) => {
@@ -73,6 +76,27 @@ export function App() {
             >
               Learn
             </button>
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded={sheet === "progress"}
+              disabled={!boot}
+              onClick={() => setSheet("progress")}
+            >
+              Progress
+            </button>
+            <button
+              type="button"
+              className="icon"
+              aria-haspopup="dialog"
+              aria-expanded={sheet === "settings"}
+              aria-label="Settings"
+              title="Settings"
+              disabled={!boot}
+              onClick={() => setSheet("settings")}
+            >
+              <Icon name="gear" />
+            </button>
           </nav>
         </div>
       </header>
@@ -87,7 +111,7 @@ export function App() {
       {/* the workspace stays mounted while learning, so an exercise in progress keeps its place */}
       <div hidden={learning}>
         {boot ? (
-          <Workspace boot={boot} />
+          <Workspace boot={boot} sheet={sheet} onSheet={setSheet} />
         ) : (
           <main className="workspace">
             <p className="hint" role="status">

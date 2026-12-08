@@ -33,9 +33,8 @@ test.beforeEach(async ({ page }) => {
 test("a correct florid counterpoint above CF1 is accepted, with its ties drawn", async ({
   page,
 }) => {
-  await expect(
-    page.getByText("Fifth species: florid counterpoint, the earlier species combined."),
-  ).toBeVisible();
+  await expect(page.getByTestId("exercise-heading")).toContainText("Fifth species");
+  await expect(page.getByTestId("exercise-heading")).toContainText("Florid counterpoint");
   await expect(page.getByTestId("status")).toContainText("Bar 1 of 10, second half, half note");
   // the opening rest is already there: start on the second half
   await page.getByTestId("score").focus();

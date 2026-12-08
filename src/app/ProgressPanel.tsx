@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from "react";
+import { useEffect, useState, type ChangeEvent } from "react";
 import { exportBackup, importBackup } from "../persistence/backup";
 import { EXPLANATIONS } from "../feedback/explanations";
 import { progress, type Progress } from "../persistence/progress";
@@ -81,25 +81,26 @@ function Backup({ store, flush }: { store: Store; flush: () => Promise<void> }) 
  */
 export function ProgressPanel({ store, flush }: { store: Store; flush: () => Promise<void> }) {
   const [p, setP] = useState<Progress | null>(null);
-  const refresh = async () => {
-    await flush();
-    const [work, attempts, submissions] = await Promise.all([
-      store.listWork(),
-      store.listAttempts(),
-      store.listSubmissions(),
-    ]);
-    setP(progress(work, attempts, submissions));
-  };
+  // read when the panel opens, after the work in hand is saved
+  useEffect(() => {
+    let live = true;
+    void (async () => {
+      await flush();
+      const [work, attempts, submissions] = await Promise.all([
+        store.listWork(),
+        store.listAttempts(),
+        store.listSubmissions(),
+      ]);
+      if (live) setP(progress(work, attempts, submissions));
+    })();
+    return () => {
+      live = false;
+    };
+  }, [store, flush]);
   const finished = p ? p.exercises.filter((e) => e.completions > 0).length : 0;
   return (
-    <details
-      className="progress"
-      data-testid="progress"
-      onToggle={(e) => {
-        if ((e.target as HTMLDetailsElement).open) void refresh();
-      }}
-    >
-      <summary>Your progress</summary>
+    <section className="progress" data-testid="progress" aria-labelledby="progress-title">
+      <h2 id="progress-title">Your progress</h2>
       {!p ? (
         <p className="hint">Loading…</p>
       ) : (
@@ -153,6 +154,6 @@ export function ProgressPanel({ store, flush }: { store: Store; flush: () => Pro
           )}
         </>
       )}
-    </details>
+    </section>
   );
 }

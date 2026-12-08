@@ -15,7 +15,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("a correct 4:1 counterpoint above CF1 is accepted", async ({ page }) => {
-  await expect(page.getByText("Third species: four notes against one.")).toBeVisible();
+  await expect(page.getByTestId("exercise-heading")).toContainText("Third species");
+  await expect(page.getByTestId("exercise-heading")).toContainText("Four notes against one");
   // the selection starts on the second quarter of bar 1, after the opening rest
   await expect(page.getByTestId("status")).toContainText("Bar 1 of 10, second quarter");
   await enter(page, O3_01);
