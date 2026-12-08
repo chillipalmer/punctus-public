@@ -11,7 +11,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("a correct 2:1 counterpoint above CF1 is accepted", async ({ page }) => {
-  await expect(page.getByText("Second species: two notes against one.")).toBeVisible();
+  await expect(page.getByTestId("exercise-heading")).toContainText("Second species");
+  await expect(page.getByTestId("exercise-heading")).toContainText("Two notes against one");
   // the selection starts on the second half of bar 1, after the opening rest
   await expect(page.getByTestId("status")).toContainText("Bar 1 of 10, second half");
   // O2-01 (fixtures/second-species.json): no errors or warnings

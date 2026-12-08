@@ -11,6 +11,9 @@ import { MARKER_ROW, ScoreView } from "./ScoreView";
 import { FeedbackPanel } from "./FeedbackPanel";
 import { QualityPanel } from "./QualityPanel";
 import { PlaybackBar } from "./PlaybackBar";
+import { Icon, type IconName } from "./icons";
+import { SelectionCard } from "./SelectionCard";
+import { Sheet, type SheetName } from "./Sheet";
 import { usePlayback, useSound } from "./usePlayback";
 import { setSound } from "../audio/sound";
 import { analyse } from "../counterpoint/analysis";
@@ -151,7 +154,16 @@ function opening(boot: Boot): { score: Score; work: WorkRecord; restored: boolea
   return { score, work: newWork(score, "above", FIRST.id), restored: false };
 }
 
-export function Workspace({ boot }: { boot: Boot }) {
+export function Workspace({
+  boot,
+  sheet = null,
+  onSheet = () => undefined,
+}: {
+  boot: Boot;
+  /** Progress or Settings, opened from the top bar. */
+  sheet?: SheetName | null;
+  onSheet?: (s: SheetName | null) => void;
+}) {
   const { store } = boot;
   const [start] = useState(() => opening(boot));
   const work = useRef<WorkRecord>(start.work);
@@ -206,6 +218,34 @@ export function Workspace({ boot }: { boot: Boot }) {
   );
   const [preview, setPreview] = useState<{ ref: NoteRef; pitch: Pitch } | null>(null);
   const [submitted, setSubmitted] = useState<Score | null>(null);
+  const [showKeys, setShowKeys] = useState(false);
+  // full screen (docs/interface-design.md): only the score, its toolbar and playback
+  const [focusMode, setFocusMode] = useState(false);
+  const toggleFocusMode = () => {
+    const on = !focusMode;
+    setFocusMode(on);
+    if (on) void document.documentElement.requestFullscreen?.().catch(() => undefined);
+    else if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
+  };
+  useEffect(() => {
+    const root = document.documentElement;
+    if (focusMode) root.dataset.focus = "true";
+    else delete root.dataset.focus;
+    if (!focusMode) return;
+    // leaving the browser's full screen (Esc) leaves the mode too
+    const onChange = () => {
+      if (!document.fullscreenElement) setFocusMode(false);
+    };
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") setFocusMode(false);
+    };
+    document.addEventListener("fullscreenchange", onChange);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("fullscreenchange", onChange);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [focusMode]);
   const [focused, setFocused] = useState<string | null>(null);
 
   // A/B comparison (Brief §18): B is a version kept for listening, heard at the same tempo
@@ -708,6 +748,68 @@ export function Workspace({ boot }: { boot: Boot }) {
   const instructions = state.score.context?.instructions.text;
   const citation = state.score.context?.provenance.sourceCitation;
 
+  const iconButton = (icon: IconName, cmd: Command, title: string) => (
+    <button
+      type="button"
+      className="icon"
+      onClick={() => dispatch(cmd)}
+      title={title}
+      aria-label={title}
+    >
+      <Icon name={icon} />
+    </button>
+  );
+
+  // the exercise heading: where it sits, its name, and what it asks
+  const heading = ((): { eyebrow: string; title: string; sub: string } => {
+    const sp = typeof species === "number" ? species : 1;
+    const n = ["", "I", "II", "III", "IV", "V"][sp] ?? "I";
+    if (link?.id === "link.frame")
+      return {
+        eyebrow: "Linking the species",
+        title: "Elaborate a frame",
+        sub: "From first species to " + (ORDINAL_NAME[sp] ?? "a later") + " species",
+      };
+    if (link?.id === "link.passage")
+      return {
+        eyebrow: "Linking the species",
+        title: "Reduce to the frame",
+        sub: "A florid passage back to its first-species frame",
+      };
+    if (isCantus)
+      return {
+        eyebrow: "Cantus firmus",
+        title: "Compose a cantus",
+        sub: "A single line for counterpoint to be written against",
+      };
+    const name = ["", "First", "Second", "Third", "Fourth", "Fifth"][sp] ?? "First";
+    const sub = fifth
+      ? "Florid counterpoint, the earlier species combined"
+      : fourth
+        ? "Syncopation and suspensions"
+        : third
+          ? "Four notes against one"
+          : second
+            ? "Two notes against one"
+            : "Note against note";
+    return { eyebrow: `Species counterpoint · ${n}`, title: `${name} species`, sub };
+  })();
+
+  // the footer's one line about where the exercise stands (no findings before they are shown)
+  const stageState = (() => {
+    const left = summarise(state.score, analysis).emptyBars;
+    const toWrite = left === 0 ? "" : `${left} ${left === 1 ? "bar" : "bars"} still to write`;
+    if (summary?.correct) return "Complete, with no errors.";
+    if (summary && summary.counts.error > 0) {
+      const n = summary.counts.error;
+      return [`${n} ${n === 1 ? "error" : "errors"} to look at`, toWrite]
+        .filter(Boolean)
+        .join(" · ");
+    }
+    if (mode === "traditional" && !visible && left === 0) return "Finished. Submit it to check.";
+    return toWrite || "Every bar is written.";
+  })();
+
   const button = (label: string, cmd: Command, title: string) => (
     <button type="button" onClick={() => dispatch(cmd)} title={title} aria-label={title}>
       {label}
@@ -718,20 +820,10 @@ export function Workspace({ boot }: { boot: Boot }) {
     <main className="workspace" aria-busy={loading > 0 ? true : undefined}>
       <header className="workspace-head">
         <h1 className="visually-hidden">Punctus</h1>
-        <p className="lede">
-          {link?.id === "link.frame"
-            ? "Linking the species: elaborate a first-species frame."
-            : link?.id === "link.passage"
-              ? "Linking the species: reduce a florid passage to its frame."
-              : fifth
-                ? "Fifth species: florid counterpoint, the earlier species combined."
-                : fourth
-                  ? "Fourth species: syncopation and suspensions."
-                  : third
-                    ? "Third species: four notes against one."
-                    : second
-                      ? "Second species: two notes against one."
-                      : "First species: note against note."}
+        <p className="eyebrow">{heading.eyebrow}</p>
+        <p className="lede" data-testid="exercise-heading">
+          <span className="lede-title">{heading.title}</span>
+          <span className="lede-sub">{heading.sub}</span>
         </p>
       </header>
 
@@ -831,358 +923,414 @@ export function Workspace({ boot }: { boot: Boot }) {
         </div>
       )}
 
-      <div className="controls">
-        <fieldset className="mode seg" aria-label="Feedback">
-          <legend className="visually-hidden">Feedback mode</legend>
-          {(
-            [
-              ["guided", "Guided (live feedback)"],
-              ["traditional", "Traditional (feedback on submit)"],
-            ] as const
-          ).map(([m, label]) => (
-            <label key={m}>
-              <input
-                type="radio"
-                name="mode"
-                value={m}
-                checked={mode === m}
-                disabled={cls !== null}
-                onChange={() => {
-                  updateSettings({ mode: m });
-                  setSubmitted(null);
-                  setFocused(null);
-                }}
-              />{" "}
-              {label}
-            </label>
-          ))}
-        </fieldset>
-        <fieldset className="overlays">
-          <legend className="visually-hidden">Show on the score</legend>
-          <label className="chip">
-            <input
-              type="checkbox"
-              checked={showIntervals}
-              onChange={(e) =>
-                updateSettings({ overlays: { ...settings.overlays, intervals: e.target.checked } })
-              }
-            />{" "}
-            Intervals
-          </label>
-          <label className="chip">
-            <input
-              type="checkbox"
-              checked={showMotion}
-              onChange={(e) =>
-                updateSettings({ overlays: { ...settings.overlays, motion: e.target.checked } })
-              }
-            />{" "}
-            Motion
-          </label>
-        </fieldset>
-      </div>
-
-      <PlaybackBar
-        player={player}
-        voices={state.score.voices}
-        kept={kept !== null}
-        hear={hear}
-        onKeep={() => {
-          setKept(state.score);
-        }}
-        onHear={setHear}
-      />
-
-      <div className="toolbar" role="toolbar" aria-label="Edit the selected bar">
-        {button("◀", { type: "move-selection", delta: -1 }, "Previous bar")}
-        {button("▶", { type: "move-selection", delta: 1 }, "Next bar")}
-        {button("▲", { type: "step", delta: 1 }, "Step up")}
-        {button("▼", { type: "step", delta: -1 }, "Step down")}
-        {button("♯", { type: "accidental", alter: 1 }, "Sharp (press again for natural)")}
-        {button("♭", { type: "accidental", alter: -1 }, "Flat (press again for natural)")}
-        {button("✕", { type: "clear" }, "Clear the note")}
-        {second && button("Rest", { type: "toggle-rest" }, "Rest or note on the first half (R)")}
-        {third && button("Rest", { type: "toggle-rest" }, "Rest or note on an opening quarter (R)")}
-        {fourth && button("Rest", { type: "toggle-rest" }, "Rest or note on the first half (R)")}
-        {fourth &&
-          button("Tie", { type: "toggle-tie" }, "Tie over the bar line, or strike again (T)")}
-        {fifth && button("Rest", { type: "toggle-rest" }, "Rest or note at the start of bar 1 (R)")}
-        {fifth &&
-          button("Tie", { type: "toggle-tie" }, "Tie to the next note, or strike again (T)")}
-        {fifth && button("Whole", { type: "set-duration", eighths: 8 }, "Whole note (1)")}
-        {fifth && button("Dotted half", { type: "set-duration", eighths: 6 }, "Dotted half (.)")}
-        {fifth && button("Half", { type: "set-duration", eighths: 4 }, "Half note (2)")}
-        {fifth && button("Quarter", { type: "set-duration", eighths: 2 }, "Quarter note (4)")}
-        {fifth && button("Eighth", { type: "set-duration", eighths: 1 }, "Eighth note (8)")}
-        {button("↶", { type: "undo" }, "Undo")}
-        {button("↷", { type: "redo" }, "Redo")}
-      </div>
-
-      {chain && (chain.current > 1 || finishedNow) && chainSteps.length > 0 && (
-        <ChainBar
-          steps={chainSteps}
-          current={chain.current}
-          finished={finishedNow}
-          busy={chainBusy}
-          message={chainMessage}
-          onOpen={(sp) => void openStep(sp)}
-        />
-      )}
-      {reference && referenceLayout && link && (
-        <LinkReference
-          kind={link.id === "link.frame" ? "frame" : "passage"}
-          score={reference}
-          layout={referenceLayout}
-          label={link.params.origin}
-          playing={viewingRef === "reference"}
-          previous={
-            previousStep && previousLayout && chain
-              ? {
-                  score: previousStep,
-                  layout: previousLayout,
-                  label: `your ${ORDINAL_NAME[chain.current - 1]} species on this frame (step ${chain.current - 1})`,
-                }
-              : null
-          }
-          onPlay={(on) => {
-            setViewing(null);
-            setViewingModel(false);
-            setViewingRef(on ? "reference" : null);
-          }}
-        />
-      )}
-
-      <div
-        className="score-scroller"
-        tabIndex={0}
-        role="application"
-        aria-label="Score. Letters A to G enter a note; arrow keys move between bars and step the pitch; Shift with an arrow changes the accidental; Space plays or stops."
-        aria-describedby="score-status"
-        onKeyDown={onKeyDown}
-        data-testid="score"
-      >
-        <ScoreView
-          score={solutionScore ?? (onB ? kept : shown)}
-          layout={layout}
-          selection={readOnly ? null : state.selection}
-          preview={preview}
-          onSelect={(ref) => dispatch({ type: "select", ref })}
-          onPreview={setPreview}
-          onCommit={(ref, pitch) => dispatch({ type: "set-pitch", ref, pitch })}
-          findings={readOnly ? [] : listed}
-          rows={rows}
-          numbers={numbers}
-          focused={focus}
-          onFocusFinding={focusById}
-          showIntervals={showIntervals}
-          showMotion={showMotion}
-          playhead={player.playhead}
-          readOnly={readOnly}
-          shapeBars={shapeShown?.score === shapeScore ? shapeShown.bars : []}
-        />
-      </div>
-      {shownModel && viewingRef !== null && (
-        <p className="legend" data-testid="showing-reference">
-          Showing {viewingRef === "reduction" ? "the frame Punctus reads" : reference?.title},
-          read-only.{" "}
-          <button type="button" onClick={() => setViewingRef(null)}>
-            Back to your version
-          </button>
-        </p>
-      )}
-      {shownModel && viewingRef === null && model && (
-        <p className="legend" data-testid="showing-model">
-          Showing Fux&rsquo;s {model.figure}, read-only.{" "}
-          <button type="button" onClick={() => setViewingModel(false)}>
-            Back to your version
-          </button>
-        </p>
-      )}
-      {solutionScore && !shownModel && viewing !== null && (
-        <p className="legend" data-testid="showing-solution">
-          Showing solution {viewing + 1}, read-only.{" "}
-          <button type="button" onClick={() => setViewing(null)}>
-            Back to your version
-          </button>
-        </p>
-      )}
-      {onB && !solutionScore && (
-        <p className="legend" data-testid="showing-b">
-          Showing version B, the version you kept. Switch to A to edit.
-        </p>
-      )}
-      {showMotion && (
-        <p className="legend">
-          Motion: con = contrary, obl = oblique, sim = similar, par = parallel.
-        </p>
-      )}
-
-      <p id="score-status" className="status-line" aria-live="polite" data-testid="status">
-        {status}
-      </p>
-
-      <p className="submit-row">
-        {mode === "traditional" && (
-          <button type="button" className="submit primary" onClick={submit}>
-            Submit
-          </button>
-        )}{" "}
-        <button
-          type="button"
-          className="hint-button"
-          aria-expanded={hint !== null}
-          onClick={askHint}
-          data-testid="hint-button"
-        >
-          Hint
-        </button>
-      </p>
-
-      {hint && (
-        <HintCard
-          score={state.score}
-          finding={hintFinding}
-          gone={hint.findingId !== null && hintFinding === null}
-          level={hint.level}
-          fixes={fixTarget === hint.findingId ? fixes : "idle"}
-          onMore={() => {
-            const level = hint.level + 1;
-            setHint({ ...hint, level });
-            touch({ hints: work.current.hints + 1 });
-            if (level >= 5) setFixTarget(hint.findingId);
-          }}
-          onApply={applyFix}
-          onClose={() => setHint(null)}
-          maxLevel={isCantus ? 4 : 5}
-        />
-      )}
-
-      <FeedbackPanel
-        mode={mode}
-        score={state.score}
-        analysis={visible}
-        summary={summary}
-        listed={listed}
-        notes={notes}
-        pending={visible ? pending(visible) : []}
-        numbers={numbers}
-        focused={focus}
-        onFocus={focusFinding}
-        stale={mode === "traditional" && submitted !== null && submitted !== state.score}
-        emptyText={hidden ? "Feedback appears once you have found the mistake." : undefined}
-        deadEnd={deadEnd === null ? null : placeText(deadEnd)}
-        fixFor={(f) =>
-          f.span.notes.some((n) => n.voiceId !== state.score.context?.cantusVoiceId) ? (
-            fixTarget === f.id ? (
-              <Fixes fixes={fixes} onApply={applyFix} />
-            ) : (
-              <button type="button" data-testid="show-fix" onClick={() => setFixTarget(f.id)}>
-                Show a repair
+      <div className="studio">
+        <section className="stage" aria-label="Score and playback">
+          <div className="score-bar">
+            <div className="toolbar" role="toolbar" aria-label="Edit the selected bar">
+              {iconButton("prev", { type: "move-selection", delta: -1 }, "Previous bar")}
+              {iconButton("next", { type: "move-selection", delta: 1 }, "Next bar")}
+              {iconButton("up", { type: "step", delta: 1 }, "Step up")}
+              {iconButton("down", { type: "step", delta: -1 }, "Step down")}
+              {button("♯", { type: "accidental", alter: 1 }, "Sharp (press again for natural)")}
+              {button("♭", { type: "accidental", alter: -1 }, "Flat (press again for natural)")}
+              {iconButton("erase", { type: "clear" }, "Clear the note")}
+              {second &&
+                button("Rest", { type: "toggle-rest" }, "Rest or note on the first half (R)")}
+              {third &&
+                button("Rest", { type: "toggle-rest" }, "Rest or note on an opening quarter (R)")}
+              {fourth &&
+                button("Rest", { type: "toggle-rest" }, "Rest or note on the first half (R)")}
+              {fourth &&
+                button("Tie", { type: "toggle-tie" }, "Tie over the bar line, or strike again (T)")}
+              {fifth &&
+                button("Rest", { type: "toggle-rest" }, "Rest or note at the start of bar 1 (R)")}
+              {fifth &&
+                button("Tie", { type: "toggle-tie" }, "Tie to the next note, or strike again (T)")}
+              {fifth && button("Whole", { type: "set-duration", eighths: 8 }, "Whole note (1)")}
+              {fifth &&
+                button("Dotted half", { type: "set-duration", eighths: 6 }, "Dotted half (.)")}
+              {fifth && button("Half", { type: "set-duration", eighths: 4 }, "Half note (2)")}
+              {fifth && button("Quarter", { type: "set-duration", eighths: 2 }, "Quarter note (4)")}
+              {fifth && button("Eighth", { type: "set-duration", eighths: 1 }, "Eighth note (8)")}
+              {iconButton("undo", { type: "undo" }, "Undo")}
+              {iconButton("redo", { type: "redo" }, "Redo")}
+              <span className="toolbar-gap" aria-hidden="true" />
+              <button
+                type="button"
+                className="icon"
+                aria-pressed={showKeys}
+                onClick={() => setShowKeys(!showKeys)}
+                title="Keyboard and touch"
+                aria-label="Keyboard and touch"
+              >
+                <Icon name="keyboard" />
               </button>
-            )
-          ) : null
-        }
-      />
+              <button
+                type="button"
+                className="icon"
+                aria-pressed={focusMode}
+                onClick={() => toggleFocusMode()}
+                title={focusMode ? "Leave full screen (Esc)" : "Full screen"}
+                aria-label="Full screen"
+                data-testid="full-screen"
+              >
+                <Icon name={focusMode ? "collapse" : "expand"} />
+              </button>
+            </div>
+            <div className="controls">
+              <fieldset className="mode seg" aria-label="Feedback">
+                <legend className="visually-hidden">Feedback mode</legend>
+                {(
+                  [
+                    ["guided", "Guided (live feedback)"],
+                    ["traditional", "Traditional (feedback on submit)"],
+                  ] as const
+                ).map(([m, label]) => (
+                  <label key={m}>
+                    <input
+                      type="radio"
+                      name="mode"
+                      value={m}
+                      checked={mode === m}
+                      disabled={cls !== null}
+                      onChange={() => {
+                        updateSettings({ mode: m });
+                        setSubmitted(null);
+                        setFocused(null);
+                      }}
+                    />{" "}
+                    {label}
+                  </label>
+                ))}
+              </fieldset>
+              <fieldset className="overlays">
+                <legend className="visually-hidden">Show on the score</legend>
+                <label className="chip">
+                  <input
+                    type="checkbox"
+                    checked={showIntervals}
+                    onChange={(e) =>
+                      updateSettings({
+                        overlays: { ...settings.overlays, intervals: e.target.checked },
+                      })
+                    }
+                  />{" "}
+                  Intervals
+                </label>
+                <label className="chip">
+                  <input
+                    type="checkbox"
+                    checked={showMotion}
+                    onChange={(e) =>
+                      updateSettings({
+                        overlays: { ...settings.overlays, motion: e.target.checked },
+                      })
+                    }
+                  />{" "}
+                  Motion
+                </label>
+              </fieldset>
+            </div>
+          </div>
+          {showKeys && (
+            <div className="keys-help" data-testid="keys-help">
+              <h2 className="eyebrow">Keyboard and touch</h2>
+              <ul>
+                <li>
+                  Tap or click a bar of the counterpoint to select it; tap an empty bar on the staff
+                  to place a note there.
+                </li>
+                <li>Drag a note up or down to move it.</li>
+                <li>
+                  Letters A–G enter the nearest note with that name. Up and Down step it; Shift+Up
+                  and Shift+Down raise or lower it a semitone.
+                </li>
+                <li>
+                  Left and Right move between bars. Delete clears the note. Ctrl+Z undoes,
+                  Ctrl+Shift+Z or Ctrl+Y redoes (Cmd on a Mac).
+                </li>
+              </ul>
+            </div>
+          )}
 
-      {!isCantus && !hidden && link?.id !== "link.passage" && (
-        <QualityPanel
-          shown={shapeShown?.score === shapeScore ? shapeShown.id : null}
-          onShow={(o) =>
-            setShapeShown(o && shapeScore ? { id: o.id, bars: o.bars, score: shapeScore } : null)
-          }
-          {...(solutionScore && viewingRef === null
-            ? {
-                score: solutionScore,
-                whose:
-                  shownModel && model ? `Fux’s ${model.figure}` : `solution ${(viewing ?? 0) + 1}`,
+          {chain && (chain.current > 1 || finishedNow) && chainSteps.length > 0 && (
+            <ChainBar
+              steps={chainSteps}
+              current={chain.current}
+              finished={finishedNow}
+              busy={chainBusy}
+              message={chainMessage}
+              onOpen={(sp) => void openStep(sp)}
+            />
+          )}
+          {reference && referenceLayout && link && (
+            <LinkReference
+              kind={link.id === "link.frame" ? "frame" : "passage"}
+              score={reference}
+              layout={referenceLayout}
+              label={link.params.origin}
+              playing={viewingRef === "reference"}
+              previous={
+                previousStep && previousLayout && chain
+                  ? {
+                      score: previousStep,
+                      layout: previousLayout,
+                      label: `your ${ORDINAL_NAME[chain.current - 1]} species on this frame (step ${chain.current - 1})`,
+                    }
+                  : null
               }
-            : {
-                // Q66: once the line is finished and free of errors
-                score: summary?.correct ? state.score : null,
-                whose: "your counterpoint",
-                waiting: summary?.complete
-                  ? "The musical shape is described once the counterpoint has no errors."
-                  : "The musical shape is described once the counterpoint is finished and has no errors.",
-              })}
-        />
+              onPlay={(on) => {
+                setViewing(null);
+                setViewingModel(false);
+                setViewingRef(on ? "reference" : null);
+              }}
+            />
+          )}
+
+          <div
+            className="score-scroller"
+            tabIndex={0}
+            role="application"
+            aria-label="Score. Letters A to G enter a note; arrow keys move between bars and step the pitch; Shift with an arrow changes the accidental; Space plays or stops."
+            aria-describedby="score-status"
+            onKeyDown={onKeyDown}
+            data-testid="score"
+          >
+            <ScoreView
+              score={solutionScore ?? (onB ? kept : shown)}
+              layout={layout}
+              selection={readOnly ? null : state.selection}
+              preview={preview}
+              onSelect={(ref) => dispatch({ type: "select", ref })}
+              onPreview={setPreview}
+              onCommit={(ref, pitch) => dispatch({ type: "set-pitch", ref, pitch })}
+              findings={readOnly ? [] : listed}
+              rows={rows}
+              numbers={numbers}
+              focused={focus}
+              onFocusFinding={focusById}
+              showIntervals={showIntervals}
+              showMotion={showMotion}
+              playhead={player.playhead}
+              readOnly={readOnly}
+              shapeBars={shapeShown?.score === shapeScore ? shapeShown.bars : []}
+            />
+          </div>
+          {shownModel && viewingRef !== null && (
+            <p className="legend" data-testid="showing-reference">
+              Showing {viewingRef === "reduction" ? "the frame Punctus reads" : reference?.title},
+              read-only.{" "}
+              <button type="button" onClick={() => setViewingRef(null)}>
+                Back to your version
+              </button>
+            </p>
+          )}
+          {shownModel && viewingRef === null && model && (
+            <p className="legend" data-testid="showing-model">
+              Showing Fux&rsquo;s {model.figure}, read-only.{" "}
+              <button type="button" onClick={() => setViewingModel(false)}>
+                Back to your version
+              </button>
+            </p>
+          )}
+          {solutionScore && !shownModel && viewing !== null && (
+            <p className="legend" data-testid="showing-solution">
+              Showing solution {viewing + 1}, read-only.{" "}
+              <button type="button" onClick={() => setViewing(null)}>
+                Back to your version
+              </button>
+            </p>
+          )}
+          {onB && !solutionScore && (
+            <p className="legend" data-testid="showing-b">
+              Showing version B, the version you kept. Switch to A to edit.
+            </p>
+          )}
+          {showMotion && (
+            <p className="legend">
+              Motion: con = contrary, obl = oblique, sim = similar, par = parallel.
+            </p>
+          )}
+
+          <p id="score-status" className="status-line" aria-live="polite" data-testid="status">
+            {status}
+          </p>
+
+          <PlaybackBar
+            player={player}
+            voices={state.score.voices}
+            kept={kept !== null}
+            hear={hear}
+            onKeep={() => {
+              setKept(state.score);
+            }}
+            onHear={setHear}
+          />
+
+          <footer className="stage-foot">
+            <p className="stage-state" data-testid="exercise-state">
+              {stageState}
+            </p>
+            <p className="submit-row">
+              {mode === "traditional" && (
+                <button type="button" className="submit primary" onClick={submit}>
+                  Submit
+                </button>
+              )}{" "}
+              <button
+                type="button"
+                className="hint-button"
+                aria-expanded={hint !== null}
+                onClick={askHint}
+                data-testid="hint-button"
+              >
+                Hint
+              </button>
+            </p>
+          </footer>
+        </section>
+
+        <aside className="inspector" aria-label="Inspector">
+          {!readOnly && <SelectionCard score={state.score} selection={state.selection} />}
+          {hint && (
+            <HintCard
+              score={state.score}
+              finding={hintFinding}
+              gone={hint.findingId !== null && hintFinding === null}
+              level={hint.level}
+              fixes={fixTarget === hint.findingId ? fixes : "idle"}
+              onMore={() => {
+                const level = hint.level + 1;
+                setHint({ ...hint, level });
+                touch({ hints: work.current.hints + 1 });
+                if (level >= 5) setFixTarget(hint.findingId);
+              }}
+              onApply={applyFix}
+              onClose={() => setHint(null)}
+              maxLevel={isCantus ? 4 : 5}
+            />
+          )}
+
+          <FeedbackPanel
+            mode={mode}
+            score={state.score}
+            analysis={visible}
+            summary={summary}
+            listed={listed}
+            notes={notes}
+            pending={visible ? pending(visible) : []}
+            numbers={numbers}
+            focused={focus}
+            onFocus={focusFinding}
+            stale={mode === "traditional" && submitted !== null && submitted !== state.score}
+            emptyText={hidden ? "Feedback appears once you have found the mistake." : undefined}
+            deadEnd={deadEnd === null ? null : placeText(deadEnd)}
+            fixFor={(f) =>
+              f.span.notes.some((n) => n.voiceId !== state.score.context?.cantusVoiceId) ? (
+                fixTarget === f.id ? (
+                  <Fixes fixes={fixes} onApply={applyFix} />
+                ) : (
+                  <button type="button" data-testid="show-fix" onClick={() => setFixTarget(f.id)}>
+                    Show a repair
+                  </button>
+                )
+              ) : null
+            }
+          />
+
+          {!isCantus && !hidden && link?.id !== "link.passage" && (
+            <QualityPanel
+              shown={shapeShown?.score === shapeScore ? shapeShown.id : null}
+              onShow={(o) =>
+                setShapeShown(
+                  o && shapeScore ? { id: o.id, bars: o.bars, score: shapeScore } : null,
+                )
+              }
+              {...(solutionScore && viewingRef === null
+                ? {
+                    score: solutionScore,
+                    whose:
+                      shownModel && model
+                        ? `Fux’s ${model.figure}`
+                        : `solution ${(viewing ?? 0) + 1}`,
+                  }
+                : {
+                    // Q66: once the line is finished and free of errors
+                    score: summary?.correct ? state.score : null,
+                    whose: "your counterpoint",
+                    waiting: summary?.complete
+                      ? "The musical shape is described once the counterpoint has no errors."
+                      : "The musical shape is described once the counterpoint is finished and has no errors.",
+                  })}
+            />
+          )}
+
+          {link?.id === "link.passage" && reference && (
+            <ReductionAnswer
+              bars={frameBars(reference).map((b) => ({
+                note: shownPitch(b.canonical),
+                why: b.why,
+              }))}
+              viewing={viewingRef === "reduction"}
+              onView={(on) => {
+                setViewing(null);
+                setViewingModel(false);
+                setViewingRef(on ? "reduction" : null);
+              }}
+            />
+          )}
+
+          {!isCantus && !hidden && link?.id !== "link.passage" && (
+            <Solutions
+              complete={complete}
+              bars={lineBars(state.score)}
+              solutions={solutionsFor === state.score ? solutions : "idle"}
+              viewing={viewing}
+              onAsk={() => {
+                setSolutionsFor(state.score);
+                setViewing(null);
+              }}
+              onView={(i) => {
+                setViewingModel(false);
+                setViewingRef(null);
+                setViewing(i);
+              }}
+            />
+          )}
+
+          {!isCantus && !hidden && model && (
+            <ModelSolution
+              model={model}
+              viewing={viewingModel}
+              onView={(on) => {
+                setViewing(null);
+                setViewingRef(null);
+                setViewingModel(on);
+              }}
+            />
+          )}
+        </aside>
+      </div>
+
+      {sheet === "progress" && (
+        <Sheet label="Your progress" onClose={() => onSheet(null)}>
+          <ProgressPanel store={store} flush={() => saver.flush()} />
+        </Sheet>
       )}
-
-      {link?.id === "link.passage" && reference && (
-        <ReductionAnswer
-          bars={frameBars(reference).map((b) => ({
-            note: shownPitch(b.canonical),
-            why: b.why,
-          }))}
-          viewing={viewingRef === "reduction"}
-          onView={(on) => {
-            setViewing(null);
-            setViewingModel(false);
-            setViewingRef(on ? "reduction" : null);
-          }}
-        />
+      {sheet === "settings" && (
+        <Sheet label="Settings" onClose={() => onSheet(null)}>
+          <SettingsPanel
+            settings={settings}
+            durable={store.durable}
+            onChange={updateSettings}
+            onLeaveClass={() => updateSettings({ class: null })}
+          />
+        </Sheet>
       )}
-
-      {!isCantus && !hidden && link?.id !== "link.passage" && (
-        <Solutions
-          complete={complete}
-          bars={lineBars(state.score)}
-          solutions={solutionsFor === state.score ? solutions : "idle"}
-          viewing={viewing}
-          onAsk={() => {
-            setSolutionsFor(state.score);
-            setViewing(null);
-          }}
-          onView={(i) => {
-            setViewingModel(false);
-            setViewingRef(null);
-            setViewing(i);
-          }}
-        />
-      )}
-
-      {!isCantus && !hidden && model && (
-        <ModelSolution
-          model={model}
-          viewing={viewingModel}
-          onView={(on) => {
-            setViewing(null);
-            setViewingRef(null);
-            setViewingModel(on);
-          }}
-        />
-      )}
-
-      <ProgressPanel store={store} flush={() => saver.flush()} />
-
-      <SettingsPanel
-        settings={settings}
-        durable={store.durable}
-        onChange={updateSettings}
-        onLeaveClass={() => updateSettings({ class: null })}
-      />
 
       <details className="score-text">
         <summary>The score as text</summary>
         <p data-testid="score-text">{describeScore(state.score)}</p>
-      </details>
-
-      <details className="help">
-        <summary>Keyboard and touch</summary>
-        <ul>
-          <li>
-            Tap or click a bar of the counterpoint to select it; tap an empty bar on the staff to
-            place a note there.
-          </li>
-          <li>Drag a note up or down to move it.</li>
-          <li>
-            Letters A–G enter the nearest note with that name. Up and Down step it; Shift+Up and
-            Shift+Down raise or lower it a semitone.
-          </li>
-          <li>
-            Left and Right move between bars. Delete clears the note. Ctrl+Z undoes, Ctrl+Shift+Z or
-            Ctrl+Y redoes (Cmd on a Mac).
-          </li>
-        </ul>
       </details>
     </main>
   );

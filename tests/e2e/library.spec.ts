@@ -15,7 +15,7 @@ test("the library lists historical cantus firmi first, then Punctus's own", asyn
   await expect(groups.nth(1)).toHaveAttribute("label", "Punctus originals");
   await page.selectOption("select", "fux-e");
   await ready(page);
-  await expect(page.getByText(/Cantus: .*Fux/)).toBeVisible();
+  await expect(page.locator(".citation").getByText(/Cantus: .*Fux/)).toBeVisible();
   await page.selectOption("select", "punctus-g1");
   await ready(page);
   await expect(page.getByText("a teacher has not reviewed it yet")).toBeVisible();
@@ -53,7 +53,8 @@ test("a generated cantus works in the later species too", async ({ page }) => {
     { timeout: 120_000 },
   );
   await ready(page);
-  await expect(page.getByText("Fourth species: syncopation and suspensions.")).toBeVisible();
+  await expect(page.getByTestId("exercise-heading")).toContainText("Fourth species");
+  await expect(page.getByTestId("exercise-heading")).toContainText("Syncopation and suspensions");
 });
 
 test("spot the error: feedback stays hidden until the bar is found", async ({ page }) => {

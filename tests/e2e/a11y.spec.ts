@@ -20,8 +20,15 @@ for (const theme of ["light", "dark"] as const) {
     await ready(page);
     await enter(page, "G4 A4 B4"); // findings on the score and in the panel
     await page.getByTestId("hint-button").click();
-    for (const s of ["Settings", "Your progress", "The score as text", "Keyboard and touch"])
-      await page.getByText(s, { exact: true }).click();
+    await page.getByText("The score as text", { exact: true }).click();
+    await page.getByRole("button", { name: "Keyboard and touch" }).click();
+    expect(await violations(page)).toEqual([]);
+    // Progress and Settings open as sheets over the page, one at a time
+    await page.getByRole("button", { name: "Progress" }).click();
+    await expect(page.getByTestId("progress-summary")).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Settings" }).click();
     await page.getByText("For teachers: make a class link").click();
     expect(await violations(page)).toEqual([]);
   });

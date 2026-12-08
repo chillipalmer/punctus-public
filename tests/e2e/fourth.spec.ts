@@ -18,7 +18,8 @@ test.beforeEach(async ({ page }) => {
 test("a correct syncopated counterpoint above CF1 is accepted, with its ties drawn", async ({
   page,
 }) => {
-  await expect(page.getByText("Fourth species: syncopation and suspensions.")).toBeVisible();
+  await expect(page.getByTestId("exercise-heading")).toContainText("Fourth species");
+  await expect(page.getByTestId("exercise-heading")).toContainText("Syncopation and suspensions");
   await expect(page.getByTestId("status")).toContainText("Bar 1 of 10, second half");
   await enter(page, O4_01);
   await expect(page.getByTestId("feedback-headline")).toHaveText(/^Correct/);

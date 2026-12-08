@@ -74,7 +74,7 @@ test("an exercise opened again comes back as it was left, or can start again", a
 });
 
 test("settings: the profile, theme and text size are kept", async ({ page }) => {
-  await page.getByText("Settings", { exact: true }).click();
+  await page.getByRole("button", { name: "Settings" }).click();
   const settings = page.getByTestId("settings");
   await expect(settings).toContainText("Use this with Fux's Gradus, or if you are not sure.");
   await expect(settings.getByRole("radio", { name: /Tonal 1:1/ })).toBeDisabled();
@@ -86,7 +86,7 @@ test("settings: the profile, theme and text size are kept", async ({ page }) => 
 
   await page.reload();
   await ready(page);
-  await page.getByText("Settings", { exact: true }).click();
+  await page.getByRole("button", { name: "Settings" }).click();
   await expect(settings.getByRole("radio", { name: /Fux, literal/ })).toBeChecked();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   // the generated differences: Fux literal allows a fifth at the close
@@ -95,7 +95,7 @@ test("settings: the profile, theme and text size are kept", async ({ page }) => 
 });
 
 test("a teacher's class link sets the profile, the mode and the exercises", async ({ page }) => {
-  await page.getByText("Settings", { exact: true }).click();
+  await page.getByRole("button", { name: "Settings" }).click();
   await page.getByText("For teachers: make a class link").click();
   const maker = page.getByTestId("class-maker");
   await maker.getByLabel("Class name").fill("Year 11");
@@ -135,7 +135,7 @@ test("progress keeps each exercise's attempts, errors and hints", async ({ page 
   await page.keyboard.press("Shift+ArrowUp"); // C♯5
   await expect(page.getByTestId("feedback-headline")).toHaveText(/^Correct/);
 
-  await page.getByText("Your progress", { exact: true }).click();
+  await page.getByRole("button", { name: "Progress" }).click();
   await expect(page.getByTestId("progress-summary")).toContainText("1 of 1 exercise completed");
   await expect(page.getByTestId("progress-summary")).toContainText("1 hint used");
   const cf1 = page.locator('[data-testid=progress-history] li[data-key="fixture-cf1-above"]');
@@ -144,7 +144,7 @@ test("progress keeps each exercise's attempts, errors and hints", async ({ page 
   await expect(cf1).toContainText("1 attempt, 1 finished, 1 hint");
   await expect(cf1.getByTestId("history-errors")).toContainText("Errors: ");
   await expect(page.getByTestId("progress-rules")).not.toBeEmpty();
-  await page.getByText("Your progress", { exact: true }).click();
+  await page.keyboard.press("Escape");
 
   // opening a finished exercise again starts a new attempt; the finished one stays in the history
   await page.selectOption("select", "fux-d");
@@ -153,7 +153,7 @@ test("progress keeps each exercise's attempts, errors and hints", async ({ page 
   await ready(page);
   await expect(page.getByTestId("restored")).toHaveCount(0);
   await enter(page, "A4");
-  await page.getByText("Your progress", { exact: true }).click();
+  await page.getByRole("button", { name: "Progress" }).click();
   await expect(cf1).toContainText("2 attempts, 1 finished, 1 hint");
   await expect(cf1).toContainText("in progress");
 });
@@ -161,7 +161,7 @@ test("progress keeps each exercise's attempts, errors and hints", async ({ page 
 test("a backup carries progress to another device", async ({ page, browser }, testInfo) => {
   await openCf1Above(page);
   await enter(page, "D5 A4 C5");
-  await page.getByText("Your progress", { exact: true }).click();
+  await page.getByRole("button", { name: "Progress" }).click();
   const downloading = page.waitForEvent("download");
   await page.getByTestId("backup-save").click();
   const file = testInfo.outputPath("backup.json");
@@ -172,11 +172,11 @@ test("a backup carries progress to another device", async ({ page, browser }, te
   const p2 = await other.newPage();
   await p2.goto("/");
   await ready(p2);
-  await p2.getByText("Your progress", { exact: true }).click();
+  await p2.getByRole("button", { name: "Progress" }).click();
   await p2.getByTestId("backup-restore").setInputFiles(file);
   await expect(p2.getByTestId("backup-restored")).toContainText("1 exercise brought up to date");
   await ready(p2);
-  await p2.getByText("Your progress", { exact: true }).click();
+  await p2.getByRole("button", { name: "Progress" }).click();
   await expect(
     p2.locator('[data-testid=progress-history] li[data-key="fixture-cf1-above"]'),
   ).toContainText("1 attempt");

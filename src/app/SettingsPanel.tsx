@@ -214,8 +214,8 @@ export function SettingsPanel({
   const cls = settings.class;
   const profileId = cls?.profileId ?? settings.profileId;
   return (
-    <details className="settings" data-testid="settings">
-      <summary>Settings</summary>
+    <section className="settings" data-testid="settings" aria-labelledby="settings-title">
+      <h2 id="settings-title">Settings</h2>
       {!durable && (
         <p className="hint" role="status">
           This browser is not letting Punctus save, so your work will be lost when you close the
@@ -304,6 +304,6 @@ export function SettingsPanel({
         </p>
       </fieldset>
       <ClassLinkMaker />
-    </details>
+    </section>
   );
 }

@@ -9,10 +9,10 @@ and Bärenreiter Urtext page, StaffPad's score-first space, and Linear's control
 it avoids: heavy rounded cards, gradients, glass, big shadows, streaks, mascots, badges, fake
 parchment and medieval ornament.
 
-Practice after the first step (tokens, type and controls), light and dark:
+The Practice workspace, light and dark:
 
-![Practice, light theme](img/interface-practice-light.png)
-![Practice, dark theme](img/interface-practice-dark.png)
+![Practice, light theme](img/interface-workspace-light.png)
+![Practice, dark theme](img/interface-workspace-dark.png)
 
 ## Tokens
 
@@ -77,6 +77,36 @@ One set of controls, defined in `tokens.css`, all at least 44 px tall for touch:
 - **Menu** (`select`): native, with a drawn chevron that follows the theme.
 - **Focus**: a 2 px burgundy outline on every focusable thing (`:focus-visible`).
 - **Motion**: transitions of about 160 ms, none when the device asks for reduced motion.
+
+## The Practice workspace
+
+From the top:
+
+- **Top bar**: the wordmark; Practice, Learn and Progress; a settings button. Progress and
+  Settings open as a sheet from the right (a modal dialog: focus stays in it, Esc or the close
+  button or a click on the dimmed page closes it, and focus returns to the button).
+- **Exercise heading**: a small capitals line ("Species counterpoint · II"), the title in EB
+  Garamond ("Second species") and an italic subtitle ("Two notes against one").
+- **The picker** (below) and the exercise's instructions and source.
+- **The studio**: on screens 1,100 px and wider, the score and playback take about 70% and the
+  inspector 30%; narrower, the inspector follows the score.
+  - Above the score, one bar: the notation toolbar (previous and next bar, step up and down,
+    sharp, flat, clear, undo, redo, then the species' rest, tie and duration buttons, then
+    keyboard help and full screen), the feedback mode and the Intervals and Motion overlays.
+    Icon buttons carry their name in `aria-label` and a tooltip in `title`.
+  - The score on its paper, the live status line, then playback (play, loop, tempo, sound,
+    voices and A/B comparison).
+  - A footer: one line on where the exercise stands ("2 errors to look at · 8 bars still to
+    write", "Complete, with no errors.") and the actions, Hint and, in traditional mode,
+    Submit.
+  - **The inspector**: the selected bar (bar, both notes, the interval and its class, read
+    from the score; the rules' verdict stays in Feedback), the hint card, Feedback, Musical
+    shape, other solutions and Fux's own. On wide screens it stays in view as the page scrolls.
+- **Full screen** hides everything but the score, its toolbar, playback and the footer, and
+  asks the browser for full screen; Esc leaves it.
+
+![Progress sheet](img/interface-progress-sheet.png)
+![Full screen](img/interface-full-screen.png)
 
 ## The exercise picker
 
