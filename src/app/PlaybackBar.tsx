@@ -19,14 +19,14 @@ export function PlaybackBar({ player, voices, kept, hear, onKeep, onHear }: Prop
       <div className="playback-main">
         <button
           type="button"
-          className="play"
+          className="play primary"
           onClick={player.toggle}
           aria-pressed={player.playing}
           data-testid="play"
         >
           {player.playing ? "■ Stop" : "▶ Play"}
         </button>
-        <label>
+        <label className="chip">
           <input
             type="checkbox"
             checked={player.loop}

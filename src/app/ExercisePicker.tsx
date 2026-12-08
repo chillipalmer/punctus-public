@@ -513,7 +513,7 @@ export function ExercisePicker({
           </label>
         </>
       )}
-      <fieldset className="position">
+      <fieldset className="position seg">
         <legend className="visually-hidden">Kind of exercise</legend>
         {KINDS.map(([k, label]) => (
           <label key={k}>

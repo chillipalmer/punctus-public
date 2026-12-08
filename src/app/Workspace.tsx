@@ -717,7 +717,7 @@ export function Workspace({ boot }: { boot: Boot }) {
   return (
     <main className="workspace" aria-busy={loading > 0 ? true : undefined}>
       <header className="workspace-head">
-        <h1>Punctus</h1>
+        <h1 className="visually-hidden">Punctus</h1>
         <p className="lede">
           {link?.id === "link.frame"
             ? "Linking the species: elaborate a first-species frame."
@@ -832,7 +832,7 @@ export function Workspace({ boot }: { boot: Boot }) {
       )}
 
       <div className="controls">
-        <fieldset className="mode" aria-label="Feedback">
+        <fieldset className="mode seg" aria-label="Feedback">
           <legend className="visually-hidden">Feedback mode</legend>
           {(
             [
@@ -859,7 +859,7 @@ export function Workspace({ boot }: { boot: Boot }) {
         </fieldset>
         <fieldset className="overlays">
           <legend className="visually-hidden">Show on the score</legend>
-          <label>
+          <label className="chip">
             <input
               type="checkbox"
               checked={showIntervals}
@@ -869,7 +869,7 @@ export function Workspace({ boot }: { boot: Boot }) {
             />{" "}
             Intervals
           </label>
-          <label>
+          <label className="chip">
             <input
               type="checkbox"
               checked={showMotion}
@@ -1023,7 +1023,7 @@ export function Workspace({ boot }: { boot: Boot }) {
 
       <p className="submit-row">
         {mode === "traditional" && (
-          <button type="button" className="submit" onClick={submit}>
+          <button type="button" className="submit primary" onClick={submit}>
             Submit
           </button>
         )}{" "}

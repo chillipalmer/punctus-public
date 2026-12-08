@@ -1,0 +1,420 @@
+/*
+ * Punctus design tokens and shared controls (docs/interface-design.md).
+ * Every colour is a light-dark() pair: the theme follows the device unless Settings chooses one,
+ * which sets color-scheme on the root. Components use the tokens, never raw colours.
+ */
+
+/* fonts ship with the app (SIL Open Font License, src/assets/fonts/), so it works offline */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../assets/fonts/source-serif-4-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../assets/fonts/source-serif-4-latin-wght-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../assets/fonts/eb-garamond-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../assets/fonts/eb-garamond-latin-wght-italic.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* surfaces: the canvas behind everything, the score paper, the controls */
+  --canvas: light-dark(#f0ede6, #181a19);
+  --score: light-dark(#fdfbf6, #232623);
+  --surface: light-dark(#f7f5f0, #1e201f);
+  --ink: light-dark(#242520, #eae5d9);
+  --muted: light-dark(#5f5c53, #a9a497);
+  --rule: light-dark(#dcd7cb, #33362f);
+  /* a control's edge: at least 3:1 against the canvas (WCAG 1.4.11) */
+  --control-edge: light-dark(#8e887b, #6e716a);
+  --accent: light-dark(#852e35, #cf8585);
+  --on-accent: light-dark(#fdfbf6, #181a19);
+  --accent-soft: light-dark(rgb(133 46 53 / 0.09), rgb(207 133 133 / 0.16));
+  /* brass is decoration only: it is too pale for text on the light papers (2.4:1) */
+  --brass: #b4a17a;
+  --locked-ink: light-dark(#6b665c, #a59f91);
+  --slot: light-dark(#8a8478, #8d877a);
+
+  /* meanings, kept apart from the burgundy accent */
+  --sev-error: light-dark(#b42318, #f2867c);
+  --sev-warning: light-dark(#8a5a00, #e6b45c);
+  --sev-suggestion: light-dark(#2f5f8a, #8fbbe3);
+  --sev-info: light-dark(#6b665c, #a59f91);
+  --ok: light-dark(#2e6b3a, #8fd19c);
+
+  /* type */
+  --font-ui: "Inter", system-ui, sans-serif;
+  --font-prose: "Source Serif 4", Georgia, serif;
+  --font-display: "EB Garamond", Garamond, Georgia, serif;
+
+  /* shape and motion: restrained corners, short transitions */
+  --radius: 6px;
+  --radius-sm: 4px;
+  --control-h: 44px;
+  --ease: 160ms ease-out;
+
+  /* the older names, still used by some rules */
+  --paper: var(--canvas);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ease: 0ms linear;
+  }
+}
+
+/* text size (Settings): the layout is in rem, so it scales with the root */
+:root[data-text-size="large"] {
+  font-size: 112.5%;
+}
+
+:root[data-text-size="larger"] {
+  font-size: 125%;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+/* ---- controls ---- */
+
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* the one button: quiet by default; .primary for the main action of a view */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--control-h);
+  padding: 0 14px;
+  border: 1px solid var(--control-edge);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color var(--ease),
+    border-color var(--ease),
+    color var(--ease);
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+button[aria-pressed="true"],
+button[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+button.primary,
+button.primary[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+button.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+}
+
+/* a button that reads as a link */
+button.link {
+  min-height: var(--control-h);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* a square button holding an icon; its name is in aria-label and title */
+button.icon {
+  min-width: var(--control-h);
+  padding: 0;
+}
+
+button.icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+select {
+  appearance: none;
+  min-height: var(--control-h);
+  padding: 0 36px 0 12px;
+  border: 1px solid var(--control-edge);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  /* a chevron drawn from two gradients, so it takes the text colour in both themes */
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 50%,
+    calc(100% - 13px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+select:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+select:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+input[type="text"] {
+  min-height: var(--control-h);
+  padding: 0 12px;
+  border: 1px solid var(--control-edge);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--accent);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0 6px 0 0;
+}
+
+/*
+ * Segmented control: a group of real radio buttons (so arrow keys, focus and screen readers
+ * behave as before), drawn as one strip. The input covers its label, invisible but clickable.
+ */
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--control-edge);
+  border-radius: var(--radius);
+  background: var(--surface);
+  min-inline-size: 0;
+}
+
+.seg > label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: calc(var(--control-h) - 6px);
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color var(--ease),
+    color var(--ease);
+}
+
+.seg > label > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.seg > label:hover {
+  color: var(--ink);
+}
+
+.seg > label:has(input:checked) {
+  background: var(--score);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.seg > label:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.seg > label:has(input:disabled) {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* a checkbox drawn as a toggle chip */
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+  padding: 0 12px;
+  border: 1px solid var(--control-edge);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color var(--ease),
+    color var(--ease),
+    border-color var(--ease);
+}
+
+.chip > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip:has(input:checked) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.chip:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* a small caps label above a group of controls */
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---- the wordmark ---- */
+
+.wordmark {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wordmark-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  font-variant: small-caps;
+  letter-spacing: 0.22em;
+  text-transform: lowercase;
+}
+
+.wordmark-rule {
+  align-self: center;
+  width: 20px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.wordmark-sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .wordmark-rule,
+  .wordmark-sub {
+    display: none;
+  }
+}

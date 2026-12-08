@@ -1,0 +1,74 @@
+# Interface design
+
+The look of Punctus: a quiet composition studio around the score, and a Learn section that reads
+like a published treatise. This is a visual and interaction layer only; it never changes the
+musical logic, the rule profiles or the exercises.
+
+References the design borrows principles from (not copies): Dorico's unobtrusive tools, the Henle
+and Bärenreiter Urtext page, StaffPad's score-first space, and Linear's control hierarchy. Things
+it avoids: heavy rounded cards, gradients, glass, big shadows, streaks, mascots, badges, fake
+parchment and medieval ornament.
+
+## Tokens
+
+All colours, fonts, corner radii and transition times are custom properties in
+`src/app/tokens.css`. Components use the tokens, never raw colours. Each colour is a
+`light-dark()` pair, so the theme follows the device unless Settings picks one (Settings sets
+`color-scheme` on the root).
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--canvas` | #F0EDE6 | #181A19 | the page behind everything |
+| `--score` | #FDFBF6 | #232623 | the score paper, selected segments |
+| `--surface` | #F7F5F0 | #1E201F | buttons, menus, control strips |
+| `--ink` | #242520 | #EAE5D9 | text and engraving |
+| `--muted` | #5F5C53 | #A9A497 | secondary text (at least 5:1 on every surface) |
+| `--rule` | #DCD7CB | #33362F | dividers that carry no meaning |
+| `--control-edge` | #8E887B | #6E716A | a control's border (at least 3:1, WCAG 1.4.11) |
+| `--accent` | #852E35 | #CF8585 | burgundy: selection, the main action, the current section |
+| `--brass` | #B4A17A | #B4A17A | decoration only |
+
+Contrast checked: the accent is 8.3:1 on the light score paper and 5.4:1 on the dark one. Brass
+is 2.4:1 on the light paper, so it never carries text or a control's edge.
+
+Errors, warnings, suggestions and success keep their own colours (`--sev-*`, `--ok`), apart from
+the burgundy accent, and the score still marks severity by shape (solid, dashed, dotted rings) so
+colour is never the only cue.
+
+## Type
+
+| Role | Font |
+| --- | --- |
+| Wordmark, exercise and lesson titles | EB Garamond |
+| Lesson prose | Source Serif 4 |
+| Interface | Inter |
+| Notation | the engraving font VexFlow draws with (unchanged) |
+
+The fonts ship with the app in `src/assets/fonts/` (Latin subsets of the variable fonts, about
+240 kB in all), so Punctus loads nothing from a font service and works offline: the build puts
+them in `precache.json` like every other file. All three are under the SIL Open Font License 1.1;
+the licence texts are beside the font files.
+
+| Font | Source | Copyright |
+| --- | --- | --- |
+| Inter | npm `@fontsource-variable/inter` 5.3.1 | The Inter Project Authors |
+| Source Serif 4 | npm `@fontsource-variable/source-serif-4` 5.3.2 | Adobe |
+| EB Garamond | npm `@fontsource-variable/eb-garamond` 5.3.1 | The EB Garamond Project Authors |
+
+The wordmark is "Punctus" in widely spaced small capitals, a short burgundy rule and the italic
+line "The art of counterpoint" (hidden on narrow screens). The app icon is two voices in contrary
+motion, note against note, on a faint staff (`public/icon.svg`, with PNGs drawn from it).
+
+## Controls
+
+One set of controls, defined in `tokens.css`, all at least 44 px tall for touch:
+
+- **Button**: quiet by default (surface fill, control edge). `aria-pressed` or `aria-expanded`
+  shows it in burgundy. `.primary` is the one main action of a view (Play, Submit). `.link`
+  reads as a link; `.icon` is a square icon button whose name is in `aria-label` and `title`.
+- **Segmented control** (`.seg` on a fieldset of radio buttons): real radio inputs, laid over
+  their labels and invisible, so arrow keys, focus and screen readers work as before.
+- **Toggle chip** (`.chip` on a label holding a checkbox), for overlays and Loop.
+- **Menu** (`select`): native, with a drawn chevron that follows the theme.
+- **Focus**: a 2 px burgundy outline on every focusable thing (`:focus-visible`).
+- **Motion**: transitions of about 160 ms, none when the device asks for reduced motion.
