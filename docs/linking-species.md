@@ -87,4 +87,4 @@ In second and third species the frame notes are entered and locked on the downbe
 * A Learn lesson on the frame (Unit 9), drafted for the project owner's review like the others.
 * Reduce exercises from passages other than Fux's: Punctus's own florid answers, or later historical figures (Cherubini's are in major and minor keys; Mozart's Attwood studies wait for three and four voices, `cantus-sources.md` §3D).
 * A step-by-step chain through the species on one frame (second, then third, then fourth, then fifth), with the student's own previous step shown beside the frame.
-* Open questions Q61–Q65.
+* Open questions Q61–Q65 were answered on 2026-12-08: the maintainer kept every default.
