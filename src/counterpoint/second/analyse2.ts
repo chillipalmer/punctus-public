@@ -567,9 +567,13 @@ export function analyse2(
     if (melodic(lastPen.pitch, fin.pitch).size !== 2)
       add("CP1.CAD.APPROACH", "error", [n - 2, n - 1], "", [lastPen, fin]);
     if (raise !== undefined && lastPen.pitch.step === raise && lastPen.pitch.alter === 0)
-      add("CP1.CAD.LEADING_TONE", params.leading_tone, [n - 2], `${name(lastPen.pitch)} should be raised`, [
-        lastPen,
-      ]);
+      add(
+        "CP1.CAD.LEADING_TONE",
+        params.leading_tone,
+        [n - 2],
+        `${name(lastPen.pitch)} should be raised`,
+        [lastPen],
+      );
   } else
     for (const r of ["CP1.CAD.PENULT_INTERVAL", "CP1.CAD.APPROACH", "CP1.CAD.LEADING_TONE"])
       deferred.add(r);

@@ -637,9 +637,13 @@ export function analyse4(
     if (melodic(penLast.pitch, fin.pitch).size !== 2)
       add("CP1.CAD.APPROACH", "error", [n - 2, n - 1], "", [penLast, fin]);
     if (raise !== undefined && penLast.pitch.step === raise && penLast.pitch.alter === 0)
-      add("CP1.CAD.LEADING_TONE", params.leading_tone, [n - 2], `${name(penLast.pitch)} should be raised`, [
-        penLast,
-      ]);
+      add(
+        "CP1.CAD.LEADING_TONE",
+        params.leading_tone,
+        [n - 2],
+        `${name(penLast.pitch)} should be raised`,
+        [penLast],
+      );
     const pd = down.get(n - 2);
     if (pd && !pd.whole) {
       const good = cfPosition === "lower" ? ["7-6"] : ["2-3", "9-10"];
