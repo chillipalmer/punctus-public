@@ -4,7 +4,10 @@ import { expect, type Page } from "@playwright/test";
 /** Waits until the exercise is open and drawn (not while another one is still being opened). */
 export const ready = async (page: Page) => {
   await expect(page.locator("main.workspace[aria-busy=true]")).toHaveCount(0);
-  await expect(page.locator(".score-canvas")).toHaveAttribute("data-ready", "true");
+  await expect(page.getByTestId("score").locator(".score-canvas")).toHaveAttribute(
+    "data-ready",
+    "true",
+  );
 };
 
 const ACC: Record<string, number> = { "": 0, "#": 1, b: -1 };

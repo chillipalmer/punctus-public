@@ -43,6 +43,7 @@ Rules for fixtures:
 | `fixtures/cantus.json` | v0.1.0, 27 fixtures, all pass the oracle | Fux's five cantus and two Cherubini subjects, 20 original cases, one or more per CF rule |
 | `fixtures/solver-solutions.json` | 384 cases, generated | Clean counterpoints from the oracle's `search()`; the differential test checks the engine agrees and finds them clean |
 | `fixtures/theory.json` | v0.1.0, 30 cases, all pass the oracle | Hand-written spelled-pitch, interval and direction cases (§3.1) |
+| `fixtures/linking.json` | v0.1.0, run by `src/counterpoint/link.test.ts` (no Python twin: the checks read the TypeScript engine's own results) | The frame of all 35 of Fux's florid figures with their accepted alternatives, 9 reduce and 5 elaborate cases, and which of his 10 first-species figures can be elaborated into each species (`linking-species.md`) |
 | `fixtures/cantus.json` | To write in M2 | Fux's five cantus, Cherubini's, original cantus, and CF rule cases (§3.3) |
 | `fixtures/solver.json` | To write in M6 | Solvable, unsolvable and budget cases (§3.4) |
 | `fixtures/corrections.json` | To write in M6 | Repair cases with the accepted answers (§3.5) |

@@ -183,6 +183,8 @@ function write(state: EditorState, changes: readonly { ref: NoteRef; pitch: Pitc
 function canEdit(state: EditorState, ref: NoteRef): string | null {
   const at = locate(state.score, ref);
   if (!at) return REASONS["not-found"];
+  if (at.voice.editable && at.event.locked && at.voice.role === "counterpoint")
+    return "This note of the frame is given and cannot be changed.";
   if (!at.voice.editable || at.event.locked) return REASONS.locked;
   return null;
 }

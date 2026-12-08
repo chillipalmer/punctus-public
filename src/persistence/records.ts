@@ -13,7 +13,7 @@ export type Mode = "guided" | "traditional";
 export type Theme = "system" | "light" | "dark";
 export type Motion = "system" | "reduce" | "full";
 export type TextSize = "normal" | "large" | "larger";
-export type Kind = "above" | "below" | "spot" | "cantus";
+export type Kind = "above" | "below" | "spot" | "cantus" | "elaborate" | "reduce";
 
 /** Settings a teacher's class link sets (mvp-plan M8). */
 export interface ClassSettings {

@@ -8,6 +8,8 @@ import { midi, pitchName, type Pitch } from "../music/pitch";
 import type { MusicEvent, Score } from "../model/types";
 import { fifthRhythm, withRhythm } from "./fifth/rhythms";
 import { analyse } from "./analysis";
+import { linkOf, parseFrame } from "./link";
+import { withFrame } from "./linkSolve";
 import { resolveProfile, type ResolvedProfile } from "./profiles";
 import {
   counterpointIndex,
@@ -176,6 +178,12 @@ const differ = (a: readonly Pitch[], b: readonly (Pitch | null)[]) =>
  * line, in at least `minDifference` bars. Clean answers come first; valid ones with remarks fill
  * in when there are too few.
  */
+/** For an exercise that elaborates a frame, the score with the frame entered and kept. */
+function frameOf(score: Score): { score: Score; keep?: boolean[] } {
+  const c = linkOf(score);
+  return c?.id === "link.frame" ? withFrame(score, parseFrame(c.params.frame)) : { score };
+}
+
 export function otherSolutions(
   score: Score,
   options: {
@@ -191,10 +199,14 @@ export function otherSolutions(
   const count = options.count ?? 5;
   const minDiff = options.minDifference ?? 3;
   const own = counterpointLine(score);
-  const blank = withLine(
-    score,
-    own.map(() => null),
+  // an exercise that elaborates a frame: the frame's notes stay, and only the rest is searched
+  const framed = frameOf(
+    withLine(
+      score,
+      own.map(() => null),
+    ),
   );
+  const blank = framed.score;
   const pool = new Map<string, Pitch[]>();
   const tries = options.tries ?? 24;
   // third species: a seed that does not find an answer quickly rarely finds one at all, and each
@@ -205,6 +217,7 @@ export function otherSolutions(
       if (quarters && pool.size >= count * 3) break;
       const r = solve({
         score: blank,
+        ...(framed.keep ? { keep: framed.keep } : {}),
         seed,
         avoid: [...avoid],
         maxNodes: quarters ? 1_500 : 4_000,
@@ -280,9 +293,11 @@ function fifthSolutions(
   for (const avoid of [["error", "warning", "suggestion"], ["error"]] as const) {
     for (let seed = 1; seed <= tries; seed++) {
       if (pool.size >= count * 3) break;
-      const blank = withRhythm(score, ci, fifthRhythm(bars, seeded(seed * 7919)));
+      const framed = frameOf(withRhythm(score, ci, fifthRhythm(bars, seeded(seed * 7919))));
+      const blank = framed.score;
       const r = solve({
         score: blank,
+        ...(framed.keep ? { keep: framed.keep } : {}),
         seed,
         avoid: [...avoid],
         maxNodes: 3_000,

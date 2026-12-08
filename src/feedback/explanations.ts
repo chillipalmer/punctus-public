@@ -13,6 +13,7 @@ import { EXPLANATIONS2, MESSAGES2, viewOf2 } from "./second";
 import { EXPLANATIONS3, MESSAGES3, viewOf3 } from "./third";
 import { EXPLANATIONS4, MESSAGES4, viewOf4 } from "./fourth";
 import { EXPLANATIONS5, MESSAGES5, viewOf5 } from "./fifth";
+import { EXPLANATIONS_LINK } from "./link";
 
 /** Claim types (source-review.md §1). */
 export type Claim = "S" | "S-ed" | "S-ex" | "E" | "I" | "P";
@@ -565,6 +566,8 @@ export function explain(
   score: Score,
   f: Finding,
 ): { title: string; text: string; ex: Explanation } {
+  const link = EXPLANATIONS_LINK[f.ruleId];
+  if (link) return { title: link.title, text: String(f.message.args.detail), ex: link };
   if (score.context?.species === 2) {
     const ex = EXPLANATIONS[f.ruleId] ?? EXPLANATIONS2[f.ruleId];
     const message = MESSAGES2[f.ruleId];

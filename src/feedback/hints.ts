@@ -11,9 +11,21 @@ import { explain, shownPitch } from "./explanations";
 
 export const HINT_LEVELS = 5;
 
-type Group = "vertical" | "perfect" | "motion" | "melodic" | "opening" | "ending" | "mode" | "line";
+type Group =
+  | "vertical"
+  | "perfect"
+  | "motion"
+  | "melodic"
+  | "opening"
+  | "ending"
+  | "mode"
+  | "line"
+  | "reduce"
+  | "elaborate";
 
 function groupOf(ruleId: string): Group {
+  if (ruleId === "LINK.REDUCE.FRAME_NOTE") return "reduce";
+  if (ruleId === "LINK.ELABORATE.FRAME_KEPT") return "elaborate";
   if (ruleId.startsWith("CP1.PERFECT.") || ruleId === "CP1.BATTUTA") return "perfect";
   if (ruleId === "CP1.OPEN.INTERVAL") return "opening";
   if (ruleId === "CP1.CLOSE.INTERVAL" || ruleId.startsWith("CP1.CAD.")) return "ending";
@@ -60,6 +72,10 @@ function compare(g: Group, bars: readonly [number, number]): string {
       return `Check the accidental in ${where}.`;
     case "line":
       return "Look at the counterpoint as a whole line, from the first bar to the last.";
+    case "reduce":
+      return `Look at ${where} of the passage above the exercise, and at the cantus note under it: which of the counterpoint's notes there are consonant with it?`;
+    case "elaborate":
+      return `Compare ${where} of your line with the frame above the exercise.`;
   }
 }
 
@@ -81,6 +97,10 @@ function tryThis(g: Group): string {
       return "Use the notes of the mode; outside the cadence, leave the note natural (B♭ is allowed).";
     case "line":
       return "Vary the line: change a few notes where it repeats a pattern or stays in one place.";
+    case "reduce":
+      return "Take the consonance on the beat the species builds on: the downbeat in second and third species, the second half (where the tied note resolves) in fourth species; in fifth species, the struck consonance on the downbeat or the half-bar, or the resolution of a suspension.";
+    case "elaborate":
+      return "Strike the frame note as a consonance on the beat that carries the frame (the second half in fourth species; the downbeat or the half-bar, or as a resolution, in fifth species), and let the other notes lead to it and away from it.";
   }
 }
 

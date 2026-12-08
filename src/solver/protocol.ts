@@ -4,6 +4,7 @@
  */
 import type { Change, Correction, Place } from "../counterpoint/corrections";
 import type { RankedSolution } from "../counterpoint/solutions";
+import type { Elaboration } from "../counterpoint/linkSolve";
 import type { Score } from "../model/types";
 import type { Drill } from "../library/drills";
 import type { Position, Starter } from "../library/exercises";
@@ -14,7 +15,8 @@ export type Job =
   | { kind: "generate"; config: GeneratorConfig }
   | { kind: "drill"; cantus: Starter; position: Position; seed: number }
   | { kind: "dead-end"; score: Score }
-  | { kind: "solutions"; score: Score; count: number };
+  | { kind: "solutions"; score: Score; count: number }
+  | { kind: "elaborate"; score: Score };
 
 export interface CorrectionResult {
   changes: Change[];
@@ -26,7 +28,8 @@ export type JobResult =
   | { kind: "generate"; generated: Generated | null }
   | { kind: "drill"; drill: Drill | null }
   | { kind: "dead-end"; deadEnd: Place | null }
-  | { kind: "solutions"; solutions: RankedSolution[] };
+  | { kind: "solutions"; solutions: RankedSolution[] }
+  | { kind: "elaborate"; outcome: Elaboration["outcome"]; noRest: boolean };
 
 export interface Request {
   id: number;

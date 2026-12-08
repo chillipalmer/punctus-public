@@ -45,6 +45,7 @@ Dependencies point downwards only. The directory names follow Brief §24.
 | `counterpoint/analysis` | Builds the context once, runs the enabled rules, collects findings and deferred windows, sorts deterministically. | |
 | `counterpoint/solver` | Constraint search over slots (§5). | Have its own copy of any rule. |
 | `counterpoint/corrections` | Local repair search (Brief §16), validated by `analysis`. | Return an unvalidated correction. |
+| `counterpoint/link`, `linkSolve` | The frame of a florid counterpoint and the checks of the exercises that link the species (`linking-species.md`), added to the analysis when an exercise carries a `link.*` lesson constraint; the solver with a frame entered. | Have its own copy of any species rule. |
 | `counterpoint/hints` | Builds the five-level ladder (Brief §15) from a finding plus, for level 5, a validated correction. | |
 | `exercises/*` | Curated library, the cantus and exercise generator, the curriculum graph. | |
 | `editor` | Turns clicks, drags, keys and MIDI input into model operations. Handles selection and focus. | Change the score directly. |

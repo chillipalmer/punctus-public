@@ -82,15 +82,17 @@ Notes:
 
 The library in `src/library/cantus.ts` holds the five Fux cantus firmi of §3 (D E F G A), Fux's C cantus from second species (§3B, added 2026-12-08) and Cherubini's nine-note C subject (§3A), listed as "Historical", followed by seven Punctus originals listed as "Punctus originals", with a note that a teacher has not yet reviewed them. Cherubini's C subject is the one Fux uses in his fifth-species Fig.88, so that exercise also has Fux's model solutions. Ex.29 (tonal) stays out of the strict library, as above.
 
-## 3D. Mozart's teaching manuscripts: checked 2026-12-08, not yet usable
+## 3D. Mozart's teaching manuscripts: checked 2026-12-08, waiting for three and four voices
 
 The project owner pointed to Mozart's own teaching material. What exists [W]:
 
 | Source | What it is | Where | Public domain? | Can Punctus use it now? |
 |---|---|---|---|---|
 | **Attwood studies** (K.506a; KV online Anh. H 1,02), 1785–87 | Thomas Attwood's exercises in theory and composition with Mozart's corrections in his own hand; known from the literature to open with Fux-style species counterpoint [I] | British Library, Add MS 58437 (148 folios). Edited in the Neue Mozart-Ausgabe X/30/1 (1965) | The music (Mozart d.1791, Attwood d.1838) yes. The NMA edition is a modern scholarly edition; transcribe from the manuscript, not from its layout | Not yet: the BL record says the digitised images are "currently unavailable", and the NMA online pages cannot be reached from here |
-| **Ployer studies** (KV 453b), 1784 | Barbara Ployer's exercise book in thoroughbass and counterpoint, partly in Mozart's hand | Austrian National Library, Mus.Hs.17559; a colour scan of the manuscript (38 pages) is on IMSLP, tagged public domain | Yes (the manuscript scan) | Not yet: IMSLP and the ÖNB viewer cannot be reached from here. A copy of the scan uploaded to the project would unblock it |
+| **Ployer studies** (KV 453b), 1784 | Barbara Ployer's exercise book in thoroughbass and counterpoint, partly in Mozart's hand | Austrian National Library, Mus.Hs.17559; a colour scan of the manuscript (38 pages, IMSLP893331) is on IMSLP, tagged public domain | Yes (the manuscript scan) | Not for two voices. The project owner uploaded the scan on 2026-12-08 and every page was surveyed: it is mostly thoroughbass, harmony and free four-part writing. Its species counterpoint is three-voice first species in whole notes with interval figures (scan pp.23 and 26) and four-voice note-against-note in half notes with corrections (pp.24–25), all legible. There are no two-voice species exercises, so nothing for Punctus until it has three and four voices |
 | **Fux studies elaborated by Mozart** (KV online Anh. H 7,19–20), Vienna 1782 | Contrapuntal studies on Fux, D Dorian | Autograph; location not given in the catalogue entry | Music yes | Needs the autograph or a facsimile |
+
+**Decision (project owner, 2026-12-08):** Mozart's material (Ployer and Attwood) waits until Punctus supports three and four voices. No clean public-domain edition exists: both books were first printed in the Neue Mozart-Ausgabe (X/30/1 Attwood, 1965; X/30/2 Ployer, 1989), whose online edition is for private, scientific and educational use only, so any use must be transcribed from the manuscripts. Of the two, only the Attwood studies contain two-voice species work.
 
 How they could serve: where Mozart rewrites a student's line, the corrected line is a historical model on the same footing as Fux's corrected Figs.6, 12 and 15, and the pair (student version, corrected version) is a ready "spot the error" exercise with a historical answer. Mozart's exercises are often in major and minor keys rather than the modes [I], so some would belong with the tonal profile, as Cherubini's do (§3A). Each one must be read from the manuscript, with the corrected and uncorrected readings recorded separately, before it becomes a fixture.
 

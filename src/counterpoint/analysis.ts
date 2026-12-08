@@ -2,7 +2,7 @@
  * The analysis layer (architecture.md §3–4): builds the context once, runs the enabled rules,
  * adds severity from the profile, and sorts findings deterministically.
  */
-import { add } from "../music/rational";
+import { add, rat } from "../music/rational";
 import type { NoteRef, Score } from "../model/types";
 import { buildContext, type AnalysisContext } from "./context";
 import { resolveProfile, type ResolvedProfile } from "./profiles";
@@ -11,6 +11,14 @@ import { analyseSecond } from "./second/score";
 import { analyseThird } from "./third/score";
 import { analyseFourth } from "./fourth/score";
 import { analyseFifth } from "./fifth/score";
+import {
+  checkElaboration,
+  checkReduction,
+  linkOf,
+  LINK_VERSION,
+  REDUCTION_NOTES,
+  type LinkFinding,
+} from "./link";
 import {
   SEVERITIES,
   type AnalysisResult,
@@ -76,7 +84,74 @@ function span(
 
 const rank = (s: Severity) => SEVERITIES.indexOf(s);
 
+/**
+ * The analysis of a score: its species' rules, and for an exercise that links the species
+ * (link.ts) the frame checks too. In a reduce exercise the student writes a frame, not a
+ * counterpoint of their own, so only what the first-species rules on perfect consonances say
+ * about it is shown, as notes (REDUCTION_NOTES), and nothing is pending.
+ */
 export function analyse(score: Score, options: AnalyseOptions = {}): Analysis {
+  const r = analyseSpecies(score, options);
+  const link = linkOf(score);
+  if (!link || r.unsupported) return r;
+  const reduce = link.id === "link.passage";
+  const raw = reduce ? checkReduction(score, link) : checkElaboration(score, link);
+  const species = reduce
+    ? r.findings
+        .filter((f) => REDUCTION_NOTES(f.ruleId))
+        .map((f) => ({ ...f, severity: "info" as const }))
+    : r.findings;
+  const findings = [...species, ...raw.map((x) => linkFinding(score, x))];
+  sortAndName(findings);
+  return { ...r, findings, deferred: reduce ? [] : r.deferred };
+}
+
+function linkFinding(score: Score, x: LinkFinding): Finding {
+  const cantus = score.voices.find((v) => v.role === "cantus");
+  const cpt = score.voices.find((v) => v.role === "counterpoint");
+  const cf = cantus?.events[x.bar - 1];
+  return {
+    id: "",
+    ruleId: x.rule,
+    ruleVersion: LINK_VERSION,
+    severity: "error",
+    origin: "lesson",
+    status: "confirmed",
+    bars: [x.bar, x.bar],
+    case: x.case,
+    span: {
+      start: cf?.onset ?? rat(x.bar - 1),
+      end: cf ? add(cf.onset, cf.duration) : rat(x.bar),
+      notes: [
+        ...(cantus && cf ? [{ voiceId: cantus.id, eventId: cf.id }] : []),
+        ...(cpt ? x.events.map((eventId) => ({ voiceId: cpt.id, eventId })) : []),
+      ],
+      voices: [cantus?.id, cpt?.id].filter((v): v is string => v !== undefined),
+    },
+    message: { key: x.rule, args: { detail: x.detail, start: x.bar, end: x.bar } },
+  };
+}
+
+/** Deterministic order and ids (architecture.md §3): by bar, severity, rule, then detail. */
+function sortAndName(findings: Finding[]) {
+  findings.sort(
+    (a, b) =>
+      a.bars[0] - b.bars[0] ||
+      rank(a.severity) - rank(b.severity) ||
+      a.ruleId.localeCompare(b.ruleId) ||
+      a.bars[1] - b.bars[1] ||
+      String(a.message.args.detail).localeCompare(String(b.message.args.detail)),
+  );
+  const seen = new Map<string, number>();
+  for (const f of findings) {
+    const key = `${f.ruleId}@${f.bars[0]}-${f.bars[1]}`;
+    const k = seen.get(key) ?? 0;
+    seen.set(key, k + 1);
+    f.id = k === 0 ? key : `${key}#${k + 1}`;
+  }
+}
+
+function analyseSpecies(score: Score, options: AnalyseOptions): Analysis {
   const profile = options.profile ?? resolveProfile(score.profile);
   const base = {
     engineVersion: ENGINE_VERSION,
@@ -126,21 +201,7 @@ export function analyse(score: Score, options: AnalyseOptions = {}): Analysis {
       });
     }
   }
-  findings.sort(
-    (a, b) =>
-      a.bars[0] - b.bars[0] ||
-      rank(a.severity) - rank(b.severity) ||
-      a.ruleId.localeCompare(b.ruleId) ||
-      a.bars[1] - b.bars[1] ||
-      String(a.message.args.detail).localeCompare(String(b.message.args.detail)),
-  );
-  const seen = new Map<string, number>();
-  for (const f of findings) {
-    const key = `${f.ruleId}@${f.bars[0]}-${f.bars[1]}`;
-    const k = seen.get(key) ?? 0;
-    seen.set(key, k + 1);
-    f.id = k === 0 ? key : `${key}#${k + 1}`;
-  }
+  sortAndName(findings);
   deferred.sort((a, b) => a.ruleId.localeCompare(b.ruleId));
   return { ...base, findings, deferred };
 }
