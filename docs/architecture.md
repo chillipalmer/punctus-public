@@ -109,7 +109,7 @@ A cantus generator uses the same mechanism over the cantus voice, with CF.* rule
 For a finding, search the nearest edits: change one note, then two adjacent notes, then a small window, never touching locked notes. Accept a candidate only if the target finding disappears and no new error appears in the whole score. For an incomplete exercise, also check that the remaining slots are still solvable (Brief §16: "locally legal" versus "globally viable"). Rank by number of changed notes, then contour preservation, then soft cost. This search is small in first species: at most about 15 candidate pitches per slot.
 
 ### 5.7 Where it runs
-Solver, generator and correction search run in a **Web Worker**. Messages carry a serialised score, the profile reference and a budget. Results stream back and can be cancelled. The worker loads the same `music/` and `counterpoint/` modules as the main thread.
+Solver, generator and correction search run in a **Web Worker**. Messages carry a serialised score, the profile reference and a budget. Results stream back and can be cancelled. The worker loads the same `music/` and `counterpoint/` modules as the main thread. Other solutions is split into independent searches that run in up to four workers at once, with the same answers as one (exercise-generation.md, "Speed, with the same answers").
 
 ## 6. Editor, engraving and audio
 

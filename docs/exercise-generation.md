@@ -70,6 +70,13 @@ Every pruning step is an optimisation. It must never remove a valid solution or 
 
 **When the short searches find nothing (reliability pass, 2026-12-08).** Checked on every library cantus, in every species, side and profile a student can choose (420 exercises): each has a valid answer, but for three of them (fourth species below `punctus-f1` in the strict and Fux-literal profiles, below `fux-f` and `fux-g` in the Renaissance profile) the short seeded searches found none, so "Show other solutions" offered nothing. Other solutions now runs one longer search (`FALLBACK_NODES`, 200,000 nodes, answers with no error) when the short ones come back empty; each of the three then gets an answer in about 10 s. `solutions.test.ts` checks the first case on every run and the whole matrix with `SLOW=1`.
 
+**Speed, with the same answers (2026-12-08).** Measured on the slowest exercises (fifth species, about 30 s), 70 to 95% of the time goes to the first pass, which asks for fully clean answers and usually finds none; the rest is the cost of analysing the line at each step. Cutting that pass short after a few empty seeds was tried and rejected: on 40 library exercises it lost the best answers in 2. Three changes keep the answers exactly as they were, which `answers.test.ts` checks against `fixtures/solver-answers.json` (12 exercises across the species, 3:1, both sides and the three profiles; the slower ones with `SLOW=1`):
+* each seed's blank exercise (in fifth species, its rhythm) is built once and kept for both passes, so the solver's pruning tables, cached by score object, are built once (`blankFor`);
+* the fifth-species analysis finds a bar's notes from a table built once per analysis, not by scanning the line on every lookup;
+* the searches are independent pieces (`solutionSearch` yields them, `runSeed` runs one), and the app runs up to four side by side in workers, one per spare core (`runSolutions` in `solver/client.ts`). The pieces run in seed order, and answers from seeds the one-at-a-time order would not have reached are dropped, so the result is the same for any number of workers.
+
+Together, in Node, the slowest case went from 32 s to about 21 s on one thread. In headless Chromium on a 4-core cloud machine, with three workers, it went from 17 s to about 12.5 s. Each search ran about twice as slowly beside the others there as alone, so the gain on a desktop or phone should be larger but has not been measured.
+
 Each derived filter has a soundness test: on every fixture cantus and a seeded sample of generated ones, the full solution set must be identical with and without the filter (architecture §5.3).
 
 ### 2.4 Budgets and honest answers

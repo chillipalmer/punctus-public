@@ -190,95 +190,196 @@ const name = (p: Pitch) => `${p.step}${p.alter}`;
 const differ = (a: readonly Pitch[], b: readonly (Pitch | null)[]) =>
   a.filter((p, i) => !b[i] || name(p) !== name(b[i] as Pitch)).length;
 
+/** Nodes for the one longer search when the short ones find nothing [P]. */
+export const FALLBACK_NODES = 200_000;
+
+export interface SolutionOptions {
+  count?: number;
+  minDifference?: number;
+  tries?: number;
+  profile?: ResolvedProfile;
+}
+
 /**
- * Up to `count` valid counterpoints that differ from each other, and from the student's own
- * line, in at least `minDifference` bars. Clean answers come first; valid ones with remarks fill
- * in when there are too few.
+ * One search of the many behind other solutions: the first pass asks for fully clean answers,
+ * the second for answers with no error; "fallback" is the one longer search run when both find
+ * nothing. A search depends only on the score, the pass and the seed, so searches can run in any
+ * order, or side by side in several workers, and give the same answers.
  */
+export interface SeedJob {
+  pass: 0 | 1 | "fallback";
+  seed: number;
+}
+/** The answers one search found (none if it found none within its budget). */
+export type SeedResult = Pitch[][];
+
 /** For an exercise that elaborates a frame, the score with the frame entered and kept. */
 function frameOf(score: Score): { score: Score; keep?: boolean[] } {
   const c = linkOf(score);
   return c?.id === "link.frame" ? withFrame(score, parseFrame(c.params.frame)) : { score };
 }
 
-/** Nodes for the one longer search when the short ones find nothing [P]. */
-export const FALLBACK_NODES = 200_000;
+type Framed = ReturnType<typeof frameOf>;
+/**
+ * The blank exercise each search fills in, built once per score and seed and then reused, so the
+ * solver's pruning tables (cached by score object) are built once too. Fifth species: each seed
+ * first builds a rhythm (fifth/rhythms.ts). Other species: the student's line emptied, and an
+ * exercise that elaborates a frame keeps the frame's notes.
+ */
+const blanks = new WeakMap<Score, Map<number, Framed>>();
+function blankFor(score: Score, seed: number): Framed {
+  const fifth = score.context?.species === 5;
+  const key = fifth ? seed : 0;
+  let bySeed = blanks.get(score);
+  if (!bySeed) blanks.set(score, (bySeed = new Map()));
+  let framed = bySeed.get(key);
+  if (!framed) {
+    const ci = counterpointIndex(score);
+    framed = fifth
+      ? frameOf(
+          withRhythm(
+            score,
+            ci,
+            fifthRhythm(score.voices[1 - ci]?.events.length ?? 0, seeded(seed * 7919)),
+          ),
+        )
+      : frameOf(
+          withLine(
+            score,
+            counterpointLine(score).map(() => null),
+          ),
+        );
+    bySeed.set(key, framed);
+  }
+  return framed;
+}
 
-export function otherSolutions(
+/** Runs one search of other solutions. */
+export function runSeed(
   score: Score,
-  options: {
-    count?: number;
-    minDifference?: number;
-    tries?: number;
-    profile?: ResolvedProfile;
-  } = {},
-): RankedSolution[] {
+  job: SeedJob,
+  profile: ResolvedProfile = resolveProfile(score.profile),
+): SeedResult {
+  const species = score.context?.species;
+  const framed = blankFor(score, job.seed);
+  // third species: a seed that does not find an answer quickly rarely finds one at all, and each
+  // node costs more (four notes a bar), so each seed gets less
+  const maxNodes =
+    job.pass === "fallback"
+      ? FALLBACK_NODES
+      : species === 5
+        ? 3_000
+        : species === 3
+          ? 1_500
+          : 4_000;
+  const r = solve({
+    score: framed.score,
+    ...(framed.keep ? { keep: framed.keep } : {}),
+    seed: job.seed,
+    avoid: job.pass === 0 ? ["error", "warning", "suggestion"] : ["error"],
+    maxNodes,
+    profile,
+    flats: "corrective",
+  });
+  return r.outcome === "solved" ? r.solutions : [];
+}
+
+/**
+ * Other solutions, step by step: yields the searches to run next, `width` at a time, and takes
+ * their answers back in the same order. Seeds run in order; with a width above one, a batch may
+ * hold searches the one-at-a-time order would not have reached, and their answers are dropped,
+ * so the result is the same for every width (answers.test.ts).
+ */
+export function* solutionSearch(
+  score: Score,
+  options: SolutionOptions = {},
+  width = 1,
+): Generator<SeedJob[], RankedSolution[], SeedResult[]> {
   if (counterpointIndex(score) < 0) return [];
-  if (score.context?.species === 5) return fifthSolutions(score, options);
+  const fifth = score.context?.species === 5;
   const profile = options.profile ?? resolveProfile(score.profile);
   const count = options.count ?? 5;
   const minDiff = options.minDifference ?? 3;
-  const own = counterpointLine(score);
-  // an exercise that elaborates a frame: the frame's notes stay, and only the rest is searched
-  const framed = frameOf(
-    withLine(
-      score,
-      own.map(() => null),
-    ),
-  );
-  const blank = framed.score;
-  const pool = new Map<string, Pitch[]>();
   const tries = options.tries ?? 24;
-  // third species: a seed that does not find an answer quickly rarely finds one at all, and each
-  // node costs more (four notes a bar), so give each seed less and stop once the pool is full
-  const quarters = score.context?.species === 3;
-  for (const avoid of [["error", "warning", "suggestion"], ["error"]] as const) {
-    for (let seed = 1; seed <= tries; seed++) {
-      if (quarters && pool.size >= count * 3) break;
-      const r = solve({
-        score: blank,
-        ...(framed.keep ? { keep: framed.keep } : {}),
-        seed,
-        avoid: [...avoid],
-        maxNodes: quarters ? 1_500 : 4_000,
-        profile,
-        flats: "corrective",
-      });
-      if (r.outcome !== "solved") continue;
-      for (const s of r.solutions) pool.set(s.map(pitchName).join(" "), s);
+  // third and fifth species stop a pass once the pool is full; the others finish the pass
+  const stopsEarly = fifth || score.context?.species === 3;
+  const pool = new Map<string, { line: Pitch[]; score: Score }>();
+  const add = (seed: number, found: SeedResult) => {
+    const blank = blankFor(score, seed).score;
+    for (const s of found) {
+      if (fifth) {
+        const sol = withLine(blank, s);
+        pool.set(`${rhythmOf(sol).join("|")} ${s.map(pitchName).join(" ")}`, {
+          line: s,
+          score: sol,
+        });
+      } else pool.set(s.map(pitchName).join(" "), { line: s, score: blank });
+    }
+  };
+  for (const pass of [0, 1] as const) {
+    let seed = 1;
+    batches: while (seed <= tries) {
+      if (stopsEarly && pool.size >= count * 3) break;
+      const batch: SeedJob[] = [];
+      for (let k = 0; k < Math.max(1, width) && seed + k <= tries; k++)
+        batch.push({ pass, seed: seed + k });
+      const results = yield batch;
+      for (let k = 0; k < batch.length; k++) {
+        if (stopsEarly && pool.size >= count * 3) break batches;
+        add(seed + k, results[k] ?? []);
+      }
+      seed += batch.length;
     }
     if (pool.size >= count * 3) break;
   }
   // reliability pass (2026-12-08): some library exercises (fourth species below a low cantus)
   // have answers that the short searches above miss; one longer search still finds one, so the
   // student who asks for a solution is never told there is none when there is
-  if (pool.size === 0) {
-    const r = solve({
-      score: blank,
-      ...(framed.keep ? { keep: framed.keep } : {}),
-      seed: 1,
-      avoid: ["error"],
-      maxNodes: FALLBACK_NODES,
-      profile,
-      flats: "corrective",
-    });
-    if (r.outcome === "solved")
-      for (const s of r.solutions) pool.set(s.map(pitchName).join(" "), s);
+  if (!fifth && pool.size === 0) {
+    const [found] = yield [{ pass: "fallback", seed: 1 }];
+    add(1, found ?? []);
   }
+  const own = counterpointLine(score);
   const ranked = [...pool.entries()]
-    .map(([key, line]) => {
-      const q = qualities(score, line, profile);
-      return { key, line, remarks: q.remarks, preference: weigh(q) };
+    .map(([key, x]) => {
+      const q = qualities(fifth ? x.score : score, x.line, profile);
+      return { key, ...x, remarks: q.remarks, preference: weigh(q) };
     })
     .sort((a, b) => b.preference - a.preference || a.key.localeCompare(b.key));
   const picked: RankedSolution[] = [];
   for (const r of ranked) {
     if (picked.length >= count) break;
-    if (differ(r.line, own) < minDiff) continue;
-    if (picked.some((p) => differ(r.line, p.line) < minDiff)) continue;
-    picked.push({ line: r.line, preference: r.preference, remarks: r.remarks });
+    if (fifth) {
+      if (differ5(r.score, score) < minDiff) continue;
+      if (picked.some((p) => differ5(r.score, p.score as Score) < minDiff)) continue;
+      picked.push({
+        line: r.line,
+        score: r.score,
+        bars: lineBars(r.score),
+        preference: r.preference,
+        remarks: r.remarks,
+      });
+    } else {
+      if (differ(r.line, own) < minDiff) continue;
+      if (picked.some((p) => differ(r.line, p.line) < minDiff)) continue;
+      picked.push({ line: r.line, preference: r.preference, remarks: r.remarks });
+    }
   }
   return picked;
+}
+
+/**
+ * Up to `count` valid counterpoints that differ from each other, and from the student's own
+ * line, in at least `minDifference` bars. Clean answers come first; valid ones with remarks fill
+ * in when there are too few. Searched one at a time in this thread; the app spreads the same
+ * searches over several workers (solver/client.ts).
+ */
+export function otherSolutions(score: Score, options: SolutionOptions = {}): RankedSolution[] {
+  const profile = options.profile ?? resolveProfile(score.profile);
+  const search = solutionSearch(score, { ...options, profile });
+  let step = search.next();
+  while (!step.done) step = search.next(step.value.map((job) => runSeed(score, job, profile)));
+  return step.value;
 }
 
 /** The pitch sounding on each downbeat, by note name (null: none yet). */
@@ -309,66 +410,4 @@ function differ5(a: Score, b: Score): number {
   for (let i = 0; i < Math.max(da.length, db.length); i++)
     if (!da[i] || da[i] !== db[i] || ra[i] !== rb[i]) n++;
   return n;
-}
-
-/**
- * Fifth species: each answer brings its own rhythm. Each seed builds a rhythm (fifth/rhythms.ts)
- * and asks the solver for pitches in it; the answers are ranked as in the other species.
- */
-function fifthSolutions(
-  score: Score,
-  options: { count?: number; minDifference?: number; tries?: number; profile?: ResolvedProfile },
-): RankedSolution[] {
-  const ci = counterpointIndex(score);
-  const profile = options.profile ?? resolveProfile(score.profile);
-  const count = options.count ?? 5;
-  const minDiff = options.minDifference ?? 3;
-  const bars = score.voices[1 - ci]?.events.length ?? 0;
-  const tries = options.tries ?? 24;
-  const pool = new Map<string, { line: Pitch[]; score: Score }>();
-  for (const avoid of [["error", "warning", "suggestion"], ["error"]] as const) {
-    for (let seed = 1; seed <= tries; seed++) {
-      if (pool.size >= count * 3) break;
-      const framed = frameOf(withRhythm(score, ci, fifthRhythm(bars, seeded(seed * 7919))));
-      const blank = framed.score;
-      const r = solve({
-        score: blank,
-        ...(framed.keep ? { keep: framed.keep } : {}),
-        seed,
-        avoid: [...avoid],
-        maxNodes: 3_000,
-        profile,
-        flats: "corrective",
-      });
-      if (r.outcome !== "solved") continue;
-      for (const s of r.solutions) {
-        const sol = withLine(blank, s);
-        pool.set(`${rhythmOf(sol).join("|")} ${s.map(pitchName).join(" ")}`, {
-          line: s,
-          score: sol,
-        });
-      }
-    }
-    if (pool.size >= count * 3) break;
-  }
-  const ranked = [...pool.entries()]
-    .map(([key, x]) => {
-      const q = qualities(x.score, x.line, profile);
-      return { key, ...x, remarks: q.remarks, preference: weigh(q) };
-    })
-    .sort((a, b) => b.preference - a.preference || a.key.localeCompare(b.key));
-  const picked: (RankedSolution & { score: Score })[] = [];
-  for (const r of ranked) {
-    if (picked.length >= count) break;
-    if (differ5(r.score, score) < minDiff) continue;
-    if (picked.some((p) => differ5(r.score, p.score) < minDiff)) continue;
-    picked.push({
-      line: r.line,
-      score: r.score,
-      bars: lineBars(r.score),
-      preference: r.preference,
-      remarks: r.remarks,
-    });
-  }
-  return picked;
 }
