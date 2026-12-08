@@ -13,8 +13,9 @@ import { midi, pitchClass, type Pitch } from "../music/pitch";
 import type { Score } from "../model/types";
 import { analyse } from "./analysis";
 import { frameBars } from "./link";
+import { resolveProfile, type ResolvedProfile } from "./profiles";
 
-export const QUALITY_VERSION = "0.1.0";
+export const QUALITY_VERSION = "1.0.0";
 
 export type Aspect = "contour" | "climax" | "independence" | "variety" | "cadence";
 export const ASPECTS: readonly Aspect[] = [
@@ -42,6 +43,7 @@ export interface Observation {
 }
 
 export interface QualityReport {
+  /** The engine's version and the profile's quality settings version, e.g. "1.0.0/1.0.0". */
   version: string;
   observations: Observation[];
   /** Each aspect's level: its weakest observation ("none": nothing measured in this species). */
@@ -52,28 +54,6 @@ export interface QualityReport {
 
 /** Thresholds, all Punctus's first reading [P], to be checked against Fux and a teacher (Q66). */
 export const QUALITY_PARAMS = {
-  /**
-   * Which measures run in which species. A measure is kept for a species only where Fux's own
-   * figures read at least as well on it as plain rule-valid answers do (the calibration in
-   * docs/quality-analysis.md §5); the others wait for a profile that follows their source.
-   */
-  species: {
-    "Q.CONTOUR.RUN": [1, 2, 3, 4, 5],
-    "Q.CONTOUR.EVEN": [1, 2, 3, 4, 5],
-    "Q.CONTOUR.CENTRE": [1, 2, 3, 4, 5],
-    "Q.CONTOUR.REPEAT": [1],
-    "Q.CLIMAX.PLACE": [1, 2, 3, 4, 5],
-    "Q.CLIMAX.APPROACH": [],
-    "Q.CLIMAX.BEAT": [3, 5],
-    "Q.INDEP.CONTRARY": [1, 2, 3, 5],
-    "Q.INDEP.PARALLEL": [1],
-    "Q.INDEP.TURNS": [],
-    "Q.VARIETY.IMPERFECT": [1],
-    "Q.VARIETY.SPREAD": [1],
-    "Q.VARIETY.SAME": [1],
-    "Q.CADENCE.EARLY": [1, 2, 3, 4, 5],
-    "Q.CADENCE.APPROACH": [1, 2, 3, 4, 5],
-  } as Record<string, number[]>,
   /** Longest run of notes in one direction, by species (S&S p.7: about five in a cantus). */
   runMax: { 1: 6, 2: 8, 3: 9, 4: 6, 5: 9 } as Record<number, number>,
   /** Bars of unbroken stepwise motion that read as "too even" (S&S p.43, p.47). */
@@ -147,7 +127,11 @@ function turns(line: readonly Pitch[]): { i: number; kind: "peak" | "trough" }[]
   return out;
 }
 
-export function assessQuality(score: Score): QualityReport | null {
+/**
+ * Reads a finished counterpoint (null while any bar is empty). Which measures run in which species
+ * comes from the profile (`quality.measures`); the thresholds are QUALITY_PARAMS.
+ */
+export function assessQuality(score: Score, profile?: ResolvedProfile): QualityReport | null {
   const bars = frameBars(score);
   if (bars.length < 3 || bars.some((b) => b.open || !b.cantus)) return null;
   const species = Number(score.context?.species ?? 1);
@@ -170,8 +154,9 @@ export function assessQuality(score: Score): QualityReport | null {
   const above = fr.reduce((t, p, i) => t + midi(p) - midi(cf[i] as Pitch), 0) >= 0;
   const obs: Observation[] = [];
   const P = QUALITY_PARAMS;
+  const prof = profile ?? resolveProfile(score.profile);
   const add = (o: Observation) => {
-    if (P.species[o.id]?.includes(species)) obs.push(o);
+    if (prof.quality.measures[o.id]?.includes(species)) obs.push(o);
   };
 
   // ---- contour -------------------------------------------------------------------------------
@@ -202,7 +187,7 @@ export function assessQuality(score: Score): QualityReport | null {
       level: best > max + 2 ? "look" : best > max ? "mixed" : "clear",
       value: best,
       bars: best > max ? [surface[bestEnd - best + 1]?.bar ?? 1, endBar] : [],
-      text: `Longest motion in one direction: ${best} notes (about ${max} reads as balanced).`,
+      text: `Longest motion in one direction: ${best} notes (up to ${max} reads as balanced).`,
     });
   }
   // unbroken stepwise stretches, counted in bars
@@ -518,10 +503,15 @@ export function assessQuality(score: Score): QualityReport | null {
   ) as Record<Aspect, Level | "none">;
   const rulesNoted = [
     ...new Set(
-      analyse(score)
+      analyse(score, { profile: prof })
         .findings.filter((f) => RULES_NOTED.has(f.ruleId))
         .map((f) => f.ruleId),
     ),
   ];
-  return { version: QUALITY_VERSION, observations: obs, aspects, rulesNoted };
+  return {
+    version: `${QUALITY_VERSION}/${prof.quality.version}`,
+    observations: obs,
+    aspects,
+    rulesNoted,
+  };
 }

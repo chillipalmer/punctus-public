@@ -9,6 +9,7 @@ import { counterpointExercise, type Starter } from "../library/exercises";
 import { ExercisePicker, type Loaded } from "./ExercisePicker";
 import { MARKER_ROW, ScoreView } from "./ScoreView";
 import { FeedbackPanel } from "./FeedbackPanel";
+import { QualityPanel } from "./QualityPanel";
 import { PlaybackBar } from "./PlaybackBar";
 import { usePlayback, useSound } from "./usePlayback";
 import { setSound } from "../audio/sound";
@@ -897,6 +898,25 @@ export function Workspace({ boot }: { boot: Boot }) {
           ) : null
         }
       />
+
+      {!isCantus && !hidden && link?.id !== "link.passage" && (
+        <QualityPanel
+          {...(solutionScore && viewingRef === null
+            ? {
+                score: solutionScore,
+                whose:
+                  shownModel && model ? `Fux’s ${model.figure}` : `solution ${(viewing ?? 0) + 1}`,
+              }
+            : {
+                // Q66: once the line is finished and free of errors
+                score: summary?.correct ? state.score : null,
+                whose: "your counterpoint",
+                waiting: summary?.complete
+                  ? "The musical shape is described once the counterpoint has no errors."
+                  : "The musical shape is described once the counterpoint is finished and has no errors.",
+              })}
+        />
+      )}
 
       {link?.id === "link.passage" && reference && (
         <ReductionAnswer

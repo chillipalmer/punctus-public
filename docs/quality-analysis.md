@@ -1,6 +1,6 @@
 # Musical-quality analysis
 
-Status: design draft 1 (2026-12-08), for the project owner's review before any UI is built. A prototype of the measures is in `src/counterpoint/quality.ts` (`QUALITY_VERSION` 0.1.0). It is not shown in the app yet. Its calibration test is `src/counterpoint/quality.test.ts`, and the survey behind §5 is `src/counterpoint/quality.survey.test.ts` (run with `QUALITY_SURVEY=1`).
+Status: version 1 (2026-12-08). The design was reviewed by the project owner, who decided Q66 and adopted the defaults of Q67–Q70. The measures are in `src/counterpoint/quality.ts` (`QUALITY_VERSION` 1.0.0), the words in `src/feedback/quality.ts`, and the panel in `src/app/QualityPanel.tsx`. Which measures run in which species is set by each profile's `quality` section (quality settings version 1.0.0). The calibration test is `src/counterpoint/quality.test.ts`, and the survey behind §5 is `src/counterpoint/quality.survey.test.ts` (run with `QUALITY_SURVEY=1`).
 Citation and claim-type tags (S, S-ed, S-ex, E, I, P, U): see `source-review.md` §1.
 
 The brief asks Punctus to "distinguish technical compliance from musical quality", because "a technically legal passage may be uninteresting" (Brief §3). The rules already say what is correct. This document designs the other half: a plain account of how a correct line *sounds*, in five aspects (melodic contour, the climax, independence of the voices, intervallic variety and the cadence), each grounded in what the sources say about good counterpoint.
@@ -79,14 +79,14 @@ There is deliberately no upper limit on contrary motion in the default profile: 
 | Q.CADENCE.EARLY | "The voices already make a cadence on the final in bar 6, which takes weight from the real ending." | An inner bar (not the last two) where both voices move by step in contrary motion into an octave or unison on the final, as the real cadence does. One is *mixed*, two *worth a look* [P]. | S&S p.47 [S]; Kennan p.37: the octave falls mainly on the tonic "at beginnings and endings" [S]. |
 | Q.CADENCE.APPROACH | "The note before the final is reached by a large leap, so the ending sounds detached from the line." | The cadence note (the frame note of the penultimate bar) is reached by a leap larger than a third. *Mixed* [P]. | S&S p.9: the next-to-last tone "must never follow a leap larger than a third; otherwise, the ending will be disconnected from the rest", said of the cantus [S], applied to the counterpoint [I]. |
 
-## 4. How it would look (for review, not built)
+## 4. How it looks
 
 * A **"Musical shape"** panel, below the rule feedback and visually distinct from it: no red, no warning icons, no counts of problems.
 * It appears once the line is finished and has no errors (Q66, decided by the project owner 2026-12-08). Until then it says what it is waiting for.
-* Five lines, one per aspect, each with its word and one sentence, for example: *Climax: reads well. The high point, A, comes in bar 7, two thirds of the way through.* Aspects with nothing measured in this species are left out.
-* Each line opens to show the working (the counts, the threshold, the bars highlighted in the score) and "Why this matters", with the sources quoted and cited.
-* Where a suggestion rule already covers something, the panel says so and links to that finding rather than repeating it.
-* Fux's own solutions (Practice) show the same panel, so the student can see that the master's lines read well and where they don't.
+* One card per aspect, each with its word and one sentence, for example: *Climax: reads well. The high point comes in bar 9, 80 % of the way through.* Aspects with nothing measured in this species are left out (variety is measured in first species only, §5).
+* Each card opens ("Show the working") to list every measure with its count and threshold, then "Why it matters" and the sources. The bars are named in the sentences; marking them on the score is left for later.
+* Where a suggestion or warning rule already covers something, the panel names it ("The rules also remark on: …") rather than measuring it again.
+* Fux's own solution, and any of the other solutions, show the same panel while they are on screen, so the student can compare how they read. The panel is not shown for writing a cantus or for a reduce exercise.
 
 ## 5. Calibration against Fux
 
@@ -110,8 +110,8 @@ The measures that separate Fux from merely valid lines best are the climax posit
 
 ## 6. Relation to the rest of Punctus
 
-* **Rules and profiles.** The quality settings (which measures run in which species, and the thresholds) belong in the profile, next to the rule settings but versioned on their own, so that `renaissance-vocal` can switch on Jeppesen's repeated-group check in second species and an S&S-style profile can switch on the vertical-variety checks in every species. The prototype keeps them in one constant until that is agreed (Q67).
-* **"Other solutions".** The ranking (`counterpoint-rulebook.md` §4.1) already uses a first set of qualities. Once this analysis is agreed, the ranking should order answers by the same measures, so that what Punctus recommends and what it explains are the same thing (Q69).
+* **Rules and profiles (Q67).** Each profile has a `quality` section, next to its rules but with its own `version`: `measures` lists, for each measure, the species it runs in. A profile based on another inherits its list and changes only what it names, and adding or changing it never moves the profile's rule `version`. `strict-fux-2v` holds the set in §3; `fux-literal` and `kennan-tonal-1to1` inherit it; `renaissance-vocal` adds Jeppesen's repeated-group check in second species (p.114; Q68). The thresholds stay in the code (`QUALITY_PARAMS`). The report's version reads engine/settings, for example `1.0.0/1.0.0`.
+* **"Other solutions".** The ranking (`counterpoint-rulebook.md` §4.1) already uses a first set of qualities. The ranking should come to order answers by the same measures, so that what Punctus recommends and what it explains are the same thing (Q69, adopted; not done yet).
 * **Generated exercises.** The cantus generator already aims at an arch with one climax (`exercise-generation.md`). Nothing changes there.
 * **Feedback text.** New message keys, explanations and the "why it matters" texts, in the same original wording rules as the rest of the feedback.
 
@@ -121,14 +121,14 @@ The measures that separate Fux from merely valid lines best are the climax posit
 * **Rhythmic independence** is fixed by the species until fifth species, where the rhythm rules already cover it.
 * **Motivic coherence, harmonic implication and tension and release** (Brief §3) belong to free counterpoint and the tonal profile; the species sources ask the student to avoid motives (S&S p.8 [S]; Belkin p.4 [S]).
 
-## 8. Open questions for the project owner
+## 8. Decisions
 
-These are added to `open-questions.md` as Q66–Q70.
+Also in `open-questions.md` as Q66–Q70. The project owner decided Q66 and adopted the defaults of Q67–Q70 on 2026-12-08.
 
-| Id | Question | Proposed default |
+| Id | Question | Decision |
 |---|---|---|
 | Q66 ✓ | When does the student see the panel? | **Decided 2026-12-08:** once the line is finished and free of errors; Fux's solutions always. |
-| Q67 | Do the quality settings live in the profiles, versioned separately from the rules? | Yes. |
-| Q68 | Should a non-Fux profile add the measures Fux fails (vertical variety in later species, unrelieved contrary motion, repeated groups in second species)? | Yes for `renaissance-vocal` (Jeppesen) and a later S&S-style profile; not in `strict-fux-2v`. |
-| Q69 | Should "other solutions" be ranked by these measures? | Yes, after the panel is agreed. |
-| Q70 | Later-species measures (§7): design them now, or after the panel ships for the measures in §3? | After, one species at a time. |
+| Q67 ✓ | Do the quality settings live in the profiles, versioned separately from the rules? | Yes. |
+| Q68 ✓ | Should a non-Fux profile add the measures Fux fails (vertical variety in later species, unrelieved contrary motion, repeated groups in second species)? | Yes for `renaissance-vocal` (Jeppesen's repeated groups in second species, done) and a later S&S-style profile; not in `strict-fux-2v`. |
+| Q69 ✓ | Should "other solutions" be ranked by these measures? | Yes, after the panel; not done yet. |
+| Q70 ✓ | Later-species measures (§7): design them now, or after the panel ships for the measures in §3? | After, one species at a time. |

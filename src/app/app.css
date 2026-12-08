@@ -1166,3 +1166,42 @@ body {
 .verdict.faulty {
   color: var(--accent);
 }
+
+/* Musical shape (docs/quality-analysis.md §4): observations, never errors, so no error colours */
+.quality {
+  margin-top: 16px;
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+.quality h2 {
+  font-size: 1.15rem;
+  margin: 4px 0 8px;
+}
+.quality-aspects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.quality-aspects > li {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 4px 12px 8px;
+}
+.quality-aspects > li > p {
+  margin: 4px 0;
+}
+.quality-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.quality-level {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.quality-aspects li[data-level="look"] .quality-level,
+.quality-aspects li[data-level="mixed"] .quality-level {
+  color: var(--ink);
+}

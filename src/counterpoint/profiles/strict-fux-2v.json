@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "status": "active",
   "label": "Strict (Fux)",
-  "description": "Fux-inspired strict modal species in two voices. The MVP default (rule-profile-comparison.md \u00a73\u20134; counterpoint-rulebook.md \u00a75).",
+  "description": "Fux-inspired strict modal species in two voices. The MVP default (rule-profile-comparison.md §3–4; counterpoint-rulebook.md §5).",
   "sources": ["Fux/Mann", "Jeppesen", "S&S", "Gauldin 16c", "Kennan"],
   "appliesTo": {
     "voices": [2],
@@ -267,6 +267,26 @@
     "LESSON.NO_CROSSING": {
       "enabled": true,
       "severity": "error"
+    }
+  },
+  "quality": {
+    "version": "1.0.0",
+    "measures": {
+      "Q.CONTOUR.RUN": [1, 2, 3, 4, 5],
+      "Q.CONTOUR.EVEN": [1, 2, 3, 4, 5],
+      "Q.CONTOUR.CENTRE": [1, 2, 3, 4, 5],
+      "Q.CONTOUR.REPEAT": [1],
+      "Q.CLIMAX.PLACE": [1, 2, 3, 4, 5],
+      "Q.CLIMAX.APPROACH": [],
+      "Q.CLIMAX.BEAT": [3, 5],
+      "Q.INDEP.CONTRARY": [1, 2, 3, 5],
+      "Q.INDEP.PARALLEL": [1],
+      "Q.INDEP.TURNS": [],
+      "Q.VARIETY.IMPERFECT": [1],
+      "Q.VARIETY.SPREAD": [1],
+      "Q.VARIETY.SAME": [1],
+      "Q.CADENCE.EARLY": [1, 2, 3, 4, 5],
+      "Q.CADENCE.APPROACH": [1, 2, 3, 4, 5]
     }
   }
 }
