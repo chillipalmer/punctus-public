@@ -46,3 +46,17 @@ export async function enter(page: Page, cpt: string) {
     await page.keyboard.press("ArrowRight");
   }
 }
+
+/** Chooses a species in the picker's I–V control. */
+export async function chooseSpecies(page: Page, n: 1 | 2 | 3 | 4 | 5) {
+  await page.getByTestId("species").locator(`input[value="${n}"]`).check();
+}
+
+/** The species the picker shows, as "1" to "5". */
+export const speciesInput = (page: Page) => page.getByTestId("species").locator("input:checked");
+
+/** Chooses a counterpoint exercise above or below the cantus. */
+export async function chooseCounterpoint(page: Page, side: "above" | "below") {
+  await page.getByRole("radio", { name: "Counterpoint", exact: true }).check();
+  await page.getByTestId("position").locator(`input[value="${side}"]`).check();
+}

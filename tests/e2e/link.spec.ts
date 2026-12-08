@@ -1,7 +1,7 @@
 // Exercises that link the species (docs/linking-species.md): elaborating Fux's first-species
 // frame into second species, and reducing one of his second-species figures to its frame.
 import { expect, test } from "@playwright/test";
-import { enter, ready } from "./support";
+import { enter, ready, chooseSpecies, speciesInput } from "./support";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -65,7 +65,7 @@ test("step by step: a finished first species is elaborated in turn, keeping its 
     page.getByText("Linking the species: elaborate a first-species frame."),
   ).toBeVisible();
   await expect(page.getByLabel("Elaborate a frame")).toBeChecked();
-  await expect(page.getByTestId("species")).toHaveValue("2");
+  await expect(speciesInput(page)).toHaveValue("2");
   await expect(chain.getByTestId("chain-step-1")).toContainText("✓");
   await expect(chain.getByTestId("chain-step-2")).toHaveAttribute("aria-current", "step");
   await expect(page.getByTestId("reference-score")).toBeVisible();
@@ -74,7 +74,7 @@ test("step by step: a finished first species is elaborated in turn, keeping its 
   await expect(page.getByTestId("feedback-headline")).toHaveText(/^Correct/);
   await chain.getByTestId("chain-next").click();
   await ready(page);
-  await expect(page.getByTestId("species")).toHaveValue("3");
+  await expect(speciesInput(page)).toHaveValue("3");
   await expect(chain.getByTestId("chain-step-2")).toContainText("✓");
   // the finished second step is shown under the frame
   await expect(page.getByTestId("previous-step")).toBeVisible();
@@ -89,7 +89,7 @@ test("a florid line Punctus writes is reduced to its frame", async ({ page }) =>
   await page.getByLabel("Reduce to the frame").check();
   await ready(page);
   await page.getByTestId("passage-origin").selectOption("punctus");
-  await page.getByTestId("species").selectOption("4");
+  await chooseSpecies(page, 4);
   // the solver writes the line first
   await expect(page.locator(".link-reference")).toContainText(
     "a fourth-species line Punctus wrote",

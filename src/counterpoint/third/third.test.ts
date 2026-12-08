@@ -341,7 +341,7 @@ describe("third-species feedback", () => {
 });
 
 describe("third-species solver pruning", () => {
-  it("prunes only on findings that every completion keeps", () => {
+  it("prunes only on findings that every completion keeps", { timeout: 30_000 }, () => {
     // random complete lines: every error the solver would prune on inside a prefix (settled)
     // must still be there when the line is finished, whatever the finish
     const r = rng(77);

@@ -1,12 +1,12 @@
 // M6: repairs, hints, the dead-end warning and other solutions (mvp-plan §6, AC3 and AC4).
 import { expect, test, type Page } from "@playwright/test";
-import { enter, ready } from "./support";
+import { enter, ready, chooseCounterpoint } from "./support";
 
 const headline = (page: Page) => page.getByTestId("feedback-headline");
 
 async function openCf1Above(page: Page) {
   await page.selectOption("select", "cf1");
-  await page.getByLabel("Counterpoint above").check();
+  await chooseCounterpoint(page, "above");
   await ready(page);
 }
 

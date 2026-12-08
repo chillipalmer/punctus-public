@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import { enter, ready } from "./support";
+import { chooseCounterpoint, enter, ready } from "./support";
 
 interface Fx {
   id: string;
@@ -36,9 +36,7 @@ const expected = (f: Fx) => f.expect.map((e) => `${e.rule}|${e.severity}|${e.bar
 
 async function openCf1(page: Page, f: Fx) {
   await page.selectOption("select", "cf1");
-  await page
-    .getByLabel(f.cfPosition === "lower" ? "Counterpoint above" : "Counterpoint below")
-    .check();
+  await chooseCounterpoint(page, f.cfPosition === "lower" ? "above" : "below");
   await ready(page);
 }
 

@@ -1,6 +1,6 @@
 // Third species in the editor: quarter notes, the opening rest, live feedback from the 4:1 rules.
 import { expect, test } from "@playwright/test";
-import { enter, ready } from "./support";
+import { enter, ready, chooseSpecies } from "./support";
 
 // O3-01 (fixtures/third-species.json): clean above CF1 in the strict profile
 const O3_01 =
@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
   await ready(page);
   await page.selectOption("select", "cf1");
-  await page.getByTestId("species").selectOption("3");
+  await chooseSpecies(page, 3);
   await ready(page);
 });
 

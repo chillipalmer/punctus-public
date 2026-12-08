@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { chooseCounterpoint } from "./support";
 
 const ready = async (page: Page) => {
   await expect(page.locator(".score-canvas")).toHaveAttribute("data-ready", "true");
@@ -38,7 +39,7 @@ test("VexFlow draws every notehead where the layout puts it", async ({ page }) =
   for (const id of options) {
     for (const pos of ["above", "below"]) {
       await page.selectOption("select", id);
-      await page.getByLabel(`Counterpoint ${pos}`).check();
+      await chooseCounterpoint(page, pos as "above" | "below");
       await page.getByTestId("score").focus();
       // a few notes in the counterpoint, one with an accidental
       for (const k of ["A", "ArrowRight", "C", "Shift+ArrowUp", "ArrowRight", "E"])

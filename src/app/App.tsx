@@ -44,22 +44,38 @@ export function App() {
   const learning = view.kind === "learn";
   return (
     <>
-      <nav className="top-nav" aria-label="Sections">
-        <button
-          type="button"
-          aria-current={!learning ? "page" : undefined}
-          onClick={() => go({ kind: "practice" })}
-        >
-          Practice
-        </button>
-        <button
-          type="button"
-          aria-current={learning ? "page" : undefined}
-          onClick={() => go({ kind: "learn", lesson: null })}
-        >
-          Learn
-        </button>
-      </nav>
+      <header className="topbar">
+        <div className="topbar-inner">
+          <a
+            className="wordmark"
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              go({ kind: "practice" });
+            }}
+          >
+            <span className="wordmark-name">Punctus</span>
+            <span className="wordmark-rule" aria-hidden="true" />
+            <span className="wordmark-sub">The art of counterpoint</span>
+          </a>
+          <nav className="top-nav" aria-label="Sections">
+            <button
+              type="button"
+              aria-current={!learning ? "page" : undefined}
+              onClick={() => go({ kind: "practice" })}
+            >
+              Practice
+            </button>
+            <button
+              type="button"
+              aria-current={learning ? "page" : undefined}
+              onClick={() => go({ kind: "learn", lesson: null })}
+            >
+              Learn
+            </button>
+          </nav>
+        </div>
+      </header>
       {learning && (
         <Learn
           lessonId={view.lesson}

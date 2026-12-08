@@ -1,7 +1,7 @@
 // The "Musical shape" panel (docs/quality-analysis.md §4; Q66): shown once the line is finished
 // and has no errors, and always beside Fux's own solution. Never an error.
 import { expect, test } from "@playwright/test";
-import { enter, ready } from "./support";
+import { enter, ready, chooseSpecies, chooseCounterpoint } from "./support";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -9,9 +9,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("describes a finished, correct line and Fux's own solution", async ({ page }) => {
-  await page.getByLabel("Counterpoint above").check();
+  await chooseCounterpoint(page, "above");
   await page.selectOption("select", "fux-d");
-  await page.getByTestId("species").selectOption("1");
+  await chooseSpecies(page, 1);
   await ready(page);
   const panel = page.getByTestId("quality");
   await expect(panel.getByTestId("quality-waiting")).toContainText("finished and has no errors");

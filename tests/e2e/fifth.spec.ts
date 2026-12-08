@@ -1,7 +1,7 @@
 // Fifth species in the editor: note values from the keyboard, ties, eighths and dotted halves
 // drawn, live feedback from the fifth-species rules, and other solutions with their own rhythm.
 import { expect, test, type Page } from "@playwright/test";
-import { enter, ready } from "./support";
+import { enter, ready, chooseSpecies } from "./support";
 
 // O5-01 (fixtures/fifth-species.json): clean above CF1 in the strict profile.
 const O5_01 =
@@ -26,7 +26,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
   await ready(page);
   await page.selectOption("select", "cf1");
-  await page.getByTestId("species").selectOption("5");
+  await chooseSpecies(page, 5);
   await ready(page);
 });
 

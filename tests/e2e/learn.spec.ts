@@ -2,7 +2,7 @@
 // and leaving for Practice keeps the exercise in progress. Axe covers the lesson page too.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { enter, ready } from "./support";
+import { enter, ready, chooseCounterpoint } from "./support";
 
 test("a lesson opens, its examples engrave and its drill answers", async ({ page }) => {
   await page.goto("/");
@@ -79,7 +79,7 @@ test("the Learn page suggests the lesson for the errors made in the exercises", 
 }) => {
   await page.goto("/");
   await page.selectOption("select", "cf1");
-  await page.getByLabel("Counterpoint above").check();
+  await chooseCounterpoint(page, "above");
   await ready(page);
   await page.getByRole("button", { name: "Learn" }).click();
   await expect(page.getByTestId("unit-1")).toBeVisible();
