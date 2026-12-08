@@ -159,6 +159,9 @@ class Params:
     overlap: str = "suggestion"                # CP1.OVERLAP severity, or "off" (S&S p.19; the maintainer 2026-12-03)
     similar_share_suggest: float = 0.5         # CP1.MOTION.SIMILAR_SHARE
     max_repetitions_total: int = 2             # MEL.REPEAT.COUNT
+    # MEL.REPEAT.TRIPLE (S&S p.19; open question Q60): Fux's own Fig.15 holds one note for three
+    # bars, so fux-literal lowers this to a warning.
+    repeat_triple: str = "error"               # error | warning
     crossing_suggest_bars: int = 4
     # Profile options (the maintainer, 2026-12-03: configurable, not fixed)
     consecutive_perfect_contrary: str = "off"   # off|info|warning|error. Fux Rule 1 (1725 p.42) allows contrary motion
@@ -357,7 +360,7 @@ def analyse(final: str, cf, cpt, cf_position: str, fragment: bool = False, param
         if iv.size == 1 and iv.quality == "P":
             reps += 1
             if k > 0 and notes[k - 1][0] == i - 1 and notes[k - 1][1].midi == p.midi:
-                add("MEL.REPEAT.TRIPLE", "error", [i, j + 1])
+                add("MEL.REPEAT.TRIPLE", params.repeat_triple, [i, j + 1])
         # leap recovery
         if iv.semis > params.leap_recovery_min_semis and k + 2 < len(notes):
             (_, r) = notes[k + 2]

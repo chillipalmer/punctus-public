@@ -74,6 +74,17 @@ export const LIBRARY: readonly CantusEntry[] = [
     teacherReviewed: true,
     clean: { above: { count: 1475, exact: true }, below: { count: 607, exact: true } },
   },
+  // Fux's C cantus: not in the first-species chapter, but given in second species (cantus-sources §3B)
+  {
+    id: "fux-c",
+    name: "Fux, C mode",
+    final: "C",
+    cf: "C4 E4 F4 G4 E4 A4 G4 E4 F4 E4 D4 C4",
+    source: "Fux, Gradus ad Parnassum (1725), second species, Figs.44–45 (Mann 1965 p.48)",
+    origin: "historical",
+    teacherReviewed: true,
+    clean: { above: { count: 1498, exact: true }, below: { count: 173, exact: true } },
+  },
   // Cherubini, Treatise on Counterpoint and Fugue (Eng. tr.), the nine-note subject (§3A)
   {
     id: "cherubini-c",

@@ -171,6 +171,10 @@ Changes for second species:
 * **Dissonant outline ending on the final** [I]. MEL.OUTLINE.DISSONANT is not judged for a run that ends on the final note. With the counterpoint below and a cantus ending by step down, Fux's formula (fifth, then minor third, then the final; p.42) makes the line climb from below the fifth into the final, and the run nearly always outlines a seventh. Without the exemption the rule fires on almost every lower line.
 * **Ambitus** [P]. The warning moves from beyond a tenth to beyond an eleventh (`ambitus_warn_semis` = 17), because Fux's own Fig.37 spans an eleventh. The error stays beyond a twelfth.
 
+**MEL.INTERVAL.FORBIDDEN: the descending minor sixth (Q56)**
+* Fux leaps down a minor sixth in his own Figs.41 (bar 12) and 42 (bar 9). As in species 3–5, parameter `minor_sixth_down` sets its severity: warning in S, off in L, error in R. Every other forbidden interval stays an error. Second-species ruleVersion 2.1.0 (2026-12-08).
+* Fixtures: X-FUX-FIG41, X-FUX-FIG41-LIT, X-FUX-FIG42, X-FUX-FIG42-LIT.
+
 **CP2.MEL.REPEAT: no repeated notes**
 * Principle: Jeppesen forbids repeated tones in second species (p.114 [S]); S&S forbids repeated or tied notes (p.42 [S]). Fux does not discuss it.
 * Detection: two successive sounding notes with the same spelled pitch, within a bar or across the bar line.
@@ -227,16 +231,16 @@ All first-species parameters still apply (first-species chapter §5), except as 
 
 ## 6. Fixtures
 
-`fixtures/second-species.json` (v0.1.0) holds 41 fixtures. Verify with `python3 -I tools/ss_reference.py fixtures/second-species.json`.
+`fixtures/second-species.json` (v0.2.0) holds 58 fixtures. Verify with `python3 -I tools/ss_reference.py fixtures/second-species.json`.
 
-* **7 source exemplars from Fux** (Figs.26, 33, 35, 36, 37, with fux-literal variants of 35 and 37). Internal regression only, never displayed. The floor:
+* **23 source exemplars from Fux**: Figs.26, 33, 35, 36, 37 (fux-literal variants of 35 and 37), and Figs.38–45 under both profiles (added 2026-12-08 from Gotham's CC0 encoding, checked against the Mann page images; Figs.38–40 also against Mann's printed intervals). All but Fig.26 (Joseph's first attempt) and Fig.42 (its cantus, as Mann prints it, has eleven notes and is not in the library) are also shown in the app as model solutions. Figs.44–45 give Fux's C cantus, now in the library. The floor:
   * in `fux-literal`, his approved figures raise no errors or warnings (suggestions and info are allowed);
   * in `strict-fux-2v`, they raise no errors; warnings are allowed only where a later source explicitly objects (Figs.35 and 37 get leap-recovery and outline warnings from S&S and Gauldin);
   * Fig.26, Joseph's first attempt, reproduces Fux's two marked errors exactly.
 * **11 original full exercises** on CF1 (D4 F4 E4 G4 F4 A4 G4 F4 E4 D4), with profile variants: clean lines above and below, a whole-note penultimate, the missing cadential fifth, a wrong opening, an unraised leading tone and an incomplete input.
 * **23 original fragments** (F2-01 to F2-19 and variants), at least one for every CP2 rule, with positive and negative cases and the profile options.
 
-Each fixture lists all expected findings by rule, severity and bar; "no other findings" is part of the expectation. Still to add: Fux Figs.38–45 (other modes and the ternary examples), and an independent teacher review.
+Each fixture lists all expected findings by rule, severity and bar; "no other findings" is part of the expectation. Still to add: Fux's ternary examples (Fig.46 on), and an independent teacher review.
 
 ## 7. Tonal second species (Phase 7 note)
 

@@ -127,7 +127,7 @@ export function analyseSecond(
     return {
       id: "",
       ruleId: f.rule,
-      ruleVersion: "2.0.0",
+      ruleVersion: "2.1.0",
       severity: f.severity,
       origin: "style",
       status: "confirmed",

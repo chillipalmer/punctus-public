@@ -256,8 +256,8 @@ These apply to the counterpoint. Some of them also judge a cantus being composed
 
 **MEL.REPEAT.TRIPLE / MEL.REPEAT.COUNT**
 * Principle: repetition is occasional, and the same tone is not repeated more than once (Mann n.3 p.29 [S-ed]).
-* TRIPLE: three equal pitches in a row → error. COUNT: more than `max_repetitions_total = 2` repetitions in the line → warning (Fux's Fig.5 has two).
-* Fixture: F25.
+* TRIPLE: three equal pitches in a row → error; a warning in `fux-literal`, because Fux's own Fig.15 holds G for three bars (open question Q60; reference option `repeat_triple`). COUNT: more than `max_repetitions_total = 2` repetitions in the line → warning (Fux's Fig.5 has two).
+* Fixtures: F25, X-FUX-FIG15, X-FUX-FIG15-LIT.
 
 **MEL.LEAP.RECOVERY**
 * Principle: compensate skips (Mann n.1 [S-ed]). "After a large leap … turn in the opposite direction" (Kennan p.15 [S]).

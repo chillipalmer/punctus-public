@@ -5,6 +5,7 @@ import { shownPitch } from "../feedback/explanations";
 import type { Score } from "../model/types";
 import type { CorrectionResult } from "../solver/protocol";
 import type { Pending } from "./useHelp";
+import { modelCitation, type HistoricalModel } from "../library/models";
 
 /** A list of validated repairs with Apply buttons (Brief §16). */
 export function Fixes({
@@ -198,6 +199,43 @@ export function Solutions({
           )}
         </>
       )}
+    </section>
+  );
+}
+
+/**
+ * Fux's own counterpoint on the same cantus, in the same species and position (library/models.ts),
+ * shown read-only at any time, like the other solutions.
+ */
+export function ModelSolution({
+  model,
+  viewing,
+  onView,
+}: {
+  model: HistoricalModel;
+  viewing: boolean;
+  onView: (on: boolean) => void;
+}) {
+  return (
+    <section className="solutions" aria-labelledby="model-title" data-testid="model-solution">
+      <h2 id="model-title">Fux&rsquo;s own solution</h2>
+      <p className="hint">
+        Fux works this same exercise in his Gradus ad Parnassum, on the same cantus ({model.figure}
+        ). Compare it with yours. His music follows his own rules, so a profile stricter than
+        &ldquo;Fux, literal&rdquo; may mark a spot or two in it.
+      </p>
+      {model.note && <p className="hint">{model.note}</p>}
+      <p>
+        <button
+          type="button"
+          aria-pressed={viewing}
+          data-testid="view-model"
+          onClick={() => onView(!viewing)}
+        >
+          {viewing ? "Back to your version" : `Show Fux’s ${model.figure}`}
+        </button>
+      </p>
+      <p className="hint citation">{modelCitation(model)}</p>
     </section>
   );
 }

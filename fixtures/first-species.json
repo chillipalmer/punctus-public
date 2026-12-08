@@ -1,8 +1,9 @@
 {
- "version": "0.6.0",
+ "version": "0.7.0",
  "profile": "strict-fux-2v",
  "notes": "Pitch spelling in scientific notation (C4 = middle C). '_' = bar not yet entered. 'bar' is the first bar of the finding's range. Fragments skip opening, cadence and whole-line rules and treat every unison as interior.",
  "changelog": [
+  "0.7.0 (2026-12-08): Fux's remaining first-species figures as fixtures: X-FUX-FIG6, -FIG11, -FIG12, -FIG13, -FIG15 (and -FIG15-LIT), -FIG21, -FIG22, -FIG23, from Gotham's CC0 encoding checked against Mann 1965 (Fig.22's octave slip corrected). New option repeat_triple (MEL.REPEAT.TRIPLE severity, Q60). No existing expectation changed.",
   "0.6.0 (2026-12-03, M2): F49A–F54 add fixtures for the six rules that had none (CP1.UNISON.LEFT_BY_SKIP both cases, MEL.REPEAT.COUNT, MEL.RANGE.AMBITUS, CP1.PROPORTION.PERFECT, CP1.CLIMAX.COINCIDENT, CP1.CROSSING.EXTENDED). No existing expectation changed.",
   "0.5.0 (2026-12-03): consecutive-leap decision (the maintainer): octave split 4+5 accepted; MEL.LEAP.OUTLINE_NO_TURN, MEL.LEAP.RUN and option MEL.LEAP.CONSECUTIVE_STRICT added. New F44-F48; O9 gains MEL.LEAP.RUN (bars 6-9: C5-E5-A4-C#5) and O10 gains MEL.LEAP.OUTLINE_NO_TURN (G4-B4-D5 then E5)."
  ],
@@ -10,7 +11,7 @@
   {
    "id": "X-FUX-FIG5",
    "description": "Fux's own first species, cpt above, D mode (Fig. 5). Fux praises it; the engine must raise no errors or warnings.",
-   "provenance": "source exemplar (public-domain 1725 music, transcribed from Mann 1965; internal regression only, not for display)",
+   "provenance": "source exemplar (public-domain 1725 music, transcribed from Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
    "sources": [
     "Fux/Mann p.29 Fig.5",
     "p.29-30"
@@ -41,7 +42,7 @@
   {
    "id": "X-FUX-FIG14",
    "description": "Fux's own first species, cpt below in bass clef with voice crossing bars 4-7 (Fig. 14), praised by Aloysius.",
-   "provenance": "source exemplar (public-domain 1725 music, transcribed from Mann 1965; internal regression only, not for display)",
+   "provenance": "source exemplar (public-domain 1725 music, transcribed from Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
    "sources": [
     "Fux/Mann p.36 Fig.14, n.11"
    ],
@@ -1612,6 +1613,293 @@
    "cpt": "Bb4 C5 A4 D5 C5 B4",
    "fragment": true,
    "expect": []
+  },
+  {
+   "id": "X-FUX-FIG6",
+   "description": "Fux Fig.6 as corrected by Aloysius: D mode, counterpoint below. Joseph's opening fifth (G) is corrected to an octave and his second note to the low D; the corrected version is the model.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965, and against Mann's printed intervals; also shown in the app as a model solution (src/library/models.ts))",
+   "sources": [
+    "Fux/Mann p.31 Fig.6",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "D",
+   "cfPosition": "upper",
+   "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D3 D3 A3 F3 E3 D3 F3 C4 D4 C#4 D4",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+     "severity": "warning",
+     "bar": 6
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "bar": 7
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 9
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG11",
+   "description": "Fux Fig.11: E mode, counterpoint above, praised by Aloysius. Four perfect and four imperfect interior consonances is a warning against the strict profile's preference for imperfect ones.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965, and against Mann's printed intervals; also shown in the app as a model solution (src/library/models.ts))",
+   "sources": [
+    "Fux/Mann p.34 Fig.11",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "E",
+   "cfPosition": "lower",
+   "cf": "E4 C4 D4 C4 A3 A4 G4 E4 F4 E4",
+   "cpt": "B4 C5 F4 G4 A4 C5 B4 E5 D5 E5",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.PROPORTION.PERFECT",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG12",
+   "description": "Fux Fig.12 as corrected: E mode, counterpoint below. Joseph's B in bar 7 (the tritone F-B, 'mi against fa') is corrected to C.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965, and against Mann's printed intervals; also shown in the app as a model solution (src/library/models.ts))",
+   "sources": [
+    "Fux/Mann p.35 Fig.12",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "E",
+   "cfPosition": "upper",
+   "cf": "E4 C4 D4 C4 A3 A4 G4 E4 F4 E4",
+   "cpt": "E3 A3 D3 E3 F3 F3 C4 C4 D4 E4",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 3
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "bar": 6
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG13",
+   "description": "Fux Fig.13: F mode, counterpoint above (\"Good, from beginning to end\").",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965, and against Mann's printed intervals; also shown in the app as a model solution (src/library/models.ts))",
+   "sources": [
+    "Fux/Mann p.36 Fig.13",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "F",
+   "cfPosition": "lower",
+   "cf": "F3 G3 A3 F3 D3 E3 F3 C4 A3 F3 G3 F3",
+   "cpt": "F4 E4 C4 F4 F4 G4 A4 G4 C4 F4 E4 F4",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "bar": 8
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG15",
+   "description": "Fux Fig.15 as corrected: G mode, counterpoint above. Aloysius strikes the major-sixth skip (bars 9-10) and the battuta octave (bars 10-11); the corrected bars are the model. Fux holds G for bars 4-6, which the strict profile's MEL.REPEAT.TRIPLE (S&S p.19) treats as an error (Q60).",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
+   "sources": [
+    "Fux/Mann p.37 Fig.15",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "G",
+   "cfPosition": "lower",
+   "cf": "G3 C4 B3 G3 C4 E4 D4 G4 E4 C4 D4 B3 A3 G3",
+   "cpt": "G4 E4 D4 G4 G4 G4 A4 B4 G4 C5 A4 G4 F#4 G4",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "MEL.REPEAT.TRIPLE",
+     "severity": "error",
+     "bar": 4
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 8
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG15-LIT",
+   "description": "Fux Fig.15 with fux-literal's setting for repeated notes (Q60): the three G's become a warning, so the figure raises no error.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
+   "sources": [
+    "Fux/Mann p.37 Fig.15",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "G",
+   "cfPosition": "lower",
+   "cf": "G3 C4 B3 G3 C4 E4 D4 G4 E4 C4 D4 B3 A3 G3",
+   "cpt": "G4 E4 D4 G4 G4 G4 A4 B4 G4 C5 A4 G4 F#4 G4",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "MEL.REPEAT.TRIPLE",
+     "severity": "warning",
+     "bar": 4
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 8
+    }
+   ],
+   "params": {
+    "repeat_triple": "warning"
+   }
+  },
+  {
+   "id": "X-FUX-FIG21",
+   "description": "Fux Fig.21: G mode, counterpoint below. Aloysius tolerates the unison left by skip in the fixed cantus (N.B., p.39) and Joseph explains the F-sharp in bar 11 (p.39).",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965, and against Mann's printed intervals; also shown in the app as a model solution (src/library/models.ts))",
+   "sources": [
+    "Fux/Mann p.39 Fig.21",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "G",
+   "cfPosition": "upper",
+   "cf": "G3 C4 B3 G3 C4 E4 D4 G4 E4 C4 D4 B3 A3 G3",
+   "cpt": "G3 A3 G3 E3 E3 C3 G3 B3 C4 A3 F#3 G3 F#3 G3",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.UNISON.LEFT_BY_SKIP",
+     "severity": "info",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 5
+    },
+    {
+     "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+     "severity": "warning",
+     "bar": 6
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "bar": 6
+    },
+    {
+     "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+     "severity": "warning",
+     "bar": 9
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 10
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "warning",
+     "bar": 11
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG22",
+   "description": "Fux Fig.22: A mode, counterpoint above. Gotham's encoding has bars 6-10 of the counterpoint an octave low; corrected here from Mann's printed figures (8 3 6 3 3 6 3 5 6 6 6 8).",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965, and against Mann's printed intervals; also shown in the app as a model solution (src/library/models.ts))",
+   "sources": [
+    "Fux/Mann p.40 Fig.22",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "A",
+   "cfPosition": "lower",
+   "cf": "A3 C4 B3 D4 C4 E4 F4 E4 D4 C4 B3 A3",
+   "cpt": "A4 E4 G4 F4 E4 C5 A4 B4 B4 A4 G#4 A4",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 3
+    },
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "bar": 5
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 7
+    }
+   ]
+  },
+  {
+   "id": "X-FUX-FIG23",
+   "description": "Fux Fig.23: A mode, counterpoint below.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965, and against Mann's printed intervals; also shown in the app as a model solution (src/library/models.ts))",
+   "sources": [
+    "Fux/Mann p.40 Fig.23",
+    "Gotham, species encodings (CC0), Part I"
+   ],
+   "final": "A",
+   "cfPosition": "upper",
+   "cf": "A3 C4 B3 D4 C4 E4 F4 E4 D4 C4 B3 A3",
+   "cpt": "A3 A3 G3 F3 E3 E3 D3 C3 G3 A3 G#3 A3",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.UNISON.LEFT_BY_SKIP",
+     "severity": "info",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 3
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "bar": 8
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 10
+    }
+   ]
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "profile": "strict-fux-2v",
-  "notes": "Fifth species (florid counterpoint), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'. Each token is 'x/d': x is a pitch, 'r' (a rest), '~' (the previous note tied over) or '_' (a note not yet entered); d is the value: 1 whole, 2 half, 2. dotted half, 4 quarter, 8 eighth. A bar holds eight eighths. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/s5_reference.py. The X-FUX fixtures are Fux's Figs.82-88 (open question Q53; Figs.84-88 each hold a counterpoint above and one below, suffixed A and B), internal regression fixtures only, never displayed; the rest are original.",
+  "notes": "Fifth species (florid counterpoint), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'. Each token is 'x/d': x is a pitch, 'r' (a rest), '~' (the previous note tied over) or '_' (a note not yet entered); d is the value: 1 whole, 2 half, 2. dotted half, 4 quarter, 8 eighth. A bar holds eight eighths. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/s5_reference.py. The X-FUX fixtures are Fux's Figs.82-88 (open question Q53; Figs.84-88 each hold a counterpoint above and one below, suffixed A and B), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
     {
       "version": "0.1.0",
@@ -23,7 +23,7 @@
     {
       "id": "X-FUX-FIG82",
       "description": "Fux Fig.82: D mode, counterpoint above. Unisons left by skip (bars 3, 4) and a B-flat close to a B-natural are warnings in the strict profile.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.64 Fig.82",
         "Gotham, species encodings (CC0), Part I"
@@ -69,7 +69,7 @@
     {
       "id": "X-FUX-FIG82-LIT",
       "description": "Fux Fig.82 under fux-literal. No errors.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.64 Fig.82",
         "Gotham, species encodings (CC0), Part I"
@@ -96,7 +96,7 @@
     {
       "id": "X-FUX-FIG83",
       "description": "Fux Fig.83: D mode, counterpoint below. No finding above suggestion.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.64 Fig.83",
         "Gotham, species encodings (CC0), Part I"
@@ -117,7 +117,7 @@
     {
       "id": "X-FUX-FIG83-LIT",
       "description": "Fux Fig.83 under fux-literal. No errors.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.64 Fig.83",
         "Gotham, species encodings (CC0), Part I"
@@ -139,7 +139,7 @@
     {
       "id": "X-FUX-FIG84A",
       "description": "Fux Fig.84 (upper counterpoint): E mode, counterpoint above. The descending runs outline a ninth and a seventh, warnings in the strict profile.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.65 Fig.84",
         "Gotham, species encodings (CC0), Part I"
@@ -180,7 +180,7 @@
     {
       "id": "X-FUX-FIG84A-LIT",
       "description": "Fux Fig.84 (upper counterpoint) under fux-literal. No errors.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.65 Fig.84",
         "Gotham, species encodings (CC0), Part I"
@@ -202,7 +202,7 @@
     {
       "id": "X-FUX-FIG84B",
       "description": "Fux Fig.84 (lower counterpoint): E mode, counterpoint below. No finding above warning.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.65 Fig.84",
         "Gotham, species encodings (CC0), Part I"
@@ -228,7 +228,7 @@
     {
       "id": "X-FUX-FIG84B-LIT",
       "description": "Fux Fig.84 (lower counterpoint) under fux-literal. No errors.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.65 Fig.84",
         "Gotham, species encodings (CC0), Part I"
@@ -250,7 +250,7 @@
     {
       "id": "X-FUX-FIG85A",
       "description": "Fux Fig.85 (upper counterpoint): F mode, counterpoint above. A unison left by skip (bar 3), a warning in the strict profile.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.65 Fig.85",
         "Gotham, species encodings (CC0), Part I"
@@ -281,7 +281,7 @@
     {
       "id": "X-FUX-FIG85A-LIT",
       "description": "Fux Fig.85 (upper counterpoint) under fux-literal. No errors.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.65 Fig.85",
         "Gotham, species encodings (CC0), Part I"
@@ -308,7 +308,7 @@
     {
       "id": "X-FUX-FIG85B",
       "description": "Fux Fig.85 (lower counterpoint): F mode, counterpoint below. Bar 2 resolves the 2-3 suspension on the first eighth of the second quarter (F3 tied, E3 D3 eighths, C3), which counts as an early resolution, as for a quarter there (Q49, Q58): a suggestion in the strict profile. Bar 10 strikes D3 again after the half D3 of bar 9 (checked against the page image), an error in the strict profile only.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.65 Fig.85",
         "Gotham, species encodings (CC0), Part I"
@@ -344,7 +344,7 @@
     {
       "id": "X-FUX-FIG85B-LIT",
       "description": "Fux Fig.85 (lower counterpoint) under fux-literal. No errors: the suspension resolved on an eighth in bar 2 is accepted (Q58).",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.65 Fig.85",
         "Gotham, species encodings (CC0), Part I"
@@ -366,7 +366,7 @@
     {
       "id": "X-FUX-FIG86A",
       "description": "Fux Fig.86 (upper counterpoint): G mode, counterpoint above. The tie from bar 11 into bar 12 (A4, a 7-6 suspension resolved on the second quarter) falls at a system break in Mann and is restored here from the page image.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.66 Fig.86",
         "Gotham, species encodings (CC0), Part I"
@@ -397,7 +397,7 @@
     {
       "id": "X-FUX-FIG86A-LIT",
       "description": "Fux Fig.86 (upper counterpoint) under fux-literal. No errors.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.66 Fig.86",
         "Gotham, species encodings (CC0), Part I"
@@ -419,7 +419,7 @@
     {
       "id": "X-FUX-FIG86B",
       "description": "Fux Fig.86 (lower counterpoint): G mode, counterpoint below. Bar 7 has a dissonant lower neighbour on the fourth quarter (A3 under D4, between two B3s), allowed in the strict profile.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.66 Fig.86",
         "Gotham, species encodings (CC0), Part I"
@@ -460,7 +460,7 @@
     {
       "id": "X-FUX-FIG86B-LIT",
       "description": "Fux Fig.86 (lower counterpoint) under fux-literal. No errors: fux-literal allows a dissonant lower neighbour in fifth species, as Fux writes one here (Q59).",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.66 Fig.86",
         "Gotham, species encodings (CC0), Part I"
@@ -492,7 +492,7 @@
     {
       "id": "X-FUX-FIG87A",
       "description": "Fux Fig.87 (upper counterpoint): A mode, counterpoint above. No finding above suggestion.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.66 Fig.87",
         "Gotham, species encodings (CC0), Part I"
@@ -518,7 +518,7 @@
     {
       "id": "X-FUX-FIG87A-LIT",
       "description": "Fux Fig.87 (upper counterpoint) under fux-literal. No errors.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.66 Fig.87",
         "Gotham, species encodings (CC0), Part I"
@@ -545,7 +545,7 @@
     {
       "id": "X-FUX-FIG87B",
       "description": "Fux Fig.87 (lower counterpoint): A mode, counterpoint below. No finding above suggestion.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.66 Fig.87",
         "Gotham, species encodings (CC0), Part I"
@@ -566,7 +566,7 @@
     {
       "id": "X-FUX-FIG87B-LIT",
       "description": "Fux Fig.87 (lower counterpoint) under fux-literal. No errors.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.66 Fig.87",
         "Gotham, species encodings (CC0), Part I"
@@ -588,7 +588,7 @@
     {
       "id": "X-FUX-FIG88A",
       "description": "Fux Fig.88 (upper counterpoint): C mode, counterpoint above. Bar 5 has two quarters and then an untied half, the very spot Fux marks N.B. and improves in Fig.89 (p.67): an error in the strict profile (Q47), a suggestion in fux-literal.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.66 Fig.88",
         "Gotham, species encodings (CC0), Part I"
@@ -614,7 +614,7 @@
     {
       "id": "X-FUX-FIG88A-LIT",
       "description": "Fux Fig.88 (upper counterpoint) under fux-literal. No errors.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.66 Fig.88",
         "Gotham, species encodings (CC0), Part I"
@@ -641,7 +641,7 @@
     {
       "id": "X-FUX-FIG88B",
       "description": "Fux Fig.88 (lower counterpoint): C mode, counterpoint below. No finding above suggestion.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.66 Fig.88",
         "Gotham, species encodings (CC0), Part I"
@@ -672,7 +672,7 @@
     {
       "id": "X-FUX-FIG88B-LIT",
       "description": "Fux Fig.88 (lower counterpoint) under fux-literal. No errors.",
-      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; internal regression only, not for display)",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
       "sources": [
         "Fux/Mann p.66 Fig.88",
         "Gotham, species encodings (CC0), Part I"
