@@ -1,0 +1,740 @@
+{
+  "version": "0.1.0",
+  "linkVersion": "1.0.0",
+  "profile": "strict-fux-2v",
+  "notes": "Exercises that link the species (docs/linking-species.md). 'reductions': the frame Punctus reads from each of Fux's florid two-voice figures (Mann 1965), one note per bar, with the other notes each bar accepts ('alternatives', by 1-based bar). 'reduce' cases: a student's frame for a figure, with the LINK findings expected ('bar' and 'case'). 'elaborate' cases: a counterpoint (in its species' fixture notation) checked against a frame. 'elaborations': whether Fux's first-species figures can be elaborated into each species without an error (strict profile), as the picker checks before showing one; 'noRest' = only if the line begins on the downbeat.",
+  "reductions": [
+    {
+      "model": "X-FUX-FIG33",
+      "figure": "Fig.33",
+      "species": 2,
+      "position": "above",
+      "frame": "A4 A4 C5 A4 B4 D5 C5 E5 D5 C#5 D5",
+      "alternatives": {
+        "10": "B4"
+      }
+    },
+    {
+      "model": "X-FUX-FIG35",
+      "figure": "Fig.35",
+      "species": 2,
+      "position": "below",
+      "frame": "D3 D4 C4 B3 G3 D4 F4 E4 D4 C#4 D4",
+      "alternatives": {
+        "10": "A3"
+      }
+    },
+    {
+      "model": "X-FUX-FIG36",
+      "figure": "Fig.36",
+      "species": 2,
+      "position": "above",
+      "frame": "B4 C5 A4 C5 A4 C5 B4 E5 D5 E5",
+      "alternatives": {
+        "9": "C5"
+      }
+    },
+    {
+      "model": "X-FUX-FIG37",
+      "figure": "Fig.37",
+      "species": 2,
+      "position": "below",
+      "frame": "E3 A3 F3 E3 F3 F4 E4 C4 D4 E4",
+      "alternatives": {
+        "9": "A3"
+      }
+    },
+    {
+      "model": "X-FUX-FIG38",
+      "figure": "Fig.38",
+      "species": 2,
+      "position": "above",
+      "frame": "F4 E4 C4 A3 F3 C4 A3 G4 F4 A4 E4 F4",
+      "alternatives": {
+        "11": "D4"
+      }
+    },
+    {
+      "model": "X-FUX-FIG39",
+      "figure": "Fig.39",
+      "species": 2,
+      "position": "below",
+      "frame": "F3 E3 F3 D3 Bb2 G3 A3 E3 F3 A2 E3 F3",
+      "alternatives": {
+        "11": "C3"
+      }
+    },
+    {
+      "model": "X-FUX-FIG40",
+      "figure": "Fig.40",
+      "species": 2,
+      "position": "above",
+      "frame": "G4 E4 G4 B4 G4 B4 D5 B4 G4 E4 B4 G4 F#4 G4",
+      "alternatives": {
+        "13": "E4"
+      }
+    },
+    {
+      "model": "X-FUX-FIG41",
+      "figure": "Fig.41",
+      "species": 2,
+      "position": "below",
+      "frame": "G3 E3 G3 E3 C3 C3 B3 G3 C4 A3 F#3 G3 F#3 G3",
+      "alternatives": {
+        "13": "D3"
+      }
+    },
+    {
+      "model": "X-FUX-FIG43",
+      "figure": "Fig.43",
+      "species": 2,
+      "position": "below",
+      "frame": "A2 A3 G3 D3 A3 C4 D3 C3 F3 A3 G#3 A3",
+      "alternatives": {
+        "11": "E3"
+      }
+    },
+    {
+      "model": "X-FUX-FIG44",
+      "figure": "Fig.44",
+      "species": 2,
+      "position": "above",
+      "frame": "G4 C5 A4 B4 G4 C5 E5 C5 A4 C5 B4 C5",
+      "alternatives": {
+        "11": "A4"
+      }
+    },
+    {
+      "model": "X-FUX-FIG45",
+      "figure": "Fig.45",
+      "species": 2,
+      "position": "below",
+      "frame": "C3 C4 A3 B3 C4 A3 E4 C4 D4 C4 B3 C4",
+      "alternatives": {
+        "11": "G3"
+      }
+    },
+    {
+      "model": "X-FUX-FIG55",
+      "figure": "Fig.55",
+      "species": 3,
+      "position": "above",
+      "frame": "D4 A4 E5 D5 Bb4 F5 C5 Bb4 A4 C#5 D5",
+      "alternatives": {
+        "10": "G4"
+      }
+    },
+    {
+      "model": "X-FUX-FIG56",
+      "figure": "Fig.56",
+      "species": 3,
+      "position": "below",
+      "frame": "D3 A3 C4 B3 E3 D4 F3 C4 D4 C#4 D4",
+      "alternatives": {}
+    },
+    {
+      "model": "X-FUX-FIG57",
+      "figure": "Fig.57",
+      "species": 3,
+      "position": "above",
+      "frame": "B4 C5 F4 C5 A4 C5 B4 G4 D5 E5",
+      "alternatives": {
+        "9": "A4"
+      }
+    },
+    {
+      "model": "X-FUX-FIG58",
+      "figure": "Fig.58",
+      "species": 3,
+      "position": "below",
+      "frame": "E3 A3 D3 A3 F3 F3 C4 C4 D4 E4",
+      "alternatives": {
+        "9": "A3"
+      }
+    },
+    {
+      "model": "X-FUX-FIG59",
+      "figure": "Fig.59",
+      "species": 3,
+      "position": "above",
+      "frame": "F4 B3 E4 A3 F4 G4 A4 G4 C4 F4 E4 F4",
+      "alternatives": {
+        "11": "Bb3"
+      }
+    },
+    {
+      "model": "X-FUX-FIG60",
+      "figure": "Fig.60",
+      "species": 3,
+      "position": "below",
+      "frame": "F2 E3 F3 D3 Bb2 G3 A3 E3 F3 D3 E3 F3",
+      "alternatives": {}
+    },
+    {
+      "model": "X-FUX-FIG73",
+      "figure": "Fig.73",
+      "species": 4,
+      "position": "above",
+      "frame": "A4 D5 C5 Bb4 G4 C5 F5 E5 D5 C#5 D5",
+      "alternatives": {
+        "6": "A4"
+      }
+    },
+    {
+      "model": "X-FUX-FIG74",
+      "figure": "Fig.74",
+      "species": 4,
+      "position": "below",
+      "frame": "D3 D4 C4 B3 E4 D4 F4 E4 D4 C#4 D4",
+      "alternatives": {}
+    },
+    {
+      "model": "X-FUX-FIG75",
+      "figure": "Fig.75",
+      "species": 4,
+      "position": "above",
+      "frame": "E5 C5 B4 E4 F4 C5 B4 E5 D5 E5",
+      "alternatives": {
+        "4": "C5"
+      }
+    },
+    {
+      "model": "X-FUX-FIG76",
+      "figure": "Fig.76",
+      "species": 4,
+      "position": "below",
+      "frame": "E3 A3 G3 F3 D3 D4 C4 E4 D4 E4",
+      "alternatives": {}
+    },
+    {
+      "model": "X-FUX-FIG77",
+      "figure": "Fig.77",
+      "species": 4,
+      "position": "above",
+      "frame": "F4 E4 C4 F4 A4 G4 F4 E4 A4 F4 E4 F4",
+      "alternatives": {}
+    },
+    {
+      "model": "X-FUX-FIG78",
+      "figure": "Fig.78",
+      "species": 4,
+      "position": "below",
+      "frame": "F3 E3 D3 Bb2 G2 G3 F3 E3 D3 F3 E3 F3",
+      "alternatives": {}
+    },
+    {
+      "model": "X-FUX-FIG82",
+      "figure": "Fig.82",
+      "species": 5,
+      "position": "above",
+      "frame": "A4 A4 G4 F4 Bb4 A4 F5 E5 D5 C#5 D5",
+      "alternatives": {
+        "2": "D4 F4",
+        "3": "E4",
+        "4": "D5",
+        "6": "C5"
+      }
+    },
+    {
+      "model": "X-FUX-FIG83",
+      "figure": "Fig.83",
+      "species": 5,
+      "position": "below",
+      "frame": "D4 A3 C4 B3 G3 D4 F4 E4 D4 C#4 D4",
+      "alternatives": {
+        "5": "B3"
+      }
+    },
+    {
+      "model": "X-FUX-FIG84A",
+      "figure": "Fig.84",
+      "species": 5,
+      "position": "above",
+      "frame": "E5 C5 A4 E4 A4 F4 B4 G4 D5 E5",
+      "alternatives": {
+        "3": "F4",
+        "4": "C5",
+        "6": "C5",
+        "8": "E5"
+      }
+    },
+    {
+      "model": "X-FUX-FIG84B",
+      "figure": "Fig.84",
+      "species": 5,
+      "position": "below",
+      "frame": "E3 A3 B3 A3 F3 A3 C4 E4 D4 E4",
+      "alternatives": {
+        "2": "C4",
+        "4": "E3"
+      }
+    },
+    {
+      "model": "X-FUX-FIG85A",
+      "figure": "Fig.85",
+      "species": 5,
+      "position": "above",
+      "frame": "F4 E4 C4 D4 Bb3 G3 A3 G4 A4 D4 E4 F4",
+      "alternatives": {
+        "6": "C4",
+        "7": "A4",
+        "9": "F4",
+        "10": "F4"
+      }
+    },
+    {
+      "model": "X-FUX-FIG85B",
+      "figure": "Fig.85",
+      "species": 5,
+      "position": "below",
+      "frame": "F3 E3 A2 Bb2 D3 C3 A2 E3 D3 D3 E3 F3",
+      "alternatives": {
+        "2": "C3",
+        "3": "F2",
+        "7": "F3",
+        "8": "F3",
+        "10": "F3"
+      }
+    },
+    {
+      "model": "X-FUX-FIG86A",
+      "figure": "Fig.86",
+      "species": 5,
+      "position": "above",
+      "frame": "G4 E4 D4 B4 E5 C5 A4 B4 G4 E4 F#4 G4 F#4 G4",
+      "alternatives": {
+        "3": "G4",
+        "4": "D5",
+        "5": "C5",
+        "6": "B4 G4",
+        "7": "D5",
+        "11": "A4"
+      }
+    },
+    {
+      "model": "X-FUX-FIG86B",
+      "figure": "Fig.86",
+      "species": 5,
+      "position": "below",
+      "frame": "G3 E3 G3 E3 A3 C4 B3 B3 C4 C4 B3 G3 F#3 G3",
+      "alternatives": {
+        "2": "A3",
+        "8": "E4",
+        "9": "A3"
+      }
+    },
+    {
+      "model": "X-FUX-FIG87A",
+      "figure": "Fig.87",
+      "species": 5,
+      "position": "above",
+      "frame": "A4 G4 B4 A4 C5 B4 D5 C5 B4 A4 G#4 A4",
+      "alternatives": {}
+    },
+    {
+      "model": "X-FUX-FIG87B",
+      "figure": "Fig.87",
+      "species": 5,
+      "position": "below",
+      "frame": "A3 E3 G3 B3 A3 C4 A3 C4 B3 A3 G#3 A3",
+      "alternatives": {
+        "7": "D4"
+      }
+    },
+    {
+      "model": "X-FUX-FIG88A",
+      "figure": "Fig.88",
+      "species": 5,
+      "position": "above",
+      "frame": "C5 B4 A4 E5 B4 A4 C5 B4 C5",
+      "alternatives": {
+        "3": "C5",
+        "5": "G4",
+        "6": "D5"
+      }
+    },
+    {
+      "model": "X-FUX-FIG88B",
+      "figure": "Fig.88",
+      "species": 5,
+      "position": "below",
+      "frame": "C4 B3 A3 C4 E4 D4 C4 B3 C4",
+      "alternatives": {
+        "3": "D4"
+      }
+    }
+  ],
+  "reduce": [
+    {
+      "id": "LR-01",
+      "description": "Fig.33 reduced correctly: nothing",
+      "model": "X-FUX-FIG33",
+      "frame": "A4 A4 C5 A4 B4 D5 C5 E5 D5 C#5 D5",
+      "expect": []
+    },
+    {
+      "id": "LR-02",
+      "description": "Fig.33, the cadence read from the fifth on the downbeat (also accepted): nothing",
+      "model": "X-FUX-FIG33",
+      "frame": "A4 A4 C5 A4 B4 D5 C5 E5 D5 B4 D5",
+      "expect": []
+    },
+    {
+      "id": "LR-03",
+      "description": "Fig.33 bar 1: the consonant weak half (D5), not the downbeat",
+      "model": "X-FUX-FIG33",
+      "frame": "D5 A4 C5 A4 B4 D5 C5 E5 D5 C#5 D5",
+      "expect": [
+        {
+          "bar": 1,
+          "case": "weak"
+        }
+      ]
+    },
+    {
+      "id": "LR-04",
+      "description": "Fig.33 bar 2: the passing B4, a tritone against F4",
+      "model": "X-FUX-FIG33",
+      "frame": "A4 B4 C5 A4 B4 D5 C5 E5 D5 C#5 D5",
+      "expect": [
+        {
+          "bar": 2,
+          "case": "dissonant"
+        }
+      ]
+    },
+    {
+      "id": "LR-05",
+      "description": "Fig.33 bar 2: A3, the right note in the wrong octave",
+      "model": "X-FUX-FIG33",
+      "frame": "A4 A3 C5 A4 B4 D5 C5 E5 D5 C#5 D5",
+      "expect": [
+        {
+          "bar": 2,
+          "case": "octave"
+        }
+      ]
+    },
+    {
+      "id": "LR-06",
+      "description": "Fig.33 bar 2: G4, not in the bar",
+      "model": "X-FUX-FIG33",
+      "frame": "A4 G4 C5 A4 B4 D5 C5 E5 D5 C#5 D5",
+      "expect": [
+        {
+          "bar": 2,
+          "case": "absent"
+        }
+      ]
+    },
+    {
+      "id": "LR-07",
+      "description": "Fig.73 bar 2: the A4 held over from bar 1 (a consonant syncopation) belongs to bar 1",
+      "model": "X-FUX-FIG73",
+      "frame": "A4 A4 C5 Bb4 G4 C5 F5 E5 D5 C#5 D5",
+      "expect": [
+        {
+          "bar": 2,
+          "case": "held-over"
+        }
+      ]
+    },
+    {
+      "id": "LR-08",
+      "description": "Fig.73 bar 6: the struck downbeat A4 where the syncopation is broken (also accepted): nothing",
+      "model": "X-FUX-FIG73",
+      "frame": "A4 D5 C5 Bb4 G4 A4 F5 E5 D5 C#5 D5",
+      "expect": []
+    },
+    {
+      "id": "LR-09",
+      "description": "Fig.73 bar 8: the suspended F5, held over from bar 7 and a seventh above G4",
+      "model": "X-FUX-FIG73",
+      "frame": "A4 D5 C5 Bb4 G4 C5 F5 F5 D5 C#5 D5",
+      "expect": [
+        {
+          "bar": 8,
+          "case": "dissonant"
+        }
+      ]
+    }
+  ],
+  "elaborate": [
+    {
+      "id": "LE-01",
+      "description": "Fig.73 checked against its own frame: nothing",
+      "species": 4,
+      "final": "D",
+      "cfPosition": "lower",
+      "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+      "cpt": "r A4 | ~ D5 | ~ C5 | ~ Bb4 | ~ G4 | A4 C5 | ~ F5 | ~ E5 | ~ D5 | ~ C#5 | D5",
+      "frame": "A4 D5 C5 Bb4 G4 C5 F5 E5 D5 C#5 D5",
+      "expect": []
+    },
+    {
+      "id": "LE-02",
+      "description": "Frame bar 2 is A4, which Fig.73 only holds over into bar 2",
+      "species": 4,
+      "final": "D",
+      "cfPosition": "lower",
+      "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+      "cpt": "r A4 | ~ D5 | ~ C5 | ~ Bb4 | ~ G4 | A4 C5 | ~ F5 | ~ E5 | ~ D5 | ~ C#5 | D5",
+      "frame": "A4 A4 C5 Bb4 G4 C5 F5 E5 D5 C#5 D5",
+      "expect": [
+        {
+          "bar": 2,
+          "case": "displaced"
+        }
+      ]
+    },
+    {
+      "id": "LE-03",
+      "description": "Frame bar 3 is G4, which bar 3 does not sound",
+      "species": 4,
+      "final": "D",
+      "cfPosition": "lower",
+      "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+      "cpt": "r A4 | ~ D5 | ~ C5 | ~ Bb4 | ~ G4 | A4 C5 | ~ F5 | ~ E5 | ~ D5 | ~ C#5 | D5",
+      "frame": "A4 D5 G4 Bb4 G4 C5 F5 E5 D5 C#5 D5",
+      "expect": [
+        {
+          "bar": 3,
+          "case": "missing"
+        }
+      ]
+    },
+    {
+      "id": "LE-04",
+      "description": "Second species over Fux's Fig.5 frame: frame on every downbeat and the cadential sixth last in bar 10: nothing",
+      "species": 2,
+      "final": "D",
+      "cfPosition": "lower",
+      "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+      "cpt": "A4 C5 | A4 F4 | G4 B4 | A4 F4 | B4 G4 | C5 A4 | C5 E5 | B4 G4 | D5 B4 | E5 C#5 | D5",
+      "frame": "A4 A4 G4 A4 B4 C5 C5 B4 D5 C#5 D5",
+      "expect": []
+    },
+    {
+      "id": "LE-05",
+      "description": "The same, with bar 4's frame note A4 moved to the weak half",
+      "species": 2,
+      "final": "D",
+      "cfPosition": "lower",
+      "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+      "cpt": "A4 C5 | A4 F4 | G4 B4 | F4 A4 | B4 G4 | C5 A4 | C5 E5 | B4 G4 | D5 B4 | E5 C#5 | D5",
+      "frame": "A4 A4 G4 A4 B4 C5 C5 B4 D5 C#5 D5",
+      "expect": [
+        {
+          "bar": 4,
+          "case": "displaced"
+        }
+      ]
+    }
+  ],
+  "elaborations": [
+    {
+      "model": "X-FUX-FIG5",
+      "species": 2,
+      "offered": true,
+      "noRest": true
+    },
+    {
+      "model": "X-FUX-FIG5",
+      "species": 3,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG5",
+      "species": 4,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG5",
+      "species": 5,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG6",
+      "species": 2,
+      "offered": true,
+      "noRest": true
+    },
+    {
+      "model": "X-FUX-FIG6",
+      "species": 3,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG6",
+      "species": 4,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG6",
+      "species": 5,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG11",
+      "species": 2,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG11",
+      "species": 3,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG11",
+      "species": 4,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG11",
+      "species": 5,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG12",
+      "species": 2,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG12",
+      "species": 3,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG12",
+      "species": 4,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG12",
+      "species": 5,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG13",
+      "species": 2,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG13",
+      "species": 3,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG13",
+      "species": 4,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG13",
+      "species": 5,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG14",
+      "species": 2,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG14",
+      "species": 3,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG14",
+      "species": 4,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG14",
+      "species": 5,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG15",
+      "species": 2,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG15",
+      "species": 3,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG15",
+      "species": 4,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG15",
+      "species": 5,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG21",
+      "species": 2,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG21",
+      "species": 3,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG21",
+      "species": 4,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG21",
+      "species": 5,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG22",
+      "species": 2,
+      "offered": false,
+      "why": "Bars 7-8 (A4 over F4, then B4 over E4): every second half either makes fifths with the next downbeat or reaches the fifth by similar motion"
+    },
+    {
+      "model": "X-FUX-FIG22",
+      "species": 3,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG22",
+      "species": 4,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG22",
+      "species": 5,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG23",
+      "species": 2,
+      "offered": true,
+      "noRest": true
+    },
+    {
+      "model": "X-FUX-FIG23",
+      "species": 3,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG23",
+      "species": 4,
+      "offered": true
+    },
+    {
+      "model": "X-FUX-FIG23",
+      "species": 5,
+      "offered": true
+    }
+  ]
+}

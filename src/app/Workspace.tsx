@@ -36,6 +36,10 @@ import {
   type WorkRecord,
 } from "../persistence/records";
 import { ProgressPanel } from "./ProgressPanel";
+import { LinkReference, ReductionAnswer } from "./LinkPanel";
+import { frameBars, frameScore, linkOf, passageScore } from "../counterpoint/link";
+import { shownPitch } from "../feedback/explanations";
+import type { Position } from "../library/exercises";
 import { SettingsPanel } from "./SettingsPanel";
 
 const FIRST = LIBRARY[0] as Starter;
@@ -87,6 +91,14 @@ export function commandForKey(
 }
 
 const now = () => new Date().toISOString();
+
+/** Room per bar: two half notes need room for an accidental each, four quarters more. */
+function barWidthFor(species: unknown, space: number): number {
+  if (species === 2 || species === 4) return space * 12;
+  if (species === 3) return space * 20;
+  if (species === 5) return space * 28;
+  return space * 8; // layoutScore's default
+}
 
 /** The score checked with this profile (Settings, or the class's). */
 function withProfile(score: Score, id: string): Score {
@@ -142,6 +154,16 @@ export function Workspace({ boot }: { boot: Boot }) {
     setSound(boot.settings.sound);
     return boot.settings;
   });
+  /** The student's own finished first-species line on a cantus, as a frame to elaborate. */
+  const ownFrame = async (cantusId: string, position: Position): Promise<Pitch[] | null> => {
+    await saver.flush();
+    const w = await store.getWork(`${cantusId}-${position}`);
+    if (!w?.completedAt) return null;
+    const r = deserialise(w.score);
+    if (!r.ok || r.score.context?.species !== 1) return null;
+    const line = counterpointLine(r.score);
+    return line.every((p): p is Pitch => p !== null) ? line : null;
+  };
   const updateSettings = (patch: Partial<Settings>) => {
     const next = { ...settings, ...patch };
     setSettings(next);
@@ -189,6 +211,8 @@ export function Workspace({ boot }: { boot: Boot }) {
   const [viewing, setViewing] = useState<number | null>(null);
   // Fux's own counterpoint for this exercise, when he wrote one (library/models.ts)
   const exerciseKind = work.current.kind;
+  // (an elaborate exercise keeps its cantus and side in its source: "fux-d|above|fux")
+  const [elabCantus, elabSide] = work.current.source.split("|");
   const model =
     exerciseKind === "above" || exerciseKind === "below"
       ? (modelsFor(
@@ -196,11 +220,39 @@ export function Workspace({ boot }: { boot: Boot }) {
           Number(state.score.context?.species ?? 1),
           exerciseKind,
         )[0] ?? null)
-      : null;
+      : exerciseKind === "elaborate" && elabCantus && (elabSide === "above" || elabSide === "below")
+        ? (modelsFor(elabCantus, Number(state.score.context?.species ?? 2), elabSide)[0] ?? null)
+        : null;
   const [viewingModel, setViewingModel] = useState(false);
+  // an exercise that links the species: the frame or passage it works from (link.ts)
+  const link = useMemo(() => linkOf(state.score), [state.score]);
+  const reference = useMemo(
+    () =>
+      link?.id === "link.frame"
+        ? frameScore(state.score, link)
+        : link?.id === "link.passage"
+          ? passageScore(state.score, link)
+          : null,
+    // the reference depends only on the exercise, not on what the student has written
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [state.score.id, link?.id, link?.params.origin],
+  );
+  const [viewingRef, setViewingRef] = useState<"reference" | "reduction" | null>(null);
+  const reductionScore = useMemo(() => {
+    if (viewingRef !== "reduction" || !reference || link?.id !== "link.passage") return null;
+    const frame = frameBars(reference).map((b) => b.canonical);
+    return { ...withLine(state.score, frame), title: "The frame Punctus reads" };
+  }, [viewingRef, reference, link, state.score]);
   const shownModel = useMemo(
-    () => (viewingModel && model ? modelScore(model) : null),
-    [viewingModel, model],
+    () =>
+      viewingRef === "reference"
+        ? reference
+        : viewingRef === "reduction"
+          ? reductionScore
+          : viewingModel && model
+            ? modelScore(model)
+            : null,
+    [viewingModel, model, viewingRef, reference, reductionScore],
   );
   const fixes = useFixes(state.score, fixTarget);
   const solutions = useSolutions(state.score, solutionsFor === state.score);
@@ -228,6 +280,7 @@ export function Workspace({ boot }: { boot: Boot }) {
     setSolutionsFor(null);
     setViewing(null);
     setViewingModel(false);
+    setViewingRef(null);
     setAnswer(w.answer);
     setSpotted(w.spotted);
     setGuess(null);
@@ -419,22 +472,24 @@ export function Workspace({ boot }: { boot: Boot }) {
   };
 
   // the layout follows the committed score so the staves do not jump while dragging
+  // a reduce exercise is laid out at the passage's width, so its bars line up with the passage
+  const layoutSpecies =
+    link?.id === "link.passage" ? link.params.species : state.score.context?.species;
   const layout = useMemo(() => {
     const space = 10;
     return layoutScore(state.score, {
       space,
-      // two half notes need room for an accidental each
-      // four quarters need more
-      ...(state.score.context?.species === 2 || state.score.context?.species === 4
-        ? { barWidth: space * 12 }
-        : state.score.context?.species === 3
-          ? { barWidth: space * 20 }
-          : state.score.context?.species === 5
-            ? { barWidth: space * 28 }
-            : {}),
+      barWidth: barWidthFor(layoutSpecies, space),
       footer: rowCount ? space * (MARKER_ROW * rowCount + 0.6) : 0,
     });
-  }, [state.score, rowCount]);
+  }, [state.score, rowCount, layoutSpecies]);
+  const referenceLayout = useMemo(
+    () =>
+      reference
+        ? layoutScore(reference, { space: 10, barWidth: barWidthFor(layoutSpecies, 10) })
+        : null,
+    [reference, layoutSpecies],
+  );
 
   const focusFinding = (f: Finding) => {
     if (f.id === focus) {
@@ -499,15 +554,19 @@ export function Workspace({ boot }: { boot: Boot }) {
       <header className="workspace-head">
         <h1>Punctus</h1>
         <p className="lede">
-          {fifth
-            ? "Fifth species: florid counterpoint, the earlier species combined."
-            : fourth
-              ? "Fourth species: syncopation and suspensions."
-              : third
-                ? "Third species: four notes against one."
-                : second
-                  ? "Second species: two notes against one."
-                  : "First species: note against note."}
+          {link?.id === "link.frame"
+            ? "Linking the species: elaborate a first-species frame."
+            : link?.id === "link.passage"
+              ? "Linking the species: reduce a florid passage to its frame."
+              : fifth
+                ? "Fifth species: florid counterpoint, the earlier species combined."
+                : fourth
+                  ? "Fourth species: syncopation and suspensions."
+                  : third
+                    ? "Third species: four notes against one."
+                    : second
+                      ? "Second species: two notes against one."
+                      : "First species: note against note."}
         </p>
       </header>
 
@@ -546,6 +605,8 @@ export function Workspace({ boot }: { boot: Boot }) {
                     : 1,
         }}
         classExercises={cls?.exercises ?? []}
+        ownFrame={ownFrame}
+        profile={state.score.profile}
       />
 
       {instructions && <p className="instructions">{instructions}</p>}
@@ -691,6 +752,21 @@ export function Workspace({ boot }: { boot: Boot }) {
         {button("↷", { type: "redo" }, "Redo")}
       </div>
 
+      {reference && referenceLayout && link && (
+        <LinkReference
+          kind={link.id === "link.frame" ? "frame" : "passage"}
+          score={reference}
+          layout={referenceLayout}
+          label={link.params.origin}
+          playing={viewingRef === "reference"}
+          onPlay={(on) => {
+            setViewing(null);
+            setViewingModel(false);
+            setViewingRef(on ? "reference" : null);
+          }}
+        />
+      )}
+
       <div
         className="score-scroller"
         tabIndex={0}
@@ -719,7 +795,16 @@ export function Workspace({ boot }: { boot: Boot }) {
           readOnly={readOnly}
         />
       </div>
-      {shownModel && model && (
+      {shownModel && viewingRef !== null && (
+        <p className="legend" data-testid="showing-reference">
+          Showing {viewingRef === "reduction" ? "the frame Punctus reads" : reference?.title},
+          read-only.{" "}
+          <button type="button" onClick={() => setViewingRef(null)}>
+            Back to your version
+          </button>
+        </p>
+      )}
+      {shownModel && viewingRef === null && model && (
         <p className="legend" data-testid="showing-model">
           Showing Fux&rsquo;s {model.figure}, read-only.{" "}
           <button type="button" onClick={() => setViewingModel(false)}>
@@ -813,7 +898,22 @@ export function Workspace({ boot }: { boot: Boot }) {
         }
       />
 
-      {!isCantus && !hidden && (
+      {link?.id === "link.passage" && reference && (
+        <ReductionAnswer
+          bars={frameBars(reference).map((b) => ({
+            note: shownPitch(b.canonical),
+            why: b.why,
+          }))}
+          viewing={viewingRef === "reduction"}
+          onView={(on) => {
+            setViewing(null);
+            setViewingModel(false);
+            setViewingRef(on ? "reduction" : null);
+          }}
+        />
+      )}
+
+      {!isCantus && !hidden && link?.id !== "link.passage" && (
         <Solutions
           complete={complete}
           bars={lineBars(state.score)}
@@ -825,6 +925,7 @@ export function Workspace({ boot }: { boot: Boot }) {
           }}
           onView={(i) => {
             setViewingModel(false);
+            setViewingRef(null);
             setViewing(i);
           }}
         />
@@ -836,6 +937,7 @@ export function Workspace({ boot }: { boot: Boot }) {
           viewing={viewingModel}
           onView={(on) => {
             setViewing(null);
+            setViewingRef(null);
             setViewingModel(on);
           }}
         />

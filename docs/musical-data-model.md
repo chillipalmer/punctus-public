@@ -124,7 +124,7 @@ interface ProfileRef { id: string; version: string; overrides?: ProfileOverrides
 interface ExerciseContext {
   exerciseId: string;
   type: 'compose-counterpoint' | 'compose-cantus' | 'error-detection' | 'error-correction'
-      | 'elaboration' | 'missing-voice' | 'listening' | /* Brief §6, added per phase */ string;
+      | 'elaborate' | 'reduce' | 'missing-voice' | 'listening' | /* Brief §6, added per phase */ string;
   species: 1 | 2 | 3 | 4 | 5 | 'mixed' | 'free';
   ratio?: [number, number];          // 1:1, 2:1, 3:1 …
   cantusVoiceId?: VoiceId;
@@ -141,7 +141,7 @@ interface Provenance {
 }
 ```
 
-`LessonConstraint` is how a lesson tightens a style rule without changing the profile. For example, "keep the voices uncrossed" switches on a lesson-only error for crossing. This is the Q6 decision in data form: crossing stays legal in the style, and the lesson forbids it as an exercise instruction. Findings from lesson constraints carry `origin: 'lesson'` so the feedback can say "this exercise asks you not to cross" rather than "crossing is wrong".
+`LessonConstraint` is how a lesson tightens a style rule without changing the profile. For example, "keep the voices uncrossed" switches on a lesson-only error for crossing. This is the Q6 decision in data form: crossing stays legal in the style, and the lesson forbids it as an exercise instruction. The exercises that link the species use the same mechanism: `link.frame` (the first-species frame an elaborate exercise keeps) and `link.passage` (the florid figure a reduce exercise works from) are lesson constraints, and their findings (LINK.\*) are lesson findings (`linking-species.md`). Findings from lesson constraints carry `origin: 'lesson'` so the feedback can say "this exercise asks you not to cross" rather than "crossing is wrong".
 
 ---
 

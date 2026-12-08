@@ -2,6 +2,7 @@
 import { analyse } from "../counterpoint/analysis";
 import { corrections, deadEnd } from "../counterpoint/corrections";
 import { otherSolutions } from "../counterpoint/solutions";
+import { verifyElaboration } from "../counterpoint/linkSolve";
 import { errorDrill } from "../library/drills";
 import { generateExercise } from "../library/generator";
 import type { Job, JobResult } from "./protocol";
@@ -24,5 +25,9 @@ export function runJob(job: Job): JobResult {
       return { kind: "drill", drill: errorDrill(job.cantus, job.position, job.seed) };
     case "solutions":
       return { kind: "solutions", solutions: otherSolutions(job.score, { count: job.count }) };
+    case "elaborate": {
+      const r = verifyElaboration(job.score);
+      return { kind: "elaborate", outcome: r.outcome, noRest: r.noRest ?? false };
+    }
   }
 }
