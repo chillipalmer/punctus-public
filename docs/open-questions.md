@@ -96,6 +96,16 @@ Status: Phase 0 draft 3 (2026-12-03); second-species questions Q20–Q28 and thi
 | ~~Q64~~ ✓ | **Adopted by the maintainer (2026-12-08): keep the default.** A frame that cannot be elaborated in a species without an error. | Fux's Fig.22 into second species (bars 7–8) under the strict profile. | Not offered; the student is told why and can choose another species, side or frame [P]. | Keep. An alternative is to offer it with that bar's frame note free. |
 | ~~Q65~~ ✓ | **Adopted by the maintainer (2026-12-08): keep the default.** What should a reduce exercise say about the frame itself? | Cherubini's test (p.18) judges the frame for fifths and octaves; the first-species melodic rules do not apply to a line that is not sung. | Only the first-species rules on perfect consonances (CP1.PERFECT.\*, CP1.VERT.UNISON_INTERIOR), shown as notes [P]. | Keep. |
 
+### Musical-quality analysis, added 2026-12-08 (`quality-analysis.md`)
+
+| ID | Question | Evidence | Current default | Recommendation |
+|---|---|---|---|---|
+| ~~Q66~~ ✓ | **Decided by the project owner (2026-12-08).** When does the student see the "Musical shape" panel? | Quality can only be judged on a whole line; the brief keeps it apart from correctness (Brief §3). | Once the line is finished and free of errors; on Fux's solutions always. | Done in the design; build with the panel. |
+| Q67 | Where do the quality settings live? | Rules are versioned per profile (`ruleVersion`); taste should not move a rule version. | One constant, `QUALITY_PARAMS`, `QUALITY_VERSION` 0.1.0. | In each profile, versioned separately from the rules. |
+| Q68 | Should non-Fux profiles add the measures Fux's figures fail (vertical variety and repeated groups in later species, unrelieved contrary motion)? | S&S pp.17–18, p.84; Jeppesen p.114; Gauldin 16c p.27 ask for them; Fux's figures do not follow them (`quality-analysis.md` §5). | Off everywhere. | On in `renaissance-vocal` (Jeppesen) and a later S&S-style profile; off in `strict-fux-2v` and `fux-literal`. |
+| Q69 | Should "other solutions" be ranked by these measures instead of the interim list (rulebook §4.1)? | The two overlap (imperfect share, contrary motion, climax). | Interim list. | Yes, once the panel is agreed, so that what Punctus recommends and what it explains agree. |
+| Q70 | Later-species measures (subsidiary high points, passing/neighbour balance, consonant syncopations, fifth-species rhythm and contour). | S&S p.43, p.66, p.83, pp.106–107; Belkin p.4; Fux/Mann p.64; Jeppesen pp.136–137. | Not measured. | Design them one species at a time after the panel ships, each calibrated on Fux as in §5. |
+
 ## Source gaps to close
 
 * ~~Fux pp. 22–23~~: covered from the Latin original (1725 p.42).

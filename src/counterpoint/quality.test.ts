@@ -1,0 +1,60 @@
+// Musical-quality analysis (docs/quality-analysis.md): separate from the rules, calibrated on Fux.
+import { describe, expect, it } from "vitest";
+import { MODELS, modelScore } from "../library/models";
+import { analyse } from "./analysis";
+import { ASPECTS, assessQuality, QUALITY_VERSION } from "./quality";
+import { parsePitch } from "../music/pitch";
+import { counterpointLine, withLine } from "./solver";
+
+const reports = MODELS.map((m) => ({ m, r: assessQuality(modelScore(m)) }));
+
+describe("musical-quality analysis", () => {
+  it("reads every one of Fux's figures", () => {
+    for (const { m, r } of reports) {
+      expect(r, m.id).not.toBeNull();
+      expect(r?.version).toBe(QUALITY_VERSION);
+    }
+  });
+
+  it("finds Fux's own figures mostly reading well (§5)", () => {
+    const levels = reports.flatMap(({ r }) => ASPECTS.map((a) => r?.aspects[a]));
+    const clear = levels.filter((l) => l === "clear" || l === "none").length;
+    expect(clear / levels.length).toBeGreaterThanOrEqual(0.85);
+    // at most one "worth a look" among all 45 figures, and never two in one figure
+    const looks = reports.map(({ r }) => ASPECTS.filter((a) => r?.aspects[a] === "look").length);
+    expect(looks.reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(1);
+    expect(Math.max(...looks)).toBeLessThanOrEqual(1);
+  });
+
+  it("never touches the rule findings", () => {
+    const s = modelScore(MODELS[0] as (typeof MODELS)[number]);
+    const before = JSON.stringify(analyse(s));
+    assessQuality(s);
+    expect(JSON.stringify(analyse(s))).toBe(before);
+  });
+
+  it("waits for a finished line", () => {
+    const s = modelScore(MODELS[0] as (typeof MODELS)[number]);
+    const line = counterpointLine(s);
+    expect(
+      assessQuality(
+        withLine(
+          s,
+          line.map((p, i) => (i === 3 ? null : p)),
+        ),
+      ),
+    ).toBeNull();
+  });
+
+  it("points out a climax at the very end and an early cadence", () => {
+    // Fux's D cantus (Fig.5) with a constructed line, not Fux's: it cadences on D in bar 4 (both
+    // voices by step, contrary, into the octave) and climbs to its high point in bar 10
+    const s = modelScore(MODELS[0] as (typeof MODELS)[number]);
+    const line = "A4 A4 C5 D5 B4 C5 C5 B4 A4 E5 D5".split(" ").map(parsePitch);
+    const r = assessQuality(withLine(s, line));
+    const level = (id: string) => r?.observations.find((o) => o.id === id);
+    expect(level("Q.CLIMAX.PLACE")).toMatchObject({ level: "look", bars: [10] });
+    expect(level("Q.CADENCE.EARLY")).toMatchObject({ level: "mixed", bars: [4] });
+    expect(r?.aspects.climax).toBe("look");
+  });
+});
