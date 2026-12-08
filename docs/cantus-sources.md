@@ -47,6 +47,10 @@ Transcribed from the 1725 Latin scan, first species, cantus as written (octave a
 
 With these changes all five of Fux's cantus pass with no errors; F and G keep only warnings and suggestions. The generator can stay stricter than the checker (it already rejects warnings), so generated lines stay conservative while historical lines are accepted.
 
+## 3B. Fux's model counterpoints (species 3–5): transcribed 2026-12-08
+
+Fux's own two-voice solutions for third, fourth and fifth species (Figs.55–60, 73–78, 82–88) are fixtures now (`X-FUX-FIG*` in `fixtures/third-species.json`, `fourth-species.json` and `fifth-species.json`), internal regression only, never displayed. They come from Mark Gotham's encoding of the Gradus figures (fourscoreandmore.org/species, Part I; github.com/MarkGotham/species), which is released as CC0, and were checked against the page images of Mann 1965 (pp.53–66): Figs.55–58 read independently note by note and identical, Figs.55, 56 and 73 also against Mann's printed intervals, and every spot where Fux's music raised an error re-read from the scan. One tie lost at a system break (Fig.86) was restored. The fifth-species chapter has the C cantus missing from first species (Fig.88, Mann p.66): C4 D4 F4 E4 G4 F4 E4 D4 C4, the same subject as Cherubini's Ex.113 below. The encoding also covers Fux's first- and second-species figures and the three- and four-voice parts, for later use.
+
 ## 3A. Cherubini (English translation): transcribed and checked
 
 Cherubini teaches "modern strict counterpoint … according to the present tonal system", not the modes (p.7) [S], so his subjects belong to the tonal profiles. He calls the cantus the "given subject, or plain-song" (p.12) [S] and says it must end by step from the second degree to the tonic (p.12) [S], which matches our CF.END.STEP_DOWN. Transcribed from the examples (bass octave as printed); each was read in both of its settings where it appears twice, and every printed interval figure was checked against the transcription.

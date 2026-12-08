@@ -126,7 +126,7 @@ export function ExercisePicker({
     try {
       const r = await run({
         kind: "generate",
-        config: { final, length, position: kind, band, seed },
+        config: { final, length, position: kind, band, seed, species },
       });
       if (r.generated) {
         const g = r.generated;
@@ -134,7 +134,10 @@ export function ExercisePicker({
           score: g.score,
           kind,
           source: GENERATE,
-          note: `Generated cantus in ${final}, ${length} notes, ${BAND_LABEL[g.difficulty.band].toLowerCase()} (seed ${seed}). Checked solvable before it was shown.`,
+          note:
+            species === 1
+              ? `Generated cantus in ${final}, ${length} notes, ${BAND_LABEL[g.difficulty.band].toLowerCase()} (seed ${seed}). Checked solvable before it was shown.`
+              : `Generated cantus in ${final}, ${length} notes, ${BAND_LABEL[g.difficulty.band].toLowerCase()} (seed ${seed}; level judged on first species). Checked solvable in this species before it was shown.`,
         });
       } else {
         setMessage(
@@ -186,9 +189,7 @@ export function ExercisePicker({
               </option>
             ))}
           </optgroup>
-          {kind !== "spot" && !(counterpoint && species !== 1) && (
-            <option value={GENERATE}>Generate a new cantus…</option>
-          )}
+          {kind !== "spot" && <option value={GENERATE}>Generate a new cantus…</option>}
         </select>
       </label>
       {counterpoint && (
@@ -200,10 +201,8 @@ export function ExercisePicker({
             onChange={(e) => {
               const sp = Number(e.target.value) as Species;
               setSpecies(sp);
-              // generated cantus are first species only for now
-              const src = sp !== 1 && source === GENERATE ? (LIBRARY[0]?.id ?? "") : source;
-              setSource(src);
-              void load(kind, src, sp);
+              // a generated cantus waits for the Generate button in every species
+              void load(kind, source, sp);
             }}
           >
             <option value={1}>First (note against note)</option>

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { analyse } from "../counterpoint/analysis";
 import { corrections } from "../counterpoint/corrections";
 import { counterpointLine, solve } from "../counterpoint/solver";
+import { otherSolutions } from "../counterpoint/solutions";
 import { pitchName, type Step } from "../music/pitch";
 import { COUNT_LIMIT, COUNT_NODES, LIBRARY } from "./cantus";
 import { cantusExercise, DRILL_RULES, errorDrill } from "./drills";
@@ -14,6 +15,7 @@ import {
   FINALS,
   generateCantus,
   generateExercise,
+  type GeneratedSpecies,
   type GeneratorConfig,
 } from "./generator";
 import { parsePitch } from "../music/pitch";
@@ -126,6 +128,62 @@ describe("the generator", () => {
       }
     },
   );
+
+  it(
+    "generates species 2-5 exercises on a generated cantus, each with an answer the app can show",
+    { timeout: 300_000 },
+    () => {
+      const configs: (GeneratorConfig & { species: GeneratedSpecies })[] = [
+        { final: "D", length: 10, position: "above", band: "introductory", seed: 5, species: 2 },
+        { final: "F", length: 9, position: "below", band: "standard", seed: 6, species: 2 },
+        { final: "G", length: 11, position: "above", band: "standard", seed: 7, species: 3 },
+        { final: "E", length: 9, position: "below", band: "introductory", seed: 8, species: 3 },
+        { final: "A", length: 10, position: "above", band: "standard", seed: 9, species: 4 },
+        { final: "D", length: 10, position: "below", band: "standard", seed: 10, species: 4 },
+        { final: "C", length: 9, position: "above", band: "standard", seed: 11, species: 5 },
+        { final: "G", length: 10, position: "below", band: "introductory", seed: 12, species: 5 },
+      ];
+      for (const config of configs) {
+        const label = JSON.stringify(config);
+        const g = generateExercise(config);
+        expect(g, label).not.toBeNull();
+        if (!g) continue;
+        const ctx = g.score.context;
+        expect(ctx?.species ?? 1, label).toBe(config.species);
+        expect(g.difficulty.band, label).toBe(config.band);
+        expect(g.score.title, label).toContain("generated cantus");
+        expect(ctx?.provenance, label).toMatchObject({
+          origin: "generated",
+          generator: { version: "1.1.0", seed: String(config.seed) },
+        });
+        // the cantus is the generated one, unchanged
+        const cantus = g.score.voices.find((v) => v.role === "cantus");
+        expect(cantus?.events.map((e) => (e.kind === "note" ? pitchName(e.pitch) : "?"))).toEqual(
+          g.cantus.map(pitchName),
+        );
+        // "Show other solutions" finds an answer with no error (the guarantee quickAnswer gives)
+        const sols = otherSolutions(g.score, { count: 1 });
+        expect(sols.length, label).toBeGreaterThan(0);
+        // same seed and versions, same exercise
+        expect(generateExercise(config)?.cantus.map(pitchName)).toEqual(g.cantus.map(pitchName));
+      }
+    },
+  );
+
+  it("species 1 gives the same exercise for a seed as generator 1.0.0", { timeout: 60_000 }, () => {
+    const config: GeneratorConfig = {
+      final: "D",
+      length: 10,
+      position: "above",
+      band: "introductory",
+      seed: 1,
+      species: 1,
+    };
+    // the cantus generator 1.0.0 gave for this config (2026-12-08)
+    expect(generateExercise(config)?.cantus.map(pitchName).join(" ")).toBe(
+      "D4 E4 F4 E4 D4 G4 C4 F4 E4 D4",
+    );
+  });
 
   it("bands by clean answers found in a fixed search", () => {
     expect(bandOf(200)).toBe("introductory");
