@@ -1,6 +1,6 @@
 // AC8: complete, generate, check and get hints with no network (and no AI) after the first visit.
 import { expect, test } from "@playwright/test";
-import { enter, ready } from "./support";
+import { enter, ready, chooseCounterpoint } from "./support";
 
 test("AC8: everything works offline once the app has been opened", async ({
   page: first,
@@ -44,7 +44,7 @@ test("AC8: everything works offline once the app has been opened", async ({
   );
 
   // the solver worker: generate a new exercise
-  await page.getByLabel("Counterpoint above").check();
+  await chooseCounterpoint(page, "above");
   await page.selectOption("select", "generate");
   await page.getByTestId("generator").getByLabel("Level").selectOption("introductory");
   await page.getByTestId("generate").click();

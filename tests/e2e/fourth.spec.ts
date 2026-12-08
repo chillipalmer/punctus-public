@@ -1,7 +1,7 @@
 // Fourth species in the editor: ties over the bar line, suspensions, live feedback from the
 // fourth-species rules.
 import { expect, test } from "@playwright/test";
-import { enter, ready } from "./support";
+import { enter, ready, chooseSpecies } from "./support";
 
 // O4-01 (fixtures/fourth-species.json): clean above CF1 in the strict profile. Only the second
 // halves are typed ("_" skips each downbeat): the editor ties each one over as it is entered.
@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
   await ready(page);
   await page.selectOption("select", "cf1");
-  await page.getByTestId("species").selectOption("4");
+  await chooseSpecies(page, 4);
   await ready(page);
 });
 

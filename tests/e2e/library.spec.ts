@@ -1,6 +1,6 @@
 // M7: the library, the generator and the other exercise types (mvp-plan M7; AC5).
 import { expect, test } from "@playwright/test";
-import { ready } from "./support";
+import { ready, chooseSpecies, chooseCounterpoint } from "./support";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -23,7 +23,7 @@ test("the library lists historical cantus firmi first, then Punctus's own", asyn
 
 test("AC5: a generated cantus is checked solvable before it is shown", async ({ page }) => {
   test.setTimeout(120_000);
-  await page.getByLabel("Counterpoint below").check();
+  await chooseCounterpoint(page, "below");
   await page.selectOption("select", "generate");
   const gen = page.getByTestId("generator");
   await gen.getByLabel("Mode").selectOption("G");
@@ -40,7 +40,7 @@ test("AC5: a generated cantus is checked solvable before it is shown", async ({ 
 
 test("a generated cantus works in the later species too", async ({ page }) => {
   test.setTimeout(150_000);
-  await page.getByTestId("species").selectOption("4");
+  await chooseSpecies(page, 4);
   await ready(page);
   await page.selectOption("select", "generate");
   const gen = page.getByTestId("generator");
@@ -91,7 +91,7 @@ test("compose a cantus: a blank line with the cantus rules", async ({ page }) =>
 
 test("Fux's own solution can be seen beside an exercise on his cantus", async ({ page }) => {
   await page.selectOption("select", "fux-d");
-  await page.getByTestId("species").selectOption("3");
+  await chooseSpecies(page, 3);
   await ready(page);
   const model = page.getByTestId("model-solution");
   await expect(model).toContainText("Fig.55");
@@ -104,7 +104,7 @@ test("Fux's own solution can be seen beside an exercise on his cantus", async ({
   await page.selectOption("select", "fux-g");
   await ready(page);
   await expect(page.getByTestId("model-solution")).toHaveCount(0);
-  await page.getByTestId("species").selectOption("1");
+  await chooseSpecies(page, 1);
   await ready(page);
   await expect(page.getByTestId("model-solution")).toContainText("Fig.15");
   await page.selectOption("select", "cf1");

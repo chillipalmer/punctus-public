@@ -40,14 +40,36 @@ export interface Loaded {
   note?: string;
 }
 
-const KINDS: readonly [Kind, string][] = [
-  ["above", "Counterpoint above"],
-  ["below", "Counterpoint below"],
+/** What the student does; "counterpoint" is the above and below kinds, with the side chosen apart. */
+type Task = "counterpoint" | Exclude<Kind, "above" | "below">;
+const TASKS: readonly [Task, string][] = [
+  ["counterpoint", "Counterpoint"],
   ["spot", "Spot the error"],
   ["cantus", "Compose a cantus"],
   ["elaborate", "Elaborate a frame"],
   ["reduce", "Reduce to the frame"],
 ];
+
+const ROMAN = ["", "I", "II", "III", "IV", "V"] as const;
+const SPECIES_NAME: Record<Species, string> = {
+  1: "First species, note against note",
+  2: "Second species, two notes against one",
+  3: "Third species, four notes against one",
+  4: "Fourth species, syncopation",
+  5: "Fifth species, florid",
+};
+
+/** Two short lines: the student's voice (burgundy, moving) above or below the cantus. */
+function SideIcon({ side }: { side: Position }) {
+  const high = "M2 6 L9 3 L16 7 L23 2 L30 5";
+  const low = "M2 13 L9 16 L16 12 L23 15 L30 13";
+  return (
+    <svg className="side-icon" viewBox="0 0 32 18" aria-hidden="true">
+      <path className={side === "above" ? "mine" : "cantus"} d={high} />
+      <path className={side === "above" ? "cantus" : "mine"} d={low} />
+    </svg>
+  );
+}
 
 const FRAME_LABEL: Record<FrameOrigin, string> = {
   fux: "Fux's own first species",
@@ -131,7 +153,9 @@ export function ExercisePicker({
       LIBRARY[0]?.id ??
       "",
   );
-  const [position, setPosition] = useState<Position>(elab?.position ?? red?.position ?? "above");
+  const [position, setPosition] = useState<Position>(
+    elab?.position ?? red?.position ?? (initial?.kind === "below" ? "below" : "above"),
+  );
   const [origin, setOrigin] = useState<FrameOrigin>(elab?.origin ?? "fux");
   const [figure, setFigure] = useState<string>(red?.figure ?? REDUCIBLE[0]?.id ?? "");
   const [passageFrom, setPassageFrom] = useState<PassageOrigin>(red?.origin ?? "fux");
@@ -364,9 +388,37 @@ export function ExercisePicker({
 
   return (
     <section className="picker" aria-label="Exercise">
+      <fieldset className="field task">
+        <legend className="eyebrow">Exercise</legend>
+        <div className="seg">
+          {TASKS.map(([t, label]) => {
+            const k: Kind = t === "counterpoint" ? position : t;
+            return (
+              <label key={t}>
+                <input
+                  type="radio"
+                  name="kind"
+                  value={t}
+                  checked={t === "counterpoint" ? counterpoint : kind === t}
+                  onChange={() => {
+                    setKind(k);
+                    const src =
+                      (k === "spot" || k === "elaborate") && source === GENERATE
+                        ? (LIBRARY[0]?.id ?? "")
+                        : source;
+                    setSource(src);
+                    void load(k, src);
+                  }}
+                />
+                {label}
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
       {reduce && (
-        <label>
-          From{" "}
+        <label className="field">
+          <span className="eyebrow">From</span>
           <select
             data-testid="passage-origin"
             value={passageFrom}
@@ -387,8 +439,8 @@ export function ExercisePicker({
         </label>
       )}
       {reduce && !reduceLine ? (
-        <label>
-          Passage{" "}
+        <label className="field">
+          <span className="eyebrow">Passage</span>
           <select
             data-testid="figure"
             value={figure}
@@ -412,8 +464,8 @@ export function ExercisePicker({
           </select>
         </label>
       ) : (
-        <label>
-          Cantus{" "}
+        <label className="field">
+          <span className="eyebrow">Cantus</span>
           <select
             value={source}
             disabled={kind === "cantus"}
@@ -452,49 +504,67 @@ export function ExercisePicker({
         </label>
       )}
       {(counterpoint || elaborate || reduceLine) && (
-        <label>
-          {elaborate ? "Into" : "Species"}{" "}
-          <select
-            data-testid="species"
-            value={(elaborate || reduceLine) && species === 1 ? 2 : species}
-            onChange={(e) => {
-              const sp = Number(e.target.value) as Species;
-              setSpecies(sp);
-              // a generated cantus waits for the Generate button in every species
-              void load(kind, source, sp);
-            }}
-          >
-            {!elaborate && !reduceLine && <option value={1}>First (note against note)</option>}
-            <option value={2}>Second (two notes against one)</option>
-            <option value={3}>Third (four notes against one)</option>
-            <option value={4}>Fourth (syncopation)</option>
-            <option value={5}>Fifth (florid)</option>
-          </select>
-        </label>
+        <fieldset className="field species" data-testid="species">
+          <legend className="eyebrow">{elaborate ? "Into species" : "Species"}</legend>
+          <div className="seg">
+            {([1, 2, 3, 4, 5] as const).map((sp) => {
+              const off = (elaborate || reduceLine) && sp === 1;
+              const shown = (elaborate || reduceLine) && species === 1 ? 2 : species;
+              return (
+                <label key={sp} title={SPECIES_NAME[sp]}>
+                  <input
+                    type="radio"
+                    name="species"
+                    value={sp}
+                    checked={shown === sp}
+                    disabled={off}
+                    onChange={() => {
+                      setSpecies(sp);
+                      // a generated cantus waits for the Generate button in every species
+                      void load(kind, source, sp);
+                    }}
+                  />
+                  <span aria-hidden="true">{ROMAN[sp]}</span>
+                  <span className="visually-hidden">{SPECIES_NAME[sp]}</span>
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
       )}
-      {(elaborate || reduceLine) && (
-        <label>
-          Side{" "}
-          <select
-            data-testid="position"
-            value={position}
-            onChange={(e) => {
-              const pos = e.target.value === "below" ? "below" : "above";
-              setPosition(pos);
-              void (elaborate
-                ? loadElaborate(source, pos, origin, species)
-                : reduceNow(passageFrom, source, pos, species, figure));
-            }}
-          >
-            <option value="above">Above the cantus</option>
-            <option value="below">Below the cantus</option>
-          </select>
-        </label>
+      {(counterpoint || elaborate || reduceLine) && (
+        <fieldset className="field side" data-testid="position">
+          <legend className="eyebrow">Your voice</legend>
+          <div className="seg">
+            {(["above", "below"] as const).map((pos) => (
+              <label key={pos}>
+                <input
+                  type="radio"
+                  name="side"
+                  value={pos}
+                  checked={(counterpoint ? kind : position) === pos}
+                  onChange={() => {
+                    setPosition(pos);
+                    if (counterpoint) {
+                      setKind(pos);
+                      void load(pos, source);
+                    } else
+                      void (elaborate
+                        ? loadElaborate(source, pos, origin, species)
+                        : reduceNow(passageFrom, source, pos, species, figure));
+                  }}
+                />
+                <SideIcon side={pos} />
+                {pos === "above" ? "Above" : "Below"}
+              </label>
+            ))}
+          </div>
+        </fieldset>
       )}
       {elaborate && (
         <>
-          <label>
-            Frame{" "}
+          <label className="field">
+            <span className="eyebrow">Frame</span>
             <select
               data-testid="frame-origin"
               value={origin}
@@ -513,34 +583,11 @@ export function ExercisePicker({
           </label>
         </>
       )}
-      <fieldset className="position seg">
-        <legend className="visually-hidden">Kind of exercise</legend>
-        {KINDS.map(([k, label]) => (
-          <label key={k}>
-            <input
-              type="radio"
-              name="kind"
-              value={k}
-              checked={kind === k}
-              onChange={() => {
-                setKind(k);
-                const src =
-                  (k === "spot" || k === "elaborate") && source === GENERATE
-                    ? (LIBRARY[0]?.id ?? "")
-                    : source;
-                setSource(src);
-                void load(k, src);
-              }}
-            />{" "}
-            {label}
-          </label>
-        ))}
-      </fieldset>
 
       {(generated || kind === "cantus") && (
         <div className="generator" data-testid="generator">
-          <label>
-            Mode{" "}
+          <label className="field">
+            <span className="eyebrow">Mode</span>
             <select value={final} onChange={(e) => setFinal(e.target.value as Step)}>
               {FINALS.map((f) => (
                 <option key={f} value={f}>
@@ -549,8 +596,8 @@ export function ExercisePicker({
               ))}
             </select>
           </label>
-          <label>
-            Notes{" "}
+          <label className="field">
+            <span className="eyebrow">Notes</span>
             <select value={length} onChange={(e) => setLength(Number(e.target.value))}>
               {Array.from({ length: 9 }, (_, i) => i + 8).map((n) => (
                 <option key={n} value={n}>
@@ -560,8 +607,8 @@ export function ExercisePicker({
             </select>
           </label>
           {generated && (
-            <label>
-              Level{" "}
+            <label className="field">
+              <span className="eyebrow">Level</span>
               <select value={band} onChange={(e) => setBand(e.target.value as Band)}>
                 {BANDS.map((b) => (
                   <option key={b} value={b}>

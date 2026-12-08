@@ -1,12 +1,12 @@
 // M8: autosave and restore, settings, the class link and progress (mvp-plan M8; AC7).
 import { expect, test, type Page } from "@playwright/test";
-import { enter, ready } from "./support";
+import { enter, ready, chooseCounterpoint } from "./support";
 
 const scoreText = (page: Page) => page.getByTestId("score-text").textContent();
 
 async function openCf1Above(page: Page) {
   await page.selectOption("select", "cf1");
-  await page.getByLabel("Counterpoint above").check();
+  await chooseCounterpoint(page, "above");
   await ready(page);
 }
 
@@ -53,7 +53,7 @@ test("AC7: close and reopen an unfinished exercise; notes and settings come back
   expect(await scoreText(page)).toBe(before);
   await expect(page.getByLabel("Traditional (feedback on submit)", { exact: true })).toBeChecked();
   await expect(page.getByLabel("Intervals", { exact: true })).toBeChecked();
-  await expect(page.getByLabel("Counterpoint above")).toBeChecked();
+  await expect(page.getByTestId("position").locator('input[value="above"]')).toBeChecked();
   await expect(page.locator(".picker select").first()).toHaveValue("cf1");
 });
 

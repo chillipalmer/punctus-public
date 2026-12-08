@@ -72,3 +72,17 @@ One set of controls, defined in `tokens.css`, all at least 44 px tall for touch:
 - **Menu** (`select`): native, with a drawn chevron that follows the theme.
 - **Focus**: a 2 px burgundy outline on every focusable thing (`:focus-visible`).
 - **Motion**: transitions of about 160 ms, none when the device asks for reduced motion.
+
+## The exercise picker
+
+Three rows, each a labelled control with a small capitals label above it:
+
+- **Exercise**: Counterpoint, Spot the error, Compose a cantus, Elaborate a frame, Reduce to the
+  frame. On a phone the strip scrolls sideways.
+- **Cantus** (or the passage to reduce), a menu.
+- **Species**: I to V. Each segment's accessible name is the species in words ("Second species,
+  two notes against one"), and its tooltip says the same. Elaborating and reducing start at II.
+- **Your voice**: Above or Below, each with a small drawing of two lines, the student's in
+  burgundy. It replaces the old "Counterpoint above / below" choices and the elaborate and reduce
+  "Side" menu; the stored exercise kinds (`above`, `below`) are unchanged, so saved work opens as
+  before.

@@ -1,12 +1,12 @@
 // Second species in the editor: half notes, the opening rest, live feedback from the 2:1 rules.
 import { expect, test } from "@playwright/test";
-import { enter, ready } from "./support";
+import { enter, ready, chooseSpecies } from "./support";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
   await ready(page);
   await page.selectOption("select", "cf1");
-  await page.getByTestId("species").selectOption("2");
+  await chooseSpecies(page, 2);
   await ready(page);
 });
 
