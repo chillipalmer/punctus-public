@@ -1462,10 +1462,10 @@
   animation: sheet-in var(--ease);
 }
 
+/* slides only: no fade, so the text never passes through low contrast */
 @keyframes sheet-in {
   from {
     transform: translateX(24px);
-    opacity: 0;
   }
 }
 
