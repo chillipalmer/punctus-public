@@ -236,6 +236,12 @@ export function analyse4(
     const iv = ivOf(e) as Interval;
     if (!e.tied) {
       if (e.whole && i === n - 1) continue; // the final is judged by the close rules
+      // the second half before it is not entered yet: it may still be tied over into this note
+      const before = weak.get(i - 1);
+      if (before && !before.rest && before.pitch === null) {
+        deferred.add("CP4.SUSP.UNPREPARED");
+        continue;
+      }
       add(
         "CP4.SUSP.UNPREPARED",
         "error",

@@ -164,7 +164,19 @@ function edit4(score: Score, changes: readonly { ref: NoteRef; pitch: Pitch | nu
     if (carry && next) {
       mid.push({ type: "setPitch", ref: refOf(voice, next), pitch: c.pitch });
       post.push({ type: "toggleTie", ref: c.ref });
-    }
+    } else if (
+      autoCarry &&
+      next?.kind === "note" &&
+      !touched.has(next.id) &&
+      !onBeat(event) &&
+      isHalf(next) &&
+      !next.locked &&
+      midi(next.pitch) === midi(c.pitch) &&
+      next.pitch.step === c.pitch.step
+    )
+      // a second half entered with the pitch of the downbeat already written after it is tied
+      // over into it, as when the downbeat is empty: the species does not strike a note again
+      post.push({ type: "toggleTie", ref: c.ref });
   }
   return { type: "group", ops: [...pre, ...mid, ...post] };
 }

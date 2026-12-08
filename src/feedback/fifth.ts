@@ -374,6 +374,8 @@ export const NEEDS5: Readonly<Record<string, string>> = {
   "CP5.CAD.SUSPENSION": "the last two bars",
   "CP5.SUSP.RESOLUTION": "the resolution",
   "CP5.VERT.WEAK_DISSONANCE": "the next note",
+  "CP5.VERT.DOWNBEAT_DISSONANCE": "the note before it",
+  "CP5.MEL.REPEAT": "the note before it",
   "CP5.RHYTHM.SHORT_LONG": "the next note",
   "CP5.RHYTHM.UNIFORM": "the next note",
 };

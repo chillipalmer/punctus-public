@@ -85,7 +85,7 @@ Severity columns name the three profiles: **S** = `strict-fux-2v` (the default),
 * Detection: a dissonant second half that is not a resolution and is tied over (detail "tied over"), approached or left by skip, or a neighbour note. If the next note is not entered, the rule waits.
 * Severity: error. Fixtures F4-05, F4-06 (passing: nothing), F4-07, F4-08, F4-25 (deferred).
 
-**CP4.SUSP.UNPREPARED: a dissonant first half must be tied over.** A dissonance struck on the downbeat is the second-species error. Error. Fixture F4-02.
+**CP4.SUSP.UNPREPARED: a dissonant first half must be tied over.** A dissonance struck on the downbeat is the second-species error. Error. Fixture F4-02. While the second half before it is not entered the rule waits, since that note may still be tied over into it (F4-26).
 
 **CP4.SUSP.RESOLUTION: the suspension resolves down by step to a consonance**
 * Principle: Fux/Mann p.56 [S] ("always resolve descending, stepwise"); Jeppesen p.131 rule 1 [S]; S&S pp.80–81 [S]; Cherubini p.17 [S]. Fux postpones the question of upward resolution (pp.59–60 [S]) and advises resolving all dissonances down.

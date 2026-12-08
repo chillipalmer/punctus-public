@@ -368,6 +368,13 @@ export function analyse5(
     const iv = melodic(p.pitch, e.pitch);
     return iv.size === 2 && iv.direction < 0 && same(e.pitch, q.pitch);
   };
+  /** Could e still be an anticipation, once the empty note before it is entered? */
+  const anticipationOpen = (e: Ev5) => {
+    if (e.dur !== 2 || (e.pos !== 2 && e.pos !== 6) || e.tied) return false;
+    const p = sPrev(e);
+    const q = sNext(e);
+    return !!p && !!q && p.pitch === null && e.pitch !== null && !q.tied && same(e.pitch, q.pitch);
+  };
 
   // ---- eighths ----
   for (const e of sounding) {
@@ -545,6 +552,11 @@ export function analyse5(
     if (!iv || classify(iv) !== "dissonant") continue;
     if (e.pos === 0) {
       if (!fragment && e.bar === n - 1) continue;
+      // the note before it is not entered yet: it may still be tied over into this one
+      if (sPrev(e)?.pitch === null) {
+        deferred.add("CP5.VERT.DOWNBEAT_DISSONANCE");
+        continue;
+      }
       add(
         "CP5.VERT.DOWNBEAT_DISSONANCE",
         "error",
@@ -905,6 +917,11 @@ export function analyse5(
       const p = sPrev(e);
       if (!p || !same(p.pitch, e.pitch)) continue;
       if (anticipation(p)) continue;
+      // an anticipation is approached by step from above: wait for the note before it
+      if (anticipationOpen(p)) {
+        deferred.add("CP5.MEL.REPEAT");
+        continue;
+      }
       const how = e.pos === 0 ? "tie it over" : "repeated";
       add(
         "CP5.MEL.REPEAT",

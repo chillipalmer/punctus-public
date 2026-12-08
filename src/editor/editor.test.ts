@@ -236,6 +236,22 @@ describe("fourth species editing", () => {
     expect(p(run(s, { type: "undo" }).score, "cpt2a")).toBe("slot");
   });
 
+  it("ties a second half over into a downbeat already written with the same pitch", () => {
+    // the student wrote the downbeat first (reliability pass): the line is the one with the tie
+    let s = initialState(four("r _ | G4 _ | _ _ | _"));
+    s = run(s, { type: "set-pitch", ref: ref("cpt1b"), pitch: parsePitch("G4") });
+    expect([p(s.score, "cpt1b"), p(s.score, "cpt2a"), tied(s.score, "cpt1b")]).toEqual([
+      "G4",
+      "G4",
+      true,
+    ]);
+    // another pitch leaves the downbeat struck
+    s = initialState(four("r _ | G4 _ | _ _ | _"));
+    s = run(s, { type: "set-pitch", ref: ref("cpt1b"), pitch: parsePitch("A4") });
+    expect([p(s.score, "cpt2a"), tied(s.score, "cpt1b")]).toEqual(["G4", false]);
+    expect(checkInvariants(s.score)).toEqual([]);
+  });
+
   it("carries the tie when a tied note changes, and breaks it when the held note changes", () => {
     let s = initialState(four("r A4 | ~ G4 | ~ F4 | _"));
     s = run(s, { type: "select", ref: ref("cpt1b") }, { type: "step", delta: 1 });

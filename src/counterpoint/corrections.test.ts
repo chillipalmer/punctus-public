@@ -2,12 +2,16 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { fixtureToScore, REGISTER_RANGES } from "../model/fixtureLoader";
-import type { Score } from "../model/types";
-import { pitchName, type Pitch } from "../music/pitch";
+import type { MusicEvent, Score } from "../model/types";
+import { placeOf } from "../model/place";
+import { pitchName, stepBy, type Pitch } from "../music/pitch";
+import { LIBRARY } from "../library/cantus";
+import { speciesExercise } from "../library/exercises";
 import { hintLevels } from "../feedback/hints";
 import { analyse } from "./analysis";
 import { corrections, deadEnd } from "./corrections";
-import { counterpointIndex, counterpointLine, solve, withLine } from "./solver";
+import { otherSolutions } from "./solutions";
+import { counterpointIndex, counterpointLine, lineEvents, solve, withLine } from "./solver";
 
 interface CorrectionCase {
   id: string;
@@ -138,5 +142,73 @@ describe("correction properties", () => {
       }
     }
     expect(checked).toBeGreaterThan(5);
+  });
+});
+
+describe("repairs in species 2 to 5 (reliability pass)", () => {
+  // Near misses of the app's own answers on library exercises: each repair the hint ladder
+  // offers names the notes it changes by their place and old pitch, those changes are the whole
+  // repair, the cantus stays, the target goes and no new error comes.
+  it("say exactly what they change, and change nothing else", { timeout: 240_000 }, () => {
+    const cantus = LIBRARY.filter((e) => e.id === "fux-d" || e.id === "punctus-g1");
+    let checked = 0;
+    for (const e of cantus)
+      for (const species of [2, 3, 4, 5] as const)
+        for (const pos of ["above", "below"] as const) {
+          const ex = speciesExercise(e, pos, species);
+          const answer = otherSolutions(ex, { count: 1, tries: 4 })[0];
+          if (!answer) continue;
+          const base = answer.score ?? withLine(ex, answer.line);
+          const good = counterpointLine(base);
+          const k = 2 + ((species * 3 + (pos === "above" ? 1 : 0)) % (good.length - 4));
+          const bad = good.slice();
+          bad[k] = stepBy(good[k] as Pitch, species % 2 ? 2 : -3);
+          const s = withLine(base, bad);
+          const ci = counterpointIndex(s);
+          const before = new Set(
+            analyse(s)
+              .findings.filter((f) => f.severity === "error")
+              .map((f) => `${f.ruleId}@${f.bars.join("-")}`),
+          );
+          const f = analyse(s).findings.find((x) => x.severity === "error");
+          if (!f) continue;
+          for (const fix of corrections(s, f)) {
+            checked++;
+            const events = lineEvents(s);
+            const applied = counterpointLine(s);
+            for (const ch of fix.changes) {
+              const i = events.findIndex((x) => x.id === ch.eventId);
+              const ev = events[i];
+              expect(ev?.kind === "note" && pitchName(ev.pitch)).toBe(pitchName(ch.from));
+              expect(placeOf(ev as MusicEvent)).toEqual(
+                Object.fromEntries(
+                  Object.entries({
+                    bar: ch.bar,
+                    half: ch.half,
+                    quarter: ch.quarter,
+                    eighth: ch.eighth,
+                  }).filter(([, v]) => v !== undefined),
+                ),
+              );
+              applied[i] = ch.to;
+            }
+            expect(counterpointLine(fix.score).map((p) => p && pitchName(p))).toEqual(
+              applied.map((p) => p && pitchName(p)),
+            );
+            expect(fix.score.voices[1 - ci]).toEqual(s.voices[1 - ci]);
+            const after = analyse(fix.score).findings;
+            expect(
+              after.some(
+                (x) => x.ruleId === f.ruleId && x.bars[0] <= f.bars[1] && f.bars[0] <= x.bars[1],
+              ),
+            ).toBe(false);
+            for (const x of after.filter((y) => y.severity === "error"))
+              expect(before.has(`${x.ruleId}@${x.bars.join("-")}`)).toBe(true);
+            expect(hintLevels(s, f, 5, { changes: fix.changes })[4]).not.toMatch(
+              /undefined|NaN|null/,
+            );
+          }
+        }
+    expect(checked).toBeGreaterThan(10);
   });
 });

@@ -201,6 +201,9 @@ function frameOf(score: Score): { score: Score; keep?: boolean[] } {
   return c?.id === "link.frame" ? withFrame(score, parseFrame(c.params.frame)) : { score };
 }
 
+/** Nodes for the one longer search when the short ones find nothing [P]. */
+export const FALLBACK_NODES = 200_000;
+
 export function otherSolutions(
   score: Score,
   options: {
@@ -245,6 +248,22 @@ export function otherSolutions(
       for (const s of r.solutions) pool.set(s.map(pitchName).join(" "), s);
     }
     if (pool.size >= count * 3) break;
+  }
+  // reliability pass (2026-12-08): some library exercises (fourth species below a low cantus)
+  // have answers that the short searches above miss; one longer search still finds one, so the
+  // student who asks for a solution is never told there is none when there is
+  if (pool.size === 0) {
+    const r = solve({
+      score: blank,
+      ...(framed.keep ? { keep: framed.keep } : {}),
+      seed: 1,
+      avoid: ["error"],
+      maxNodes: FALLBACK_NODES,
+      profile,
+      flats: "corrective",
+    });
+    if (r.outcome === "solved")
+      for (const s of r.solutions) pool.set(s.map(pitchName).join(" "), s);
   }
   const ranked = [...pool.entries()]
     .map(([key, line]) => {

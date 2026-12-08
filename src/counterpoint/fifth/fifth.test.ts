@@ -29,6 +29,7 @@ import { fifthInput } from "./score";
 import { fifthRhythm, withRhythm } from "./rhythms";
 import { analyse5, parseBars5 } from "./analyse5";
 import { DEFAULT_PARAMS5, PROFILES5, params5, type Params5 } from "./params";
+import { nearFux, type FuxFixture } from "../../../tests/support/nearFux";
 
 interface Fx5 {
   id: string;
@@ -64,7 +65,7 @@ const run = (fx: Fx5) =>
   );
 
 describe("fifth-species fixtures", () => {
-  it("has the 109 fixtures of the contract", () => expect(FIXTURES.length).toBe(109));
+  it("has the 111 fixtures of the contract", () => expect(FIXTURES.length).toBe(111));
 
   it.each(FIXTURES.map((f) => [f.id, f] as const))("%s", (_id, fx) => {
     const { findings, deferred } = run(fx);
@@ -484,3 +485,73 @@ describe("fifth-species solver", () => {
     }
   });
 });
+
+// Reliability pass (2026-12-08): Fux's own figures with notes moved, emptied or cut off, as a
+// student's work on the same exercise would be. Both checkers must agree on each; and a figure
+// only partly entered must raise no error that the whole figure does not.
+describe("fifth species near Fux's own figures", () => {
+  const figures = FIXTURES.filter((f) => f.id.startsWith("X-FUX")) as unknown as FuxFixture[];
+  const cases = nearFux(figures, 2005, 30);
+  const mine = (c: (typeof cases)[number]) =>
+    analyse5(
+      c.final as Step,
+      line(c.cf),
+      parseBars5(c.cpt),
+      c.cfPosition,
+      c.fragment,
+      params5(c.profile, c.params as Partial<Params5>),
+    );
+  const key = (x: { rule: string; severity: string; bars: readonly number[] }) =>
+    `${x.rule}|${x.severity}|${x.bars[0]}|${x.bars[x.bars.length - 1]}`;
+
+  it("agrees with the reference checker", () => {
+    expect(cases.length).toBeGreaterThan(100);
+    const theirs = oracle5(cases);
+    cases.forEach((c, i) => {
+      const { findings, deferred } = mine(c);
+      const label = `${c.final} | ${c.cf} | ${c.cpt} | ${c.cfPosition} ${c.profile}`;
+      expect(findings.map(key).sort(), label).toEqual(theirs[i]?.keys);
+      expect([...deferred].sort(), label).toEqual(theirs[i]?.deferred);
+    });
+  });
+
+  it("raises no error on a figure partly entered that the whole figure does not raise", () => {
+    const whole = new Map(
+      figures.map((f) => [
+        f.id,
+        new Set(
+          mine({ ...f, fragment: false, profile: f.profile ?? "strict-fux-2v", params: {} })
+            .findings.filter((x) => x.severity === "error")
+            .map((x) => x.rule),
+        ),
+      ]),
+    );
+    for (const c of cases) {
+      // only the variants that move no note: every written note is Fux's
+      const fig = figures.find(
+        (f) =>
+          f.cf === c.cf && (f.profile ?? "strict-fux-2v") === c.profile && sameNotes(f.cpt, c.cpt),
+      );
+      if (!fig) continue;
+      const allowed = whole.get(fig.id) ?? new Set();
+      const extra = mine(c)
+        .findings.filter((x) => x.severity === "error" && !allowed.has(x.rule))
+        .map(key);
+      expect(extra, `${fig.id} ${c.cpt}`).toEqual([]);
+    }
+  });
+});
+
+/** Is every pitch written in `part` the one in Fux's line at the same place? */
+function sameNotes(fux: string, part: string): boolean {
+  const a = fux.split(/\s+/);
+  const b = part.split(/\s+/);
+  if (a.length !== b.length) return false;
+  let held = "";
+  return a.every((t, k) => {
+    const x = t.split("/")[0] as string;
+    if (x !== "~" && x !== "|") held = x;
+    const y = (b[k] as string).split("/")[0] as string;
+    return y === "_" || y === x || (x === "~" && y === held) || t === b[k];
+  });
+}

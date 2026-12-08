@@ -264,4 +264,5 @@ export const NEEDS4: Readonly<Record<string, string>> = {
   "CP4.CAD.SUSPENSION": "the last two bars",
   "CP4.SUSP.RESOLUTION": "the resolution",
   "CP4.VERT.WEAK_DISSONANCE": "the next note",
+  "CP4.SUSP.UNPREPARED": "the note before it",
 };

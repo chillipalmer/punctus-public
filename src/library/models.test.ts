@@ -2,6 +2,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { analyse } from "../counterpoint/analysis";
+import { deadEnd } from "../counterpoint/corrections";
+import { resolveProfile } from "../counterpoint/profiles";
+import { counterpointLine, withLine } from "../counterpoint/solver";
 import { LIBRARY } from "./cantus";
 import { counterpointExercise } from "./exercises";
 import { MODELS, modelCitation, modelScore, modelsFor } from "./models";
@@ -78,4 +81,29 @@ describe("historical model solutions", () => {
     const keys = MODELS.map((m) => `${m.cantusId} ${m.species} ${m.position}`);
     expect(new Set(keys).size).toBe(keys.length);
   });
+
+  // reliability pass (2026-12-08): a student copying Fux's figure from the start is never told
+  // that the notes so far break no rule but lead nowhere, nor shown an error he does not raise
+  it.each(MODELS.map((m) => [m.id, m] as const))(
+    "%s entered from the start: no error and no dead end on the way",
+    { timeout: 60_000 },
+    (_id, m) => {
+      const ref = { id: "fux-literal", version: "1.1.0" };
+      const profile = resolveProfile(ref);
+      const score = { ...modelScore(m), profile: ref };
+      const line = counterpointLine(score);
+      for (let k = 1; k < line.length; k++) {
+        const part = withLine(
+          score,
+          line.map((p, i) => (i < k ? p : null)),
+        );
+        const errors = analyse(part, { profile }).findings.filter((f) => f.severity === "error");
+        expect(
+          errors.map((f) => `${f.ruleId} bar ${f.bars[0]}`),
+          `${k} notes`,
+        ).toEqual([]);
+        if (k % 3 === 1) expect(deadEnd(part, { profile }), `${k} notes`).toBeNull();
+      }
+    },
+  );
 });
