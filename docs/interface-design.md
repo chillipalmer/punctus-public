@@ -9,6 +9,11 @@ and Bärenreiter Urtext page, StaffPad's score-first space, and Linear's control
 it avoids: heavy rounded cards, gradients, glass, big shadows, streaks, mascots, badges, fake
 parchment and medieval ornament.
 
+Practice after the first step (tokens, type and controls), light and dark:
+
+![Practice, light theme](img/interface-practice-light.png)
+![Practice, dark theme](img/interface-practice-dark.png)
+
 ## Tokens
 
 All colours, fonts, corner radii and transition times are custom properties in
