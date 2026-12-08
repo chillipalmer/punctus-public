@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "profile": "strict-fux-2v",
   "notes": "Third species (4:1), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; a bar holds four quarter notes; the last bar one whole note; the penultimate bar two half notes or one whole note only where the profile allows it. 'r' = a quarter rest (opening quarters of the first bar only). '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/ts_reference.py. The X-FUX fixtures are Fux's Figs.55-60 (open question Q29), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
@@ -22,6 +22,11 @@
       "version": "0.4.0",
       "date": "2026-12-08",
       "change": "gran-lectures profile (rule-profile-comparison.md §8): G3-FUX-FIG60. Where CP1.CAD.LEADING_TONE is not an error, CP1.CAD.PENULT_INTERVAL accepts the unraised quality. No existing expectation changed."
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-12-08",
+      "change": "salzer-schachter profile (rule-profile-comparison.md §9): SS3-DOUBLE-NEIGHBOUR (and -STRICT, -NO-RETURN), SS3-THIRD-QUARTER-NEIGHBOUR, SS3-UPPER-NEIGHBOUR, SS3-CAMBIATA-UP, SS3-FUX-FIG60. New option double_neighbour and third_beat value passing_or_neighbour (S&S pp.59-62), off in every other profile. No existing expectation changed."
     }
   ],
   "fixtures": [
@@ -1820,6 +1825,187 @@
           "bar": 6
         }
       ]
+    },
+    {
+      "id": "SS3-DOUBLE-NEIGHBOUR",
+      "description": "The double neighbour: E, its upper and lower neighbours F and D (both dissonant), and E again. Allowed by Salzer and Schachter, so nothing under salzer-schachter.",
+      "provenance": "original (Punctus)",
+      "sources": [
+        "S&S pp.59-62"
+      ],
+      "final": "D",
+      "cfPosition": "lower",
+      "cf": "C4 D4",
+      "cpt": "E4 F4 D4 E4 | F4 E4 D4 C4",
+      "fragment": true,
+      "profile": "salzer-schachter",
+      "expect": []
+    },
+    {
+      "id": "SS3-DOUBLE-NEIGHBOUR-STRICT",
+      "description": "SS3-DOUBLE-NEIGHBOUR under strict: the upper neighbour is left by skip and the lower neighbour on the third quarter is not a passing note (Fux excluded the figure, S&S p.60 n.1).",
+      "provenance": "original (Punctus)",
+      "sources": [
+        "S&S p.60 n.1",
+        "Fux/Mann p.50"
+      ],
+      "final": "D",
+      "cfPosition": "lower",
+      "cf": "C4 D4",
+      "cpt": "E4 F4 D4 E4 | F4 E4 D4 C4",
+      "fragment": true,
+      "profile": "strict-fux-2v",
+      "expect": [
+        {
+          "rule": "CP3.VERT.THIRD_BEAT",
+          "severity": "error",
+          "bar": 1
+        },
+        {
+          "rule": "CP3.VERT.WEAK_DISSONANCE",
+          "severity": "error",
+          "bar": 1
+        }
+      ]
+    },
+    {
+      "id": "SS3-DOUBLE-NEIGHBOUR-NO-RETURN",
+      "description": "Upper and lower neighbour, but the line steps on to C instead of coming back to the main tone on the fourth quarter: not a double neighbour, so the dissonances are judged as usual and are errors even under salzer-schachter.",
+      "provenance": "original (Punctus)",
+      "sources": [
+        "S&S pp.59-62"
+      ],
+      "final": "D",
+      "cfPosition": "lower",
+      "cf": "C4 D4",
+      "cpt": "E4 F4 D4 C4 | F4 E4 D4 E4",
+      "fragment": true,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP3.MEL.LOWER_THIRD_RECOVERY",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "CP3.VERT.THIRD_BEAT",
+          "severity": "error",
+          "bar": 1
+        },
+        {
+          "rule": "CP3.VERT.WEAK_DISSONANCE",
+          "severity": "error",
+          "bar": 1
+        }
+      ]
+    },
+    {
+      "id": "SS3-THIRD-QUARTER-NEIGHBOUR",
+      "description": "A dissonant upper neighbour on the third quarter: to be used sparingly, but allowed by Salzer and Schachter, so nothing under salzer-schachter (strict wants a passing note there).",
+      "provenance": "original (Punctus)",
+      "sources": [
+        "S&S p.59"
+      ],
+      "final": "D",
+      "cfPosition": "lower",
+      "cf": "C4 D4",
+      "cpt": "G4 E4 F4 E4 | F4 G4 A4 F4",
+      "fragment": true,
+      "profile": "salzer-schachter",
+      "expect": []
+    },
+    {
+      "id": "SS3-UPPER-NEIGHBOUR",
+      "description": "A dissonant upper neighbour on the second quarter: Salzer and Schachter allow both neighbours, so nothing under salzer-schachter (strict allows only the lower, after Jeppesen).",
+      "provenance": "original (Punctus)",
+      "sources": [
+        "S&S pp.58-59"
+      ],
+      "final": "D",
+      "cfPosition": "lower",
+      "cf": "C4 A3",
+      "cpt": "E4 F4 E4 D4 | C4 D4 E4 C4",
+      "fragment": true,
+      "profile": "salzer-schachter",
+      "expect": []
+    },
+    {
+      "id": "SS3-CAMBIATA-UP",
+      "description": "An ascending cambiata: S&S use it (Ex.3-23), so nothing under salzer-schachter.",
+      "provenance": "original (Punctus)",
+      "sources": [
+        "S&S p.63"
+      ],
+      "final": "D",
+      "cfPosition": "lower",
+      "cf": "C4 D4",
+      "cpt": "E4 F4 A4 G4 | F4 E4 D4 C4",
+      "fragment": true,
+      "profile": "salzer-schachter",
+      "expect": []
+    },
+    {
+      "id": "SS3-FUX-FIG60",
+      "description": "Fux Fig.60 under salzer-schachter: as strict, plus a suggestion where the voices cross (S&S p.19).",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
+      "sources": [
+        "Fux/Mann p.54 Fig.60",
+        "Gotham, species encodings (CC0), Part I",
+        "S&S"
+      ],
+      "final": "F",
+      "cfPosition": "upper",
+      "cf": "F3 G3 A3 F3 D3 E3 F3 C4 A3 F3 G3 F3",
+      "cpt": "F2 F3 E3 D3 | E3 C3 D3 E3 | F3 E3 D3 C3 | D3 C3 Bb2 A2 | Bb2 F3 Bb3 A3 | G3 C3 C4 Bb3 | A3 G3 F3 D3 | E3 C3 D3 E3 | F3 E3 D3 C3 | D3 E3 F3 D3 | E3 C3 D3 E3 | F3",
+      "fragment": false,
+      "expect": [
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.RANGE.AMBITUS",
+          "severity": "warning",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 4
+        },
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 5
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_STRICT",
+          "severity": "warning",
+          "bar": 5
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 5
+        },
+        {
+          "rule": "CP1.CROSSING.EXTENDED",
+          "severity": "suggestion",
+          "bar": 6
+        },
+        {
+          "rule": "CP3.MEL.LEAP_AFTER_RUN",
+          "severity": "suggestion",
+          "bar": 6
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 6
+        }
+      ],
+      "profile": "salzer-schachter"
     }
   ]
 }

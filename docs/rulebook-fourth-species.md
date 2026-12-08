@@ -62,7 +62,7 @@ Severity columns name the three profiles: **S** = `strict-fux-2v` (the default),
 
 **CP4.RHYTHM.OPEN_REST: begin after a half rest**
 * Principle: T4.BAR. S&S: the rest stresses the importance of the second half note from the very beginning (p.87 [S]).
-* Severity: `open_rest`: S = suggestion, L = suggestion, R = off.
+* Severity: `open_rest`: S = suggestion, L = suggestion, R = off. `salzer-schachter` = warning: "A rest always occupies the first half of the opening measure" (S&S p.78 [S]; p.87 "must always"). Fixture SS4-NO-REST.
 * Fixtures: O4-03, O4-03-REN.
 
 **CP4.RHYTHM.BAR: two half notes per bar.** Error, except a whole note in the penultimate bar where `penult_whole` allows it (R only). A tie into the first bar, or a tied whole note, is also an error. Fixtures O4-06, O4-06-REN.

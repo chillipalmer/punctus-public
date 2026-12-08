@@ -42,12 +42,15 @@ class Params3(Params):
     penult_shapes: tuple = ("quarters",)          # subset of ("quarters", "halves", "whole")
     # CP3.VERT.THIRD_BEAT: "passing" = Fux's licence (pp.50-51) for a passing note between two
     # consonances; "never" = Jeppesen (pp.123-124).
-    third_beat: str = "passing"                   # passing | never
+    # "passing_or_neighbour" = S&S, who also allow a neighbour there, sparingly (p.59).
+    third_beat: str = "passing"                   # passing | never | passing_or_neighbour
     # CP3.VERT.WEAK_DISSONANCE: which dissonant neighbour notes are allowed on a weak quarter
     # (Jeppesen pp.124-125: lower; Fux: none shown; S&S p.58: both).
     dissonant_neighbour: str = "lower"            # none | lower | both
     # CP3.CAMBIATA.UP: the ascending cambiata (S&S p.63 allows it).
     cambiata_up: str = "error"                    # off | suggestion | warning | error
+    # The double neighbour (S&S pp.59-62): allowed, or judged as a skip into or out of a dissonance.
+    double_neighbour: bool = False
     # CP3.PERFECT.NEAR (S&S p.64; Cherubini p.16; Jeppesen p.126).
     near_perfects: str = "error"                  # off | warning | error
     # CP3.PERFECT.DOWNBEAT_RUN (S&S pp.64-65): three or more downbeats on the same perfect class.
@@ -96,6 +99,20 @@ PROFILES3 = {
         "leading_tone": "suggestion",
         "consecutive_perfect_contrary": "warning",
         "crossing_suggest_bars": 0,
+    },
+    # Salzer and Schachter, Counterpoint in Composition (rule-profile-comparison.md §9): antiparallel
+    # fifths and octaves are to be avoided (p.18), overlap is avoided (p.19), and crossings are best
+    # excluded at this stage (p.19).
+    "salzer-schachter": {
+        "consecutive_perfect_contrary": "error",
+        "overlap": "warning",
+        "crossing_suggest_bars": 0,
+        # both dissonant neighbours (pp.58-59), a third-quarter neighbour used sparingly (p.59),
+        # the double neighbour (pp.59-62) and the upward cambiata (p.63)
+        "dissonant_neighbour": "both",
+        "third_beat": "passing_or_neighbour",
+        "double_neighbour": True,
+        "cambiata_up": "off",
     },
     "renaissance-vocal": {
         "minor_sixth_down": "error",
@@ -215,6 +232,29 @@ def analyse3(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         c_iv, c_d = melodic(n1.pitch, n2.pitch)
         return c_iv.size == 2 and c_d == -sign
 
+    def double_neighbour(k):
+        """Is sounding[k] one of the two neighbours of a double neighbour (S&S pp.59-62)? One bar
+        of quarters: the main tone, its upper and lower neighbours in either order, the main tone.
+        Returns True, False, or None (not decidable yet)."""
+        e = sounding[k]
+        if e.dur != 1 or e.beat not in (1, 2):
+            return False
+        q = [x for x in evs if x.bar == e.bar]
+        if len(q) != 4 or any(x.rest for x in q):
+            return False
+        q0, q1, q2, q3 = q
+        if None in (q0.pitch, q1.pitch, q2.pitch):
+            return None
+        m1, d1 = melodic(q0.pitch, q1.pitch)
+        m2, d2 = melodic(q0.pitch, q2.pitch)
+        if not (m1.size == 2 and m2.size == 2 and d1 == -d2):
+            return False
+        if not consonant(q0):
+            return False
+        if q3.pitch is None:
+            return None
+        return q0.pitch.midi == q3.pitch.midi and q0.pitch.dia == q3.pitch.dia
+
     # ---- verticals ----------------------------------------------------------
     for k, e in enumerate(sounding):
         iv = iv_of(e)
@@ -238,9 +278,15 @@ def analyse3(final: str, cf, bars, cf_position: str, fragment: bool = False, par
                 a_iv, a_d = melodic(prev.pitch, e.pitch)
                 b_iv, b_d = melodic(e.pitch, nxt.pitch)
                 passing = a_iv.size == 2 and b_iv.size == 2 and a_d == b_d
-                if params.third_beat == "never":
+                kind = "lower" if a_d < 0 else "upper"
+                # S&S p.59: a neighbour on the third quarter, used sparingly
+                neighbour = (params.third_beat == "passing_or_neighbour" and a_iv.size == 2 and b_iv.size == 2
+                             and a_d != b_d and params.dissonant_neighbour in ("both", kind))
+                if params.double_neighbour and double_neighbour(k):
+                    pass                                         # one of the two neighbours
+                elif params.third_beat == "never":
                     add("CP3.VERT.THIRD_BEAT", "error", [e.bar], f"{iv.name} on the third quarter")
-                elif not passing:
+                elif not passing and not neighbour:
                     add("CP3.VERT.THIRD_BEAT", "error", [e.bar], f"{iv.name} on the third quarter is not a passing note")
                 elif not (consonant(prev) and consonant(nxt)):
                     add("CP3.VERT.THIRD_BEAT", "error", [e.bar], f"{iv.name} on the third quarter without consonant neighbours")
@@ -263,6 +309,13 @@ def analyse3(final: str, cf, bars, cf_position: str, fragment: bool = False, par
                     continue
                 add("CP3.VERT.WEAK_DISSONANCE", "error", [e.bar], f"{iv.name} is {'an upper' if kind == 'upper' else 'a lower'} neighbour note")
                 continue
+            if params.double_neighbour:
+                dn = double_neighbour(k)
+                if dn:
+                    continue
+                if dn is None:
+                    deferred.add("CP3.VERT.WEAK_DISSONANCE")
+                    continue
             down = cambiata(k, up=False) if e.dur == 1 else False
             up = cambiata(k, up=True) if e.dur == 1 else False
             if down:

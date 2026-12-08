@@ -166,6 +166,25 @@ export function analyse3(
     return c.size === 2 && c.direction === -sign;
   };
 
+  /** Is sounding[k] one of the two neighbours of a double neighbour (S&S pp.59-62)? The figure
+   * fills one bar of quarters: the main tone on the downbeat, its upper and lower neighbours (in
+   * either order) on the second and third quarters, and the main tone again on the fourth.
+   * True, false, or null (not decidable yet). */
+  const doubleNeighbour = (k: number): boolean | null => {
+    const e = sounding[k] as Ev3;
+    if (e.dur !== 1 || (e.beat !== 1 && e.beat !== 2)) return false;
+    const q = evs.filter((x) => x.bar === e.bar);
+    if (q.length !== 4 || q.some((x) => x.rest)) return false;
+    const [q0, q1, q2, q3] = q as [Ev3, Ev3, Ev3, Ev3];
+    if (q0.pitch === null || q1.pitch === null || q2.pitch === null) return null;
+    const m1 = melodic(q0.pitch, q1.pitch);
+    const m2 = melodic(q0.pitch, q2.pitch);
+    if (!(m1.size === 2 && m2.size === 2 && m1.direction === -m2.direction)) return false;
+    if (!consonant(q0)) return false;
+    if (q3.pitch === null) return null;
+    return same(q0.pitch, q3.pitch);
+  };
+
   // ---- verticals ----------------------------------------------------------
   sounding.forEach((e, k) => {
     const iv = ivOf(e);
@@ -191,9 +210,19 @@ export function analyse3(
         const a = melodic(prev.pitch, p);
         const b = melodic(p, nxt.pitch);
         const passing = a.size === 2 && b.size === 2 && a.direction === b.direction;
-        if (params.third_beat === "never")
+        const kind = a.direction < 0 ? "lower" : "upper";
+        // S&S p.59: a neighbour on the third quarter, used sparingly
+        const neighbour =
+          params.third_beat === "passing_or_neighbour" &&
+          a.size === 2 &&
+          b.size === 2 &&
+          a.direction !== b.direction &&
+          (params.dissonant_neighbour === "both" || params.dissonant_neighbour === kind);
+        if (params.double_neighbour && doubleNeighbour(k)) {
+          // allowed: one of the two neighbours of a double neighbour
+        } else if (params.third_beat === "never")
           add("CP3.VERT.THIRD_BEAT", "error", [e.bar], `${ivName(iv)} on the third quarter`, [e]);
-        else if (!passing)
+        else if (!passing && !neighbour)
           add("CP3.VERT.THIRD_BEAT", "error", [e.bar], `${ivName(iv)} is not a passing note`, [
             prev,
             e,
@@ -234,6 +263,14 @@ export function analyse3(
           [prev, e, nxt],
         );
         return;
+      }
+      if (params.double_neighbour) {
+        const dn = doubleNeighbour(k);
+        if (dn) return;
+        if (dn === null) {
+          deferred.add("CP3.VERT.WEAK_DISSONANCE");
+          return;
+        }
       }
       const down = e.dur === 1 ? cambiata(k, false) : false;
       const up = e.dur === 1 ? cambiata(k, true) : false;

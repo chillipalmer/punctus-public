@@ -120,14 +120,14 @@ Severity columns name the three profiles that have second-species settings: **S*
   3. the move from the weak beat into the second downbeat is not itself similar or parallel (if it is, CP1.PERFECT.SIMILAR already reports it);
   4. the skip from the first downbeat to its weak beat is smaller than `accented_save_leap` (generic size; 4 = a fourth).
   Whole-note bars are skipped (first species already judged them). If the weak beat is not yet entered, the rule defers.
-* Severity: `accented_perfects`. S and L = error; R = warning, never saved by a skip (`accented_save_leap` = 0), following Jeppesen.
+* Severity: `accented_perfects`. S and L = error; R = warning, never saved by a skip (`accented_save_leap` = 0), following Jeppesen. `salzer-schachter` = warning, never saved by a skip, but saved by S&S's own case (`accented_save_step`, added 2026-12-08, ruleVersion 2.4.0): the second perfect is approached by step in contrary motion and continued by step in the same direction (S&S pp.41–42, Ex.2-7 [S]). If the note after the second downbeat is not yet entered, the rule defers. Fixtures SS2-ACCENTED-STEP (and -STRICT), SS2-ACCENTED-LEAP, SS2-FUX-FIG36, SS2-FUX-FIG40.
 * Correction strategy: change the weak-beat note so that it skips a fourth or more, or change the second downbeat to an imperfect consonance.
 * Fixtures: X-FUX-FIG26 (Fux's marked errors at bars 9 and 10, reported from bars 8 and 9), F2-11 and F2-11-REN, F2-12 (saved by a fourth) and F2-12-REN (not saved), O2-04 (the octave before the final).
 
 **CP2.PERFECT.ACCENTED_DIRECT: a perfect consonance reached by similar motion between downbeats**
 * Principle: Fux extends the same reasoning to a perfect consonance on a downbeat that is approached by similar motion from a different interval on the previous downbeat, and saves it by the same skip of a fourth (Fux/Mann p.44, Figs.31–32 [S]). No later source discusses this case directly [I: Punctus reads Figs.31–32 as a rule].
 * Detection: as CP2.PERFECT.ACCENTED, but the first downbeat is a different interval (imperfect, or a different perfect class).
-* Severity: `accented_direct`. S and L = error; R = off.
+* Severity: `accented_direct`. S and L = error; R = off; `salzer-schachter` = off (similar motion into a perfect between downbeats "presents no new problems", S&S p.42 [S]).
 * Fixtures: F2-13 and F2-13-REN; X-FUX-FIG33 bars 3–4 is the saved case Fux shows (no finding).
 
 **CP2.PERFECT.AFTERBEAT: the same perfect consonance on successive weak beats (option)**
@@ -228,8 +228,9 @@ All first-species parameters still apply (first-species chapter §5), except as 
 | `closing_classes` | {1,8} | {1,5,8} | {1,8} | as first species |
 | `weak_unison_skip` (fux-literal) | warning | **suggestion** | warning | Fux Fig.46 (added with §8) |
 | `ternary_dissonant_beats` (3:1 only) | {2} | {2} | {} | Fux p.49; S&S pp.76–77 = {2, 3}; Jeppesen p.119 = {} |
+| `accented_save_step` | false | false | false | S&S pp.41–42 (true in `salzer-schachter`) |
 
-`kennan-tonal-1to1` has no second-species settings. Tonal 2:1 belongs to Phase 7 (§7).
+`gran-lectures` and `salzer-schachter` set only a few of these; their settings are listed in `rule-profile-comparison.md` §8 and §9. `kennan-tonal-1to1` has no second-species settings. Tonal 2:1 belongs to Phase 7 (§7).
 
 ## 6. Fixtures
 

@@ -121,7 +121,7 @@ The general rule: each value follows the dissonance treatment of its own species
 
 **CP5.VERT.WEAK_DISSONANCE: dissonances off the downbeat**
 * A weak half: a passing note by second-species rules, after a tie or a half (Jeppesen p.142 [S]). Not after a quarter (Jeppesen p.142 [S]): `half_after_quarter`: S = error, L = off, R = error.
-* A weak quarter (second or fourth): third-species rules (passing note, lower neighbour, cambiata), plus the upper neighbour before a half or whole note (Jeppesen p.144 [S]) and the anticipation (T5.ANTICIPATION). `dissonant_neighbour`: S and R = lower, or upper before a half or whole note; L = lower (Fux writes one in Fig.86, lower voice, bar 7; Q59, the maintainer 2026-12-08; his third species shows none, so third species keeps none there).
+* A weak quarter (second or fourth): third-species rules (passing note, lower neighbour, cambiata), plus the upper neighbour before a half or whole note (Jeppesen p.144 [S]) and the anticipation (T5.ANTICIPATION). `dissonant_neighbour`: S and R = lower, or upper before a half or whole note; L = lower (Fux writes one in Fig.86, lower voice, bar 7; Q59, the maintainer 2026-12-08; his third species shows none, so third species keeps none there). `both` (added 2026-12-08, ruleVersion 5.3.0, used by `salzer-schachter`): either neighbour, since S&S govern quarters by third-species rules (p.105 [S]) and allow both there (pp.58–59 [S]). Fixture SS5-UPPER-NEIGHBOUR.
 * An eighth: free, because it moves on by step (CP5.EIGHTH.MOTION); a dissonant first eighth reached by a leap is an error [I].
 * A dissonant note tied over (it would be an unprepared suspension): error.
 * If the next note is not entered, the rule waits.
@@ -129,7 +129,7 @@ The general rule: each value follows the dissonance treatment of its own species
 
 **CP5.VERT.THIRD_QUARTER: a dissonant quarter on the third quarter**
 * Principle: Fux's licence of third species (pp.50–51 [S]): a passing note between consonances. Jeppesen: never, except after an accented half in stepwise descent (the first or second of the two quarters may then dissonate); rising, only the second may (pp.143–144 [S]).
-* Severity: error; `third_quarter`: S and L = "passing", R = "after_half_descending".
+* Severity: error; `third_quarter`: S and L = "passing", R = "after_half_descending". "passing_or_neighbour" (used by `salzer-schachter`) also accepts a neighbour note allowed by `dissonant_neighbour`, between consonances (S&S pp.59, 105 [S]). Fixture SS5-THIRD-QUARTER-NEIGHBOUR.
 * Fixtures F5-THIRD-UP (-REN), F5-THIRD-DOWN-REN, F5-THIRD-AFTER-QUARTERS (-REN).
 
 **CP3.CAMBIATA.UP**: as in third species. In fifth species the dissonant (second) note of the cambiata is always a quarter; its third note may be a quarter or a half, and after a half the line moves on freely (Jeppesen pp.144–145 [S]). The checker still asks for the step up from the third note to the fourth, as in third species [I]. Fixtures F5-CAMBIATA, F5-CAMBIATA-UP.
@@ -227,6 +227,8 @@ All earlier parameters still apply. CP2 rules and the CP3 rules not named above 
 | `open_imperfect_after_rest` | no | no | yes | Jeppesen p.125 |
 | `repeat` | error | inherit | error | S&S p.101; Jeppesen p.94 |
 | `mel_leap_severity` | warning | suggestion | suggestion | as fourth species |
+
+`salzer-schachter` sets `dissonant_neighbour` = both, `third_quarter` = passing_or_neighbour and `cambiata_up` = off, plus the first-species settings of `rule-profile-comparison.md` §9.
 
 The defaults the maintainer's view would most change are open questions Q47 (two quarters before an untied half), Q49 (the resolution on the second quarter) and Q51 (accented perfects with a half between).
 

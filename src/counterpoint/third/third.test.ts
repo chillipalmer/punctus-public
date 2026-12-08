@@ -49,7 +49,7 @@ const line = (s: string) =>
     .map((t) => (t === "_" || t === "?" ? null : parsePitch(t)));
 
 describe("third-species fixtures", () => {
-  it("has the 69 fixtures of the contract", () => expect(FIXTURES.length).toBe(69));
+  it("has the 76 fixtures of the contract", () => expect(FIXTURES.length).toBe(76));
 
   it.each(FIXTURES.map((f) => [f.id, f] as const))("%s", (_id, fx) => {
     const { findings, deferred } = analyse3(
@@ -185,7 +185,12 @@ describe("third species against the reference checker", () => {
           bars.push(q.join(" "));
         }
       }
-      const profile = r.pick(["strict-fux-2v", "fux-literal", "renaissance-vocal"]);
+      const profile = r.pick([
+        "strict-fux-2v",
+        "fux-literal",
+        "renaissance-vocal",
+        "salzer-schachter",
+      ]);
       const params: Record<string, unknown> = {};
       if (r.chance(0.15)) params.dissonant_neighbour = r.pick(["none", "lower", "both"]);
       if (r.chance(0.15)) params.cambiata_up = r.pick(["off", "warning"]);

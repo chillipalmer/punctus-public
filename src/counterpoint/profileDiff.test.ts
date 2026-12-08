@@ -9,6 +9,11 @@ describe("profile differences", () => {
       { kind: "rule", ruleId: "MEL.REPEAT.TRIPLE", from: "error", to: "warning" },
       { kind: "param", name: "closing_classes", from: "1, 8", to: "1, 5, 8" },
     ]);
+    expect(profileDifferences("salzer-schachter")).toEqual([
+      { kind: "rule", ruleId: "CP1.OVERLAP", from: "suggestion", to: "warning" },
+      { kind: "rule", ruleId: "CP1.PERFECT.CONSECUTIVE_CONTRARY", from: "off", to: "error" },
+      { kind: "param", name: "crossing_suggest_bars", from: "4", to: "0" },
+    ]);
     expect(profileDifferences("kennan-tonal-1to1")).toContainEqual(
       expect.objectContaining({ kind: "rule", ruleId: "CP1.PERFECT.CONSECUTIVE_CONTRARY" }),
     );

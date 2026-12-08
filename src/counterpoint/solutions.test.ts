@@ -121,7 +121,7 @@ describe("an answer for every library exercise (reliability pass)", () => {
   // every cantus, species, side and profile a student can choose: about 30 minutes (SLOW=1)
   it.runIf(process.env.SLOW)("in every species, side and profile", { timeout: 3_600_000 }, () => {
     const missing: string[] = [];
-    for (const id of ["strict-fux-2v", "fux-literal", "renaissance-vocal"]) {
+    for (const id of ["strict-fux-2v", "fux-literal", "renaissance-vocal", "salzer-schachter"]) {
       const ref = { id, version: PROFILES[id]?.version ?? "" };
       for (const e of LIBRARY)
         for (const pos of ["above", "below"] as const)

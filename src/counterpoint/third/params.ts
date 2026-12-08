@@ -20,11 +20,14 @@ export interface Params3 extends Params {
   rest_quarters: number;
   /** CP3.RHYTHM.BAR: the shapes allowed in the penultimate bar. */
   penult_shapes: readonly PenultShape[];
-  /** CP3.VERT.THIRD_BEAT: "passing" is Fux's licence (pp.50–51); "never" is Jeppesen's. */
-  third_beat: "passing" | "never";
+  /** CP3.VERT.THIRD_BEAT: "passing" is Fux's licence (pp.50–51); "never" is Jeppesen's;
+   * "passing_or_neighbour" adds S&S's occasional neighbour there (p.59). */
+  third_beat: "passing" | "never" | "passing_or_neighbour";
   /** CP3.VERT.WEAK_DISSONANCE: which dissonant neighbour notes a weak quarter may hold. */
   dissonant_neighbour: "none" | "lower" | "both";
   cambiata_up: Sev;
+  /** The double neighbour (S&S pp.59–62): allowed, or judged as a skip into or out of a dissonance. */
+  double_neighbour: boolean;
   near_perfects: Sev;
   downbeat_perfect_run: Sev;
   open_imperfect_after_rest: boolean;
@@ -67,6 +70,7 @@ export const DEFAULT_PARAMS3: Params3 = {
   third_beat: "passing",
   dissonant_neighbour: "lower",
   cambiata_up: "error",
+  double_neighbour: false,
   near_perfects: "error",
   downbeat_perfect_run: "warning",
   open_imperfect_after_rest: false,
@@ -105,6 +109,20 @@ export const PROFILES3: Readonly<Record<string, Partial<Params3>>> = {
     leading_tone: "suggestion",
     consecutive_perfect_contrary: "warning",
     crossing_suggest_bars: 0,
+  },
+  // Salzer and Schachter, Counterpoint in Composition (rule-profile-comparison.md §9): antiparallel
+  // fifths and octaves are to be avoided (p.18), overlap is avoided (p.19), and crossings are best
+  // excluded at this stage (p.19).
+  "salzer-schachter": {
+    consecutive_perfect_contrary: "error",
+    overlap: "warning",
+    crossing_suggest_bars: 0,
+    // both dissonant neighbours (pp.58-59), a third-quarter neighbour used sparingly (p.59), the
+    // double neighbour (pp.59-62) and the upward cambiata (p.63)
+    dissonant_neighbour: "both",
+    third_beat: "passing_or_neighbour",
+    double_neighbour: true,
+    cambiata_up: "off",
   },
   "renaissance-vocal": {
     minor_sixth_down: "error",

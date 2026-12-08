@@ -130,8 +130,8 @@ A finding carries: rule ID, severity, voice IDs, note IDs, bar range, evidence (
 * Fixtures: F01 (the brief's C4–D4 against G4–A4), F02 (the corrected G4–F4 yields P5 → m3, contrary), F03, F04, F06, F07, F08, F09, F12, O6, O8. Negative cases: F10 (oblique), F11 (contrary), F16.
 
 **CP1.PERFECT.CONSECUTIVE_CONTRARY: same perfect class twice by contrary motion**
-* Principle: some teachers hold that consecutive fifths or octaves are not saved by contrary motion [E]. **None of the three sources says this.** Fux's Rule 1 explicitly allows perfect to perfect by contrary motion (Fux 1725 p.42 [S]), and his Fig.11 shows P5 → P8 by contrary motion approved [S-ex]. Kennan bans parallel and similar approaches only (pp.20–21 [S]). Belkin argues against blanket bans (p.16 [S]).
-* Window: local-pair. **Profile option** `consecutive_perfect_contrary` ∈ {off, info, warning, error}. Default **off** in `strict-fux-2v`, following Fux. A teacher can raise it.
+* Principle: some teachers hold that consecutive fifths or octaves are not saved by contrary motion [E]. **None of the three sources says this**, but two later ones do: Salzer and Schachter's "antiparallel" fifths and octaves "are to be avoided" (S&S p.18 [S]), and Gauldin 18c forbids them (pp.46–47 [S]). Fux's Rule 1 explicitly allows perfect to perfect by contrary motion (Fux 1725 p.42 [S]), and his Fig.11 shows P5 → P8 by contrary motion approved [S-ex]. Kennan bans parallel and similar approaches only (pp.20–21 [S]). Belkin argues against blanket bans (p.16 [S]).
+* Window: local-pair. **Profile option** `consecutive_perfect_contrary` ∈ {off, info, warning, error}. Default **off** in `strict-fux-2v`, following Fux. A teacher can raise it. Error in `kennan-tonal-1to1` and `salzer-schachter`, warning in `gran-lectures`. Fixture SS1-ANTIPARALLEL-8.
 * Detection: `perfect_class(v[i]) = perfect_class(v[i+1]) ≠ none` and motion = contrary.
 * Fixtures: F05A (default: nothing reported), F05B (option set to error).
 
@@ -203,7 +203,7 @@ A finding carries: rule ID, severity, voice IDs, note IDs, bar range, evidence (
 **CP1.OVERLAP: voices overlap without crossing** (Q16, adopted by the maintainer 2026-12-03)
 * Principle: "If, without crossing parts, the lower voice moves to a tone higher than the preceding tone of the upper voice, or if the upper voice descends to a tone lower than the previous one of the lower voice, the parts are said to overlap … avoid the use of overlap" (S&S p.19 [S]). Fux, Jeppesen and Gauldin do not discuss it on the pages read.
 * Window: local-pair. Detection: the voices are uncrossed in both bars, the first bar is not a unison, and `lower[i+1] > upper[i]` or `upper[i+1] < lower[i]` (by pitch) [I].
-* Severity: suggestion (parameter `overlap`, or off). A profile modelled on S&S would make it a warning. Fux's Figs. 5 and 14 raise no overlap.
+* Severity: suggestion (parameter `overlap`, or off). Warning in `salzer-schachter` (fixture SS1-OVERLAP). Fux's Figs. 5 and 14 raise no overlap.
 * Fixtures: F42, F31, F36.
 
 **CP1.LEAP.SIMULTANEOUS: both voices skip the same way**

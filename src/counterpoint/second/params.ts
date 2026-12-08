@@ -18,6 +18,9 @@ export interface Params2 extends Params {
   flat_mixed: Sev;
   accented_perfects: Sev;
   accented_save_leap: number;
+  /** S&S pp.41-42: accented perfects saved by a stepwise contrary approach and a stepwise
+   * continuation in the same direction. */
+  accented_save_step: boolean;
   accented_direct: Sev;
   afterbeat_perfects: Sev;
   weak_unison_exit: Sev;
@@ -65,6 +68,7 @@ export const DEFAULT_PARAMS2: Params2 = {
   flat_mixed: "warning",
   accented_perfects: "error",
   accented_save_leap: 4,
+  accented_save_step: false,
   accented_direct: "error",
   afterbeat_perfects: "off",
   weak_unison_exit: "suggestion",
@@ -105,6 +109,24 @@ export const PROFILES2: Readonly<Record<string, Partial<Params2>>> = {
     leading_tone: "suggestion",
     consecutive_perfect_contrary: "warning",
     crossing_suggest_bars: 0,
+  },
+  // Salzer and Schachter, Counterpoint in Composition (rule-profile-comparison.md §9): antiparallel
+  // fifths and octaves are to be avoided (p.18), overlap is avoided (p.19), and crossings are best
+  // excluded at this stage (p.19).
+  "salzer-schachter": {
+    consecutive_perfect_contrary: "error",
+    overlap: "warning",
+    crossing_suggest_bars: 0,
+    // accented perfects: "as a rule ... avoided", occasionally justified (pp.41-42); no saving skip
+    accented_perfects: "warning",
+    accented_save_leap: 0,
+    accented_save_step: true,
+    // a perfect between downbeats reached by similar motion: "no new problems" (p.42)
+    accented_direct: "off",
+    // the leading tone on the second half of the penultimate bar; no fifth asked for before it (p.42)
+    penult_fifth: "off",
+    // 3:1: a passing dissonance on either weak beat (pp.76-77)
+    ternary_dissonant_beats: [2, 3],
   },
   "renaissance-vocal": {
     minor_sixth_down: "error",

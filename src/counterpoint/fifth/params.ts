@@ -45,9 +45,9 @@ export interface Params5 extends Params {
   /** CP5.VERT.WEAK_DISSONANCE: a dissonant half after a quarter (Jeppesen p.142). */
   half_after_quarter: Sev;
   /** Dissonant neighbour quarters allowed (Jeppesen p.144). */
-  dissonant_neighbour: "none" | "lower" | "lower_or_upper_before_long";
+  dissonant_neighbour: "none" | "lower" | "lower_or_upper_before_long" | "both";
   /** CP5.VERT.THIRD_QUARTER (Fux pp.50–51; Jeppesen pp.143–144). */
-  third_quarter: "passing" | "after_half_descending";
+  third_quarter: "passing" | "after_half_descending" | "passing_or_neighbour";
   cambiata_up: Sev;
   /** CP5.VERT.UNISON: a weak unison left by skip (S&S p.106). */
   unison_exit: Sev;
@@ -170,6 +170,19 @@ export const PROFILES5: Readonly<Record<string, Partial<Params5>>> = {
     leading_tone: "suggestion",
     consecutive_perfect_contrary: "warning",
     crossing_suggest_bars: 0,
+  },
+  // Salzer and Schachter, Counterpoint in Composition (rule-profile-comparison.md §9): antiparallel
+  // fifths and octaves are to be avoided (p.18), overlap is avoided (p.19), and crossings are best
+  // excluded at this stage (p.19).
+  "salzer-schachter": {
+    consecutive_perfect_contrary: "error",
+    overlap: "warning",
+    crossing_suggest_bars: 0,
+    // quarters follow third species (p.105): both dissonant neighbours (pp.58-59), a third-quarter
+    // neighbour used sparingly (p.59), the upward cambiata (p.63)
+    dissonant_neighbour: "both",
+    third_quarter: "passing_or_neighbour",
+    cambiata_up: "off",
   },
   "renaissance-vocal": {
     minor_sixth_down: "error",

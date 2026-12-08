@@ -86,7 +86,7 @@ Severity columns name the three profiles with third-species settings: **S** = `s
   * Cherubini: the second, third and fourth crotchets may be dissonant if each dissonance stands between two concords and moves by step (p.15 [S]).
   * Jeppesen: only consonances on the first and third quarters. He notes Fux's licence and says the style of Palestrina does not bear it out (pp.123–124 [S]).
 * Detection: a dissonant third quarter. It is allowed in S and L if it is a passing note whose neighbours (the second and fourth quarters) are consonant, Fux's condition. Otherwise it is reported.
-* Severity: `third_beat`: S = error unless Fux's passing case; L = the same; R = error always (Jeppesen).
+* Severity: `third_beat`: S = error unless Fux's passing case; L = the same; R = error always (Jeppesen). `passing_or_neighbour` (used by `salzer-schachter`) also accepts a neighbour note allowed by `dissonant_neighbour`, between consonances: S&S allow one there "sparingly" (p.59 [S]). Fixture SS3-THIRD-QUARTER-NEIGHBOUR.
 * Fixtures: F3-03 (a neighbour note), F3-04 (Fux's case: nothing), F3-04-REN, F3-04-DEF (deferred), O3-02-REN.
 * Note: with the counterpoint below CF1, O3-02's penultimate bar uses Fux's licence (C4 A3 B3 C#4: the fourth B3 passes between two consonances). Under `renaissance-vocal` that bar is an error, and a whole note or two halves there (allowed in that profile) is the way out.
 
@@ -194,7 +194,7 @@ As in second species.
 
 ## 4. Rules considered and not adopted
 
-* **The double neighbour** (S&S pp.59–62 [S]): the line moves from one neighbour of a note to the other before returning, so two dissonances are separated by a third. S&S calls it a legitimate idiom used since the Middle Ages, and notes that Fux excluded it (p.60 n.1 [S]). Under every profile here it is reported as a skip into or out of a dissonance, which matches Fux and Jeppesen (fixture F3-23). An S&S-style profile could allow it; open question Q30.
+* **The double neighbour** (S&S pp.59–62 [S]): the line moves from one neighbour of a note to the other before returning, so two dissonances are separated by a third. S&S calls it a legitimate idiom used since the Middle Ages, and notes that Fux excluded it (p.60 n.1 [S]). Under strict, fux-literal and renaissance-vocal it is reported as a skip into or out of a dissonance, which matches Fux and Jeppesen (fixture F3-23). `salzer-schachter` allows it (parameter `double_neighbour`, added 2026-12-08, ruleVersion 3.3.0; open question Q30): one bar of quarters holding the main tone (consonant) on the downbeat, its upper and lower neighbours a step away in either order on the second and third quarters, and the main tone again on the fourth (S&S: "This idiom must begin on the first beat of the measure", p.62). Either neighbour may be consonant. Fixtures SS3-DOUBLE-NEIGHBOUR (and -STRICT, -NO-RETURN). S&S's advice to continue it by step in the same direction (p.62) is not judged.
 * **Consonant embellishing tones** (S&S p.59 [S]): a consonant note decorated by a skip of up to a fourth. They raise nothing under the rules above, which is what S&S intends.
 * **Two dissonances in succession** (S&S p.57 [S]; Cherubini p.16 [S]): a diminished fifth and a perfect fourth filling a fourth by step. Both sources allow it; the passing-note rule above accepts each note as passing as long as the run is stepwise in one direction. Not separately judged.
 * **Climax placement** (S&S pp.65–66 [S]; Jeppesen p.122 [S]): the climax should fall on a strong quarter, and toward the end rather than at the very end. These are matters of quality, not correctness: they belong to the solution ranking.
@@ -212,6 +212,7 @@ All first- and second-species parameters still apply, except as listed. CP2.PERF
 | `third_beat` | Fux's passing case only | Fux's passing case only | never | Fux pp.50–51; Jeppesen pp.123–124 |
 | `dissonant_neighbour` | lower | none | lower | Jeppesen pp.124–125; Fux (none shown) |
 | `cambiata_up` | error | error | error | S&S p.63 allows it |
+| `double_neighbour` | no | no | no | S&S pp.59–62 allow it |
 | `near_perfects` | error | off | warning | S&S p.64; Cherubini p.16; Jeppesen p.126 |
 | `downbeat_perfect_run` | warning | off | off | S&S pp.64–65 |
 | `open_imperfect_after_rest` | no | no | yes | Jeppesen p.125 |
@@ -222,6 +223,8 @@ All first- and second-species parameters still apply, except as listed. CP2.PERF
 | `repeat` | error | inherit | error | [S-ex]; Jeppesen p.111 |
 | `mel_leap_severity` | warning | suggestion | warning | as second species |
 | `ambitus_warn_semis` | 17 | 17 | 17 | [P] |
+
+`salzer-schachter` sets `dissonant_neighbour` = both, `third_beat` = passing_or_neighbour, `double_neighbour` = yes and `cambiata_up` = off, plus the first-species settings of `rule-profile-comparison.md` §9.
 
 The defaults the maintainer's view would change are open questions Q33 (`dissonant_neighbour`), Q34 (`third_beat`) and Q35 (`near_perfects`); Q36 covers the lighter melodic rules.
 
