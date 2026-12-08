@@ -629,14 +629,21 @@ export function analyse4(
   if (penLast && penLast.pitch && fin && fin.pitch) {
     const pen = ivOf(penLast) as Interval;
     const [q, s] = cfPosition === "lower" ? ["M", 6] : ["m", 3];
-    if (!(pen.quality === q && pen.simple === s))
+    // the unraised quality is accepted where the raise is optional (gran-lectures)
+    const unraised = cfPosition === "lower" ? "m" : "M";
+    const okQ = pen.quality === q || (params.leading_tone !== "error" && pen.quality === unraised);
+    if (!(okQ && pen.simple === s))
       add("CP1.CAD.PENULT_INTERVAL", "error", [n - 2], ivName(pen), [penLast]);
     if (melodic(penLast.pitch, fin.pitch).size !== 2)
       add("CP1.CAD.APPROACH", "error", [n - 2, n - 1], "", [penLast, fin]);
     if (raise !== undefined && penLast.pitch.step === raise && penLast.pitch.alter === 0)
-      add("CP1.CAD.LEADING_TONE", "error", [n - 2], `${name(penLast.pitch)} should be raised`, [
-        penLast,
-      ]);
+      add(
+        "CP1.CAD.LEADING_TONE",
+        params.leading_tone,
+        [n - 2],
+        `${name(penLast.pitch)} should be raised`,
+        [penLast],
+      );
     const pd = down.get(n - 2);
     if (pd && !pd.whole) {
       const good = cfPosition === "lower" ? ["7-6"] : ["2-3", "9-10"];

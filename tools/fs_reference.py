@@ -163,6 +163,12 @@ class Params:
     # bars, so fux-literal lowers this to a warning.
     repeat_triple: str = "error"               # error | warning
     crossing_suggest_bars: int = 4
+    # CP1.CAD.LEADING_TONE severity: error, or suggestion where the raised leading tone is
+    # customary but optional (the Gran lecture series, Part 3)
+    leading_tone: str = "error"
+    # CP1.IMPERFECT.RUN severity: the Gran lecture series finds three parallel thirds "a little
+    # too much" (Part 3), which Fux's own figures often have, so that profile only suggests
+    imperfect_run: str = "warning"
     # Profile options (the maintainer, 2026-12-03: configurable, not fixed)
     consecutive_perfect_contrary: str = "off"   # off|info|warning|error. Fux Rule 1 (1725 p.42) allows contrary motion
     closing_classes: tuple = ("1", "8")         # add "5" to allow a final fifth
@@ -339,7 +345,7 @@ def analyse(final: str, cf, cpt, cf_position: str, fragment: bool = False, param
             end = i if cont else i - 1
             length = end - run_start + 1
             if length > params.max_parallel_imperfect_run:
-                add("CP1.IMPERFECT.RUN", "warning", [run_start + 1, end + 1], f"{length} consecutive")
+                add("CP1.IMPERFECT.RUN", params.imperfect_run, [run_start + 1, end + 1], f"{length} consecutive")
             run_start = None
 
     # ---- melodic rules on the counterpoint ------------------------------
@@ -505,7 +511,9 @@ def analyse(final: str, cf, cpt, cf_position: str, fragment: bool = False, param
     if have[n - 2] and have[n - 1]:
         pen = ivs[n - 2]
         want = ("M", 6) if cf_position == "lower" else ("m", 3)
-        if not (pen.quality == want[0] and pen.simple == want[1]):
+        unraised = "m" if cf_position == "lower" else "M"  # accepted where the raise is optional (gran-lectures)
+        ok_q = pen.quality == want[0] or (params.leading_tone != "error" and pen.quality == unraised)
+        if not (ok_q and pen.simple == want[1]):
             add("CP1.CAD.PENULT_INTERVAL", "error", [n - 1], f"{pen.name}, expected {want[0]}{want[1]} (or compound)")
         civ, cd = melodic(cpt[n - 2], cpt[n - 1])
         if civ.size != 2:
@@ -513,7 +521,7 @@ def analyse(final: str, cf, cpt, cf_position: str, fragment: bool = False, param
         if final in CADENTIAL_RAISE:
             p = cpt[n - 2]
             if p.step == CADENTIAL_RAISE[final] and p.alter == 0:
-                add("CP1.CAD.LEADING_TONE", "error", [n - 1], f"{p} should be raised")
+                add("CP1.CAD.LEADING_TONE", params.leading_tone, [n - 1], f"{p} should be raised")
     else:
         deferred.update({"CP1.CAD.PENULT_INTERVAL", "CP1.CAD.APPROACH", "CP1.CAD.LEADING_TONE"})
     # leading tone approached by an ascending skip (Jeppesen p.111)

@@ -134,6 +134,14 @@ PROFILES5 = {
         "mel_leap_severity": "suggestion",
         "outline_dissonant": "off",
     },
+    # The Gran lecture series (YouTube, 2019; rule-profile-comparison.md §8): the leading tone is
+    # customary but optional (Part 3), consecutive perfect intervals are avoided even by
+    # contrary motion (Part 3), and voice crossing is avoided where possible (Part 3).
+    "gran-lectures": {
+        "leading_tone": "suggestion",
+        "consecutive_perfect_contrary": "warning",
+        "crossing_suggest_bars": 0,
+    },
     "renaissance-vocal": {
         "minor_sixth_down": "error",
         "suspended_fifths_4_5": "error",
@@ -794,13 +802,15 @@ def analyse5(final: str, cf, bars, cf_position: str, fragment: bool = False, par
     if cad is not None and cad.pitch is not None and fin is not None and fin.pitch is not None:
         pen = iv_of(cad)
         want = ("M", 6) if cf_position == "lower" else ("m", 3)
-        if not (pen.quality == want[0] and pen.simple == want[1]):
+        unraised = "m" if cf_position == "lower" else "M"  # accepted where the raise is optional (gran-lectures)
+        ok_q = pen.quality == want[0] or (params.leading_tone != "error" and pen.quality == unraised)
+        if not (ok_q and pen.simple == want[1]):
             add("CP1.CAD.PENULT_INTERVAL", "error", [pen_bar], f"{pen.name}, expected {want[0]}{want[1]} (or compound)")
         civ, _ = melodic(cad.pitch, fin.pitch)
         if civ.size != 2:
             add("CP1.CAD.APPROACH", "error", [pen_bar, n - 1], f"counterpoint moves {civ.name} into the final")
         if final in CADENTIAL_RAISE and cad.pitch.step == CADENTIAL_RAISE[final] and cad.pitch.alter == 0:
-            add("CP1.CAD.LEADING_TONE", "error", [pen_bar], f"{cad.pitch} should be raised")
+            add("CP1.CAD.LEADING_TONE", params.leading_tone, [pen_bar], f"{cad.pitch} should be raised")
         pd = at.get((pen_bar, 0))
         if pd is not None and pd.dur != 8:
             good = ("7-6",) if cf_position == "lower" else ("2-3", "9-10")

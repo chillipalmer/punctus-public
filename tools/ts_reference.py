@@ -89,6 +89,14 @@ PROFILES3 = {
         "mel_leap_severity": "suggestion",
         "outline_dissonant": "off",
     },
+    # The Gran lecture series (YouTube, 2019; rule-profile-comparison.md §8): the leading tone is
+    # customary but optional (Part 3), consecutive perfect intervals are avoided even by
+    # contrary motion (Part 3), and voice crossing is avoided where possible (Part 3).
+    "gran-lectures": {
+        "leading_tone": "suggestion",
+        "consecutive_perfect_contrary": "warning",
+        "crossing_suggest_bars": 0,
+    },
     "renaissance-vocal": {
         "minor_sixth_down": "error",
         "rest_quarters": 3,
@@ -489,13 +497,15 @@ def analyse3(final: str, cf, bars, cf_position: str, fragment: bool = False, par
     if last_pen is not None and last_pen.pitch is not None and fin is not None and fin.pitch is not None:
         pen_iv = iv_of(last_pen)
         want = ("M", 6) if cf_position == "lower" else ("m", 3)
-        if not (pen_iv.quality == want[0] and pen_iv.simple == want[1]):
+        unraised = "m" if cf_position == "lower" else "M"  # accepted where the raise is optional (gran-lectures)
+        ok_q = pen_iv.quality == want[0] or (params.leading_tone != "error" and pen_iv.quality == unraised)
+        if not (ok_q and pen_iv.simple == want[1]):
             add("CP1.CAD.PENULT_INTERVAL", "error", [n - 2], f"{pen_iv.name}, expected {want[0]}{want[1]} (or compound)")
         civ, _ = melodic(last_pen.pitch, fin.pitch)
         if civ.size != 2:
             add("CP1.CAD.APPROACH", "error", [n - 2, n - 1], f"counterpoint moves {civ.name} into the final")
         if final in CADENTIAL_RAISE and last_pen.pitch.step == CADENTIAL_RAISE[final] and last_pen.pitch.alter == 0:
-            add("CP1.CAD.LEADING_TONE", "error", [n - 2], f"{last_pen.pitch} should be raised")
+            add("CP1.CAD.LEADING_TONE", params.leading_tone, [n - 2], f"{last_pen.pitch} should be raised")
     else:
         deferred.update({"CP1.CAD.PENULT_INTERVAL", "CP1.CAD.APPROACH", "CP1.CAD.LEADING_TONE"})
     lt_pc = (P(final + "4").midi - 1) % 12

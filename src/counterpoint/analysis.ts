@@ -179,7 +179,7 @@ function analyseSpecies(score: Score, options: AnalyseOptions): Analysis {
       deferred.push({ ruleId: rule.id, needs: waits });
       continue;
     }
-    for (const raw of rule.evaluate(ctx, profile.params)) {
+    for (const raw of rule.evaluate(ctx, profile.params, profile.rules)) {
       const severity = isLesson
         ? (profile.rules[rule.id]?.severity ?? "error")
         : severityFor(rule, raw, profile);

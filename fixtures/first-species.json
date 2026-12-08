@@ -1,8 +1,9 @@
 {
- "version": "0.7.0",
+ "version": "0.8.0",
  "profile": "strict-fux-2v",
  "notes": "Pitch spelling in scientific notation (C4 = middle C). '_' = bar not yet entered. 'bar' is the first bar of the finding's range. Fragments skip opening, cadence and whole-line rules and treat every unison as interior.",
  "changelog": [
+  "0.8.0 (2026-12-08): gran-lectures profile (rule-profile-comparison.md §8): G1-FUX-FIG6, G1-FUX-FIG13, G1-UNRAISED, G1-CONTRARY-5, G1-THIRDS-RUN-3. New options leading_tone and imperfect_run (severities of CP1.CAD.LEADING_TONE and CP1.IMPERFECT.RUN); where leading_tone is not an error, CP1.CAD.PENULT_INTERVAL accepts the unraised quality. No existing expectation changed.",
   "0.7.0 (2026-12-08): Fux's remaining first-species figures as fixtures: X-FUX-FIG6, -FIG11, -FIG12, -FIG13, -FIG15 (and -FIG15-LIT), -FIG21, -FIG22, -FIG23, from Gotham's CC0 encoding checked against Mann 1965 (Fig.22's octave slip corrected). New option repeat_triple (MEL.REPEAT.TRIPLE severity, Q60). No existing expectation changed.",
   "0.6.0 (2026-12-03, M2): F49A–F54 add fixtures for the six rules that had none (CP1.UNISON.LEFT_BY_SKIP both cases, MEL.REPEAT.COUNT, MEL.RANGE.AMBITUS, CP1.PROPORTION.PERFECT, CP1.CLIMAX.COINCIDENT, CP1.CROSSING.EXTENDED). No existing expectation changed.",
   "0.5.0 (2026-12-03): consecutive-leap decision (the maintainer): octave split 4+5 accepted; MEL.LEAP.OUTLINE_NO_TURN, MEL.LEAP.RUN and option MEL.LEAP.CONSECUTIVE_STRICT added. New F44-F48; O9 gains MEL.LEAP.RUN (bars 6-9: C5-E5-A4-C#5) and O10 gains MEL.LEAP.OUTLINE_NO_TURN (G4-B4-D5 then E5)."
@@ -1898,6 +1899,191 @@
      "rule": "CP1.CROSS_RELATION.TRITONE",
      "severity": "info",
      "bar": 10
+    }
+   ]
+  },
+  {
+   "id": "G1-FUX-FIG6",
+   "description": "Fux Fig.6 under the gran-lectures settings: its run of three parallel sixths (bars 5-7) is now a suggestion, which the lectures call \"a little too much\"; nothing else changes from strict.",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965, and against Mann's printed intervals; also shown in the app as a model solution (src/library/models.ts))",
+   "sources": [
+    "Fux/Mann p.31 Fig.6",
+    "Gotham, species encodings (CC0), Part I",
+    "Gran, Species Counterpoint (YouTube, 2019), Part 3"
+   ],
+   "final": "D",
+   "cfPosition": "upper",
+   "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D3 D3 A3 F3 E3 D3 F3 C4 D4 C#4 D4",
+   "fragment": false,
+   "params": {
+    "max_parallel_imperfect_run": 2,
+    "crossing_suggest_bars": 0,
+    "imperfect_run": "suggestion",
+    "leading_tone": "suggestion",
+    "consecutive_perfect_contrary": "warning"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.IMPERFECT.RUN",
+     "severity": "suggestion",
+     "bar": 5
+    },
+    {
+     "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+     "severity": "warning",
+     "bar": 6
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "bar": 7
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 9
+    }
+   ]
+  },
+  {
+   "id": "G1-FUX-FIG13",
+   "description": "Fux Fig.13 under the gran-lectures settings: three parallel thirds or sixths become a suggestion, not a warning (Fux writes them).",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965, and against Mann's printed intervals; also shown in the app as a model solution (src/library/models.ts))",
+   "sources": [
+    "Fux/Mann p.36 Fig.13",
+    "Gotham, species encodings (CC0), Part I",
+    "Gran, Species Counterpoint (YouTube, 2019), Part 3"
+   ],
+   "final": "F",
+   "cfPosition": "lower",
+   "cf": "F3 G3 A3 F3 D3 E3 F3 C4 A3 F3 G3 F3",
+   "cpt": "F4 E4 C4 F4 F4 G4 A4 G4 C4 F4 E4 F4",
+   "fragment": false,
+   "params": {
+    "max_parallel_imperfect_run": 2,
+    "crossing_suggest_bars": 0,
+    "imperfect_run": "suggestion",
+    "leading_tone": "suggestion",
+    "consecutive_perfect_contrary": "warning"
+   },
+   "expect": [
+    {
+     "rule": "CP1.IMPERFECT.RUN",
+     "severity": "suggestion",
+     "bar": 5
+    },
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "bar": 8
+    }
+   ]
+  },
+  {
+   "id": "G1-UNRAISED",
+   "description": "Fux Fig.6 with the leading tone left unraised (C for C#). Under gran-lectures the raise is customary but optional: one suggestion, and the penultimate major third is accepted. Under strict the same line has two errors (CP1.CAD.LEADING_TONE and CP1.CAD.PENULT_INTERVAL).",
+   "provenance": "original (a one-note variant of Fux Fig.6)",
+   "sources": [
+    "Fux/Mann p.31 Fig.6",
+    "Gran, Species Counterpoint (YouTube, 2019), Part 3"
+   ],
+   "final": "D",
+   "cfPosition": "upper",
+   "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D3 D3 A3 F3 E3 D3 F3 C4 D4 C4 D4",
+   "fragment": false,
+   "params": {
+    "max_parallel_imperfect_run": 2,
+    "crossing_suggest_bars": 0,
+    "imperfect_run": "suggestion",
+    "leading_tone": "suggestion",
+    "consecutive_perfect_contrary": "warning"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.IMPERFECT.RUN",
+     "severity": "suggestion",
+     "bar": 5
+    },
+    {
+     "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+     "severity": "warning",
+     "bar": 6
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "bar": 7
+    },
+    {
+     "rule": "CP1.CAD.LEADING_TONE",
+     "severity": "suggestion",
+     "bar": 10
+    }
+   ]
+  },
+  {
+   "id": "G1-CONTRARY-5",
+   "description": "Consecutive fifths by contrary motion (a twelfth to a fifth): the lectures avoid consecutive perfect intervals even in contrary motion, so gran-lectures warns (strict allows it).",
+   "provenance": "original",
+   "sources": [
+    "Gran, Species Counterpoint (YouTube, 2019), Part 3"
+   ],
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "G4 A3",
+   "cpt": "C3 D3",
+   "fragment": true,
+   "params": {
+    "max_parallel_imperfect_run": 2,
+    "crossing_suggest_bars": 0,
+    "imperfect_run": "suggestion",
+    "leading_tone": "suggestion",
+    "consecutive_perfect_contrary": "warning"
+   },
+   "expect": [
+    {
+     "rule": "CP1.PERFECT.CONSECUTIVE_CONTRARY",
+     "severity": "warning",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "G1-THIRDS-RUN-3",
+   "description": "Three parallel thirds in a row: \"a little too much\" in the lectures, a suggestion under gran-lectures (strict allows three).",
+   "provenance": "original",
+   "sources": [
+    "Gran, Species Counterpoint (YouTube, 2019), Part 3"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4 D4 E4",
+   "cpt": "E4 F4 G4",
+   "fragment": true,
+   "params": {
+    "max_parallel_imperfect_run": 2,
+    "crossing_suggest_bars": 0,
+    "imperfect_run": "suggestion",
+    "leading_tone": "suggestion",
+    "consecutive_perfect_contrary": "warning"
+   },
+   "expect": [
+    {
+     "rule": "CP1.IMPERFECT.RUN",
+     "severity": "suggestion",
+     "bar": 1
     }
    ]
   }

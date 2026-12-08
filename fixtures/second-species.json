@@ -1,5 +1,5 @@
 {
- "version": "0.3.0",
+ "version": "0.4.0",
  "profile": "strict-fux-2v",
  "notes": "Second species (2:1), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; each bar holds two half notes, one whole note (only where the profile allows it, and always in the last bar), or 'r' plus a half note in the first bar. A fixture with \"ratio\": [3, 1] is ternary 3:1 (rulebook §8): three half notes per bar against a dotted-whole cantus, 'r' plus two half notes in the first bar, one dotted whole note in the last. '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/ss_reference.py. Fux's figures (except Joseph's uncorrected Fig.26 and Fig.42, whose cantus is not in the library) are also shown in the app as model solutions (src/library/models.ts).",
  "changelog": [
@@ -17,6 +17,11 @@
    "version": "0.3.0",
    "date": "2026-12-08",
    "change": "Ternary 3:1 (rulebook §8): Fux's Fig.46 (both halves, strict, fux-literal, renaissance-vocal), three original exercises on CF1 and six original fragments. Fixtures with \"ratio\": [3, 1] hold three half notes per bar. fux-literal lowers CP2.UNISON.WEAK_EXIT (left by skip) to a suggestion because of Fig.46. No existing expectation changed."
+  },
+  {
+   "version": "0.4.0",
+   "date": "2026-12-08",
+   "change": "gran-lectures profile (rule-profile-comparison.md §8): G2-FUX-FIG39, G2-UNRAISED. Where CP1.CAD.LEADING_TONE is not an error, CP1.CAD.PENULT_INTERVAL accepts the unraised quality. No existing expectation changed."
   }
  ],
  "fixtures": [
@@ -2502,6 +2507,120 @@
      "rule": "CP1.CROSS_RELATION.TRITONE",
      "severity": "info",
      "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "G2-FUX-FIG39",
+   "description": "Fux Fig.39 under gran-lectures: as strict, plus a suggestion where the voices cross (the lectures: crossing \"should be avoided if possible\").",
+   "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965, and against Mann's printed intervals; also shown in the app as a model solution (src/library/models.ts))",
+   "sources": [
+    "Fux/Mann p.47 Fig.39",
+    "Gotham, species encodings (CC0), Part I",
+    "Gran, Species Counterpoint (YouTube, 2019), Part 3"
+   ],
+   "final": "F",
+   "cfPosition": "upper",
+   "cf": "F3 G3 A3 F3 D3 E3 F3 C4 A3 F3 G3 F3",
+   "cpt": "r F3 | E3 C3 | F3 E3 | D3 C3 | Bb2 Bb3 | G3 C4 | A3 F3 | E3 C3 | F3 F2 | A2 D3 | C3 E3 | F3",
+   "fragment": false,
+   "profile": "gran-lectures",
+   "expect": [
+    {
+     "rule": "MEL.RANGE.AMBITUS",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP2.DOWNBEAT.SAME_RUN",
+     "severity": "suggestion",
+     "bar": 2
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 5
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 5
+    },
+    {
+     "rule": "CP1.CROSSING.EXTENDED",
+     "severity": "suggestion",
+     "bar": 6
+    },
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 6
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "bar": 6
+    },
+    {
+     "rule": "CP2.UNISON.WEAK_EXIT",
+     "severity": "suggestion",
+     "bar": 7
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 8
+    },
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 9
+    }
+   ]
+  },
+  {
+   "id": "G2-UNRAISED",
+   "description": "O2-01 with the leading tone left unraised (C5 for C#5) under gran-lectures: one suggestion, and the penultimate minor sixth is accepted. Under strict it has two errors.",
+   "provenance": "original",
+   "sources": [
+    "Gran, Species Counterpoint (YouTube, 2019), Part 3"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r A4 | D5 C5 | G4 C5 | B4 D5 | A4 B4 | C5 D5 | E5 B4 | D5 A4 | B4 C5 | D5",
+   "fragment": false,
+   "profile": "gran-lectures",
+   "expect": [
+    {
+     "rule": "CP2.DOWNBEAT.SAME_RUN",
+     "severity": "suggestion",
+     "bar": 3
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 7
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 7
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 8
+    },
+    {
+     "rule": "CP1.CAD.LEADING_TONE",
+     "severity": "suggestion",
+     "bar": 9
     }
    ]
   }

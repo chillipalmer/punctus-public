@@ -31,6 +31,11 @@ export const PROFILE_TEXT: Record<string, { line: string; draft?: string; unavai
       draft:
         "Draft: it will differ from the strict profile in rhythm, text setting and dissonance, which arrive with the later species.",
     },
+    "gran-lectures": {
+      line: "Strict species as taught in Jacob Gran's video lectures. The raised leading tone is optional, perfect intervals in a row are avoided even in contrary motion, and three thirds or sixths in a row or any crossing are pointed out.",
+      draft:
+        "Draft: built from the lecture transcripts. Everything they do not mention follows the strict profile.",
+    },
     "kennan-tonal-1to1": {
       line: "Tonal species in major and minor, after Kennan and Gauldin's eighteenth-century book.",
       draft:
@@ -43,6 +48,7 @@ export const PROFILE_ORDER = [
   "strict-fux-2v",
   "fux-literal",
   "renaissance-vocal",
+  "gran-lectures",
   "kennan-tonal-1to1",
 ] as const;
 
