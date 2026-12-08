@@ -51,4 +51,6 @@ export const SEVERITY_OPTIONS: Readonly<Record<string, string>> = {
   flat_mixed: "MEL.FLAT.MIXED",
   consecutive_perfect_contrary: "CP1.PERFECT.CONSECUTIVE_CONTRARY",
   repeat_triple: "MEL.REPEAT.TRIPLE",
+  leading_tone: "CP1.CAD.LEADING_TONE",
+  imperfect_run: "CP1.IMPERFECT.RUN",
 };

@@ -94,6 +94,18 @@ test("settings: the profile, theme and text size are kept", async ({ page }) => 
   await expect(settings).toContainText("closing classes: 1, 8 → 1, 5, 8");
 });
 
+test("settings: the lecture-series profile can be chosen and lists its differences", async ({
+  page,
+}) => {
+  await page.getByRole("button", { name: "Settings" }).click();
+  const settings = page.getByTestId("settings");
+  await settings.getByRole("radio", { name: /Gran lectures/ }).check();
+  await expect(settings).toContainText("The raised leading tone is optional");
+  const gran = settings.locator("details.profile-diff").filter({ hasText: "leading tone" });
+  await gran.first().click();
+  await expect(settings).toContainText("crossing suggest bars: 4 → 0");
+});
+
 test("a teacher's class link sets the profile, the mode and the exercises", async ({ page }) => {
   await page.getByRole("button", { name: "Settings" }).click();
   await page.getByText("For teachers: make a class link").click();

@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "profile": "strict-fux-2v",
   "notes": "Third species (4:1), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; a bar holds four quarter notes; the last bar one whole note; the penultimate bar two half notes or one whole note only where the profile allows it. 'r' = a quarter rest (opening quarters of the first bar only). '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/ts_reference.py. The X-FUX fixtures are Fux's Figs.55-60 (open question Q29), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
@@ -17,6 +17,11 @@
       "version": "0.3.0",
       "date": "2026-12-08",
       "change": "Open questions Q56-Q59 decided by the maintainer: fux-literal accepts what Fux writes in his own figures; the strict profile marks the descending minor sixth and the fifths around a 4-5 suspension below as warnings, and an early resolution on an eighth as on a quarter."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-08",
+      "change": "gran-lectures profile (rule-profile-comparison.md §8): G3-FUX-FIG60. Where CP1.CAD.LEADING_TONE is not an error, CP1.CAD.PENULT_INTERVAL accepts the unraised quality. No existing expectation changed."
     }
   ],
   "fixtures": [
@@ -1750,6 +1755,69 @@
           "rule": "CP3.VERT.DOWNBEAT_DISSONANCE",
           "severity": "error",
           "bar": 1
+        }
+      ]
+    },
+    {
+      "id": "G3-FUX-FIG60",
+      "description": "Fux Fig.60 under gran-lectures: as strict, plus a suggestion where the voices cross (the lectures: crossing \"should be avoided if possible\").",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
+      "sources": [
+        "Fux/Mann p.54 Fig.60",
+        "Gotham, species encodings (CC0), Part I",
+        "Gran, Species Counterpoint (YouTube, 2019), Part 3"
+      ],
+      "final": "F",
+      "cfPosition": "upper",
+      "cf": "F3 G3 A3 F3 D3 E3 F3 C4 A3 F3 G3 F3",
+      "cpt": "F2 F3 E3 D3 | E3 C3 D3 E3 | F3 E3 D3 C3 | D3 C3 Bb2 A2 | Bb2 F3 Bb3 A3 | G3 C3 C4 Bb3 | A3 G3 F3 D3 | E3 C3 D3 E3 | F3 E3 D3 C3 | D3 E3 F3 D3 | E3 C3 D3 E3 | F3",
+      "fragment": false,
+      "profile": "gran-lectures",
+      "expect": [
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.RANGE.AMBITUS",
+          "severity": "warning",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 4
+        },
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 5
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_STRICT",
+          "severity": "warning",
+          "bar": 5
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 5
+        },
+        {
+          "rule": "CP1.CROSSING.EXTENDED",
+          "severity": "suggestion",
+          "bar": 6
+        },
+        {
+          "rule": "CP3.MEL.LEAP_AFTER_RUN",
+          "severity": "suggestion",
+          "bar": 6
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 6
         }
       ]
     }

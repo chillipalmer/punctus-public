@@ -49,13 +49,22 @@ export const cadenceRules: Rule[] = [
         : [bars(ctx.n, ctx.n, intervalName(iv))];
     },
   ),
-  anchored("CP1.CAD.PENULT_INTERVAL", "both", cadenceDeferred, (ctx) => {
-    const pen = at(ctx.ivs, ctx.n - 2);
-    const [q, s] = ctx.cfPosition === "lower" ? (["M", 6] as const) : (["m", 3] as const);
-    return pen.quality === q && pen.simple === s
-      ? []
-      : [bars(ctx.n - 1, ctx.n - 1, `${intervalName(pen)}, expected ${q}${s} (or compound)`)];
-  }),
+  {
+    // 1.1.0: accepts the unraised quality where CP1.CAD.LEADING_TONE is not an error
+    ...anchored("CP1.CAD.PENULT_INTERVAL", "both", cadenceDeferred, (ctx, _params, rules) => {
+      const pen = at(ctx.ivs, ctx.n - 2);
+      const [q, s] = ctx.cfPosition === "lower" ? (["M", 6] as const) : (["m", 3] as const);
+      // where the raised leading tone is optional (gran-lectures), CP1.CAD.LEADING_TONE speaks
+      // for the unraised note, so the unraised quality (m6 above, M3 below) is accepted here
+      const lt = rules?.["CP1.CAD.LEADING_TONE"];
+      const unraisedOk = lt !== undefined && (!lt.enabled || lt.severity !== "error");
+      const unraised = ctx.cfPosition === "lower" ? "m" : "M";
+      return (pen.quality === q || (unraisedOk && pen.quality === unraised)) && pen.simple === s
+        ? []
+        : [bars(ctx.n - 1, ctx.n - 1, `${intervalName(pen)}, expected ${q}${s} (or compound)`)];
+    }),
+    version: "1.1.0",
+  },
   anchored("CP1.CAD.APPROACH", "counterpoint", cadenceDeferred, (ctx) => {
     const m = mel(at(ctx.cpt, ctx.n - 2), at(ctx.cpt, ctx.n - 1));
     return m.size === 2

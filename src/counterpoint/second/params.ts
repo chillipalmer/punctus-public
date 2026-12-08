@@ -32,6 +32,8 @@ export interface Params2 extends Params {
   lt_skip_up: Sev;
   /** MEL.INTERVAL.FORBIDDEN for a descending minor sixth (Q56): Fux writes it in Figs.41 and 42. */
   minor_sixth_down: Sev;
+  /** CP1.CAD.LEADING_TONE: error, or suggestion where it is customary but optional. */
+  leading_tone: Sev;
   /**
    * Ternary 3:1 (rulebook §8): which weak beats (2 = the middle note, 3 = the last) may hold a
    * passing dissonance. Fux p.49: the middle only; S&S pp.76-77: either; Jeppesen p.119: none.
@@ -76,6 +78,7 @@ export const DEFAULT_PARAMS2: Params2 = {
   mel_leap_severity: "warning",
   lt_skip_up: "warning",
   minor_sixth_down: "warning",
+  leading_tone: "error",
   ternary_dissonant_beats: [2],
 };
 
@@ -94,6 +97,14 @@ export const PROFILES2: Readonly<Record<string, Partial<Params2>>> = {
     minor_sixth_down: "off",
     // Fux's Fig.46 leaves a weak-beat unison by a skip of a fifth (bar 1 to 2)
     weak_unison_skip: "suggestion",
+  },
+  // The Gran lecture series (YouTube, 2019; rule-profile-comparison.md §8): the leading tone is
+  // customary but optional (Part 3), consecutive perfect intervals are avoided even by contrary
+  // motion (Part 3), and voice crossing is avoided where possible (Part 3).
+  "gran-lectures": {
+    leading_tone: "suggestion",
+    consecutive_perfect_contrary: "warning",
+    crossing_suggest_bars: 0,
   },
   "renaissance-vocal": {
     minor_sixth_down: "error",

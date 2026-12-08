@@ -65,6 +65,7 @@ Salzer & Schachter (S&S), Jeppesen, and Gauldin's two books were added on 2026-1
 | `fux-literal` | Fux exactly as he states it, for comparison and research. It differs from the strict profile only where Punctus adds a convention, such as allowing any perfect final (`closing_classes` = {1,5,8}), and wherever Fux's own figures break a rule that later sources state (for example a note held for three bars, Fig.15, Q60). | A delta on `strict-fux-2v` |
 | `kennan-tonal-1to1` | Course B, two-voice 1:1 in major and minor. Sources: Kennan and Gauldin 18c. | The differences are listed in §2 and §2A. `consecutive_perfect_contrary` = error (Gauldin 18c pp.46–47). Needs the harmony layer (Phase 7). |
 | `renaissance-vocal` | Repertoire style, not species pedagogy. Sources: Jeppesen (species checked against Palestrina) and Gauldin 16c (direct writing with text). | Later. Differs from `strict-fux-2v` mainly in rhythm, text setting and free dissonance, not in first-species rules, where the three agree. |
+| `gran-lectures` | Strict species as taught in Jacob Gran's "Species Counterpoint" video lectures (YouTube, 2019, Parts 1–7), which follow Fux. Added at the project owner's request after the comparison with the lectures. | A draft delta on `strict-fux-2v`, all five species; see §8 |
 | `free-composition` | Course C, built on Belkin's principles: errors become warnings and suggestions with an explanation of why | Later |
 | `custom` | User-edited copy of any profile | Phase 9 |
 
@@ -189,3 +190,19 @@ Added 2026-12-08 with `rulebook-fifth-species.md`. Pages are given in the rulebo
 | Accented perfects, a half between | – | – | Octaves no; fifths not emphasised | – | `accented_octaves`, `accented_fifths`: warning / off / warning, suggestion |
 | Afterbeat perfects, one quarter between | – | – | By step only | – | `afterbeat_perfects`: warning / off / warning |
 | Cadential suspension | Figures | – | By far the best ending | As in fourth species | `cad_suspension`: warning / warning / suggestion |
+
+## 8. The lecture-series profile (`gran-lectures`)
+
+Added 2026-12-08, version 0.1.0 (draft). Source: Jacob Gran, "Species Counterpoint", seven lectures on YouTube (2019), read from their transcripts. His worked examples are Fux's figures, so the profile is a delta on `strict-fux-2v` and changes only what the lectures state differently. Anything they do not mention follows the strict profile, including its softened spots for Fux's own figures (Q56–Q59). Fux figures that raise an error under strict (Figs.15, 26, 85 lower, 88 upper) raise it here too.
+
+| Lecture statement | Part | Strict | `gran-lectures` |
+|---|---|---|---|
+| Raising the leading tone at the cadence is customary, with "nothing technically incorrect" about omitting it (not in Phrygian) | 3 | `leading_tone` = error; `CP1.CAD.PENULT_INTERVAL` wants M6 above, m3 below | `leading_tone` = suggestion; `CP1.CAD.PENULT_INTERVAL` also accepts the unraised m6 above or M3 below |
+| Consecutive perfect intervals are avoided, also by contrary motion | 3 | allowed (Fux) | `consecutive_perfect_contrary` = warning (advice, not a law) |
+| Three parallel thirds or sixths in a row are "a little too much" | 3 | a warning after more than three | `max_parallel_imperfect_run` = 2, `imperfect_run` = suggestion |
+| Voice crossing should be avoided if possible | 3 | a suggestion after four bars | `crossing_suggest_bars` = 0: a suggestion for any crossing |
+| 3:1: the second beat may be a passing dissonance, otherwise all three beats consonant | 5 | `ternary_dissonant_beats` = {2} | the same |
+| 4:1: an accented passing tone on beat 3 needs consonant beats 2 and 4 | 5 | `CP3.VERT.THIRD_BEAT` | the same |
+| Unison only at the start and end; direct motion into a perfect interval is never allowed; avoid cross relations; keep oblique motion to a minimum (first species) | 3 | the same rules already | no change |
+
+In species 2–5 the settings live in `PROFILES2`–`PROFILES5` (`leading_tone`, `consecutive_perfect_contrary`, `crossing_suggest_bars`); in first species in `src/counterpoint/profiles/gran-lectures.json`. Under this profile Fux's figures gain only suggestions: three-thirds runs (Figs.6, 13, 14, 21, 22) and crossings (Figs.14, 39, 60, 78, 84 upper). Fixtures: `G1-*` in first-species.json (with the profile's settings as `params`), `G2-*`–`G5-*` (`"profile": "gran-lectures"`) in the later files.

@@ -1,0 +1,33 @@
+{
+  "id": "gran-lectures",
+  "version": "0.1.0",
+  "status": "draft",
+  "basedOn": {
+    "id": "strict-fux-2v",
+    "version": "1.0.0"
+  },
+  "label": "Gran lectures — draft",
+  "description": "The rules as taught in Jacob Gran's \"Species Counterpoint\" video series (YouTube, 2019, Parts 1-7), which follows Fux. Where it differs from strict-fux-2v: the raised leading tone is customary but optional (a suggestion, and the unraised penultimate interval is accepted), consecutive perfect intervals are avoided even by contrary motion (a warning), three parallel thirds or sixths in a row are already \"a little too much\" (a suggestion), and any voice crossing is pointed out (a suggestion). Everything else, including 3:1 with only the middle note dissonant, is as in strict-fux-2v (rule-profile-comparison.md §8).",
+  "sources": ["Gran, Species Counterpoint (YouTube, 2019)", "Fux/Mann"],
+  "appliesTo": {
+    "voices": [2],
+    "species": [1, 2, 3, 4, 5],
+    "frames": ["mode"]
+  },
+  "params": {
+    "max_parallel_imperfect_run": 2,
+    "crossing_suggest_bars": 0
+  },
+  "rules": {
+    "CP1.IMPERFECT.RUN": {
+      "severity": "suggestion"
+    },
+    "CP1.CAD.LEADING_TONE": {
+      "severity": "suggestion"
+    },
+    "CP1.PERFECT.CONSECUTIVE_CONTRARY": {
+      "enabled": true,
+      "severity": "warning"
+    }
+  }
+}

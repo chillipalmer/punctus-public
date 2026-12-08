@@ -38,7 +38,12 @@ export interface Rule {
   applies?: (ctx: AnalysisContext) => boolean;
   /** Non-null: the window is not filled yet; the text says what it waits for. */
   deferred?: (ctx: AnalysisContext) => string | null;
-  evaluate: (ctx: AnalysisContext, params: Params) => RawFinding[];
+  /** `rules` is the profile's rule settings, for the few rules that defer to another (Gran profile). */
+  evaluate: (
+    ctx: AnalysisContext,
+    params: Params,
+    rules?: Readonly<Record<string, { enabled?: boolean; severity?: string }>>,
+  ) => RawFinding[];
 }
 
 export interface Finding {

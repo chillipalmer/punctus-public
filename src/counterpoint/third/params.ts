@@ -37,6 +37,8 @@ export interface Params3 extends Params {
   lt_skip_up: Sev;
   /** MEL.INTERVAL.FORBIDDEN for a descending minor sixth (Q56): Fux writes it (Figs.57, 75). */
   minor_sixth_down: Sev;
+  /** CP1.CAD.LEADING_TONE: error, or suggestion where it is customary but optional. */
+  leading_tone: Sev;
 }
 
 /** The reference checker's defaults: the strict profile. */
@@ -76,6 +78,7 @@ export const DEFAULT_PARAMS3: Params3 = {
   mel_leap_severity: "warning",
   lt_skip_up: "warning",
   minor_sixth_down: "warning",
+  leading_tone: "error",
 };
 
 /** Third-species settings of each profile, as overrides on the defaults (rulebook §5). */
@@ -94,6 +97,14 @@ export const PROFILES3: Readonly<Record<string, Partial<Params3>>> = {
     repeat: "inherit",
     mel_leap_severity: "suggestion",
     outline_dissonant: "off",
+  },
+  // The Gran lecture series (YouTube, 2019; rule-profile-comparison.md §8): the leading tone is
+  // customary but optional (Part 3), consecutive perfect intervals are avoided even by contrary
+  // motion (Part 3), and voice crossing is avoided where possible (Part 3).
+  "gran-lectures": {
+    leading_tone: "suggestion",
+    consecutive_perfect_contrary: "warning",
+    crossing_suggest_bars: 0,
   },
   "renaissance-vocal": {
     minor_sixth_down: "error",

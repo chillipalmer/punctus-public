@@ -167,7 +167,7 @@ A finding carries: rule ID, severity, voice IDs, note IDs, bar range, evidence (
 * Principle: parallel imperfects "not more than three or four" (Mann n.2 p.21 [S-ed]). The same interval "no more than three or four times in succession" (Kennan p.37 [S]). Too much parallelism makes the lines lack "independence of curve" (Kennan p.37).
 * Window: local-melodic. Severity: warning. Parameter `max_parallel_imperfect_run = 3` (the stricter reading of "three or four").
 * Detection: a maximal run of verticals of the same `simple` imperfect size, each joined to the next by `parallel` motion, longer than the parameter.
-* Fixtures: F26 (4 → warning), F27 (3 → none).
+* Fixtures: F26 (4 → warning), F27 (3 → none). The `gran-lectures` profile sets the parameter to 2 and the severity (reference option `imperfect_run`) to suggestion (rule-profile-comparison.md §8; G1-THIRDS-RUN-3).
 
 **CP1.MOTION.SIMILAR_SHARE: prefer contrary and oblique motion**
 * Principle: "contrary and oblique motion should be employed as often as possible" (p.27 [S]).
@@ -226,8 +226,8 @@ A finding carries: rule ID, severity, voice IDs, note IDs, bar range, evidence (
 
 **CP1.CAD.PENULT_INTERVAL**
 * Principle: penultimate M6 if the cantus is below, m3 if the cantus is above (p.28 [S]).
-* Detection: quality and simple size are (M, 6) or (m, 3) respectively. Compounds (M13, m10) are accepted [I]. Error.
-* Fixtures: O5, O6.
+* Detection: quality and simple size are (M, 6) or (m, 3) respectively. Compounds (M13, m10) are accepted [I]. Error. Where CP1.CAD.LEADING_TONE is not an error (`gran-lectures`), the unraised m6 or M3 is also accepted, so that the unraised note is reported once, by that rule.
+* Fixtures: O5, O6, G1-UNRAISED.
 
 **CP1.CAD.APPROACH**
 * Principle: the counterpoint moves by step into the final. This follows from F7–F8 [I]: degree 7 to 1 above, degree 7 to 1 below.
@@ -236,8 +236,8 @@ A finding carries: rule ID, severity, voice IDs, note IDs, bar range, evidence (
 
 **CP1.CAD.LEADING_TONE**
 * Principle: raise the 7th in the D, G and A modes (Mann n.2 p.28 [S-ed]).
-* Detection: final ∈ {D, G, A} and the penultimate counterpoint note is the natural form of degree 7 (C, F or G). Error.
-* Fixture: O5.
+* Detection: final ∈ {D, G, A} and the penultimate counterpoint note is the natural form of degree 7 (C, F or G). Error; a suggestion in `gran-lectures`, where the raise is "customary" but optional (reference option `leading_tone`).
+* Fixtures: O5, G1-UNRAISED.
 
 ### 3.5 Melodic rules for the counterpoint
 

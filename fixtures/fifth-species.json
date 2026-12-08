@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "profile": "strict-fux-2v",
   "notes": "Fifth species (florid counterpoint), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'. Each token is 'x/d': x is a pitch, 'r' (a rest), '~' (the previous note tied over) or '_' (a note not yet entered); d is the value: 1 whole, 2 half, 2. dotted half, 4 quarter, 8 eighth. A bar holds eight eighths. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/s5_reference.py. The X-FUX fixtures are Fux's Figs.82-88 (open question Q53; Figs.84-88 each hold a counterpoint above and one below, suffixed A and B), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
@@ -22,6 +22,11 @@
       "version": "0.4.0",
       "date": "2026-12-08",
       "change": "Reliability pass: CP5.VERT.DOWNBEAT_DISSONANCE and CP5.MEL.REPEAT wait while the note before is empty, since it may still tie over or make an anticipation (F5-PENDING-PREPARATION, F5-PENDING-ANTICIPATION). Found by entering Fux's figures with notes missing."
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-12-08",
+      "change": "gran-lectures profile (rule-profile-comparison.md §8): G5-FUX-FIG84A. Where CP1.CAD.LEADING_TONE is not an error, CP1.CAD.PENULT_INTERVAL accepts the unraised quality. No existing expectation changed."
     }
   ],
   "fixtures": [
@@ -2351,6 +2356,54 @@
         "CP1.CLOSE.INTERVAL",
         "CP5.CAD.SUSPENSION",
         "MEL.RANGE.AMBITUS"
+      ]
+    },
+    {
+      "id": "G5-FUX-FIG84A",
+      "description": "Fux Fig.84A under gran-lectures: as strict, plus a suggestion where the voices cross (the lectures: crossing \"should be avoided if possible\").",
+      "provenance": "source exemplar (public-domain 1725 music; transcription from Gotham's CC0 encoding of the Gradus figures, checked against the page images of Mann 1965; also shown in the app as a model solution (src/library/models.ts))",
+      "sources": [
+        "Fux/Mann p.65 Fig.84",
+        "Gotham, species encodings (CC0), Part I",
+        "Gran, Species Counterpoint (YouTube, 2019), Part 3"
+      ],
+      "final": "E",
+      "cfPosition": "lower",
+      "cf": "E4 C4 D4 C4 A3 A4 G4 E4 F4 E4",
+      "cpt": "r/2 E5/2 | ~/4 D5/4 C5/4 B4/4 | A4/4 G4/4 F4/4 D4/4 | E4/4 G4/4 C5/2 | ~/4 B4/4 A4/4 G4/4 | F4/2 C5/2 | ~/4 B4/8 A4/8 B4/4 A4/4 | G4/4 E4/4 E5/2 | ~/2 D5/2 | E5/1",
+      "fragment": false,
+      "profile": "gran-lectures",
+      "expect": [
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 3
+        },
+        {
+          "rule": "CP1.CROSSING.EXTENDED",
+          "severity": "suggestion",
+          "bar": 6
+        },
+        {
+          "rule": "CP5.MEL.LEAP_FROM_QUARTER",
+          "severity": "suggestion",
+          "bar": 8
+        },
+        {
+          "rule": "CP5.VERT.UNISON",
+          "severity": "warning",
+          "bar": 8
+        }
       ]
     }
   ]
