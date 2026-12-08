@@ -270,12 +270,13 @@
     }
   },
   "quality": {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "measures": {
       "Q.CONTOUR.RUN": [1, 2, 3, 4, 5],
       "Q.CONTOUR.EVEN": [1, 2, 3, 4, 5],
       "Q.CONTOUR.CENTRE": [1, 2, 3, 4, 5],
       "Q.CONTOUR.REPEAT": [1],
+      "Q.CONTOUR.GAPFILL": [2, 4, 5],
       "Q.CONTOUR.STATIC": [2, 3, 5],
       "Q.RHYTHM.LEAP": [5],
       "Q.RHYTHM.OPENING": [],

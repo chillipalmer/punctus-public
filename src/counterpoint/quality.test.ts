@@ -13,7 +13,7 @@ describe("musical-quality analysis", () => {
   it("reads every one of Fux's figures", () => {
     for (const { m, r } of reports) {
       expect(r, m.id).not.toBeNull();
-      expect(r?.version).toBe(`${QUALITY_VERSION}/1.1.0`);
+      expect(r?.version).toBe(`${QUALITY_VERSION}/1.2.0`);
     }
   });
 
@@ -72,5 +72,24 @@ describe("musical-quality analysis", () => {
     const ids = (p: typeof strict) => assessQuality(s, p)?.observations.map((o) => o.id) ?? [];
     expect(ids(strict)).not.toContain("Q.CONTOUR.REPEAT");
     expect(ids(ren)).toContain("Q.CONTOUR.REPEAT");
+  });
+
+  it("hears a large leap that never turns back into its gap", () => {
+    // Fux's D cantus with a constructed line: the leap A4-E5 in bar 5 climbs on and never returns
+    // inside A4-E5 within the next three notes. Fux's own figures in species 2, 4 and 5 all pass.
+    const s = modelScore(MODELS[0] as (typeof MODELS)[number]);
+    const p = resolveProfile(s.profile);
+    const every = { ...p, quality: { ...p.quality, measures: { "Q.CONTOUR.GAPFILL": [1] } } };
+    const gap = (line: string) =>
+      assessQuality(withLine(s, line.split(" ").map(parsePitch)), every)?.observations.find(
+        (o) => o.id === "Q.CONTOUR.GAPFILL",
+      );
+    expect(gap("A4 A4 G4 A4 E5 F5 G5 F5 E5 C#5 D5")).toMatchObject({ level: "mixed", bars: [5] });
+    expect(gap("A4 A4 G4 A4 E5 F5 E5 D5 B4 C#5 D5")).toMatchObject({ level: "clear", value: 0 });
+    for (const { m, r } of reports)
+      if ([2, 4, 5].includes(m.species))
+        expect(r?.observations.find((o) => o.id === "Q.CONTOUR.GAPFILL")?.level, m.id).toBe(
+          "clear",
+        );
   });
 });

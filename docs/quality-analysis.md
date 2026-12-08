@@ -1,6 +1,6 @@
 # Musical-quality analysis
 
-Status: version 1 (2026-12-08). The design was reviewed by the project owner, who decided Q66 and adopted the defaults of Q67–Q70. The measures are in `src/counterpoint/quality.ts` (`QUALITY_VERSION` 1.1.0), the words in `src/feedback/quality.ts`, and the panel in `src/app/QualityPanel.tsx`. Which measures run in which species is set by each profile's `quality` section (quality settings version 1.1.0, which added the later-species measures of §3.6). The calibration test is `src/counterpoint/quality.test.ts`, and the survey behind §5 is `src/counterpoint/quality.survey.test.ts` (run with `QUALITY_SURVEY=1`).
+Status: version 1 (2026-12-08). The design was reviewed by the project owner, who decided Q66 and adopted the defaults of Q67–Q70. The measures are in `src/counterpoint/quality.ts` (`QUALITY_VERSION` 1.2.0), the words in `src/feedback/quality.ts`, and the panel in `src/app/QualityPanel.tsx`. Which measures run in which species is set by each profile's `quality` section (quality settings version 1.2.0: 1.1.0 added the later-species measures of §3.6, 1.2.0 the gap-fill measure). The calibration test is `src/counterpoint/quality.test.ts`, and the survey behind §5 is `src/counterpoint/quality.survey.test.ts` (run with `QUALITY_SURVEY=1`).
 Citation and claim-type tags (S, S-ed, S-ex, E, I, P, U): see `source-review.md` §1.
 
 The brief asks Punctus to "distinguish technical compliance from musical quality", because "a technically legal passage may be uninteresting" (Brief §3). The rules already say what is correct. This document designs the other half: a plain account of how a correct line *sounds*, in five aspects (melodic contour, the climax, independence of the voices, intervallic variety and the cadence), each grounded in what the sources say about good counterpoint.
@@ -81,7 +81,7 @@ There is deliberately no upper limit on contrary motion in the default profile: 
 
 ### 3.6 The later species
 
-Each later species has qualities of its own that the measures above do not see. These five were added in version 1.1 (Q70), each calibrated as in §5. They sit in the same five aspects.
+Each later species has qualities of its own that the measures above do not see. These were added in version 1.1 (Q70), and gap-fill in 1.2, each calibrated as in §5. They sit in the same five aspects.
 
 | Id | Aspect | What the student sees | Reading | Species | Sources |
 |---|---|---|---|---|---|
@@ -90,8 +90,11 @@ Each later species has qualities of its own that the measures above do not see. 
 | Q.RHYTHM.CLIMAX | Climax | "The climax goes by as a quick note, so it is passed over rather than reached." | The climax note (ties included) is shorter than a half. *Mixed* [P]. | 5 | Jeppesen p.137: the "natural" tendency "to dwell on the higher notes" [S]; S&S p.107: quarters lead up to the climax [S]. |
 | Q.VARIETY.SYNCOPATION | Variety | "All 8 syncopations are dissonant suspensions; a consonant one now and then would vary the line." | Of the bars that begin with a note held over, how many hold a consonance. *Mixed* if none of four or more do, or if more than 60 % do [P]. | 4, 5 | S&S p.83: consonant syncopations "provide variety of melodic movement" and relief from the falling suspensions, but "should by no means form the predominating element" [S]. |
 | Q.RHYTHM.LEAP | Contour | "2 large leaps are taken from a quick note; a singer needs a longer note to prepare a leap." | Leaps larger than a fourth taken from a note shorter than a half. *Mixed* at two [P]. | 5 | S&S p.106, guide 4: "the tone preceding a large melodic leap should be a half rather than a quarter … To sing a leap requires time for preparation" [S]. |
+| Q.CONTOUR.GAPFILL | Contour | "1 of 3 large leaps is not followed by a move back into the space it skipped." | Each leap larger than a P4 (successive leaps in one direction count as one) whose next few struck notes (3 in first and fourth species, 4 in second, 6 in third and fifth) never sound a pitch inside the skipped space. Leaps into the last two notes are left out. *Mixed* at one [P]. | 2, 4, 5 | S&S pp.8–9: after a leap "the ear expects a compensating motion" [S]; Kennan p.15: turn in the opposite direction [S]. Filling the gap is the stronger form, the "gap-and-fill" of J. Gran's *Species Counterpoint* lectures (Part 2, YouTube, 2019). Added in version 1.2. |
 
 Tested and not used: S&S's fifth guide, to begin in half notes and steps and let the motion grow (p.107), flagged three quarters of Fux's fifth-species figures, which open with quarters, as often as the solver's lines (75 % and 79 %), so it fails principle 4 and is left off (`Q.RHYTHM.OPENING`). The subsidiary climax in second species failed it too (one Fux figure, no solver line).
+
+**Gap-fill (version 1.2).** Tried first on every leap larger than a M3, mixed at two unfilled: it rarely fired, and no more often on valid answers than on Fux. On leaps larger than a P4, mixed at one, it separates Fux from valid answers in second (0 of 11 Fux figures, 1 of 19 valid answers), fourth (0 of 6, 3 of 8) and fifth species (0 of 12, 3 of 29). It fails principle 4 in first species, where Fux leaves a large leap unfilled in Figs.6, 12 and 23 while no valid answer does (3 of 10 against 0 of 26), and in third (1 of 6 against 1 of 9, Fig.56). So it runs in species 2, 4 and 5 only.
 
 ## 4. How it looks
 
@@ -135,7 +138,7 @@ The new measures widen the gap in fourth and fifth species. The best of them is 
 
 ## 6. Relation to the rest of Punctus
 
-* **Rules and profiles (Q67).** Each profile has a `quality` section, next to its rules but with its own `version`: `measures` lists, for each measure, the species it runs in. A profile based on another inherits its list and changes only what it names, and adding or changing it never moves the profile's rule `version`. `strict-fux-2v` holds the set in §3; `fux-literal` and `kennan-tonal-1to1` inherit it; `renaissance-vocal` adds Jeppesen's repeated-group check in second species (p.114; Q68). The thresholds stay in the code (`QUALITY_PARAMS`). The report's version reads engine/settings, for example `1.1.0/1.1.0`.
+* **Rules and profiles (Q67).** Each profile has a `quality` section, next to its rules but with its own `version`: `measures` lists, for each measure, the species it runs in. A profile based on another inherits its list and changes only what it names, and adding or changing it never moves the profile's rule `version`. `strict-fux-2v` holds the set in §3; `fux-literal` and `kennan-tonal-1to1` inherit it; `renaissance-vocal` adds Jeppesen's repeated-group check in second species (p.114; Q68). The thresholds stay in the code (`QUALITY_PARAMS`). The report's version reads engine/settings, for example `1.2.0/1.2.0`.
 * **"Other solutions" (Q69).** The ranking (`counterpoint-rulebook.md` §4.1) now puts the musical-shape reading second, right after "no warnings or suggestions left": `shape` is 1 when every measure reads well, less a half share for each *mixed* and a whole share for each *worth another look*. The older qualities (imperfect consonances, contrary motion and the rest) stay below it as finer tie-breaks. So what Punctus recommends and what it explains now agree.
 * **Generated exercises.** The cantus generator already aims at an arch with one climax (`exercise-generation.md`). Nothing changes there.
 * **Feedback text.** New message keys, explanations and the "why it matters" texts, in the same original wording rules as the rest of the feedback.
