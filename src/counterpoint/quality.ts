@@ -15,7 +15,7 @@ import { analyse } from "./analysis";
 import { frameBars } from "./link";
 import { resolveProfile, type ResolvedProfile } from "./profiles";
 
-export const QUALITY_VERSION = "1.1.0";
+export const QUALITY_VERSION = "1.2.0";
 
 export type Aspect = "contour" | "climax" | "independence" | "variety" | "cadence";
 export const ASPECTS: readonly Aspect[] = [
@@ -74,6 +74,10 @@ export const QUALITY_PARAMS = {
   intervalClassShare: 0.7,
   /** Same frame interval on successive bars (S&S p.17, p.84). */
   sameIntervalRun: 4,
+  /** Gap-fill: a leap larger than this many semitones (a P4) opens a gap. */
+  gapFillMinSemis: 5,
+  /** Gap-fill: how many struck notes after the leap may enter the gap, by species. */
+  gapFillWindow: { 1: 3, 2: 4, 3: 6, 4: 3, 5: 6 } as Record<number, number>,
 };
 
 const RULES_NOTED = new Set([
@@ -279,6 +283,53 @@ export function assessQuality(score: Score, profile?: ResolvedProfile): QualityR
       text: found
         ? `A group of ${L} notes comes back unchanged (bars ${surface[found[0]]?.bar} and ${surface[found[1]]?.bar}).`
         : "No group of notes is repeated.",
+    });
+  }
+
+  // gap-fill: after a leap larger than a fourth, the line turns back into the space it skipped.
+  // After a leap "the ear expects a compensating motion" (S&S pp.8-9); turn in the opposite
+  // direction (Kennan p.15). Filling the gap is the stronger form, the "gap-and-fill" of Gran's
+  // lecture series (Part 2, 2019). Successive leaps in one direction count as one gap.
+  {
+    const W = P.gapFillWindow[species] ?? 3;
+    const open: number[] = [];
+    let leaps = 0;
+    for (let i = 0; i + 1 < line.length;) {
+      const a = line[i] as Pitch;
+      const d = sign(a, line[i + 1] as Pitch);
+      if (d === 0 || Math.abs(midi(line[i + 1] as Pitch) - midi(a)) <= P.gapFillMinSemis) {
+        i++;
+        continue;
+      }
+      // extend through further skips in the same direction (an outline is one gap)
+      let j = i + 1;
+      while (
+        j + 1 < line.length &&
+        sign(line[j] as Pitch, line[j + 1] as Pitch) === d &&
+        Math.abs(midi(line[j + 1] as Pitch) - midi(line[j] as Pitch)) > 2
+      )
+        j++;
+      // a leap into the last note, or into the cadence, has no room to be answered
+      if (j < line.length - 2) {
+        leaps++;
+        const lo = Math.min(midi(a), midi(line[j] as Pitch));
+        const hi = Math.max(midi(a), midi(line[j] as Pitch));
+        const filled = line.slice(j + 1, j + 1 + W).some((p) => midi(p) > lo && midi(p) < hi);
+        if (!filled) open.push(surface[j]?.bar ?? 1);
+      }
+      i = j;
+    }
+    add({
+      id: "Q.CONTOUR.GAPFILL",
+      aspect: "contour",
+      level: open.length ? "mixed" : "clear",
+      value: open.length,
+      bars: open,
+      text: !leaps
+        ? "No large leaps to answer."
+        : open.length
+          ? `${open.length} of ${leaps} large leap${leaps > 1 ? "s are" : " is"} not followed by a move back into the space ${leaps > 1 ? "they" : "it"} skipped.`
+          : `Every large leap is answered by a move back into the space it skipped.`,
     });
   }
 

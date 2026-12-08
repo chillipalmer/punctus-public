@@ -63,6 +63,8 @@ export const MEASURE_RULE: Record<string, string> = {
     "The longest stretch of steps only. Mixed at 6 bars or more when that is half the exercise; worth a look if the line never leaps.",
   "Q.CONTOUR.CENTRE": "The share of the line taken by its most-used note. Mixed above 34 %.",
   "Q.CONTOUR.REPEAT": "The same group of notes heard twice.",
+  "Q.CONTOUR.GAPFILL":
+    "Leaps larger than a fourth, and whether the next few notes turn back into the space the leap skipped. Mixed if any does not.",
   "Q.CONTOUR.STATIC":
     "The main note of a bar repeated in the next bar, as a share of the bars. Mixed above 25 %; worth a look above 40 %.",
   "Q.CLIMAX.PLACE":
