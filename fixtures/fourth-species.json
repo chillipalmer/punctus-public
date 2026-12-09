@@ -1,5 +1,5 @@
 {
-  "version": "0.12.0",
+  "version": "0.13.0",
   "profile": "strict-fux-2v",
   "notes": "Fourth species (syncopation), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; a bar holds two half notes; the last bar one whole note; the penultimate bar one whole note only where the profile allows it. 'r' = a half rest (first half of the first bar only). '~' on the first half of a bar = the previous note tied over (a ligature); a pitch there is struck again. '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/s4_reference.py. The X-FUX fixtures are Fux's Figs.73-78 (open question Q44), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
@@ -62,6 +62,11 @@
       "version": "0.12.0",
       "date": "2026-12-09",
       "change": "Kitson's worked examples (The Art of Counterpoint, 1907), judged by salzer-schachter. No existing expectation changed."
+    },
+    {
+      "version": "0.13.0",
+      "date": "2026-12-09",
+      "change": "Albrechtsberger's settings (1790) and Bellermann's (1862) from Schenker's reprints, judged by strict. No existing expectation changed."
     }
   ],
   "fixtures": [
@@ -2475,6 +2480,226 @@
           "rule": "CP4.CAD.SUSPENSION",
           "severity": "warning",
           "bar": 8
+        }
+      ]
+    },
+    {
+      "id": "X-ALBRECHTSBERGER-62A",
+      "description": "Albrechtsberger, Gründliche Anweisung zur Composition (1790) p.62, as reprinted by Schenker, Kontrapunkt I p.394 (subject below, counterpoint above), judged by the strict profile. Checked against the 1790 print and its figures. In bar 10 the diminished fifth F resolves up to G (Albrechtsberger's first NB), and bar 11 strikes E freshly instead of a tie, which his text allows once or twice.",
+      "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche, and checked against the 1790 edition, archive.org 10990078bsb; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Albrechtsberger, Gründliche Anweisung zur Composition (Leipzig 1790) p.62",
+        "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.394"
+      ],
+      "final": "C",
+      "cfPosition": "lower",
+      "cf": "C5 A4 D5 B4 C5 E4 F4 G4 A4 B4 C5 E5 D5 C5",
+      "cpt": "r G5 | ~ F5 | ~ D5 | ~ G5 | ~ E5 | ~ C5 | ~ D5 | ~ E5 | ~ F5 | ~ G5 | E5 G5 | ~ C6 | ~ B5 | C6",
+      "fragment": false,
+      "expect": [
+        {
+          "rule": "CP4.SYNC.CONSONANT_SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 2
+        },
+        {
+          "rule": "CP4.SUSP.RESOLUTION",
+          "severity": "error",
+          "bar": 10
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 10
+        },
+        {
+          "rule": "CP1.CLIMAX.COINCIDENT",
+          "severity": "suggestion",
+          "bar": 12
+        }
+      ]
+    },
+    {
+      "id": "X-ALBRECHTSBERGER-62B",
+      "description": "Albrechtsberger, Gründliche Anweisung zur Composition (1790) p.62, as reprinted by Schenker, Kontrapunkt I p.394 (subject above, counterpoint below), judged by the strict profile. Checked against the 1790 print and its figures; the augmented fourth F under B in bar 10 is his second NB. No error.",
+      "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche, and checked against the 1790 edition, archive.org 10990078bsb; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Albrechtsberger, Gründliche Anweisung zur Composition (Leipzig 1790) p.62",
+        "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.394"
+      ],
+      "final": "C",
+      "cfPosition": "upper",
+      "cf": "C5 A4 D5 B4 C5 E4 F4 G4 A4 B4 C5 E5 D5 C5",
+      "cpt": "r C4 | ~ F4 | ~ D4 | ~ E4 | ~ C4 | ~ A3 | ~ D4 | ~ C4 | ~ F4 | ~ E4 | ~ A4 | ~ C5 | ~ B4 | C5",
+      "fragment": false,
+      "expect": [
+        {
+          "rule": "CP4.SYNC.CONSONANT_SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 4
+        },
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "suggestion",
+          "bar": 8
+        },
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "suggestion",
+          "bar": 10
+        },
+        {
+          "rule": "CP1.CLIMAX.COINCIDENT",
+          "severity": "suggestion",
+          "bar": 12
+        }
+      ]
+    },
+    {
+      "id": "X-ALBRECHTSBERGER-63A",
+      "description": "Albrechtsberger, Gründliche Anweisung zur Composition (1790) p.63, as reprinted by Schenker, Kontrapunkt I p.395 (subject below, counterpoint above), judged by the strict profile. Written in E minor (F-sharp in the signature); transposed here to A. Schenker cites it as S.68; it stands on p.63 of the 1790 edition, checked against its figures. In bars 5-6 the counterpoint dips below the cantus (Albrechtsberger figures 7 6, \"or 2 3\"), and bar 7 strikes D afresh. No error.",
+      "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche, and checked against the 1790 edition, archive.org 10990078bsb; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Albrechtsberger, Gründliche Anweisung zur Composition (Leipzig 1790) p.63",
+        "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.395"
+      ],
+      "final": "A",
+      "cfPosition": "lower",
+      "cf": "A4 D5 C5 B4 E5 D5 B4 C5 A4 E5 D5 C5 A4 B4 A4",
+      "cpt": "r A5 | ~ F5 | ~ E5 | ~ D5 | ~ C5 | ~ B4 | G4 G5 | ~ E5 | ~ A5 | ~ G5 | ~ F5 | ~ E5 | ~ A5 | ~ G#5 | A5",
+      "fragment": false,
+      "expect": [
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.TRITONE",
+          "severity": "warning",
+          "bar": 2
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 6
+        }
+      ]
+    },
+    {
+      "id": "X-ALBRECHTSBERGER-63B",
+      "description": "Albrechtsberger, Gründliche Anweisung zur Composition (1790) p.63, as reprinted by Schenker, Kontrapunkt I p.395 (subject above, counterpoint below), judged by the strict profile. Written in E minor (F-sharp in the signature); transposed here to A. Schenker cites it as S.68; it stands on p.63 of the 1790 edition, checked against its figures. Bars 2 and 6 strike the note afresh instead of tying it. No error.",
+      "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche, and checked against the 1790 edition, archive.org 10990078bsb; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Albrechtsberger, Gründliche Anweisung zur Composition (Leipzig 1790) p.63",
+        "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.395"
+      ],
+      "final": "A",
+      "cfPosition": "upper",
+      "cf": "A4 D5 C5 B4 E5 D5 B4 C5 A4 E5 D5 C5 A4 B4 A4",
+      "cpt": "r A3 | F#3 B3 | ~ A3 | ~ G#3 | ~ E3 | F#3 D3 | ~ E3 | ~ F3 | ~ D3 | ~ C3 | ~ B2 | ~ A2 | ~ A3 | ~ G#3 | A3",
+      "fragment": false,
+      "expect": [
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 2
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 4
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 6
+        },
+        {
+          "rule": "CP4.PERFECT.WEAK_RUN",
+          "severity": "warning",
+          "bar": 7
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "bar": 10
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "bar": 11
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "bar": 12
+        }
+      ]
+    },
+    {
+      "id": "X-BELLERMANN-176A",
+      "description": "Bellermann, Der Contrapunct, p.176 as cited and reprinted by Schenker, Kontrapunkt I p.397 (subject below, counterpoint above), judged by the strict profile. On Fux's D cantus; bar 9 strikes C afresh. No error.",
+      "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Bellermann, Der Contrapunct, p.176 (as cited by Schenker)",
+        "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.397"
+      ],
+      "final": "D",
+      "cfPosition": "lower",
+      "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+      "cpt": "r D5 | ~ C5 | ~ B4 | ~ D5 | ~ E5 | ~ D5 | ~ C5 | ~ B4 | C5 D5 | ~ C#5 | D5",
+      "fragment": false,
+      "expect": []
+    },
+    {
+      "id": "X-BELLERMANN-176B",
+      "description": "Bellermann, Der Contrapunct, p.176 as cited and reprinted by Schenker, Kontrapunkt I p.397 (subject above, counterpoint below), judged by the strict profile. On Fux's D cantus; bar 9 strikes A afresh. No error.",
+      "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Bellermann, Der Contrapunct, p.176 (as cited by Schenker)",
+        "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.397"
+      ],
+      "final": "D",
+      "cfPosition": "upper",
+      "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+      "cpt": "r D4 | ~ A3 | ~ C4 | ~ B3 | ~ E4 | ~ D4 | ~ C4 | ~ B3 | A3 D4 | ~ C#4 | D4",
+      "fragment": false,
+      "expect": [
+        {
+          "rule": "CP4.SYNC.CONSONANT_SHARE",
+          "severity": "suggestion",
+          "bar": 1
         }
       ]
     }

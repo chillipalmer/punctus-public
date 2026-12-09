@@ -11,7 +11,7 @@ test("the library lists historical cantus firmi first, then Punctus's own", asyn
   const groups = page.locator(".picker select").first().locator("optgroup");
   await expect(groups).toHaveCount(2);
   await expect(groups.nth(0)).toHaveAttribute("label", "Historical");
-  await expect(groups.nth(0).locator("option")).toHaveCount(7);
+  await expect(groups.nth(0).locator("option")).toHaveCount(8);
   await expect(groups.nth(1)).toHaveAttribute("label", "Punctus originals");
   await page.selectOption("select", "fux-e");
   await ready(page);

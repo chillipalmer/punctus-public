@@ -20,7 +20,15 @@ export interface HistoricalModel {
   /** The fixture id of the same music. */
   id: string;
   /** Whose music it is; Fux unless given. */
-  author?: "Fux" | "Cherubini" | "Prout" | "Dubois" | "Schenker" | "Kitson";
+  author?:
+    | "Fux"
+    | "Cherubini"
+    | "Prout"
+    | "Dubois"
+    | "Schenker"
+    | "Kitson"
+    | "Albrechtsberger"
+    | "Bellermann";
   /** The library cantus it is written on. */
   cantusId: string;
   species: 1 | 2 | 3 | 4 | 5;
@@ -1595,7 +1603,167 @@ export const KITSON_MODELS: readonly HistoricalModel[] = [
   },
 ];
 
-/** Every model solution: Fux's, then Cherubini's, Prout's, Dubois's, Schenker's and Kitson's. */
+/**
+ * Albrechtsberger's settings (Gründliche Anweisung zur Composition, 1790) on his C cantus, read from
+ * Schenker's reprints (Kontrapunkt I, 1910) and checked against the 1790 print. Modal, so judged by
+ * the default strict profile. His E-minor settings are fixtures only (their cantus has a double climax).
+ */
+export const ALBRECHTSBERGER_MODELS: readonly HistoricalModel[] = [
+  {
+    id: "X-ALBRECHTSBERGER-30",
+    author: "Albrechtsberger",
+    cantusId: "albrechtsberger-c",
+    species: 1,
+    position: "below",
+    figure: "S.30",
+    page: 30,
+    final: "C",
+    cf: "C5 A4 D5 B4 C5 E4 F4 G4 A4 B4 C5 E5 D5 C5",
+    cpt: "C4 F4 D4 G4 E4 C4 A4 E4 F4 D4 E4 C4 B3 C4",
+  },
+  {
+    id: "X-ALBRECHTSBERGER-42A",
+    author: "Albrechtsberger",
+    cantusId: "albrechtsberger-c",
+    species: 2,
+    position: "above",
+    figure: "S.42",
+    page: 42,
+    final: "C",
+    cf: "C5 A4 D5 B4 C5 E4 F4 G4 A4 B4 C5 E5 D5 C5",
+    cpt: "r G5 | A5 F5 | F5 E5 | D5 G5 | E5 D5 | C5 E5 | D5 C5 | B4 D5 | C5 F5 | D5 G5 | E5 F5 | G5 C5 | A5 B5 | C6",
+  },
+  {
+    id: "X-ALBRECHTSBERGER-42B",
+    author: "Albrechtsberger",
+    cantusId: "albrechtsberger-c",
+    species: 2,
+    position: "below",
+    figure: "S.42",
+    page: 42,
+    final: "C",
+    cf: "C5 A4 D5 B4 C5 E4 F4 G4 A4 B4 C5 E5 D5 C5",
+    cpt: "r C4 | F4 E4 | D4 F4 | G4 F4 | E4 C4 | C5 Bb4 | A4 F4 | E4 C4 | F4 E4 | D4 G4 | E4 D4 | C4 E4 | G4 B4 | C5",
+  },
+  {
+    id: "X-ALBRECHTSBERGER-70",
+    author: "Albrechtsberger",
+    cantusId: "albrechtsberger-c",
+    species: 2,
+    position: "above",
+    figure: "S.70",
+    page: 70,
+    final: "C",
+    cf: "C4 A3 D4 B3 C4 E3 F3 G3 A3 B3 C4 E4 D4 C4",
+    cpt: "C4 D4 E4 | F4 G4 A4 | F4 E4 D4 | G4 D4 G4 | E4 F4 G4 | C4 D4 E4 | A3 D4 C4 | B3 G4 E4 | C4 A4 F4 | D4 G4 F4 | E4 C5 A4 | G4 E4 C4 | F4 A4 B4 | C5",
+    ratio: [3, 1],
+  },
+  {
+    id: "X-ALBRECHTSBERGER-52A",
+    author: "Albrechtsberger",
+    cantusId: "albrechtsberger-c",
+    species: 3,
+    position: "above",
+    figure: "S.52",
+    page: 52,
+    final: "C",
+    cf: "C4 A3 D4 B3 C4 E3 F3 G3 A3 B3 C4 E4 D4 C4",
+    cpt: "r G4 E4 G4 | A4 G4 F4 E4 | F4 D4 E4 F4 | G4 F4 E4 D4 | E4 G4 A4 B4 | C5 G4 E4 C4 | A4 G4 F4 E4 | D4 F4 G4 F4 | E4 C4 E4 F4 | G4 D4 G4 F4 | E4 C5 B4 A4 | G4 C4 D4 E4 | F4 G4 A4 B4 | C5",
+  },
+  {
+    id: "X-ALBRECHTSBERGER-52B",
+    author: "Albrechtsberger",
+    cantusId: "albrechtsberger-c",
+    species: 3,
+    position: "below",
+    figure: "S.52",
+    page: 52,
+    final: "C",
+    cf: "C4 A3 D4 B3 C4 E3 F3 G3 A3 B3 C4 E4 D4 C4",
+    cpt: "C3 D3 E3 C3 | F3 C3 F3 E3 | D3 E3 F3 D3 | G3 D3 G3 F3 | E3 F3 E3 D3 | C3 D3 C3 Bb2 | A2 A3 G3 F3 | E3 C3 D3 E3 | F3 G3 F3 E3 | D3 G2 G3 F3 | E3 F3 E3 D3 | C3 E3 G3 C4 | B3 G3 A3 B3 | C4",
+  },
+  {
+    id: "X-ALBRECHTSBERGER-62A",
+    author: "Albrechtsberger",
+    cantusId: "albrechtsberger-c",
+    species: 4,
+    position: "above",
+    figure: "S.62",
+    page: 62,
+    final: "C",
+    cf: "C5 A4 D5 B4 C5 E4 F4 G4 A4 B4 C5 E5 D5 C5",
+    cpt: "r G5 | ~ F5 | ~ D5 | ~ G5 | ~ E5 | ~ C5 | ~ D5 | ~ E5 | ~ F5 | ~ G5 | E5 G5 | ~ C6 | ~ B5 | C6",
+  },
+  {
+    id: "X-ALBRECHTSBERGER-62B",
+    author: "Albrechtsberger",
+    cantusId: "albrechtsberger-c",
+    species: 4,
+    position: "below",
+    figure: "S.62",
+    page: 62,
+    final: "C",
+    cf: "C5 A4 D5 B4 C5 E4 F4 G4 A4 B4 C5 E5 D5 C5",
+    cpt: "r C4 | ~ F4 | ~ D4 | ~ E4 | ~ C4 | ~ A3 | ~ D4 | ~ C4 | ~ F4 | ~ E4 | ~ A4 | ~ C5 | ~ B4 | C5",
+  },
+];
+
+/** Bellermann's settings (Der Contrapunct) on Fux's D cantus, from Schenker's reprints; strict profile. */
+export const BELLERMANN_MODELS: readonly HistoricalModel[] = [
+  {
+    id: "X-BELLERMANN-154A",
+    author: "Bellermann",
+    cantusId: "fux-d",
+    species: 2,
+    position: "above",
+    figure: "S.154",
+    page: 154,
+    final: "D",
+    cf: "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    cpt: "D4 F4 | A4 F4 | G4 A4 | Bb4 A4 | Bb4 C5 | D5 E5 | F5 C5 | D5 E5 | D5 A4 | B4 C#5 | D5",
+  },
+  {
+    id: "X-BELLERMANN-154B",
+    author: "Bellermann",
+    cantusId: "fux-d",
+    species: 2,
+    position: "below",
+    figure: "S.154",
+    page: 154,
+    final: "D",
+    cf: "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    cpt: "r D3 | D4 A3 | G3 A3 | B3 D4 | C4 B3 | A3 G3 | F3 A3 | C4 B3 | A3 D4 | C#4 | D4",
+  },
+  {
+    id: "X-BELLERMANN-176A",
+    author: "Bellermann",
+    cantusId: "fux-d",
+    species: 4,
+    position: "above",
+    figure: "S.176",
+    page: 176,
+    final: "D",
+    cf: "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    cpt: "r D5 | ~ C5 | ~ B4 | ~ D5 | ~ E5 | ~ D5 | ~ C5 | ~ B4 | C5 D5 | ~ C#5 | D5",
+  },
+  {
+    id: "X-BELLERMANN-176B",
+    author: "Bellermann",
+    cantusId: "fux-d",
+    species: 4,
+    position: "below",
+    figure: "S.176",
+    page: 176,
+    final: "D",
+    cf: "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    cpt: "r D4 | ~ A3 | ~ C4 | ~ B3 | ~ E4 | ~ D4 | ~ C4 | ~ B3 | A3 D4 | ~ C#4 | D4",
+  },
+];
+
+/**
+ * Every model solution: Fux's, then Cherubini's, Prout's, Dubois's, Schenker's, Kitson's,
+ * Albrechtsberger's and Bellermann's.
+ */
 export const ALL_MODELS: readonly HistoricalModel[] = [
   ...MODELS,
   ...CHERUBINI_MODELS,
@@ -1603,9 +1771,11 @@ export const ALL_MODELS: readonly HistoricalModel[] = [
   ...DUBOIS_MODELS,
   ...SCHENKER_MODELS,
   ...KITSON_MODELS,
+  ...ALBRECHTSBERGER_MODELS,
+  ...BELLERMANN_MODELS,
 ];
 
-/** Whose solution it is, for headings ("Fux", "Cherubini", "Prout", "Dubois", "Schenker", "Kitson"). */
+/** Whose solution it is, for headings ("Fux", "Cherubini", "Prout", "Kitson", "Albrechtsberger" ...). */
 export function authorOf(m: HistoricalModel): string {
   return m.author ?? "Fux";
 }
@@ -1638,6 +1808,10 @@ export function modelCitation(m: HistoricalModel): string {
   if (m.author === "Schenker") return `Schenker, Kontrapunkt I (1910), ${m.figure}, p.${m.page}.`;
   if (m.author === "Kitson")
     return `Kitson, The Art of Counterpoint (1907), p.${m.page}, ${m.figure}; shown in ${m.final === "A" ? "A minor" : "C major"}.`;
+  if (m.author === "Albrechtsberger")
+    return `Albrechtsberger, Gründliche Anweisung zur Composition (1790), p.${m.page}; reprinted in Schenker, Kontrapunkt I (1910).`;
+  if (m.author === "Bellermann")
+    return `Bellermann, Der Contrapunct, p.${m.page}, as reprinted in Schenker, Kontrapunkt I (1910).`;
   if (m.author === "Dubois")
     return `Dubois, Traité de contrepoint et de fugue (1901), ${m.figure}, p.${m.page}; transposed to ${m.final === "A" ? "A minor" : "C major"}.`;
   return `Fux, Gradus ad Parnassum (1725), ${m.figure}; Mann's translation (1965), p.${m.page}.`;

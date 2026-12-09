@@ -117,6 +117,19 @@ export const LIBRARY: readonly CantusEntry[] = [
     teacherReviewed: true,
     clean: { above: { count: 290, exact: true }, below: { count: 66, exact: true } },
   },
+  // Albrechtsberger, Gründliche Anweisung zur Composition (1790), his C cantus (pp.30, 42, 52, 62, 70)
+  {
+    id: "albrechtsberger-c",
+    name: "Albrechtsberger, C mode",
+    final: "C",
+    style: "modal",
+    cf: "C4 A3 D4 B3 C4 E3 F3 G3 A3 B3 C4 E4 D4 C4",
+    source:
+      "Albrechtsberger, Gründliche Anweisung zur Composition (1790), p.30 (soprano, an octave higher); tenor on pp.52 and 70",
+    origin: "historical",
+    teacherReviewed: true,
+    clean: { above: { count: 2158, exact: false }, below: { count: 3232, exact: false } },
+  },
   // Punctus's own: checked by the CF rules and the solver; awaiting a teacher's review
   {
     id: "cf1",

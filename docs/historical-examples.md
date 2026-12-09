@@ -22,7 +22,8 @@ this repository.
 | Lehmann, *A Treatise on Simple Counterpoint in Forty Lessons* (Schirmer), Lessons I–IX | 5 worked examples, one per species (Figs.6, 17, 41, 62, 78), and 7 exercise subjects | Major and minor | `X-LEHMANN-*`; library `lehmann-*` | This document, §6 |
 | Schenker, *Kontrapunkt* I (1910), his own settings in the task lists | 11: first species (4), second (4), 3:1 (1), fourth (2) | Major and minor on his own cantus; modal on Fux's D cantus | `X-SCHENKER-*`, `SCHENKER_MODELS` (10); library `schenker-major-1` | This document, §7 |
 | Kitson, *The Art of Counterpoint* (1907), pp.28–100 | 19: first species (5), second (6), fourth (5), fifth (3) | Major and minor | `X-KITSON-*`, `KITSON_MODELS` (11); library `kitson-*` (9) | This document, §8 |
-| Bellermann, Albrechtsberger | — | Modal | — | Next |
+| Albrechtsberger, *Gründliche Anweisung zur Composition* (1790), from Schenker's reprints | 14: first species (3), second (5, one of them 3:1), third (2), fourth (4) | Modal (C; E minor transposed to A) | `X-ALBRECHTSBERGER-*`, `ALBRECHTSBERGER_MODELS` (8); library `albrechtsberger-c` | This document, §9 |
+| Bellermann, *Der Contrapunct*, from Schenker's reprints | 4: second species (2), fourth (2), on Fux's D cantus | Modal | `X-BELLERMANN-*`, `BELLERMANN_MODELS` (4) | This document, §9 |
 
 ## 2. Modal and major/minor examples (the project owner's rule, 2026-12-09)
 
@@ -354,3 +355,48 @@ which are short fragments rather than full settings.
 
 The working transcription is kept with the project's files
 (`punctus/transcriptions/kitson_data.py`).
+
+## 9. Albrechtsberger's and Bellermann's settings
+
+Schenker's task lists in *Kontrapunkt* I (1910) reprint settings by Albrechtsberger
+(*Gründliche Anweisung zur Composition*, Leipzig 1790) and by Bellermann (*Der Contrapunct*) in
+modern treble and bass clefs, citing each by page ("S."). They were read from those reprints
+(archive.org `kontrapunkt21sche`), and the Albrechtsberger settings were checked against the 1790
+print itself (archive.org `10990078bsb`; page image = page + 7), which is in C clefs and adds
+interval figures under the fourth-species settings. Both authors are modal in the project's sense
+(§2), so the fixtures carry no style and are judged by the default strict profile; the models are
+shown with the modal exercises.
+
+| Fixture | 1790 page | Schenker | Species | What strict makes of it |
+|---|---|---|---|---|
+| X-ALBRECHTSBERGER-30 | p.30 | p.235, task 6 | First, below the C cantus | A rising major sixth (bars 6-7) |
+| X-ALBRECHTSBERGER-32A, 32B | p.32 | p.235, task 7 | First, above and below, E minor | Fixtures only. 32A: the diminished fourth near the end that Schenker remarks on; 32B: opens on a unison left by a skip |
+| X-ALBRECHTSBERGER-42A, 42B | p.42 | p.293, tasks 7-8 | Second, above and below | 42A: F repeated across bars 2-3, a rising major sixth (bars 12-13); 42B: no error (the alto crosses the cantus in bars 6-7) |
+| X-ALBRECHTSBERGER-43A, 43B | p.43 | p.293, tasks 9-10 | Second, above and below, E minor | Fixtures only. 43A: a rising major sixth (bar 9); 43B: no error |
+| X-ALBRECHTSBERGER-70 | p.70 | p.294, task 11 | 3:1, above the cantus in the tenor | A rising major sixth, a dissonance on the third beat (bar 10) |
+| X-ALBRECHTSBERGER-52A, 52B | p.52 | pp.328-329, tasks 5-6 | Third, above and below | 52A: a fourth on the third quarter (bar 4), a rising sixth (bars 6-7), a dissonance leapt to in bar 8, where Schenker marks fifths on the downbeats of bars 8 and 9; 52B: two dissonant neighbours (bars 6, 9) |
+| X-ALBRECHTSBERGER-62A, 62B | p.62 | pp.394-395, tasks 5-6 | Fourth, above and below | 62A: the diminished fifth in bar 10 resolves up, his first "NB."; 62B: no error |
+| X-ALBRECHTSBERGER-63A, 63B | p.63 (Schenker: "S.68") | pp.395-396, tasks 7-8 | Fourth, above and below, E minor | Fixtures only; no error |
+| X-BELLERMANN-154A, 154B | — | p.295, tasks 14-15 | Second, on Fux's D cantus | 154A: no error; 154B: an accented fifth approached directly (bars 4-5) |
+| X-BELLERMANN-176A, 176B | — | p.397, tasks 10-11 | Fourth, on Fux's D cantus | No error |
+
+Albrechtsberger's C cantus (C A D B C E F G A B C E D C) is in the library as
+`albrechtsberger-c`, written in the tenor octave as on pp.52 and 70; the settings with it in the
+soprano are the same cantus an octave higher. His E-minor cantus (p.32, reused on pp.43 and 63)
+is transposed to A for the fixtures, since the app's modal frame has no final E with F-sharp; it
+is not in the library, because its high E comes twice and the cantus rules reject a double
+climax. So the six E-minor settings are fixtures only.
+
+**Reading notes.** Albrechtsberger's interval figures (pp.42, 43, 62, 63) settled every bar
+they cover. Two spots in the figures are worth knowing: in his p.62 setting bar 11 strikes E
+afresh instead of tying, which his text allows "once or at most twice" when the ties will not
+work; and on p.63 the upper counterpoint drops below the cantus in bars 5-6, which he figures
+"7 6, or 2 3". Schenker's p.293 bass (task 10) bar 7 is figured 8 3 over A and D, which make 6 3;
+the notes were kept. In Schenker's reprint of Bellermann's p.154, as in his own task 19, the final
+D of the tenor is engraved low on its ledger line; it is read as D.
+
+**Not encoded.** Albrechtsberger's p.74 setting (Schenker p.396, task 9) and Bellermann's p.187
+(Schenker p.442, tasks 8-9) are in 3/2, which the app's fourth and fifth species do not take.
+The working transcription is kept with the project's files
+(`punctus/transcriptions/albrechtsberger_data.py`).
+
