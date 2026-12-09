@@ -1,5 +1,5 @@
 {
-  "version": "0.8.0",
+  "version": "0.9.0",
   "profile": "strict-fux-2v",
   "notes": "Fifth species (florid counterpoint), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'. Each token is 'x/d': x is a pitch, 'r' (a rest), '~' (the previous note tied over) or '_' (a note not yet entered); d is the value: 1 whole, 2 half, 2. dotted half, 4 quarter, 8 eighth. A bar holds eight eighths. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/s5_reference.py. The X-FUX fixtures are Fux's Figs.82-88 (open question Q53; Figs.84-88 each hold a counterpoint above and one below, suffixed A and B), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
@@ -42,6 +42,11 @@
       "version": "0.8.0",
       "date": "2026-12-09",
       "change": "Prout's worked examples (Counterpoint: Strict and Free, 1890), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
+    },
+    {
+      "version": "0.9.0",
+      "date": "2026-12-09",
+      "change": "Dubois's worked examples (Traité de contrepoint et de fugue, 1901), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
     }
   ],
   "fixtures": [
@@ -2814,6 +2819,100 @@
           "rule": "CP1.PERFECT.LEAP_INTO_OCTAVE",
           "severity": "error",
           "bar": 7
+        }
+      ]
+    },
+    {
+      "id": "X-DUBOIS-5A",
+      "description": "Dubois, Traité de contrepoint et de fugue p.21, his worked example 5A (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in F major; transposed here to C major. No error.",
+      "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Dubois, Traité de contrepoint et de fugue (1901) p.21"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "lower",
+      "cf": "C3 A2 B2 C3 D3 G2 A2 B2 E3 D3 C3",
+      "cpt": "r/2 G4/2 | ~/4 A4/4 F4/4 E4/4 | D4/2 G4/4 F4/4 | E4/4 D4/4 C4/2 | ~/2 B3/4 A3/4 | B3/4 C4/4 D4/4 E4/4 | F4/4 G4/4 A4/2 | ~/2 G4/2 | ~/4 C4/4 C5/2 | ~/2 B4/2 | C5/1",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "CP1.CLIMAX.COINCIDENT",
+          "severity": "suggestion",
+          "bar": 9
+        },
+        {
+          "rule": "CP5.MEL.LEAP_FROM_QUARTER",
+          "severity": "suggestion",
+          "bar": 9
+        }
+      ]
+    },
+    {
+      "id": "X-DUBOIS-5B",
+      "description": "Dubois, Traité de contrepoint et de fugue p.21, his worked example 5B (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Dubois's footnote concerns the octave leap in bar 4.",
+      "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Dubois, Traité de contrepoint et de fugue (1901) p.21"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "upper",
+      "cf": "C4 A3 B3 C4 D4 G3 A3 B3 E4 D4 C4",
+      "cpt": "r/2 C3/2 | F3/4 E3/4 D3/2 | ~/2 G3/2 | A3/4 A2/4 A3/4 G3/4 | F3/4 E3/4 D3/4 C3/4 | B2/2 G3/2 | ~/2 F3/4 E3/4 | D3/2 D4/2 | ~/4 G3/4 C4/2 | ~/4 B3/8 A3/8 B3/2 | C4/1",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP5.MEL.LEAP_FROM_QUARTER",
+          "severity": "suggestion",
+          "bar": 4
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 8
+        }
+      ]
+    },
+    {
+      "id": "X-DUBOIS-5C",
+      "description": "Dubois, Traité de contrepoint et de fugue p.21, his worked example 5C (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). No error.",
+      "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Dubois, Traité de contrepoint et de fugue (1901) p.21"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "lower",
+      "cf": "C3 D3 E3 F3 D3 E3 C3 B2 D3 E3 F3 D3 E3 D3 C3",
+      "cpt": "r/2 C4/2 | ~/2 B3/2 | C4/4 D4/4 E4/2 | ~/4 A3/4 D4/4 E4/4 | F4/4 E4/4 D4/2 | ~/4 B3/4 C4/2 | ~/4 D4/4 E4/4 F4/4 | G4/2 D4/4 C4/4 | B3/4 C4/4 B3/4 A3/4 | G3/2 C4/2 | A3/4 B3/8 C4/8 D4/4 E4/4 | F4/2 D4/2 | ~/4 G3/4 C4/2 | ~/2 B3/2 | C4/1",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+          "severity": "warning",
+          "bar": 12
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 12
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 12
         }
       ]
     }

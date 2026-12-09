@@ -20,12 +20,12 @@ export interface HistoricalModel {
   /** The fixture id of the same music. */
   id: string;
   /** Whose music it is; Fux unless given. */
-  author?: "Fux" | "Cherubini" | "Prout";
+  author?: "Fux" | "Cherubini" | "Prout" | "Dubois";
   /** The library cantus it is written on. */
   cantusId: string;
   species: 1 | 2 | 3 | 4 | 5;
   position: Position;
-  /** Fux's figure number (1725 edition, Mann's translation), Cherubini's example, or Prout's section. */
+  /** Fux's figure number (1725 edition, Mann's translation), Cherubini's or Dubois's example, or Prout's section. */
   figure: string;
   /** The page of Mann 1965 that prints it (Clarke 1854 for Cherubini, the 1890 edition for Prout). */
   page: number;
@@ -1151,14 +1151,199 @@ export const PROUT_MODELS: readonly HistoricalModel[] = [
   },
 ];
 
-/** Every model solution: Fux's, then Cherubini's, then Prout's. */
+/** Dubois's worked examples on library subjects (Traité, 1901), transposed to C major or A minor. */
+export const DUBOIS_MODELS: readonly HistoricalModel[] = [
+  {
+    id: "X-DUBOIS-1A",
+    author: "Dubois",
+    cantusId: "cherubini-s2",
+    species: 1,
+    position: "above",
+    figure: "Ex.1A",
+    page: 10,
+    final: "C",
+    cf: "C3 E3 D3 G3 E3 A3 G3 F3 E3 A3 F3 D3 C3",
+    cpt: "C5 G4 A4 B4 C5 C5 B4 D5 G5 C5 D5 B4 C5",
+  },
+  {
+    id: "X-DUBOIS-1B",
+    author: "Dubois",
+    cantusId: "cherubini-s2",
+    species: 1,
+    position: "above",
+    figure: "Ex.1B",
+    page: 10,
+    final: "C",
+    cf: "C4 E4 D4 G4 E4 A4 G4 F4 E4 A4 F4 D4 C4",
+    cpt: "G5 C5 F5 D5 G5 C5 B4 D5 C5 F4 A4 B4 C5",
+  },
+  {
+    id: "X-DUBOIS-1C",
+    author: "Dubois",
+    cantusId: "cherubini-s2",
+    species: 1,
+    position: "above",
+    figure: "Ex.1C",
+    page: 10,
+    final: "C",
+    cf: "C4 E4 D4 G4 E4 A4 G4 F4 E4 A4 F4 D4 C4",
+    cpt: "C5 C5 F5 D5 C5 C5 D5 A5 G5 E5 D5 B4 C5",
+  },
+  {
+    id: "X-DUBOIS-1D",
+    author: "Dubois",
+    cantusId: "cherubini-s2",
+    species: 1,
+    position: "below",
+    figure: "Ex.1D",
+    page: 10,
+    final: "C",
+    cf: "C5 E5 D5 G5 E5 A5 G5 F5 E5 A5 F5 D5 C5",
+    cpt: "C5 C4 F4 E4 A4 F4 E4 A4 C5 F4 A4 B4 C5",
+  },
+  {
+    id: "X-DUBOIS-1E",
+    author: "Dubois",
+    cantusId: "cherubini-s2",
+    species: 1,
+    position: "below",
+    figure: "Ex.1E",
+    page: 10,
+    final: "C",
+    cf: "C4 E4 D4 G4 E4 A4 G4 F4 E4 A4 F4 D4 C4",
+    cpt: "C3 A2 F2 E2 C3 A2 B2 D3 C3 C3 D3 B2 C3",
+  },
+  {
+    id: "X-DUBOIS-1F",
+    author: "Dubois",
+    cantusId: "cherubini-s2",
+    species: 1,
+    position: "below",
+    figure: "Ex.1F",
+    page: 10,
+    final: "C",
+    cf: "C4 E4 D4 G4 E4 A4 G4 F4 E4 A4 F4 D4 C4",
+    cpt: "C4 C3 G3 B2 C3 F3 G3 A3 C4 C4 A3 B3 C4",
+  },
+  {
+    id: "X-DUBOIS-3C",
+    author: "Dubois",
+    cantusId: "dubois-minor-1",
+    species: 3,
+    position: "above",
+    figure: "Ex.3C",
+    page: 15,
+    final: "A",
+    cf: "A2 G#2 A2 C3 D3 E3 C3 B2 C3 F3 D3 E3 D3 C3 B2 A2",
+    cpt: "r E4 C4 D4 | E4 B3 E4 D4 | C4 D4 C4 B3 | A3 E4 A4 G4 | F4 G4 A4 B4 | C5 D5 C5 B4 | A4 G4 F4 E4 | D4 E4 F4 G4 | E4 C4 C5 B4 | A4 B4 C5 A4 | D5 C5 B4 A4 | G#4 E4 D4 C4 | B3 C4 D4 B3 | E4 A3 B3 C4 | D4 E4 F#4 G#4 | A4",
+  },
+  {
+    id: "X-DUBOIS-3D",
+    author: "Dubois",
+    cantusId: "dubois-minor-1",
+    species: 3,
+    position: "below",
+    figure: "Ex.3D",
+    page: 15,
+    final: "A",
+    cf: "A4 G#4 A4 C5 D5 E5 C5 B4 C5 F5 D5 E5 D5 C5 B4 A4",
+    cpt: "r A3 C4 D4 | E4 F4 E4 D4 | C4 B3 C4 A3 | A4 G4 F4 E4 | D4 C4 B3 A3 | G#3 E3 F#3 G#3 | A3 B3 C4 A3 | G3 G4 F4 G4 | E4 C4 B3 C4 | A3 G3 F3 E3 | F3 G3 A3 B3 | C4 B3 A3 C4 | D4 E4 F4 D4 | A4 A3 B3 A3 | G#3 F#3 G#3 E3 | A3",
+  },
+  {
+    id: "X-DUBOIS-4A",
+    author: "Dubois",
+    cantusId: "dubois-major-1",
+    species: 4,
+    position: "above",
+    figure: "Ex.4A",
+    page: 18,
+    final: "C",
+    cf: "C3 D3 E3 F3 G3 A3 D3 G3 E3 A3 G3 F3 E3 D3 C3",
+    cpt: "r G4 | ~ F4 | ~ E4 | ~ D4 | ~ G4 | ~ F#4 | ~ A4 | ~ G4 | ~ C5 | ~ C4 | D4 E4 | ~ D4 | ~ C4 | ~ B3 | C4",
+  },
+  {
+    id: "X-DUBOIS-4B",
+    author: "Dubois",
+    cantusId: "dubois-major-1",
+    species: 4,
+    position: "below",
+    figure: "Ex.4B",
+    page: 18,
+    final: "C",
+    cf: "C5 D5 E5 F5 G5 A5 D5 G5 E5 A5 G5 F5 E5 D5 C5",
+    cpt: "r C5 | ~ B4 | ~ A4 | ~ F4 | ~ E4 | ~ D4 | ~ F4 | E4 G4 | ~ A4 | ~ F4 | ~ E4 | ~ D4 | C4 C5 | ~ B4 | C5",
+  },
+  {
+    id: "X-DUBOIS-4C",
+    author: "Dubois",
+    cantusId: "dubois-minor-2",
+    species: 4,
+    position: "above",
+    figure: "Ex.4C",
+    page: 18,
+    final: "A",
+    cf: "A2 D3 B2 C3 B2 E3 D3 B2 G2 A2 B2 C3 B2 A2",
+    cpt: "r E4 | ~ D4 | ~ G4 | ~ E4 | ~ D4 | ~ C4 | ~ B3 | ~ D4 | ~ E4 | F4 C4 | ~ B3 | ~ A3 | ~ G#3 | A3",
+  },
+  {
+    id: "X-DUBOIS-4D",
+    author: "Dubois",
+    cantusId: "dubois-minor-2",
+    species: 4,
+    position: "below",
+    figure: "Ex.4D",
+    page: 18,
+    final: "A",
+    cf: "A3 D4 B3 C4 B3 E4 D4 B3 G3 A3 B3 C4 B3 A3",
+    cpt: "r A2 | F2 D2 | ~ E2 | ~ A2 | ~ G#2 | ~ E2 | F2 G2 | ~ B2 | ~ E3 | ~ D3 | ~ B2 | ~ A2 | ~ G#2 | A2",
+  },
+  {
+    id: "X-DUBOIS-5A",
+    author: "Dubois",
+    cantusId: "dubois-major-2",
+    species: 5,
+    position: "above",
+    figure: "Ex.5A",
+    page: 21,
+    final: "C",
+    cf: "C3 A2 B2 C3 D3 G2 A2 B2 E3 D3 C3",
+    cpt: "r/2 G4/2 | ~/4 A4/4 F4/4 E4/4 | D4/2 G4/4 F4/4 | E4/4 D4/4 C4/2 | ~/2 B3/4 A3/4 | B3/4 C4/4 D4/4 E4/4 | F4/4 G4/4 A4/2 | ~/2 G4/2 | ~/4 C4/4 C5/2 | ~/2 B4/2 | C5/1",
+  },
+  {
+    id: "X-DUBOIS-5B",
+    author: "Dubois",
+    cantusId: "dubois-major-2",
+    species: 5,
+    position: "below",
+    figure: "Ex.5B",
+    page: 21,
+    final: "C",
+    cf: "C4 A3 B3 C4 D4 G3 A3 B3 E4 D4 C4",
+    cpt: "r/2 C3/2 | F3/4 E3/4 D3/2 | ~/2 G3/2 | A3/4 A2/4 A3/4 G3/4 | F3/4 E3/4 D3/4 C3/4 | B2/2 G3/2 | ~/2 F3/4 E3/4 | D3/2 D4/2 | ~/4 G3/4 C4/2 | ~/4 B3/8 A3/8 B3/2 | C4/1",
+  },
+  {
+    id: "X-DUBOIS-5C",
+    author: "Dubois",
+    cantusId: "dubois-major-3",
+    species: 5,
+    position: "above",
+    figure: "Ex.5C",
+    page: 21,
+    final: "C",
+    cf: "C3 D3 E3 F3 D3 E3 C3 B2 D3 E3 F3 D3 E3 D3 C3",
+    cpt: "r/2 C4/2 | ~/2 B3/2 | C4/4 D4/4 E4/2 | ~/4 A3/4 D4/4 E4/4 | F4/4 E4/4 D4/2 | ~/4 B3/4 C4/2 | ~/4 D4/4 E4/4 F4/4 | G4/2 D4/4 C4/4 | B3/4 C4/4 B3/4 A3/4 | G3/2 C4/2 | A3/4 B3/8 C4/8 D4/4 E4/4 | F4/2 D4/2 | ~/4 G3/4 C4/2 | ~/2 B3/2 | C4/1",
+  },
+];
+
+/** Every model solution: Fux's, then Cherubini's, Prout's and Dubois's. */
 export const ALL_MODELS: readonly HistoricalModel[] = [
   ...MODELS,
   ...CHERUBINI_MODELS,
   ...PROUT_MODELS,
+  ...DUBOIS_MODELS,
 ];
 
-/** Whose solution it is, for headings ("Fux", "Cherubini", "Prout"). */
+/** Whose solution it is, for headings ("Fux", "Cherubini", "Prout", "Dubois"). */
 export function authorOf(m: HistoricalModel): string {
   return m.author ?? "Fux";
 }
@@ -1188,6 +1373,8 @@ export function modelCitation(m: HistoricalModel): string {
     return `Cherubini, A Treatise on Counterpoint and Fugue (1835), ${m.figure}; Clarke's translation (1854), p.${m.page}.`;
   if (m.author === "Prout")
     return `Prout, Counterpoint: Strict and Free (1890), ${m.figure}, p.${m.page}; transposed to ${m.final === "A" ? "A minor" : "C major"}.`;
+  if (m.author === "Dubois")
+    return `Dubois, Traité de contrepoint et de fugue (1901), ${m.figure}, p.${m.page}; transposed to ${m.final === "A" ? "A minor" : "C major"}.`;
   return `Fux, Gradus ad Parnassum (1725), ${m.figure}; Mann's translation (1965), p.${m.page}.`;
 }
 
@@ -1218,7 +1405,7 @@ export function modelScore(m: HistoricalModel): Score {
     id: `model-${m.id}`,
     title: `${authorOf(m)}, ${m.figure}`,
     // a tonal model is judged by the major/minor profile, never by a modal one
-    ...(m.author === "Cherubini" || m.author === "Prout"
+    ...(m.author === "Cherubini" || m.author === "Prout" || m.author === "Dubois"
       ? {
           profile: {
             id: "salzer-schachter",

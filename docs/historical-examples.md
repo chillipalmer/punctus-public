@@ -18,7 +18,8 @@ this repository.
 | Fux, *Gradus* (1725) | 45 figures, species 1–5 | Modal | `X-FUX-FIG*`, `MODELS` | In the app since 2026-12-08 |
 | Cherubini, *Treatise* (Clarke tr. 1854), pp.11–20 | 10 lessons: five orders, subject above and below | Major (C) | `X-CHE-*`, `CHERUBINI_MODELS` | This document, §3 |
 | Prout, *Counterpoint: Strict and Free* (1890), §§134–316 | 50 worked examples: first species complete (24), second species complete (8), three against one complete (4), fourth species in two parts complete (8), fifth species in common time complete (4), two of the third | Major and minor | `X-PROUT-*`, `PROUT_MODELS` (38) | This document, §4 |
-| Lehmann, Dubois, Schenker, Kitson | — | Major and minor | — | Next (`cantus-sources.md` §5.2) |
+| Dubois, *Traité de contrepoint et de fugue* (1901), pp.10–21 | 18 worked examples: first species (6, on Cherubini's second subject), second (1), third (4), fourth (4), fifth (3) | Major and minor | `X-DUBOIS-*`, `DUBOIS_MODELS` (15) | This document, §5 |
+| Lehmann, Schenker, Kitson | — | Major and minor | — | Next (`cantus-sources.md` §5.2) |
 | Bellermann, Albrechtsberger | — | Modal | — | Next |
 
 ## 2. Modal and major/minor examples (the project owner's rule, 2026-12-09)
@@ -171,3 +172,55 @@ a dotted subject (§§317–318, which the app does not have).
 
 The working transcription, in Prout's own keys, is kept with the project's files
 (`punctus/transcriptions/prout_data.py`).
+
+## 5. Dubois's worked examples
+
+Théodore Dubois, *Traité de contrepoint et de fugue* (Heugel, Paris 1901), read from the page
+images on archive.org (`traitdecontrep00dub`; the page image number is the printed page plus
+13). Dubois works each species in two parts on a few given chants, subject below and above, in
+several keys and clefs (soprano, alto and tenor clefs as well as treble and bass). As for Prout,
+every example is held transposed to C major or A minor, and each fixture's description names
+the key Dubois wrote it in.
+
+**Subjects.**
+
+| Library id | Notes (as in the library) | Dubois | Used in |
+|---|---|---|---|
+| `cherubini-s2` | C4 E4 D4 G4 E4 A4 G4 F4 E4 A4 F4 D4 C4 | p.10 | 1A–1F (first species, in C, G, B♭, E♭ and A major) |
+| (fixtures only) | modulating subject in D major (sharpened fourth and fifth) | p.12 | 2A (second species) |
+| (fixtures only) | modulating subject in F major | p.15 | 3A, 3B (third species) |
+| `dubois-minor-1` | A3 G♯3 A3 C4 D4 E4 C4 B3 C4 F4 D4 E4 D4 C4 B3 A3 | p.15 | 3C (D minor), 3D (G minor) |
+| `dubois-major-1` | C4 D4 E4 F4 G4 A4 D4 G4 E4 A4 G4 F4 E4 D4 C4 | p.18 | 4A, 4B |
+| `dubois-minor-2` | A3 D4 B3 C4 B3 E4 D4 B3 G3 A3 B3 C4 B3 A3 | p.18 | 4C (D minor), 4D (C minor) |
+| `dubois-major-2` | C4 A3 B3 C4 D4 G3 A3 B3 E4 D4 C4 | p.21 | 5A (F major), 5B |
+| `dubois-major-3` | C4 D4 E4 F4 D4 E4 C4 B3 D4 E4 F4 D4 E4 D4 C4 | p.21 | 5C |
+
+His first-species subject is Cherubini's second subject (Treatise Ex.48), so his six settings
+are shown beside Cherubini's own on the same exercise. The subjects of pp.12 and 15 modulate
+(they carry the raised fourth of the key), so they are not offered as exercises and their
+settings are fixtures only.
+
+**What the salzer-schachter rules make of them.** Eleven of the eighteen are clean. The rest:
+
+- First species: 1D and 1F leave the opening unison by a skip, and 1F falls a minor sixth in
+  bar 3.
+- Second species: 2A bar 19 has a lower neighbour on the weak half, which S&S do not allow.
+- Third species: the third quarters of 3A bars 8 and 12 and 3C bar 8 are dissonant. Each was
+  checked again on the scan (for example G over C♯ in 3A). In 3D the bass leaps up from the
+  dominant to the tonic at the close, which the cadence rules report.
+- Fourth and fifth species: all clean.
+
+**Reading notes.** In 3D the counterpoint is in the tenor clef; in 5A in the soprano clef; in
+5B the subject is in the tenor clef above a bass-clef counterpoint; in 5C the counterpoint is in
+the tenor clef. Page 18's fourth-species examples are printed on three staves, with a second
+counterpoint offered as an alternative ("ou"); the first is encoded.
+
+**Not yet encoded.** The other second-species settings on p.12 (the second half of system 2 and
+systems 3–6), and the last fifth-species setting on p.21 (systems 5–6, C minor), whose
+counterpoint clef could not be settled from the scan: no reading made its strong beats
+consonant. Pages 22 onward (three and four parts) wait for the app's three- and four-voice
+stage.
+
+The working transcription, in Dubois's own keys, is kept with the project's files
+(`punctus/transcriptions/dubois_data.py`).
+
