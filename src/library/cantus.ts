@@ -4,6 +4,7 @@
  * Punctus's own. Each records where it comes from and how many fully clean counterpoints exist
  * above and below it (exact, or a lower bound when the count stopped at its budget).
  */
+import { PROFILES } from "../counterpoint/profiles";
 import type { Step } from "../music/pitch";
 import type { Starter } from "./exercises";
 
@@ -15,12 +16,25 @@ export interface CleanCount {
 
 export interface CantusEntry extends Starter {
   final: Step;
+  /**
+   * Modal (a church mode) or tonal (a major or minor key). Each profile offers only the cantus
+   * that fit its style (docs/historical-examples.md §2): a tonal cantus is never judged by the
+   * modal profiles, and is analysed on its tonic as the final until tonal frames exist.
+   */
+  style: CantusStyle;
+  /** For a tonal cantus, its key ("C major"). */
+  key?: string;
   origin: "historical" | "original";
   /** Originals are checked by the rules and the solver, and still need a teacher's review. */
   teacherReviewed: boolean;
-  /** Fully clean counterpoints (no error, warning or suggestion) under strict-fux-2v. */
+  /**
+   * Fully clean counterpoints (no error, warning or suggestion) under strict-fux-2v, or under
+   * salzer-schachter for a tonal cantus.
+   */
   clean: { above: CleanCount; below: CleanCount };
 }
+
+export type CantusStyle = "modal" | "tonal";
 
 export const LIBRARY: readonly CantusEntry[] = [
   // Fux, Gradus ad Parnassum (Vienna, 1725), first species, one cantus per mode (cantus-sources §3)
@@ -28,6 +42,7 @@ export const LIBRARY: readonly CantusEntry[] = [
     id: "fux-d",
     name: "Fux, D mode",
     final: "D",
+    style: "modal",
     cf: "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
     source: "Fux, Gradus ad Parnassum (1725), p.47",
     origin: "historical",
@@ -38,6 +53,7 @@ export const LIBRARY: readonly CantusEntry[] = [
     id: "fux-e",
     name: "Fux, E mode",
     final: "E",
+    style: "modal",
     cf: "E4 C4 D4 C4 A3 A4 G4 E4 F4 E4",
     source: "Fux, Gradus ad Parnassum (1725), p.51 (alto clef)",
     origin: "historical",
@@ -48,6 +64,7 @@ export const LIBRARY: readonly CantusEntry[] = [
     id: "fux-f",
     name: "Fux, F mode",
     final: "F",
+    style: "modal",
     cf: "F3 G3 A3 F3 D3 E3 F3 C4 A3 F3 G3 F3",
     source: "Fux, Gradus ad Parnassum (1725), p.52 (tenor clef)",
     origin: "historical",
@@ -58,6 +75,7 @@ export const LIBRARY: readonly CantusEntry[] = [
     id: "fux-g",
     name: "Fux, G mode",
     final: "G",
+    style: "modal",
     cf: "G3 C4 B3 G3 C4 E4 D4 G4 E4 C4 D4 B3 A3 G3",
     source: "Fux, Gradus ad Parnassum (1725), p.53",
     origin: "historical",
@@ -68,6 +86,7 @@ export const LIBRARY: readonly CantusEntry[] = [
     id: "fux-a",
     name: "Fux, A mode",
     final: "A",
+    style: "modal",
     cf: "A3 C4 B3 D4 C4 E4 F4 E4 D4 C4 B3 A3",
     source: "Fux, Gradus ad Parnassum (1725), p.55",
     origin: "historical",
@@ -79,6 +98,7 @@ export const LIBRARY: readonly CantusEntry[] = [
     id: "fux-c",
     name: "Fux, C mode",
     final: "C",
+    style: "modal",
     cf: "C4 E4 F4 G4 E4 A4 G4 E4 F4 E4 D4 C4",
     source: "Fux, Gradus ad Parnassum (1725), second species, Figs.44–45 (Mann 1965 p.48)",
     origin: "historical",
@@ -90,6 +110,7 @@ export const LIBRARY: readonly CantusEntry[] = [
     id: "cherubini-c",
     name: "Cherubini, C mode",
     final: "C",
+    style: "modal",
     cf: "C4 D4 F4 E4 G4 F4 E4 D4 C4",
     source: "Cherubini, Treatise (Eng. tr.), Ex.113 p.37 (an octave higher)",
     origin: "historical",
@@ -101,6 +122,7 @@ export const LIBRARY: readonly CantusEntry[] = [
     id: "cf1",
     name: "Punctus 1, D mode",
     final: "D",
+    style: "modal",
     cf: "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
     source: "Original",
     origin: "original",
@@ -111,6 +133,7 @@ export const LIBRARY: readonly CantusEntry[] = [
     id: "punctus-d2",
     name: "Punctus 2, D mode",
     final: "D",
+    style: "modal",
     cf: "D4 F4 E4 G4 A4 F4 D4 E4 F4 E4 D4",
     source: "Original",
     origin: "original",
@@ -121,6 +144,7 @@ export const LIBRARY: readonly CantusEntry[] = [
     id: "punctus-e1",
     name: "Punctus 3, E mode",
     final: "E",
+    style: "modal",
     cf: "E4 G4 F4 E4 A4 G4 C5 B4 A4 G4 F4 E4",
     source: "Original",
     origin: "original",
@@ -131,6 +155,7 @@ export const LIBRARY: readonly CantusEntry[] = [
     id: "punctus-f1",
     name: "Punctus 4, F mode",
     final: "F",
+    style: "modal",
     cf: "F3 G3 A3 C4 A3 D4 C4 A3 G3 F3",
     source: "Original",
     origin: "original",
@@ -141,6 +166,7 @@ export const LIBRARY: readonly CantusEntry[] = [
     id: "punctus-g1",
     name: "Punctus 5, G mode",
     final: "G",
+    style: "modal",
     cf: "G3 A3 C4 B3 E4 D4 C4 B3 A3 G3",
     source: "Original",
     origin: "original",
@@ -151,6 +177,7 @@ export const LIBRARY: readonly CantusEntry[] = [
     id: "punctus-a1",
     name: "Punctus 6, A mode",
     final: "A",
+    style: "modal",
     cf: "A3 C4 B3 E4 D4 C4 F4 E4 D4 C4 B3 A3",
     source: "Original",
     origin: "original",
@@ -161,6 +188,7 @@ export const LIBRARY: readonly CantusEntry[] = [
     id: "punctus-c1",
     name: "Punctus 7, C mode",
     final: "C",
+    style: "modal",
     cf: "C4 E4 D4 F4 E4 A4 G4 F4 E4 D4 C4",
     source: "Original",
     origin: "original",
@@ -169,6 +197,93 @@ export const LIBRARY: readonly CantusEntry[] = [
   },
 ];
 
+/**
+ * Tonal cantus (major and minor keys), kept apart from LIBRARY, which holds the modal cantus
+ * that the modal profiles, the generator's tests and the Fux models are built on.
+ */
+export const TONAL_LIBRARY: readonly CantusEntry[] = [
+  // Cherubini's model lessons in C major (Treatise, Clarke tr. 1854, pp.11-20; §5 of
+  // cantus-sources.md): tonal, so offered by the major/minor profiles only. His subjects are not
+  // built to Fux's cantus rules (a repeated note, a climax touched twice), so only the modal
+  // entries are held to them. Clean counts under salzer-schachter.
+  {
+    id: "cherubini-s1",
+    name: "Cherubini, subject 1 (C major)",
+    final: "C",
+    style: "tonal",
+    key: "C major",
+    cf: "C4 F4 E4 A3 D4 E4 F4 E4 C4 G4 F#4 A4 G4 G4 E4 F4 D4 C4",
+    source: "Cherubini, Treatise (Clarke tr., 1854), Ex.29 p.11, first-order lesson",
+    origin: "historical",
+    teacherReviewed: true,
+    clean: { above: { count: 0, exact: false }, below: { count: 930, exact: false } },
+  },
+  {
+    id: "cherubini-s2",
+    name: "Cherubini, subject 2 (C major)",
+    final: "C",
+    style: "tonal",
+    key: "C major",
+    cf: "C4 E4 D4 G4 E4 A4 G4 F4 E4 A4 F4 D4 C4",
+    source: "Cherubini, Treatise (Clarke tr., 1854), Ex.48 p.15 and Ex.61 p.17",
+    origin: "historical",
+    teacherReviewed: true,
+    clean: { above: { count: 2410, exact: false }, below: { count: 720, exact: true } },
+  },
+  {
+    id: "cherubini-s3",
+    name: "Cherubini, subject 3 (C major)",
+    final: "C",
+    style: "tonal",
+    key: "C major",
+    cf: "C4 D4 E4 F4 D4 E4 C4 B3 D4 B3 C4 D4 E4 F4 D4 E4 D4 C4",
+    source: "Cherubini, Treatise (Clarke tr., 1854), Ex.75 pp.18-19",
+    origin: "historical",
+    teacherReviewed: true,
+    clean: { above: { count: 4338, exact: false }, below: { count: 603, exact: false } },
+  },
+  {
+    id: "cherubini-s4",
+    name: "Cherubini, subject 4 (C major)",
+    final: "C",
+    style: "tonal",
+    key: "C major",
+    cf: "C4 F4 D4 G4 E4 A4 G4 F4 G4 E4 F4 D4 E4 F4 E4 D4 C4",
+    source: "Cherubini, Treatise (Clarke tr., 1854), Ex.80 pp.19-20",
+    origin: "historical",
+    teacherReviewed: true,
+    clean: { above: { count: 638, exact: false }, below: { count: 1245, exact: false } },
+  },
+];
+
+/** Every curated cantus, modal then tonal. */
+export const ALL_CANTUS: readonly CantusEntry[] = [...LIBRARY, ...TONAL_LIBRARY];
+
+/** A curated cantus by id, modal or tonal. */
+export function findCantus(id: string): CantusEntry | undefined {
+  return ALL_CANTUS.find((e) => e.id === id);
+}
+
 /** Budget for the library's clean counts: exact below this many answers and nodes. */
 export const COUNT_LIMIT = 5_000;
 export const COUNT_NODES = 400_000;
+
+/** The styles a profile's frames admit: "mode" gives modal, "key" gives tonal. */
+export function profileStyles(profileId: string | undefined): readonly CantusStyle[] {
+  const frames = PROFILES[profileId ?? "strict-fux-2v"]?.appliesTo.frames ?? ["mode"];
+  const styles: CantusStyle[] = [];
+  if (frames.includes("mode")) styles.push("modal");
+  if (frames.includes("key")) styles.push("tonal");
+  return styles;
+}
+
+/** The library cantus a profile offers (docs/historical-examples.md §2). */
+export function libraryFor(profileId: string | undefined): readonly CantusEntry[] {
+  const styles = profileStyles(profileId);
+  return ALL_CANTUS.filter((e) => styles.includes(e.style));
+}
+
+/** The profile a cantus's clean counts and checks use when no other is chosen. */
+export function defaultProfileFor(e: Pick<CantusEntry, "style">): string {
+  return e.style === "tonal" ? "salzer-schachter" : "strict-fux-2v";
+}

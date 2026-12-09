@@ -1,5 +1,5 @@
 {
- "version": "0.6.0",
+ "version": "0.7.0",
  "profile": "strict-fux-2v",
  "notes": "Second species (2:1), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; each bar holds two half notes, one whole note (only where the profile allows it, and always in the last bar), or 'r' plus a half note in the first bar. A fixture with \"ratio\": [3, 1] is ternary 3:1 (rulebook §8): three half notes per bar against a dotted-whole cantus, 'r' plus two half notes in the first bar, one dotted whole note in the last. '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/ss_reference.py. Fux's figures (except Joseph's uncorrected Fig.26 and Fig.42, whose cantus is not in the library) are also shown in the app as model solutions (src/library/models.ts).",
  "changelog": [
@@ -32,6 +32,11 @@
    "version": "0.6.0",
    "date": "2026-12-09",
    "change": "Q71 decided by the project owner (follow Fux in the Fux profiles, S&S in theirs): F3T-01-LIT pins the fux-literal setting. No existing expectation changed."
+  },
+  {
+   "version": "0.7.0",
+   "date": "2026-12-09",
+   "change": "Cherubini's model lessons (Treatise, Clarke tr. 1854, pp.11-20), subject above and below, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
   }
  ],
  "fixtures": [
@@ -2790,6 +2795,87 @@
     }
    ],
    "profile": "fux-literal"
+  },
+  {
+   "id": "X-CHE-EX48A",
+   "description": "Cherubini Ex.48, his model lesson in the second order (subject in the bass, counterpoint above), C major, judged by the salzer-schachter profile (a major-key example is never judged by the modal profiles). Bar 3 is an upper neighbour (C5 over D3) and bar 10 the accented fourth Cherubini marks with an asterisk and defends in the text: both errors here.",
+   "provenance": "source exemplar (public-domain 1835 music, Clarke's English translation 1854; read from the page images of the project's scan, Cherubini's printed interval figures checked where he gives them; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Cherubini/Clarke p.15 Ex.48"
+   ],
+   "style": "tonal",
+   "key": "C major",
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C3 E3 D3 G3 E3 A3 G3 F3 E3 A3 F3 D3 C3",
+   "cpt": "r C5 | G4 A4 | B4 C5 | B4 A4 | G4 F4 | E4 F4 | G4 E4 | A4 F4 | G4 C4 | D4 E4 | F4 G4 | A4 B4 | C5",
+   "fragment": false,
+   "profile": "salzer-schachter",
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP2.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 3
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 7
+    },
+    {
+     "rule": "CP2.VERT.DOWNBEAT_DISSONANCE",
+     "severity": "error",
+     "bar": 10
+    }
+   ]
+  },
+  {
+   "id": "X-CHE-EX48B",
+   "description": "Cherubini Ex.48, his model lesson in the second order (subject above, counterpoint below), C major, judged by the salzer-schachter profile (a major-key example is never judged by the modal profiles). No error.",
+   "provenance": "source exemplar (public-domain 1835 music, Clarke's English translation 1854; read from the page images of the project's scan, Cherubini's printed interval figures checked where he gives them; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Cherubini/Clarke p.15 Ex.48"
+   ],
+   "style": "tonal",
+   "key": "C major",
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "C4 E4 D4 G4 E4 A4 G4 F4 E4 A4 F4 D4 C4",
+   "cpt": "r C4 | A3 G3 | F3 G3 | E3 B2 | C3 G3 | F3 D3 | E3 G3 | A3 B3 | C4 A3 | F3 G3 | A3 F3 | G3 B3 | C4",
+   "fragment": false,
+   "profile": "salzer-schachter",
+   "expect": [
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 3
+    },
+    {
+     "rule": "CP2.DOWNBEAT.SAME_RUN",
+     "severity": "suggestion",
+     "bar": 4
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 6
+    }
+   ]
   }
  ]
 }

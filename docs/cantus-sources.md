@@ -67,20 +67,20 @@ Cherubini teaches "modern strict counterpoint … according to the present tonal
 
 | Where | Subject | Draft CF rules | Solvable above / below |
 |---|---|---|---|
-| Ex.29, p.11 (two-part, first order; reused in the later two-part orders, e.g. Ex.48 p.15 [I]) | C3 F3 E3 A2 D3 E3 F3 E3 C3 G3 F♯3 A3 G3 G3 E3 F3 D3 C3 | CF.REPEAT and CF.INTERVAL (the repeated G) (errors); CF.LEAP.TURN (A2–D3–E3) (warning); LEAP.COUNT, PITCH.DOMINANT (warnings) | Yes / yes |
+| Ex.29, p.11 (two-part, first order; the later orders use three other subjects, see historical-examples.md §3) | C3 F3 E3 A2 D3 E3 F3 E3 C3 G3 F♯3 A3 G3 G3 E3 F3 D3 C3 | CF.REPEAT and CF.INTERVAL (the repeated G) (errors); CF.LEAP.TURN (A2–D3–E3) (warning); LEAP.COUNT, PITCH.DOMINANT (warnings) | Yes / yes |
 | Ex.113, p.37 (five parts) and p.39 (eight parts) | C3 D3 F3 E3 G3 F3 E3 D3 C3 | Clean | Yes / yes |
 | Ex.114, p.37 (six parts, one flat) | D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3 = **Fux's D cantus** | Clean | Yes / yes |
 | p.38 (seven parts) | A2 C3 B2 D3 C3 E3 F3 E3 D3 C3 B2 A2 = **Fux's A cantus** | Clean | Yes / yes |
 
 Notes:
-* **Ex.29 is a tonal, modulating subject**: 18 bars, a tonicised G with F♯ then F♮, and a repeated note. It is a good *tonal-profile* exercise but fails the strict CF rules on purpose rather than by accident. In the library it should be tagged for the tonal profile and kept out of strict lessons. [I]
+* **Ex.29 is a tonal, modulating subject**: 18 bars, a tonicised G with F♯ then F♮, and a repeated note. It is a good *tonal-profile* exercise but fails the strict CF rules on purpose rather than by accident. Since 2026-12-09 it is in the tonal library (`cherubini-s1`), offered by the major/minor profiles only (historical-examples.md §2).
 * **The nine-note C subject** is a model short cantus and passes everything; it is the first new melody for the library.
 * Cherubini reusing Fux's D and A cantus confirms that later books will often repeat Fux's melodies, so the library records provenance per source rather than duplicating. [I]
 * Still needed: the pages after p.95, which hold Cherubini's list of subjects for each order (p.12) [S].
 
 ## 3C. In the app (M7, 2026-12-06; updated 2026-12-08)
 
-The library in `src/library/cantus.ts` holds the five Fux cantus firmi of §3 (D E F G A), Fux's C cantus from second species (§3B, added 2026-12-08) and Cherubini's nine-note C subject (§3A), listed as "Historical", followed by seven Punctus originals listed as "Punctus originals", with a note that a teacher has not yet reviewed them. Cherubini's C subject is the one Fux uses in his fifth-species Fig.88, so that exercise also has Fux's model solutions. Ex.29 (tonal) stays out of the strict library, as above.
+The library in `src/library/cantus.ts` holds the five Fux cantus firmi of §3 (D E F G A), Fux's C cantus from second species (§3B, added 2026-12-08) and Cherubini's nine-note C subject (§3A), listed as "Historical", followed by seven Punctus originals listed as "Punctus originals", with a note that a teacher has not yet reviewed them. Cherubini's C subject is the one Fux uses in his fifth-species Fig.88, so that exercise also has Fux's model solutions. Ex.29 (tonal) stays out of the strict library, as above. Since 2026-12-09 a separate tonal list (`TONAL_LIBRARY`) holds Cherubini's four lesson subjects in C major, offered only by the profiles that admit major and minor (historical-examples.md §2), with his ten two-part lessons as model solutions (§3 there).
 
 ## 3D. Mozart's teaching manuscripts: checked 2026-12-08, waiting for three and four voices
 
@@ -115,7 +115,7 @@ Asked before the tonal stage: which highly regarded books give a cantus firmus *
 |---|---|---|---|---|
 | Fux/Mann 1965 | Every two-voice figure, species 1–5 [S] | Modal | All of them (fixtures and the 45 model solutions, §3B) | Three- and four-voice figures (Gotham's CC0 encoding has 45 three-voice and 32 four-voice exercises [W]) |
 | Salzer & Schachter 1989 | Each species chapter ends with a set of complete exercises: Ex.1-49 a–g (p.23–24), 2-26 a–g (pp.49–50), 3-41 a–h (pp.69–70), 4-16 a–h (pp.88–89), 5-21 a–h (pp.108–109), about **38** in all, plus single settings (Ex.1-48, 2-25) and the 3:1 set (Ex.3-45). Ex.1-21 (p.11) gives twelve cantus firmi "in different major and minor keys" [S] | **Mostly major and minor keys** (key signatures up to three sharps or flats), a few modal; several credited to Fux, Schenker, Mozart and Roth [S] | None as music: the `SS*` fixtures are Punctus originals that test S&S's rules | All of it. Copyrighted, so private test fixtures only (mvp-plan §2.1). The settings credited to Fux, Schenker and Mozart should be traced to their public-domain originals (Fux 1725, Schenker 1910, Mozart's Attwood studies) before anything is shipped [I] |
-| Cherubini, English tr. (pp.7–95) | A complete two-part "lesson" for each of the five orders on the Ex.29 subject, with the subject above and below and Cherubini's interval figures (pp.11–20) [S]; then three- to eight-part lessons | Tonal (C major) [S] | Only the four subjects (§3A) | The two-part lessons, roughly ten settings [I]. Public domain, so they can ship |
+| Cherubini, English tr. (pp.7–95) | A complete two-part "lesson" for each of the five orders on the Ex.29 subject, with the subject above and below and Cherubini's interval figures (pp.11–20) [S]; then three- to eight-part lessons | Tonal (C major) [S] | Only the four subjects (§3A) | The two-part lessons: **10 settings, encoded 2026-12-09** (`X-CHE-*`, historical-examples.md §3) |
 | Jeppesen (Dover) | Two-part species pp.107–~140 with complete examples in several modes per species [S]; not counted one by one | Modal | Rules only (renaissance profile) | The examples; copyrighted (1939 translation), private fixtures only |
 | Gauldin 18c | Ch.4 (pp.42–56) and Ch.5 (pp.57–68): note-against-note and 2:1 settings of chorale phrases [S]; not counted one by one | Tonal | Rules only | The settings; copyrighted, private fixtures for the Kennan profile |
 | Kennan + Workbook | A few short demonstrations over a CF in Ch.4 (e.g. Ex.5–6, pp.38–39) [S]; the Workbook has exercises without solutions | Tonal | Rules and exercise formats | Little: Kennan teaches from short excerpts, not CF exercise sets |

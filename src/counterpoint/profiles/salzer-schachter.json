@@ -12,7 +12,7 @@
   "appliesTo": {
     "voices": [2],
     "species": [1, 2, 3, 4, 5],
-    "frames": ["mode"]
+    "frames": ["mode", "key"]
   },
   "params": {
     "crossing_suggest_bars": 0

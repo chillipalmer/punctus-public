@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { LIBRARY } from "../library/cantus";
+import { findCantus, libraryFor } from "../library/cantus";
 import { cantusExercise } from "../library/drills";
 import { counterpointExercise, speciesExercise } from "../library/exercises";
 import { BANDS, FINALS, type Band } from "../library/generator";
@@ -138,6 +138,8 @@ export function ExercisePicker({
   /** The rules the exercise will be checked with, so the check before showing it uses them. */
   profile?: ProfileRef;
 }) {
+  // each profile offers only the cantus that fit its style, modal or major/minor
+  const offered = libraryFor(profile?.id);
   const [kind, setKind] = useState<Kind>(initial?.kind ?? "above");
   const [species, setSpecies] = useState<Species>(
     initial?.kind === "reduce" && initial.source.includes("|")
@@ -148,11 +150,11 @@ export function ExercisePicker({
   const [ternary, setTernary] = useState<boolean>(initial?.ternary ?? false);
   const elab = initial?.kind === "elaborate" ? parseElaborate(initial.source) : null;
   const red = initial?.kind === "reduce" ? parseReduce(initial.source) : null;
-  const [source, setSource] = useState<string>(
+  const [chosenSource, setSource] = useState<string>(
     elab?.cantusId ??
       red?.cantusId ??
       (initial?.kind === "reduce" ? undefined : initial?.source) ??
-      LIBRARY[0]?.id ??
+      offered[0]?.id ??
       "",
   );
   const [position, setPosition] = useState<Position>(
@@ -167,7 +169,12 @@ export function ExercisePicker({
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
-  const entry = LIBRARY.find((e) => e.id === source);
+  // a profile of another style (modal or major/minor) does not offer every cantus: fall back
+  const source =
+    chosenSource === GENERATE || offered.some((e) => e.id === chosenSource)
+      ? chosenSource
+      : (offered[0]?.id ?? "");
+  const entry = findCantus(source);
 
   /** The frame to elaborate, from where the student chose; null with a message if there is none. */
   const frameFor = async (
@@ -175,7 +182,7 @@ export function ExercisePicker({
     pos: Position,
     from: FrameOrigin,
   ): Promise<Frame | null> => {
-    const e = LIBRARY.find((x) => x.id === cantusId);
+    const e = findCantus(cantusId);
     if (!e) return null;
     if (from === "fux") {
       const f = fuxFrame(cantusId, pos);
@@ -214,7 +221,7 @@ export function ExercisePicker({
 
   const loadElaborate = async (cantusId: string, pos: Position, from: FrameOrigin, sp: Species) => {
     setMessage(null);
-    const e = LIBRARY.find((x) => x.id === cantusId);
+    const e = findCantus(cantusId);
     const target: FloridSpecies = sp === 1 ? 2 : sp;
     if (!e) return;
     const frame = await frameFor(cantusId, pos, from);
@@ -245,7 +252,7 @@ export function ExercisePicker({
     sp: FloridSpecies,
   ) => {
     setMessage(null);
-    const e = LIBRARY.find((x) => x.id === cantusId);
+    const e = findCantus(cantusId);
     if (!e) return;
     const exercise = speciesExercise(e, pos, sp);
     let line: Score | null = null;
@@ -295,7 +302,7 @@ export function ExercisePicker({
       ? loadReduce(fig)
       : loadReduceLine(
           from,
-          cantusId === GENERATE ? (LIBRARY[0]?.id ?? "") : cantusId,
+          cantusId === GENERATE ? (offered[0]?.id ?? "") : cantusId,
           pos,
           sp === 1 ? 2 : sp,
         );
@@ -303,7 +310,7 @@ export function ExercisePicker({
   const load = async (k: Kind, src: string, sp: Species = species, tern: boolean = ternary) => {
     setMessage(null);
     if (k === "elaborate") {
-      const s = src === GENERATE ? (LIBRARY[0]?.id ?? "") : src;
+      const s = src === GENERATE ? (offered[0]?.id ?? "") : src;
       if (sp === 1) setSpecies(2);
       return loadElaborate(s, position, origin, sp);
     }
@@ -311,13 +318,13 @@ export function ExercisePicker({
       if (sp === 1) setSpecies(2);
       return reduceNow(passageFrom, src, position, sp, figure);
     }
-    const e = LIBRARY.find((x) => x.id === src);
+    const e = findCantus(src);
     if (k === "cantus") {
       onLoad({ score: cantusExercise(final, length), kind: k, source: src });
       return;
     }
     if (k === "spot") {
-      const cantus = e ?? LIBRARY[0];
+      const cantus = e ?? offered[0];
       if (!cantus) return;
       const seed = newSeed();
       setBusy("Preparing an exercise with one mistake…");
@@ -406,7 +413,7 @@ export function ExercisePicker({
                     setKind(k);
                     const src =
                       (k === "spot" || k === "elaborate") && source === GENERATE
-                        ? (LIBRARY[0]?.id ?? "")
+                        ? (offered[0]?.id ?? "")
                         : source;
                     setSource(src);
                     void load(k, src);
@@ -478,30 +485,42 @@ export function ExercisePicker({
           >
             {classExercises.length > 0 && (
               <optgroup label="Your class">
-                {LIBRARY.filter((x) => classExercises.includes(x.id)).map((x) => (
-                  <option key={`class-${x.id}`} value={x.id}>
-                    {x.name}
-                  </option>
-                ))}
+                {offered
+                  .filter((x) => classExercises.includes(x.id))
+                  .map((x) => (
+                    <option key={`class-${x.id}`} value={x.id}>
+                      {x.name}
+                    </option>
+                  ))}
               </optgroup>
             )}
-            <optgroup label="Historical">
-              {LIBRARY.filter((x) => x.origin === "historical").map((x) => (
-                <option key={x.id} value={x.id}>
-                  {x.name}
-                </option>
-              ))}
-            </optgroup>
-            <optgroup label="Punctus originals">
-              {LIBRARY.filter((x) => x.origin === "original").map((x) => (
-                <option key={x.id} value={x.id}>
-                  {x.name}
-                </option>
-              ))}
-            </optgroup>
-            {kind !== "spot" && !elaborate && !reduce && (
-              <option value={GENERATE}>Generate a new cantus…</option>
+            {[
+              [
+                "Historical",
+                offered.filter((x) => x.origin === "historical" && x.style === "modal"),
+              ],
+              [
+                "Historical, major and minor",
+                offered.filter((x) => x.origin === "historical" && x.style === "tonal"),
+              ],
+              ["Punctus originals", offered.filter((x) => x.origin === "original")],
+            ].map(([label, entries]) =>
+              (entries as typeof offered).length === 0 ? null : (
+                <optgroup key={label as string} label={label as string}>
+                  {(entries as typeof offered).map((x) => (
+                    <option key={x.id} value={x.id}>
+                      {x.name}
+                    </option>
+                  ))}
+                </optgroup>
+              ),
             )}
+            {kind !== "spot" &&
+              !elaborate &&
+              !reduce &&
+              offered.some((x) => x.style === "modal") && (
+                <option value={GENERATE}>Generate a new cantus…</option>
+              )}
           </select>
         </label>
       )}

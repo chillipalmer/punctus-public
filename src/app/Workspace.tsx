@@ -4,7 +4,7 @@ import { describeScore, describeSelection } from "../editor/describe";
 import { initialState, previewScore, reduce, type Command } from "../editor/editor";
 import type { NoteRef, Score } from "../model/types";
 import type { Pitch, Step } from "../music/pitch";
-import { LIBRARY } from "../library/cantus";
+import { findCantus, LIBRARY } from "../library/cantus";
 import { counterpointExercise, type Starter } from "../library/exercises";
 import { ExercisePicker, type Loaded } from "./ExercisePicker";
 import { MARKER_ROW, ScoreView } from "./ScoreView";
@@ -25,7 +25,7 @@ import { placeText } from "../feedback/hints";
 import type { CorrectionResult } from "../solver/protocol";
 import { Fixes, HintCard, ModelSolution, Solutions } from "./HelpPanel";
 import { HintPopover } from "./HintPopover";
-import { modelScore, modelsFor } from "../library/models";
+import { authorOf, modelScore, modelsFor } from "../library/models";
 import { useDeadEnd, useFixes, useSolutions } from "./useHelp";
 import type { Boot } from "./boot";
 import { PROFILES } from "../counterpoint/profiles";
@@ -521,7 +521,7 @@ export function Workspace({
     const sp = Number(state.score.context?.species ?? 0);
     if (exerciseKind === "elaborate" && link?.id === "link.frame") {
       const e = parseElaborate(work.current.source);
-      const c = LIBRARY.find((x) => x.id === e.cantusId);
+      const c = findCantus(e.cantusId);
       return c && sp >= 2
         ? {
             cantus: c,
@@ -534,7 +534,7 @@ export function Workspace({
         : null;
     }
     if ((exerciseKind === "above" || exerciseKind === "below") && sp === 1 && !link) {
-      const c = LIBRARY.find((x) => x.id === work.current.source);
+      const c = findCantus(work.current.source);
       if (!c || state.score.id !== counterpointExercise(c, exerciseKind).id) return null;
       const line = counterpointLine(state.score);
       return {
@@ -1179,7 +1179,7 @@ export function Workspace({
           )}
           {shownModel && viewingRef === null && model && (
             <p className="legend" data-testid="showing-model">
-              Showing Fux&rsquo;s {model.figure}, read-only.{" "}
+              Showing {authorOf(model)}&rsquo;s {model.figure}, read-only.{" "}
               <button type="button" onClick={() => setViewingModel(false)}>
                 Back to your version
               </button>
@@ -1298,7 +1298,7 @@ export function Workspace({
                     score: solutionScore,
                     whose:
                       shownModel && model
-                        ? `Fux’s ${model.figure}`
+                        ? `${authorOf(model)}’s ${model.figure}`
                         : `solution ${(viewing ?? 0) + 1}`,
                   }
                 : {

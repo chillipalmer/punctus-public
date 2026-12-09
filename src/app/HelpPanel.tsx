@@ -5,7 +5,7 @@ import { shownPitch } from "../feedback/explanations";
 import type { Score } from "../model/types";
 import type { CorrectionResult } from "../solver/protocol";
 import type { Pending } from "./useHelp";
-import { modelCitation, type HistoricalModel } from "../library/models";
+import { authorOf, modelCitation, type HistoricalModel } from "../library/models";
 
 /** A list of validated repairs with Apply buttons (Brief §16). */
 export function Fixes({
@@ -218,12 +218,21 @@ export function ModelSolution({
 }) {
   return (
     <section className="solutions" aria-labelledby="model-title" data-testid="model-solution">
-      <h2 id="model-title">Fux&rsquo;s own solution</h2>
-      <p className="hint">
-        Fux works this same exercise in his Gradus ad Parnassum, on the same cantus ({model.figure}
-        ). Compare it with yours. His music follows his own rules, so a profile stricter than
-        &ldquo;Fux, literal&rdquo; may mark a spot or two in it.
-      </p>
+      <h2 id="model-title">{authorOf(model)}&rsquo;s own solution</h2>
+      {model.author === "Cherubini" ? (
+        <p className="hint">
+          Cherubini works this same exercise as a model lesson in his Treatise, on the same subject
+          ({model.figure}). Compare it with yours. It is in C major, so it is judged by the major
+          and minor rules (Salzer and Schachter), and he allows himself a licence or two.
+        </p>
+      ) : (
+        <p className="hint">
+          Fux works this same exercise in his Gradus ad Parnassum, on the same cantus (
+          {model.figure}
+          ). Compare it with yours. His music follows his own rules, so a profile stricter than
+          &ldquo;Fux, literal&rdquo; may mark a spot or two in it.
+        </p>
+      )}
       {model.note && <p className="hint">{model.note}</p>}
       <p>
         <button
@@ -232,7 +241,7 @@ export function ModelSolution({
           data-testid="view-model"
           onClick={() => onView(!viewing)}
         >
-          {viewing ? "Back to your version" : `Show Fux’s ${model.figure}`}
+          {viewing ? "Back to your version" : `Show ${authorOf(model)}’s ${model.figure}`}
         </button>
       </p>
       <p className="hint citation">{modelCitation(model)}</p>
