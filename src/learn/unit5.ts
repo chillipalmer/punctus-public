@@ -240,7 +240,7 @@ export const lesson53: Lesson = {
           "D4 B3 C4",
           { verdict: "good" },
         ),
-        "Later books are milder. Jeppesen asks only that they be used carefully (p.117), and Salzer and Schachter that they be avoided (pp.41–42). Punctus's strict profile follows Fux. The Renaissance profile gives a warning instead, with no saving skip.",
+        "Later books are milder. Jeppesen asks only that they be used carefully (p.117), and Salzer and Schachter that they be avoided (pp.41–42). Punctus's strict profile follows Fux. The Renaissance profile gives a warning instead, with no saving skip, and so does the Salzer and Schachter profile unless the second perfect is reached by step in contrary motion and left by step in the same direction (S&S Ex.2-7).",
       ],
     },
     {
@@ -320,7 +320,7 @@ export const lesson54: Lesson = {
     {
       heading: "What does not pass",
       body: [
-        "A dissonance on the last note of the bar is not what Fux allows. Salzer and Schachter would accept a passing note there too (S&S pp.76–77); Jeppesen wants all three notes consonant (p.119). Your profile decides; the strict one follows Fux.",
+        "A dissonance on the last note of the bar is not what Fux allows. Salzer and Schachter would accept a passing note there too (S&S pp.76–77); Jeppesen wants all three notes consonant (p.119). Your profile decides: the strict and Fux profiles follow Fux, and the Salzer and Schachter profile accepts it.",
         duo2(
           "ex-5.4-last",
           "C5 over D4 is a seventh on the last note of bar 1, passing up to D5.",

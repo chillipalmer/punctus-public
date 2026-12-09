@@ -1,5 +1,5 @@
 {
- "version": "0.5.0",
+ "version": "0.6.0",
  "profile": "strict-fux-2v",
  "notes": "Second species (2:1), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; each bar holds two half notes, one whole note (only where the profile allows it, and always in the last bar), or 'r' plus a half note in the first bar. A fixture with \"ratio\": [3, 1] is ternary 3:1 (rulebook §8): three half notes per bar against a dotted-whole cantus, 'r' plus two half notes in the first bar, one dotted whole note in the last. '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/ss_reference.py. Fux's figures (except Joseph's uncorrected Fig.26 and Fig.42, whose cantus is not in the library) are also shown in the app as model solutions (src/library/models.ts).",
  "changelog": [
@@ -27,6 +27,11 @@
    "version": "0.5.0",
    "date": "2026-12-08",
    "change": "salzer-schachter profile (rule-profile-comparison.md §9): SS2-ACCENTED-STEP (and -STRICT), SS2-ACCENTED-LEAP, SS2T-LAST-BEAT, SS2-FUX-FIG36, SS2-FUX-FIG40. New option accented_save_step (S&S pp.41-42), off in every other profile. No existing expectation changed."
+  },
+  {
+   "version": "0.6.0",
+   "date": "2026-12-09",
+   "change": "Q71 decided by the project owner (follow Fux in the Fux profiles, S&S in theirs): F3T-01-LIT pins the fux-literal setting. No existing expectation changed."
   }
  ],
  "fixtures": [
@@ -2760,6 +2765,31 @@
    ],
    "expect": [],
    "profile": "salzer-schachter"
+  },
+  {
+   "id": "F3T-01-LIT",
+   "description": "F3T-01 under fux-literal: a passing dissonance on the last note of a 3:1 bar is an error, since Fux allows only the middle note (p.49). The project owner's decision on Q71: follow Fux in the Fux profiles.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.49 Fig.46"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4",
+   "cpt": "A4 B4 C5 | D5 C5 A4",
+   "fragment": true,
+   "ratio": [
+    3,
+    1
+   ],
+   "expect": [
+    {
+     "rule": "CP2.TERNARY.DISSONANT_BEAT",
+     "severity": "error",
+     "bar": 1
+    }
+   ],
+   "profile": "fux-literal"
   }
  ]
 }
