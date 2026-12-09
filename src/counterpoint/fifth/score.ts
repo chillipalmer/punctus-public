@@ -150,7 +150,7 @@ export function analyseFifth(
     return {
       id: "",
       ruleId: f.rule,
-      ruleVersion: "5.2.0",
+      ruleVersion: "5.3.0",
       severity: f.severity,
       origin: "style",
       status: "confirmed",

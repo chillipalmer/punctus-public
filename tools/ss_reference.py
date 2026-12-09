@@ -40,6 +40,9 @@ class Params2(Params):
     # A leap of at least this generic size between the downbeat and the weak beat of the first
     # bar saves accented perfects and direct perfects (Fux pp.43-44, Figs.27-32). 0 = never saved.
     accented_save_leap: int = 4
+    # S&S pp.41-42 (Ex.2-7): accented fifths or octaves are occasionally justified when the second
+    # is approached by step in contrary motion and continued by step in the same direction.
+    accented_save_step: bool = False
     # CP2.PERFECT.ACCENTED_DIRECT: a perfect consonance on a downbeat reached by similar motion
     # from the previous downbeat (Fux p.44, Figs.31-32).
     accented_direct: str = "error"             # error | warning | off
@@ -104,6 +107,24 @@ PROFILES2 = {
         "leading_tone": "suggestion",
         "consecutive_perfect_contrary": "warning",
         "crossing_suggest_bars": 0,
+    },
+    # Salzer and Schachter, Counterpoint in Composition (rule-profile-comparison.md §9): antiparallel
+    # fifths and octaves are to be avoided (p.18), overlap is avoided (p.19), and crossings are best
+    # excluded at this stage (p.19).
+    "salzer-schachter": {
+        "consecutive_perfect_contrary": "error",
+        "overlap": "warning",
+        "crossing_suggest_bars": 0,
+        # accented perfects "as a rule ... avoided", occasionally justified (pp.41-42); no saving skip
+        "accented_perfects": "warning",
+        "accented_save_leap": 0,
+        "accented_save_step": True,
+        # a perfect between downbeats reached by similar motion: "no new problems" (p.42)
+        "accented_direct": "off",
+        # the leading tone on the second half of the penultimate bar; no fifth asked for (p.42)
+        "penult_fifth": "off",
+        # 3:1: a passing dissonance on either weak beat (pp.76-77)
+        "ternary_dissonant_beats": (2, 3),
     },
     "renaissance-vocal": {
         "minor_sixth_down": "error",
@@ -335,6 +356,19 @@ def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, par
             leap = max(melodic(x.pitch, y.pitch)[0].size for x, y in zip(bar_notes, bar_notes[1:]))
             if params.accented_save_leap and leap >= params.accented_save_leap:
                 continue
+            if params.accented_save_step and perfect_class(a) == pc_b:
+                k = sounding.index(f)
+                nx = sounding[k + 1] if k + 1 < len(sounding) else None
+                into, into_d = melodic(w.pitch, f.pitch)
+                if into.size == 2 and motion(wl, wu, lo2, up2) == "contrary":
+                    if nx is None or nx.pitch is None:
+                        if fragment or nx is not None:
+                            deferred.add("CP2.PERFECT.ACCENTED")
+                            continue
+                    else:
+                        on, on_d = melodic(f.pitch, nx.pitch)
+                        if on.size == 2 and on_d == into_d:
+                            continue
         elif w is None:
             continue                     # whole-note bar: the first-species rule already judged it
         if perfect_class(a) == pc_b:

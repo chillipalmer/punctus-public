@@ -69,7 +69,7 @@ class Params5(Params):
     half_after_quarter: str = "error"          # off | warning | error
     # which dissonant neighbour quarters are allowed (Jeppesen p.144: the upper one before a
     # half or whole note; Fux shows none).
-    dissonant_neighbour: str = "lower_or_upper_before_long"   # none | lower | lower_or_upper_before_long
+    dissonant_neighbour: str = "lower_or_upper_before_long"   # none | lower | lower_or_upper_before_long | both (S&S)
     # CP5.VERT.THIRD_QUARTER: "passing" = Fux's licence (as in third species); "after_half_descending"
     # = Jeppesen p.143-144.
     third_quarter: str = "passing"
@@ -141,6 +141,19 @@ PROFILES5 = {
         "leading_tone": "suggestion",
         "consecutive_perfect_contrary": "warning",
         "crossing_suggest_bars": 0,
+    },
+    # Salzer and Schachter, Counterpoint in Composition (rule-profile-comparison.md §9): antiparallel
+    # fifths and octaves are to be avoided (p.18), overlap is avoided (p.19), and crossings are best
+    # excluded at this stage (p.19).
+    "salzer-schachter": {
+        "consecutive_perfect_contrary": "error",
+        "overlap": "warning",
+        "crossing_suggest_bars": 0,
+        # quarters follow third species (p.105): both dissonant neighbours (pp.58-59), a third-quarter
+        # neighbour used sparingly (p.59), the upward cambiata (p.63)
+        "dissonant_neighbour": "both",
+        "third_quarter": "passing_or_neighbour",
+        "cambiata_up": "off",
     },
     "renaissance-vocal": {
         "minor_sixth_down": "error",
@@ -555,6 +568,13 @@ def analyse5(final: str, cf, bars, cf_position: str, fragment: bool = False, par
             if params.third_quarter == "after_half_descending":
                 ok = passing and a_d < 0 and prev.pos == 0 and prev.dur == 4 and prev.bar == e.bar
                 why = "only a descending passing note after an accented half"
+            elif params.third_quarter == "passing_or_neighbour":
+                # S&S p.59 (third species, which governs quarters, p.105): a neighbour too, sparingly
+                kind = "lower" if a_d < 0 else "upper"
+                neighbour = (a_iv.size == 2 and b_iv.size == 2 and a_d != b_d
+                             and params.dissonant_neighbour in ("both", kind))
+                ok = (passing or neighbour) and consonant(prev) and consonant(nxt)
+                why = "only a passing or neighbour note between consonances"
             else:
                 ok = passing and consonant(prev) and consonant(nxt)
                 why = "only a passing note between consonances"
@@ -569,6 +589,8 @@ def analyse5(final: str, cf, bars, cf_position: str, fragment: bool = False, par
             if allowed == "lower_or_upper_before_long" and (kind == "lower" or nxt.dur >= 4):
                 continue
             if allowed == "lower" and kind == "lower":
+                continue
+            if allowed == "both":
                 continue
             add("CP5.VERT.WEAK_DISSONANCE", "error", [e.bar], f"{iv.name} is {'an upper' if kind == 'upper' else 'a lower'} neighbour note")
             continue

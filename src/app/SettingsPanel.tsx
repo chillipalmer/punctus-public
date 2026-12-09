@@ -36,6 +36,11 @@ export const PROFILE_TEXT: Record<string, { line: string; draft?: string; unavai
       draft:
         "Draft: built from the lecture transcripts. Everything they do not mention follows the strict profile.",
     },
+    "salzer-schachter": {
+      line: "Species as Salzer and Schachter teach it in Counterpoint in Composition. Fifths or octaves in a row are wrong even in contrary motion, overlap and crossing are pointed out, and quarters may use both neighbour notes, the double neighbour and the upward cambiata.",
+      draft:
+        "Draft: built from their two-part chapters. They teach in major and minor; here their rules are applied to the modes, as they allow (p.10). Anything they leave open follows the strict profile.",
+    },
     "kennan-tonal-1to1": {
       line: "Tonal species in major and minor, after Kennan and Gauldin's eighteenth-century book.",
       draft:
@@ -49,6 +54,7 @@ export const PROFILE_ORDER = [
   "fux-literal",
   "renaissance-vocal",
   "gran-lectures",
+  "salzer-schachter",
   "kennan-tonal-1to1",
 ] as const;
 

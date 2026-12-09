@@ -47,7 +47,7 @@ const line = (s: string) =>
     .map((t) => (t === "_" || t === "?" ? null : parsePitch(t)));
 
 describe("second-species fixtures", () => {
-  it("has the 75 fixtures of the contract", () => expect(FIXTURES.length).toBe(75));
+  it("has the 81 fixtures of the contract", () => expect(FIXTURES.length).toBe(81));
 
   it.each(FIXTURES.map((f) => [f.id, f] as const))("%s", (_id, fx) => {
     const { findings, deferred } = analyse2(
@@ -185,7 +185,12 @@ describe("second species against the reference checker", () => {
           bars.push([first, ...rest].join(" "));
         }
       }
-      const profile = r.pick(["strict-fux-2v", "fux-literal", "renaissance-vocal"]);
+      const profile = r.pick([
+        "strict-fux-2v",
+        "fux-literal",
+        "renaissance-vocal",
+        "salzer-schachter",
+      ]);
       const params: Record<string, unknown> = r.chance(0.2)
         ? { afterbeat_perfects: "warning", consecutive_perfect_contrary: "warning" }
         : {};

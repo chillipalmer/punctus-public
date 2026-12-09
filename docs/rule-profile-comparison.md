@@ -1,6 +1,6 @@
 # Pedagogical traditions and rule profiles
 
-Status: Phase 0 draft 2 (2026-12-03): Salzer & Schachter, Jeppesen and both Gauldin books added in §2A. Second species added in §5 (2026-12-07). Citation and claim-type conventions are in `source-review.md` §1.
+Status: Phase 0 draft 2 (2026-12-03): Salzer & Schachter, Jeppesen and both Gauldin books added in §2A. Second species added in §5 (2026-12-07). The `salzer-schachter` profile added in §9 (2026-12-08). Citation and claim-type conventions are in `source-review.md` §1.
 
 ## 1. The three traditions
 
@@ -45,7 +45,7 @@ Salzer & Schachter (S&S), Jeppesen, and Gauldin's two books were added on 2026-1
 | Topic | S&S | Jeppesen | Gauldin 16c | Gauldin 18c | Effect on Punctus |
 |---|---|---|---|---|---|
 | Voice crossing | Legitimate, but excluded "at this stage" (p.19) | "Cannot be recommended sufficiently" (p.113 n.3) | Short stretches permitted (pp.27, 29) | Continual crossing confuses; outer voices usually apart (p.35) | **Confirms the current default.** Allowed in the style; early lessons ask students not to cross. S&S states exactly this split. |
-| 5ths or 8ves by contrary motion | Avoid "antiparallel" 5ths and 8ves, and unison↔octave (p.18) | Not addressed in the pages read | Not addressed | "Strictly forbidden, even by contrary motion" (pp.46–47) | Strict default stays off (Fux). The tonal profile sets the option to **error**. A future S&S-style profile would too. |
+| 5ths or 8ves by contrary motion | Avoid "antiparallel" 5ths and 8ves, and unison↔octave (p.18) | Not addressed in the pages read | Not addressed | "Strictly forbidden, even by contrary motion" (pp.46–47) | Strict default stays off (Fux). The tonal profile sets the option to **error**, and so does `salzer-schachter` (§9). |
 | Final interval | 8ve or unison (p.20) | Perfect; only 8ve or unison when the counterpoint is below (p.112) | Unison or octave only (p.28) | – | Default {1,8} stays. Jeppesen's literal rule matches `fux-literal`. |
 | Similar motion into a perfect | Avoid in two parts (p.17) | Forbidden (p.112) | Not in first species (p.30); in free writing only if one voice steps (p.28) | Discouraged, relaxed at cadences (pp.46–47) | No change. Gauldin 18c agrees with Kennan's cadence exception. |
 | Parallel 3rds and 6ths | At most 3 (4 in a long cantus) (p.17) | More than 4 "not good" (p.112) | More than 3 avoided (p.29) | – | Warning from 4 in a row stays: it is the middle of the range. |
@@ -66,6 +66,7 @@ Salzer & Schachter (S&S), Jeppesen, and Gauldin's two books were added on 2026-1
 | `kennan-tonal-1to1` | Course B, two-voice 1:1 in major and minor. Sources: Kennan and Gauldin 18c. | The differences are listed in §2 and §2A. `consecutive_perfect_contrary` = error (Gauldin 18c pp.46–47). Needs the harmony layer (Phase 7). |
 | `renaissance-vocal` | Repertoire style, not species pedagogy. Sources: Jeppesen (species checked against Palestrina) and Gauldin 16c (direct writing with text). | Later. Differs from `strict-fux-2v` mainly in rhythm, text setting and free dissonance, not in first-species rules, where the three agree. |
 | `gran-lectures` | Strict species as taught in Jacob Gran's "Species Counterpoint" video lectures (YouTube, 2019, Parts 1–7), which follow Fux. Added at the project owner's request after the comparison with the lectures. | A draft delta on `strict-fux-2v`, all five species; see §8 |
+| `salzer-schachter` | Two-part species as taught in Salzer and Schachter, *Counterpoint in Composition*. Their book is tonal, but they allow modal exercises (p.10), and much of `strict-fux-2v` already follows their species chapters. Added at the project owner's request. | A draft delta on `strict-fux-2v`, all five species; see §9 |
 | `free-composition` | Course C, built on Belkin's principles: errors become warnings and suggestions with an explanation of why | Later |
 | `custom` | User-edited copy of any profile | Phase 9 |
 
@@ -206,3 +207,31 @@ Added 2026-12-08, version 0.1.0 (draft). Source: Jacob Gran, "Species Counterpoi
 | Unison only at the start and end; direct motion into a perfect interval is never allowed; avoid cross relations; keep oblique motion to a minimum (first species) | 3 | the same rules already | no change |
 
 In species 2–5 the settings live in `PROFILES2`–`PROFILES5` (`leading_tone`, `consecutive_perfect_contrary`, `crossing_suggest_bars`); in first species in `src/counterpoint/profiles/gran-lectures.json`. Under this profile Fux's figures gain only suggestions: three-thirds runs (Figs.6, 13, 14, 21, 22) and crossings (Figs.14, 39, 60, 78, 84 upper). Fixtures: `G1-*` in first-species.json (with the profile's settings as `params`), `G2-*`–`G5-*` (`"profile": "gran-lectures"`) in the later files.
+
+## 9. The Salzer and Schachter profile (`salzer-schachter`)
+
+Added 2026-12-08, version 0.1.0 (draft). Source: Felix Salzer and Carl Schachter, *Counterpoint in Composition* (1969; Morningside Edition 1989), two-part chapters only: first species pp.12–24, second pp.39–50, third pp.56–68, 3:1 pp.73–77, fourth pp.78–89, fifth pp.101–110 (read from the uploaded scans; their exercises and examples are not reproduced, and every fixture is original or one of Fux's figures). The strict profile already takes many of its species-2–5 settings from S&S (see §5–§7), so this profile is a delta on `strict-fux-2v` and changes only where S&S say something different. Anything they leave open follows strict.
+
+S&S teach in major and minor. They allow modal exercises (p.10): Ionian and Aeolian count as major and minor, Lydian takes B♭ and so becomes transposed Ionian, and the three modes left are Dorian, Phrygian and Mixolydian, with the seventh raised as a leading tone in Dorian and Mixolydian and the second degree acting as the leading tone in Phrygian. Punctus applies their rules to its six modes as they stand; the Lydian B♭ is not adopted.
+
+| S&S statement | Page | Strict | `salzer-schachter` |
+|---|---|---|---|
+| "Antiparallel" fifths and octaves (by contrary motion) are to be avoided | p.18 | allowed (Fux) | `consecutive_perfect_contrary` = error |
+| Avoid overlap | p.19 | suggestion | `overlap` = warning |
+| Crossing is legitimate, but "it is best at this stage to exclude crossings" | p.19 | a suggestion after four bars | `crossing_suggest_bars` = 0: a suggestion for any crossing. A suggestion rather than an error because S&S call crossing a rule of the stage, not of the style; the lesson constraint `no-crossing` still makes it an error where a lesson asks. |
+| 2:1 accented fifths and octaves "should be avoided"; "occasionally" justified when the second is approached by step in contrary motion and continued by step in the same direction (Ex.2-7) | pp.41–42 | error, saved by a skip of a fourth (Fux pp.43–44) | `accented_perfects` = warning, `accented_save_leap` = 0, new `accented_save_step` = true |
+| The approach to a fifth or octave in similar motion "presents no new problems in this species" | p.42 | `accented_direct` = error (Fux) | off |
+| 2:1 cadence: the leading tone on the second half note of the penultimate bar; no formula for the first half | p.42 | `penult_fifth` = warning (Fux) | off |
+| 3:1: a passing dissonance on either weak beat | pp.76–77 | `ternary_dissonant_beats` = {2} | {2, 3} |
+| 4:1: both neighbours may be dissonant | pp.58–59 | lower only (Jeppesen) | `dissonant_neighbour` = both |
+| 4:1: a neighbour on the third quarter, "sparingly" | p.59 | passing only | `third_beat` = passing_or_neighbour (new value) |
+| 4:1: the double neighbour (upper and lower neighbour, either order, between two statements of the main tone in one bar of quarters) | pp.59–62 | judged as a skip into or out of a dissonance | new `double_neighbour` = true |
+| 4:1: the cambiata may ascend | p.63 | error | `cambiata_up` = off |
+| Fourth species: "A rest always occupies the first half of the opening measure" | pp.78, 87 | suggestion | `open_rest` = warning |
+| Fifth species: each value follows its own species, so quarters take both neighbours and the third-quarter neighbour, and the upward cambiata | p.105 | Jeppesen's neighbour rule; passing only on the third quarter | `dissonant_neighbour` = both (new value), `third_quarter` = passing_or_neighbour (new value), `cambiata_up` = off |
+
+**Already the same in strict** (with the S&S page cited in the rulebooks): opening and closing intervals (pp.19–20); no more than three parallel imperfects (p.17); at most two tied notes and two ties per exercise (p.19); spacing beyond a tenth (p.19); simultaneous leaps (p.19); second species: the half rest, the whole-note penultimate, weak-beat unisons, afterbeat perfects, the three-bar run of one downbeat interval, no repeated notes, leaps across the bar line (pp.39–46); third species: the opening rest, the cadence, perfects with one, two and three notes between, skips (pp.56–68); fourth species: suspension kinds, chains, perfects between suspensions, breaking the species, the cadential suspension (pp.78–87); fifth species: rhythm, eighths, decorated resolutions, accented and afterbeat perfects, unisons (pp.101–107).
+
+**Not judged yet.** The unison moving to an octave or back (p.18; `CP1.PERFECT.CONSECUTIVE_CONTRARY` compares the same perfect class only); S&S's ottava battuta in second species, an octave reached from a weak beat by a leap in the upper voice against stepwise contrary motion below (p.42), which differs from Fux's battuta; the caution against 6-5 series where the fifth is otherwise stressed (p.84); the double neighbour in fifth species; the "sparingly" for third-quarter neighbours and the advice to continue a double neighbour by step in the same direction (p.62). These would need new detection, so they wait for the owner's view.
+
+**Fux's figures under this profile.** No figure gains an error. Fig.40 gains a warning for accented fifths (bars 5–6), which Fux saves by a skip and S&S would not; Fig.36's accented octaves (bars 4–5) are S&S's own stepwise case and stay clean. Figs.14, 39, 60, 78 and 84 (upper) gain a crossing suggestion. Fixtures: `SS1-*` in first-species.json (with the profile's settings as `params`), `SS2-*`, `SS2T-*`, `SS3-*`, `SS4-*` and `SS5-*` (`"profile": "salzer-schachter"`) in the later files.

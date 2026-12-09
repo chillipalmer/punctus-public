@@ -106,6 +106,18 @@ test("settings: the lecture-series profile can be chosen and lists its differenc
   await expect(settings).toContainText("crossing suggest bars: 4 → 0");
 });
 
+test("settings: the Salzer and Schachter profile can be chosen and lists its differences", async ({
+  page,
+}) => {
+  await page.getByRole("button", { name: "Settings" }).click();
+  const settings = page.getByTestId("settings");
+  await settings.getByRole("radio", { name: /Salzer and Schachter/ }).check();
+  await expect(settings).toContainText("the double neighbour");
+  const ss = settings.locator("details.profile-diff").filter({ hasText: /overlap/i });
+  await ss.first().click();
+  await expect(settings).toContainText("crossing suggest bars: 4 → 0");
+});
+
 test("a teacher's class link sets the profile, the mode and the exercises", async ({ page }) => {
   await page.getByRole("button", { name: "Settings" }).click();
   await page.getByText("For teachers: make a class link").click();

@@ -152,7 +152,7 @@ Belkin's influence on Punctus is mainly on **feedback philosophy**: severities, 
 
 ## 6. Salzer & Schachter: *Counterpoint in Composition* (Morningside Edition, 1989)
 
-**Pages read.** Pages 3–24 (cantus firmus and two-part first species); the examples were not checked one by one. Later pages come in when Punctus reaches the later species and prolongation.
+**Pages read.** Pages 3–24 (cantus firmus and two-part first species); the examples were not checked one by one. The two-part chapters of the later species were read for the species rulebooks and again in full on 2026-12-08 for the `salzer-schachter` profile: second species pp.39–50, third pp.56–68, 3:1 pp.73–77, fourth pp.78–89, fifth pp.101–110 (findings in `rule-profile-comparison.md` §9). The three-part sections and Part 2 (prolonged counterpoint) are not yet read.
 
 **Nature.** Species counterpoint taught as the foundation of Schenkerian voice-leading analysis. Part 1 is the five species in two and three parts, in major and minor. Part 2 ("prolonged counterpoint") shows the same principles at work in real compositions. Modal exercises are allowed but are not the focus (p.10).
 

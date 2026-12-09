@@ -127,6 +127,16 @@ export const PROFILES4: Readonly<Record<string, Partial<Params4>>> = {
     consecutive_perfect_contrary: "warning",
     crossing_suggest_bars: 0,
   },
+  // Salzer and Schachter, Counterpoint in Composition (rule-profile-comparison.md §9): antiparallel
+  // fifths and octaves are to be avoided (p.18), overlap is avoided (p.19), and crossings are best
+  // excluded at this stage (p.19).
+  "salzer-schachter": {
+    consecutive_perfect_contrary: "error",
+    overlap: "warning",
+    crossing_suggest_bars: 0,
+    // "A rest always occupies the first half of the opening measure" (p.78; p.87: "must always")
+    open_rest: "warning",
+  },
   "renaissance-vocal": {
     minor_sixth_down: "error",
     suspended_fifths_4_5: "error",

@@ -641,6 +641,16 @@ export function analyse5(
       if (params.third_quarter === "after_half_descending") {
         ok = passing && a.direction < 0 && prev.pos === 0 && prev.dur === 4 && prev.bar === e.bar;
         why = "only a descending passing note after an accented half";
+      } else if (params.third_quarter === "passing_or_neighbour") {
+        // S&S p.59 (third species, which governs quarters, p.105): a neighbour too, sparingly
+        const kind = a.direction < 0 ? "lower" : "upper";
+        const neighbour =
+          a.size === 2 &&
+          b.size === 2 &&
+          a.direction !== b.direction &&
+          (params.dissonant_neighbour === "both" || params.dissonant_neighbour === kind);
+        ok = (passing || neighbour) && consonant(prev) && consonant(nxt);
+        why = "only a passing or neighbour note between consonances";
       } else {
         ok = passing && consonant(prev) && consonant(nxt);
         why = "only a passing note between consonances";
@@ -661,6 +671,7 @@ export function analyse5(
       const allowed = params.dissonant_neighbour;
       if (allowed === "lower_or_upper_before_long" && (kind === "lower" || nxt.dur >= 4)) continue;
       if (allowed === "lower" && kind === "lower") continue;
+      if (allowed === "both") continue;
       add(
         "CP5.VERT.WEAK_DISSONANCE",
         "error",

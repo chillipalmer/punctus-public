@@ -65,7 +65,7 @@ const run = (fx: Fx5) =>
   );
 
 describe("fifth-species fixtures", () => {
-  it("has the 112 fixtures of the contract", () => expect(FIXTURES.length).toBe(112));
+  it("has the 115 fixtures of the contract", () => expect(FIXTURES.length).toBe(115));
 
   it.each(FIXTURES.map((f) => [f.id, f] as const))("%s", (_id, fx) => {
     const { findings, deferred } = run(fx);
@@ -216,7 +216,12 @@ export function randomCases5(seed: number, count: number): Case[] {
       prevEndsHalf = shape[shape.length - 1] === "2" && shape.length > 1;
       bars.push(toks.join(" "));
     }
-    const profile = r.pick(["strict-fux-2v", "fux-literal", "renaissance-vocal"]);
+    const profile = r.pick([
+      "strict-fux-2v",
+      "fux-literal",
+      "renaissance-vocal",
+      "salzer-schachter",
+    ]);
     const params: Record<string, unknown> = {};
     if (r.chance(0.1)) params.consecutive_perfect_contrary = "warning";
     if (r.chance(0.1)) params.dissonant_neighbour = r.pick(["none", "lower"]);

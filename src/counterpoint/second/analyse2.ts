@@ -397,6 +397,24 @@ export function analyse2(
         melodic((barNotes[x] as Ev2).pitch as Pitch, (barNotes[x + 1] as Ev2).pitch as Pitch).size,
       );
     if (params.accented_save_leap && leap >= params.accented_save_leap) continue;
+    // S&S pp.41-42 (Ex.2-7): the second perfect approached by step in contrary motion and
+    // continued by step in the same direction
+    if (params.accented_save_step && perfectClass(a) === pcB && w.pitch !== null) {
+      const k = sounding.indexOf(f);
+      const nx = sounding[k + 1] ?? null;
+      const into = melodic(w.pitch, f.pitch);
+      if (into.size === 2 && wm === "contrary") {
+        if (!nx || nx.pitch === null) {
+          if (fragment || nx) {
+            deferred.add("CP2.PERFECT.ACCENTED");
+            continue;
+          }
+        } else {
+          const on = melodic(f.pitch, nx.pitch);
+          if (on.size === 2 && on.direction === into.direction) continue;
+        }
+      }
+    }
     if (perfectClass(a) === pcB)
       add(
         "CP2.PERFECT.ACCENTED",
