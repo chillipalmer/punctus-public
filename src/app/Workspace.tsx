@@ -273,6 +273,7 @@ export function Workspace({
           work.current.source,
           Number(state.score.context?.species ?? 1),
           exerciseKind,
+          isTernary(state.score),
         )[0] ?? null)
       : exerciseKind === "elaborate" && elabCantus && (elabSide === "above" || elabSide === "below")
         ? (modelsFor(elabCantus, Number(state.score.context?.species ?? 2), elabSide)[0] ?? null)

@@ -126,7 +126,7 @@ test("Cherubini's major-key lessons are offered by the Salzer and Schachter prof
     .check();
   await page.keyboard.press("Escape");
   await expect(picker.locator("optgroup[label='Historical, major and minor'] option")).toHaveCount(
-    7,
+    8,
   );
   await page.selectOption("select", "cherubini-s2");
   await chooseSpecies(page, 2);

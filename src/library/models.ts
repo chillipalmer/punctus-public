@@ -37,6 +37,8 @@ export interface HistoricalModel {
   note?: string;
   /** Bars (from 1) where the cantus differs from the library cantus by more than its octave. */
   cfAltered?: number[];
+  /** [3, 1]: a ternary 3:1 setting, shown beside 3:1 exercises only (rulebook-second-species.md §8). */
+  ratio?: [3, 1];
 }
 
 export const MODELS: readonly HistoricalModel[] = [
@@ -951,6 +953,202 @@ export const PROUT_MODELS: readonly HistoricalModel[] = [
     cf: "C3 E3 A3 G3 F3 E3 D3 C3",
     cpt: "r G4 A4 B4 | C5 B4 A4 G4 | F4 E4 D4 C4 | B3 C4 D4 E4 | F4 D4 A3 B3 | C4 B3 D4 C4 | B3 C4 A3 B3 | C4",
   },
+  {
+    id: "X-PROUT-239",
+    author: "Prout",
+    cantusId: "prout-major-1",
+    species: 2,
+    ratio: [3, 1],
+    position: "below",
+    figure: "§239",
+    page: 97,
+    final: "C",
+    cf: "C5 E5 A5 G5 F5 E5 D5 C5",
+    cpt: "r C5 B4 | A4 G4 A4 | F4 G4 A4 | B4 C5 E5 | D5 E5 D5 | C5 E4 F4 | G4 A4 B4 | C5",
+  },
+  {
+    id: "X-PROUT-240",
+    author: "Prout",
+    cantusId: "prout-major-1",
+    species: 2,
+    ratio: [3, 1],
+    position: "above",
+    figure: "§240",
+    page: 98,
+    final: "C",
+    cf: "C3 E3 A3 G3 F3 E3 D3 C3",
+    cpt: "r C4 B3 | C4 D4 E4 | F4 C4 D4 | E4 B3 C4 | D4 E4 F4 | G4 E4 C4 | B3 A3 B3 | C4",
+  },
+  {
+    id: "X-PROUT-241",
+    author: "Prout",
+    cantusId: "prout-minor-2",
+    species: 2,
+    ratio: [3, 1],
+    position: "below",
+    figure: "§241",
+    page: 98,
+    final: "A",
+    cf: "A4 E5 C5 F5 D5 C5 B4 A4",
+    cpt: "r A3 B3 | C4 B3 G#3 | A3 B3 C4 | D4 E4 G4 | F4 E4 D4 | A4 C4 D4 | E4 E3 G#3 | A3",
+  },
+  {
+    id: "X-PROUT-242",
+    author: "Prout",
+    cantusId: "prout-minor-2",
+    species: 2,
+    ratio: [3, 1],
+    position: "above",
+    figure: "§242",
+    page: 99,
+    final: "A",
+    cf: "A2 E3 C3 F3 D3 C3 B2 A2",
+    cpt: "r E3 A3 | G#3 F#3 G#3 | A3 E4 D4 | C4 D4 E4 | F4 A3 G#3 | A3 B3 C4 | D4 B3 G#3 | A3",
+  },
+  {
+    id: "X-PROUT-268",
+    author: "Prout",
+    cantusId: "prout-major-2",
+    species: 4,
+    position: "above",
+    figure: "§268",
+    page: 107,
+    final: "C",
+    cf: "C3 G3 E3 A3 F3 E3 D3 C3",
+    cpt: "r C5 | ~ B4 | ~ C5 | ~ A4 | ~ D5 | ~ C5 | ~ B4 | C5",
+  },
+  {
+    id: "X-PROUT-269",
+    author: "Prout",
+    cantusId: "prout-major-2",
+    species: 4,
+    position: "above",
+    figure: "§269",
+    page: 108,
+    final: "C",
+    cf: "C3 G3 E3 A3 F3 E3 D3 C3",
+    cpt: "r E4 | ~ D4 | ~ C4 | ~ F4 | ~ A4 | G4 C4 | ~ B3 | C4",
+  },
+  {
+    id: "X-PROUT-270",
+    author: "Prout",
+    cantusId: "prout-major-2",
+    species: 4,
+    position: "below",
+    figure: "§270",
+    page: 108,
+    final: "C",
+    cf: "C5 G5 E5 A5 F5 E5 D5 C5",
+    cpt: "r C5 | ~ B4 | ~ C5 | ~ F4 | ~ A4 | ~ C5 | ~ B4 | C5",
+  },
+  {
+    id: "X-PROUT-271",
+    author: "Prout",
+    cantusId: "prout-major-2",
+    species: 4,
+    position: "below",
+    figure: "§271",
+    page: 108,
+    final: "C",
+    cf: "C4 G4 E4 A4 F4 E4 D4 C4",
+    cpt: "r C3 | ~ B2 | ~ C3 | ~ A2 | ~ D3 | ~ C3 | ~ B2 | C3",
+  },
+  {
+    id: "X-PROUT-274",
+    author: "Prout",
+    cantusId: "prout-minor-3",
+    species: 4,
+    position: "above",
+    figure: "§274",
+    page: 109,
+    final: "A",
+    cf: "A2 B2 C3 D3 E3 C3 B2 A2",
+    cpt: "r A4 | ~ G#4 | ~ A4 | ~ F4 | ~ E4 | ~ A4 | ~ G#4 | A4",
+  },
+  {
+    id: "X-PROUT-275",
+    author: "Prout",
+    cantusId: "prout-minor-3",
+    species: 4,
+    position: "above",
+    figure: "§275",
+    page: 109,
+    final: "A",
+    cf: "A3 B3 C4 D4 E4 C4 B3 A3",
+    cpt: "r E5 | ~ D5 | ~ C5 | ~ B4 | ~ G#4 | ~ A4 | ~ G#4 | A4",
+  },
+  {
+    id: "X-PROUT-276",
+    author: "Prout",
+    cantusId: "prout-minor-3",
+    species: 4,
+    position: "below",
+    figure: "§276",
+    page: 110,
+    final: "A",
+    cf: "A3 B3 C4 D4 E4 C4 B3 A3",
+    cpt: "r A3 | ~ G3 | ~ F3 | ~ D3 | ~ C3 | ~ A2 | ~ G#2 | A2",
+  },
+  {
+    id: "X-PROUT-277",
+    author: "Prout",
+    cantusId: "prout-minor-3",
+    species: 4,
+    position: "below",
+    figure: "§277",
+    page: 110,
+    final: "A",
+    cf: "A4 B4 C5 D5 E5 C5 B4 A4",
+    cpt: "r A3 | ~ G#3 | ~ A3 | F3 F4 | ~ E4 | ~ A3 | ~ G#3 | A3",
+  },
+  {
+    id: "X-PROUT-312",
+    author: "Prout",
+    cantusId: "prout-major-2",
+    species: 5,
+    position: "above",
+    figure: "§312",
+    page: 121,
+    final: "C",
+    cf: "C4 G4 E4 A4 F4 E4 D4 C4",
+    cpt: "r/4 G5/4 C5/2 | ~/4 D5/8 C5/8 B4/4 D5/4 | C5/4 E5/4 G5/2 | ~/4 F5/8 E5/8 F5/2 | ~/4 D5/4 A4/4 B4/4 | C5/4 D5/4 C5/2 | ~/4 B4/8 A4/8 B4/2 | C5/1",
+  },
+  {
+    id: "X-PROUT-314",
+    author: "Prout",
+    cantusId: "prout-major-2",
+    species: 5,
+    position: "below",
+    figure: "§314",
+    page: 121,
+    final: "C",
+    cf: "C4 G4 E4 A4 F4 E4 D4 C4",
+    cpt: "r/4 C3/4 E3/4 D3/8 C3/8 | B2/4 A2/4 B2/2 | ~/4 C3/8 D3/8 C3/4 B2/4 | A2/4 A3/8 G3/8 F3/4 E3/4 | D3/4 A3/4 D4/2 | ~/4 C4/8 B3/8 C4/2 | ~/4 B3/8 A3/8 B3/4 G3/4 | C4/1",
+  },
+  {
+    id: "X-PROUT-315",
+    author: "Prout",
+    cantusId: "prout-minor-3",
+    species: 5,
+    position: "above",
+    figure: "§315",
+    page: 121,
+    final: "A",
+    cf: "A2 B2 C3 D3 E3 C3 B2 A2",
+    cpt: "r/4 C4/4 A4/2 | ~/4 G#4/8 F#4/8 G#4/4 B4/4 | E4/4 D4/4 C4/2 | ~/4 B3/8 C4/8 B3/4 A3/4 | G#3/4 A3/4 B3/2 | ~/4 C4/8 B3/8 A3/2 | ~/4 G#3/8 F#3/8 G#3/2 | A3/1",
+  },
+  {
+    id: "X-PROUT-316",
+    author: "Prout",
+    cantusId: "prout-minor-3",
+    species: 5,
+    position: "below",
+    figure: "§316",
+    page: 122,
+    final: "A",
+    cf: "A4 B4 C5 D5 E5 C5 B4 A4",
+    cpt: "r/4 A2/4 A3/2 | ~/4 G#3/8 F#3/8 G#3/4 E3/4 | A3/4 G3/4 F3/2 | ~/4 G3/8 F3/8 E3/4 D3/4 | C3/2 D3/8 E3/8 F#3/8 G#3/8 | A3/4 B3/4 A3/2 | ~/4 G#3/8 F#3/8 G#3/4 E3/4 | A3/1",
+  },
 ];
 
 /** Every model solution: Fux's, then Cherubini's, then Prout's. */
@@ -965,14 +1163,22 @@ export function authorOf(m: HistoricalModel): string {
   return m.author ?? "Fux";
 }
 
-/** The models for an exercise on this cantus, species and position (usually one, or none). */
+/**
+ * The models for an exercise on this cantus, species and position (usually one, or none). A 3:1
+ * exercise (ternary) is offered only 3:1 settings, and a 2:1 exercise only 2:1 ones.
+ */
 export function modelsFor(
   cantusId: string,
   species: number,
   position: Position,
+  ternary = false,
 ): readonly HistoricalModel[] {
   return ALL_MODELS.filter(
-    (m) => m.cantusId === cantusId && m.species === species && m.position === position,
+    (m) =>
+      m.cantusId === cantusId &&
+      m.species === species &&
+      m.position === position &&
+      (m.ratio?.[0] === 3) === ternary,
   );
 }
 
@@ -994,6 +1200,7 @@ export function modelScore(m: HistoricalModel): Score {
     cfPosition: m.position === "above" ? "lower" : "upper",
     cf: m.cf,
     cpt: m.cpt,
+    ...(m.ratio ? { ratio: m.ratio } : {}),
   };
   const score =
     m.species === 1

@@ -17,7 +17,7 @@ this repository.
 |---|---|---|---|---|
 | Fux, *Gradus* (1725) | 45 figures, species 1–5 | Modal | `X-FUX-FIG*`, `MODELS` | In the app since 2026-12-08 |
 | Cherubini, *Treatise* (Clarke tr. 1854), pp.11–20 | 10 lessons: five orders, subject above and below | Major (C) | `X-CHE-*`, `CHERUBINI_MODELS` | This document, §3 |
-| Prout, *Counterpoint: Strict and Free* (1890), §§134–233 | 34 worked examples: first species complete (24), second species complete (8), two of the third | Major and minor | `X-PROUT-*`, `PROUT_MODELS` (22) | This document, §4. His other third-, fourth- and fifth-species examples are next |
+| Prout, *Counterpoint: Strict and Free* (1890), §§134–316 | 50 worked examples: first species complete (24), second species complete (8), three against one complete (4), fourth species in two parts complete (8), fifth species in common time complete (4), two of the third | Major and minor | `X-PROUT-*`, `PROUT_MODELS` (38) | This document, §4 |
 | Lehmann, Dubois, Schenker, Kitson | — | Major and minor | — | Next (`cantus-sources.md` §5.2) |
 | Bellermann, Albrechtsberger | — | Modal | — | Next |
 
@@ -112,10 +112,11 @@ description names the key Prout wrote it in.
 
 | Library id | Notes (as in the library) | Prout | Used in |
 |---|---|---|---|
-| `prout-major-1` | C4 E4 A4 G4 F4 E4 D4 C4 | §133 p.64 | §§134–145 (first species), §§231, 233 (third) |
+| `prout-major-1` | C4 E4 A4 G4 F4 E4 D4 C4 | §133 p.64 | §§134–145 (first species), §§239–240 (3:1), §§231, 233 (third) |
 | (fixtures only) | E4 A3 D4 C4 F4 E4 D4 C4 G♯3 A3 | §147 p.68 | §§148–159 (first species) |
-| `prout-major-2` | C4 G4 E4 A4 F4 E4 D4 C4 | §189 p.82 | §§190–193 (second species) |
-| `prout-minor-2` | A3 E4 C4 F4 D4 C4 B3 A3 | §194 p.84 | §§195–198 (second species, in minims and crotchets) |
+| `prout-major-2` | C4 G4 E4 A4 F4 E4 D4 C4 | §189 p.82 | §§190–193 (second species), §§268–271 (fourth), §§312, 314 (fifth) |
+| `prout-minor-2` | A3 E4 C4 F4 D4 C4 B3 A3 | §194 p.84 | §§195–198 (second species, in minims and crotchets), §§241–242 (3:1) |
+| `prout-minor-3` | A3 B3 C4 D4 E4 C4 B3 A3 | §273 p.109 | §§274–277 (fourth species; C, G and E minor), §§315–316 (fifth; C and G minor) |
 
 His first minor subject begins on the dominant and ends leading note to tonic in the subject
 itself, "the less usual form of cadence" (§147). The salzer-schachter cadence rule expects the
@@ -136,13 +137,37 @@ strict counterpoint, allows what the S&S profile does not:
   dissonance errors.
 - A unison left by a skip at the start (X-PROUT-134, 138, 159).
 
+- In three against one (§§239–242, `ratio` [3, 1], shown beside 3:1 exercises only) he uses
+  changing notes (§237: a note either side of the next harmony note, the second reached by a
+  leap of a third) and auxiliary notes, which the 3:1 rules (dissonance on the second or third
+  half only as a passing note) flag: X-PROUT-239 bar 5, 240 bar 1, 241 bars 2 and 4, 242 bars 2
+  and 5. X-PROUT-241 bar 6 also leaps down a major sixth after the fifth Prout marks (a).
+
 None of these was changed; they are recorded as the fixtures' expectations. Third species
 X-PROUT-231 and 233 use Prout's changing-note figures (A G B A, F♯ G E F♯), which the
 salzer-schachter rules accept.
 
-**Not yet encoded.** §§234–235 (third species in quavers on a minor subject), §§239–242 (three
-notes against one), §§245–247 (six and eight to one, which the app does not have), the fourth
-species (§§268–287) and the fifth (§§312–318).
+- In fourth species (§§268–277) he resolves a suspension upward when it is the leading note
+  going to the tonic (§255; X-PROUT-270, 271, 274), and twice breaks the syncopation on purpose
+  (§269 bar 6, §277 bar 4), which the profile reports as findings.
+- In fifth species (§§312–316) X-PROUT-312 is clean. In 314 the leading-note suspension again
+  resolves upward (bar 3), and in 314 and 316 the bass closes by leaping from the dominant, which
+  the cadence rules report. 315 rises a major sixth in bar 1, which Prout allows (§§20–22), and
+  316 bar 5 has the four running quavers Prout says should be "seldom employed" (§316).
+
+**Reading notes for 3:1.** Several counterpoints are in C clefs: §239 alto, §240 and §241 tenor,
+§242 alto. §241 is in G minor (two flats; the B♭ of the signature sits low and is easy to miss)
+and §242 in C minor, where the A♮ in bar 2 is Prout's raised sixth used as an auxiliary note.
+
+**Reading notes for fifth species.** §312's subject is in the tenor clef, §314's in the alto
+with the counterpoint in the bass clef, §315's counterpoint in the alto clef. Ties from a half
+note at the top of a staff sit just above the system and are easy to cut off a crop: §315 bar 1
+is tied into bar 2. In §315 bar 4 a mark between the D and the C looks like a note head, but the
+bar is full without it and Prout's text says nothing of it, so it is read as a blot.
+
+**Not yet encoded.** §§234–235 (third species in quavers on a minor subject), §§245–247 (six and eight to one, which the app does not have), fourth species
+in three against one (§§284–287, which the app does not have) and fifth species in triple time over
+a dotted subject (§§317–318, which the app does not have).
 
 The working transcription, in Prout's own keys, is kept with the project's files
 (`punctus/transcriptions/prout_data.py`).
