@@ -254,6 +254,48 @@ export const TONAL_LIBRARY: readonly CantusEntry[] = [
     teacherReviewed: true,
     clean: { above: { count: 638, exact: false }, below: { count: 1245, exact: false } },
   },
+  // Prout's worked examples (Counterpoint: Strict and Free, 1890; §5 of cantus-sources.md), his
+  // subjects transposed to C major or A minor (he writes them in several keys for the voices'
+  // ranges). Short teaching subjects, tonal, offered by the major/minor profiles only. His first
+  // minor subject (§147) ends leading note to tonic in the subject itself, a cadence the
+  // salzer-schachter rules cannot set without an error, so it stays out of the library and its
+  // twelve settings are fixtures only (docs/historical-examples.md §4).
+  {
+    id: "prout-major-1",
+    name: "Prout, major subject 1",
+    final: "C",
+    style: "tonal",
+    key: "C major",
+    cf: "C4 E4 A4 G4 F4 E4 D4 C4",
+    source: "Prout, Counterpoint: Strict and Free (1890), §133 p.64 (§§134-145, 231-233)",
+    origin: "historical",
+    teacherReviewed: true,
+    clean: { above: { count: 17, exact: true }, below: { count: 8, exact: true } },
+  },
+  {
+    id: "prout-major-2",
+    name: "Prout, major subject 2",
+    final: "C",
+    style: "tonal",
+    key: "C major",
+    cf: "C4 G4 E4 A4 F4 E4 D4 C4",
+    source: "Prout, Counterpoint: Strict and Free (1890), §189 p.82 (§§190-193)",
+    origin: "historical",
+    teacherReviewed: true,
+    clean: { above: { count: 23, exact: true }, below: { count: 5, exact: true } },
+  },
+  {
+    id: "prout-minor-2",
+    name: "Prout, minor subject 2",
+    final: "A",
+    style: "tonal",
+    key: "A minor",
+    cf: "A3 E4 C4 F4 D4 C4 B3 A3",
+    source: "Prout, Counterpoint: Strict and Free (1890), §194 p.84 (§§195-198), from G minor",
+    origin: "historical",
+    teacherReviewed: true,
+    clean: { above: { count: 17, exact: true }, below: { count: 15, exact: true } },
+  },
 ];
 
 /** Every curated cantus, modal then tonal. */

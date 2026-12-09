@@ -21,6 +21,7 @@ import {
   CHERUBINI_MODELS,
   MODELS,
   modelCitation,
+  PROUT_MODELS,
   modelScore,
   modelsFor,
 } from "./models";
@@ -68,7 +69,8 @@ describe("styles and profiles", () => {
 
   it("every fixture of a tonal example is judged by a major/minor profile", () => {
     const tonal = [...FIXTURES.values()].filter((f) => f.style === "tonal");
-    expect(tonal.length).toBe(CHERUBINI_MODELS.length);
+    // Cherubini's ten, Prout's settings shown as models, and the twelve on his first minor subject
+    expect(tonal.length).toBe(CHERUBINI_MODELS.length + PROUT_MODELS.length + 12);
     for (const f of tonal)
       expect(
         f.profile === "salzer-schachter" || f.params?.consecutive_perfect_contrary === "error",
@@ -96,7 +98,7 @@ describe("the tonal library cantus", () => {
 describe("Cherubini's model lessons", () => {
   it("cover the five orders, subject above and below", () => {
     expect(CHERUBINI_MODELS.length).toBe(10);
-    expect(ALL_MODELS.length).toBe(MODELS.length + 10);
+    expect(ALL_MODELS.length).toBe(MODELS.length + 10 + PROUT_MODELS.length);
     for (const sp of [1, 2, 3, 4, 5])
       for (const pos of ["above", "below"])
         expect(CHERUBINI_MODELS.filter((m) => m.species === sp && m.position === pos).length).toBe(
@@ -156,5 +158,80 @@ describe("Cherubini's model lessons", () => {
     expect(modelsFor("cherubini-s1", 1, "below").map((m) => m.id)).toEqual(["X-CHE-EX29B"]);
     expect(modelsFor("cherubini-s4", 5, "above").map((m) => m.id)).toEqual(["X-CHE-EX80A"]);
     expect(modelsFor("cherubini-s1", 2, "above")).toEqual([]);
+  });
+});
+
+describe("Prout's worked examples", () => {
+  it("cover his first and second species and two of the third, on three library subjects", () => {
+    expect(PROUT_MODELS.length).toBe(22);
+    expect(new Set(PROUT_MODELS.map((m) => m.cantusId))).toEqual(
+      new Set(["prout-major-1", "prout-major-2", "prout-minor-2"]),
+    );
+    // the settings of his first minor subject are fixtures only
+    const minor1 = [...FIXTURES.values()].filter(
+      (f) => f.id.startsWith("X-PROUT-") && !PROUT_MODELS.some((m) => m.id === f.id),
+    );
+    expect(minor1.map((f) => f.id).sort()).toEqual(
+      [148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159].map((n) => `X-PROUT-${n}`),
+    );
+    expect(findCantus("prout-minor-1")).toBeUndefined();
+  });
+
+  it.each(PROUT_MODELS.map((m) => [m.id, m] as const))("%s matches its fixture", (_id, m) => {
+    const f = FIXTURES.get(m.id);
+    expect(f, `no fixture ${m.id}`).toBeDefined();
+    expect({
+      final: m.final,
+      cf: m.cf,
+      cpt: m.cpt,
+      species: m.species,
+      cfPosition: m.position === "above" ? "lower" : "upper",
+    }).toEqual({
+      final: f?.final,
+      cf: f?.cf,
+      cpt: f?.cpt,
+      species: f?.species,
+      cfPosition: f?.cfPosition,
+    });
+  });
+
+  it.each(PROUT_MODELS.map((m) => [m.id, m] as const))(
+    "%s sits on its tonal library cantus, and the app shows the fixture's errors",
+    (_id, m) => {
+      const cantus = findCantus(m.cantusId);
+      expect(cantus?.style).toBe("tonal");
+      expect(pcs(m.cf)).toEqual(pcs(cantus?.cf ?? ""));
+      expect(authorOf(m)).toBe("Prout");
+      const score = modelScore(m);
+      expect(score.profile.id).toBe("salzer-schachter");
+      expect(score.context?.provenance.sourceCitation).toBe(modelCitation(m));
+      const f = FIXTURES.get(m.id);
+      const got = analyse(score)
+        .findings.filter((x) => x.severity === "error")
+        .map((x) => `${x.ruleId} ${x.bars[0]}`)
+        .sort();
+      const want = (f?.expect ?? [])
+        .filter((x) => x.severity === "error")
+        .map((x) => `${x.rule} ${x.bar}`)
+        .sort();
+      expect(got).toEqual(want);
+    },
+  );
+
+  it("are offered beside the matching exercise", () => {
+    expect(modelsFor("prout-major-1", 1, "below").map((m) => m.figure)).toEqual([
+      "§134",
+      "§135",
+      "§136",
+      "§138",
+      "§139",
+      "§142",
+    ]);
+    expect(modelsFor("prout-major-2", 2, "above").map((m) => m.figure)).toEqual(["§190", "§193"]);
+    expect(modelsFor("prout-minor-2", 2, "below").map((m) => m.figure)).toEqual(["§195", "§196"]);
+    expect(modelsFor("prout-major-1", 3, "above").map((m) => m.figure)).toEqual(["§233"]);
+    expect(modelCitation(modelsFor("prout-minor-2", 2, "above")[0]!)).toBe(
+      "Prout, Counterpoint: Strict and Free (1890), §197, p.84; transposed to A minor.",
+    );
   });
 });

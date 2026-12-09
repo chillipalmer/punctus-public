@@ -17,7 +17,8 @@ this repository.
 |---|---|---|---|---|
 | Fux, *Gradus* (1725) | 45 figures, species 1–5 | Modal | `X-FUX-FIG*`, `MODELS` | In the app since 2026-12-08 |
 | Cherubini, *Treatise* (Clarke tr. 1854), pp.11–20 | 10 lessons: five orders, subject above and below | Major (C) | `X-CHE-*`, `CHERUBINI_MODELS` | This document, §3 |
-| Prout, Lehmann, Dubois, Schenker, Kitson | — | Major and minor | — | Next (`cantus-sources.md` §5.2) |
+| Prout, *Counterpoint: Strict and Free* (1890), §§134–233 | 34 worked examples: first species complete (24), second species complete (8), two of the third | Major and minor | `X-PROUT-*`, `PROUT_MODELS` (22) | This document, §4. His other third-, fourth- and fifth-species examples are next |
+| Lehmann, Dubois, Schenker, Kitson | — | Major and minor | — | Next (`cantus-sources.md` §5.2) |
 | Bellermann, Albrechtsberger | — | Modal | — | Next |
 
 ## 2. Modal and major/minor examples (the project owner's rule, 2026-12-09)
@@ -92,3 +93,56 @@ first quarter (D4, possibly E4); Ex.80A bar 4 last quarter (F4, close to G4 on t
 
 The full working transcription, bar by bar with the clefs, is kept with the project's files
 (`punctus/transcriptions/cherubini.md`).
+
+## 4. Prout's worked examples
+
+Ebenezer Prout, *Counterpoint: Strict and Free* (Augener, London 1890), read from the page images
+of the Cornell copy on archive.org (`cu31924021789650`; the leaf number is the page number plus
+three). Prout prints a chord figure under every bar (Ia, VIb, ...), which gives the bass of each
+chord, and each reading was checked against it. In first species every interval must be a
+consonance, and in second species every accented one, so a misread note would show up as a
+dissonance; none did.
+
+**Keys.** Prout writes each subject in the key that suits the voices (G major for the treble,
+D major for the alto, G, D and C minor, and so on). The fixtures and the library hold every
+example transposed to C major or A minor, keeping each voice in its register; each fixture's
+description names the key Prout wrote it in.
+
+**Subjects.**
+
+| Library id | Notes (as in the library) | Prout | Used in |
+|---|---|---|---|
+| `prout-major-1` | C4 E4 A4 G4 F4 E4 D4 C4 | §133 p.64 | §§134–145 (first species), §§231, 233 (third) |
+| (fixtures only) | E4 A3 D4 C4 F4 E4 D4 C4 G♯3 A3 | §147 p.68 | §§148–159 (first species) |
+| `prout-major-2` | C4 G4 E4 A4 F4 E4 D4 C4 | §189 p.82 | §§190–193 (second species) |
+| `prout-minor-2` | A3 E4 C4 F4 D4 C4 B3 A3 | §194 p.84 | §§195–198 (second species, in minims and crotchets) |
+
+His first minor subject begins on the dominant and ends leading note to tonic in the subject
+itself, "the less usual form of cadence" (§147). The salzer-schachter cadence rule expects the
+cantus to end on the second degree, so all twelve of his settings get a penultimate-interval
+error, and the solver finds no setting of this subject without one. The subject is therefore
+not in the library and the twelve settings are fixtures only.
+
+**What the salzer-schachter rules make of them.** Most findings are where Prout, writing tonal
+strict counterpoint, allows what the S&S profile does not:
+
+- He begins on a third or sixth when it gives variety (§§140, 141, 151): an open-interval error
+  in X-PROUT-140, 141, 148, 150, 153, 156, 193 and 197.
+- He allows the leap of a diminished fifth that turns back inside the interval (§19), marking it
+  each time: X-PROUT-145 bar 4, 151 and 155 bar 6, 190 bar 7, 197 bar 5, 198 bar 7. A descending
+  minor sixth (X-PROUT-135, 143, 148, 149, 158) also counts as a forbidden leap.
+- In second species he uses the auxiliary (neighbour) note on the weak half (§171; X-PROUT-191
+  and 196 bar 4) and a passing note left by a leap of a third (§165; X-PROUT-198 bar 5): weak-beat
+  dissonance errors.
+- A unison left by a skip at the start (X-PROUT-134, 138, 159).
+
+None of these was changed; they are recorded as the fixtures' expectations. Third species
+X-PROUT-231 and 233 use Prout's changing-note figures (A G B A, F♯ G E F♯), which the
+salzer-schachter rules accept.
+
+**Not yet encoded.** §§234–235 (third species in quavers on a minor subject), §§239–242 (three
+notes against one), §§245–247 (six and eight to one, which the app does not have), the fourth
+species (§§268–287) and the fifth (§§312–318).
+
+The working transcription, in Prout's own keys, is kept with the project's files
+(`punctus/transcriptions/prout_data.py`).

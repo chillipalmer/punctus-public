@@ -1,5 +1,5 @@
 {
- "version": "0.7.0",
+ "version": "0.8.0",
  "profile": "strict-fux-2v",
  "notes": "Second species (2:1), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; each bar holds two half notes, one whole note (only where the profile allows it, and always in the last bar), or 'r' plus a half note in the first bar. A fixture with \"ratio\": [3, 1] is ternary 3:1 (rulebook §8): three half notes per bar against a dotted-whole cantus, 'r' plus two half notes in the first bar, one dotted whole note in the last. '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/ss_reference.py. Fux's figures (except Joseph's uncorrected Fig.26 and Fig.42, whose cantus is not in the library) are also shown in the app as model solutions (src/library/models.ts).",
  "changelog": [
@@ -37,6 +37,11 @@
    "version": "0.7.0",
    "date": "2026-12-09",
    "change": "Cherubini's model lessons (Treatise, Clarke tr. 1854, pp.11-20), subject above and below, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
+  },
+  {
+   "version": "0.8.0",
+   "date": "2026-12-09",
+   "change": "Prout's worked examples (Counterpoint: Strict and Free, 1890), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
   }
  ],
  "fixtures": [
@@ -2874,6 +2879,370 @@
      "rule": "MEL.OUTLINE.DISSONANT",
      "severity": "warning",
      "bar": 6
+    }
+   ]
+  },
+  {
+   "id": "X-PROUT-190",
+   "description": "Prout §190, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles).",
+   "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Prout, Counterpoint: Strict and Free (1890) p.82 §190"
+   ],
+   "style": "tonal",
+   "key": "C major",
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4 G4 E4 A4 F4 E4 D4 C4",
+   "cpt": "r C5 | B4 D5 | C5 G4 | C5 E5 | A4 B4 | C5 E5 | F5 B4 | C5",
+   "fragment": false,
+   "profile": "salzer-schachter",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.OVERLAP",
+     "severity": "warning",
+     "bar": 3
+    },
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 3
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 3
+    },
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "bar": 4
+    },
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "error",
+     "bar": 7
+    }
+   ]
+  },
+  {
+   "id": "X-PROUT-191",
+   "description": "Prout §191, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Bar 4 has the lower auxiliary note Prout allows on the weak half (§171).",
+   "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Prout, Counterpoint: Strict and Free (1890) p.83 §191"
+   ],
+   "style": "tonal",
+   "key": "C major",
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "C4 G4 E4 A4 F4 E4 D4 C4",
+   "cpt": "r C4 | E4 D4 | C4 B3 | A3 G3 | A3 B3 | C4 E3 | G3 B3 | C4",
+   "fragment": false,
+   "profile": "salzer-schachter",
+   "expect": [
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "CP2.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 4
+    },
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 6
+    },
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "warning",
+     "bar": 6
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "bar": 6
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 6
+    }
+   ]
+  },
+  {
+   "id": "X-PROUT-192",
+   "description": "Prout §192, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G major; transposed here to C major. No error.",
+   "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Prout, Counterpoint: Strict and Free (1890) p.83 §192"
+   ],
+   "style": "tonal",
+   "key": "C major",
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "C5 G5 E5 A5 F5 E5 D5 C5",
+   "cpt": "r C4 | B3 G3 | A3 G3 | F3 G3 | A3 D3 | E3 F3 | G3 B3 | C4",
+   "fragment": false,
+   "profile": "salzer-schachter",
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.SPACING.WIDE",
+     "severity": "warning",
+     "bar": 4
+    },
+    {
+     "rule": "CP1.BATTUTA",
+     "severity": "info",
+     "bar": 5
+    },
+    {
+     "rule": "CP1.SPACING.WIDE",
+     "severity": "warning",
+     "bar": 5
+    }
+   ]
+  },
+  {
+   "id": "X-PROUT-193",
+   "description": "Prout §193, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in B-flat major; transposed here to C major.",
+   "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Prout, Counterpoint: Strict and Free (1890) p.83 §193"
+   ],
+   "style": "tonal",
+   "key": "C major",
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C3 G3 E3 A3 F3 E3 D3 C3",
+   "cpt": "r E4 | D4 B3 | E4 D4 | C4 B3 | A3 D4 | C4 G3 | A3 B3 | C4",
+   "fragment": false,
+   "profile": "salzer-schachter",
+   "expect": [
+    {
+     "rule": "CP2.OPEN.INTERVAL",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 4
+    }
+   ]
+  },
+  {
+   "id": "X-PROUT-195",
+   "description": "Prout §195, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G minor; transposed here to A minor. No error.",
+   "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Prout, Counterpoint: Strict and Free (1890) p.84 §195"
+   ],
+   "style": "tonal",
+   "key": "A minor",
+   "final": "A",
+   "cfPosition": "upper",
+   "cf": "A4 E5 C5 F5 D5 C5 B4 A4",
+   "cpt": "r A3 | C4 B3 | A3 C4 | D4 D3 | F3 G3 | A3 C4 | E4 G#3 | A3",
+   "fragment": false,
+   "profile": "salzer-schachter",
+   "expect": [
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.SPACING.WIDE",
+     "severity": "warning",
+     "bar": 4
+    },
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 4
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 4
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 6
+    },
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "warning",
+     "bar": 7
+    }
+   ]
+  },
+  {
+   "id": "X-PROUT-196",
+   "description": "Prout §196, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in C minor; transposed here to A minor. Bar 4 has a lower auxiliary note on the weak half (§171).",
+   "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Prout, Counterpoint: Strict and Free (1890) p.84 §196"
+   ],
+   "style": "tonal",
+   "key": "A minor",
+   "final": "A",
+   "cfPosition": "upper",
+   "cf": "A3 E4 C4 F4 D4 C4 B3 A3",
+   "cpt": "r A2 | G#2 E2 | A2 G2 | F2 E2 | F2 G2 | A2 C3 | E3 G#3 | A3",
+   "fragment": false,
+   "profile": "salzer-schachter",
+   "expect": [
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "warning",
+     "bar": 2
+    },
+    {
+     "rule": "CP1.SPACING.WIDE",
+     "severity": "warning",
+     "bar": 4
+    },
+    {
+     "rule": "CP2.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 4
+    },
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 6
+    },
+    {
+     "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+     "severity": "warning",
+     "bar": 6
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "bar": 6
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 6
+    }
+   ]
+  },
+  {
+   "id": "X-PROUT-197",
+   "description": "Prout §197, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G minor; transposed here to A minor.",
+   "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Prout, Counterpoint: Strict and Free (1890) p.84 §197"
+   ],
+   "style": "tonal",
+   "key": "A minor",
+   "final": "A",
+   "cfPosition": "lower",
+   "cf": "A3 E4 C4 F4 D4 C4 B3 A3",
+   "cpt": "r C5 | B4 G#4 | A4 E5 | D5 E5 | F5 B4 | E5 E4 | F#4 G#4 | A4",
+   "fragment": false,
+   "profile": "salzer-schachter",
+   "expect": [
+    {
+     "rule": "CP2.OPEN.INTERVAL",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "warning",
+     "bar": 2
+    },
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "error",
+     "bar": 5
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 5
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 6
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "warning",
+     "bar": 7
+    }
+   ]
+  },
+  {
+   "id": "X-PROUT-198",
+   "description": "Prout §198, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in C minor; transposed here to A minor. Bar 5 is the passing note left by a leap of a third that Prout marks (a) (§165).",
+   "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Prout, Counterpoint: Strict and Free (1890) p.85 §198"
+   ],
+   "style": "tonal",
+   "key": "A minor",
+   "final": "A",
+   "cfPosition": "lower",
+   "cf": "A2 E3 C3 F3 D3 C3 B2 A2",
+   "cpt": "r A3 | G#3 B3 | E4 D4 | C4 D4 | B3 C4 | A3 C4 | D4 G#3 | A3",
+   "fragment": false,
+   "profile": "salzer-schachter",
+   "expect": [
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "warning",
+     "bar": 2
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 4
+    },
+    {
+     "rule": "CP2.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 5
+    },
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "error",
+     "bar": 7
     }
    ]
   }
