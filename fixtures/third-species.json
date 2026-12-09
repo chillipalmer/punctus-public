@@ -1,5 +1,5 @@
 {
-  "version": "0.8.0",
+  "version": "0.9.0",
   "profile": "strict-fux-2v",
   "notes": "Third species (4:1), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; a bar holds four quarter notes; the last bar one whole note; the penultimate bar two half notes or one whole note only where the profile allows it. 'r' = a quarter rest (opening quarters of the first bar only). '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/ts_reference.py. The X-FUX fixtures are Fux's Figs.55-60 (open question Q29), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
@@ -42,6 +42,11 @@
       "version": "0.8.0",
       "date": "2026-12-09",
       "change": "Dubois's worked examples (Traité de contrepoint et de fugue, 1901), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
+    },
+    {
+      "version": "0.9.0",
+      "date": "2026-12-09",
+      "change": "Lehmann's worked examples (A Treatise on Simple Counterpoint in Forty Lessons), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
     }
   ],
   "fixtures": [
@@ -2633,6 +2638,59 @@
           "rule": "CP1.PERFECT.LEAP_INTO_OCTAVE",
           "severity": "error",
           "bar": 15
+        }
+      ]
+    },
+    {
+      "id": "X-LEHMANN-FIG41",
+      "description": "Lehmann, Simple Counterpoint in Forty Lessons p.11, his Fig.41 (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in E major; transposed here to C major. The third quarter of bar 4 is a passing fourth below the subject, which Lehmann allows and S&S do not.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the figure images of Project Gutenberg ebook 16342; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Lehmann, A Treatise on Simple Counterpoint in Forty Lessons (Schirmer) p.11 Fig.41"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "upper",
+      "cf": "C5 D5 E5 F5 E5 D5 D5 C5",
+      "cpt": "C4 E4 D4 C4 | B3 G4 F4 D4 | C4 G4 C5 B4 | A4 B4 C5 D5 | C5 B4 A4 G4 | F4 E4 D4 C4 | B3 C4 A3 B3 | C4",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 2
+        },
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 3
+        },
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 3
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_STRICT",
+          "severity": "warning",
+          "bar": 3
+        },
+        {
+          "rule": "CP1.CLIMAX.COINCIDENT",
+          "severity": "suggestion",
+          "bar": 4
+        },
+        {
+          "rule": "CP3.VERT.THIRD_BEAT",
+          "severity": "error",
+          "bar": 4
         }
       ]
     }

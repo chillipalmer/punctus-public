@@ -72,8 +72,8 @@ describe("styles and profiles", () => {
   it("every fixture of a tonal example is judged by a major/minor profile", () => {
     const tonal = [...FIXTURES.values()].filter((f) => f.style === "tonal");
     // Cherubini's ten, Prout's settings shown as models and the twelve on his first minor subject,
-    // and Dubois's eighteen (three on modulating subjects are fixtures only)
-    expect(tonal.length).toBe(CHERUBINI_MODELS.length + PROUT_MODELS.length + 12 + 18);
+    // Dubois's eighteen (three on modulating subjects are fixtures only), and Lehmann's five
+    expect(tonal.length).toBe(CHERUBINI_MODELS.length + PROUT_MODELS.length + 12 + 18 + 5);
     for (const f of tonal)
       expect(
         f.profile === "salzer-schachter" || f.params?.consecutive_perfect_contrary === "error",
