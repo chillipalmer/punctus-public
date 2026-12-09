@@ -112,3 +112,30 @@ test("Fux's own solution can be seen beside an exercise on his cantus", async ({
   await ready(page);
   await expect(page.getByTestId("model-solution")).toHaveCount(0);
 });
+
+test("Cherubini's major-key lessons are offered by the Salzer and Schachter profile only", async ({
+  page,
+}) => {
+  const picker = page.locator(".picker select").first();
+  // the strict profile is modal: no major-key cantus
+  await expect(picker.locator("option[value=cherubini-s2]")).toHaveCount(0);
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page
+    .getByTestId("settings")
+    .getByRole("radio", { name: /Salzer and Schachter/ })
+    .check();
+  await page.keyboard.press("Escape");
+  await expect(picker.locator("optgroup[label='Historical, major and minor'] option")).toHaveCount(
+    7,
+  );
+  await page.selectOption("select", "cherubini-s2");
+  await chooseSpecies(page, 2);
+  await ready(page);
+  const model = page.getByTestId("model-solution");
+  await expect(model).toContainText("Cherubini’s own solution");
+  await expect(model).toContainText("Clarke's translation (1854), p.15");
+  await model.getByTestId("view-model").click();
+  await expect(page.getByTestId("showing-model")).toContainText(
+    "Showing Cherubini’s Ex.48, read-only.",
+  );
+});

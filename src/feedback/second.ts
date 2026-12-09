@@ -263,8 +263,8 @@ export const MESSAGES2: Record<string, (v: View2) => string> = {
   "CP1.CROSSING.EXTENDED": (v) =>
     `Bars ${v.bars[0]}–${v.bars[1]}: the voices stay crossed for a long stretch.`,
   "CP1.MODE.FICTA_NONCADENTIAL": (v) =>
-    `${at(first(v))}: a sharp outside the cadence. Keep sharps for the second half of the second-last bar, where the line leads to the final.`,
-  "CP1.MODE.CHROMATIC": (v) => `${at(first(v))}: this note is outside the mode.`,
+    `${at(first(v))}: a sharp outside the cadence. Keep sharps for the second-last bar's last note, which leads to the final.`,
+  "CP1.MODE.CHROMATIC": (v) => `${at(first(v))}: a chromatic note, outside the mode.`,
   "CP1.CLOSE.INTERVAL": (v) =>
     `${at(first(v))}: the last note makes ${articled(vertical(first(v)))}. End on an octave or unison (or the perfect consonances your teacher allows).`,
   "CP1.CAD.PENULT_INTERVAL": (v) =>

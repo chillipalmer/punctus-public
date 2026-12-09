@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "profile": "strict-fux-2v",
   "notes": "Fourth species (syncopation), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; a bar holds two half notes; the last bar one whole note; the penultimate bar one whole note only where the profile allows it. 'r' = a half rest (first half of the first bar only). '~' on the first half of a bar = the previous note tied over (a ligature); a pitch there is struck again. '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/s4_reference.py. The X-FUX fixtures are Fux's Figs.73-78 (open question Q44), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
@@ -32,6 +32,11 @@
       "version": "0.6.0",
       "date": "2026-12-08",
       "change": "salzer-schachter profile (rule-profile-comparison.md §9): SS4-NO-REST, SS4-FUX-FIG78. No new option and no existing expectation changed."
+    },
+    {
+      "version": "0.7.0",
+      "date": "2026-12-09",
+      "change": "Cherubini's model lessons (Treatise, Clarke tr. 1854, pp.11-20), subject above and below, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
     }
   ],
   "fixtures": [
@@ -1692,6 +1697,82 @@
         }
       ],
       "profile": "salzer-schachter"
+    },
+    {
+      "id": "X-CHE-EX75A",
+      "description": "Cherubini Ex.75, his model lesson in the fourth order (subject in the bass, counterpoint above), C major, judged by the salzer-schachter profile (a major-key example is never judged by the modal profiles). No error.",
+      "provenance": "source exemplar (public-domain 1835 music, Clarke's English translation 1854; read from the page images of the project's scan, Cherubini's printed interval figures checked where he gives them; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Cherubini/Clarke p.18 Ex.75"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "lower",
+      "cf": "C3 D3 E3 F3 D3 E3 C3 B2 D3 B2 C3 D3 E3 F3 D3 E3 D3 C3",
+      "cpt": "r C5 | ~ B4 | ~ C5 | ~ A4 | ~ D5 | ~ C5 | ~ A4 | ~ G4 | ~ F#4 | ~ G4 | ~ A4 | ~ B4 | ~ C5 | ~ A4 | ~ D5 | ~ C5 | ~ B4 | C5",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SYNC.CONSONANT_SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 9
+        },
+        {
+          "rule": "MEL.OUTLINE.TRITONE",
+          "severity": "warning",
+          "bar": 9
+        }
+      ]
+    },
+    {
+      "id": "X-CHE-EX75B",
+      "description": "Cherubini Ex.75, his model lesson in the fourth order (subject above, counterpoint below), C major, judged by the salzer-schachter profile (a major-key example is never judged by the modal profiles). No error.",
+      "provenance": "source exemplar (public-domain 1835 music, Clarke's English translation 1854; read from the page images of the project's scan, Cherubini's printed interval figures checked where he gives them; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Cherubini/Clarke p.19 Ex.75"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "upper",
+      "cf": "C5 D5 E5 F5 D5 E5 C5 B4 D5 B4 C5 D5 E5 F5 D5 E5 D5 C5",
+      "cpt": "r C4 | ~ B3 | G3 A3 | ~ F3 | ~ G3 | ~ C4 | ~ A3 | ~ G3 | ~ F#3 | G3 E3 | ~ F3 | ~ G3 | ~ A3 | ~ F3 | ~ G3 | ~ C4 | ~ B3 | C4",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SYNC.CONSONANT_SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 9
+        },
+        {
+          "rule": "CP4.PERFECT.WEAK_RUN",
+          "severity": "warning",
+          "bar": 10
+        }
+      ]
     }
   ]
 }

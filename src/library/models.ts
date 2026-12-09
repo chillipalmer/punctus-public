@@ -12,19 +12,22 @@ import {
   secondFixtureToScore,
   thirdFixtureToScore,
 } from "../model/fixtureLoader";
+import { PROFILES } from "../counterpoint/profiles";
 import type { Score } from "../model/types";
 import type { Position } from "./exercises";
 
 export interface HistoricalModel {
   /** The fixture id of the same music. */
   id: string;
+  /** Whose music it is; Fux unless given. */
+  author?: "Fux" | "Cherubini" | "Prout";
   /** The library cantus it is written on. */
   cantusId: string;
   species: 1 | 2 | 3 | 4 | 5;
   position: Position;
-  /** Fux's figure number, as in the 1725 edition and Mann's translation. */
+  /** Fux's figure number (1725 edition, Mann's translation), Cherubini's example, or Prout's section. */
   figure: string;
-  /** The page of Mann 1965 that prints it. */
+  /** The page of Mann 1965 that prints it (Clarke 1854 for Cherubini, the 1890 edition for Prout). */
   page: number;
   final: string;
   cf: string;
@@ -32,6 +35,8 @@ export interface HistoricalModel {
   cpt: string;
   /** What Fux says about it, or what the rules make of it, in a sentence. */
   note?: string;
+  /** Bars (from 1) where the cantus differs from the library cantus by more than its octave. */
+  cfAltered?: number[];
 }
 
 export const MODELS: readonly HistoricalModel[] = [
@@ -539,19 +544,444 @@ export const MODELS: readonly HistoricalModel[] = [
   },
 ];
 
-/** Fux's models for an exercise on this cantus, species and position (usually one, or none). */
+/**
+ * Cherubini's model lessons in C major (Treatise on Counterpoint and Fugue, 1835; Clarke's
+ * English translation, 1854, pp.11-20), read from the page images of the project's scan. They
+ * are tonal, so they sit on the tonal library cantus and are judged by salzer-schachter, never
+ * by the modal profiles. Kept apart from MODELS, which the frame and reduce exercises draw on.
+ */
+export const CHERUBINI_MODELS: readonly HistoricalModel[] = [
+  {
+    id: "X-CHE-EX29A",
+    author: "Cherubini",
+    cantusId: "cherubini-s1",
+    species: 1,
+    position: "above",
+    figure: "Ex.29",
+    page: 11,
+    final: "C",
+    cf: "C3 F3 E3 A2 D3 E3 F3 E3 C3 G3 F#3 A3 G3 G3 E3 F3 D3 C3",
+    cpt: "G4 A4 C5 C5 B4 G4 A4 C5 E5 D5 D5 C5 D5 B4 C5 A4 B4 C5",
+  },
+  {
+    id: "X-CHE-EX29B",
+    author: "Cherubini",
+    cantusId: "cherubini-s1",
+    species: 1,
+    position: "below",
+    figure: "Ex.29",
+    page: 11,
+    final: "C",
+    cf: "C4 F4 E4 A3 D4 E4 F4 E4 C4 G4 F#4 A4 G4 G4 E4 F4 D4 C4",
+    cpt: "C3 A2 C3 F3 F3 E3 D3 C3 E3 B2 D3 D3 E3 B2 C3 A2 B2 C3",
+  },
+  {
+    id: "X-CHE-EX48A",
+    author: "Cherubini",
+    cantusId: "cherubini-s2",
+    species: 2,
+    position: "above",
+    figure: "Ex.48",
+    page: 15,
+    final: "C",
+    cf: "C3 E3 D3 G3 E3 A3 G3 F3 E3 A3 F3 D3 C3",
+    cpt: "r C5 | G4 A4 | B4 C5 | B4 A4 | G4 F4 | E4 F4 | G4 E4 | A4 F4 | G4 C4 | D4 E4 | F4 G4 | A4 B4 | C5",
+    note: "Cherubini marks bar 10 with an asterisk: the dissonance falls on the accented half on purpose, to show that it may be done (p.15).",
+  },
+  {
+    id: "X-CHE-EX48B",
+    author: "Cherubini",
+    cantusId: "cherubini-s2",
+    species: 2,
+    position: "below",
+    figure: "Ex.48",
+    page: 15,
+    final: "C",
+    cf: "C4 E4 D4 G4 E4 A4 G4 F4 E4 A4 F4 D4 C4",
+    cpt: "r C4 | A3 G3 | F3 G3 | E3 B2 | C3 G3 | F3 D3 | E3 G3 | A3 B3 | C4 A3 | F3 G3 | A3 F3 | G3 B3 | C4",
+  },
+  {
+    id: "X-CHE-EX61A",
+    author: "Cherubini",
+    cantusId: "cherubini-s2",
+    species: 3,
+    position: "above",
+    figure: "Ex.61",
+    page: 17,
+    final: "C",
+    cf: "C3 E3 D3 G3 E3 A3 G3 F3 E3 A3 F3 D3 C3",
+    cpt: "r C5 B4 A4 | G4 C4 D4 E4 | F4 G4 F4 E4 | D4 G4 A4 B4 | C5 D5 E5 D5 | C5 A4 E4 F#4 | G4 A4 B4 C5 | D5 C5 A4 B4 | C5 Bb4 A4 G4 | F4 E4 F4 G4 | A4 F4 D4 E4 | F4 G4 A4 B4 | C5",
+  },
+  {
+    id: "X-CHE-EX61B",
+    author: "Cherubini",
+    cantusId: "cherubini-s2",
+    species: 3,
+    position: "below",
+    figure: "Ex.61",
+    page: 17,
+    final: "C",
+    cf: "C4 E4 D4 G4 E4 A4 G4 F4 E4 A4 F4 D4 C4",
+    cpt: "r C3 C4 B3 | A3 C4 A3 G3 | F3 D3 G3 F3 | E3 D3 C3 B2 | C3 G3 A3 G3 | F#3 D3 E3 F#3 | G3 A3 B3 C4 | D4 D3 A3 B3 | C4 B3 A3 G3 | F3 E3 D3 C3 | D3 E3 D3 C3 | B2 G2 A2 B2 | C3",
+  },
+  {
+    id: "X-CHE-EX75A",
+    author: "Cherubini",
+    cantusId: "cherubini-s3",
+    species: 4,
+    position: "above",
+    figure: "Ex.75",
+    page: 18,
+    final: "C",
+    cf: "C3 D3 E3 F3 D3 E3 C3 B2 D3 B2 C3 D3 E3 F3 D3 E3 D3 C3",
+    cpt: "r C5 | ~ B4 | ~ C5 | ~ A4 | ~ D5 | ~ C5 | ~ A4 | ~ G4 | ~ F#4 | ~ G4 | ~ A4 | ~ B4 | ~ C5 | ~ A4 | ~ D5 | ~ C5 | ~ B4 | C5",
+  },
+  {
+    id: "X-CHE-EX75B",
+    author: "Cherubini",
+    cantusId: "cherubini-s3",
+    species: 4,
+    position: "below",
+    figure: "Ex.75",
+    page: 19,
+    final: "C",
+    cf: "C5 D5 E5 F5 D5 E5 C5 B4 D5 B4 C5 D5 E5 F5 D5 E5 D5 C5",
+    cpt: "r C4 | ~ B3 | G3 A3 | ~ F3 | ~ G3 | ~ C4 | ~ A3 | ~ G3 | ~ F#3 | G3 E3 | ~ F3 | ~ G3 | ~ A3 | ~ F3 | ~ G3 | ~ C4 | ~ B3 | C4",
+  },
+  {
+    id: "X-CHE-EX80A",
+    author: "Cherubini",
+    cantusId: "cherubini-s4",
+    species: 5,
+    position: "above",
+    figure: "Ex.80",
+    page: 19,
+    final: "C",
+    cf: "C3 F3 D3 G3 E3 A3 G3 F3 G3 E3 F3 D3 E3 F3 E3 D3 C3",
+    cpt: "r/2 C4/2 | ~/2 D4/4 E4/4 | F4/2 D4/2 | ~/2 E4/4 F4/4 | G4/2 C5/2 | C4/4 D4/4 E4/4 F#4/4 | G4/4 A4/4 B4/4 C5/4 | D5/2 C5/2 | B4/2 D5/2 | ~/4 G4/4 C5/4 Bb4/4 | A4/2 C5/2 | ~/4 B4/8 A4/8 B4/4 A4/4 | G4/4 C5/4 E5/2 | ~/2 D5/2 | ~/4 C5/8 B4/8 C5/2 | ~/2 B4/2 | C5/1",
+  },
+  {
+    id: "X-CHE-EX80B",
+    author: "Cherubini",
+    cantusId: "cherubini-s4",
+    species: 5,
+    position: "below",
+    figure: "Ex.80",
+    page: 20,
+    final: "C",
+    cf: "C4 F4 D4 G4 E4 A4 G4 F#4 G4 E4 F4 D4 E4 F4 E4 D4 C4",
+    cpt: "r/2 C4/2 | A3/2 F3/4 D3/4 | G3/2 B3/2 | ~/4 G3/4 C4/2 | ~/4 B3/4 A3/4 G3/4 | F#3/4 A3/4 D4/4 C4/4 | B3/2 E4/2 | ~/2 D#4/2 | E4/4 D4/4 C4/4 B3/4 | C4/4 D4/4 C4/4 B3/4 | A3/2 D4/4 C4/4 | B3/4 C4/4 B3/4 A3/4 | G3/2 C4/4 B3/4 | A3/4 B3/8 C4/8 D4/2 | ~/4 G3/4 C4/2 | ~/2 B3/2 | C4/1",
+    note: "In this setting Cherubini sharpens the subject's F in bar 8 and answers with D♯ below, a passing turn towards E minor.",
+    cfAltered: [8],
+  },
+];
+
+/**
+ * Prout's worked examples (Counterpoint: Strict and Free, 1890), read from the page images of the
+ * Cornell copy on archive.org and checked against his chord figures. He writes his subjects in
+ * several keys for the voices' ranges; here each is transposed to C major or A minor to sit on the
+ * tonal library cantus. Judged by salzer-schachter, never by the modal profiles. The settings of
+ * his first minor subject are fixtures only (its cantus is not in the library).
+ */
+export const PROUT_MODELS: readonly HistoricalModel[] = [
+  {
+    id: "X-PROUT-134",
+    author: "Prout",
+    cantusId: "prout-major-1",
+    species: 1,
+    position: "below",
+    figure: "§134",
+    page: 65,
+    final: "C",
+    cf: "C5 E5 A5 G5 F5 E5 D5 C5",
+    cpt: "C5 A4 F4 E4 F4 C5 B4 C5",
+  },
+  {
+    id: "X-PROUT-135",
+    author: "Prout",
+    cantusId: "prout-major-1",
+    species: 1,
+    position: "below",
+    figure: "§135",
+    page: 65,
+    final: "C",
+    cf: "C5 E5 A5 G5 F5 E5 D5 C5",
+    cpt: "C4 G4 F4 E4 D4 G4 B3 C4",
+  },
+  {
+    id: "X-PROUT-136",
+    author: "Prout",
+    cantusId: "prout-major-1",
+    species: 1,
+    position: "below",
+    figure: "§136",
+    page: 65,
+    final: "C",
+    cf: "C5 E5 A5 G5 F5 E5 D5 C5",
+    cpt: "C3 C4 A3 B3 D4 E4 B3 C4",
+  },
+  {
+    id: "X-PROUT-137",
+    author: "Prout",
+    cantusId: "prout-major-1",
+    species: 1,
+    position: "above",
+    figure: "§137",
+    page: 66,
+    final: "C",
+    cf: "C4 E4 A4 G4 F4 E4 D4 C4",
+    cpt: "C5 B4 C5 E5 A4 C5 B4 C5",
+  },
+  {
+    id: "X-PROUT-138",
+    author: "Prout",
+    cantusId: "prout-major-1",
+    species: 1,
+    position: "below",
+    figure: "§138",
+    page: 66,
+    final: "C",
+    cf: "C4 E4 A4 G4 F4 E4 D4 C4",
+    cpt: "C4 G3 F3 E3 A3 G3 B3 C4",
+  },
+  {
+    id: "X-PROUT-139",
+    author: "Prout",
+    cantusId: "prout-major-1",
+    species: 1,
+    position: "below",
+    figure: "§139",
+    page: 66,
+    final: "C",
+    cf: "C4 E4 A4 G4 F4 E4 D4 C4",
+    cpt: "C3 A2 F2 G2 A2 C3 B2 C3",
+  },
+  {
+    id: "X-PROUT-140",
+    author: "Prout",
+    cantusId: "prout-major-1",
+    species: 1,
+    position: "above",
+    figure: "§140",
+    page: 66,
+    final: "C",
+    cf: "C4 E4 A4 G4 F4 E4 D4 C4",
+    cpt: "E5 G5 C5 B4 D5 G4 B4 C5",
+  },
+  {
+    id: "X-PROUT-141",
+    author: "Prout",
+    cantusId: "prout-major-1",
+    species: 1,
+    position: "above",
+    figure: "§141",
+    page: 67,
+    final: "C",
+    cf: "C4 E4 A4 G4 F4 E4 D4 C4",
+    cpt: "E5 C5 F5 E5 A4 C5 B4 C5",
+  },
+  {
+    id: "X-PROUT-142",
+    author: "Prout",
+    cantusId: "prout-major-1",
+    species: 1,
+    position: "below",
+    figure: "§142",
+    page: 67,
+    final: "C",
+    cf: "C4 E4 A4 G4 F4 E4 D4 C4",
+    cpt: "C3 C4 F3 G3 D4 C4 B3 C4",
+  },
+  {
+    id: "X-PROUT-143",
+    author: "Prout",
+    cantusId: "prout-major-1",
+    species: 1,
+    position: "above",
+    figure: "§143",
+    page: 67,
+    final: "C",
+    cf: "C3 E3 A3 G3 F3 E3 D3 C3",
+    cpt: "C5 G4 C5 B4 D5 G5 B4 C5",
+  },
+  {
+    id: "X-PROUT-144",
+    author: "Prout",
+    cantusId: "prout-major-1",
+    species: 1,
+    position: "above",
+    figure: "§144",
+    page: 67,
+    final: "C",
+    cf: "C3 E3 A3 G3 F3 E3 D3 C3",
+    cpt: "G4 C4 F4 E4 A4 G4 B4 C5",
+  },
+  {
+    id: "X-PROUT-145",
+    author: "Prout",
+    cantusId: "prout-major-1",
+    species: 1,
+    position: "above",
+    figure: "§145",
+    page: 68,
+    final: "C",
+    cf: "C3 E3 A3 G3 F3 E3 D3 C3",
+    cpt: "C4 G4 F4 B3 D4 C4 B3 C4",
+    note: "Prout marks the leap of a diminished fifth in bar 4 and allows it because the line returns inside the interval (§19).",
+  },
+  {
+    id: "X-PROUT-190",
+    author: "Prout",
+    cantusId: "prout-major-2",
+    species: 2,
+    position: "above",
+    figure: "§190",
+    page: 82,
+    final: "C",
+    cf: "C4 G4 E4 A4 F4 E4 D4 C4",
+    cpt: "r C5 | B4 D5 | C5 G4 | C5 E5 | A4 B4 | C5 E5 | F5 B4 | C5",
+  },
+  {
+    id: "X-PROUT-191",
+    author: "Prout",
+    cantusId: "prout-major-2",
+    species: 2,
+    position: "below",
+    figure: "§191",
+    page: 83,
+    final: "C",
+    cf: "C4 G4 E4 A4 F4 E4 D4 C4",
+    cpt: "r C4 | E4 D4 | C4 B3 | A3 G3 | A3 B3 | C4 E3 | G3 B3 | C4",
+    note: "Octaves on the accented beats, as in bar 4, Prout allows when they let the line flow (§191).",
+  },
+  {
+    id: "X-PROUT-192",
+    author: "Prout",
+    cantusId: "prout-major-2",
+    species: 2,
+    position: "below",
+    figure: "§192",
+    page: 83,
+    final: "C",
+    cf: "C5 G5 E5 A5 F5 E5 D5 C5",
+    cpt: "r C4 | B3 G3 | A3 G3 | F3 G3 | A3 D3 | E3 F3 | G3 B3 | C4",
+  },
+  {
+    id: "X-PROUT-193",
+    author: "Prout",
+    cantusId: "prout-major-2",
+    species: 2,
+    position: "above",
+    figure: "§193",
+    page: 83,
+    final: "C",
+    cf: "C3 G3 E3 A3 F3 E3 D3 C3",
+    cpt: "r E4 | D4 B3 | E4 D4 | C4 B3 | A3 D4 | C4 G3 | A3 B3 | C4",
+  },
+  {
+    id: "X-PROUT-195",
+    author: "Prout",
+    cantusId: "prout-minor-2",
+    species: 2,
+    position: "below",
+    figure: "§195",
+    page: 84,
+    final: "A",
+    cf: "A4 E5 C5 F5 D5 C5 B4 A4",
+    cpt: "r A3 | C4 B3 | A3 C4 | D4 D3 | F3 G3 | A3 C4 | E4 G#3 | A3",
+  },
+  {
+    id: "X-PROUT-196",
+    author: "Prout",
+    cantusId: "prout-minor-2",
+    species: 2,
+    position: "below",
+    figure: "§196",
+    page: 84,
+    final: "A",
+    cf: "A3 E4 C4 F4 D4 C4 B3 A3",
+    cpt: "r A2 | G#2 E2 | A2 G2 | F2 E2 | F2 G2 | A2 C3 | E3 G#3 | A3",
+  },
+  {
+    id: "X-PROUT-197",
+    author: "Prout",
+    cantusId: "prout-minor-2",
+    species: 2,
+    position: "above",
+    figure: "§197",
+    page: 84,
+    final: "A",
+    cf: "A3 E4 C4 F4 D4 C4 B3 A3",
+    cpt: "r C5 | B4 G#4 | A4 E5 | D5 E5 | F5 B4 | E5 E4 | F#4 G#4 | A4",
+  },
+  {
+    id: "X-PROUT-198",
+    author: "Prout",
+    cantusId: "prout-minor-2",
+    species: 2,
+    position: "above",
+    figure: "§198",
+    page: 85,
+    final: "A",
+    cf: "A2 E3 C3 F3 D3 C3 B2 A2",
+    cpt: "r A3 | G#3 B3 | E4 D4 | C4 D4 | B3 C4 | A3 C4 | D4 G#3 | A3",
+    note: "Bar 5 shows a passing note left by the leap of a third, which Prout allows (§165).",
+  },
+  {
+    id: "X-PROUT-231",
+    author: "Prout",
+    cantusId: "prout-major-1",
+    species: 3,
+    position: "below",
+    figure: "§231",
+    page: 94,
+    final: "C",
+    cf: "C5 E5 A5 G5 F5 E5 D5 C5",
+    cpt: "r C4 E4 D4 | C4 E4 A4 G4 | F4 E4 D4 C4 | B3 A3 B3 C4 | D4 C4 E4 D4 | C4 E4 D4 C4 | B3 C4 A3 B3 | C4",
+  },
+  {
+    id: "X-PROUT-233",
+    author: "Prout",
+    cantusId: "prout-major-1",
+    species: 3,
+    position: "above",
+    figure: "§233",
+    page: 95,
+    final: "C",
+    cf: "C3 E3 A3 G3 F3 E3 D3 C3",
+    cpt: "r G4 A4 B4 | C5 B4 A4 G4 | F4 E4 D4 C4 | B3 C4 D4 E4 | F4 D4 A3 B3 | C4 B3 D4 C4 | B3 C4 A3 B3 | C4",
+  },
+];
+
+/** Every model solution: Fux's, then Cherubini's, then Prout's. */
+export const ALL_MODELS: readonly HistoricalModel[] = [
+  ...MODELS,
+  ...CHERUBINI_MODELS,
+  ...PROUT_MODELS,
+];
+
+/** Whose solution it is, for headings ("Fux", "Cherubini", "Prout"). */
+export function authorOf(m: HistoricalModel): string {
+  return m.author ?? "Fux";
+}
+
+/** The models for an exercise on this cantus, species and position (usually one, or none). */
 export function modelsFor(
   cantusId: string,
   species: number,
   position: Position,
 ): readonly HistoricalModel[] {
-  return MODELS.filter(
+  return ALL_MODELS.filter(
     (m) => m.cantusId === cantusId && m.species === species && m.position === position,
   );
 }
 
 /** Where the model comes from, for the caption under the score. */
 export function modelCitation(m: HistoricalModel): string {
+  if (m.author === "Cherubini")
+    return `Cherubini, A Treatise on Counterpoint and Fugue (1835), ${m.figure}; Clarke's translation (1854), p.${m.page}.`;
+  if (m.author === "Prout")
+    return `Prout, Counterpoint: Strict and Free (1890), ${m.figure}, p.${m.page}; transposed to ${m.final === "A" ? "A minor" : "C major"}.`;
   return `Fux, Gradus ad Parnassum (1725), ${m.figure}; Mann's translation (1965), p.${m.page}.`;
 }
 
@@ -559,7 +989,7 @@ export function modelCitation(m: HistoricalModel): string {
 export function modelScore(m: HistoricalModel): Score {
   const f = {
     id: m.id,
-    description: `Fux, ${m.figure}`,
+    description: `${authorOf(m)}, ${m.figure}`,
     final: m.final,
     cfPosition: m.position === "above" ? "lower" : "upper",
     cf: m.cf,
@@ -579,7 +1009,16 @@ export function modelScore(m: HistoricalModel): Score {
   return {
     ...score,
     id: `model-${m.id}`,
-    title: `Fux, ${m.figure}`,
+    title: `${authorOf(m)}, ${m.figure}`,
+    // a tonal model is judged by the major/minor profile, never by a modal one
+    ...(m.author === "Cherubini" || m.author === "Prout"
+      ? {
+          profile: {
+            id: "salzer-schachter",
+            version: PROFILES["salzer-schachter"]?.version ?? "0.1.0",
+          },
+        }
+      : {}),
     context: {
       ...(score.context as NonNullable<Score["context"]>),
       provenance: { origin: "curated", sourceCitation: modelCitation(m) },

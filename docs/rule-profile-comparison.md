@@ -212,6 +212,8 @@ In species 2–5 the settings live in `PROFILES2`–`PROFILES5` (`leading_tone`,
 
 Added 2026-12-08, version 0.1.0 (draft). Source: Felix Salzer and Carl Schachter, *Counterpoint in Composition* (1969; Morningside Edition 1989), two-part chapters only: first species pp.12–24, second pp.39–50, third pp.56–68, 3:1 pp.73–77, fourth pp.78–89, fifth pp.101–110 (read from the uploaded scans; their exercises and examples are not reproduced, and every fixture is original or one of Fux's figures). The strict profile already takes many of its species-2–5 settings from S&S (see §5–§7), so this profile is a delta on `strict-fux-2v` and changes only where S&S say something different. Anything they leave open follows strict.
 
+Since 2026-12-09 the profile's `appliesTo.frames` is `["mode", "key"]`: it offers both the modal library and the tonal one (Cherubini's major-key subjects), and it judges the tonal historical examples (historical-examples.md §2). The rules did not change, so the version stays 0.1.0.
+
 S&S teach in major and minor. They allow modal exercises (p.10): Ionian and Aeolian count as major and minor, Lydian takes B♭ and so becomes transposed Ionian, and the three modes left are Dorian, Phrygian and Mixolydian, with the seventh raised as a leading tone in Dorian and Mixolydian and the second degree acting as the leading tone in Phrygian. Punctus applies their rules to its six modes as they stand; the Lydian B♭ is not adopted.
 
 | S&S statement | Page | Strict | `salzer-schachter` |

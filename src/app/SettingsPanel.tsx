@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { profileDifferences } from "../counterpoint/profileDiff";
 import { PROFILES } from "../counterpoint/profiles";
 import { EXPLANATIONS } from "../feedback/explanations";
-import { LIBRARY } from "../library/cantus";
+import { ALL_CANTUS } from "../library/cantus";
 import { SoundPicker } from "./SoundPicker";
 import { classHash } from "../persistence/classLink";
 import type {
@@ -171,7 +171,7 @@ function ClassLinkMaker() {
       </label>
       <fieldset className="class-exercises">
         <legend>Cantus firmi for the class (none ticked: any)</legend>
-        {LIBRARY.map((e) => (
+        {ALL_CANTUS.map((e) => (
           <label key={e.id}>
             <input
               type="checkbox"
@@ -179,7 +179,7 @@ function ClassLinkMaker() {
               onChange={(ev) =>
                 set({
                   exercises: ev.target.checked
-                    ? LIBRARY.map((x) => x.id).filter(
+                    ? ALL_CANTUS.map((x) => x.id).filter(
                         (id) => id === e.id || c.exercises.includes(id),
                       )
                     : c.exercises.filter((id) => id !== e.id),
