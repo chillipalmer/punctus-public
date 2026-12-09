@@ -414,6 +414,7 @@ The answers shown use B♭ only as a correction: where B♮ would form a tritone
 | `closing_classes` | {1,8} (option) | p.28 + I |
 | `consecutive_perfect_contrary` | off (option) | Fux 1725 p.42 Rule 1 |
 | `major_sixth_up` | error (option: warning, suggestion, off) | Fux/Mann p.37; off in `salzer-schachter`, which follows the masters (rule-profile-comparison.md §10) |
+| `phrygian_fifth_close` | no (option) | Fux/Mann p.28; on in `renaissance-vocal` (Jeppesen p.112 rule 2; rule-profile-comparison.md §10) |
 | `opening_unison_leap` | no (option) | Fux/Mann p.39; on in `salzer-schachter` and `renaissance-vocal` (Jeppesen pp.112–113; rule-profile-comparison.md §10) |
 | `penultimate_above` / `penultimate_below` | M6 / m3 (+compounds) | p.28 |
 | `allow_b_flat` | true | Fig.14 |

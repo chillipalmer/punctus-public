@@ -23,6 +23,20 @@ const anchored = (
   evaluate,
 });
 
+/** The masters' Phrygian close on a fifth with the counterpoint above (phrygian_fifth_close;
+ * Jeppesen p.112 rule 2): the final interval is a fifth, reached from a major third. */
+const phrygianFifth = (ctx: AnalysisContext, params: Parameters<Rule["evaluate"]>[1]) => {
+  const iv = ctx.ivs[ctx.n - 1];
+  return (
+    params.phrygian_fifth_close &&
+    ctx.final === "E" &&
+    ctx.cfPosition === "lower" &&
+    !!iv &&
+    iv.quality === "P" &&
+    iv.simple === 5
+  );
+};
+
 const cadenceDeferred = (ctx: AnalysisContext) =>
   ctx.have[ctx.n - 2] && ctx.have[ctx.n - 1] ? null : "the last two bars";
 
@@ -44,16 +58,20 @@ export const cadenceRules: Rule[] = [
     (ctx, params) => {
       const iv = at(ctx.ivs, ctx.n - 1);
       const pc = perfectClass(iv);
-      return pc && params.closing_classes.includes(pc)
+      return (pc && params.closing_classes.includes(pc)) || phrygianFifth(ctx, params)
         ? []
         : [bars(ctx.n, ctx.n, intervalName(iv))];
     },
   ),
   {
     // 1.1.0: accepts the unraised quality where CP1.CAD.LEADING_TONE is not an error
-    ...anchored("CP1.CAD.PENULT_INTERVAL", "both", cadenceDeferred, (ctx, _params, rules) => {
+    ...anchored("CP1.CAD.PENULT_INTERVAL", "both", cadenceDeferred, (ctx, params, rules) => {
       const pen = at(ctx.ivs, ctx.n - 2);
-      const [q, s] = ctx.cfPosition === "lower" ? (["M", 6] as const) : (["m", 3] as const);
+      const [q, s] = phrygianFifth(ctx, params)
+        ? (["M", 3] as const)
+        : ctx.cfPosition === "lower"
+          ? (["M", 6] as const)
+          : (["m", 3] as const);
       // where the raised leading tone is optional (gran-lectures), CP1.CAD.LEADING_TONE speaks
       // for the unraised note, so the unraised quality (m6 above, M3 below) is accepted here
       const lt = rules?.["CP1.CAD.LEADING_TONE"];
@@ -63,7 +81,8 @@ export const cadenceRules: Rule[] = [
         ? []
         : [bars(ctx.n - 1, ctx.n - 1, `${intervalName(pen)}, expected ${q}${s} (or compound)`)];
     }),
-    version: "1.1.0",
+    // 1.2.0: the masters' Phrygian close on a fifth (phrygian_fifth_close)
+    version: "1.2.0",
   },
   anchored("CP1.CAD.APPROACH", "counterpoint", cadenceDeferred, (ctx) => {
     const m = mel(at(ctx.cpt, ctx.n - 2), at(ctx.cpt, ctx.n - 1));

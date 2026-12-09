@@ -26,7 +26,8 @@
     "simultaneous_leap_max_semis": 5,
     "flat_mixed_window": 4,
     "opening_unison_leap": false,
-    "major_sixth_up": "error"
+    "major_sixth_up": "error",
+    "phrygian_fifth_close": false
   },
   "rules": {
     "CP1.VERT.DISSONANCE": {

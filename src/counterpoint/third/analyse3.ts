@@ -692,14 +692,23 @@ export function analyse3(
       add("CP3.OPEN.INTERVAL", "error", [0], ivName(iv), [first]);
   } else deferred.add("CP3.OPEN.INTERVAL");
   const fin = down.get(n - 1);
+  // the masters' Phrygian close on a fifth (phrygian_fifth_close; Jeppesen p.112 rule 2)
+  const finIv = fin && fin.pitch ? (ivOf(fin) as Interval) : null;
+  const phr =
+    params.phrygian_fifth_close &&
+    final === "E" &&
+    cfPosition === "lower" &&
+    finIv !== null &&
+    finIv.quality === "P" &&
+    finIv.simple === 5;
   if (fin && fin.pitch) {
     const iv = ivOf(fin) as Interval;
-    if (!(params.closing_classes as readonly string[]).includes(perfectClass(iv) ?? ""))
+    if (!phr && !(params.closing_classes as readonly string[]).includes(perfectClass(iv) ?? ""))
       add("CP1.CLOSE.INTERVAL", "error", [n - 1], ivName(iv), [fin]);
   } else deferred.add("CP1.CLOSE.INTERVAL");
   if (lastPen && lastPen.pitch && fin && fin.pitch) {
     const pen = ivOf(lastPen) as Interval;
-    const [q, s] = cfPosition === "lower" ? ["M", 6] : ["m", 3];
+    const [q, s] = phr ? ["M", 3] : cfPosition === "lower" ? ["M", 6] : ["m", 3];
     // the unraised quality is accepted where the raise is optional (gran-lectures)
     const unraised = cfPosition === "lower" ? "m" : "M";
     const okQ = pen.quality === q || (params.leading_tone !== "error" && pen.quality === unraised);

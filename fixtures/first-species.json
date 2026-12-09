@@ -3,7 +3,7 @@
  "profile": "strict-fux-2v",
  "notes": "Pitch spelling in scientific notation (C4 = middle C). '_' = bar not yet entered. 'bar' is the first bar of the finding's range. Fragments skip opening, cadence and whole-line rules and treat every unison as interior.",
  "changelog": [
-  "0.17.0 (2026-12-09): the masters' own exceptions, accepted by the project owner (rule-profile-comparison.md §10): new options opening_unison_leap (on in renaissance-vocal and salzer-schachter) and major_sixth_up (off in salzer-schachter, an error elsewhere); every fixture judged by salzer-schachter gains both in its params. Expectations changed: X-PROUT-134, -138, -159, X-DUBOIS-1D, -1F and X-KITSON-1D lose CP1.UNISON.LEFT_BY_SKIP in bar 1, and X-KITSON-1E loses MEL.INTERVAL.FORBIDDEN in bar 8. New: REN1-OPENING-UNISON-LEAP, O1-OPENING-UNISON-LEAP.",
+  "0.17.0 (2026-12-09): the masters' own exceptions, accepted by the project owner (rule-profile-comparison.md §10): new options opening_unison_leap (on in renaissance-vocal and salzer-schachter) major_sixth_up (off in salzer-schachter, an error elsewhere) and phrygian_fifth_close (renaissance-vocal); every fixture judged by salzer-schachter gains both in its params. Expectations changed: X-PROUT-134, -138, -159, X-DUBOIS-1D, -1F and X-KITSON-1D lose CP1.UNISON.LEFT_BY_SKIP in bar 1, and X-KITSON-1E loses MEL.INTERVAL.FORBIDDEN in bar 8. New: REN1-OPENING-UNISON-LEAP, O1-OPENING-UNISON-LEAP, REN1-PHRYGIAN-FIFTH, O1-PHRYGIAN-FIFTH.",
   "0.16.0 (2026-12-09): Albrechtsberger's settings (1790) and Bellermann's (1862) from Schenker's reprints, judged by strict. No existing expectation changed.",
   "0.15.0 (2026-12-09): Kitson's worked examples (The Art of Counterpoint, 1907), judged by salzer-schachter. No existing expectation changed.",
   "0.14.0 (2026-12-09): Schenker's own worked settings (Kontrapunkt I, 1910), judged by salzer-schachter. No existing expectation changed.",
@@ -4295,7 +4295,8 @@
     }
    ],
    "params": {
-    "opening_unison_leap": true
+    "opening_unison_leap": true,
+    "phrygian_fifth_close": true
    }
   },
   {
@@ -4320,6 +4321,61 @@
      "rule": "CP1.UNISON.LEFT_BY_SKIP",
      "severity": "error",
      "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "REN1-PHRYGIAN-FIFTH",
+   "description": "Phrygian, counterpoint above, closing on the fifth B4 over E4 from the major third A4 over F4. Allowed with phrygian_fifth_close (renaissance-vocal), as Jeppesen states (p.112 rule 2) and writes (pp.113, 150).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen p.112 rule 2",
+    "Fux/Mann p.34 Fig.11 (Phrygian cantus)"
+   ],
+   "final": "E",
+   "cfPosition": "lower",
+   "cf": "E4 C4 D4 C4 A3 A4 G4 E4 F4 E4",
+   "cpt": "B4 A4 B4 E5 C5 C5 D5 C5 A4 B4",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 9
+    }
+   ],
+   "params": {
+    "opening_unison_leap": true,
+    "phrygian_fifth_close": true
+   }
+  },
+  {
+   "id": "O1-PHRYGIAN-FIFTH",
+   "description": "REN1-PHRYGIAN-FIFTH under strict: the close must be a unison or octave, reached from a major sixth above (Fux/Mann p.28).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann p.28"
+   ],
+   "final": "E",
+   "cfPosition": "lower",
+   "cf": "E4 C4 D4 C4 A3 A4 G4 E4 F4 E4",
+   "cpt": "B4 A4 B4 E5 C5 C5 D5 C5 A4 B4",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CAD.PENULT_INTERVAL",
+     "severity": "error",
+     "bar": 9
+    },
+    {
+     "rule": "CP1.CLOSE.INTERVAL",
+     "severity": "error",
+     "bar": 10
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 9
     }
    ]
   }

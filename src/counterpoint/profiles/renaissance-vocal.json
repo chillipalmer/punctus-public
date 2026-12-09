@@ -7,7 +7,7 @@
     "version": "1.0.0"
   },
   "label": "Renaissance vocal — draft",
-  "description": "Repertoire style (Jeppesen; Gauldin 16c). In first species it agrees with strict-fux-2v (rule-profile-comparison.md §3) except that the opening unison may be left by a skip, as in Jeppesen's own examples; in third species it accepts the leading-tone cadence that leaps up to the final, and in fifth species Zarlino's third-quarter neighbour after a half (rule-profile-comparison.md §10). It will differ in rhythm, text setting and free dissonance, which come later.",
+  "description": "Repertoire style (Jeppesen; Gauldin 16c). In first species it agrees with strict-fux-2v (rule-profile-comparison.md §3) except that the opening unison may be left by a skip and a Phrygian counterpoint above may close on the fifth, as in Jeppesen's own examples and rules; in third species it accepts the leading-tone cadence that leaps up to the final, and in fifth species Zarlino's third-quarter neighbour after a half (rule-profile-comparison.md §10). It will differ in rhythm, text setting and free dissonance, which come later.",
   "sources": ["Jeppesen", "Gauldin 16c"],
   "appliesTo": {
     "voices": [2],
@@ -15,7 +15,8 @@
     "frames": ["mode"]
   },
   "params": {
-    "opening_unison_leap": true
+    "opening_unison_leap": true,
+    "phrygian_fifth_close": true
   },
   "rules": {},
   "quality": {

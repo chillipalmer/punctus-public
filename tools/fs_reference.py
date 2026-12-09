@@ -190,6 +190,9 @@ class Params:
     # the masters write it (S&S's own settings, Mozart, Kirnberger, Prout, Kitson). Every species
     # reads it (rule-profile-comparison.md section 10).
     major_sixth_up: str = "error"             # off | suggestion | warning | error
+    # The Phrygian close on a fifth with the counterpoint above, reached from a major third
+    # (Jeppesen p.112 rule 2 and his own examples pp.113, 150). Every species reads it.
+    phrygian_fifth_close: bool = False
 
 
 def flat_mixed(line, window: int):
@@ -515,14 +518,17 @@ def analyse(final: str, cf, cpt, cf_position: str, fragment: bool = False, param
             add("CP1.OPEN.INTERVAL", "error", [1], iv.name)
     else:
         deferred.add("CP1.OPEN.INTERVAL")
+    # the masters' Phrygian close on a fifth (phrygian_fifth_close; Jeppesen p.112 rule 2)
+    phr = (params.phrygian_fifth_close and final == "E" and cf_position == "lower" and have[n - 1]
+           and ivs[n - 1].quality == "P" and ivs[n - 1].simple == 5)
     if have[n - 1]:
-        if perfect_class(ivs[n - 1]) not in params.closing_classes:
+        if perfect_class(ivs[n - 1]) not in params.closing_classes and not phr:
             add("CP1.CLOSE.INTERVAL", "error", [n], ivs[n - 1].name)
     else:
         deferred.add("CP1.CLOSE.INTERVAL")
     if have[n - 2] and have[n - 1]:
         pen = ivs[n - 2]
-        want = ("M", 6) if cf_position == "lower" else ("m", 3)
+        want = ("M", 3) if phr else ("M", 6) if cf_position == "lower" else ("m", 3)
         unraised = "m" if cf_position == "lower" else "M"  # accepted where the raise is optional (gran-lectures)
         ok_q = pen.quality == want[0] or (params.leading_tone != "error" and pen.quality == unraised)
         if not (ok_q and pen.simple == want[1]):

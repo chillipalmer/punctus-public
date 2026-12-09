@@ -32,6 +32,12 @@ export interface Params {
    * Kitson). Every species reads it (rule-profile-comparison.md §10).
    */
   major_sixth_up: "error" | "warning" | "suggestion" | "off";
+  /**
+   * CP1.CLOSE.INTERVAL and CP1.CAD.PENULT_INTERVAL: in Phrygian with the counterpoint above, the
+   * close may be a fifth reached from a major third (Jeppesen p.112 rule 2 and his own examples
+   * pp.113, 150). Every species reads it (rule-profile-comparison.md §10).
+   */
+  phrygian_fifth_close: boolean;
 }
 
 export const PARAM_NAMES: readonly (keyof Params)[] = [
@@ -51,6 +57,7 @@ export const PARAM_NAMES: readonly (keyof Params)[] = [
   "flat_mixed_window",
   "opening_unison_leap",
   "major_sixth_up",
+  "phrygian_fifth_close",
 ];
 
 /**

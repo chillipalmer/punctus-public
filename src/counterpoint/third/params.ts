@@ -94,6 +94,7 @@ export const DEFAULT_PARAMS3: Params3 = {
   lt_skip_up: "warning",
   minor_sixth_down: "warning",
   major_sixth_up: "error",
+  phrygian_fifth_close: false,
   leading_tone: "error",
 };
 
@@ -142,6 +143,7 @@ export const PROFILES3: Readonly<Record<string, Partial<Params3>>> = {
   },
   "renaissance-vocal": {
     // The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md §10)
+    phrygian_fifth_close: true,
     cadence_lt_leap: true,
     minor_sixth_down: "error",
     rest_quarters: 3,

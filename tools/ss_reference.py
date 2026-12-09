@@ -129,6 +129,8 @@ PROFILES2 = {
         "ternary_dissonant_beats": (2, 3),
     },
     "renaissance-vocal": {
+        # The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md section 10)
+        "phrygian_fifth_close": True,
         "minor_sixth_down": "error",
         "accented_perfects": "warning",
         "accented_save_leap": 0,
@@ -483,14 +485,17 @@ def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, par
     else:
         deferred.add("CP2.OPEN.INTERVAL")
     fin = down.get(n - 1)
+    # the masters' Phrygian close on a fifth (phrygian_fifth_close; Jeppesen p.112 rule 2)
+    phr = (params.phrygian_fifth_close and final == "E" and cf_position == "lower" and fin is not None
+           and fin.pitch is not None and iv_of(fin).quality == "P" and iv_of(fin).simple == 5)
     if fin is not None and fin.pitch is not None:
-        if perfect_class(iv_of(fin)) not in params.closing_classes:
+        if perfect_class(iv_of(fin)) not in params.closing_classes and not phr:
             add("CP1.CLOSE.INTERVAL", "error", [n - 1], iv_of(fin).name)
     else:
         deferred.add("CP1.CLOSE.INTERVAL")
     if last_pen is not None and last_pen.pitch is not None and fin is not None and fin.pitch is not None:
         pen = iv_of(last_pen)
-        want = ("M", 6) if cf_position == "lower" else ("m", 3)
+        want = ("M", 3) if phr else ("M", 6) if cf_position == "lower" else ("m", 3)
         unraised = "m" if cf_position == "lower" else "M"  # accepted where the raise is optional (gran-lectures)
         ok_q = pen.quality == want[0] or (params.leading_tone != "error" and pen.quality == unraised)
         if not (ok_q and pen.simple == want[1]):

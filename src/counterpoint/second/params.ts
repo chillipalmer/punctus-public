@@ -84,6 +84,7 @@ export const DEFAULT_PARAMS2: Params2 = {
   lt_skip_up: "warning",
   minor_sixth_down: "warning",
   major_sixth_up: "error",
+  phrygian_fifth_close: false,
   leading_tone: "error",
   ternary_dissonant_beats: [2],
 };
@@ -133,6 +134,8 @@ export const PROFILES2: Readonly<Record<string, Partial<Params2>>> = {
     ternary_dissonant_beats: [2, 3],
   },
   "renaissance-vocal": {
+    // The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md §10)
+    phrygian_fifth_close: true,
     minor_sixth_down: "error",
     accented_perfects: "warning",
     accented_save_leap: 0,

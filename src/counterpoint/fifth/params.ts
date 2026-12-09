@@ -136,6 +136,7 @@ export const DEFAULT_PARAMS5: Params5 = {
   lt_skip_up: "warning",
   minor_sixth_down: "warning",
   major_sixth_up: "error",
+  phrygian_fifth_close: false,
   leading_tone: "error",
   imperfect_run: "warning",
   suspended_fifths_4_5: "warning",
@@ -195,6 +196,7 @@ export const PROFILES5: Readonly<Record<string, Partial<Params5>>> = {
   },
   "renaissance-vocal": {
     // The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md §10)
+    phrygian_fifth_close: true,
     third_quarter_neighbour: true,
     minor_sixth_down: "error",
     suspended_fifths_4_5: "error",
