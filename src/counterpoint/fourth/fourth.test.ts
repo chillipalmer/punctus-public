@@ -68,7 +68,7 @@ const run = (fx: Fx4) =>
   );
 
 describe("fourth-species fixtures", () => {
-  it("has the 88 fixtures of the contract", () => expect(FIXTURES.length).toBe(88));
+  it("has the 93 fixtures of the contract", () => expect(FIXTURES.length).toBe(93));
 
   it.each(FIXTURES.map((f) => [f.id, f] as const))("%s", (_id, fx) => {
     const { findings, deferred } = run(fx);

@@ -1,5 +1,5 @@
 {
-  "version": "0.10.0",
+  "version": "0.11.0",
   "profile": "strict-fux-2v",
   "notes": "Fifth species (florid counterpoint), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'. Each token is 'x/d': x is a pitch, 'r' (a rest), '~' (the previous note tied over) or '_' (a note not yet entered); d is the value: 1 whole, 2 half, 2. dotted half, 4 quarter, 8 eighth. A bar holds eight eighths. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/s5_reference.py. The X-FUX fixtures are Fux's Figs.82-88 (open question Q53; Figs.84-88 each hold a counterpoint above and one below, suffixed A and B), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
@@ -52,6 +52,11 @@
       "version": "0.10.0",
       "date": "2026-12-09",
       "change": "Lehmann's worked examples (A Treatise on Simple Counterpoint in Forty Lessons), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
+    },
+    {
+      "version": "0.11.0",
+      "date": "2026-12-09",
+      "change": "Kitson's worked examples (The Art of Counterpoint, 1907), judged by salzer-schachter. No existing expectation changed."
     }
   ],
   "fixtures": [
@@ -2956,6 +2961,150 @@
           "rule": "CP5.CAD.SUSPENSION",
           "severity": "warning",
           "bar": 4
+        }
+      ]
+    },
+    {
+      "id": "X-KITSON-5A",
+      "description": "Kitson, The Art of Counterpoint (1907) pp.99-100 ex.1, his own worked example (subject below, counterpoint above), judged by the salzer-schachter profile. Written in E-flat major; transposed here to C major. Kitson's signature 2/2 florid counterpoint; the tied F over G in bar 8 is his. No error.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the page images of archive.org artofcounterpoin00kitsuoft; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Kitson, The Art of Counterpoint and its Application as a Decorative Principle (Oxford: Clarendon Press, 1907) p.99"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "lower",
+      "cf": "C3 D3 E3 F3 G3 E3 F3 E3 D3 C3",
+      "cpt": "r/2 C5/2 | ~/4 B4/8 A4/8 B4/2 | ~/4 G4/4 C5/4 B4/4 | A4/4 B4/8 C5/8 D5/2 | ~/4 C5/4 B4/4 A4/8 B4/8 | C5/4 D5/4 E5/2 | ~/2 D5/2 | ~/4 G4/4 C5/4 D5/8 C5/8 | B4/4 A4/4 B4/2 | C5/1",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP5.CAD.SUSPENSION",
+          "severity": "warning",
+          "bar": 9
+        }
+      ]
+    },
+    {
+      "id": "X-KITSON-5B",
+      "description": "Kitson, The Art of Counterpoint (1907) p.100 ex.2, his own worked example (subject below, counterpoint above), judged by the salzer-schachter profile. Written in E-flat minor; transposed here to A minor. Kitson writes E-flat minor with a five-flat signature and marks the raised sixth and seventh (C and D natural). No error.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the page images of archive.org artofcounterpoin00kitsuoft; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Kitson, The Art of Counterpoint and its Application as a Decorative Principle (Oxford: Clarendon Press, 1907) p.100"
+      ],
+      "style": "tonal",
+      "key": "A minor",
+      "final": "A",
+      "cfPosition": "lower",
+      "cf": "A3 B3 C4 D4 E4 C4 D4 C4 B3 A3",
+      "cpt": "r/2 A5/2 | ~/2 G#5/4 F#5/8 G#5/8 | A5/4 B5/4 C6/2 | ~/2 B5/4 A5/4 | G#5/4 F#5/4 G#5/4 B5/4 | E5/2 A5/4 G5/4 | F#5/4 E5/4 D5/4 F#5/4 | E5/4 F#5/8 G#5/8 A5/2 | ~/2 G#5/2 | A5/1",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 2
+        },
+        {
+          "rule": "MEL.OUTLINE.TRITONE",
+          "severity": "warning",
+          "bar": 2
+        },
+        {
+          "rule": "MEL.OUTLINE.TRITONE",
+          "severity": "warning",
+          "bar": 3
+        },
+        {
+          "rule": "CP1.LEAP.SIMULTANEOUS",
+          "severity": "warning",
+          "bar": 5
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 5
+        },
+        {
+          "rule": "CP5.MEL.LEAP_FROM_QUARTER",
+          "severity": "suggestion",
+          "bar": 5
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 5
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 7
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 8
+        }
+      ]
+    },
+    {
+      "id": "X-KITSON-5C",
+      "description": "Kitson, The Art of Counterpoint (1907) p.100 ex.3, his own worked example (subject below, counterpoint above), judged by the salzer-schachter profile. Written in E-flat minor; transposed here to A minor. The same cantus with the counterpoint in the alto clef, an octave lower than 5B. No error.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the page images of archive.org artofcounterpoin00kitsuoft; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Kitson, The Art of Counterpoint and its Application as a Decorative Principle (Oxford: Clarendon Press, 1907) p.100"
+      ],
+      "style": "tonal",
+      "key": "A minor",
+      "final": "A",
+      "cfPosition": "lower",
+      "cf": "A3 B3 C4 D4 E4 C4 D4 C4 B3 A3",
+      "cpt": "r/2 A4/2 | ~/2 G#4/4 F#4/8 G#4/8 | A4/4 E4/4 A4/4 G4/4 | F#4/2 A4/4 B4/4 | C5/4 D5/4 E5/2 | ~/2 A4/4 G#4/8 A4/8 | B4/4 D5/4 C5/4 B4/4 | A4/4 E4/4 A4/2 | ~/4 G#4/8 F#4/8 G#4/2 | A4/1",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 2
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 4
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 4
+        },
+        {
+          "rule": "CP1.CLIMAX.COINCIDENT",
+          "severity": "suggestion",
+          "bar": 5
+        },
+        {
+          "rule": "MEL.LEAP.RECOVERY",
+          "severity": "warning",
+          "bar": 5
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 6
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 7
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 9
         }
       ]
     }

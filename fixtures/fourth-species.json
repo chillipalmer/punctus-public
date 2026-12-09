@@ -1,5 +1,5 @@
 {
-  "version": "0.11.0",
+  "version": "0.12.0",
   "profile": "strict-fux-2v",
   "notes": "Fourth species (syncopation), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; a bar holds two half notes; the last bar one whole note; the penultimate bar one whole note only where the profile allows it. 'r' = a half rest (first half of the first bar only). '~' on the first half of a bar = the previous note tied over (a ligature); a pitch there is struck again. '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/s4_reference.py. The X-FUX fixtures are Fux's Figs.73-78 (open question Q44), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
@@ -57,6 +57,11 @@
       "version": "0.11.0",
       "date": "2026-12-09",
       "change": "Schenker's own worked settings (Kontrapunkt I, 1910), judged by salzer-schachter. No existing expectation changed."
+    },
+    {
+      "version": "0.12.0",
+      "date": "2026-12-09",
+      "change": "Kitson's worked examples (The Art of Counterpoint, 1907), judged by salzer-schachter. No existing expectation changed."
     }
   ],
   "fixtures": [
@@ -2285,6 +2290,191 @@
           "rule": "CP1.CLIMAX.COINCIDENT",
           "severity": "suggestion",
           "bar": 7
+        }
+      ]
+    },
+    {
+      "id": "X-KITSON-4A",
+      "description": "Kitson, The Art of Counterpoint (1907) p.84 ex.1 (Cambridge 1904 C.F.), his own worked example (subject below, counterpoint above), judged by the salzer-schachter profile. On the Cambridge Mus.B. cantus of May 1904. Kitson breaks the syncopation in bar 5 'to avoid monotony'. No error.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the page images of archive.org artofcounterpoin00kitsuoft; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Kitson, The Art of Counterpoint and its Application as a Decorative Principle (Oxford: Clarendon Press, 1907) p.84"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "lower",
+      "cf": "C4 G4 A4 G4 F4 E4 F4 D4 E4 G4 F4 E4 D4 C4",
+      "cpt": "r G5 | ~ E5 | ~ F5 | ~ E5 | A4 D5 | ~ C5 | ~ A4 | ~ F5 | ~ E5 | ~ D5 | ~ A4 | G4 C5 | ~ B4 | C5",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SYNC.CONSONANT_SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 8
+        },
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "suggestion",
+          "bar": 9
+        }
+      ]
+    },
+    {
+      "id": "X-KITSON-4B",
+      "description": "Kitson, The Art of Counterpoint (1907) p.85 ex.2, his own worked example (subject above, counterpoint below), judged by the salzer-schachter profile. No error.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the page images of archive.org artofcounterpoin00kitsuoft; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Kitson, The Art of Counterpoint and its Application as a Decorative Principle (Oxford: Clarendon Press, 1907) p.85"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "upper",
+      "cf": "C5 D5 G5 E5 F5 G5 C5 D5 C5",
+      "cpt": "r C4 | ~ B3 | ~ G3 | ~ A3 | ~ F3 | ~ E3 | ~ C4 | ~ B3 | C4",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SYNC.CONSONANT_SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "bar": 6
+        }
+      ]
+    },
+    {
+      "id": "X-KITSON-4C",
+      "description": "Kitson, The Art of Counterpoint (1907) p.85 ex.3, his own worked example (subject below, counterpoint above), judged by the salzer-schachter profile. No error.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the page images of archive.org artofcounterpoin00kitsuoft; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Kitson, The Art of Counterpoint and its Application as a Decorative Principle (Oxford: Clarendon Press, 1907) p.85"
+      ],
+      "style": "tonal",
+      "key": "A minor",
+      "final": "A",
+      "cfPosition": "lower",
+      "cf": "A3 B3 E3 C4 D4 C4 B3 A3",
+      "cpt": "r A4 | ~ G#4 | ~ B4 | ~ A4 | ~ F5 | E5 A4 | ~ G#4 | A4",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 2
+        },
+        {
+          "rule": "CP1.CLIMAX.COINCIDENT",
+          "severity": "suggestion",
+          "bar": 5
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 5
+        },
+        {
+          "rule": "MEL.LEAP.RECOVERY",
+          "severity": "warning",
+          "bar": 6
+        }
+      ]
+    },
+    {
+      "id": "X-KITSON-4D",
+      "description": "Kitson, The Art of Counterpoint (1907) p.85 ex.4, his own worked example (subject above, counterpoint below), judged by the salzer-schachter profile. No error.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the page images of archive.org artofcounterpoin00kitsuoft; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Kitson, The Art of Counterpoint and its Application as a Decorative Principle (Oxford: Clarendon Press, 1907) p.85"
+      ],
+      "style": "tonal",
+      "key": "A minor",
+      "final": "A",
+      "cfPosition": "upper",
+      "cf": "A4 E5 B4 C5 D5 G#4 A4 B4 A4",
+      "cpt": "r A3 | ~ G#3 | ~ B3 | ~ A3 | D3 F3 | ~ E3 | C4 A3 | ~ G#3 | A3",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SYNC.SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 2
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 7
+        }
+      ]
+    },
+    {
+      "id": "X-KITSON-4E",
+      "description": "Kitson, The Art of Counterpoint (1907) p.86 ex.5, his own worked example (subject above, counterpoint below), judged by the salzer-schachter profile. Written in G minor; transposed here to A minor. No error.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the page images of archive.org artofcounterpoin00kitsuoft; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Kitson, The Art of Counterpoint and its Application as a Decorative Principle (Oxford: Clarendon Press, 1907) p.86"
+      ],
+      "style": "tonal",
+      "key": "A minor",
+      "final": "A",
+      "cfPosition": "upper",
+      "cf": "A4 B4 D5 F5 E5 A4 G#4 B4 A4",
+      "cpt": "r A3 | ~ G3 | ~ F3 | ~ D3 | ~ C3 | ~ F3 | ~ E3 | ~ G#3 | A3",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SYNC.CONSONANT_SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "bar": 4
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "bar": 5
+        },
+        {
+          "rule": "MEL.LEADING_TONE.SKIP_UP",
+          "severity": "warning",
+          "bar": 7
+        },
+        {
+          "rule": "CP4.CAD.SUSPENSION",
+          "severity": "warning",
+          "bar": 8
         }
       ]
     }
