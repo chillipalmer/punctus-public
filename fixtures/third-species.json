@@ -1,5 +1,5 @@
 {
-  "version": "0.9.0",
+  "version": "0.10.0",
   "profile": "strict-fux-2v",
   "notes": "Third species (4:1), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; a bar holds four quarter notes; the last bar one whole note; the penultimate bar two half notes or one whole note only where the profile allows it. 'r' = a quarter rest (opening quarters of the first bar only). '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/ts_reference.py. The X-FUX fixtures are Fux's Figs.55-60 (open question Q29), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
@@ -47,6 +47,11 @@
       "version": "0.9.0",
       "date": "2026-12-09",
       "change": "Lehmann's worked examples (A Treatise on Simple Counterpoint in Forty Lessons), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
+    },
+    {
+      "version": "0.10.0",
+      "date": "2026-12-09",
+      "change": "Albrechtsberger's settings (1790) and Bellermann's (1862) from Schenker's reprints, judged by strict. No existing expectation changed."
     }
   ],
   "fixtures": [
@@ -2691,6 +2696,188 @@
           "rule": "CP3.VERT.THIRD_BEAT",
           "severity": "error",
           "bar": 4
+        }
+      ]
+    },
+    {
+      "id": "X-ALBRECHTSBERGER-52A",
+      "description": "Albrechtsberger, Gründliche Anweisung zur Composition (1790) p.52, as reprinted by Schenker, Kontrapunkt I p.328 (subject below, counterpoint above), judged by the strict profile. Checked against the 1790 print. Bar 8 leaps to a dissonance on the second quarter (D, F over G), and Schenker marks the fifths on the downbeats of bars 8 and 9.",
+      "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche, and checked against the 1790 edition, archive.org 10990078bsb; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Albrechtsberger, Gründliche Anweisung zur Composition (Leipzig 1790) p.52",
+        "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.328"
+      ],
+      "final": "C",
+      "cfPosition": "lower",
+      "cf": "C4 A3 D4 B3 C4 E3 F3 G3 A3 B3 C4 E4 D4 C4",
+      "cpt": "r G4 E4 G4 | A4 G4 F4 E4 | F4 D4 E4 F4 | G4 F4 E4 D4 | E4 G4 A4 B4 | C5 G4 E4 C4 | A4 G4 F4 E4 | D4 F4 G4 F4 | E4 C4 E4 F4 | G4 D4 G4 F4 | E4 C5 B4 A4 | G4 C4 D4 E4 | F4 G4 A4 B4 | C5",
+      "fragment": false,
+      "expect": [
+        {
+          "rule": "CP3.MEL.LOWER_THIRD_RECOVERY",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 3
+        },
+        {
+          "rule": "CP3.VERT.THIRD_BEAT",
+          "severity": "error",
+          "bar": 4
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 4
+        },
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 5
+        },
+        {
+          "rule": "CP3.MEL.LOWER_THIRD_RECOVERY",
+          "severity": "suggestion",
+          "bar": 6
+        },
+        {
+          "rule": "MEL.INTERVAL.FORBIDDEN",
+          "severity": "error",
+          "bar": 6
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_STRICT",
+          "severity": "warning",
+          "bar": 6
+        },
+        {
+          "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+          "severity": "warning",
+          "bar": 6
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 6
+        },
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 8
+        },
+        {
+          "rule": "CP3.VERT.WEAK_DISSONANCE",
+          "severity": "error",
+          "bar": 8
+        },
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 9
+        },
+        {
+          "rule": "CP3.MEL.LEAP_AFTER_RUN",
+          "severity": "suggestion",
+          "bar": 11
+        },
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 11
+        }
+      ]
+    },
+    {
+      "id": "X-ALBRECHTSBERGER-52B",
+      "description": "Albrechtsberger, Gründliche Anweisung zur Composition (1790) p.52, as reprinted by Schenker, Kontrapunkt I p.328 (subject above, counterpoint below), judged by the strict profile. Checked against the 1790 print, including bar 8 (E, C, D, E under G).",
+      "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche, and checked against the 1790 edition, archive.org 10990078bsb; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Albrechtsberger, Gründliche Anweisung zur Composition (Leipzig 1790) p.52",
+        "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.328"
+      ],
+      "final": "C",
+      "cfPosition": "upper",
+      "cf": "C4 A3 D4 B3 C4 E3 F3 G3 A3 B3 C4 E4 D4 C4",
+      "cpt": "C3 D3 E3 C3 | F3 C3 F3 E3 | D3 E3 F3 D3 | G3 D3 G3 F3 | E3 F3 E3 D3 | C3 D3 C3 Bb2 | A2 A3 G3 F3 | E3 C3 D3 E3 | F3 G3 F3 E3 | D3 G2 G3 F3 | E3 F3 E3 D3 | C3 E3 G3 C4 | B3 G3 A3 B3 | C4",
+      "fragment": false,
+      "expect": [
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 3
+        },
+        {
+          "rule": "CP3.VERT.WEAK_DISSONANCE",
+          "severity": "error",
+          "bar": 6
+        },
+        {
+          "rule": "CP3.MEL.LEAP_AFTER_RUN",
+          "severity": "suggestion",
+          "bar": 7
+        },
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 7
+        },
+        {
+          "rule": "CP3.MEL.LEAP_AFTER_RUN",
+          "severity": "suggestion",
+          "bar": 9
+        },
+        {
+          "rule": "CP3.VERT.WEAK_DISSONANCE",
+          "severity": "error",
+          "bar": 9
+        },
+        {
+          "rule": "CP1.CLIMAX.COINCIDENT",
+          "severity": "suggestion",
+          "bar": 12
+        },
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 12
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_STRICT",
+          "severity": "warning",
+          "bar": 12
+        },
+        {
+          "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+          "severity": "warning",
+          "bar": 12
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 12
         }
       ]
     }

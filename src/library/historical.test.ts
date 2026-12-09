@@ -16,8 +16,10 @@ import {
 } from "./cantus";
 import { counterpointExercise } from "./exercises";
 import {
+  ALBRECHTSBERGER_MODELS,
   ALL_MODELS,
   authorOf,
+  BELLERMANN_MODELS,
   CHERUBINI_MODELS,
   DUBOIS_MODELS,
   KITSON_MODELS,
@@ -111,7 +113,9 @@ describe("Cherubini's model lessons", () => {
         PROUT_MODELS.length +
         DUBOIS_MODELS.length +
         SCHENKER_MODELS.length +
-        KITSON_MODELS.length,
+        KITSON_MODELS.length +
+        ALBRECHTSBERGER_MODELS.length +
+        BELLERMANN_MODELS.length,
     );
     for (const sp of [1, 2, 3, 4, 5])
       for (const pos of ["above", "below"])
@@ -366,6 +370,54 @@ describe("Schenker's own settings", () => {
       expect(pcs(m.cf)).toEqual(pcs(findCantus(m.cantusId)?.cf ?? ""));
       const score = modelScore(m);
       expect(score.profile.id).toBe("salzer-schachter");
+      const got = [
+        ...new Set(
+          analyse(score)
+            .findings.filter((x) => x.severity === "error")
+            .map((x) => `${x.ruleId} ${x.bars[0]}`),
+        ),
+      ].sort();
+      const want = (f?.expect ?? [])
+        .filter((x) => x.severity === "error")
+        .map((x) => `${x.rule} ${x.bar}`)
+        .sort();
+      expect(got).toEqual(want);
+    },
+  );
+});
+
+describe("Albrechtsberger's and Bellermann's settings", () => {
+  it("sit on Albrechtsberger's C cantus and Fux's D cantus; the E-minor ones are fixtures only", () => {
+    expect(ALBRECHTSBERGER_MODELS.length).toBe(8);
+    expect(BELLERMANN_MODELS.length).toBe(4);
+    expect(findCantus("albrechtsberger-c")?.style).toBe("modal");
+    expect(modelsFor("albrechtsberger-c", 2, "above", true).map((m) => m.figure)).toEqual(["S.70"]);
+    expect(modelsFor("fux-d", 4, "below").map((m) => authorOf(m))).toContain("Bellermann");
+    const eMinor = [...FIXTURES.values()].filter(
+      (f) => f.id.startsWith("X-ALBRECHTSBERGER-") && !ALL_MODELS.some((m) => m.id === f.id),
+    );
+    expect(eMinor.map((f) => f.id).sort()).toEqual(
+      ["32A", "32B", "43A", "43B", "63A", "63B"].map((n) => `X-ALBRECHTSBERGER-${n}`),
+    );
+  });
+
+  it.each([...ALBRECHTSBERGER_MODELS, ...BELLERMANN_MODELS].map((m) => [m.id, m] as const))(
+    "%s matches its fixture, is judged by strict, and the app shows the fixture's errors",
+    (_id, m) => {
+      const f = FIXTURES.get(m.id);
+      expect(f, `no fixture ${m.id}`).toBeDefined();
+      expect({ final: m.final, cf: m.cf, cpt: m.cpt, species: m.species, ratio: m.ratio }).toEqual({
+        final: f?.final,
+        cf: f?.cf,
+        cpt: f?.cpt,
+        species: f?.species,
+        ratio: f?.ratio,
+      });
+      expect(f?.style).toBeUndefined();
+      expect(pcs(m.cf)).toEqual(pcs(findCantus(m.cantusId)?.cf ?? ""));
+      const score = modelScore(m);
+      expect(score.profile.id).toBe("strict-fux-2v");
+      expect(score.context?.provenance.sourceCitation).toBe(modelCitation(m));
       const got = [
         ...new Set(
           analyse(score)

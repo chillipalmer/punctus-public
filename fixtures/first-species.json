@@ -1,8 +1,9 @@
 {
- "version": "0.15.0",
+ "version": "0.16.0",
  "profile": "strict-fux-2v",
  "notes": "Pitch spelling in scientific notation (C4 = middle C). '_' = bar not yet entered. 'bar' is the first bar of the finding's range. Fragments skip opening, cadence and whole-line rules and treat every unison as interior.",
  "changelog": [
+  "0.16.0 (2026-12-09): Albrechtsberger's settings (1790) and Bellermann's (1862) from Schenker's reprints, judged by strict. No existing expectation changed.",
   "0.15.0 (2026-12-09): Kitson's worked examples (The Art of Counterpoint, 1907), judged by salzer-schachter. No existing expectation changed.",
   "0.14.0 (2026-12-09): Schenker's own worked settings (Kontrapunkt I, 1910), judged by salzer-schachter. No existing expectation changed.",
   "0.13.0 (2026-12-09): Lehmann's worked examples (A Treatise on Simple Counterpoint in Forty Lessons), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed.",
@@ -4096,6 +4097,124 @@
      "rule": "CP1.MODE.FICTA_NONCADENTIAL",
      "severity": "warning",
      "bar": 12
+    }
+   ]
+  },
+  {
+   "id": "X-ALBRECHTSBERGER-30",
+   "description": "Albrechtsberger, Gründliche Anweisung zur Composition (1790) p.30, as reprinted by Schenker, Kontrapunkt I p.235 (subject above, counterpoint below), judged by the strict profile. Albrechtsberger's C cantus in the soprano, a lower counterpoint. Bar 7 is reached by a rising major sixth (C to A).",
+   "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche, and checked against the 1790 edition, archive.org 10990078bsb; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Albrechtsberger, Gründliche Anweisung zur Composition (Leipzig 1790) p.30",
+    "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.235"
+   ],
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "C5 A4 D5 B4 C5 E4 F4 G4 A4 B4 C5 E5 D5 C5",
+   "cpt": "C4 F4 D4 G4 E4 C4 A4 E4 F4 D4 E4 C4 B3 C4",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "bar": 5
+    },
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "error",
+     "bar": 6
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 9
+    }
+   ]
+  },
+  {
+   "id": "X-ALBRECHTSBERGER-32A",
+   "description": "Albrechtsberger, Gründliche Anweisung zur Composition (1790) p.32, as reprinted by Schenker, Kontrapunkt I p.235 (subject below, counterpoint above), judged by the strict profile. Written in E minor (F-sharp in the signature); transposed here to A. Schenker notes the leap of a sixth and the diminished fourth in the last four bars.",
+   "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche, and checked against the 1790 edition, archive.org 10990078bsb; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Albrechtsberger, Gründliche Anweisung zur Composition (Leipzig 1790) p.32",
+    "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.235"
+   ],
+   "final": "A",
+   "cfPosition": "lower",
+   "cf": "A4 D5 C5 B4 E5 D5 B4 C5 A4 E5 D5 C5 A4 B4 A4",
+   "cpt": "E5 F5 A5 G5 C5 F5 G5 E5 A5 G#5 B5 E5 C6 G#5 A5",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 6
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 10
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "warning",
+     "bar": 10
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 10
+    },
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "error",
+     "bar": 13
+    }
+   ]
+  },
+  {
+   "id": "X-ALBRECHTSBERGER-32B",
+   "description": "Albrechtsberger, Gründliche Anweisung zur Composition (1790) p.32, as reprinted by Schenker, Kontrapunkt I p.235 (subject above, counterpoint below), judged by the strict profile. Written in E minor (F-sharp in the signature); transposed here to A.",
+   "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche, and checked against the 1790 edition, archive.org 10990078bsb; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Albrechtsberger, Gründliche Anweisung zur Composition (Leipzig 1790) p.32",
+    "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.235"
+   ],
+   "final": "A",
+   "cfPosition": "upper",
+   "cf": "A4 D5 C5 B4 E5 D5 B4 C5 A4 E5 D5 C5 A4 B4 A4",
+   "cpt": "A4 F4 E4 D4 C4 B3 D4 E4 C4 C4 B3 A3 A3 G#3 A3",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.UNISON.LEFT_BY_SKIP",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.OUTLINE.TRITONE",
+     "severity": "warning",
+     "bar": 2
     }
    ]
   }

@@ -1,5 +1,5 @@
 {
- "version": "0.12.0",
+ "version": "0.13.0",
  "profile": "strict-fux-2v",
  "notes": "Second species (2:1), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; each bar holds two half notes, one whole note (only where the profile allows it, and always in the last bar), or 'r' plus a half note in the first bar. A fixture with \"ratio\": [3, 1] is ternary 3:1 (rulebook §8): three half notes per bar against a dotted-whole cantus, 'r' plus two half notes in the first bar, one dotted whole note in the last. '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/ss_reference.py. Fux's figures (except Joseph's uncorrected Fig.26 and Fig.42, whose cantus is not in the library) are also shown in the app as model solutions (src/library/models.ts).",
  "changelog": [
@@ -62,6 +62,11 @@
    "version": "0.12.0",
    "date": "2026-12-09",
    "change": "Kitson's worked examples (The Art of Counterpoint, 1907), judged by salzer-schachter. No existing expectation changed."
+  },
+  {
+   "version": "0.13.0",
+   "date": "2026-12-09",
+   "change": "Albrechtsberger's settings (1790) and Bellermann's (1862) from Schenker's reprints, judged by strict. No existing expectation changed."
   }
  ],
  "fixtures": [
@@ -4135,6 +4140,427 @@
      "rule": "CP1.CLOSE.INTERVAL",
      "severity": "error",
      "bar": 17
+    }
+   ]
+  },
+  {
+   "id": "X-ALBRECHTSBERGER-42A",
+   "description": "Albrechtsberger, Gründliche Anweisung zur Composition (1790) p.42, as reprinted by Schenker, Kontrapunkt I p.293 (subject below, counterpoint above), judged by the strict profile. Albrechtsberger's figures (5 | 8 6 | 3 2 ...) were checked against every bar. Bars 2-3 repeat F across the bar line, and bar 13 is reached by a rising major sixth.",
+   "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche, and checked against the 1790 edition, archive.org 10990078bsb; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Albrechtsberger, Gründliche Anweisung zur Composition (Leipzig 1790) p.42",
+    "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.293"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C5 A4 D5 B4 C5 E4 F4 G4 A4 B4 C5 E5 D5 C5",
+   "cpt": "r G5 | A5 F5 | F5 E5 | D5 G5 | E5 D5 | C5 E5 | D5 C5 | B4 D5 | C5 F5 | D5 G5 | E5 F5 | G5 C5 | A5 B5 | C6",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP2.MEL.REPEAT",
+     "severity": "error",
+     "bar": 2
+    },
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 4
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 7
+    },
+    {
+     "rule": "CP2.DOWNBEAT.SAME_RUN",
+     "severity": "suggestion",
+     "bar": 8
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 9
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 9
+    },
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 12
+    },
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "error",
+     "bar": 12
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "bar": 12
+    }
+   ]
+  },
+  {
+   "id": "X-ALBRECHTSBERGER-42B",
+   "description": "Albrechtsberger, Gründliche Anweisung zur Composition (1790) p.42, as reprinted by Schenker, Kontrapunkt I p.293 (subject above, counterpoint below), judged by the strict profile. Albrechtsberger's figures were checked against every bar. In bars 6-7 the alto crosses above the cantus (C, B-flat, A, F over E and F). No error.",
+   "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche, and checked against the 1790 edition, archive.org 10990078bsb; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Albrechtsberger, Gründliche Anweisung zur Composition (Leipzig 1790) p.42",
+    "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.293"
+   ],
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "C5 A4 D5 B4 C5 E4 F4 G4 A4 B4 C5 E5 D5 C5",
+   "cpt": "r C4 | F4 E4 | D4 F4 | G4 F4 | E4 C4 | C5 Bb4 | A4 F4 | E4 C4 | F4 E4 | D4 G4 | E4 D4 | C4 E4 | G4 B4 | C5",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 3
+    },
+    {
+     "rule": "CP2.UNISON.WEAK_EXIT",
+     "severity": "suggestion",
+     "bar": 7
+    },
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 10
+    },
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 12
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "bar": 12
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 12
+    }
+   ]
+  },
+  {
+   "id": "X-ALBRECHTSBERGER-43A",
+   "description": "Albrechtsberger, Gründliche Anweisung zur Composition (1790) p.43, as reprinted by Schenker, Kontrapunkt I p.293 (subject below, counterpoint above), judged by the strict profile. Written in E minor (F-sharp in the signature); transposed here to A. Albrechtsberger's figures were checked against every bar. Bar 9 rises a major sixth (G to E, here C to A).",
+   "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche, and checked against the 1790 edition, archive.org 10990078bsb; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Albrechtsberger, Gründliche Anweisung zur Composition (Leipzig 1790) p.43",
+    "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.293"
+   ],
+   "final": "A",
+   "cfPosition": "lower",
+   "cf": "A4 D5 C5 B4 E5 D5 B4 C5 A4 E5 D5 C5 A4 B4 A4",
+   "cpt": "r E5 | F5 G5 | A5 E5 | G5 D5 | C5 C6 | B5 A5 | G5 F5 | E5 D5 | C5 A5 | G5 C5 | F5 G5 | A5 B5 | C6 A5 | F#5 G#5 | A5",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 3
+    },
+    {
+     "rule": "CP1.CLIMAX.COINCIDENT",
+     "severity": "suggestion",
+     "bar": 5
+    },
+    {
+     "rule": "CP2.DOWNBEAT.SAME_RUN",
+     "severity": "suggestion",
+     "bar": 8
+    },
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "error",
+     "bar": 9
+    },
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 10
+    },
+    {
+     "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+     "severity": "warning",
+     "bar": 13
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "warning",
+     "bar": 14
+    }
+   ]
+  },
+  {
+   "id": "X-ALBRECHTSBERGER-43B",
+   "description": "Albrechtsberger, Gründliche Anweisung zur Composition (1790) p.43, as reprinted by Schenker, Kontrapunkt I p.293 (subject above, counterpoint below), judged by the strict profile. Written in E minor (F-sharp in the signature); transposed here to A. Albrechtsberger's figures were checked against every bar (bar 7 is printed 8 3; its notes, A and D in E minor, give 6 3). No error.",
+   "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche, and checked against the 1790 edition, archive.org 10990078bsb; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Albrechtsberger, Gründliche Anweisung zur Composition (Leipzig 1790) p.43",
+    "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.293"
+   ],
+   "final": "A",
+   "cfPosition": "upper",
+   "cf": "A4 D5 C5 B4 E5 D5 B4 C5 A4 E5 D5 C5 A4 B4 A4",
+   "cpt": "r A3 | F3 D3 | E3 F3 | G3 D3 | C3 E3 | F3 E3 | D3 G3 | E3 E4 | C4 B3 | A3 G3 | F#3 G#3 | A3 B3 | C4 A3 | E3 G#3 | A3",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 3
+    },
+    {
+     "rule": "CP1.SPACING.WIDE",
+     "severity": "warning",
+     "bar": 5
+    },
+    {
+     "rule": "CP2.DOWNBEAT.SAME_RUN",
+     "severity": "suggestion",
+     "bar": 6
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 7
+    },
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 8
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 8
+    },
+    {
+     "rule": "MEL.OUTLINE.TRITONE",
+     "severity": "warning",
+     "bar": 9
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 11
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "warning",
+     "bar": 11
+    },
+    {
+     "rule": "MEL.OUTLINE.TRITONE",
+     "severity": "warning",
+     "bar": 11
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 13
+    }
+   ]
+  },
+  {
+   "id": "X-ALBRECHTSBERGER-70",
+   "description": "Albrechtsberger, Gründliche Anweisung zur Composition (1790) p.70, as reprinted by Schenker, Kontrapunkt I p.294 (subject below, counterpoint above, ternary 3:1), judged by the strict profile. Three against one in 3/4 over the C cantus in the tenor, an octave lower.",
+   "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche, and checked against the 1790 edition, archive.org 10990078bsb; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Albrechtsberger, Gründliche Anweisung zur Composition (Leipzig 1790) p.70",
+    "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.294"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4 A3 D4 B3 C4 E3 F3 G3 A3 B3 C4 E4 D4 C4",
+   "cpt": "C4 D4 E4 | F4 G4 A4 | F4 E4 D4 | G4 D4 G4 | E4 F4 G4 | C4 D4 E4 | A3 D4 C4 | B3 G4 E4 | C4 A4 F4 | D4 G4 F4 | E4 C5 A4 | G4 E4 C4 | F4 A4 B4 | C5",
+   "fragment": false,
+   "ratio": [
+    3,
+    1
+   ],
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 2
+    },
+    {
+     "rule": "CP2.UNISON.WEAK_EXIT",
+     "severity": "warning",
+     "bar": 3
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 3
+    },
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "bar": 5
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 7
+    },
+    {
+     "rule": "CP2.DOWNBEAT.SAME_RUN",
+     "severity": "suggestion",
+     "bar": 7
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 8
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 9
+    },
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "error",
+     "bar": 9
+    },
+    {
+     "rule": "CP2.TERNARY.DISSONANT_BEAT",
+     "severity": "error",
+     "bar": 10
+    },
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 12
+    },
+    {
+     "rule": "CP2.UNISON.WEAK_EXIT",
+     "severity": "warning",
+     "bar": 12
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "bar": 12
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 12
+    }
+   ]
+  },
+  {
+   "id": "X-BELLERMANN-154A",
+   "description": "Bellermann, Der Contrapunct, p.154 as cited and reprinted by Schenker, Kontrapunkt I p.295 (subject below, counterpoint above), judged by the strict profile. On Fux's D cantus; the soprano starts on the unison without a rest. No error.",
+   "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Bellermann, Der Contrapunct, p.154 (as cited by Schenker)",
+    "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.295"
+   ],
+   "final": "D",
+   "cfPosition": "lower",
+   "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D4 F4 | A4 F4 | G4 A4 | Bb4 A4 | Bb4 C5 | D5 E5 | F5 C5 | D5 E5 | D5 A4 | B4 C#5 | D5",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 3
+    },
+    {
+     "rule": "CP1.CLIMAX.COINCIDENT",
+     "severity": "suggestion",
+     "bar": 7
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 9
+    }
+   ]
+  },
+  {
+   "id": "X-BELLERMANN-154B",
+   "description": "Bellermann, Der Contrapunct, p.154 as cited and reprinted by Schenker, Kontrapunkt I p.295 (subject above, counterpoint below), judged by the strict profile. On Fux's D cantus. The final D is printed low on its ledger line, as in Schenker's own task 19; it is read as D.",
+   "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Bellermann, Der Contrapunct, p.154 (as cited by Schenker)",
+    "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.295"
+   ],
+   "final": "D",
+   "cfPosition": "upper",
+   "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "r D3 | D4 A3 | G3 A3 | B3 D4 | C4 B3 | A3 G3 | F3 A3 | C4 B3 | A3 D4 | C#4 | D4",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP2.PERFECT.ACCENTED_DIRECT",
+     "severity": "error",
+     "bar": 4
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 5
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 8
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 9
     }
    ]
   }
