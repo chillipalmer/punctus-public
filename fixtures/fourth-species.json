@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0",
+  "version": "0.13.0",
   "profile": "strict-fux-2v",
   "notes": "Fourth species (syncopation), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; a bar holds two half notes; the last bar one whole note; the penultimate bar one whole note only where the profile allows it. 'r' = a half rest (first half of the first bar only). '~' on the first half of a bar = the previous note tied over (a ligature); a pitch there is struck again. '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/s4_reference.py. The X-FUX fixtures are Fux's Figs.73-78 (open question Q44), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
@@ -37,6 +37,36 @@
       "version": "0.7.0",
       "date": "2026-12-09",
       "change": "Cherubini's model lessons (Treatise, Clarke tr. 1854, pp.11-20), subject above and below, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
+    },
+    {
+      "version": "0.8.0",
+      "date": "2026-12-09",
+      "change": "Prout's worked examples (Counterpoint: Strict and Free, 1890), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
+    },
+    {
+      "version": "0.9.0",
+      "date": "2026-12-09",
+      "change": "Dubois's worked examples (Traité de contrepoint et de fugue, 1901), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
+    },
+    {
+      "version": "0.10.0",
+      "date": "2026-12-09",
+      "change": "Lehmann's worked examples (A Treatise on Simple Counterpoint in Forty Lessons), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
+    },
+    {
+      "version": "0.11.0",
+      "date": "2026-12-09",
+      "change": "Schenker's own worked settings (Kontrapunkt I, 1910), judged by salzer-schachter. No existing expectation changed."
+    },
+    {
+      "version": "0.12.0",
+      "date": "2026-12-09",
+      "change": "Kitson's worked examples (The Art of Counterpoint, 1907), judged by salzer-schachter. No existing expectation changed."
+    },
+    {
+      "version": "0.13.0",
+      "date": "2026-12-09",
+      "change": "Albrechtsberger's settings (1790) and Bellermann's (1862) from Schenker's reprints, judged by strict. No existing expectation changed."
     }
   ],
   "fixtures": [
@@ -1771,6 +1801,905 @@
           "rule": "CP4.PERFECT.WEAK_RUN",
           "severity": "warning",
           "bar": 10
+        }
+      ]
+    },
+    {
+      "id": "X-PROUT-268",
+      "description": "Prout §268, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). No error.",
+      "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Prout, Counterpoint: Strict and Free (1890) p.107 §268"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "lower",
+      "cf": "C3 G3 E3 A3 F3 E3 D3 C3",
+      "cpt": "r C5 | ~ B4 | ~ C5 | ~ A4 | ~ D5 | ~ C5 | ~ B4 | C5",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": []
+    },
+    {
+      "id": "X-PROUT-269",
+      "description": "Prout §269, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in F major; transposed here to C major. Prout begins on the third (§269), and at (a) in bar 6 breaks the syncopation to reach a good cadence.",
+      "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Prout, Counterpoint: Strict and Free (1890) p.108 §269"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "lower",
+      "cf": "C3 G3 E3 A3 F3 E3 D3 C3",
+      "cpt": "r E4 | ~ D4 | ~ C4 | ~ F4 | ~ A4 | G4 C4 | ~ B3 | C4",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.OPEN.INTERVAL",
+          "severity": "error",
+          "bar": 1
+        },
+        {
+          "rule": "CP4.SYNC.CONSONANT_SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 5
+        },
+        {
+          "rule": "MEL.LEAP.RECOVERY",
+          "severity": "warning",
+          "bar": 6
+        }
+      ]
+    },
+    {
+      "id": "X-PROUT-270",
+      "description": "Prout §270, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G major; transposed here to C major. Bar 3 is the suspension of the tonic by the leading note that Prout marks (a), resolving upward (§255).",
+      "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Prout, Counterpoint: Strict and Free (1890) p.108 §270"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "upper",
+      "cf": "C5 G5 E5 A5 F5 E5 D5 C5",
+      "cpt": "r C5 | ~ B4 | ~ C5 | ~ F4 | ~ A4 | ~ C5 | ~ B4 | C5",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SYNC.CONSONANT_SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "CP4.SUSP.RESOLUTION",
+          "severity": "error",
+          "bar": 3
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 3
+        }
+      ]
+    },
+    {
+      "id": "X-PROUT-271",
+      "description": "Prout §271, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). The same counterpoint as §268 an octave or two lower (double counterpoint, §272); bar 3 is the upward-resolving suspension Prout marks (a).",
+      "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Prout, Counterpoint: Strict and Free (1890) p.108 §271"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "upper",
+      "cf": "C4 G4 E4 A4 F4 E4 D4 C4",
+      "cpt": "r C3 | ~ B2 | ~ C3 | ~ A2 | ~ D3 | ~ C3 | ~ B2 | C3",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SYNC.CONSONANT_SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "CP4.SUSP.RESOLUTION",
+          "severity": "error",
+          "bar": 3
+        }
+      ]
+    },
+    {
+      "id": "X-PROUT-274",
+      "description": "Prout §274, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in C minor; transposed here to A minor. Bar 3 resolves the leading note upward to the tonic, as in §270.",
+      "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Prout, Counterpoint: Strict and Free (1890) p.109 §274"
+      ],
+      "style": "tonal",
+      "key": "A minor",
+      "final": "A",
+      "cfPosition": "lower",
+      "cf": "A2 B2 C3 D3 E3 C3 B2 A2",
+      "cpt": "r A4 | ~ G#4 | ~ A4 | ~ F4 | ~ E4 | ~ A4 | ~ G#4 | A4",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 2
+        },
+        {
+          "rule": "CP4.SUSP.RESOLUTION",
+          "severity": "error",
+          "bar": 3
+        },
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "suggestion",
+          "bar": 5
+        }
+      ]
+    },
+    {
+      "id": "X-PROUT-275",
+      "description": "Prout §275, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G minor; transposed here to A minor. Prout notes the weak close at (b), the repeated F♯ G, kept so as not to break the syncopation.",
+      "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Prout, Counterpoint: Strict and Free (1890) p.109 §275"
+      ],
+      "style": "tonal",
+      "key": "A minor",
+      "final": "A",
+      "cfPosition": "lower",
+      "cf": "A3 B3 C4 D4 E4 C4 B3 A3",
+      "cpt": "r E5 | ~ D5 | ~ C5 | ~ B4 | ~ G#4 | ~ A4 | ~ G#4 | A4",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "suggestion",
+          "bar": 3
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 5
+        },
+        {
+          "rule": "CP4.SUSP.RESOLUTION",
+          "severity": "error",
+          "bar": 6
+        }
+      ]
+    },
+    {
+      "id": "X-PROUT-276",
+      "description": "Prout §276, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in C minor; transposed here to A minor. Bar 2 uses the minor seventh as a harmony note (a) (§132).",
+      "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Prout, Counterpoint: Strict and Free (1890) p.110 §276"
+      ],
+      "style": "tonal",
+      "key": "A minor",
+      "final": "A",
+      "cfPosition": "upper",
+      "cf": "A3 B3 C4 D4 E4 C4 B3 A3",
+      "cpt": "r A3 | ~ G3 | ~ F3 | ~ D3 | ~ C3 | ~ A2 | ~ G#2 | A2",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 1
+        },
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "suggestion",
+          "bar": 3
+        }
+      ]
+    },
+    {
+      "id": "X-PROUT-277",
+      "description": "Prout §277, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in E minor; transposed here to A minor. At (a) in bar 4 Prout breaks the syncopation, as he says he must; bar 5 is the last inversion of the suspended ninth (b).",
+      "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Prout, Counterpoint: Strict and Free (1890) p.110 §277"
+      ],
+      "style": "tonal",
+      "key": "A minor",
+      "final": "A",
+      "cfPosition": "upper",
+      "cf": "A4 B4 C5 D5 E5 C5 B4 A4",
+      "cpt": "r A3 | ~ G#3 | ~ A3 | F3 F4 | ~ E4 | ~ A3 | ~ G#3 | A3",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 2
+        },
+        {
+          "rule": "CP4.SUSP.RESOLUTION",
+          "severity": "error",
+          "bar": 3
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 4
+        },
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "error",
+          "bar": 5
+        },
+        {
+          "rule": "MEL.LEAP.RECOVERY",
+          "severity": "warning",
+          "bar": 5
+        }
+      ]
+    },
+    {
+      "id": "X-DUBOIS-4A",
+      "description": "Dubois, Traité de contrepoint et de fugue p.18, his worked example 4A (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Page 18 gives a second counterpoint as an alternative ('ou'); the first is encoded.",
+      "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Dubois, Traité de contrepoint et de fugue (1901) p.18"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "lower",
+      "cf": "C3 D3 E3 F3 G3 A3 D3 G3 E3 A3 G3 F3 E3 D3 C3",
+      "cpt": "r G4 | ~ F4 | ~ E4 | ~ D4 | ~ G4 | ~ F#4 | ~ A4 | ~ G4 | ~ C5 | ~ C4 | D4 E4 | ~ D4 | ~ C4 | ~ B3 | C4",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "suggestion",
+          "bar": 3
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 6
+        },
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "suggestion",
+          "bar": 8
+        }
+      ]
+    },
+    {
+      "id": "X-DUBOIS-4B",
+      "description": "Dubois, Traité de contrepoint et de fugue p.18, his worked example 4B (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Page 18 gives a second counterpoint as an alternative ('ou'); the first is encoded.",
+      "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Dubois, Traité de contrepoint et de fugue (1901) p.18"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "upper",
+      "cf": "C5 D5 E5 F5 G5 A5 D5 G5 E5 A5 G5 F5 E5 D5 C5",
+      "cpt": "r C5 | ~ B4 | ~ A4 | ~ F4 | ~ E4 | ~ D4 | ~ F4 | E4 G4 | ~ A4 | ~ F4 | ~ E4 | ~ D4 | C4 C5 | ~ B4 | C5",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 1
+        },
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "suggestion",
+          "bar": 3
+        },
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "suggestion",
+          "bar": 6
+        }
+      ]
+    },
+    {
+      "id": "X-DUBOIS-4C",
+      "description": "Dubois, Traité de contrepoint et de fugue p.18, his worked example 4C (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in D minor; transposed here to A minor. No error.",
+      "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Dubois, Traité de contrepoint et de fugue (1901) p.18"
+      ],
+      "style": "tonal",
+      "key": "A minor",
+      "final": "A",
+      "cfPosition": "lower",
+      "cf": "A2 D3 B2 C3 B2 E3 D3 B2 G2 A2 B2 C3 B2 A2",
+      "cpt": "r E4 | ~ D4 | ~ G4 | ~ E4 | ~ D4 | ~ C4 | ~ B3 | ~ D4 | ~ E4 | F4 C4 | ~ B3 | ~ A3 | ~ G#3 | A3",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "suggestion",
+          "bar": 2
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 10
+        },
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "suggestion",
+          "bar": 11
+        }
+      ]
+    },
+    {
+      "id": "X-DUBOIS-4D",
+      "description": "Dubois, Traité de contrepoint et de fugue p.18, his worked example 4D (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in C minor; transposed here to A minor. No error.",
+      "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Dubois, Traité de contrepoint et de fugue (1901) p.18"
+      ],
+      "style": "tonal",
+      "key": "A minor",
+      "final": "A",
+      "cfPosition": "upper",
+      "cf": "A3 D4 B3 C4 B3 E4 D4 B3 G3 A3 B3 C4 B3 A3",
+      "cpt": "r A2 | F2 D2 | ~ E2 | ~ A2 | ~ G#2 | ~ E2 | F2 G2 | ~ B2 | ~ E3 | ~ D3 | ~ B2 | ~ A2 | ~ G#2 | A2",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SYNC.CONSONANT_SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 5
+        },
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "suggestion",
+          "bar": 10
+        }
+      ]
+    },
+    {
+      "id": "X-LEHMANN-FIG62",
+      "description": "Lehmann, Simple Counterpoint in Forty Lessons p.17, his Fig.62 (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). No error.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the figure images of Project Gutenberg ebook 16342; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Lehmann, A Treatise on Simple Counterpoint in Forty Lessons (Schirmer) p.17 Fig.62"
+      ],
+      "style": "tonal",
+      "key": "A minor",
+      "final": "A",
+      "cfPosition": "lower",
+      "cf": "A4 F4 E4 G#4 A4 D5 C5 B4 A4",
+      "cpt": "r E5 | ~ D5 | ~ C5 | ~ B4 | C5 F5 | ~ D5 | E5 A5 | ~ G#5 | A5",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SYNC.SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        }
+      ]
+    },
+    {
+      "id": "X-SCHENKER-4-12",
+      "description": "Schenker, Kontrapunkt I (1910) p.398, his own setting, task 12 of the fourth-species tasks (subject below, counterpoint above), judged by the salzer-schachter profile. Schenker's own cantus; his figures (7 4 4 2 1 3 / 5 7 8 7) were checked against every bar. In bar 6 the soprano leaves the syncopation and dips below the cantus. No error.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the page images of archive.org kontrapunkt21sche; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.398, task 12"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "lower",
+      "cf": "C4 D4 F4 E4 F4 G4 A4 G4 E4 D4 C4",
+      "cpt": "r C5 | ~ B4 | ~ A4 | ~ G4 | ~ F4 | E4 E5 | ~ F5 | ~ E5 | ~ C5 | ~ B4 | C5",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "warning",
+          "bar": 5
+        },
+        {
+          "rule": "MEL.LEAP.RECOVERY",
+          "severity": "warning",
+          "bar": 6
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 6
+        },
+        {
+          "rule": "CP1.CLIMAX.COINCIDENT",
+          "severity": "suggestion",
+          "bar": 7
+        }
+      ]
+    },
+    {
+      "id": "X-SCHENKER-4-13",
+      "description": "Schenker, Kontrapunkt I (1910) p.398, his own setting, task 13 of the fourth-species tasks (subject above, counterpoint below), judged by the salzer-schachter profile. Schenker's own cantus; his figures (2 5 5 6 4 / 6 2 1) were checked against every bar. No error.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the page images of archive.org kontrapunkt21sche; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.398, task 13"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "upper",
+      "cf": "C4 D4 F4 E4 F4 G4 A4 G4 E4 D4 C4",
+      "cpt": "r C4 | ~ B3 | ~ A3 | ~ G3 | A3 D4 | ~ C4 | ~ F4 | ~ E4 | ~ C4 | ~ B3 | C4",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "suggestion",
+          "bar": 6
+        },
+        {
+          "rule": "CP1.CLIMAX.COINCIDENT",
+          "severity": "suggestion",
+          "bar": 7
+        }
+      ]
+    },
+    {
+      "id": "X-KITSON-4A",
+      "description": "Kitson, The Art of Counterpoint (1907) p.84 ex.1 (Cambridge 1904 C.F.), his own worked example (subject below, counterpoint above), judged by the salzer-schachter profile. On the Cambridge Mus.B. cantus of May 1904. Kitson breaks the syncopation in bar 5 'to avoid monotony'. No error.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the page images of archive.org artofcounterpoin00kitsuoft; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Kitson, The Art of Counterpoint and its Application as a Decorative Principle (Oxford: Clarendon Press, 1907) p.84"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "lower",
+      "cf": "C4 G4 A4 G4 F4 E4 F4 D4 E4 G4 F4 E4 D4 C4",
+      "cpt": "r G5 | ~ E5 | ~ F5 | ~ E5 | A4 D5 | ~ C5 | ~ A4 | ~ F5 | ~ E5 | ~ D5 | ~ A4 | G4 C5 | ~ B4 | C5",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SYNC.CONSONANT_SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 8
+        },
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "suggestion",
+          "bar": 9
+        }
+      ]
+    },
+    {
+      "id": "X-KITSON-4B",
+      "description": "Kitson, The Art of Counterpoint (1907) p.85 ex.2, his own worked example (subject above, counterpoint below), judged by the salzer-schachter profile. No error.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the page images of archive.org artofcounterpoin00kitsuoft; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Kitson, The Art of Counterpoint and its Application as a Decorative Principle (Oxford: Clarendon Press, 1907) p.85"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "upper",
+      "cf": "C5 D5 G5 E5 F5 G5 C5 D5 C5",
+      "cpt": "r C4 | ~ B3 | ~ G3 | ~ A3 | ~ F3 | ~ E3 | ~ C4 | ~ B3 | C4",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SYNC.CONSONANT_SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "bar": 6
+        }
+      ]
+    },
+    {
+      "id": "X-KITSON-4C",
+      "description": "Kitson, The Art of Counterpoint (1907) p.85 ex.3, his own worked example (subject below, counterpoint above), judged by the salzer-schachter profile. No error.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the page images of archive.org artofcounterpoin00kitsuoft; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Kitson, The Art of Counterpoint and its Application as a Decorative Principle (Oxford: Clarendon Press, 1907) p.85"
+      ],
+      "style": "tonal",
+      "key": "A minor",
+      "final": "A",
+      "cfPosition": "lower",
+      "cf": "A3 B3 E3 C4 D4 C4 B3 A3",
+      "cpt": "r A4 | ~ G#4 | ~ B4 | ~ A4 | ~ F5 | E5 A4 | ~ G#4 | A4",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 2
+        },
+        {
+          "rule": "CP1.CLIMAX.COINCIDENT",
+          "severity": "suggestion",
+          "bar": 5
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 5
+        },
+        {
+          "rule": "MEL.LEAP.RECOVERY",
+          "severity": "warning",
+          "bar": 6
+        }
+      ]
+    },
+    {
+      "id": "X-KITSON-4D",
+      "description": "Kitson, The Art of Counterpoint (1907) p.85 ex.4, his own worked example (subject above, counterpoint below), judged by the salzer-schachter profile. No error.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the page images of archive.org artofcounterpoin00kitsuoft; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Kitson, The Art of Counterpoint and its Application as a Decorative Principle (Oxford: Clarendon Press, 1907) p.85"
+      ],
+      "style": "tonal",
+      "key": "A minor",
+      "final": "A",
+      "cfPosition": "upper",
+      "cf": "A4 E5 B4 C5 D5 G#4 A4 B4 A4",
+      "cpt": "r A3 | ~ G#3 | ~ B3 | ~ A3 | D3 F3 | ~ E3 | C4 A3 | ~ G#3 | A3",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SYNC.SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 2
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 7
+        }
+      ]
+    },
+    {
+      "id": "X-KITSON-4E",
+      "description": "Kitson, The Art of Counterpoint (1907) p.86 ex.5, his own worked example (subject above, counterpoint below), judged by the salzer-schachter profile. Written in G minor; transposed here to A minor. No error.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the page images of archive.org artofcounterpoin00kitsuoft; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Kitson, The Art of Counterpoint and its Application as a Decorative Principle (Oxford: Clarendon Press, 1907) p.86"
+      ],
+      "style": "tonal",
+      "key": "A minor",
+      "final": "A",
+      "cfPosition": "upper",
+      "cf": "A4 B4 D5 F5 E5 A4 G#4 B4 A4",
+      "cpt": "r A3 | ~ G3 | ~ F3 | ~ D3 | ~ C3 | ~ F3 | ~ E3 | ~ G#3 | A3",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SYNC.CONSONANT_SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "bar": 4
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "bar": 5
+        },
+        {
+          "rule": "MEL.LEADING_TONE.SKIP_UP",
+          "severity": "warning",
+          "bar": 7
+        },
+        {
+          "rule": "CP4.CAD.SUSPENSION",
+          "severity": "warning",
+          "bar": 8
+        }
+      ]
+    },
+    {
+      "id": "X-ALBRECHTSBERGER-62A",
+      "description": "Albrechtsberger, Gründliche Anweisung zur Composition (1790) p.62, as reprinted by Schenker, Kontrapunkt I p.394 (subject below, counterpoint above), judged by the strict profile. Checked against the 1790 print and its figures. In bar 10 the diminished fifth F resolves up to G (Albrechtsberger's first NB), and bar 11 strikes E freshly instead of a tie, which his text allows once or twice.",
+      "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche, and checked against the 1790 edition, archive.org 10990078bsb; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Albrechtsberger, Gründliche Anweisung zur Composition (Leipzig 1790) p.62",
+        "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.394"
+      ],
+      "final": "C",
+      "cfPosition": "lower",
+      "cf": "C5 A4 D5 B4 C5 E4 F4 G4 A4 B4 C5 E5 D5 C5",
+      "cpt": "r G5 | ~ F5 | ~ D5 | ~ G5 | ~ E5 | ~ C5 | ~ D5 | ~ E5 | ~ F5 | ~ G5 | E5 G5 | ~ C6 | ~ B5 | C6",
+      "fragment": false,
+      "expect": [
+        {
+          "rule": "CP4.SYNC.CONSONANT_SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 2
+        },
+        {
+          "rule": "CP4.SUSP.RESOLUTION",
+          "severity": "error",
+          "bar": 10
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 10
+        },
+        {
+          "rule": "CP1.CLIMAX.COINCIDENT",
+          "severity": "suggestion",
+          "bar": 12
+        }
+      ]
+    },
+    {
+      "id": "X-ALBRECHTSBERGER-62B",
+      "description": "Albrechtsberger, Gründliche Anweisung zur Composition (1790) p.62, as reprinted by Schenker, Kontrapunkt I p.394 (subject above, counterpoint below), judged by the strict profile. Checked against the 1790 print and its figures; the augmented fourth F under B in bar 10 is his second NB. No error.",
+      "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche, and checked against the 1790 edition, archive.org 10990078bsb; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Albrechtsberger, Gründliche Anweisung zur Composition (Leipzig 1790) p.62",
+        "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.394"
+      ],
+      "final": "C",
+      "cfPosition": "upper",
+      "cf": "C5 A4 D5 B4 C5 E4 F4 G4 A4 B4 C5 E5 D5 C5",
+      "cpt": "r C4 | ~ F4 | ~ D4 | ~ E4 | ~ C4 | ~ A3 | ~ D4 | ~ C4 | ~ F4 | ~ E4 | ~ A4 | ~ C5 | ~ B4 | C5",
+      "fragment": false,
+      "expect": [
+        {
+          "rule": "CP4.SYNC.CONSONANT_SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 4
+        },
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "suggestion",
+          "bar": 8
+        },
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "suggestion",
+          "bar": 10
+        },
+        {
+          "rule": "CP1.CLIMAX.COINCIDENT",
+          "severity": "suggestion",
+          "bar": 12
+        }
+      ]
+    },
+    {
+      "id": "X-ALBRECHTSBERGER-63A",
+      "description": "Albrechtsberger, Gründliche Anweisung zur Composition (1790) p.63, as reprinted by Schenker, Kontrapunkt I p.395 (subject below, counterpoint above), judged by the strict profile. Written in E minor (F-sharp in the signature); transposed here to A. Schenker cites it as S.68; it stands on p.63 of the 1790 edition, checked against its figures. In bars 5-6 the counterpoint dips below the cantus (Albrechtsberger figures 7 6, \"or 2 3\"), and bar 7 strikes D afresh. No error.",
+      "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche, and checked against the 1790 edition, archive.org 10990078bsb; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Albrechtsberger, Gründliche Anweisung zur Composition (Leipzig 1790) p.63",
+        "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.395"
+      ],
+      "final": "A",
+      "cfPosition": "lower",
+      "cf": "A4 D5 C5 B4 E5 D5 B4 C5 A4 E5 D5 C5 A4 B4 A4",
+      "cpt": "r A5 | ~ F5 | ~ E5 | ~ D5 | ~ C5 | ~ B4 | G4 G5 | ~ E5 | ~ A5 | ~ G5 | ~ F5 | ~ E5 | ~ A5 | ~ G#5 | A5",
+      "fragment": false,
+      "expect": [
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.TRITONE",
+          "severity": "warning",
+          "bar": 2
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 6
+        }
+      ]
+    },
+    {
+      "id": "X-ALBRECHTSBERGER-63B",
+      "description": "Albrechtsberger, Gründliche Anweisung zur Composition (1790) p.63, as reprinted by Schenker, Kontrapunkt I p.395 (subject above, counterpoint below), judged by the strict profile. Written in E minor (F-sharp in the signature); transposed here to A. Schenker cites it as S.68; it stands on p.63 of the 1790 edition, checked against its figures. Bars 2 and 6 strike the note afresh instead of tying it. No error.",
+      "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche, and checked against the 1790 edition, archive.org 10990078bsb; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Albrechtsberger, Gründliche Anweisung zur Composition (Leipzig 1790) p.63",
+        "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.395"
+      ],
+      "final": "A",
+      "cfPosition": "upper",
+      "cf": "A4 D5 C5 B4 E5 D5 B4 C5 A4 E5 D5 C5 A4 B4 A4",
+      "cpt": "r A3 | F#3 B3 | ~ A3 | ~ G#3 | ~ E3 | F#3 D3 | ~ E3 | ~ F3 | ~ D3 | ~ C3 | ~ B2 | ~ A2 | ~ A3 | ~ G#3 | A3",
+      "fragment": false,
+      "expect": [
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 2
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 4
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 6
+        },
+        {
+          "rule": "CP4.PERFECT.WEAK_RUN",
+          "severity": "warning",
+          "bar": 7
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "bar": 10
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "bar": 11
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "bar": 12
+        }
+      ]
+    },
+    {
+      "id": "X-BELLERMANN-176A",
+      "description": "Bellermann, Der Contrapunct, p.176 as cited and reprinted by Schenker, Kontrapunkt I p.397 (subject below, counterpoint above), judged by the strict profile. On Fux's D cantus; bar 9 strikes C afresh. No error.",
+      "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Bellermann, Der Contrapunct, p.176 (as cited by Schenker)",
+        "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.397"
+      ],
+      "final": "D",
+      "cfPosition": "lower",
+      "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+      "cpt": "r D5 | ~ C5 | ~ B4 | ~ D5 | ~ E5 | ~ D5 | ~ C5 | ~ B4 | C5 D5 | ~ C#5 | D5",
+      "fragment": false,
+      "expect": []
+    },
+    {
+      "id": "X-BELLERMANN-176B",
+      "description": "Bellermann, Der Contrapunct, p.176 as cited and reprinted by Schenker, Kontrapunkt I p.397 (subject above, counterpoint below), judged by the strict profile. On Fux's D cantus; bar 9 strikes A afresh. No error.",
+      "provenance": "source exemplar (public domain; read from Schenker's reprint, archive.org kontrapunkt21sche; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Bellermann, Der Contrapunct, p.176 (as cited by Schenker)",
+        "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.397"
+      ],
+      "final": "D",
+      "cfPosition": "upper",
+      "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+      "cpt": "r D4 | ~ A3 | ~ C4 | ~ B3 | ~ E4 | ~ D4 | ~ C4 | ~ B3 | A3 D4 | ~ C#4 | D4",
+      "fragment": false,
+      "expect": [
+        {
+          "rule": "CP4.SYNC.CONSONANT_SHARE",
+          "severity": "suggestion",
+          "bar": 1
         }
       ]
     }
