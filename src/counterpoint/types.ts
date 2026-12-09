@@ -19,6 +19,8 @@ export interface RawFinding {
   bars: readonly [number, number];
   /** Selects the severity when the profile maps cases (e.g. "cantus" → info). */
   case?: string;
+  /** Set where a profile parameter gives this finding's severity (e.g. major_sixth_up). */
+  severity?: Severity;
   detail?: string;
 }
 

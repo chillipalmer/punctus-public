@@ -17,7 +17,8 @@ function settingText(s: RuleSetting | undefined): string {
   return `${s.severity ?? "on"}${cases ? ` (${cases})` : ""}`;
 }
 
-const show = (x: unknown) => (Array.isArray(x) ? x.join(", ") : JSON.stringify(x));
+const show = (x: unknown) =>
+  Array.isArray(x) ? x.join(", ") : typeof x === "string" ? x : JSON.stringify(x);
 
 export function profileDifferences(id: string, baseId = DEFAULT_PROFILE.id): Difference[] {
   const p = PROFILES[id];

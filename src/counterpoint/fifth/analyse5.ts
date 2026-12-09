@@ -655,6 +655,20 @@ export function analyse5(
         ok = passing && consonant(prev) && consonant(nxt);
         why = "only a passing note between consonances";
       }
+      // the masters' neighbour after an accented half (third_quarter_neighbour; Zarlino)
+      if (
+        !ok &&
+        params.third_quarter_neighbour &&
+        a.size === 2 &&
+        b.size === 2 &&
+        a.direction !== b.direction &&
+        prev.pos === 0 &&
+        prev.dur === 4 &&
+        prev.bar === e.bar &&
+        consonant(prev) &&
+        consonant(nxt)
+      )
+        ok = true;
       if (!ok)
         add(
           "CP5.VERT.THIRD_QUARTER",

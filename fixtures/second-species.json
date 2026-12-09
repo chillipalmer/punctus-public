@@ -1,5 +1,5 @@
 {
- "version": "0.13.0",
+ "version": "0.14.0",
  "profile": "strict-fux-2v",
  "notes": "Second species (2:1), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; each bar holds two half notes, one whole note (only where the profile allows it, and always in the last bar), or 'r' plus a half note in the first bar. A fixture with \"ratio\": [3, 1] is ternary 3:1 (rulebook §8): three half notes per bar against a dotted-whole cantus, 'r' plus two half notes in the first bar, one dotted whole note in the last. '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/ss_reference.py. Fux's figures (except Joseph's uncorrected Fig.26 and Fig.42, whose cantus is not in the library) are also shown in the app as model solutions (src/library/models.ts).",
  "changelog": [
@@ -67,6 +67,11 @@
    "version": "0.13.0",
    "date": "2026-12-09",
    "change": "Albrechtsberger's settings (1790) and Bellermann's (1862) from Schenker's reprints, judged by strict. No existing expectation changed."
+  },
+  {
+   "version": "0.14.0",
+   "date": "2026-12-09",
+   "change": "The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md §10): new option major_sixth_up (species 2-5), off in salzer-schachter and an error in every other profile. No existing expectation changed. New: SS2-MAJOR-SIXTH-UP (and -STRICT)."
   }
  ],
  "fixtures": [
@@ -4561,6 +4566,42 @@
      "rule": "CP1.CROSS_RELATION.TRITONE",
      "severity": "info",
      "bar": 9
+    }
+   ]
+  },
+  {
+   "id": "SS2-MAJOR-SIXTH-UP",
+   "description": "A rising major sixth, G3 up to E4. Allowed by salzer-schachter (major_sixth_up), as S&S's own settings (Ex. 3-41c, 4-16d), Mozart (Ex. 5-21h) and Kirnberger (Gauldin 18c p.58) write it.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "S&S p.69 Ex. 3-41c",
+    "Gauldin 18c p.58 (Kirnberger)"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C3 B2",
+   "cpt": "G3 E4 | D4 _",
+   "fragment": true,
+   "profile": "salzer-schachter",
+   "expect": []
+  },
+  {
+   "id": "SS2-MAJOR-SIXTH-UP-STRICT",
+   "description": "SS2-MAJOR-SIXTH-UP under strict: the major sixth is a forbidden skip (Fux/Mann p.37).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann p.37"
+   ],
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C3 B2",
+   "cpt": "G3 E4 | D4 _",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "error",
+     "bar": 1
     }
    ]
   }

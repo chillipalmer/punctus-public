@@ -114,6 +114,8 @@ PROFILES4 = {
     # fifths and octaves are to be avoided (p.18), overlap is avoided (p.19), and crossings are best
     # excluded at this stage (p.19).
     "salzer-schachter": {
+        # The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md section 10)
+        "major_sixth_up": "off",
         "consecutive_perfect_contrary": "error",
         "overlap": "warning",
         "crossing_suggest_bars": 0,

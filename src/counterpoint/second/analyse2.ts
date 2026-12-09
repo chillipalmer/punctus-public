@@ -705,10 +705,14 @@ export function melodicRules<E>(
     if (iv.size === 1 && iv.quality !== "P") ok = false;
     // Q56: Fux leaps down a minor sixth in his second-, third- and fourth-species figures
     // (Figs.41, 42, 57, 75); species 2-5 set this per profile, first species keeps the error
+    // The masters (S&S's own settings, Mozart, Kirnberger) leap up a major sixth: major_sixth_up
+    // sets it per profile (rule-profile-comparison.md §10)
     const sev: Sev =
       !ok && intervalName(iv) === "m6" && d < 0
         ? ((params as { minor_sixth_down?: Sev }).minor_sixth_down ?? "error")
-        : "error";
+        : !ok && intervalName(iv) === "M6" && d > 0
+          ? ((params as { major_sixth_up?: Sev }).major_sixth_up ?? "error")
+          : "error";
     if (!ok && sev !== "off")
       add(
         "MEL.INTERVAL.FORBIDDEN",

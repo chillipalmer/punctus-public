@@ -1,13 +1,13 @@
 {
   "id": "salzer-schachter",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "draft",
   "basedOn": {
     "id": "strict-fux-2v",
     "version": "1.0.0"
   },
   "label": "Salzer and Schachter — draft",
-  "description": "Two-part species as Salzer and Schachter teach it in Counterpoint in Composition (1969; Morningside Edition 1989), pp.12-24, 39-50, 56-68, 73-77, 78-89 and 101-110. Much of strict-fux-2v already follows them. Where they differ: consecutive fifths or octaves by contrary motion are an error (p.18), overlap is a warning (p.19), any crossing is pointed out (p.19), accented perfects in second species are a warning with no saving skip (pp.41-42), the Fux penultimate fifth is not asked for (p.42), both dissonant neighbours, the upward cambiata, the double neighbour and a third-quarter neighbour are allowed in quarters (pp.58-63), the fourth-species opening rest is expected (pp.78, 87), and 3:1 allows a passing dissonance on either weak beat (pp.76-77). They teach in major and minor; the modes are allowed (p.10). See rule-profile-comparison.md §9.",
+  "description": "Two-part species as Salzer and Schachter teach it in Counterpoint in Composition (1969; Morningside Edition 1989), pp.12-24, 39-50, 56-68, 73-77, 78-89 and 101-110. Much of strict-fux-2v already follows them. Where they differ: consecutive fifths or octaves by contrary motion are an error (p.18), overlap is a warning (p.19), any crossing is pointed out (p.19), accented perfects in second species are a warning with no saving skip (pp.41-42), the Fux penultimate fifth is not asked for (p.42), both dissonant neighbours, the upward cambiata, the double neighbour and a third-quarter neighbour are allowed in quarters (pp.58-63), the fourth-species opening rest is expected (pp.78, 87), and 3:1 allows a passing dissonance on either weak beat (pp.76-77). They teach in major and minor; the modes are allowed (p.10). It also accepts what the masters write in their own settings: a rising major sixth, an opening unison left by a skip, two passing dissonances in a row and the leading-tone cadence that leaps up to the final (rule-profile-comparison.md §10). See rule-profile-comparison.md §9.",
   "sources": ["S&S"],
   "appliesTo": {
     "voices": [2],
@@ -15,6 +15,8 @@
     "frames": ["mode", "key"]
   },
   "params": {
+    "opening_unison_leap": true,
+    "major_sixth_up": "off",
     "crossing_suggest_bars": 0
   },
   "rules": {

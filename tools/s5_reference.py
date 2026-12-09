@@ -73,6 +73,10 @@ class Params5(Params):
     # CP5.VERT.THIRD_QUARTER: "passing" = Fux's licence (as in third species); "after_half_descending"
     # = Jeppesen p.143-144.
     third_quarter: str = "passing"
+    # The masters' allowance (the project owner, 2026-12-09; rule-profile-comparison.md section 10):
+    # also a dissonant neighbour on the third quarter after an accented half, between consonances
+    # (Zarlino in Gauldin 16c p.284).
+    third_quarter_neighbour: bool = False
     cambiata_up: str = "error"                 # CP3.CAMBIATA.UP
     # CP5.VERT.UNISON: a weak unison left by skip (S&S p.106).
     unison_exit: str = "warning"               # off | suggestion | warning
@@ -146,6 +150,8 @@ PROFILES5 = {
     # fifths and octaves are to be avoided (p.18), overlap is avoided (p.19), and crossings are best
     # excluded at this stage (p.19).
     "salzer-schachter": {
+        # The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md section 10)
+        "major_sixth_up": "off",
         "consecutive_perfect_contrary": "error",
         "overlap": "warning",
         "crossing_suggest_bars": 0,
@@ -156,6 +162,8 @@ PROFILES5 = {
         "cambiata_up": "off",
     },
     "renaissance-vocal": {
+        # The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md section 10)
+        "third_quarter_neighbour": True,
         "minor_sixth_down": "error",
         "suspended_fifths_4_5": "error",
         "open_rest": "off",
@@ -578,6 +586,9 @@ def analyse5(final: str, cf, bars, cf_position: str, fragment: bool = False, par
             else:
                 ok = passing and consonant(prev) and consonant(nxt)
                 why = "only a passing note between consonances"
+            if (not ok and params.third_quarter_neighbour and a_iv.size == 2 and b_iv.size == 2 and a_d != b_d
+                    and prev.pos == 0 and prev.dur == 4 and prev.bar == e.bar and consonant(prev) and consonant(nxt)):
+                ok = True                                # the masters' neighbour after an accented half
             if not ok:
                 add("CP5.VERT.THIRD_QUARTER", "error", [e.bar], f"{iv.name} on the third quarter: {why}")
             continue

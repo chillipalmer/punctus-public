@@ -11,6 +11,14 @@ printed interval figures where he gives them. Examples from books still in copyr
 Schachter, Jeppesen, Gauldin) are kept as private fixtures in the project folder and never enter
 this repository.
 
+Since 2026-12-09 the profiles accept the masters' recurring exceptions as named settings
+(`rule-profile-comparison.md` §10): under `salzer-schachter`, a rising major sixth, an opening
+unison left by a skip, two passing dissonances in a row in third species and the leading-tone
+cadence that leaps up a fourth to the final. The notes below still describe each author's practice;
+where they mention one of these, the fixture no longer reports it (see the fixture files'
+changelogs). Examples judged by strict (Albrechtsberger, Bellermann) keep their findings, since the
+Fux profiles are unchanged.
+
 ## 1. Status
 
 | Source | Examples | Style | Where | Status |
@@ -85,7 +93,7 @@ a licence Cherubini names), and every spot the rules mark was read again from th
 | X-CHE-EX29B | p.11 | subject above (soprano clef) | No error or warning |
 | X-CHE-EX48A | p.15 | subject in bass | **Errors**: bar 3 an upper neighbour (C5 over D3); bar 10 an accented fourth, the spot Cherubini marks with an asterisk and defends: "this method may be employed" against his Rule X (p.15) |
 | X-CHE-EX48B | p.15 | subject above (alto clef) | No error. A seventh outlined (warning) |
-| X-CHE-EX61A | p.17 | subject in bass | **Error**: bar 9 (C5 B♭4 A4 G4 over E3) puts a fourth on the third quarter. Warnings: F♯ outside the cadence, B and B♭ near each other, leaps in a row |
+| X-CHE-EX61A | p.17 | subject in bass | Bar 9 (C5 B♭4 A4 G4 over E3) fills a fourth with two passing dissonances, accepted since 2026-12-09 (`double_passing`). Warnings: F♯ outside the cadence, B and B♭ near each other, leaps in a row |
 | X-CHE-EX61B | p.17 | subject above (alto clef) | No error. Warnings: a range of 19 semitones, F♯ outside the cadence, leaps not recovered |
 | X-CHE-EX75A | p.18 | subject in bass | No error. F♯ outside the cadence, a tritone outline |
 | X-CHE-EX75B | p.19 | subject above (treble), counterpoint in tenor clef | No error. F♯ outside the cadence, four weak-beat fifths in a row. Cherubini breaks the syncopation twice (bars 2–3, 9–10) |
@@ -139,7 +147,8 @@ strict counterpoint, allows what the S&S profile does not:
 - In second species he uses the auxiliary (neighbour) note on the weak half (§171; X-PROUT-191
   and 196 bar 4) and a passing note left by a leap of a third (§165; X-PROUT-198 bar 5): weak-beat
   dissonance errors.
-- A unison left by a skip at the start (X-PROUT-134, 138, 159).
+- A unison left by a skip at the start (X-PROUT-134, 138, 159), accepted since 2026-12-09
+  (`opening_unison_leap`).
 
 - In three against one (§§239–242, `ratio` [3, 1], shown beside 3:1 exercises only) he uses
   changing notes (§237: a note either side of the next harmony note, the second reached by a
@@ -156,7 +165,7 @@ salzer-schachter rules accept.
   (§269 bar 6, §277 bar 4), which the profile reports as findings.
 - In fifth species (§§312–316) X-PROUT-312 is clean. In 314 the leading-note suspension again
   resolves upward (bar 3), and in 314 and 316 the bass closes by leaping from the dominant, which
-  the cadence rules report. 315 rises a major sixth in bar 1, which Prout allows (§§20–22), and
+  the cadence rules report. 315 rises a major sixth in bar 1, which Prout allows (§§20–22) and the profile now accepts, and
   316 bar 5 has the four running quavers Prout says should be "seldom employed" (§316).
 
 **Reading notes for 3:1.** Several counterpoints are in C clefs: §239 alto, §240 and §241 tenor,
@@ -205,12 +214,13 @@ settings are fixtures only.
 
 **What the salzer-schachter rules make of them.** Eleven of the eighteen are clean. The rest:
 
-- First species: 1D and 1F leave the opening unison by a skip, and 1F falls a minor sixth in
-  bar 3.
+- First species: 1D and 1F leave the opening unison by a skip (accepted since 2026-12-09), and
+  1F falls a minor sixth in bar 3.
 - Second species: 2A bar 19 has a lower neighbour on the weak half, which S&S do not allow.
-- Third species: the third quarters of 3A bars 8 and 12 and 3C bar 8 are dissonant. Each was
-  checked again on the scan (for example G over C♯ in 3A). In 3D the bass leaps up from the
-  dominant to the tonic at the close, which the cadence rules report.
+- Third species: 3A bars 8 and 12 and 3C bar 8 hold two passing dissonances in a row. Each was
+  checked again on the scan (for example G over C♯ in 3A). In 3D the bass takes the leading tone
+  on the third quarter and leaps up from the dominant to the tonic at the close. Both are accepted
+  since 2026-12-09 (`double_passing`, `cadence_lt_leap`).
 - Fourth and fifth species: all clean.
 
 **Reading notes.** In 3D the counterpoint is in the tenor clef; in 5A in the soprano clef; in
@@ -244,7 +254,7 @@ the examples are not shown as model solutions.
 |---|---|---|---|---|
 | X-LEHMANN-FIG6 | Fig.6 p.3 | First | C major | A leap of a diminished fifth (bars 2–3), which Lehmann allows ("all major, minor, perfect and diminished intervals") |
 | X-LEHMANN-FIG17 | Fig.17 p.6 | Second | C major | Opens on a tenth after a half rest, which Lehmann allows ("any consonance") |
-| X-LEHMANN-FIG41 | Fig.41 p.11 | Third (counterpoint below) | E major | A passing fourth on the third quarter of bar 4 |
+| X-LEHMANN-FIG41 | Fig.41 p.11 | Third (counterpoint below) | E major | Two passing dissonances in bar 4, accepted since 2026-12-09 |
 | X-LEHMANN-FIG62 | Fig.62 p.17 | Fourth | A minor | Clean |
 | X-LEHMANN-FIG78 | Fig.78 p.22 | Fifth | C major | Opens on a tenth after a half rest |
 

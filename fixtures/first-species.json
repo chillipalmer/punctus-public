@@ -1,8 +1,9 @@
 {
- "version": "0.16.0",
+ "version": "0.17.0",
  "profile": "strict-fux-2v",
  "notes": "Pitch spelling in scientific notation (C4 = middle C). '_' = bar not yet entered. 'bar' is the first bar of the finding's range. Fragments skip opening, cadence and whole-line rules and treat every unison as interior.",
  "changelog": [
+  "0.17.0 (2026-12-09): the masters' own exceptions, accepted by the project owner (rule-profile-comparison.md §10): new options opening_unison_leap (on in renaissance-vocal and salzer-schachter) and major_sixth_up (off in salzer-schachter, an error elsewhere); every fixture judged by salzer-schachter gains both in its params. Expectations changed: X-PROUT-134, -138, -159, X-DUBOIS-1D, -1F and X-KITSON-1D lose CP1.UNISON.LEFT_BY_SKIP in bar 1, and X-KITSON-1E loses MEL.INTERVAL.FORBIDDEN in bar 8. New: REN1-OPENING-UNISON-LEAP, O1-OPENING-UNISON-LEAP.",
   "0.16.0 (2026-12-09): Albrechtsberger's settings (1790) and Bellermann's (1862) from Schenker's reprints, judged by strict. No existing expectation changed.",
   "0.15.0 (2026-12-09): Kitson's worked examples (The Art of Counterpoint, 1907), judged by salzer-schachter. No existing expectation changed.",
   "0.14.0 (2026-12-09): Schenker's own worked settings (Kontrapunkt I, 1910), judged by salzer-schachter. No existing expectation changed.",
@@ -2110,7 +2111,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -2140,7 +2143,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -2178,7 +2183,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    }
   },
   {
@@ -2198,7 +2205,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -2250,7 +2259,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -2277,7 +2288,7 @@
   },
   {
    "id": "X-PROUT-134",
-   "description": "Prout §134, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G major; transposed here to C major.",
+   "description": "Prout §134, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G major; transposed here to C major. The opening unison is left by a skip, which the profile accepts as the masters write it (opening_unison_leap).",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.65 §134"
@@ -2292,14 +2303,11 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
-    {
-     "rule": "CP1.UNISON.LEFT_BY_SKIP",
-     "severity": "error",
-     "bar": 1
-    },
     {
      "rule": "MEL.CLIMAX.REPEATED",
      "severity": "suggestion",
@@ -2334,7 +2342,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -2376,7 +2386,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -2413,7 +2425,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -2425,7 +2439,7 @@
   },
   {
    "id": "X-PROUT-138",
-   "description": "Prout §138, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in D major; transposed here to C major.",
+   "description": "Prout §138, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in D major; transposed here to C major. The opening unison is left by a skip, which the profile accepts as the masters write it (opening_unison_leap).",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.66 §138"
@@ -2440,14 +2454,11 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
-    {
-     "rule": "CP1.UNISON.LEFT_BY_SKIP",
-     "severity": "error",
-     "bar": 1
-    },
     {
      "rule": "MEL.CLIMAX.REPEATED",
      "severity": "suggestion",
@@ -2477,7 +2488,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -2519,7 +2532,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -2571,7 +2586,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -2613,7 +2630,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -2640,7 +2659,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -2692,7 +2713,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -2724,7 +2747,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -2766,7 +2791,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -2823,7 +2850,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -2865,7 +2894,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -2922,7 +2953,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -2984,7 +3017,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -3046,7 +3081,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -3108,7 +3145,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -3145,7 +3184,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -3202,7 +3243,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -3259,7 +3302,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -3316,7 +3361,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -3343,7 +3390,7 @@
   },
   {
    "id": "X-PROUT-159",
-   "description": "Prout §159, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in C minor; transposed here to A minor.",
+   "description": "Prout §159, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in C minor; transposed here to A minor. The opening unison is left by a skip, which the profile accepts as the masters write it (opening_unison_leap).",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.72 §159"
@@ -3358,14 +3405,11 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
-    {
-     "rule": "CP1.UNISON.LEFT_BY_SKIP",
-     "severity": "error",
-     "bar": 1
-    },
     {
      "rule": "MEL.STEPWISE.SHARE",
      "severity": "suggestion",
@@ -3415,7 +3459,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -3462,7 +3508,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -3519,7 +3567,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -3536,7 +3586,7 @@
   },
   {
    "id": "X-DUBOIS-1D",
-   "description": "Dubois, Traité de contrepoint et de fugue p.10, his worked example 1D (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in B-flat major; transposed here to C major. The unison at the start is left by a skip, which Dubois allows and the profile does not.",
+   "description": "Dubois, Traité de contrepoint et de fugue p.10, his worked example 1D (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in B-flat major; transposed here to C major. The unison at the start is left by a skip, which Dubois allows and the profile accepts as the masters write it (opening_unison_leap).",
    "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Dubois, Traité de contrepoint et de fugue (1901) p.10"
@@ -3551,14 +3601,11 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
-    {
-     "rule": "CP1.UNISON.LEFT_BY_SKIP",
-     "severity": "error",
-     "bar": 1
-    },
     {
      "rule": "MEL.CLIMAX.REPEATED",
      "severity": "suggestion",
@@ -3598,7 +3645,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -3635,7 +3684,7 @@
   },
   {
    "id": "X-DUBOIS-1F",
-   "description": "Dubois, Traité de contrepoint et de fugue p.10, his worked example 1F (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in A major; transposed here to C major. The opening unison is left by a skip, and bar 3 falls a minor sixth; Dubois allows both.",
+   "description": "Dubois, Traité de contrepoint et de fugue p.10, his worked example 1F (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in A major; transposed here to C major. The opening unison is left by a skip, which the profile accepts as the masters write it (opening_unison_leap), and bar 3 falls a minor sixth; Dubois allows both.",
    "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Dubois, Traité de contrepoint et de fugue (1901) p.10"
@@ -3650,14 +3699,11 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
-    {
-     "rule": "CP1.UNISON.LEFT_BY_SKIP",
-     "severity": "error",
-     "bar": 1
-    },
     {
      "rule": "MEL.CLIMAX.REPEATED",
      "severity": "suggestion",
@@ -3707,7 +3753,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -3734,7 +3782,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -3771,7 +3821,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -3806,7 +3858,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": []
   },
@@ -3825,7 +3879,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -3862,7 +3918,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -3894,7 +3952,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -3931,7 +3991,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -3993,7 +4055,7 @@
   },
   {
    "id": "X-KITSON-1D",
-   "description": "Kitson, The Art of Counterpoint (1907) p.29 ex.4, his own worked example (subject below, counterpoint above), judged by the salzer-schachter profile. Opens on a unison E (Kitson's label: V), which the counterpoint leaves by a skip.",
+   "description": "Kitson, The Art of Counterpoint (1907) p.29 ex.4, his own worked example (subject below, counterpoint above), judged by the salzer-schachter profile. Opens on a unison E (Kitson's label: V), which the counterpoint leaves by a skip, accepted by the profile as the masters write it (opening_unison_leap).",
    "provenance": "source exemplar (public domain in the US, UK and EU; read from the page images of archive.org artofcounterpoin00kitsuoft; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Kitson, The Art of Counterpoint and its Application as a Decorative Principle (Oxford: Clarendon Press, 1907) p.29"
@@ -4008,14 +4070,11 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
-    {
-     "rule": "CP1.UNISON.LEFT_BY_SKIP",
-     "severity": "error",
-     "bar": 1
-    },
     {
      "rule": "MEL.LEAP.RUN",
      "severity": "suggestion",
@@ -4045,7 +4104,7 @@
   },
   {
    "id": "X-KITSON-1E",
-   "description": "Kitson, The Art of Counterpoint (1907) p.29 ex.5 (modulating), his own worked example (subject below, counterpoint above), judged by the salzer-schachter profile. Written in E minor; transposed here to A minor. Modulates to G major for bars 3-4 (Kitson's bracket), so it is a fixture only. Rises a major sixth in bars 8-9 (G-E).",
+   "description": "Kitson, The Art of Counterpoint (1907) p.29 ex.5 (modulating), his own worked example (subject below, counterpoint above), judged by the salzer-schachter profile. Written in E minor; transposed here to A minor. Modulates to G major for bars 3-4 (Kitson's bracket), so it is a fixture only. Rises a major sixth in bars 8-9 (G-E), which the profile accepts as the masters write it (major_sixth_up).",
    "provenance": "source exemplar (public domain in the US, UK and EU; read from the page images of archive.org artofcounterpoin00kitsuoft; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Kitson, The Art of Counterpoint and its Application as a Decorative Principle (Oxford: Clarendon Press, 1907) p.29"
@@ -4060,7 +4119,9 @@
    "params": {
     "crossing_suggest_bars": 0,
     "consecutive_perfect_contrary": "error",
-    "overlap": "warning"
+    "overlap": "warning",
+    "opening_unison_leap": true,
+    "major_sixth_up": "off"
    },
    "expect": [
     {
@@ -4077,11 +4138,6 @@
      "rule": "CP1.CROSS_RELATION.TRITONE",
      "severity": "info",
      "bar": 6
-    },
-    {
-     "rule": "MEL.INTERVAL.FORBIDDEN",
-     "severity": "error",
-     "bar": 8
     },
     {
      "rule": "CP1.MODE.FICTA_NONCADENTIAL",
@@ -4215,6 +4271,55 @@
      "rule": "MEL.OUTLINE.TRITONE",
      "severity": "warning",
      "bar": 2
+    }
+   ]
+  },
+  {
+   "id": "REN1-OPENING-UNISON-LEAP",
+   "description": "The counterpoint below leaves the opening unison by a skip of a fourth, D4 down to A3. Allowed with opening_unison_leap (renaissance-vocal and salzer-schachter), as Jeppesen's own Dorian, Phrygian and Aeolian examples (pp.112-113) and Kirnberger (Gauldin 18c p.45) write it.",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Jeppesen pp.112-113",
+    "Gauldin 18c p.45 (Kirnberger)"
+   ],
+   "final": "D",
+   "cfPosition": "upper",
+   "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D4 A3 C4 B3 G3 A3 C4 E4 D4 C#4 D4",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 9
+    }
+   ],
+   "params": {
+    "opening_unison_leap": true
+   }
+  },
+  {
+   "id": "O1-OPENING-UNISON-LEAP",
+   "description": "REN1-OPENING-UNISON-LEAP under strict: a unison is left by step (Fux/Mann p.39).",
+   "provenance": "original (Punctus)",
+   "sources": [
+    "Fux/Mann p.39"
+   ],
+   "final": "D",
+   "cfPosition": "upper",
+   "cf": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+   "cpt": "D4 A3 C4 B3 G3 A3 C4 E4 D4 C#4 D4",
+   "fragment": false,
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 9
+    },
+    {
+     "rule": "CP1.UNISON.LEFT_BY_SKIP",
+     "severity": "error",
+     "bar": 1
     }
    ]
   }

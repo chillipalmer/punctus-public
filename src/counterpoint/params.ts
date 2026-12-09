@@ -20,6 +20,18 @@ export interface Params {
   simultaneous_leap_max_semis: number;
   /** MEL.FLAT.MIXED: B-flat and B-natural at most this many notes apart (Q11) [P]. */
   flat_mixed_window: number;
+  /**
+   * CP1.UNISON.LEFT_BY_SKIP: the counterpoint may leave the opening unison by a skip. Off follows
+   * Fux p.39; on follows the masters' own first-species settings (Jeppesen pp.112-113; Kirnberger
+   * in Gauldin 18c p.45). One of the masters' allowances (rule-profile-comparison.md §10).
+   */
+  opening_unison_leap: boolean;
+  /**
+   * MEL.INTERVAL.FORBIDDEN for a rising major sixth: an error (Fux/Mann p.37), or a lower
+   * severity or "off" where the masters write it (S&S's own settings, Mozart, Kirnberger, Prout,
+   * Kitson). Every species reads it (rule-profile-comparison.md §10).
+   */
+  major_sixth_up: "error" | "warning" | "suggestion" | "off";
 }
 
 export const PARAM_NAMES: readonly (keyof Params)[] = [
@@ -37,6 +49,8 @@ export const PARAM_NAMES: readonly (keyof Params)[] = [
   "leap_share_suggest",
   "simultaneous_leap_max_semis",
   "flat_mixed_window",
+  "opening_unison_leap",
+  "major_sixth_up",
 ];
 
 /**

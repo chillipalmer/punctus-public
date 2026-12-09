@@ -60,6 +60,7 @@ export const DEFAULT_PARAMS2: Params2 = {
   leap_share_suggest: 0.5,
   simultaneous_leap_max_semis: 5,
   flat_mixed_window: 4,
+  opening_unison_leap: false,
   spacing_max_twelfth: "off",
   overlap: "suggestion",
   consecutive_perfect_contrary: "off",
@@ -82,6 +83,7 @@ export const DEFAULT_PARAMS2: Params2 = {
   mel_leap_severity: "warning",
   lt_skip_up: "warning",
   minor_sixth_down: "warning",
+  major_sixth_up: "error",
   leading_tone: "error",
   ternary_dissonant_beats: [2],
 };
@@ -114,6 +116,8 @@ export const PROFILES2: Readonly<Record<string, Partial<Params2>>> = {
   // fifths and octaves are to be avoided (p.18), overlap is avoided (p.19), and crossings are best
   // excluded at this stage (p.19).
   "salzer-schachter": {
+    // The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md §10)
+    major_sixth_up: "off",
     consecutive_perfect_contrary: "error",
     overlap: "warning",
     crossing_suggest_bars: 0,

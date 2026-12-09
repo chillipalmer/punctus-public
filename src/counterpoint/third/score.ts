@@ -125,7 +125,7 @@ export function analyseThird(
     return {
       id: "",
       ruleId: f.rule,
-      ruleVersion: "3.3.0",
+      ruleVersion: "3.4.0",
       severity: f.severity,
       origin: "style",
       status: "confirmed",

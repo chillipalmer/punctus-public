@@ -112,6 +112,8 @@ PROFILES2 = {
     # fifths and octaves are to be avoided (p.18), overlap is avoided (p.19), and crossings are best
     # excluded at this stage (p.19).
     "salzer-schachter": {
+        # The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md section 10)
+        "major_sixth_up": "off",
         "consecutive_perfect_contrary": "error",
         "overlap": "warning",
         "crossing_suggest_bars": 0,
@@ -559,6 +561,10 @@ def melodic_rules(notes, sounding, n, complete, params, add):
             # Q56: Fux leaps down a minor sixth in his second-, third- and fourth-species figures
             # (Figs.41, 42, 57, 75); species 2-5 set this per profile, first species keeps the error.
             sev = getattr(params, "minor_sixth_down", "error")
+        elif not ok and iv.name == "M6" and d > 0:
+            # The masters (S&S's own settings, Mozart, Kirnberger) leap up a major sixth; species
+            # 2-5 set it per profile (rule-profile-comparison.md section 10).
+            sev = getattr(params, "major_sixth_up", "error")
         if not ok and sev != "off":
             add("MEL.INTERVAL.FORBIDDEN", sev, [i, j], f"{iv.name} {'up' if d > 0 else 'down'}")
         if iv.semis > params.leap_recovery_min_semis and k + 2 < len(notes) and notes[k + 2][1] is not None:
