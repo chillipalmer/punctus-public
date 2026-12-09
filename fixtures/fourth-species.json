@@ -1,5 +1,5 @@
 {
-  "version": "0.10.0",
+  "version": "0.11.0",
   "profile": "strict-fux-2v",
   "notes": "Fourth species (syncopation), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; a bar holds two half notes; the last bar one whole note; the penultimate bar one whole note only where the profile allows it. 'r' = a half rest (first half of the first bar only). '~' on the first half of a bar = the previous note tied over (a ligature); a pitch there is struck again. '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/s4_reference.py. The X-FUX fixtures are Fux's Figs.73-78 (open question Q44), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
@@ -52,6 +52,11 @@
       "version": "0.10.0",
       "date": "2026-12-09",
       "change": "Lehmann's worked examples (A Treatise on Simple Counterpoint in Forty Lessons), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
+    },
+    {
+      "version": "0.11.0",
+      "date": "2026-12-09",
+      "change": "Schenker's own worked settings (Kontrapunkt I, 1910), judged by salzer-schachter. No existing expectation changed."
     }
   ],
   "fixtures": [
@@ -2214,6 +2219,72 @@
           "rule": "MEL.CLIMAX.REPEATED",
           "severity": "suggestion",
           "bar": 1
+        }
+      ]
+    },
+    {
+      "id": "X-SCHENKER-4-12",
+      "description": "Schenker, Kontrapunkt I (1910) p.398, his own setting, task 12 of the fourth-species tasks (subject below, counterpoint above), judged by the salzer-schachter profile. Schenker's own cantus; his figures (7 4 4 2 1 3 / 5 7 8 7) were checked against every bar. In bar 6 the soprano leaves the syncopation and dips below the cantus. No error.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the page images of archive.org kontrapunkt21sche; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.398, task 12"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "lower",
+      "cf": "C4 D4 F4 E4 F4 G4 A4 G4 E4 D4 C4",
+      "cpt": "r C5 | ~ B4 | ~ A4 | ~ G4 | ~ F4 | E4 E5 | ~ F5 | ~ E5 | ~ C5 | ~ B4 | C5",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "warning",
+          "bar": 5
+        },
+        {
+          "rule": "MEL.LEAP.RECOVERY",
+          "severity": "warning",
+          "bar": 6
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 6
+        },
+        {
+          "rule": "CP1.CLIMAX.COINCIDENT",
+          "severity": "suggestion",
+          "bar": 7
+        }
+      ]
+    },
+    {
+      "id": "X-SCHENKER-4-13",
+      "description": "Schenker, Kontrapunkt I (1910) p.398, his own setting, task 13 of the fourth-species tasks (subject above, counterpoint below), judged by the salzer-schachter profile. Schenker's own cantus; his figures (2 5 5 6 4 / 6 2 1) were checked against every bar. No error.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the page images of archive.org kontrapunkt21sche; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Schenker, Kontrapunkt I: Cantus firmus und zweistimmiger Satz (Universal Edition 1910) p.398, task 13"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "upper",
+      "cf": "C4 D4 F4 E4 F4 G4 A4 G4 E4 D4 C4",
+      "cpt": "r C4 | ~ B3 | ~ A3 | ~ G3 | A3 D4 | ~ C4 | ~ F4 | ~ E4 | ~ C4 | ~ B3 | C4",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SUSP.KIND",
+          "severity": "suggestion",
+          "bar": 6
+        },
+        {
+          "rule": "CP1.CLIMAX.COINCIDENT",
+          "severity": "suggestion",
+          "bar": 7
         }
       ]
     }

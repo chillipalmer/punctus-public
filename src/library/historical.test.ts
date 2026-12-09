@@ -23,6 +23,7 @@ import {
   MODELS,
   modelCitation,
   PROUT_MODELS,
+  SCHENKER_MODELS,
   modelScore,
   modelsFor,
 } from "./models";
@@ -72,8 +73,9 @@ describe("styles and profiles", () => {
   it("every fixture of a tonal example is judged by a major/minor profile", () => {
     const tonal = [...FIXTURES.values()].filter((f) => f.style === "tonal");
     // Cherubini's ten, Prout's settings shown as models and the twelve on his first minor subject,
-    // Dubois's eighteen (three on modulating subjects are fixtures only), and Lehmann's five
-    expect(tonal.length).toBe(CHERUBINI_MODELS.length + PROUT_MODELS.length + 12 + 18 + 5);
+    // Dubois's eighteen (three on modulating subjects are fixtures only), Lehmann's five, and
+    // Schenker's seven in major and minor (his four on Fux's D cantus are modal)
+    expect(tonal.length).toBe(CHERUBINI_MODELS.length + PROUT_MODELS.length + 12 + 18 + 5 + 7);
     for (const f of tonal)
       expect(
         f.profile === "salzer-schachter" || f.params?.consecutive_perfect_contrary === "error",
@@ -101,7 +103,9 @@ describe("the tonal library cantus", () => {
 describe("Cherubini's model lessons", () => {
   it("cover the five orders, subject above and below", () => {
     expect(CHERUBINI_MODELS.length).toBe(10);
-    expect(ALL_MODELS.length).toBe(MODELS.length + 10 + PROUT_MODELS.length + DUBOIS_MODELS.length);
+    expect(ALL_MODELS.length).toBe(
+      MODELS.length + 10 + PROUT_MODELS.length + DUBOIS_MODELS.length + SCHENKER_MODELS.length,
+    );
     for (const sp of [1, 2, 3, 4, 5])
       for (const pos of ["above", "below"])
         expect(CHERUBINI_MODELS.filter((m) => m.species === sp && m.position === pos).length).toBe(
@@ -315,6 +319,46 @@ describe("Dubois's worked examples", () => {
       const score = modelScore(m);
       expect(score.profile.id).toBe("salzer-schachter");
       expect(score.context?.provenance.sourceCitation).toBe(modelCitation(m));
+      const got = [
+        ...new Set(
+          analyse(score)
+            .findings.filter((x) => x.severity === "error")
+            .map((x) => `${x.ruleId} ${x.bars[0]}`),
+        ),
+      ].sort();
+      const want = (f?.expect ?? [])
+        .filter((x) => x.severity === "error")
+        .map((x) => `${x.rule} ${x.bar}`)
+        .sort();
+      expect(got).toEqual(want);
+    },
+  );
+});
+
+describe("Schenker's own settings", () => {
+  it("sit on his C cantus and on Fux's D cantus", () => {
+    expect(SCHENKER_MODELS.length).toBe(10);
+    expect(modelsFor("schenker-major-1", 4, "above").map((m) => m.figure)).toEqual(["task 12"]);
+    expect(modelsFor("fux-d", 2, "below").map((m) => authorOf(m))).toContain("Schenker");
+    // the 3:1 setting on his D-minor cantus is a fixture only
+    expect(FIXTURES.get("X-SCHENKER-2-20")?.ratio).toEqual([3, 1]);
+    expect(SCHENKER_MODELS.some((m) => m.id === "X-SCHENKER-2-20")).toBe(false);
+  });
+
+  it.each(SCHENKER_MODELS.map((m) => [m.id, m] as const))(
+    "%s matches its fixture, and the app shows the fixture's errors",
+    (_id, m) => {
+      const f = FIXTURES.get(m.id);
+      expect(f, `no fixture ${m.id}`).toBeDefined();
+      expect({ final: m.final, cf: m.cf, cpt: m.cpt, species: m.species }).toEqual({
+        final: f?.final,
+        cf: f?.cf,
+        cpt: f?.cpt,
+        species: f?.species,
+      });
+      expect(pcs(m.cf)).toEqual(pcs(findCantus(m.cantusId)?.cf ?? ""));
+      const score = modelScore(m);
+      expect(score.profile.id).toBe("salzer-schachter");
       const got = [
         ...new Set(
           analyse(score)
