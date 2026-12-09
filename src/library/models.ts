@@ -20,7 +20,7 @@ export interface HistoricalModel {
   /** The fixture id of the same music. */
   id: string;
   /** Whose music it is; Fux unless given. */
-  author?: "Fux" | "Cherubini" | "Prout" | "Dubois";
+  author?: "Fux" | "Cherubini" | "Prout" | "Dubois" | "Schenker";
   /** The library cantus it is written on. */
   cantusId: string;
   species: 1 | 2 | 3 | 4 | 5;
@@ -1335,15 +1335,140 @@ export const DUBOIS_MODELS: readonly HistoricalModel[] = [
   },
 ];
 
-/** Every model solution: Fux's, then Cherubini's, Prout's and Dubois's. */
+/** Schenker's own settings (Kontrapunkt I, 1910) on library subjects: his C cantus and Fux's D. */
+export const SCHENKER_MODELS: readonly HistoricalModel[] = [
+  {
+    id: "X-SCHENKER-1-9",
+    author: "Schenker",
+    cantusId: "schenker-major-1",
+    species: 1,
+    position: "above",
+    figure: "task 9",
+    page: 235,
+    final: "C",
+    cf: "C4 D4 F4 E4 F4 G4 A4 G4 E4 D4 C4",
+    cpt: "C5 A4 A4 B4 D5 B4 C5 E5 C5 B4 C5",
+  },
+  {
+    id: "X-SCHENKER-1-10",
+    author: "Schenker",
+    cantusId: "schenker-major-1",
+    species: 1,
+    position: "below",
+    figure: "task 10",
+    page: 235,
+    final: "C",
+    cf: "C4 D4 F4 E4 F4 G4 A4 G4 E4 D4 C4",
+    cpt: "C4 B3 A3 C4 D4 G3 F3 C4 C4 B3 C4",
+  },
+  {
+    id: "X-SCHENKER-1-11",
+    author: "Schenker",
+    cantusId: "fux-d",
+    species: 1,
+    position: "above",
+    figure: "task 11",
+    page: 236,
+    final: "D",
+    cf: "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    cpt: "D5 D5 C5 F5 E5 D5 C5 E5 D5 C#5 D5",
+  },
+  {
+    id: "X-SCHENKER-1-12",
+    author: "Schenker",
+    cantusId: "fux-d",
+    species: 1,
+    position: "below",
+    figure: "task 12",
+    page: 236,
+    final: "D",
+    cf: "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    cpt: "D3 D3 G3 F3 E3 A3 A3 Bb3 D4 C#4 D4",
+  },
+  {
+    id: "X-SCHENKER-2-16",
+    author: "Schenker",
+    cantusId: "schenker-major-1",
+    species: 2,
+    position: "above",
+    figure: "task 16",
+    page: 295,
+    final: "C",
+    cf: "C4 D4 F4 E4 F4 G4 A4 G4 E4 D4 C4",
+    cpt: "r G4 | F4 G4 | A4 B4 | C5 E5 | D5 C5 | B4 D5 | C5 F5 | E5 F5 | G5 G4 | A4 B4 | C5",
+  },
+  {
+    id: "X-SCHENKER-2-17",
+    author: "Schenker",
+    cantusId: "schenker-major-1",
+    species: 2,
+    position: "below",
+    figure: "task 17",
+    page: 295,
+    final: "C",
+    cf: "C4 D4 F4 E4 F4 G4 A4 G4 E4 D4 C4",
+    cpt: "r C4 | B3 G3 | A3 B3 | C4 E4 | D4 C4 | B3 G3 | F3 A3 | B3 C4 | G3 A3 | B3 | C4",
+  },
+  {
+    id: "X-SCHENKER-2-18",
+    author: "Schenker",
+    cantusId: "fux-d",
+    species: 2,
+    position: "above",
+    figure: "task 18",
+    page: 296,
+    final: "D",
+    cf: "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    cpt: "r D5 | C5 D5 | C5 G4 | A4 F4 | E4 G4 | A4 Bb4 | C5 D5 | E5 B4 | D5 A4 | B4 C#5 | D5",
+  },
+  {
+    id: "X-SCHENKER-2-19",
+    author: "Schenker",
+    cantusId: "fux-d",
+    species: 2,
+    position: "below",
+    figure: "task 19",
+    page: 296,
+    final: "D",
+    cf: "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    cpt: "r D3 | A3 B3 | C4 E3 | F3 D3 | E3 G3 | A3 B3 | C4 D4 | E4 C4 | A3 D4 | C#4 | D4",
+  },
+  {
+    id: "X-SCHENKER-4-12",
+    author: "Schenker",
+    cantusId: "schenker-major-1",
+    species: 4,
+    position: "above",
+    figure: "task 12",
+    page: 398,
+    final: "C",
+    cf: "C4 D4 F4 E4 F4 G4 A4 G4 E4 D4 C4",
+    cpt: "r C5 | ~ B4 | ~ A4 | ~ G4 | ~ F4 | E4 E5 | ~ F5 | ~ E5 | ~ C5 | ~ B4 | C5",
+  },
+  {
+    id: "X-SCHENKER-4-13",
+    author: "Schenker",
+    cantusId: "schenker-major-1",
+    species: 4,
+    position: "below",
+    figure: "task 13",
+    page: 398,
+    final: "C",
+    cf: "C4 D4 F4 E4 F4 G4 A4 G4 E4 D4 C4",
+    cpt: "r C4 | ~ B3 | ~ A3 | ~ G3 | A3 D4 | ~ C4 | ~ F4 | ~ E4 | ~ C4 | ~ B3 | C4",
+  },
+];
+
+/** Every model solution: Fux's, then Cherubini's, Prout's, Dubois's and Schenker's. */
 export const ALL_MODELS: readonly HistoricalModel[] = [
   ...MODELS,
   ...CHERUBINI_MODELS,
   ...PROUT_MODELS,
   ...DUBOIS_MODELS,
+  ...SCHENKER_MODELS,
 ];
 
-/** Whose solution it is, for headings ("Fux", "Cherubini", "Prout", "Dubois"). */
+/** Whose solution it is, for headings ("Fux", "Cherubini", "Prout", "Dubois", "Schenker"). */
 export function authorOf(m: HistoricalModel): string {
   return m.author ?? "Fux";
 }
@@ -1373,6 +1498,7 @@ export function modelCitation(m: HistoricalModel): string {
     return `Cherubini, A Treatise on Counterpoint and Fugue (1835), ${m.figure}; Clarke's translation (1854), p.${m.page}.`;
   if (m.author === "Prout")
     return `Prout, Counterpoint: Strict and Free (1890), ${m.figure}, p.${m.page}; transposed to ${m.final === "A" ? "A minor" : "C major"}.`;
+  if (m.author === "Schenker") return `Schenker, Kontrapunkt I (1910), ${m.figure}, p.${m.page}.`;
   if (m.author === "Dubois")
     return `Dubois, Traité de contrepoint et de fugue (1901), ${m.figure}, p.${m.page}; transposed to ${m.final === "A" ? "A minor" : "C major"}.`;
   return `Fux, Gradus ad Parnassum (1725), ${m.figure}; Mann's translation (1965), p.${m.page}.`;
@@ -1405,7 +1531,10 @@ export function modelScore(m: HistoricalModel): Score {
     id: `model-${m.id}`,
     title: `${authorOf(m)}, ${m.figure}`,
     // a tonal model is judged by the major/minor profile, never by a modal one
-    ...(m.author === "Cherubini" || m.author === "Prout" || m.author === "Dubois"
+    ...(m.author === "Cherubini" ||
+    m.author === "Prout" ||
+    m.author === "Dubois" ||
+    m.author === "Schenker"
       ? {
           profile: {
             id: "salzer-schachter",

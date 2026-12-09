@@ -465,6 +465,19 @@ export const TONAL_LIBRARY: readonly CantusEntry[] = [
     teacherReviewed: true,
     clean: { above: { count: 235, exact: true }, below: { count: 36, exact: true } },
   },
+  // Schenker's own cantus in C (Kontrapunkt I, 1910, pp.235, 295, 398: tasks 9-10, 16-17, 12-13).
+  {
+    id: "schenker-major-1",
+    name: "Schenker, major subject",
+    final: "C",
+    style: "tonal",
+    key: "C major",
+    cf: "C4 D4 F4 E4 F4 G4 A4 G4 E4 D4 C4",
+    source: "Schenker, Kontrapunkt I (1910), p.235 and later task lists",
+    origin: "historical",
+    teacherReviewed: true,
+    clean: { above: { count: 541, exact: true }, below: { count: 191, exact: true } },
+  },
 ];
 
 /** Every curated cantus, modal then tonal. */

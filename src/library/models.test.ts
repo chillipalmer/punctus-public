@@ -68,7 +68,7 @@ describe("historical model solutions", () => {
     const d = LIBRARY.find((e) => e.id === "fux-d");
     expect(d).toBeDefined();
     expect(modelsFor("fux-d", 3, "above").map((m) => m.figure)).toEqual(["Fig.55"]);
-    expect(modelsFor("fux-d", 1, "below").map((m) => m.figure)).toEqual(["Fig.6"]);
+    expect(modelsFor("fux-d", 1, "below").map((m) => m.figure)).toEqual(["Fig.6", "task 12"]);
     expect(modelsFor("fux-g", 3, "above")).toEqual([]);
     expect(modelsFor("cf1", 1, "above")).toEqual([]);
     // the exercise and the model put the cantus in the same voice

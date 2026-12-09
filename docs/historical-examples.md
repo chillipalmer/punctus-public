@@ -20,7 +20,8 @@ this repository.
 | Prout, *Counterpoint: Strict and Free* (1890), §§134–316 | 50 worked examples: first species complete (24), second species complete (8), three against one complete (4), fourth species in two parts complete (8), fifth species in common time complete (4), two of the third | Major and minor | `X-PROUT-*`, `PROUT_MODELS` (38) | This document, §4 |
 | Dubois, *Traité de contrepoint et de fugue* (1901), pp.10–21 | 18 worked examples: first species (6, on Cherubini's second subject), second (1), third (4), fourth (4), fifth (3) | Major and minor | `X-DUBOIS-*`, `DUBOIS_MODELS` (15) | This document, §5 |
 | Lehmann, *A Treatise on Simple Counterpoint in Forty Lessons* (Schirmer), Lessons I–IX | 5 worked examples, one per species (Figs.6, 17, 41, 62, 78), and 7 exercise subjects | Major and minor | `X-LEHMANN-*`; library `lehmann-*` | This document, §6 |
-| Schenker, Kitson | — | Major and minor | — | Next (`cantus-sources.md` §5.2) |
+| Schenker, *Kontrapunkt* I (1910), his own settings in the task lists | 11: first species (4), second (4), 3:1 (1), fourth (2) | Major and minor on his own cantus; modal on Fux's D cantus | `X-SCHENKER-*`, `SCHENKER_MODELS` (10); library `schenker-major-1` | This document, §7 |
+| Kitson | — | Major and minor | — | Next (`cantus-sources.md` §5.2) |
 | Bellermann, Albrechtsberger | — | Modal | — | Next |
 
 ## 2. Modal and major/minor examples (the project owner's rule, 2026-12-09)
@@ -270,4 +271,39 @@ no cantus; and Lessons XI onward (three and four parts).
 
 The working transcription is kept with the project's files
 (`punctus/transcriptions/lehmann_data.py`).
+
+## 7. Schenker's own settings
+
+Heinrich Schenker, *Kontrapunkt* I: *Cantus firmus und zweistimmiger Satz* (Universal Edition,
+1910), read from the page images on archive.org (`kontrapunkt21sche`; the page image number is
+the printed page plus 46). Each species chapter ends with a list of tasks ("Aufgaben"): settings
+by Fux, Albrechtsberger, Cherubini and Bellermann, then his own, marked "H. Sch.". Only his own
+are encoded here. The others are the next sources on the list (Albrechtsberger, Bellermann) or
+are already in (Fux, Cherubini). He prints interval figures under first-species and
+fourth-species settings, and every note read was checked against them.
+
+| Fixture | Page | Species | Cantus | Notes |
+|---|---|---|---|---|
+| X-SCHENKER-1-9, 1-10 | p.235 | First, above and below | his own, C major | Clean |
+| X-SCHENKER-1-11, 1-12 | p.236 | First, above and below | Fux's D cantus (`fux-d`) | Clean |
+| X-SCHENKER-2-16, 2-17 | p.295 | Second, above and below | his own, C major | Clean |
+| X-SCHENKER-2-18, 2-19 | p.296 | Second, above and below | Fux's D cantus | Clean; 2-18 mixes B♭ and B♮ (a warning) |
+| X-SCHENKER-2-20 | p.296 | 3:1 below (3/4 over dotted halves) | his own, D minor (transposed to A minor) | A falling major sixth in bar 13 |
+| X-SCHENKER-4-12, 4-13 | p.398 | Fourth, above and below | his own, C major | Clean; checked against his figures |
+
+His C-major cantus (C4 D4 F4 E4 F4 G4 A4 G4 E4 D4 C4) is in the library as `schenker-major-1`.
+The ten settings on it and on Fux's D cantus are shown as model solutions, judged by the
+salzer-schachter profile (Salzer and Schachter follow Schenker). His settings on Fux's cantus
+are modal fixtures; the rest are tonal.
+
+**Reading notes.** His soprano and alto staves use the treble clef and the tenor the bass clef.
+In first species he ties a note held across the bar (1-9 bars 2-3, 1-10 bars 8-9, 1-11 and 1-12
+bars 1-2); the fixtures repeat the note. The final D of 2-19 is printed low on its ledger line,
+and is read as D because no other note can close the exercise.
+
+**Not yet encoded.** His third-species settings (tasks 8-9, pp.329-330) and his fifth-species
+setting (task 10, p.443). They are dense quarter-note writing that needs a slower reading pass.
+
+The working transcription is kept with the project's files
+(`punctus/transcriptions/schenker_data.py`).
 
