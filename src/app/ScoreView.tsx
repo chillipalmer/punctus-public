@@ -52,6 +52,13 @@ interface Props {
   shapeBars?: readonly number[];
 }
 
+/** The horizontal extent of bars b0 to b1 (1-based, inclusive), in layout units. */
+export function barSpanX(layout: Layout, b0: number, b1: number): { x0: number; x1: number } {
+  const x0 = b0 === 1 ? noteX(layout, 0) - layout.barWidth / 2 : barX(layout, b0 - 1);
+  const x1 = barX(layout, b1 - 1) + barWidthOf(layout, b1 - 1);
+  return { x0, x1 };
+}
+
 /** Height of one marker row, in staff spaces. */
 export const MARKER_ROW = 2.4;
 
@@ -238,11 +245,7 @@ export function ScoreView({
 
   // feedback geometry
   const sp = layout.space;
-  const barSpan = (b0: number, b1: number) => {
-    const x0 = b0 === 1 ? noteX(layout, 0) - layout.barWidth / 2 : barX(layout, b0 - 1);
-    const x1 = barX(layout, b1 - 1) + barWidthOf(layout, b1 - 1);
-    return { x0, x1 };
-  };
+  const barSpan = (b0: number, b1: number) => barSpanX(layout, b0, b1);
   const notePos = new Map(anchors.map((a) => [a.key, a]));
   const rings = [...noteMarks(findings)].flatMap(([id, sev]) => {
     const a = notePos.get(id);

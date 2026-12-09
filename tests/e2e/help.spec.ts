@@ -65,6 +65,36 @@ test("the hint ladder goes from where to look to a validated repair", async ({ p
   await expect(page.locator('[data-finding^="CP1.PERFECT.SIMILAR"]')).toHaveCount(0);
 });
 
+test("a hint opens beside the bars it is about, and Esc closes it", async ({ page }) => {
+  await page.selectOption("select", "cherubini-c");
+  await ready(page);
+  await enter(page, "G4 A4"); // parallel fifths in bars 1-2
+  await page.getByTestId("hint-button").click();
+  const pop = page.getByTestId("hint-popover");
+  await expect(pop.getByTestId("hint")).toBeVisible();
+  await expect(pop.getByRole("group", { name: "Hint about bars 1 to 2" })).toBeVisible();
+  // the inspector holds no second copy
+  await expect(page.locator(".inspector [data-testid=hint]")).toHaveCount(0);
+  // the pointer sits under bars 1-2, between their left and right edges on screen
+  const [caret, b1, b2] = await Promise.all([
+    pop.locator(".hint-pop").evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return r.left + parseFloat(getComputedStyle(el).getPropertyValue("--caret"));
+    }),
+    page.locator("[data-ring]").first().boundingBox(),
+    page.locator("[data-ring]").last().boundingBox(),
+  ]);
+  expect(caret).toBeGreaterThan((b1?.x ?? 0) - 30);
+  expect(caret).toBeLessThan((b2?.x ?? 0) + (b2?.width ?? 0) + 30);
+  // the bars are marked on the score too
+  await expect(page.locator(".focus-band")).not.toHaveCount(0);
+
+  await pop.getByTestId("hint-more").focus();
+  await page.keyboard.press("Escape");
+  await expect(pop).toHaveCount(0);
+  await expect(page.getByTestId("hint-button")).toBeFocused();
+});
+
 test("a note that breaks no rule but leads nowhere gets a warning", async ({ page }) => {
   await openCf1Above(page);
   await enter(page, "A5 A4 B4 E5 A4 F4 Bb4 C5");

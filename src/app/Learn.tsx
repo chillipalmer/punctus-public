@@ -17,6 +17,7 @@ import {
 import { makeQuestions, makeSpotQuestions, type Question } from "../learn/drills";
 import { exampleScore, scoreOfExample } from "../learn/examples";
 import { makeFrameQuestions } from "../learn/frameDrill";
+import { glossOf, parseParagraph } from "../learn/margin";
 import { ScoreView } from "./ScoreView";
 import { SoundPicker } from "./SoundPicker";
 import { usePlayback, type Playback } from "./usePlayback";
@@ -26,17 +27,43 @@ const noop = () => undefined;
 const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 const roman = (n: number) => ROMAN[n] ?? String(n);
 
-/** `**term**` → <strong>term</strong>; nothing else is interpreted. */
-function rich(text: string): ReactNode[] {
-  return text
-    .split(/(\*\*[^*]+\*\*)/)
-    .map((part, i) =>
-      part.startsWith("**") && part.endsWith("**") ? (
-        <strong key={i}>{part.slice(2, -2)}</strong>
-      ) : (
-        part
-      ),
-    );
+/**
+ * A paragraph of a lesson with its margin notes (learn/margin.ts): `**term**` is bold in the text
+ * and glossed in the left margin; a reference moves to the right margin beside its line. On a
+ * narrow page the gloss is left out (the bold term says the same) and references stay in the text.
+ */
+function Prose({ text }: { text: string }) {
+  const runs = parseParagraph(text);
+  const gloss = glossOf(runs);
+  return (
+    <p className={gloss.length ? "prose glossed" : "prose"}>
+      {gloss.length > 0 && (
+        // the terms are read in the sentence itself, so the gloss is for the eye only
+        <span className="gloss" aria-hidden="true" data-testid="gloss">
+          {gloss.map((t) => (
+            <span key={t}>{t}</span>
+          ))}
+        </span>
+      )}
+      {runs.map((r, i): ReactNode =>
+        r.kind === "term" ? (
+          <strong key={i}>{r.text}</strong>
+        ) : r.kind === "ref" ? (
+          <span
+            key={i}
+            className={r.margin ? "ref" : "ref in-text"}
+            data-testid={r.margin ? "margin-ref" : undefined}
+          >
+            <span className="ref-paren">{r.lead}(</span>
+            {r.text}
+            <span className="ref-paren">)</span>
+          </span>
+        ) : (
+          r.text
+        ),
+      )}
+    </p>
+  );
 }
 
 interface Props {
@@ -195,7 +222,7 @@ function LessonView({
           {s.heading && <h2>{s.heading}</h2>}
           {s.body.map((b, k) =>
             typeof b === "string" ? (
-              <p key={k}>{rich(b)}</p>
+              <Prose key={k} text={b} />
             ) : (
               <ExampleCard
                 key={b.example.id}
