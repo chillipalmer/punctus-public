@@ -21,7 +21,7 @@ this repository.
 | Dubois, *Traité de contrepoint et de fugue* (1901), pp.10–21 | 18 worked examples: first species (6, on Cherubini's second subject), second (1), third (4), fourth (4), fifth (3) | Major and minor | `X-DUBOIS-*`, `DUBOIS_MODELS` (15) | This document, §5 |
 | Lehmann, *A Treatise on Simple Counterpoint in Forty Lessons* (Schirmer), Lessons I–IX | 5 worked examples, one per species (Figs.6, 17, 41, 62, 78), and 7 exercise subjects | Major and minor | `X-LEHMANN-*`; library `lehmann-*` | This document, §6 |
 | Schenker, *Kontrapunkt* I (1910), his own settings in the task lists | 11: first species (4), second (4), 3:1 (1), fourth (2) | Major and minor on his own cantus; modal on Fux's D cantus | `X-SCHENKER-*`, `SCHENKER_MODELS` (10); library `schenker-major-1` | This document, §7 |
-| Kitson | — | Major and minor | — | Next (`cantus-sources.md` §5.2) |
+| Kitson, *The Art of Counterpoint* (1907), pp.28–100 | 19: first species (5), second (6), fourth (5), fifth (3) | Major and minor | `X-KITSON-*`, `KITSON_MODELS` (11); library `kitson-*` (9) | This document, §8 |
 | Bellermann, Albrechtsberger | — | Modal | — | Next |
 
 ## 2. Modal and major/minor examples (the project owner's rule, 2026-12-09)
@@ -307,3 +307,50 @@ setting (task 10, p.443). They are dense quarter-note writing that needs a slowe
 The working transcription is kept with the project's files
 (`punctus/transcriptions/schenker_data.py`).
 
+
+## 8. Kitson's worked examples
+
+C. H. Kitson, *The Art of Counterpoint and its Application as a Decorative Principle* (Oxford:
+Clarendon Press, 1907), read from the page images on archive.org (`artofcounterpoin00kitsuoft`;
+the page image number is the printed page plus 10). Each species chapter ends with "Examples"
+in major and minor keys, written in his own tonal manner: he prints Roman-numeral chord labels
+under the first-species and second-species settings, and every note read there was checked
+against them. Two settings use the cantus set at the Cambridge Mus.B. examination of May 1904,
+which he prints with permission; it is in the 1907 book, so it is public domain with the rest.
+
+| Fixture | Page | Species | Cantus | Notes |
+|---|---|---|---|---|
+| X-KITSON-1A | p.28 | First, below | his own, C major | Falling diminished fifth in the bass (his) |
+| X-KITSON-1B | p.28 | First, above | his own, C major | A falling minor sixth in bars 11-12 |
+| X-KITSON-1C | pp.28-29 | First, below | his own, C minor | No error; repeated D in the cantus |
+| X-KITSON-1D | p.29 | First, above | his own, A minor | Opens on a unison, left by a skip |
+| X-KITSON-1E | p.29 | First, above | his own, E minor, modulating | Fixture only; a rising major sixth |
+| X-KITSON-2A, 2B | p.47 | Second, above and below | his own, C major | A lower neighbour on a weak half in each |
+| X-KITSON-2C | pp.47-48 | Second, above | his own, A minor, modulating | Fixture only |
+| X-KITSON-2D | p.48 | Second, below | his own, D major | No error |
+| X-KITSON-2E | p.48 | Second, below | Cambridge 1904, C major | No error |
+| X-KITSON-2F | p.49 | Second, below | his own, F-sharp minor, modulating | Fixture only; the cantus ends on the third |
+| X-KITSON-4A | p.84 | Fourth, above | Cambridge 1904 | No error; one broken syncopation, as he marks it |
+| X-KITSON-4B | p.85 | Fourth, below | his own, C major | No error |
+| X-KITSON-4C, 4D | p.85 | Fourth, above and below | his own, A minor | No error |
+| X-KITSON-4E | p.86 | Fourth, below | his own, G minor | No error |
+| X-KITSON-5A | pp.99-100 | Fifth, above | his own, E-flat major | No error |
+| X-KITSON-5B, 5C | p.100 | Fifth, above (two registers) | the same cantus in E-flat minor | No error |
+
+Nine of his subjects are in the library (`kitson-major-1` to `kitson-major-6`, the last but one
+being the Cambridge subject, and `kitson-minor-1` to `kitson-minor-3`), and the eleven settings
+on them are shown as model solutions, judged by the salzer-schachter profile. The rest are
+fixtures only: their settings modulate (1E, 2C, 2F), the cantus repeats a note (1C), ends on the
+third (2F), opens on the dominant (1D), or fails the cantus rules (1A, 4B, 4D).
+
+**Reading notes.** He changes clefs freely: the counterpoint or cantus may be in the alto or the
+tenor clef, and the clef was settled each time by the chord labels. He writes E-flat minor with a
+five-flat signature and marks the raised sixth and seventh; the fixtures keep his accidentals. In
+fifth species he writes 2/2 with eighths in pairs on the second or fourth quarter.
+
+**Not yet encoded.** The remaining fifth-species examples (F major, pp.100-101, and the F minor
+pair, pp.101-102), the triple-time examples (pp.104-109), and his third-species illustrations,
+which are short fragments rather than full settings.
+
+The working transcription is kept with the project's files
+(`punctus/transcriptions/kitson_data.py`).

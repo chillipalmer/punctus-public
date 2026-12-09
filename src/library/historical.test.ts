@@ -20,6 +20,7 @@ import {
   authorOf,
   CHERUBINI_MODELS,
   DUBOIS_MODELS,
+  KITSON_MODELS,
   MODELS,
   modelCitation,
   PROUT_MODELS,
@@ -74,8 +75,9 @@ describe("styles and profiles", () => {
     const tonal = [...FIXTURES.values()].filter((f) => f.style === "tonal");
     // Cherubini's ten, Prout's settings shown as models and the twelve on his first minor subject,
     // Dubois's eighteen (three on modulating subjects are fixtures only), Lehmann's five, and
-    // Schenker's seven in major and minor (his four on Fux's D cantus are modal)
-    expect(tonal.length).toBe(CHERUBINI_MODELS.length + PROUT_MODELS.length + 12 + 18 + 5 + 7);
+    // Schenker's seven in major and minor (his four on Fux's D cantus are modal), and Kitson's
+    // nineteen (eight are fixtures only)
+    expect(tonal.length).toBe(CHERUBINI_MODELS.length + PROUT_MODELS.length + 12 + 18 + 5 + 7 + 19);
     for (const f of tonal)
       expect(
         f.profile === "salzer-schachter" || f.params?.consecutive_perfect_contrary === "error",
@@ -104,7 +106,12 @@ describe("Cherubini's model lessons", () => {
   it("cover the five orders, subject above and below", () => {
     expect(CHERUBINI_MODELS.length).toBe(10);
     expect(ALL_MODELS.length).toBe(
-      MODELS.length + 10 + PROUT_MODELS.length + DUBOIS_MODELS.length + SCHENKER_MODELS.length,
+      MODELS.length +
+        10 +
+        PROUT_MODELS.length +
+        DUBOIS_MODELS.length +
+        SCHENKER_MODELS.length +
+        KITSON_MODELS.length,
     );
     for (const sp of [1, 2, 3, 4, 5])
       for (const pos of ["above", "below"])
