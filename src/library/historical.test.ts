@@ -35,6 +35,7 @@ interface Fx {
   style?: string;
   profile?: string;
   params?: Record<string, unknown>;
+  ratio?: [number, number];
   expect: { rule: string; severity: string; bar: number }[];
 }
 const FIXTURES = new Map(
@@ -115,12 +116,14 @@ describe("Cherubini's model lessons", () => {
       cpt: m.cpt,
       species: m.species,
       cfPosition: m.position === "above" ? "lower" : "upper",
+      ratio: m.ratio,
     }).toEqual({
       final: f?.final,
       cf: f?.cf,
       cpt: f?.cpt,
       species: f?.species,
       cfPosition: f?.cfPosition,
+      ratio: f?.ratio,
     });
   });
 
@@ -162,10 +165,16 @@ describe("Cherubini's model lessons", () => {
 });
 
 describe("Prout's worked examples", () => {
-  it("cover his first and second species and two of the third, on three library subjects", () => {
-    expect(PROUT_MODELS.length).toBe(22);
+  it("cover his first, second (2:1 and 3:1) and fourth species and two of the third, on four library subjects", () => {
+    expect(PROUT_MODELS.length).toBe(38);
+    expect(PROUT_MODELS.filter((m) => m.ratio).map((m) => m.figure)).toEqual([
+      "§239",
+      "§240",
+      "§241",
+      "§242",
+    ]);
     expect(new Set(PROUT_MODELS.map((m) => m.cantusId))).toEqual(
-      new Set(["prout-major-1", "prout-major-2", "prout-minor-2"]),
+      new Set(["prout-major-1", "prout-major-2", "prout-minor-2", "prout-minor-3"]),
     );
     // the settings of his first minor subject are fixtures only
     const minor1 = [...FIXTURES.values()].filter(
@@ -206,10 +215,14 @@ describe("Prout's worked examples", () => {
       expect(score.profile.id).toBe("salzer-schachter");
       expect(score.context?.provenance.sourceCitation).toBe(modelCitation(m));
       const f = FIXTURES.get(m.id);
-      const got = analyse(score)
-        .findings.filter((x) => x.severity === "error")
-        .map((x) => `${x.ruleId} ${x.bars[0]}`)
-        .sort();
+      // a fixture lists a rule once per bar, as the reference does
+      const got = [
+        ...new Set(
+          analyse(score)
+            .findings.filter((x) => x.severity === "error")
+            .map((x) => `${x.ruleId} ${x.bars[0]}`),
+        ),
+      ].sort();
       const want = (f?.expect ?? [])
         .filter((x) => x.severity === "error")
         .map((x) => `${x.rule} ${x.bar}`)
@@ -230,6 +243,24 @@ describe("Prout's worked examples", () => {
     expect(modelsFor("prout-major-2", 2, "above").map((m) => m.figure)).toEqual(["§190", "§193"]);
     expect(modelsFor("prout-minor-2", 2, "below").map((m) => m.figure)).toEqual(["§195", "§196"]);
     expect(modelsFor("prout-major-1", 3, "above").map((m) => m.figure)).toEqual(["§233"]);
+    expect(modelsFor("prout-major-2", 4, "above").map((m) => m.figure)).toEqual(["§268", "§269"]);
+    expect(modelsFor("prout-major-2", 4, "below").map((m) => m.figure)).toEqual(["§270", "§271"]);
+    expect(modelsFor("prout-minor-3", 4, "above").map((m) => m.figure)).toEqual(["§274", "§275"]);
+    expect(modelsFor("prout-minor-3", 4, "below").map((m) => m.figure)).toEqual(["§276", "§277"]);
+    expect(modelsFor("prout-major-2", 5, "above").map((m) => m.figure)).toEqual(["§312"]);
+    expect(modelsFor("prout-major-2", 5, "below").map((m) => m.figure)).toEqual(["§314"]);
+    expect(modelsFor("prout-minor-3", 5, "above").map((m) => m.figure)).toEqual(["§315"]);
+    expect(modelsFor("prout-minor-3", 5, "below").map((m) => m.figure)).toEqual(["§316"]);
+    // 3:1 settings go beside 3:1 exercises only
+    expect(modelsFor("prout-major-1", 2, "below").map((m) => m.figure)).toEqual([]);
+    expect(modelsFor("prout-major-1", 2, "below", true).map((m) => m.figure)).toEqual(["§239"]);
+    expect(modelsFor("prout-major-1", 2, "above", true).map((m) => m.figure)).toEqual(["§240"]);
+    expect(modelsFor("prout-minor-2", 2, "below", true).map((m) => m.figure)).toEqual(["§241"]);
+    expect(modelsFor("prout-minor-2", 2, "above", true).map((m) => m.figure)).toEqual(["§242"]);
+    expect(modelsFor("prout-minor-2", 2, "below").map((m) => m.figure)).toEqual(["§195", "§196"]);
+    expect(modelScore(modelsFor("prout-minor-2", 2, "below", true)[0]!).context?.ratio).toEqual([
+      3, 1,
+    ]);
     expect(modelCitation(modelsFor("prout-minor-2", 2, "above")[0]!)).toBe(
       "Prout, Counterpoint: Strict and Free (1890), §197, p.84; transposed to A minor.",
     );

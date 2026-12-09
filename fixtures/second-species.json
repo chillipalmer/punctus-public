@@ -3245,6 +3245,224 @@
      "bar": 7
     }
    ]
+  },
+  {
+   "id": "X-PROUT-239",
+   "description": "Prout §239, his worked example (subject above, counterpoint below, ternary 3:1), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G major; transposed here to C major. Bar 4 has Prout's changing notes (b) and bar 5 an auxiliary note; the leap he marks (c) in bar 6 is a seventh with one note between (§21).",
+   "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Prout, Counterpoint: Strict and Free (1890) p.97 §239"
+   ],
+   "style": "tonal",
+   "key": "C major",
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "C5 E5 A5 G5 F5 E5 D5 C5",
+   "cpt": "r C5 B4 | A4 G4 A4 | F4 G4 A4 | B4 C5 E5 | D5 E5 D5 | C5 E4 F4 | G4 A4 B4 | C5",
+   "fragment": false,
+   "ratio": [
+    3,
+    1
+   ],
+   "profile": "salzer-schachter",
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 3
+    },
+    {
+     "rule": "CP2.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 5
+    },
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "warning",
+     "bar": 6
+    }
+   ]
+  },
+  {
+   "id": "X-PROUT-240",
+   "description": "Prout §240, his worked example (subject below, counterpoint above, ternary 3:1), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Bars 3 and 4 repeat one figure, as Prout notes at (a).",
+   "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Prout, Counterpoint: Strict and Free (1890) p.98 §240"
+   ],
+   "style": "tonal",
+   "key": "C major",
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C3 E3 A3 G3 F3 E3 D3 C3",
+   "cpt": "r C4 B3 | C4 D4 E4 | F4 C4 D4 | E4 B3 C4 | D4 E4 F4 | G4 E4 C4 | B3 A3 B3 | C4",
+   "fragment": false,
+   "ratio": [
+    3,
+    1
+   ],
+   "profile": "salzer-schachter",
+   "expect": [
+    {
+     "rule": "CP2.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.OUTLINE.TRITONE",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "CP2.DOWNBEAT.SAME_RUN",
+     "severity": "suggestion",
+     "bar": 2
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "bar": 6
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 6
+    }
+   ]
+  },
+  {
+   "id": "X-PROUT-241",
+   "description": "Prout §241, his worked example (subject above, counterpoint below, ternary 3:1), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G minor; transposed here to A minor. Bars 2 and 4 hold Prout's changing notes, and bar 6 opens with the leap of a fifth he marks (a).",
+   "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Prout, Counterpoint: Strict and Free (1890) p.98 §241"
+   ],
+   "style": "tonal",
+   "key": "A minor",
+   "final": "A",
+   "cfPosition": "upper",
+   "cf": "A4 E5 C5 F5 D5 C5 B4 A4",
+   "cpt": "r A3 B3 | C4 B3 G#3 | A3 B3 C4 | D4 E4 G4 | F4 E4 D4 | A4 C4 D4 | E4 E3 G#3 | A3",
+   "fragment": false,
+   "ratio": [
+    3,
+    1
+   ],
+   "profile": "salzer-schachter",
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 2
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "warning",
+     "bar": 2
+    },
+    {
+     "rule": "CP2.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 2
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 2
+    },
+    {
+     "rule": "CP2.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 4
+    },
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "error",
+     "bar": 6
+    },
+    {
+     "rule": "MEL.LEADING_TONE.SKIP_UP",
+     "severity": "warning",
+     "bar": 7
+    }
+   ]
+  },
+  {
+   "id": "X-PROUT-242",
+   "description": "Prout §242, his worked example (subject below, counterpoint above, ternary 3:1), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in C minor; transposed here to A minor. Bar 5 is the seventh with one note between that Prout marks (b) (§21).",
+   "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Prout, Counterpoint: Strict and Free (1890) p.99 §242"
+   ],
+   "style": "tonal",
+   "key": "A minor",
+   "final": "A",
+   "cfPosition": "lower",
+   "cf": "A2 E3 C3 F3 D3 C3 B2 A2",
+   "cpt": "r E3 A3 | G#3 F#3 G#3 | A3 E4 D4 | C4 D4 E4 | F4 A3 G#3 | A3 B3 C4 | D4 B3 G#3 | A3",
+   "fragment": false,
+   "ratio": [
+    3,
+    1
+   ],
+   "profile": "salzer-schachter",
+   "expect": [
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "warning",
+     "bar": 2
+    },
+    {
+     "rule": "CP2.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 2
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 2
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "warning",
+     "bar": 5
+    },
+    {
+     "rule": "CP2.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 5
+    },
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "warning",
+     "bar": 5
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "bar": 5
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 5
+    },
+    {
+     "rule": "MEL.OUTLINE.TRITONE",
+     "severity": "warning",
+     "bar": 5
+    },
+    {
+     "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+     "severity": "warning",
+     "bar": 7
+    }
+   ]
   }
  ]
 }

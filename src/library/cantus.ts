@@ -296,6 +296,19 @@ export const TONAL_LIBRARY: readonly CantusEntry[] = [
     teacherReviewed: true,
     clean: { above: { count: 17, exact: true }, below: { count: 15, exact: true } },
   },
+  {
+    id: "prout-minor-3",
+    name: "Prout, minor subject 3",
+    final: "A",
+    style: "tonal",
+    key: "A minor",
+    cf: "A3 B3 C4 D4 E4 C4 B3 A3",
+    source:
+      "Prout, Counterpoint: Strict and Free (1890), §273 p.109 (§§274-277), from C, G and E minor",
+    origin: "historical",
+    teacherReviewed: true,
+    clean: { above: { count: 35, exact: true }, below: { count: 30, exact: true } },
+  },
 ];
 
 /** Every curated cantus, modal then tonal. */
