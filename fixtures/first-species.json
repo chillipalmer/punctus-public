@@ -1,8 +1,9 @@
 {
- "version": "0.12.0",
+ "version": "0.13.0",
  "profile": "strict-fux-2v",
  "notes": "Pitch spelling in scientific notation (C4 = middle C). '_' = bar not yet entered. 'bar' is the first bar of the finding's range. Fragments skip opening, cadence and whole-line rules and treat every unison as interior.",
  "changelog": [
+  "0.13.0 (2026-12-09): Lehmann's worked examples (A Treatise on Simple Counterpoint in Forty Lessons), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed.",
   "0.12.0 (2026-12-09): Dubois's worked examples (Traité de contrepoint et de fugue, 1901), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed.",
   "0.11.0 (2026-12-09): Prout's worked examples (Counterpoint: Strict and Free, 1890), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed.",
   "0.10.0 (2026-12-09): Cherubini's model lessons (Treatise, Clarke tr. 1854, pp.11-20), subject above and below, as tonal source exemplars judged by salzer-schachter. No existing expectation changed.",
@@ -3683,6 +3684,33 @@
      "rule": "CP1.CROSS_RELATION.TRITONE",
      "severity": "info",
      "bar": 11
+    }
+   ]
+  },
+  {
+   "id": "X-LEHMANN-FIG6",
+   "description": "Lehmann, Simple Counterpoint in Forty Lessons p.3, his Fig.6 (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Bar 2 to 3 leaps a diminished fifth, which Lehmann allows ('all major, minor, perfect and diminished intervals'); the profile does not.",
+   "provenance": "source exemplar (public domain in the US, UK and EU; read from the figure images of Project Gutenberg ebook 16342; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Lehmann, A Treatise on Simple Counterpoint in Forty Lessons (Schirmer) p.3 Fig.6"
+   ],
+   "style": "tonal",
+   "key": "C major",
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4 D4 G4 E4 D4 F4 E4 D4 C4",
+   "cpt": "G5 F5 B4 C5 D5 A4 C5 B4 C5",
+   "fragment": false,
+   "params": {
+    "crossing_suggest_bars": 0,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
+   },
+   "expect": [
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "error",
+     "bar": 2
     }
    ]
   }

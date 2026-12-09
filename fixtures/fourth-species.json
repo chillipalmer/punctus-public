@@ -1,5 +1,5 @@
 {
-  "version": "0.9.0",
+  "version": "0.10.0",
   "profile": "strict-fux-2v",
   "notes": "Fourth species (syncopation), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; a bar holds two half notes; the last bar one whole note; the penultimate bar one whole note only where the profile allows it. 'r' = a half rest (first half of the first bar only). '~' on the first half of a bar = the previous note tied over (a ligature); a pitch there is struck again. '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/s4_reference.py. The X-FUX fixtures are Fux's Figs.73-78 (open question Q44), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
@@ -47,6 +47,11 @@
       "version": "0.9.0",
       "date": "2026-12-09",
       "change": "Dubois's worked examples (Traité de contrepoint et de fugue, 1901), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
+    },
+    {
+      "version": "0.10.0",
+      "date": "2026-12-09",
+      "change": "Lehmann's worked examples (A Treatise on Simple Counterpoint in Forty Lessons), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
     }
   ],
   "fixtures": [
@@ -2181,6 +2186,34 @@
           "rule": "CP4.SUSP.KIND",
           "severity": "suggestion",
           "bar": 10
+        }
+      ]
+    },
+    {
+      "id": "X-LEHMANN-FIG62",
+      "description": "Lehmann, Simple Counterpoint in Forty Lessons p.17, his Fig.62 (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). No error.",
+      "provenance": "source exemplar (public domain in the US, UK and EU; read from the figure images of Project Gutenberg ebook 16342; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Lehmann, A Treatise on Simple Counterpoint in Forty Lessons (Schirmer) p.17 Fig.62"
+      ],
+      "style": "tonal",
+      "key": "A minor",
+      "final": "A",
+      "cfPosition": "lower",
+      "cf": "A4 F4 E4 G#4 A4 D5 C5 B4 A4",
+      "cpt": "r E5 | ~ D5 | ~ C5 | ~ B4 | C5 F5 | ~ D5 | E5 A5 | ~ G#5 | A5",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP4.SYNC.SHARE",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
         }
       ]
     }

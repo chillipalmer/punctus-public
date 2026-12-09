@@ -19,7 +19,8 @@ this repository.
 | Cherubini, *Treatise* (Clarke tr. 1854), pp.11–20 | 10 lessons: five orders, subject above and below | Major (C) | `X-CHE-*`, `CHERUBINI_MODELS` | This document, §3 |
 | Prout, *Counterpoint: Strict and Free* (1890), §§134–316 | 50 worked examples: first species complete (24), second species complete (8), three against one complete (4), fourth species in two parts complete (8), fifth species in common time complete (4), two of the third | Major and minor | `X-PROUT-*`, `PROUT_MODELS` (38) | This document, §4 |
 | Dubois, *Traité de contrepoint et de fugue* (1901), pp.10–21 | 18 worked examples: first species (6, on Cherubini's second subject), second (1), third (4), fourth (4), fifth (3) | Major and minor | `X-DUBOIS-*`, `DUBOIS_MODELS` (15) | This document, §5 |
-| Lehmann, Schenker, Kitson | — | Major and minor | — | Next (`cantus-sources.md` §5.2) |
+| Lehmann, *A Treatise on Simple Counterpoint in Forty Lessons* (Schirmer), Lessons I–IX | 5 worked examples, one per species (Figs.6, 17, 41, 62, 78), and 7 exercise subjects | Major and minor | `X-LEHMANN-*`; library `lehmann-*` | This document, §6 |
+| Schenker, Kitson | — | Major and minor | — | Next (`cantus-sources.md` §5.2) |
 | Bellermann, Albrechtsberger | — | Modal | — | Next |
 
 ## 2. Modal and major/minor examples (the project owner's rule, 2026-12-09)
@@ -223,4 +224,50 @@ stage.
 
 The working transcription, in Dubois's own keys, is kept with the project's files
 (`punctus/transcriptions/dubois_data.py`).
+
+## 6. Lehmann's worked examples and exercise subjects
+
+Friedrich J. Lehmann, *A Treatise on Simple Counterpoint in Forty Lessons* (Schirmer), read from
+the figure images of Project Gutenberg ebook 16342 (public domain in the US, UK and EU; the
+project owner's rule, `cantus-sources.md` §1). Page numbers are the book's, from the ebook's page
+markers. The figures are small (about 3.5 pixels per staff step), so each note was settled from
+the rows of ink between the staff lines, not by eye alone.
+
+**Worked examples.** Lehmann opens each two-part species with one short worked example on a
+cantus. All five are fixtures, judged by salzer-schachter and transposed to C major or A minor.
+Their subjects are short demonstrations, not exercise subjects, so they are not in the library and
+the examples are not shown as model solutions.
+
+| Fixture | Figure | Species | Key | What the rules make of it |
+|---|---|---|---|---|
+| X-LEHMANN-FIG6 | Fig.6 p.3 | First | C major | A leap of a diminished fifth (bars 2–3), which Lehmann allows ("all major, minor, perfect and diminished intervals") |
+| X-LEHMANN-FIG17 | Fig.17 p.6 | Second | C major | Opens on a tenth after a half rest, which Lehmann allows ("any consonance") |
+| X-LEHMANN-FIG41 | Fig.41 p.11 | Third (counterpoint below) | E major | A passing fourth on the third quarter of bar 4 |
+| X-LEHMANN-FIG62 | Fig.62 p.17 | Fourth | A minor | Clean |
+| X-LEHMANN-FIG78 | Fig.78 p.22 | Fifth | C major | Opens on a tenth after a half rest |
+
+**Exercise subjects.** The canti firmi he gives for the two-part exercises are in the library,
+offered by the major/minor profiles:
+
+| Library id | Notes (as in the library) | Lehmann |
+|---|---|---|
+| `lehmann-major-1` | C4 D4 F4 E4 G4 F4 E4 D4 C4 | Fig.16a p.5; Fig.61b p.17 (in 3/2) |
+| `lehmann-major-2` | C4 E4 D4 G4 E4 A4 G4 F4 E4 C4 F4 D4 C4 | Fig.33b p.9, F major |
+| `lehmann-major-3` | C4 D4 E4 A4 G4 C4 F4 D4 C4 | Fig.54 p.15, B♭ major |
+| `lehmann-major-4` | C4 D4 E4 F4 G4 A4 D4 F4 E4 D4 C4 | Fig.70 p.19, E♭ major |
+| `lehmann-major-5` | C4 E4 D4 G4 E4 F4 E4 D4 C4 | Fig.72a p.20, F major |
+| `lehmann-minor-1` | A3 C4 B3 A3 D4 C4 E4 D4 C4 B3 A3 | Fig.16b p.5 and Fig.83b p.24, D minor |
+| `lehmann-minor-2` | A3 F3 G3 F3 D3 D4 C4 A3 B3 A3 | Fig.33a p.9 and Fig.72b p.20 (in 3/2), E minor |
+
+Two subjects are left out: Fig.61a (A minor, A4 G♯4 A4 E4 G♮4 E4 A4 G4 C4 D4 E4 G♯4 A4) and
+Fig.83a (B♭ major, ending A3 B♭3). Both end leading note to tonic in the subject itself, like
+Prout's first minor subject (§4), and the salzer-schachter cadence rule then admits no setting.
+
+**Not encoded.** Fig.31 (three notes against one in 3/2), which is too small at the ebook's
+resolution to settle the counterpoint; the six-to-one figure (Fig.52); the cadence and rule
+figures, which are fragments; the exercises with both parts free (Lessons III, V, X), which have
+no cantus; and Lessons XI onward (three and four parts).
+
+The working transcription is kept with the project's files
+(`punctus/transcriptions/lehmann_data.py`).
 

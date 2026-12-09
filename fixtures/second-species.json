@@ -1,5 +1,5 @@
 {
- "version": "0.9.0",
+ "version": "0.10.0",
  "profile": "strict-fux-2v",
  "notes": "Second species (2:1), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; each bar holds two half notes, one whole note (only where the profile allows it, and always in the last bar), or 'r' plus a half note in the first bar. A fixture with \"ratio\": [3, 1] is ternary 3:1 (rulebook §8): three half notes per bar against a dotted-whole cantus, 'r' plus two half notes in the first bar, one dotted whole note in the last. '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/ss_reference.py. Fux's figures (except Joseph's uncorrected Fig.26 and Fig.42, whose cantus is not in the library) are also shown in the app as model solutions (src/library/models.ts).",
  "changelog": [
@@ -47,6 +47,11 @@
    "version": "0.9.0",
    "date": "2026-12-09",
    "change": "Dubois's worked examples (Traité de contrepoint et de fugue, 1901), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
+  },
+  {
+   "version": "0.10.0",
+   "date": "2026-12-09",
+   "change": "Lehmann's worked examples (A Treatise on Simple Counterpoint in Forty Lessons), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
   }
  ],
  "fixtures": [
@@ -3544,6 +3549,44 @@
      "rule": "CP2.VERT.WEAK_DISSONANCE",
      "severity": "error",
      "bar": 19
+    }
+   ]
+  },
+  {
+   "id": "X-LEHMANN-FIG17",
+   "description": "Lehmann, Simple Counterpoint in Forty Lessons p.6, his Fig.17 (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). It opens on a tenth after a half rest, which Lehmann allows ('any consonance' on the second half); S&S ask for a perfect interval.",
+   "provenance": "source exemplar (public domain in the US, UK and EU; read from the figure images of Project Gutenberg ebook 16342; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Lehmann, A Treatise on Simple Counterpoint in Forty Lessons (Schirmer) p.6 Fig.17"
+   ],
+   "style": "tonal",
+   "key": "C major",
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4 E4 A4 G4 F4 D4 C4",
+   "cpt": "r E5 | C5 B4 | C5 D5 | E5 G5 | A5 A4 | B4 | C5",
+   "fragment": false,
+   "profile": "salzer-schachter",
+   "expect": [
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "CP2.OPEN.INTERVAL",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 2
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 5
     }
    ]
   }
