@@ -276,8 +276,8 @@ Status: added 2026-12-08, second-species ruleVersion 2.2.0. The project owner as
 **CP2.TERNARY.DISSONANT_BEAT: a dissonance on a weak beat that the profile does not open**
 * Principle: Fux allows a dissonance on the middle note only (p.49 [S]); so do the lectures. S&S allows it on either weak beat (pp.76–77 [S]); Jeppesen on neither (p.119 [S]).
 * Detection: a dissonant half note on beat 2 or 3 whose beat number is not in `ternary_dissonant_beats`.
-* Severity: error. `ternary_dissonant_beats`: S = {2}, L = {2}, R = {} (every half note consonant). An S&S-style setting is {2, 3}.
-* Fixtures: F3T-01 (last beat, error), F3T-01-SS (allowed by {2, 3}), X-FUX-FIG46B-REN and O3T-01-REN (Jeppesen).
+* Severity: error. `ternary_dissonant_beats`: S = {2}, L = {2}, R = {} (every half note consonant); `salzer-schachter` = {2, 3}. The project owner decided this on 2026-12-09 (Q71): follow Fux in the Fux profiles and S&S in theirs.
+* Fixtures: F3T-01 and F3T-01-LIT (last beat, error), F3T-01-SS and SS2T-LAST-BEAT (allowed by {2, 3}), X-FUX-FIG46B-REN and O3T-01-REN (Jeppesen).
 
 **CP2.VERT.WEAK_DISSONANCE in 3:1.** A dissonance on a beat the profile opens must still pass by step in one direction between consonances: Fux's "all three of them move stepwise". The dissonant neighbour stays an error, since 3:1 is taken here after second species (S&S p.73 [S]). Fixture F3T-02.
 
