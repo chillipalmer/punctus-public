@@ -19,6 +19,7 @@ import {
   ALL_MODELS,
   authorOf,
   CHERUBINI_MODELS,
+  DUBOIS_MODELS,
   MODELS,
   modelCitation,
   PROUT_MODELS,
@@ -70,8 +71,9 @@ describe("styles and profiles", () => {
 
   it("every fixture of a tonal example is judged by a major/minor profile", () => {
     const tonal = [...FIXTURES.values()].filter((f) => f.style === "tonal");
-    // Cherubini's ten, Prout's settings shown as models, and the twelve on his first minor subject
-    expect(tonal.length).toBe(CHERUBINI_MODELS.length + PROUT_MODELS.length + 12);
+    // Cherubini's ten, Prout's settings shown as models and the twelve on his first minor subject,
+    // and Dubois's eighteen (three on modulating subjects are fixtures only)
+    expect(tonal.length).toBe(CHERUBINI_MODELS.length + PROUT_MODELS.length + 12 + 18);
     for (const f of tonal)
       expect(
         f.profile === "salzer-schachter" || f.params?.consecutive_perfect_contrary === "error",
@@ -99,7 +101,7 @@ describe("the tonal library cantus", () => {
 describe("Cherubini's model lessons", () => {
   it("cover the five orders, subject above and below", () => {
     expect(CHERUBINI_MODELS.length).toBe(10);
-    expect(ALL_MODELS.length).toBe(MODELS.length + 10 + PROUT_MODELS.length);
+    expect(ALL_MODELS.length).toBe(MODELS.length + 10 + PROUT_MODELS.length + DUBOIS_MODELS.length);
     for (const sp of [1, 2, 3, 4, 5])
       for (const pos of ["above", "below"])
         expect(CHERUBINI_MODELS.filter((m) => m.species === sp && m.position === pos).length).toBe(
@@ -265,4 +267,66 @@ describe("Prout's worked examples", () => {
       "Prout, Counterpoint: Strict and Free (1890), §197, p.84; transposed to A minor.",
     );
   });
+});
+
+describe("Dubois's worked examples", () => {
+  it("cover the five species on library subjects, his first-species subject being Cherubini's", () => {
+    expect(DUBOIS_MODELS.length).toBe(15);
+    expect(modelsFor("cherubini-s2", 1, "above").map((m) => m.figure)).toContain("Ex.1A");
+    expect(modelsFor("cherubini-s2", 1, "below").map((m) => m.figure)).toEqual([
+      "Ex.1D",
+      "Ex.1E",
+      "Ex.1F",
+    ]);
+    expect(modelsFor("dubois-minor-1", 3, "below").map((m) => m.figure)).toEqual(["Ex.3D"]);
+    expect(modelsFor("dubois-major-2", 5, "below").map((m) => m.figure)).toEqual(["Ex.5B"]);
+    const fixturesOnly = [...FIXTURES.values()].filter(
+      (f) => f.id.startsWith("X-DUBOIS-") && !DUBOIS_MODELS.some((m) => m.id === f.id),
+    );
+    expect(fixturesOnly.map((f) => f.id).sort()).toEqual([
+      "X-DUBOIS-2A",
+      "X-DUBOIS-3A",
+      "X-DUBOIS-3B",
+    ]);
+  });
+
+  it.each(DUBOIS_MODELS.map((m) => [m.id, m] as const))(
+    "%s matches its fixture, sits on its tonal cantus, and the app shows the fixture's errors",
+    (_id, m) => {
+      const f = FIXTURES.get(m.id);
+      expect(f, `no fixture ${m.id}`).toBeDefined();
+      expect({
+        final: m.final,
+        cf: m.cf,
+        cpt: m.cpt,
+        species: m.species,
+        cfPosition: m.position === "above" ? "lower" : "upper",
+      }).toEqual({
+        final: f?.final,
+        cf: f?.cf,
+        cpt: f?.cpt,
+        species: f?.species,
+        cfPosition: f?.cfPosition,
+      });
+      const cantus = findCantus(m.cantusId);
+      expect(cantus?.style).toBe("tonal");
+      expect(pcs(m.cf)).toEqual(pcs(cantus?.cf ?? ""));
+      expect(authorOf(m)).toBe("Dubois");
+      const score = modelScore(m);
+      expect(score.profile.id).toBe("salzer-schachter");
+      expect(score.context?.provenance.sourceCitation).toBe(modelCitation(m));
+      const got = [
+        ...new Set(
+          analyse(score)
+            .findings.filter((x) => x.severity === "error")
+            .map((x) => `${x.ruleId} ${x.bars[0]}`),
+        ),
+      ].sort();
+      const want = (f?.expect ?? [])
+        .filter((x) => x.severity === "error")
+        .map((x) => `${x.rule} ${x.bar}`)
+        .sort();
+      expect(got).toEqual(want);
+    },
+  );
 });

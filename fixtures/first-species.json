@@ -1,8 +1,9 @@
 {
- "version": "0.11.0",
+ "version": "0.12.0",
  "profile": "strict-fux-2v",
  "notes": "Pitch spelling in scientific notation (C4 = middle C). '_' = bar not yet entered. 'bar' is the first bar of the finding's range. Fragments skip opening, cadence and whole-line rules and treat every unison as interior.",
  "changelog": [
+  "0.12.0 (2026-12-09): Dubois's worked examples (Traité de contrepoint et de fugue, 1901), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed.",
   "0.11.0 (2026-12-09): Prout's worked examples (Counterpoint: Strict and Free, 1890), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed.",
   "0.10.0 (2026-12-09): Cherubini's model lessons (Treatise, Clarke tr. 1854, pp.11-20), subject above and below, as tonal source exemplars judged by salzer-schachter. No existing expectation changed.",
   "0.9.0 (2026-12-08): salzer-schachter profile (rule-profile-comparison.md §9): SS1-ANTIPARALLEL-8, SS1-OVERLAP, SS1-FUX-FIG14, with the profile's settings as params. No new option and no existing expectation changed.",
@@ -3390,6 +3391,298 @@
      "rule": "CP1.CAD.PENULT_INTERVAL",
      "severity": "error",
      "bar": 9
+    }
+   ]
+  },
+  {
+   "id": "X-DUBOIS-1A",
+   "description": "Dubois, Traité de contrepoint et de fugue p.10, his worked example 1A (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Dubois sets Cherubini's second subject (Treatise Ex.48) six times, in six keys and clefs.",
+   "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Dubois, Traité de contrepoint et de fugue (1901) p.10"
+   ],
+   "style": "tonal",
+   "key": "C major",
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C3 E3 D3 G3 E3 A3 G3 F3 E3 A3 F3 D3 C3",
+   "cpt": "C5 G4 A4 B4 C5 C5 B4 D5 G5 C5 D5 B4 C5",
+   "fragment": false,
+   "params": {
+    "crossing_suggest_bars": 0,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
+   },
+   "expect": [
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 7
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 7
+    },
+    {
+     "rule": "CP1.SPACING.WIDE",
+     "severity": "warning",
+     "bar": 9
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 11
+    },
+    {
+     "rule": "CP1.SPACING.SUSTAINED",
+     "severity": "suggestion",
+     "bar": 11
+    }
+   ]
+  },
+  {
+   "id": "X-DUBOIS-1B",
+   "description": "Dubois, Traité de contrepoint et de fugue p.10, his worked example 1B (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G major; transposed here to C major. No error.",
+   "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Dubois, Traité de contrepoint et de fugue (1901) p.10"
+   ],
+   "style": "tonal",
+   "key": "C major",
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4 E4 D4 G4 E4 A4 G4 F4 E4 A4 F4 D4 C4",
+   "cpt": "G5 C5 F5 D5 G5 C5 B4 D5 C5 F4 A4 B4 C5",
+   "fragment": false,
+   "params": {
+    "crossing_suggest_bars": 0,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "bar": 5
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 7
+    },
+    {
+     "rule": "CP1.CROSSING.EXTENDED",
+     "severity": "suggestion",
+     "bar": 10
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 11
+    }
+   ]
+  },
+  {
+   "id": "X-DUBOIS-1C",
+   "description": "Dubois, Traité de contrepoint et de fugue p.10, his worked example 1C (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in B-flat major; transposed here to C major. No error.",
+   "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Dubois, Traité de contrepoint et de fugue (1901) p.10"
+   ],
+   "style": "tonal",
+   "key": "C major",
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C4 E4 D4 G4 E4 A4 G4 F4 E4 A4 F4 D4 C4",
+   "cpt": "C5 C5 F5 D5 C5 C5 D5 A5 G5 E5 D5 B4 C5",
+   "fragment": false,
+   "params": {
+    "crossing_suggest_bars": 0,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
+   },
+   "expect": [
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 8
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 11
+    }
+   ]
+  },
+  {
+   "id": "X-DUBOIS-1D",
+   "description": "Dubois, Traité de contrepoint et de fugue p.10, his worked example 1D (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in B-flat major; transposed here to C major. The unison at the start is left by a skip, which Dubois allows and the profile does not.",
+   "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Dubois, Traité de contrepoint et de fugue (1901) p.10"
+   ],
+   "style": "tonal",
+   "key": "C major",
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "C5 E5 D5 G5 E5 A5 G5 F5 E5 A5 F5 D5 C5",
+   "cpt": "C5 C4 F4 E4 A4 F4 E4 A4 C5 F4 A4 B4 C5",
+   "fragment": false,
+   "params": {
+    "crossing_suggest_bars": 0,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
+   },
+   "expect": [
+    {
+     "rule": "CP1.UNISON.LEFT_BY_SKIP",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 7
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 11
+    }
+   ]
+  },
+  {
+   "id": "X-DUBOIS-1E",
+   "description": "Dubois, Traité de contrepoint et de fugue p.10, his worked example 1E (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in E-flat major; transposed here to C major. No error.",
+   "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Dubois, Traité de contrepoint et de fugue (1901) p.10"
+   ],
+   "style": "tonal",
+   "key": "C major",
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "C4 E4 D4 G4 E4 A4 G4 F4 E4 A4 F4 D4 C4",
+   "cpt": "C3 A2 F2 E2 C3 A2 B2 D3 C3 C3 D3 B2 C3",
+   "fragment": false,
+   "params": {
+    "crossing_suggest_bars": 0,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "CP1.SPACING.SUSTAINED",
+     "severity": "suggestion",
+     "bar": 2
+    },
+    {
+     "rule": "CP1.SPACING.WIDE",
+     "severity": "warning",
+     "bar": 4
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 7
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 11
+    }
+   ]
+  },
+  {
+   "id": "X-DUBOIS-1F",
+   "description": "Dubois, Traité de contrepoint et de fugue p.10, his worked example 1F (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in A major; transposed here to C major. The opening unison is left by a skip, and bar 3 falls a minor sixth; Dubois allows both.",
+   "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Dubois, Traité de contrepoint et de fugue (1901) p.10"
+   ],
+   "style": "tonal",
+   "key": "C major",
+   "final": "C",
+   "cfPosition": "upper",
+   "cf": "C4 E4 D4 G4 E4 A4 G4 F4 E4 A4 F4 D4 C4",
+   "cpt": "C4 C3 G3 B2 C3 F3 G3 A3 C4 C4 A3 B3 C4",
+   "fragment": false,
+   "params": {
+    "crossing_suggest_bars": 0,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
+   },
+   "expect": [
+    {
+     "rule": "CP1.UNISON.LEFT_BY_SKIP",
+     "severity": "error",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "error",
+     "bar": 3
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 4
+    },
+    {
+     "rule": "CP1.BATTUTA",
+     "severity": "info",
+     "bar": 6
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 11
     }
    ]
   }

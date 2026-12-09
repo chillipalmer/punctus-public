@@ -309,6 +309,71 @@ export const TONAL_LIBRARY: readonly CantusEntry[] = [
     teacherReviewed: true,
     clean: { above: { count: 35, exact: true }, below: { count: 30, exact: true } },
   },
+  // Dubois's subjects (Traité de contrepoint et de fugue, 1901), transposed to C major or A minor.
+  // His first-species subject is Cherubini's second (cherubini-s2); his modulating subjects for
+  // second and third species (pp.12, 15) are fixtures only.
+  {
+    id: "dubois-major-1",
+    name: "Dubois, major subject 1",
+    final: "C",
+    style: "tonal",
+    key: "C major",
+    cf: "C4 D4 E4 F4 G4 A4 D4 G4 E4 A4 G4 F4 E4 D4 C4",
+    source: "Dubois, Traité de contrepoint et de fugue (1901), p.18 (fourth species), in C",
+    origin: "historical",
+    teacherReviewed: true,
+    clean: { above: { count: 3011, exact: false }, below: { count: 2290, exact: false } },
+  },
+  {
+    id: "dubois-major-2",
+    name: "Dubois, major subject 2",
+    final: "C",
+    style: "tonal",
+    key: "C major",
+    cf: "C4 A3 B3 C4 D4 G3 A3 B3 E4 D4 C4",
+    source: "Dubois, Traité de contrepoint et de fugue (1901), p.21 (fifth species), from F and C",
+    origin: "historical",
+    teacherReviewed: true,
+    clean: { above: { count: 770, exact: true }, below: { count: 896, exact: true } },
+  },
+  {
+    id: "dubois-major-3",
+    name: "Dubois, major subject 3",
+    final: "C",
+    style: "tonal",
+    key: "C major",
+    cf: "C4 D4 E4 F4 D4 E4 C4 B3 D4 E4 F4 D4 E4 D4 C4",
+    source: "Dubois, Traité de contrepoint et de fugue (1901), p.21 (fifth species), in C",
+    origin: "historical",
+    teacherReviewed: true,
+    clean: { above: { count: 3323, exact: false }, below: { count: 1674, exact: false } },
+  },
+  {
+    id: "dubois-minor-1",
+    name: "Dubois, minor subject 1",
+    final: "A",
+    style: "tonal",
+    key: "A minor",
+    cf: "A3 G#3 A3 C4 D4 E4 C4 B3 C4 F4 D4 E4 D4 C4 B3 A3",
+    source:
+      "Dubois, Traité de contrepoint et de fugue (1901), p.15 (third species), from D and G minor",
+    origin: "historical",
+    teacherReviewed: true,
+    clean: { above: { count: 769, exact: false }, below: { count: 2303, exact: false } },
+  },
+  {
+    id: "dubois-minor-2",
+    name: "Dubois, minor subject 2",
+    final: "A",
+    style: "tonal",
+    key: "A minor",
+    cf: "A3 D4 B3 C4 B3 E4 D4 B3 G3 A3 B3 C4 B3 A3",
+    source:
+      "Dubois, Traité de contrepoint et de fugue (1901), p.18 (fourth species), from D and C minor",
+    origin: "historical",
+    teacherReviewed: true,
+    clean: { above: { count: 1200, exact: false }, below: { count: 1871, exact: false } },
+  },
 ];
 
 /** Every curated cantus, modal then tonal. */

@@ -1,5 +1,5 @@
 {
- "version": "0.8.0",
+ "version": "0.9.0",
  "profile": "strict-fux-2v",
  "notes": "Second species (2:1), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; each bar holds two half notes, one whole note (only where the profile allows it, and always in the last bar), or 'r' plus a half note in the first bar. A fixture with \"ratio\": [3, 1] is ternary 3:1 (rulebook §8): three half notes per bar against a dotted-whole cantus, 'r' plus two half notes in the first bar, one dotted whole note in the last. '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/ss_reference.py. Fux's figures (except Joseph's uncorrected Fig.26 and Fig.42, whose cantus is not in the library) are also shown in the app as model solutions (src/library/models.ts).",
  "changelog": [
@@ -42,6 +42,11 @@
    "version": "0.8.0",
    "date": "2026-12-09",
    "change": "Prout's worked examples (Counterpoint: Strict and Free, 1890), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
+  },
+  {
+   "version": "0.9.0",
+   "date": "2026-12-09",
+   "change": "Dubois's worked examples (Traité de contrepoint et de fugue, 1901), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
   }
  ],
  "fixtures": [
@@ -3461,6 +3466,84 @@
      "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
      "severity": "warning",
      "bar": 7
+    }
+   ]
+  },
+  {
+   "id": "X-DUBOIS-2A",
+   "description": "Dubois, Traité de contrepoint et de fugue p.12, his worked example 2A (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in D major; transposed here to C major. Dubois's subject modulates (it has the sharpened fourth and fifth of D major). The A in bar 19 is a lower neighbour on the weak half, which S&S do not allow in second species.",
+   "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Dubois, Traité de contrepoint et de fugue (1901) p.12"
+   ],
+   "style": "tonal",
+   "key": "C major",
+   "final": "C",
+   "cfPosition": "lower",
+   "cf": "C3 G3 E3 D3 C3 A2 G#2 A2 D3 C3 B2 F#2 G2 A2 D3 B2 C3 E3 F3 D3 C3",
+   "cpt": "r C4 | B3 D4 | C4 G4 | F4 D4 | E4 D4 | C4 A3 | B3 E3 | C4 A3 | F#3 D3 | E3 F#3 | G3 B3 | D4 C4 | B3 G3 | F3 E3 | F3 D3 | G3 F3 | E3 F3 | G3 C4 | A3 G3 | A3 B3 | C4",
+   "fragment": false,
+   "profile": "salzer-schachter",
+   "expect": [
+    {
+     "rule": "CP2.DOWNBEAT.SAME_RUN",
+     "severity": "suggestion",
+     "bar": 4
+    },
+    {
+     "rule": "CP1.CROSS_RELATION.TRITONE",
+     "severity": "info",
+     "bar": 7
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 7
+    },
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 8
+    },
+    {
+     "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+     "severity": "warning",
+     "bar": 8
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 8
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "warning",
+     "bar": 9
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "warning",
+     "bar": 10
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 12
+    },
+    {
+     "rule": "CP2.UNISON.WEAK_EXIT",
+     "severity": "warning",
+     "bar": 15
+    },
+    {
+     "rule": "CP2.MEL.LEAP_ACROSS_BAR",
+     "severity": "suggestion",
+     "bar": 18
+    },
+    {
+     "rule": "CP2.VERT.WEAK_DISSONANCE",
+     "severity": "error",
+     "bar": 19
     }
    ]
   }

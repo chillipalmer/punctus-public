@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0",
+  "version": "0.8.0",
   "profile": "strict-fux-2v",
   "notes": "Third species (4:1), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; a bar holds four quarter notes; the last bar one whole note; the penultimate bar two half notes or one whole note only where the profile allows it. 'r' = a quarter rest (opening quarters of the first bar only). '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/ts_reference.py. The X-FUX fixtures are Fux's Figs.55-60 (open question Q29), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
@@ -37,6 +37,11 @@
       "version": "0.7.0",
       "date": "2026-12-09",
       "change": "Prout's worked examples (Counterpoint: Strict and Free, 1890), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
+    },
+    {
+      "version": "0.8.0",
+      "date": "2026-12-09",
+      "change": "Dubois's worked examples (Traité de contrepoint et de fugue, 1901), transposed to C major or A minor, as tonal source exemplars judged by salzer-schachter. No existing expectation changed."
     }
   ],
   "fixtures": [
@@ -2216,6 +2221,418 @@
           "rule": "MEL.LEAP.CONSECUTIVE_STRICT",
           "severity": "warning",
           "bar": 5
+        }
+      ]
+    },
+    {
+      "id": "X-DUBOIS-3A",
+      "description": "Dubois, Traité de contrepoint et de fugue p.15, his worked example 3A (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in F major; transposed here to C major. The subject modulates. The third quarters of bars 8 and 12 are dissonant (checked against the scan), which the profile counts as an error.",
+      "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Dubois, Traité de contrepoint et de fugue (1901) p.15"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "lower",
+      "cf": "C3 E3 D3 E3 F3 D3 A2 G#2 A2 C3 E2 F#2 G2 D3 E3 D3 C3",
+      "cpt": "r G3 A3 B3 | C4 D4 E4 C4 | F4 G4 F4 D4 | C4 G3 C4 B3 | A3 A4 G4 A4 | F4 E4 D4 E4 | F4 E4 D4 C4 | B3 C4 D4 E4 | C4 A3 C4 B3 | A3 G3 F3 E3 | G3 A3 G3 C4 | A3 B3 C4 D4 | B3 A3 G3 G4 | F4 E4 F4 D4 | C4 G3 A3 G3 | F3 G3 A3 B3 | C4",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 4
+        },
+        {
+          "rule": "CP1.CLIMAX.COINCIDENT",
+          "severity": "suggestion",
+          "bar": 5
+        },
+        {
+          "rule": "CP3.MEL.LOWER_THIRD_RECOVERY",
+          "severity": "suggestion",
+          "bar": 5
+        },
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 5
+        },
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 7
+        },
+        {
+          "rule": "MEL.OUTLINE.TRITONE",
+          "severity": "warning",
+          "bar": 7
+        },
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 8
+        },
+        {
+          "rule": "CP3.MEL.LOWER_THIRD_RECOVERY",
+          "severity": "suggestion",
+          "bar": 8
+        },
+        {
+          "rule": "CP3.VERT.THIRD_BEAT",
+          "severity": "error",
+          "bar": 8
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_STRICT",
+          "severity": "warning",
+          "bar": 8
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 8
+        },
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 11
+        },
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 11
+        },
+        {
+          "rule": "CP3.MEL.LOWER_THIRD_RECOVERY",
+          "severity": "suggestion",
+          "bar": 12
+        },
+        {
+          "rule": "CP3.VERT.THIRD_BEAT",
+          "severity": "error",
+          "bar": 12
+        },
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 13
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 14
+        }
+      ]
+    },
+    {
+      "id": "X-DUBOIS-3B",
+      "description": "Dubois, Traité de contrepoint et de fugue p.15, his worked example 3B (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in F major; transposed here to C major. The same modulating subject as 3A, with the counterpoint below.",
+      "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Dubois, Traité de contrepoint et de fugue (1901) p.15"
+      ],
+      "style": "tonal",
+      "key": "C major",
+      "final": "C",
+      "cfPosition": "upper",
+      "cf": "C4 E4 D4 E4 F4 D4 A3 G#3 A3 C4 E3 F#3 G3 D4 E4 D4 C4",
+      "cpt": "r C3 B2 C3 | C2 D2 E2 F2 | G2 A2 B2 G2 | C3 D3 C3 B2 | A2 F2 D2 E2 | F2 G2 A2 B2 | C3 B2 C3 A2 | E3 F3 E3 D3 | C3 B2 C3 A2 | E2 F2 E2 D2 | C2 C3 B2 C3 | D3 A2 D3 C3 | B2 G2 A2 G2 | F2 E2 F2 D2 | C2 C3 D3 C3 | B2 G2 A2 B2 | C3",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "bar": 2
+        },
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 4
+        },
+        {
+          "rule": "CP3.MEL.LEAP_AFTER_RUN",
+          "severity": "suggestion",
+          "bar": 4
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "bar": 5
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_STRICT",
+          "severity": "warning",
+          "bar": 5
+        },
+        {
+          "rule": "MEL.LEAP.RECOVERY",
+          "severity": "warning",
+          "bar": 7
+        },
+        {
+          "rule": "MEL.OUTLINE.TRITONE",
+          "severity": "warning",
+          "bar": 8
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_STRICT",
+          "severity": "warning",
+          "bar": 9
+        },
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 11
+        },
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 11
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "bar": 15
+        },
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 15
+        },
+        {
+          "rule": "MEL.LEAP.RECOVERY",
+          "severity": "warning",
+          "bar": 15
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "bar": 15
+        }
+      ]
+    },
+    {
+      "id": "X-DUBOIS-3C",
+      "description": "Dubois, Traité de contrepoint et de fugue p.15, his worked example 3C (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in D minor; transposed here to A minor. The third quarter of bar 8 is dissonant (checked against the scan).",
+      "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Dubois, Traité de contrepoint et de fugue (1901) p.15"
+      ],
+      "style": "tonal",
+      "key": "A minor",
+      "final": "A",
+      "cfPosition": "lower",
+      "cf": "A2 G#2 A2 C3 D3 E3 C3 B2 C3 F3 D3 E3 D3 C3 B2 A2",
+      "cpt": "r E4 C4 D4 | E4 B3 E4 D4 | C4 D4 C4 B3 | A3 E4 A4 G4 | F4 G4 A4 B4 | C5 D5 C5 B4 | A4 G4 F4 E4 | D4 E4 F4 G4 | E4 C4 C5 B4 | A4 B4 C5 A4 | D5 C5 B4 A4 | G#4 E4 D4 C4 | B3 C4 D4 B3 | E4 A3 B3 C4 | D4 E4 F#4 G#4 | A4",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 2
+        },
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 4
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_STRICT",
+          "severity": "warning",
+          "bar": 4
+        },
+        {
+          "rule": "CP3.MEL.LOWER_THIRD_RECOVERY",
+          "severity": "suggestion",
+          "bar": 8
+        },
+        {
+          "rule": "CP3.VERT.THIRD_BEAT",
+          "severity": "error",
+          "bar": 8
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_STRICT",
+          "severity": "warning",
+          "bar": 8
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 8
+        },
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 9
+        },
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 11
+        },
+        {
+          "rule": "CP3.MEL.LEAP_AFTER_RUN",
+          "severity": "suggestion",
+          "bar": 11
+        },
+        {
+          "rule": "MEL.OUTLINE.TRITONE",
+          "severity": "warning",
+          "bar": 11
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 12
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 13
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 15
+        }
+      ]
+    },
+    {
+      "id": "X-DUBOIS-3D",
+      "description": "Dubois, Traité de contrepoint et de fugue p.15, his worked example 3D (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G minor; transposed here to A minor. The bass closes by leaping up from the dominant to the tonic, which S&S's cadence rules reject.",
+      "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
+      "sources": [
+        "Dubois, Traité de contrepoint et de fugue (1901) p.15"
+      ],
+      "style": "tonal",
+      "key": "A minor",
+      "final": "A",
+      "cfPosition": "upper",
+      "cf": "A4 G#4 A4 C5 D5 E5 C5 B4 C5 F5 D5 E5 D5 C5 B4 A4",
+      "cpt": "r A3 C4 D4 | E4 F4 E4 D4 | C4 B3 C4 A3 | A4 G4 F4 E4 | D4 C4 B3 A3 | G#3 E3 F#3 G#3 | A3 B3 C4 A3 | G3 G4 F4 G4 | E4 C4 B3 C4 | A3 G3 F3 E3 | F3 G3 A3 B3 | C4 B3 A3 C4 | D4 E4 F4 D4 | A4 A3 B3 A3 | G#3 F#3 G#3 E3 | A3",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "bar": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.TRITONE",
+          "severity": "warning",
+          "bar": 2
+        },
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 5
+        },
+        {
+          "rule": "CP3.MEL.LEAP_AFTER_RUN",
+          "severity": "suggestion",
+          "bar": 5
+        },
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 6
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 6
+        },
+        {
+          "rule": "CP3.MEL.LOWER_THIRD_RECOVERY",
+          "severity": "suggestion",
+          "bar": 8
+        },
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 8
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_STRICT",
+          "severity": "warning",
+          "bar": 8
+        },
+        {
+          "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+          "severity": "warning",
+          "bar": 8
+        },
+        {
+          "rule": "CP3.MEL.LOWER_THIRD_RECOVERY",
+          "severity": "suggestion",
+          "bar": 9
+        },
+        {
+          "rule": "CP1.BATTUTA",
+          "severity": "info",
+          "bar": 12
+        },
+        {
+          "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+          "severity": "suggestion",
+          "bar": 12
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "bar": 13
+        },
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 14
+        },
+        {
+          "rule": "CP1.CAD.APPROACH",
+          "severity": "error",
+          "bar": 15
+        },
+        {
+          "rule": "CP1.CAD.PENULT_INTERVAL",
+          "severity": "error",
+          "bar": 15
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 15
+        },
+        {
+          "rule": "CP1.PERFECT.LEAP_INTO_OCTAVE",
+          "severity": "error",
+          "bar": 15
         }
       ]
     }

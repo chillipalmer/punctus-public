@@ -49,7 +49,7 @@ const line = (s: string) =>
     .map((t) => (t === "_" || t === "?" ? null : parsePitch(t)));
 
 describe("third-species fixtures", () => {
-  it("has the 80 fixtures of the contract", () => expect(FIXTURES.length).toBe(80));
+  it("has the 84 fixtures of the contract", () => expect(FIXTURES.length).toBe(84));
 
   it.each(FIXTURES.map((f) => [f.id, f] as const))("%s", (_id, fx) => {
     const { findings, deferred } = analyse3(
