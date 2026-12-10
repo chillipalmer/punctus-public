@@ -127,6 +127,19 @@ Status: Phase 0 draft 3 (2026-12-03); second-species questions Q20–Q28 and thi
 | Q85 | A bass that leaps to the chord's fifth within the beat: an implied 6/4? | Gauldin 18c Ex.5-2A: yes, unless two sonorities are involved. Kennan p.26: chord repetition is one of the 6/4's uses. | No: the position comes from the principal vertical (F.PRINCIPAL). | Keep, following Kennan. |
 | Q86 | Which exercises in 2:1-4:1? | The Workbook's cantus are in quarters (some eighths), its 3:1 in compound metre. | Punctus's metred cantus K1–K10 (one note per beat), on the side each has in 1:1, each ratio offered only where the solver found an answer with no error or warning, kept with the exercise. The whole-note tonal cantus are not offered in 2:1–4:1 yet: in Kennan's model the cantus moves on the beat, and a whole-note bar of one beat has no metre to judge. | Keep. |
 
+### Tonal fourth species (Kennan), added 2026-12-10 (`rulebook-tonal-fourth.md`)
+
+| ID | Question | Evidence | Current default | Recommendation |
+|---|---|---|---|---|
+| Q87 | Which note of a syncopated beat does the harmony read? | Kennan: fourth species is 1:1 "with one of the voices shifted by half a beat" (p.66); the 5-6 "implies parallel 6ths, rather than 5ths" (p.73 Ex.26c). 2:1 reads the first consonant chord tone (F.PRINCIPAL). | The 1:1 basis: the offbeat note when it is a consonant chord tone, else the tied note (F4.BASIS). A bass that leaps within one chord is read in the inversion its offbeat note gives (Prout §270). | Keep, following Kennan. |
+| Q88 | Are 3-4 and 5-4 always faults? | "Ruled out because of the resolution to a perfect 4th" (p.68 Ex.16b-c); yet Kennan's cadential anticipation steps down to a fourth over the dominant (p.29). | Only when the fourth is not an anticipation of the next beat. | Keep. |
+| Q89 | How firm is the retardation? | "Occasionally found ... especially in the case of the leading tone" (p.67); in the bottom voice "scarcely ever used" (p.73 Ex.25c). | Bass: warning. Above: suggestion for a dissonant tied note; nothing for the leading tone rising to the tonic or a consonant tied note (5-6). | Keep. |
+| Q90 | May the syncopation be broken, or a note repeated instead of tied? | Kennan treats ties and repetition alike (p.66) and allows repetition "in sequential patterns" (p.75); 13 of the 22 historical tonal fourth-species settings break the syncopation, as Fux allows (Mann p.60). | No: one note per beat, tied; a held or repeated note is TN.MEL.REPEAT. | Keep for the exercise; revisit with the free composition stage. |
+| Q91 | Delayed and ornamented resolutions (p.69 Ex.19, p.70 Ex.20), ties in 3:1 and 4:1 (pp.73-75)? | Kennan shows them from Bach; "uncommon in this style" between groups of four (p.75). | Not offered: the counterpoint has one note per beat. | Keep until a combined-rhythm stage. |
+| Q92 | Which exercises in fourth species? | The Workbook assigns fourth species on its own cantus (pp.31-34, copyrighted). | Punctus's metred cantus K1-K10, each side offered only where the solver finds an answer free of errors and warnings, as in 2:1-4:1 (Q86). | Keep. |
+| Q93 | How do Kennan's divided-activity exercises work (motion shared between the voices, p.77)? | Workbook pp.29-30: convert a 1:1 setting. | Asked the project owner (2026-12-10). | Convert a given clean 1:1 setting, both voices edited. |
+| Q94 | Similar motion into a perfect interval in syncopation? | Kennan is silent; one voice always holds, so the voices never move together. | Not judged (it cannot occur). | Keep. |
+
 ## Source gaps to close
 
 * ~~Fux pp. 22–23~~: covered from the Latin original (1725 p.42).

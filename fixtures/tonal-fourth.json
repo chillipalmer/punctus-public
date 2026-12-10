@@ -1,0 +1,464 @@
+{
+ "version": "0.1.0",
+ "profile": "kennan-tonal-1to1",
+ "notes": "Tonal fourth species (Kennan's syncopation), two voices. As tonal-first.json; the counterpoint lists its notes as they enter: the first half-way through the first beat, each tied over into the next beat, the second-last lasting half a beat, the last on the last beat (n notes for n cantus notes). 'beat' in expect is the 1-based cantus note. Original examples; checked by tools/tn4_reference.py.",
+ "fixtures": [
+  {
+   "id": "F4-K1-MODEL",
+   "description": "Below K1: a chain of 2-3 suspensions in the bass (the 7-8 at beat 4 is 'acceptable', p.69), a retained chord tone, an anticipation and the cadence.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.67-71"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "C4 B3 A3 G3 F3 C3 D3 G3 C3",
+   "expect": [],
+   "analysis": "I V6 IV6 I64 IV IV I V I"
+  },
+  {
+   "id": "F4-K5-MODEL",
+   "description": "Above K5: 7-6 suspensions, a retained chord tone, an anticipation and the 4-3 at the cadence.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.67-72"
+   ],
+   "key": "G major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "cf": "G2 C3 B2 E3 | C3 A2 D3 D3 | G2",
+   "cpt": "B3 A3 G3 B3 A3 B3 G3 F#3 G3",
+   "expect": [],
+   "analysis": "I ii6 I6 vi ii6 ii I64 V I"
+  },
+  {
+   "id": "F4-01",
+   "description": "A chain of 7-6 suspensions over a falling bass: the basis is parallel sixths (p.70 Ex.21).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.70"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "cf": "C3 B2 A2 G2 F2",
+   "cpt": "E4 D4 C4 B3 A3",
+   "fragment": true,
+   "expect": [],
+   "analysis": "I V6 IV6 V ii6"
+  },
+  {
+   "id": "F4-02",
+   "description": "4-3 over the dominant (p.67 Ex.14).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.67"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "cf": "C3 G2 G2 C3",
+   "cpt": "G3 C4 B3 C4",
+   "fragment": true,
+   "expect": [],
+   "analysis": "I I64 V I"
+  },
+  {
+   "id": "F4-03",
+   "description": "5-6 over a rising bass: the fifths on the beat imply parallel sixths, 'perfectly acceptable' (p.73 Ex.26c).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.73"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "cf": "D3 E3 F3 G3 C3",
+   "cpt": "B3 C4 D4 B3 C4",
+   "fragment": true,
+   "expect": [],
+   "analysis": "vii°6 I6 IV V I"
+  },
+  {
+   "id": "F4-04",
+   "description": "The leading tone retarded over the tonic and rising to it (p.68 Ex.15): no finding.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.67-68"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "cf": "G2 C3 E3 F3",
+   "cpt": "B3 C4 B3 A3",
+   "fragment": true,
+   "expect": [],
+   "analysis": "V I iii IV"
+  },
+  {
+   "id": "F4-05",
+   "description": "2-1: the resolution is heard with the suspended note in the same octave (p.68 Ex.16a).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.68"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "cf": "G3 C4 A3 G3",
+   "cpt": "D4 C4 E4 B3",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN4.SUSP.AVOIDED",
+     "severity": "error",
+     "beat": 2
+    }
+   ],
+   "analysis": "V I vi V"
+  },
+  {
+   "id": "F4-06",
+   "description": "3-4 in the bass: resolution to a perfect fourth (p.68 Ex.16b).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.68"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "G4 E4 F4 D4",
+   "cpt": "C4 B3 A3 B3",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN4.SUSP.AVOIDED",
+     "severity": "error",
+     "beat": 2
+    }
+   ],
+   "analysis": "I I IV6 V6"
+  },
+  {
+   "id": "F4-07",
+   "description": "5-4: resolution to a perfect fourth (p.68 Ex.16c).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.68"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "cf": "F3 D3 A2 G2",
+   "cpt": "A3 G3 F3 D3",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN4.SUSP.AVOIDED",
+     "severity": "error",
+     "beat": 2
+    }
+   ],
+   "analysis": "IV ii IV6 V"
+  },
+  {
+   "id": "F4-08",
+   "description": "4-5 in the bass: 'poor', a bare effect (p.68 Ex.17b).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.68"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "C5 A4 G4 F4 E4",
+   "cpt": "E3 D3 G3 D3 E3",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN4.SUSP.FOUR_FIVE",
+     "severity": "warning",
+     "beat": 2
+    }
+   ],
+   "analysis": "I6 ii V V43 iii"
+  },
+  {
+   "id": "F4-09",
+   "description": "A minor ninth resolving to the octave: acceptable, 'though less so' (p.68).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.68"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "cf": "D3 E3 A2 C3",
+   "cpt": "F4 E4 C4 E4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN4.SUSP.MINOR_NINTH",
+     "severity": "suggestion",
+     "beat": 2
+    }
+   ],
+   "analysis": "ii iii vi I"
+  },
+  {
+   "id": "F4-10",
+   "description": "A chain of 9-8 suspensions: syncopated parallel octaves (p.73 Ex.26a-b).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.73"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "cf": "C3 F3 E3 D3",
+   "cpt": "G4 F4 E4 D4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN4.PARALLEL",
+     "severity": "error",
+     "beat": 3
+    },
+    {
+     "rule": "TN4.SUSP.MINOR_NINTH",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN4.PARALLEL",
+     "severity": "error",
+     "beat": 4
+    }
+   ],
+   "analysis": "I IV iii ii"
+  },
+  {
+   "id": "F4-11",
+   "description": "Syncopated octaves: the basis moves in octaves under the ties (p.73 Ex.26).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.73"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "cf": "C3 F3 D3 G3 C3",
+   "cpt": "C4 F4 G4 D4 C4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN4.PARALLEL",
+     "severity": "error",
+     "beat": 2
+    }
+   ],
+   "analysis": "I IV ii V I"
+  },
+  {
+   "id": "F4-12",
+   "description": "A tied note that is no chord tone and leaps away: neither suspension, anticipation nor retained chord tone (p.73 Ex.25a).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.72-73"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "C4 B3 A3 C4 F3 C3 D3 G3 C3",
+   "expect": [
+    {
+     "rule": "TN4.TIE.UNUSABLE",
+     "severity": "error",
+     "beat": 4
+    }
+   ],
+   "analysis": "I V6 IV6 I IV IV I V I"
+  },
+  {
+   "id": "F4-13",
+   "description": "A suspension prepared by a non-chord tone: the offbeat note is neither a chord tone nor an anticipation (p.67: the preparation is essential).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.67, 71"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "cf": "C3 F3 D3 G3 C3",
+   "cpt": "C4 E4 D4 F4 E4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN4.OFFBEAT.UNUSABLE",
+     "severity": "error",
+     "beat": 2
+    }
+   ],
+   "analysis": "I IV ii V7 I"
+  },
+  {
+   "id": "F4-14",
+   "description": "A retardation in the bass: 'scarcely ever used in the bottom voice' (p.73 Ex.25c).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.73"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "C5 B4 A4 G4 C5",
+   "cpt": "C3 D3 G3 D3 F3",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN4.RETARDATION",
+     "severity": "warning",
+     "beat": 2
+    }
+   ],
+   "analysis": "I vii°6 ii V ii65"
+  },
+  {
+   "id": "F4-15",
+   "description": "A dissonance resolving upward in the upper voice: a retardation, used 'occasionally' (p.67).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.67-68"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "cf": "C3 F3 D3 G3 C3",
+   "cpt": "E4 F4 G4 D4 C4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN4.RETARDATION",
+     "severity": "suggestion",
+     "beat": 2
+    }
+   ],
+   "analysis": "I IV ii V I"
+  },
+  {
+   "id": "F4-16",
+   "description": "A retardation of a fourth at the cadence, above K5.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.67-68"
+   ],
+   "key": "G major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "cf": "G2 C3 B2 E3 | C3 A2 D3 D3 | G2",
+   "cpt": "B3 A3 G3 B3 A3 B3 G3 A3 G3",
+   "expect": [
+    {
+     "rule": "TN4.RETARDATION",
+     "severity": "suggestion",
+     "beat": 8
+    }
+   ],
+   "analysis": "I ii6 I6 vi ii6 ii I64 V I"
+  },
+  {
+   "id": "F4-17",
+   "description": "A chordal seventh in the bass (V4/2, with the tritone as the essential interval, p.68 Ex.15), tied over and left by leap instead of falling by step (p.21).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.21, 68"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "C5 B4 A4 G4 C5",
+   "cpt": "F3 A3 F3 E3 A3",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN.SEVENTH.RESOLUTION",
+     "severity": "error",
+     "beat": 2
+    }
+   ],
+   "analysis": "IV V42 IV iii vi"
+  },
+  {
+   "id": "F4-18",
+   "description": "Anticipations on successive beats: 'seldom used in chain fashion' (p.71).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.71"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "cf": "C3 F3 D3 G3 C3",
+   "cpt": "C4 D4 G4 D4 C4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN4.ANTICIPATION.CHAIN",
+     "severity": "suggestion",
+     "beat": 3
+    }
+   ],
+   "analysis": "I IV ii V I"
+  },
+  {
+   "id": "F4-19",
+   "description": "A note held for two beats breaks the syncopation (p.38 direction 1; p.64 Ex.8c-d).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.38, 64"
+   ],
+   "key": "G major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "cf": "G2 C3 B2 E3 | C3 A2 D3 D3 | G2",
+   "cpt": "B3 A3 G3 G3 A3 B3 G3 F#3 G3",
+   "expect": [
+    {
+     "rule": "TN.MEL.REPEAT",
+     "severity": "error",
+     "beat": 4
+    }
+   ],
+   "analysis": "I ii6 I6 vi ii6 ii I64 V I"
+  },
+  {
+   "id": "F4-20",
+   "description": "The anticipation of the final (p.71: 'seen most frequently in cadences'), after another anticipation.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.71"
+   ],
+   "key": "G major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "cf": "G2 C3 B2 E3 | C3 A2 D3 D3 | G2",
+   "cpt": "B3 A3 G3 B3 A3 B3 A3 G3 G3",
+   "expect": [
+    {
+     "rule": "TN4.ANTICIPATION.CHAIN",
+     "severity": "suggestion",
+     "beat": 7
+    },
+    {
+     "rule": "TN4.ANTICIPATION.CHAIN",
+     "severity": "suggestion",
+     "beat": 8
+    }
+   ],
+   "analysis": "I ii6 I6 vi ii6 ii I64 V I"
+  }
+ ]
+}
