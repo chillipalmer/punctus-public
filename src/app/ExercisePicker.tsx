@@ -36,6 +36,7 @@ import { Cancelled, run } from "../solver/client";
 import type { Kind } from "../persistence/records";
 import { judgesThree, type Voice3 } from "../counterpoint/three/params";
 import { CANTUS_AT, threeOffered, threeVoiceExercise } from "../library/three";
+import { threeSpeciesExercise, threeSpeciesOffered } from "../library/threeSpecies";
 
 export type { Kind };
 const GENERATE = "generate";
@@ -192,6 +193,8 @@ export function ExercisePicker({
     /** Three voices (rulebook-three-voice.md), and the part the cantus is in. */
     voices?: 2 | 3;
     part?: Voice3;
+    /** Three voices in species 2-5: the voice that moves. */
+    moving?: Voice3;
   };
   /** Library ids a teacher chose for the class, listed first. */
   classExercises?: readonly string[];
@@ -215,6 +218,7 @@ export function ExercisePicker({
   const threeOk = profile !== undefined && judgesThree(profile.id);
   const [voices, setVoices] = useState<2 | 3>(threeOk ? (initial?.voices ?? 2) : 2);
   const [part, setPart] = useState<Voice3>(initial?.part ?? "upper");
+  const [moving, setMoving] = useState<Voice3>(initial?.moving ?? "middle");
   const three = threeOk && voices === 3;
   // each profile offers only the cantus that fit its style, modal or major/minor; the tonal
   // florid stages only the metred cantus
@@ -390,8 +394,16 @@ export function ExercisePicker({
           sp === 1 ? 2 : sp,
         );
 
-  /** A three-voice exercise on a cantus, with the cantus in `pt` (or the first part offered). */
-  const loadThree = (src: string, pt: Voice3 = part) => {
+  /**
+   * A three-voice exercise on a cantus, with the cantus in `pt` (or the first part offered); in
+   * species 2-5 (modal) one added voice moves, `mv` if offered.
+   */
+  const loadThree = (
+    src: string,
+    pt: Voice3 = part,
+    sp: Species = species,
+    mv: Voice3 = moving,
+  ) => {
     setMessage(null);
     const e = findCantus(src);
     if (!e || !profile) return;
@@ -399,6 +411,20 @@ export function ExercisePicker({
     const p = parts.includes(pt) ? pt : parts[0];
     if (!p) return;
     if (p !== part) setPart(p);
+    if (sp > 1 && !tonal) {
+      const combos = threeSpeciesOffered(e, p, profile.id).filter((c) => c.species === sp);
+      const c = combos.find((x) => x.moving === mv) ?? combos[0];
+      if (c) {
+        if (c.moving !== moving) setMoving(c.moving);
+        onLoad({
+          score: threeSpeciesExercise(e, p, c.species, c.moving, profile.id),
+          kind: "above",
+          source: e.id,
+        });
+        return;
+      }
+      setSpecies(1);
+    }
     onLoad({ score: threeVoiceExercise(e, p, profile.id), kind: "above", source: e.id });
   };
 
@@ -659,7 +685,7 @@ export function ExercisePicker({
                   onChange={() => {
                     setVoices(n);
                     if (n === 3) {
-                      setSpecies(1);
+                      if (tonal) setSpecies(1);
                       setTernary(false);
                       const fits = libraryFor(profile?.id).filter(
                         (x) => threeOffered(x, profile?.id).length > 0,
@@ -695,6 +721,67 @@ export function ExercisePicker({
                   }}
                 />
                 {pt === "upper" ? "On top" : pt === "middle" ? "Middle" : "Bottom"}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      {three && counterpoint && !tonal && (
+        <fieldset className="field species" data-testid="three-species">
+          <legend className="eyebrow">Species</legend>
+          <div className="seg">
+            {([1, 2, 3, 4, 5] as const).map((sp) => (
+              <label key={sp} title={SPECIES_NAME[sp]}>
+                <input
+                  type="radio"
+                  name="three-species"
+                  value={sp}
+                  checked={species === sp}
+                  disabled={
+                    sp > 1 &&
+                    !(
+                      entry &&
+                      threeSpeciesOffered(entry, part, profile?.id).some((c) => c.species === sp)
+                    )
+                  }
+                  onChange={() => {
+                    setSpecies(sp);
+                    loadThree(source, part, sp);
+                  }}
+                />
+                <span aria-hidden="true">{ROMAN[sp]}</span>
+                <span className="visually-hidden">{SPECIES_NAME[sp]}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      {three && counterpoint && !tonal && species > 1 && (
+        <fieldset className="field side" data-testid="moving-part">
+          <legend className="eyebrow">Moving voice</legend>
+          <div className="seg">
+            {(["upper", "middle", "lower"] as const).map((mv) => (
+              <label key={mv} title={`The ${mv} voice moves`}>
+                <input
+                  type="radio"
+                  name="moving-part"
+                  value={mv}
+                  checked={moving === mv}
+                  disabled={
+                    mv === part ||
+                    !(
+                      entry &&
+                      threeSpeciesOffered(entry, part, profile?.id).some(
+                        (c) => c.species === species && c.moving === mv,
+                      )
+                    )
+                  }
+                  onChange={() => {
+                    setMoving(mv);
+                    loadThree(source, part, species, mv);
+                  }}
+                />
+                {mv === "upper" ? "Top" : mv === "middle" ? "Middle" : "Bottom"}
               </label>
             ))}
           </div>

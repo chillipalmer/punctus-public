@@ -148,6 +148,244 @@ export const lesson131: Lesson = {
   ],
 };
 
+// ---------------------------------------------------------------------------
+// One voice in the later species (rulebook-three-voice-species.md; Fux Part II chs.2-5)
+// ---------------------------------------------------------------------------
+
+const FUX_D_CF = "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4";
+const FIG121_BASS = "D3 D3 C3 G3 E3 D3 F3 C3 D3 A3 D3";
+const FIG121_MIDDLE =
+  "r/2 F3/2 | A3/2 B3/2 | C4/2 A3/2 | B3/2 A3/2 | G3/2 B3/2 | D4/2 B3/2 | A3/2 C4/2 | E4/2 C4/2 | A3/2 D4/2 | ~/2 C#4/2 | D4/1";
+const FIG130_UPPER =
+  "A4/4 D4/4 F4/4 G4/4 | A4/4 F4/4 A4/4 B4/4 | C5/4 B4/4 G4/4 A4/4 | B4/4 C5/4 D5/4 B4/4 | E5/4 D5/4 B4/4 C#5/4 | D5/4 F5/4 E5/4 D5/4 | C5/4 A4/4 C5/4 D5/4 | E5/4 D5/4 C5/4 B4/4 | A4/4 D4/4 A4/4 B4/4 | C#5/4 A4/4 B4/4 C#5/4 | D5/1";
+const FIG154_UPPER =
+  "r/2 A4/2 | ~/4 F4/4 A4/4 B4/4 | C5/4 G4/4 C5/2 | ~/4 B4/8 A4/8 B4/2 | ~/4 G4/4 B4/4 C#5/4 | D5/4 F5/4 E5/4 D5/4 | C5/4 F4/4 F5/2 | ~/4 E5/8 D5/8 E5/2 | ~/4 A4/4 D5/2 | ~/2 C#5/2 | D5/1";
+const FIG154_BASS = "D3 D4 C4 G3 E3 D3 F3 C4 D4 A3 D3";
+const SP = (species: 2 | 3 | 4 | 5, cantus: Part, final: "D" | "E" | "F" = "D") =>
+  ({ cantus, profile: "fux-literal", final, species }) as const;
+
+export const lesson132: Lesson = {
+  id: "13.2",
+  title: "Half notes in three voices",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "Now one voice moves in half notes against two in whole notes, one of them the cantus. Fux asks for nothing new: the half notes keep the rules of the second species against **each** whole note, and the three voices keep the rules of the last lesson (Fux pp.86–89). Write the whole-note voice first, then the half notes.",
+        three(
+          "ex-13.2-fig121",
+          "Fux's Fig.121: the cantus on top, half notes in the middle, a bass in whole notes. The half notes begin after a rest, and in bar 10 a tie carries the A over the bar line to avoid an empty octave at the cadence.",
+          [FUX_D_CF, FIG121_MIDDLE, FIG121_BASS],
+          SP(2, "upper"),
+          ["MEL.LEAP.RUN", "MEL.STEPWISE.SHARE", "T3.PERFECT.DIRECT"],
+          "good",
+        ),
+        "Every downbeat is consonant with both whole notes, reckoned from the lowest voice: a fourth between two upper voices is consonant here too. A dissonance on the second half passes by step, as in two voices.",
+      ],
+    },
+    {
+      heading: "Fifths on the downbeats",
+      body: [
+        "In two voices, fifths on successive downbeats are faulty unless a large leap separates them. In three voices Fux lets a skip of a **third** save them, for the sake of the full triad (p.86).",
+        three(
+          "ex-13.2-fig120",
+          "Fux's Fig.120 (with a second half added to bar 2): A3 and G3 on the downbeats are fifths above D3 and C3, but the half notes skip a third between them.",
+          ["A4 E4", "A3/2 F3/2 | G3/2 E3/2", "D3 C3"],
+          { ...SP(2, "upper"), fragment: true },
+          [],
+          "good",
+        ),
+        three(
+          "ex-13.2-accented",
+          "Fig.121 changed in bar 3: the half notes move by step from A3 to G3 to A3, and the downbeats of bars 2 and 3 are fifths above the bass. A step does not hide them.",
+          [
+            FUX_D_CF,
+            "r/2 F3/2 | A3/2 B3/2 | G3/2 A3/2 | B3/2 A3/2 | G3/2 B3/2 | D4/2 B3/2 | A3/2 C4/2 | E4/2 C4/2 | A3/2 D4/2 | ~/2 C#4/2 | D4/1",
+            FIG121_BASS,
+          ],
+          SP(2, "upper"),
+          ["CP2.PERFECT.ACCENTED", "MEL.LEAP.RUN", "MEL.STEPWISE.SHARE", "T3.PERFECT.DIRECT"],
+          "faulty",
+        ),
+        "A tie is allowed in the half notes only near the end, into the next-to-last bar (pp.87–88); elsewhere keep the line moving.",
+      ],
+    },
+  ],
+  summary: [
+    "Write the whole-note voice first, then the half notes against both whole notes.",
+    "Every downbeat consonant, reckoned from the lowest voice; weak dissonances pass by step.",
+    "Fifths on successive downbeats are saved by a skip of a third in three voices.",
+    "A tie only into the next-to-last bar, at the cadence.",
+  ],
+  drills: [CLASSES, MOTION],
+  sources: ["Fux, trans. Mann pp.86–89, Figs.120–129 (second species in three voices)"],
+};
+
+export const lesson133: Lesson = {
+  id: "13.3",
+  title: "Quarters in three voices",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "Four quarters against each whole note, with the third-species rules against each of the two whole notes (Fux pp.89–92). The quarters often carry the harmony through the bar: Fux looks for the full triad in any of the first three quarters (p.91).",
+        three(
+          "ex-13.3-fig130",
+          "Fux's Fig.130: quarters on top, the cantus in the middle, a bass in whole notes. The C♯ in bar 5 rises a half step to D, as Fux writes it inside the line.",
+          [FIG130_UPPER, FUX_D_CF, FIG121_BASS],
+          SP(3, "middle"),
+          ["CP1.MODE.FICTA_NONCADENTIAL", "MEL.LEAP.RECOVERY", "MEL.STEPWISE.SHARE"],
+          "good",
+        ),
+      ],
+    },
+    {
+      heading: "The third quarter",
+      body: [
+        "As in two voices, a dissonance on the third quarter must pass by step in one direction. A neighbour note there is not allowed.",
+        three(
+          "ex-13.3-third-beat",
+          "Fig.130 changed in bar 2: the quarters turn A–F–E–F, and E on the third quarter is a dissonant neighbour against the cantus F.",
+          [
+            "A4/4 D4/4 F4/4 G4/4 | A4/4 F4/4 E4/4 F4/4 | C5/4 B4/4 G4/4 A4/4 | B4/4 C5/4 D5/4 B4/4 | E5/4 D5/4 B4/4 C#5/4 | D5/4 F5/4 E5/4 D5/4 | C5/4 A4/4 C5/4 D5/4 | E5/4 D5/4 C5/4 B4/4 | A4/4 D4/4 A4/4 B4/4 | C#5/4 A4/4 B4/4 C#5/4 | D5/1",
+            FUX_D_CF,
+            FIG121_BASS,
+          ],
+          SP(3, "middle"),
+          [
+            "CP1.MODE.FICTA_NONCADENTIAL",
+            "CP3.VERT.THIRD_BEAT",
+            "MEL.LEAP.RECOVERY",
+            "MEL.STEPWISE.SHARE",
+          ],
+          "faulty",
+        ),
+        "Fux does write a **lower** dissonant neighbour on a weak quarter in three voices (Fig.132, Mann n.2 p.92); Punctus accepts it under Fux's rules.",
+      ],
+    },
+  ],
+  summary: [
+    "Quarters against both whole notes, by the third-species rules.",
+    "The full triad may fall on any of the first three quarters.",
+    "On the third quarter a dissonance passes by step; a lower neighbour on a weak quarter is Fux's licence.",
+  ],
+  drills: [CLASSES, MOTION],
+  sources: ["Fux, trans. Mann pp.89–92, Figs.130–134 (third species in three voices)"],
+};
+
+export const lesson134: Lesson = {
+  id: "13.4",
+  title: "Ligatures in three voices",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "Each second half is tied over into the next bar. Fux treats the half on the second beat as the one that carries the harmony; the tied note on the downbeat is a suspension when it clashes, and steps down to a consonance (pp.94–103).",
+        three(
+          "ex-13.4-fig141",
+          "Fux's Fig.141: ligatures on top over the cantus and a bass. In bar 3 the tied D is a fourth above the bass G, which holds on from bar 2: over a held bass Fux accepts it (pp.98–99).",
+          [
+            "r/2 A4/2 | ~/2 D5/2 | ~/2 C5/2 | ~/2 B4/2 | ~/2 E5/2 | ~/2 D5/2 | ~/2 F5/2 | ~/2 E5/2 | ~/2 D5/2 | ~/2 C#5/2 | D5/1",
+            FUX_D_CF,
+            "D3 D3 G3 G3 E3 F3 F3 C3 D3 A3 D3",
+          ],
+          SP(4, "middle"),
+          [],
+          "good",
+        ),
+      ],
+    },
+    {
+      heading: "When the bass is syncopated",
+      body: [
+        "With the ligatures in the bass, the suspensions lie below: 2–3 and 4–5 against the voice above. Fux opens such a setting after a whole bar of rest, but prefers to let another voice take the bass for that bar (p.100). At the cadence the bass may resolve onto the raised leading tone even though it lies a diminished fifth below a voice above.",
+        three(
+          "ex-13.4-fig144",
+          "Fux's Fig.144: the cantus on top, a middle voice in whole notes, and ligatures in the bass after a whole bar of rest.",
+          [
+            FUX_D_CF,
+            "D3 D4 G3 G3 B3 A3 F3 C4 A3 G3 F#3",
+            "r/1 | r/2 D3/2 | ~/2 C3/2 | ~/2 B2/2 | ~/2 E3/2 | ~/2 D3/2 | ~/2 F3/2 | ~/2 E3/2 | ~/2 D3/2 | ~/2 C#3/2 | D3/1",
+          ],
+          SP(4, "upper"),
+          [
+            "MEL.LEAP.RECOVERY",
+            "MEL.LEAP.RUN",
+            "MEL.OUTLINE.DISSONANT",
+            "MEL.STEPWISE.SHARE",
+            "T3.CLOSE.MAJOR_THIRD",
+            "T3S.SYNC.OPEN_BAR_REST",
+          ],
+          "good",
+        ),
+      ],
+    },
+  ],
+  summary: [
+    "Tie each second half over; a dissonant tie is a suspension and steps down.",
+    "Over a held bass Fux allows a dissonant ligature.",
+    "A syncopated bass suspends below; at the cadence it may fall onto the leading tone under a diminished fifth.",
+  ],
+  drills: [CLASSES, MOTION],
+  sources: ["Fux, trans. Mann pp.94–103, Figs.135–153 (fourth species in three voices)"],
+};
+
+export const lesson135: Lesson = {
+  id: "13.5",
+  title: "Florid counterpoint in three voices",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "The florid voice mixes the values of the earlier species against two whole-note voices (Fux pp.104–106). Its rules are those of the fifth species, against each whole note; the harmony falls on the downbeat, or on the second half after a tie.",
+        three(
+          "ex-13.5-fig154",
+          "Fux's Fig.154: a florid line on top, the cantus in the middle, a bass in whole notes.",
+          [FIG154_UPPER, FUX_D_CF, FIG154_BASS],
+          SP(5, "middle"),
+          [
+            "CP1.MODE.FICTA_NONCADENTIAL",
+            "MEL.CLIMAX.REPEATED",
+            "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+            "MEL.LEAP.OUTLINE_NO_TURN",
+            "MEL.LEAP.RECOVERY",
+            "MEL.STEPWISE.SHARE",
+          ],
+          "good",
+        ),
+        three(
+          "ex-13.5-downbeat",
+          "Fig.154 changed in bar 3: D5 is struck on the downbeat, a dissonance against both whole notes. A dissonance on the downbeat must be tied over as a suspension.",
+          [
+            "r/2 A4/2 | ~/4 F4/4 A4/4 B4/4 | D5/4 G4/4 C5/2 | ~/4 B4/8 A4/8 B4/2 | ~/4 G4/4 B4/4 C#5/4 | D5/4 F5/4 E5/4 D5/4 | C5/4 F4/4 F5/2 | ~/4 E5/8 D5/8 E5/2 | ~/4 A4/4 D5/2 | ~/2 C#5/2 | D5/1",
+            FUX_D_CF,
+            FIG154_BASS,
+          ],
+          SP(5, "middle"),
+          [
+            "CP1.MODE.FICTA_NONCADENTIAL",
+            "CP5.VERT.DOWNBEAT_DISSONANCE",
+            "MEL.CLIMAX.REPEATED",
+            "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+            "MEL.LEAP.OUTLINE_NO_TURN",
+            "MEL.LEAP.RECOVERY",
+            "MEL.LEAP.RUN",
+            "MEL.STEPWISE.SHARE",
+          ],
+          "faulty",
+        ),
+      ],
+    },
+  ],
+  summary: [
+    "The florid voice keeps the fifth-species rules against each whole note.",
+    "The harmony falls on the downbeat, or on the second half after a tie.",
+    "A dissonant downbeat must be a suspension, tied over from a consonance.",
+  ],
+  drills: [CLASSES, MOTION],
+  sources: ["Fux, trans. Mann pp.104–106, Figs.154–159 (fifth species in three voices)"],
+};
+
 const K1 = "E5 D5 C5 G4 | A4 F4 G4 B4 | C5";
 const K1_BASS = "C3 B2 C3 E3 | F3 D3 E3 G3 | C3";
 const K1_MIDDLE = "C4 G4 E4 C4 | C4 D4 C4 D4 | E4";

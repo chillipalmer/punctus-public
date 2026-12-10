@@ -6,6 +6,8 @@
  */
 import {
   classify,
+  classifyOver,
+  type Floor,
   interval,
   intervalName,
   melodic,
@@ -90,6 +92,7 @@ export function analyse3(
   cfPosition: "lower" | "upper",
   fragment = false,
   params: Params3 = DEFAULT_PARAMS3,
+  floor: Floor | null = null,
 ): Analysis3 {
   const F: Finding3[] = [];
   const deferred = new Set<string>();
@@ -117,9 +120,14 @@ export function analyse3(
     const [lo, up] = lowUp(e);
     return interval(lo, up);
   };
+  /** classify(), reckoned from the third voice where there is one (three voices). */
+  const vclass = (e: { bar: number; pitch: Pitch | null }, iv: Interval) =>
+    floor
+      ? classifyOver(iv, cf[e.bar] as Pitch, e.pitch as Pitch, floor.pitches[e.bar], floor.tritone)
+      : classify(iv);
   const consonant = (e: Ev3 | null | undefined) => {
     const iv = ivOf(e);
-    return iv !== null && classify(iv) !== "dissonant";
+    return iv !== null && !!e && vclass(e, iv) !== "dissonant";
   };
   const direct = (m: string) => m === "similar" || m === "parallel";
 
@@ -206,7 +214,7 @@ export function analyse3(
     const iv = ivOf(e);
     if (!iv) return;
     const p = e.pitch as Pitch;
-    const diss = classify(iv) === "dissonant";
+    const diss = vclass(e, iv) === "dissonant";
     const prev = k > 0 ? (sounding[k - 1] as Ev3) : null;
     const nxt = sounding[k + 1] ?? null;
     if (diss && e.beat === 0)

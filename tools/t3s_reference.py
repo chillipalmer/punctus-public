@@ -247,7 +247,7 @@ def analyse(final, species, voices, cf, params=FUX_LITERAL, fragment=False):
     for w in whole:
         other = [x for x in whole if x != w][0]
         position = "lower" if VOICES.index(w) > VOICES.index(mv) else "upper"
-        found, _ = analyser(final, wline[w], sbars, position, not complete, sp_params,
+        found, _ = analyser(final, wline[w], sbars, position, fragment, sp_params,
                             floor=wline[other], floor_tritone=params.floor_tritone)
         for f in found:
             if f.rule.startswith(DROP):

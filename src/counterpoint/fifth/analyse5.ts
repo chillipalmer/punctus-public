@@ -10,6 +10,8 @@
  */
 import {
   classify,
+  classifyOver,
+  type Floor,
   interval,
   intervalName,
   melodic,
@@ -142,6 +144,7 @@ export function analyse5(
   cfPosition: "lower" | "upper",
   fragment = false,
   params: Params5 = DEFAULT_PARAMS5,
+  floor: Floor | null = null,
 ): Analysis5 {
   const F: Finding5[] = [];
   const deferred = new Set<string>();
@@ -169,13 +172,18 @@ export function analyse5(
     const [lo, up] = lowUp(e);
     return interval(lo, up);
   };
+  /** classify(), reckoned from the third voice where there is one (three voices). */
+  const vclass = (e: { bar: number; pitch: Pitch | null }, iv: Interval) =>
+    floor
+      ? classifyOver(iv, cf[e.bar] as Pitch, e.pitch as Pitch, floor.pitches[e.bar], floor.tritone)
+      : classify(iv);
   const diss = (e: Ev5 | null | undefined) => {
     const iv = ivOf(e);
-    return iv !== null && classify(iv) === "dissonant";
+    return iv !== null && !!e && vclass(e, iv) === "dissonant";
   };
   const consonant = (e: Ev5 | null | undefined) => {
     const iv = ivOf(e);
-    return iv !== null && classify(iv) !== "dissonant";
+    return iv !== null && !!e && vclass(e, iv) !== "dissonant";
   };
   const direct = (m: string) => m === "similar" || m === "parallel";
 
@@ -572,7 +580,7 @@ export function analyse5(
   for (const e of sounding) {
     if (e.tied || judged.has(e) || e.pitch === null) continue;
     const iv = ivOf(e);
-    if (!iv || classify(iv) !== "dissonant") continue;
+    if (!iv || vclass(e, iv) !== "dissonant") continue;
     if (e.pos === 0) {
       if (!fragment && e.bar === n - 1) continue;
       // the note before it is not entered yet: it may still be tied over into this one

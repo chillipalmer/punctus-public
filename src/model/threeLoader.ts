@@ -9,6 +9,7 @@ import { rat, ZERO, type Rational } from "../music/rational";
 import { parseKey } from "../counterpoint/tonal/key";
 import type { Voice3 } from "../counterpoint/three/params";
 import { fitRegister } from "./fixtureLoader";
+import { movingEvents } from "./threeSpecies";
 import { beatTimes, parseMetre } from "./tonalLoader";
 import { SCHEMA_VERSION, type MusicEvent, type Score, type Voice } from "./types";
 
@@ -26,6 +27,8 @@ export interface ThreeFixture {
   fragment?: boolean;
   /** Changes to the profile's three-voice settings (three/params.ts). */
   params?: Record<string, unknown>;
+  /** Species 2-5 (fixtures/three-voice-species.json): one voice moves, written "x/d" by bar. */
+  species?: 2 | 3 | 4 | 5;
 }
 
 export const PARTS: readonly Voice3[] = ["upper", "middle", "lower"];
@@ -58,7 +61,25 @@ export function threeFixtureToScore(f: ThreeFixture): Score {
         .flat()
         .map((x) => (x === "_" || x === "?" ? null : x))
     : [];
+  const moving = PARTS.find((v) => f.voices[v].includes("/"));
   const voices = PARTS.map((part): Voice => {
+    if (part === moving) {
+      const events = movingEvents(f.voices[part]);
+      if (
+        !events ||
+        events.length === 0 ||
+        Math.floor((events.at(-1)?.onset.n ?? 0) / (events.at(-1)?.onset.d ?? 1)) !== n - 1
+      )
+        throw new RangeError(`${f.id}: the ${part} voice does not fill ${n} bars`);
+      return {
+        id: part,
+        name: PART_LABEL[part],
+        role: "counterpoint",
+        ...fitRegister(events.flatMap((e) => (e.kind === "note" ? [e.pitch as Pitch] : []))),
+        editable: true,
+        events,
+      };
+    }
     const tokens = bars(f.voices[part]).flat();
     if (tokens.length !== n)
       throw new RangeError(`${f.id}: the ${part} voice has ${tokens.length} notes, not ${n}`);
@@ -76,7 +97,9 @@ export function threeFixtureToScore(f: ThreeFixture): Score {
       };
       return tok === "_"
         ? { ...base, kind: "slot" }
-        : { ...base, kind: "note", pitch: parsePitch(tok), tieToNext: false };
+        : tok === "r"
+          ? { ...base, kind: "rest" }
+          : { ...base, kind: "note", pitch: parsePitch(tok), tieToNext: false };
     });
     return {
       id: part,
@@ -105,8 +128,9 @@ export function threeFixtureToScore(f: ThreeFixture): Score {
     context: {
       exerciseId: f.id,
       type: "compose-counterpoint",
-      species: 1,
-      ratio: [1, 1],
+      ...(moving
+        ? { species: f.species ?? 2, movingVoiceId: moving }
+        : { species: 1 as const, ratio: [1, 1] as [number, number] }),
       cantusVoiceId: f.cf,
       fragment: f.fragment ?? false,
       practiceMode: "guided",

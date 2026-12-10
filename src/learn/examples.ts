@@ -215,6 +215,7 @@ export function threeExampleScore(ex: Example): Score {
     voices: { upper, middle, lower },
     ...(t.pins ? { harmony: t.pins } : {}),
     ...(t.fragment ? { fragment: true } : {}),
+    ...(t.species ? { species: t.species } : {}),
   });
   return {
     ...score,

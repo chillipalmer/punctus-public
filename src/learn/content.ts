@@ -19,7 +19,7 @@ import { lesson91, lesson92 } from "./unit9";
 import { lesson101, lesson102, lesson103 } from "./unit10";
 import { lesson111, lesson112, lesson113 } from "./unit11";
 import { lesson121, lesson122, lesson123, lesson124 } from "./unit12";
-import { lesson131, lesson141 } from "./unit13";
+import { lesson131, lesson132, lesson133, lesson134, lesson135, lesson141 } from "./unit13";
 import { lesson21, lesson22, lesson23, lesson24, lesson31, lesson32 } from "./units23";
 
 export type LessonStatus = "draft" | "reviewed";
@@ -107,6 +107,8 @@ export interface Example {
     fragment?: boolean;
     pins?: string;
     harmony?: string;
+    /** Species 2-5: one voice moves, written "x/d" by bar (fixtures/three-voice-species.json). */
+    species?: 2 | 3 | 4 | 5;
   };
   /** The motion between each pair of bars (two voices). Checked by the tests. */
   motions?: Motion[];
@@ -543,8 +545,8 @@ export const UNITS: Unit[] = [
     id: 13,
     title: "Three voices",
     blurb:
-      "Fux's first species in three voices: the full triad, parallels between every pair, hidden fifths by pair, and the close.",
-    lessons: [lesson131],
+      "Fux's species in three voices: the full triad, parallels between every pair, hidden fifths by pair, the close, and one voice moving in each later species.",
+    lessons: [lesson131, lesson132, lesson133, lesson134, lesson135],
   },
   {
     id: 10,

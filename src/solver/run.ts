@@ -6,6 +6,7 @@ import { verifyElaboration } from "../counterpoint/linkSolve";
 import { isDivided } from "../counterpoint/tonal/dividedScore";
 import { isThree } from "../counterpoint/three/score";
 import { threeSolutions } from "../counterpoint/three/solve";
+import { threeSpeciesSolutions } from "../counterpoint/three/solveSpecies";
 import { errorDrill } from "../library/drills";
 import { generateExercise } from "../library/generator";
 import type { Score } from "../model/types";
@@ -33,8 +34,16 @@ export function runJob(job: Job): JobResult {
   if ("score" in job && isThree(job.score)) {
     if (job.kind === "corrections") return { kind: "corrections", corrections: [] };
     if (job.kind === "dead-end") return { kind: "dead-end", deadEnd: null };
-    if (job.kind === "solutions")
-      return { kind: "solutions", solutions: threeSolutions(job.score, job.count) };
+    if (job.kind === "solutions") {
+      const sp = job.score.context?.species;
+      return {
+        kind: "solutions",
+        solutions:
+          sp === 2 || sp === 3 || sp === 4 || sp === 5
+            ? threeSpeciesSolutions(job.score, job.count)
+            : threeSolutions(job.score, job.count),
+      };
+    }
   }
   switch (job.kind) {
     case "corrections": {

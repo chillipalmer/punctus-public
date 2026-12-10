@@ -12,6 +12,7 @@ import { analyse } from "../counterpoint/analysis";
 import type { Score } from "../model/types";
 import { dividedAnswer, floridAnswer } from "../library/kennan";
 import { threeAnswer } from "../library/three";
+import { threeSpeciesAnswer } from "../library/threeSpecies";
 import { isThree } from "../counterpoint/three/score";
 import { isDivided } from "../counterpoint/tonal/dividedScore";
 import { pitchName, type Pitch } from "../music/pitch";
@@ -111,7 +112,7 @@ export function useSolutions(score: Score, asked: boolean): Pending<RankedSoluti
     }
     if (isThree(score)) {
       // three voices: the answer Punctus keeps comes first, then the ones the solver writes now
-      const answer = threeAnswer(score);
+      const answer = threeAnswer(score) ?? threeSpeciesAnswer(score);
       if (r === "idle" || r === undefined || !answer) return r;
       const remarks = analyse(answer).findings.filter((f) => f.severity !== "info").length;
       const same = (x: RankedSolution) =>

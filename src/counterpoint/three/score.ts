@@ -14,6 +14,8 @@ import { label } from "../tonal/harmony";
 import { keyOf } from "../tonal/key";
 import { pinsOf, severityOf, strengths } from "../tonal/score";
 import { analyseModal3, analyseTonal3, type Finding3, type Lines, type Reading3 } from "./engine";
+import { analyseSpecies3, type EvS, type MovingSpecies } from "./species";
+import { evsOfVoice } from "../../model/threeSpecies";
 import { judgesThree, params3v, type Params3, type Voice3 } from "./params";
 
 export const THREE_RULE_VERSION = "0.1.0";
@@ -139,6 +141,15 @@ export function analyseThreeScore(score: Score, profile: ResolvedProfile): Three
       unsupported:
         "this exercise is modal, and the Tonal (Kennan) rules judge major and minor keys: choose one of their exercises",
     };
+  const sp = score.context?.species;
+  if (sp === 2 || sp === 3 || sp === 4 || sp === 5) {
+    if (p.family !== "modal" || score.frame.kind !== "mode")
+      return {
+        ...none,
+        unsupported: "three voices in the later species are judged by Fux's rules",
+      };
+    return analyseSpeciesScore(score, profile, p, sp);
+  }
   const got = linesOf(score);
   if (typeof got === "string") return { ...none, unsupported: got };
   const { lines, cf, n } = got;
@@ -272,3 +283,102 @@ function toFinding(score: Score, f: Finding3, n: number): Finding {
 /** The numerals of a three-voice tonal score, per beat. */
 export const numerals3 = (reading: readonly (Reading3 | null)[], have: readonly boolean[]) =>
   have.map((h, i) => (h ? (reading[i] ? label(reading[i] as Reading3) : "?") : null));
+
+/** The moving voice of a three-voice exercise in species 2-5: as the exercise names it, else the
+ * added voice with notes shorter than a bar. */
+export function movingPart(score: Score): Voice3 | null {
+  const id = score.context?.movingVoiceId;
+  if (id) return partOf(score, id);
+  const cf = score.context?.cantusVoiceId;
+  const i = score.voices.findIndex(
+    (v) => v.id !== cf && v.role !== "cantus" && v.events.some((e) => e.duration.n < e.duration.d),
+  );
+  return VOICE_ORDER[i] ?? null;
+}
+
+/** Three voices with one moving in species 2-5 (species.ts) on a score. */
+function analyseSpeciesScore(
+  score: Score,
+  profile: ResolvedProfile,
+  p: Params3,
+  species: MovingSpecies,
+): ThreeAnalysis {
+  const none = { findings: [], deferred: [], reading: [], have: [] };
+  const ex = score.context;
+  if (!ex || score.frame.kind !== "mode") return { ...none, unsupported: "no mode" };
+  const cfIdx = score.voices.findIndex(
+    (v) => v.id === ex.cantusVoiceId || (!ex.cantusVoiceId && v.role === "cantus"),
+  );
+  const cf = VOICE_ORDER[cfIdx];
+  const mv = movingPart(score);
+  if (!cf || !mv || mv === cf) return { ...none, unsupported: "no moving voice" };
+  const n = (score.voices[cfIdx] as Voice).events.length;
+  const voices = {} as Record<Voice3, EvS[]>;
+  for (const [k, v] of score.voices.entries()) {
+    const part = VOICE_ORDER[k] as Voice3;
+    const evs = evsOfVoice(v, n);
+    if (typeof evs === "string") return { ...none, unsupported: evs };
+    if (part !== mv && (evs.length !== n || evs.some((e) => e.dur !== 8)))
+      return { ...none, unsupported: "the voices beside the moving one have one whole note a bar" };
+    voices[part] = evs;
+  }
+  const fragment = ex.fragment ?? false;
+  const F = analyseSpecies3(
+    { final: score.frame.final, species, voices, moving: mv, cf, fragment },
+    p,
+    profile,
+  );
+  const findings = F.map((f) => toFindingByBar(score, f, n));
+  const have = Array.from({ length: n }, (_, i) =>
+    VOICE_ORDER.every((v) =>
+      voices[v].filter((e) => e.bar === i).every((e) => e.pitch !== null || e.rest),
+    ),
+  );
+  const complete = have.every(Boolean);
+  const deferred =
+    !complete && !fragment ? [{ ruleId: "T3.CLOSE", needs: "all three voices" }] : [];
+  return { findings, deferred, reading: [], have };
+}
+
+/** A finding of species.ts on the score: the notes of its voices in its bars. */
+function toFindingByBar(score: Score, f: Finding3, n: number): Finding {
+  const end = endOf(f, n);
+  const voices = voicesOf(score, f);
+  const first = f.from ?? f.at;
+  const last = f.from !== undefined ? f.at : end;
+  const inBars = (e: { onset: { n: number; d: number } }) => {
+    const bar = Math.floor(e.onset.n / e.onset.d) + 1;
+    return bar >= first && bar <= last;
+  };
+  const mvId = score.context?.movingVoiceId;
+  const at = (e: { onset: { n: number; d: number } }) => {
+    const t = (e.onset.n * 8) / e.onset.d;
+    return { bar: Math.floor(t / 8), pos: t % 8 };
+  };
+  const marked = (e: { onset: { n: number; d: number } }) =>
+    (f.marks ?? []).some((m) => m.bar === at(e).bar && m.pos === at(e).pos);
+  const notes: NoteRef[] = [];
+  for (const v of voices)
+    for (const e of v.events) {
+      if (e.kind !== "note") continue;
+      if (f.marks && v.id === mvId ? marked(e) : inBars(e))
+        notes.push({ voiceId: v.id, eventId: e.id });
+    }
+  return {
+    id: "",
+    ruleId: f.rule,
+    ruleVersion: THREE_RULE_VERSION,
+    severity: f.severity,
+    origin: "style",
+    status: "confirmed",
+    bars: [f.from ?? f.at, f.from !== undefined ? f.at : end],
+    span: {
+      start: rat((f.from ?? f.at) - 1),
+      end: rat(f.from !== undefined ? f.at : end),
+      notes,
+      voices: voices.map((v) => v.id),
+    },
+    ...(f.case === undefined ? {} : { case: f.case }),
+    message: { key: f.rule, args: { detail: f.detail, start: f.at, end } },
+  };
+}

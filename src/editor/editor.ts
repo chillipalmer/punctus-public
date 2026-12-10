@@ -133,8 +133,12 @@ const fourth = (score: Score) => score.context?.species === 4;
 const fifth = (score: Score) => score.context?.species === 5;
 /** Divided activity (rulebook-tonal-divided.md): both voices on a pulse grid. */
 const divided = (score: Score) => score.context?.basis !== undefined;
-/** Species whose pitch edits keep ties right (see edit4). */
-const tied = (score: Score) => fourth(score) || fifth(score) || divided(score);
+/** Three voices, one moving in species 2-5 (rulebook-three-voice-species.md): its voice. */
+const movingId = (score: Score) => score.context?.movingVoiceId;
+/** Species whose pitch edits keep ties right (see edit4); in three voices the second and third
+ * species may tie into the cadence (Fux Figs.121-123). */
+const tied = (score: Score) =>
+  fourth(score) || fifth(score) || divided(score) || movingId(score) !== undefined;
 const refOf = (voice: Voice, e: MusicEvent): NoteRef => ({ voiceId: voice.id, eventId: e.id });
 
 /**
@@ -291,6 +295,15 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
   if (!at) return state;
   const { voice, index, event } = at;
 
+  // three voices with one moving: values, ties and rests belong to the moving voice
+  const mvId = movingId(state.score);
+  if (
+    mvId &&
+    voice.id !== mvId &&
+    (cmd.type === "toggle-tie" || cmd.type === "toggle-rest" || cmd.type === "set-duration")
+  )
+    return { ...state, notice: "This voice is in whole notes: one note in each bar." };
+
   switch (cmd.type) {
     case "letter":
       return write(state, [
@@ -329,6 +342,11 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
     case "toggle-tie": {
       if (!tied(state.score))
         return { ...state, notice: "Ties belong to fourth and fifth species exercises." };
+      if (mvId && (state.score.context?.species === 2 || state.score.context?.species === 3)) {
+        // the ligature at the cadence (T3S.LIGATURE.PLACE judges where it goes)
+        if (!syncTiming(state.score).onBeat(event) || index === 0)
+          return { ...state, notice: "Tie into a downbeat: select the first note of a bar." };
+      }
       const prev = voice.events[index - 1];
       const next = voice.events[index + 1];
       // on a downbeat: the tie into this note; on a second half: the tie out of it
