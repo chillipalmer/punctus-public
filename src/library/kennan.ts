@@ -202,7 +202,57 @@ export function kennanExercise(
  * solver and checked by src/library/kennan.test.ts: shown among the solutions, since the search
  * may not reach one in the time it has, above all in 4:1.
  */
-export const KENNAN_FLORID_ANSWERS: Readonly<Record<string, string>> = {};
+export const KENNAN_FLORID_ANSWERS: Readonly<Record<string, string>> = {
+  "kennan-k1-below-2to1": "C4 B3 D4 B3 A3 G3 B3 A3 G3 F3 G3 A3 B3 C4 A3 G3 C4",
+  "kennan-k1-below-3to1":
+    "C4 B3 C4 B3 C4 B3 A3 G3 F3 E3 D3 E3 D3 C3 B2 C3 B2 D3 E3 D3 C3 F3 G3 A3 C3",
+  "kennan-k1-below-4to1":
+    "C4 D4 C4 B3 A3 B3 C4 D4 B3 C4 B3 A3 C4 D4 B3 A3 C4 B3 C4 B3 A3 C4 D4 A3 B3 C4 B3 C4 A3 G3 F3 D3 C3",
+  "kennan-k2-above-2to1": "A4 C5 B4 A4 C5 B4 C5 D5 B4 A4 G4 F#4 A4 B4 C5 D5 C5 B4 A4",
+  "kennan-k2-above-3to1":
+    "A4 G4 F4 E4 G4 E4 D4 E4 F4 E4 G4 F4 E4 F4 E4 F4 E4 D4 F4 G4 E4 F4 G4 F4 E4 F4 D4 C4",
+  "kennan-k2-above-4to1":
+    "C4 E4 F4 E4 A4 C5 B4 C5 D5 B4 C5 B4 D5 E5 F5 D5 B4 C5 D5 E5 A4 G4 F4 E4 D4 C4 D4 E4 F4 E4 F4 G4 E4 D4 E4 F4 C4",
+  "kennan-k3-above-2to1": "A4 F#4 G4 A4 G4 F#4 A4 B4 C5 B4 A4 G4 B4 A4 G4",
+  "kennan-k3-above-3to1": "C4 D4 E4 C4 D4 C4 D4 C4 D4 E4 D4 C4 D4 E4 D4 C4 D4 C4 D4 C4 A4 G4",
+  "kennan-k3-above-4to1":
+    "C4 D4 E4 D4 C4 D4 C4 D4 E4 D4 C4 D4 E4 D4 C4 E4 D4 C4 D4 E4 C4 D4 C4 E4 G4 A4 B4 F#4 G4",
+  "kennan-k4-below-2to1": "F3 D3 C3 E3 F3 D3 E3 D3 E3 F3 G3 A3 Bb3 A3 C4 G3 F3",
+  "kennan-k4-below-3to1":
+    "F3 G3 F3 E3 D3 E3 F3 E3 G3 F3 E3 D3 E3 F3 E3 F3 G3 A3 F3 G3 A3 Bb3 C4 D4 F3",
+  "kennan-k4-below-4to1":
+    "F3 G3 A3 G3 F3 E3 F3 E3 G3 E3 D3 E3 F3 E3 F3 E3 D3 C3 D3 E3 F3 E3 D3 C3 E3 D3 F3 E3 D3 C3 D3 C3 F3",
+  "kennan-k5-above-2to1": "G4 A4 B4 C5 A4 G4 F#4 G4 A4 B4 A4 B4 C5 D5 B4 A4 G4",
+  "kennan-k5-above-3to1":
+    "D4 E4 D4 E4 D4 E4 D4 C4 D4 C4 E4 D4 E4 D4 E4 C4 D4 E4 D4 E4 C4 D4 E4 C4 D4",
+  "kennan-k5-above-4to1":
+    "G4 A4 G4 F#4 E4 D4 E4 D4 G4 A4 G4 A4 E4 D4 E4 D4 G4 A4 G4 A4 D4 E4 D4 E4 C4 E4 D4 E4 C4 D4 E4 C4 D4",
+  "kennan-k6-below-2to1": "D4 C#4 B3 A3 B3 A3 G3 A3 B3 C#4 B3 A3 G3 F#3 E3 D3 A3 G3 D4",
+  "kennan-k6-below-3to1":
+    "D3 B2 A2 B2 G2 A2 B2 A2 B2 C#3 D3 B2 D3 E3 D3 E3 D3 E3 D3 E3 D3 E3 D3 E3 D3 A3 B3 D3",
+  "kennan-k6-below-4to1":
+    "D3 C#3 D3 E3 F#3 E3 D3 E3 B2 A2 G2 B2 D3 E3 D3 E3 F#3 G3 A3 G3 B3 A3 B3 A3 G3 F#3 A3 G3 F#3 E3 D3 E3 F#3 G3 A3 G3 D4",
+  "kennan-k7-below-2to1": "D4 C4 Bb3 A3 C4 Bb3 A3 C4 D4 C4 Bb3 A3 G3 A3 Bb3 C4 G3 F3 Bb3",
+  "kennan-k7-below-3to1":
+    "D4 C4 D4 A3 G3 F3 A3 G3 F3 G3 F3 G3 F3 G3 A3 Bb3 G3 C4 D4 C4 D4 C4 D4 G3 F3 G3 F3 Bb3",
+  "kennan-k7-below-4to1":
+    "D4 C4 D4 C4 Bb3 C4 A3 F3 G3 F3 G3 A3 Bb3 A3 G3 A3 F3 D3 F3 G3 A3 Bb3 G3 Eb3 C3 D3 C3 D3 Eb3 D3 C3 D3 Eb3 F3 G3 F3 Bb3",
+  "kennan-k8-below-2to1":
+    "G3 E3 F3 D3 E3 F3 G3 A3 G3 F3 E3 D3 E3 D3 E3 D3 E3 F3 G3 A3 G3 F3 G3 F3 C4 D4 F3",
+  "kennan-k8-below-3to1":
+    "G3 A3 E3 F3 G3 F3 E3 G3 F3 G3 E3 F3 E3 F3 E3 F3 G3 F3 E3 F3 G3 E3 F3 D3 E3 F3 E3 F3 E3 F3 D3 F3 E3 D3 F3 G3 F3 C4 D4 F3",
+  "kennan-k8-below-4to1":
+    "E3 F3 E3 F3 G3 A3 G3 F3 E3 D3 E3 F3 D3 E3 F3 E3 D3 E3 F3 E3 G3 F3 E3 F3 D3 E3 F3 E3 D3 C3 A2 G2 C3 D3 C3 D3 E3 D3 E3 D3 C3 D3 E3 F3 G3 F3 G3 A3 Bb3 C4 D4 G3 F3",
+  "kennan-k9-below-2to1":
+    "G3 F3 E3 F3 D3 C3 D3 C3 E3 F3 D3 Eb3 F3 C3 E3 F#3 G3 A3 G3 F3 E3 A3 C4 D4 G3",
+  "kennan-k9-below-3to1":
+    "G3 F3 Eb3 D3 E3 F#3 G3 F3 D3 E3 G3 A3 Bb3 G3 F3 Eb3 D3 C3 A3 D3 C3 D3 C3 D3 E3 F3 E3 G3 F3 D3 C3 D3 E3 F3 D3 C3 G3",
+  "kennan-k10-above-2to1": "B4 A4 B4 A4 G#4 F#4 E4 A4 B4 A4 C#5 E5 G#4 A4 G#4 F#4 E4",
+  "kennan-k10-above-3to1":
+    "E4 F#4 E4 D#4 E4 D#4 F#4 E4 F#4 E4 D#4 E4 F#4 G#4 A4 E4 F#4 E4 D#4 E4 D#4 E4 C#4 D#4 E4",
+  "kennan-k10-above-4to1":
+    "E5 B4 A4 B4 E4 A4 B4 A4 G#4 F#4 A4 B4 C#5 B4 A4 B4 E4 F#4 E4 D#4 F#4 E4 D#4 E4 C#4 E4 D#4 E4 C#4 E4 D#4 C#4 G#4",
+};
 
 /** The kept answer of a tonal florid exercise, if it has one. */
 export function floridAnswer(score: Score): Pitch[] | null {

@@ -27,7 +27,6 @@ export interface TonalFixture {
   ratio?: number;
 }
 
-
 /** "4/4", "3/4", "2/2", "4/2", "C" as a metre counted in bars (model/types.ts Metre). */
 export function parseMetre(s: string): Metre {
   const [top, bottom] = s === "C" ? [4, 4] : s.split("/").map(Number);
@@ -68,7 +67,9 @@ export function tonalFixtureToScore(f: TonalFixture, profileVersion = "0.4.0"): 
     throw new RangeError(`${f.id}: the voices have different bars`);
   const beatsN = shape.reduce((a, b) => a + b, 0);
   if (ratio > 1 && cptBars.flat().length !== (beatsN - 1) * ratio + 1)
-    throw new RangeError(`${f.id}: the counterpoint needs ${ratio} notes a beat and one at the end`);
+    throw new RangeError(
+      `${f.id}: the counterpoint needs ${ratio} notes a beat and one at the end`,
+    );
   const first = shape[0] ?? 0;
   if (first < metre.beats) metre.pickup = rat(first, metre.beats);
   const times = beatTimes(shape, metre.beats);
