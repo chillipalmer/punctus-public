@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { profileDifferences } from "../counterpoint/profileDiff";
+import { familyOf } from "../counterpoint/settings";
 import { PROFILES } from "../counterpoint/profiles";
 import { ruleTitle } from "../feedback/explanations";
 import { ALL_CANTUS } from "../library/cantus";
@@ -215,15 +216,19 @@ export function SettingsPanel({
   settings,
   onChange,
   onLeaveClass,
+  onRules,
   durable,
 }: {
   settings: Settings;
   onChange: (patch: Partial<Settings>) => void;
   onLeaveClass: () => void;
+  /** Opens the rule selector. */
+  onRules: () => void;
   durable: boolean;
 }) {
   const cls = settings.class;
   const profileId = cls?.profileId ?? settings.profileId;
+  const changed = Object.keys(settings.ruleChanges[profileId] ?? {}).length;
   return (
     <section className="settings" data-testid="settings" aria-labelledby="settings-title">
       <h2 id="settings-title">Settings</h2>
@@ -271,6 +276,18 @@ export function SettingsPanel({
             </div>
           );
         })}
+        {!cls && familyOf(profileId).length > 0 && (
+          <div className="customise">
+            <button type="button" data-testid="customise-rules" onClick={onRules}>
+              Customise these rules
+            </button>{" "}
+            <span className="hint">
+              {changed
+                ? `${changed} ${changed === 1 ? "change" : "changes"} from ${PROFILES[profileId]?.label.replace(/ — draft$/, "")}`
+                : "Change any rule where the books disagree"}
+            </span>
+          </div>
+        )}
       </fieldset>
       <Choice<Theme>
         name="theme"

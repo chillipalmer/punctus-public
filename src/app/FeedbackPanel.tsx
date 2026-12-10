@@ -27,6 +27,8 @@ interface Props {
   emptyText?: string | undefined;
   /** The repair controls for an open finding. */
   fixFor: (f: Finding) => ReactNode;
+  /** "Change this rule": shown with the explanation when the rule selector has a setting for it. */
+  ruleFor?: (f: Finding) => ReactNode;
 }
 
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -46,6 +48,7 @@ export function FeedbackPanel({
   stale,
   deadEnd,
   fixFor,
+  ruleFor,
   emptyText,
 }: Props) {
   const list = useRef<HTMLOListElement>(null);
@@ -143,6 +146,7 @@ export function FeedbackPanel({
                       {f.origin === "lesson" ? " (set by this exercise)" : ""}
                     </p>
                     {fixFor(f)}
+                    {ruleFor?.(f)}
                   </div>
                 )}
               </li>

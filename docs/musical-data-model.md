@@ -163,7 +163,7 @@ type Severity = 'error' | 'warning' | 'suggestion' | 'info';
 type ProfileOverrides = Pick<Profile, 'rules' | 'params'>;   // user or lesson tweaks, stored on the score
 ```
 
-The parameter names are those of `counterpoint-rulebook.md` §5 and the reference checker's `Params`. The effective profile is `base ⊕ overrides`, resolved once per analysis and stored in each finding as `profileId@version` plus a hash of the overrides.
+The parameter names are those of `counterpoint-rulebook.md` §5 and the reference checker's `Params`. The effective profile is `base ⊕ overrides`, resolved once per analysis and stored in each finding as `profileId@version` plus a hash of the overrides. Overrides hold `rules`, `params` and, for species 2–5, `species` (changes to each species' parameter table); the student's rule selector writes them (`rule-profile-comparison.md` §11).
 
 ---
 

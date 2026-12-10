@@ -1,0 +1,85 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { analyse } from "../analysis";
+import { thirdFixtureToScore } from "../../model/fixtureLoader";
+import { resolveProfile } from "../profiles";
+import {
+  baseValue,
+  cleanChanges,
+  compile,
+  currentValue,
+  disagreements,
+  familyOf,
+  settingById,
+  settingsFor,
+  SCOPES,
+} from ".";
+
+describe("the rule selector's settings", () => {
+  it("lists only settings where the modal profiles disagree", () => {
+    const all = disagreements();
+    for (const s of all) {
+      const vs = familyOf("strict-fux-2v").map((id) => JSON.stringify(baseValue(id, s)));
+      expect(new Set(vs).size, s.id).toBeGreaterThan(1);
+    }
+  });
+
+  it("offers nothing for the tonal profile, which has no rival yet", () => {
+    expect(familyOf("kennan-tonal-1to1")).toEqual([]);
+  });
+
+  it("has every species page filled and ids unique", () => {
+    const ids = disagreements().map((s) => s.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const s of SCOPES) expect(settingsFor(s).length, s).toBeGreaterThan(0);
+    expect(settingsFor("all").length).toBeGreaterThan(0);
+  });
+
+  it("compiles each change so the resolved profile reads it back", () => {
+    for (const s of disagreements()) {
+      const other = familyOf("strict-fux-2v")
+        .map((id) => baseValue(id, s))
+        .find((v) => JSON.stringify(v) !== JSON.stringify(baseValue("strict-fux-2v", s)));
+      const changes = cleanChanges("strict-fux-2v", { [s.id]: other });
+      expect(Object.keys(changes), s.id).toEqual([s.id]);
+      const p = resolveProfile({
+        id: "strict-fux-2v",
+        version: "1.0.0",
+        overrides: compile(changes) as never,
+      });
+      expect(JSON.stringify(currentValue(p, s)), s.id).toBe(JSON.stringify(other));
+    }
+  });
+
+  it("drops unknown settings, bad values and values equal to the profile's", () => {
+    const s = settingById("all:major_sixth_up");
+    expect(s).toBeDefined();
+    expect(
+      cleanChanges("strict-fux-2v", {
+        "all:major_sixth_up": "error",
+        "all:nonsense": "off",
+        "3:third_beat": "sometimes",
+      }),
+    ).toEqual({});
+    expect(cleanChanges("strict-fux-2v", { "all:major_sixth_up": "off" })).toEqual({
+      "all:major_sixth_up": "off",
+    });
+  });
+
+  it("changes the findings: the ascending cambiata (F3-10) allowed on the strict profile", () => {
+    const fx = (
+      JSON.parse(readFileSync("fixtures/third-species.json", "utf8")) as {
+        fixtures: { id: string }[];
+      }
+    ).fixtures.find((f) => f.id === "F3-10");
+    const score = thirdFixtureToScore(fx as never);
+    const rules = (overrides?: unknown) =>
+      analyse({
+        ...score,
+        profile: { id: "strict-fux-2v", version: "1.0.0", ...(overrides ? { overrides } : {}) },
+      } as never).findings.map((f) => f.ruleId);
+    expect(rules()).toContain("CP3.CAMBIATA.UP");
+    const changes = cleanChanges("strict-fux-2v", { "3:cambiata_up": "off" });
+    expect(rules(compile(changes))).not.toContain("CP3.CAMBIATA.UP");
+  });
+});

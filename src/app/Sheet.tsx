@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "./icons";
 
-export type SheetName = "progress" | "settings";
+export type SheetName = "progress" | "settings" | "rules";
 
 /**
  * A panel that slides in from the right over the page (Progress, Settings): a modal dialog, so

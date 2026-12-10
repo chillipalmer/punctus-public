@@ -2189,3 +2189,207 @@ button.icon svg.icon-filled {
   margin-left: 0;
   padding-left: 0;
 }
+
+/* the rule selector (RuleSelector.tsx): the settings where the books disagree */
+.rules-chip {
+  gap: 8px;
+  cursor: pointer;
+  color: var(--ink);
+  font: inherit;
+}
+
+.rules-badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.settings .customise {
+  margin-top: 12px;
+}
+
+.rules button.link,
+.rule-row button.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+
+.rules h2 {
+  margin: 8px 0 4px;
+}
+
+.rules-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.rules-bar select {
+  min-height: var(--control-h);
+}
+
+.rules-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.rules-pages > button {
+  min-height: var(--control-h);
+  padding: 0 12px;
+  border: 1px solid var(--control-edge);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.rules-pages > button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.rules-count {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.rules-only {
+  display: block;
+  margin: 8px 0 4px;
+}
+
+.rules-group h3 {
+  margin: 20px 0 8px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rule-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--score);
+}
+
+.rule-row.focused {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.rule-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.rule-what {
+  flex: 1 1 240px;
+}
+
+.rule-what h4 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.rule-what p,
+.rule-basis,
+.rule-changed {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.rule-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.rule-seg > button {
+  min-height: calc(var(--control-h) - 6px);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.rule-seg > button[aria-pressed="true"] {
+  background: var(--score);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.rule-set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rule-number input {
+  width: 5em;
+  min-height: var(--control-h);
+}
+
+.rule-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rule-chips li {
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.rule-chips li b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.rule-chips li.current {
+  outline: 1.5px solid var(--accent);
+  background: var(--score);
+}

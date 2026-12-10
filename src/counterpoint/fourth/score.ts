@@ -13,7 +13,7 @@ import type { ResolvedProfile } from "../profiles";
 import { SEVERITIES, type AnalysisResult, type Finding } from "../types";
 import { NEEDS4 } from "../../feedback/fourth";
 import { analyse4, type Ev4 } from "./analyse4";
-import { PROFILES4, params4 } from "./params";
+import { PROFILES4, params4, type Params4 } from "./params";
 
 export interface FourthInput {
   cantus: Voice;
@@ -112,7 +112,14 @@ export function analyseFourth(
   if (score.frame.kind !== "mode")
     return { ...base, unsupported: "fourth species needs a modal frame" };
   const fragment = score.context?.fragment ?? false;
-  const r = analyse4(score.frame.final, cf, bars, cfPosition, fragment, params4(profile.id));
+  const r = analyse4(
+    score.frame.final,
+    cf,
+    bars,
+    cfPosition,
+    fragment,
+    params4(profile.id, profile.species["4"] as Partial<Params4> | undefined),
+  );
 
   const refOf = (e: Ev4): NoteRef | null => {
     const m = eventAt(e.bar, e.beat);

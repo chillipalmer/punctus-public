@@ -6,6 +6,7 @@
 import type { Finding } from "../counterpoint/types";
 import { DEFAULT_PROFILE, PROFILES } from "../counterpoint/profiles";
 import { isSound, type Sound } from "../audio/sound";
+import { cleanChanges, type Value } from "../counterpoint/settings";
 
 export const RECORD_VERSION = 2;
 
@@ -36,6 +37,12 @@ export interface Settings {
   /** The sound all music plays with. */
   sound: Sound;
   class: ClassSettings | null;
+  /**
+   * The student's own rule changes (the rule selector), kept per profile they start from, so
+   * switching profiles and back keeps them. Only settings where the books disagree; only values
+   * that differ from that profile's.
+   */
+  ruleChanges: Record<string, Record<string, Value>>;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -48,6 +55,7 @@ export const DEFAULT_SETTINGS: Settings = {
   textSize: "normal",
   sound: "tone",
   class: null,
+  ruleChanges: {},
 };
 
 /** One exercise in progress or done, keyed by the exercise's score id. */
@@ -145,7 +153,20 @@ export function readSettings(raw: unknown): Settings {
     textSize: pick(r.textSize, ["normal", "large", "larger"], d.textSize),
     sound: isSound(r.sound) ? r.sound : d.sound,
     class: readClass(r.class),
+    ruleChanges: readRuleChanges(r.ruleChanges),
   };
+}
+
+/** Rule changes from storage: unknown profiles, settings and values are dropped. */
+export function readRuleChanges(raw: unknown): Record<string, Record<string, Value>> {
+  const out: Record<string, Record<string, Value>> = {};
+  if (typeof raw !== "object" || raw === null) return out;
+  for (const [id, changes] of Object.entries(raw)) {
+    if (!PROFILES[id]) continue;
+    const c = cleanChanges(id, changes);
+    if (Object.keys(c).length) out[id] = c;
+  }
+  return out;
 }
 
 export function readClass(raw: unknown): ClassSettings | null {
