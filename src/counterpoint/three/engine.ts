@@ -178,6 +178,18 @@ function progressionRules(lines: Lines, n: number, p: Params3, add: Add, tonal: 
   }
 }
 
+/** The progression rules alone, for the solver's look at two chords (solve.ts). */
+export function progressionFindings(
+  lines: Lines,
+  n: number,
+  p: Params3,
+  tonal: boolean,
+): Finding3[] {
+  const { F, add } = collector();
+  progressionRules(lines, n, p, add, tonal);
+  return F;
+}
+
 function crossingRules(lines: Lines, n: number, p: Params3, add: Add) {
   if (p.crossing === "off") return;
   for (let i = 0; i < n; i++)
@@ -314,7 +326,7 @@ function hasFullTriad(bass: Pitch, mid: Pitch, top: Pitch): boolean {
 }
 
 /** One voice steps down to the final and the other up to it, from a third or a sixth. */
-function clausula(a1: Pitch, b1: Pitch, a2: Pitch, b2: Pitch, finalPc: number): boolean {
+export function clausula(a1: Pitch, b1: Pitch, a2: Pitch, b2: Pitch, finalPc: number): boolean {
   const pc = (x: Pitch) => ((midi(x) % 12) + 12) % 12;
   if (pc(a2) !== finalPc || pc(b2) !== finalPc) return false;
   const da = midi(a2) - midi(a1);

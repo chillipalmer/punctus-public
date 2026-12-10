@@ -15,6 +15,8 @@ import {
 import { PROFILES } from "../counterpoint/profiles";
 import type { Score } from "../model/types";
 import type { Position } from "./exercises";
+import type { Voice3 } from "../counterpoint/three/params";
+import { threeFixtureToScore } from "../model/threeLoader";
 
 export interface HistoricalModel {
   /** The fixture id of the same music. */
@@ -47,6 +49,8 @@ export interface HistoricalModel {
   cfAltered?: number[];
   /** [3, 1]: a ternary 3:1 setting, shown beside 3:1 exercises only (rulebook-second-species.md §8). */
   ratio?: [3, 1];
+  /** A three-voice setting (Gradus Part II): its three parts and which holds the cantus. */
+  three?: { cf: Voice3; upper: string; middle: string; lower: string };
 }
 
 export const MODELS: readonly HistoricalModel[] = [
@@ -1764,6 +1768,291 @@ export const BELLERMANN_MODELS: readonly HistoricalModel[] = [
  * Every model solution: Fux's, then Cherubini's, Prout's, Dubois's, Schenker's, Kitson's,
  * Albrechtsberger's and Bellermann's.
  */
+/**
+ * Fux's three-voice first species (Gradus Part II ch.1, Figs.101-119; Mann 1965 pp.78-85), each
+ * on one of his cantus, in the upper, middle or lower voice. Gotham's CC0 encoding, checked note
+ * by note against Mann's pages (fixtures/three-voice-first.json, the same ids).
+ */
+export const THREE_MODELS: readonly HistoricalModel[] = [
+  {
+    id: "X-FUX3-FIG101",
+    cantusId: "fux-d",
+    species: 1,
+    position: "above",
+    figure: "Fig.101",
+    page: 78,
+    final: "D",
+    cf: "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    cpt: "",
+    three: {
+      cf: "upper",
+      upper: "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+      middle: "F3 A3 C4 A3 B3 D4 C4 E4 D4 C#4 D4",
+      lower: "D3 D3 A3 F3 E3 D3 F3 C3 D3 A3 D3",
+    },
+  },
+  {
+    id: "X-FUX3-FIG104",
+    cantusId: "fux-d",
+    species: 1,
+    position: "above",
+    figure: "Fig.104",
+    page: 79,
+    final: "D",
+    cf: "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    cpt: "",
+    three: {
+      cf: "middle",
+      upper: "F4 A4 C5 B4 B4 D5 C5 E5 D5 C#5 D5",
+      middle: "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+      lower: "D3 D3 E3 G3 E3 D3 F3 C3 D3 A3 D3",
+    },
+  },
+  {
+    id: "X-FUX3-FIG105",
+    cantusId: "fux-d",
+    species: 1,
+    position: "above",
+    figure: "Fig.105",
+    page: 80,
+    final: "D",
+    cf: "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3",
+    cpt: "",
+    three: {
+      cf: "lower",
+      upper: "F4 A4 G4 F4 E4 F4 E4 G4 D4 C#4 D4",
+      middle: "D4 C4 C4 D4 Bb3 A3 C4 Bb3 A3 G3 A3",
+      lower: "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3",
+    },
+  },
+  {
+    id: "X-FUX3-FIG106",
+    cantusId: "fux-e",
+    species: 1,
+    position: "above",
+    figure: "Fig.106",
+    page: 81,
+    final: "E",
+    cf: "E4 C4 D4 C4 A3 A4 G4 E4 F4 E4",
+    cpt: "",
+    three: {
+      cf: "upper",
+      upper: "E4 C4 D4 C4 A3 A4 G4 E4 F4 E4",
+      middle: "G3 A3 F3 E3 F3 C4 E4 C4 A3 G#3",
+      lower: "E3 F3 D3 A2 F2 F2 C3 C3 D3 E3",
+    },
+  },
+  {
+    id: "X-FUX3-FIG108",
+    cantusId: "fux-e",
+    species: 1,
+    position: "above",
+    figure: "Fig.108",
+    page: 82,
+    final: "E",
+    cf: "E4 C4 D4 C4 A3 A4 G4 E4 F4 E4",
+    cpt: "",
+    three: {
+      cf: "middle",
+      upper: "G4 E4 F4 A4 C5 C5 E5 C5 A4 G#4",
+      middle: "E4 C4 D4 C4 A3 A4 G4 E4 F4 E4",
+      lower: "E3 A3 D3 F3 F3 F3 C4 C4 D4 E4",
+    },
+  },
+  {
+    id: "X-FUX3-FIG109",
+    cantusId: "fux-e",
+    species: 1,
+    position: "above",
+    figure: "Fig.109",
+    page: 82,
+    final: "E",
+    cf: "E3 C3 D3 C3 A2 A3 G3 E3 F3 E3",
+    cpt: "",
+    three: {
+      cf: "lower",
+      upper: "G4 E4 F4 E4 E4 E4 G4 G4 D4 E4",
+      middle: "B3 C4 A3 A3 C4 C4 B3 B3 A3 B3",
+      lower: "E3 C3 D3 C3 A2 A3 G3 E3 F3 E3",
+    },
+  },
+  {
+    id: "X-FUX3-FIG110",
+    cantusId: "fux-f",
+    species: 1,
+    position: "above",
+    figure: "Fig.110",
+    page: 82,
+    final: "F",
+    cf: "F4 G4 A4 F4 D4 E4 F4 C5 A4 F4 G4 F4",
+    cpt: "",
+    note: "Bar 6 of the middle voice is read as B-flat: the B the print shows would be a chromatic step Fux never writes (open question Q101).",
+    three: {
+      cf: "upper",
+      upper: "F4 G4 A4 F4 D4 E4 F4 C5 A4 F4 G4 F4",
+      middle: "C4 C4 C4 D4 Bb3 Bb3 A3 A4 F4 D4 E4 F4",
+      lower: "F3 E3 F3 D3 G3 G3 F3 A2 D3 D3 C3 F2",
+    },
+  },
+  {
+    id: "X-FUX3-FIG111",
+    cantusId: "fux-f",
+    species: 1,
+    position: "above",
+    figure: "Fig.111",
+    page: 83,
+    final: "F",
+    cf: "F4 G4 A4 F4 D4 E4 F4 C5 A4 F4 G4 F4",
+    cpt: "",
+    three: {
+      cf: "middle",
+      upper: "A4 C5 C5 D5 D5 Bb4 A4 G4 F4 F5 E5 F5",
+      middle: "F4 G4 A4 F4 D4 E4 F4 C5 A4 F4 G4 F4",
+      lower: "F4 E4 F4 D4 Bb3 G3 F3 E3 F3 D3 C3 F3",
+    },
+  },
+  {
+    id: "X-FUX3-FIG112",
+    cantusId: "fux-f",
+    species: 1,
+    position: "above",
+    figure: "Fig.112",
+    page: 83,
+    final: "F",
+    cf: "F3 G3 A3 F3 D3 E3 F3 C4 A3 F3 G3 F3",
+    cpt: "",
+    three: {
+      cf: "lower",
+      upper: "A4 Bb4 C5 A4 Bb4 C5 A4 G4 C5 A4 Bb4 A4",
+      middle: "F4 D4 C4 C4 F4 G4 C4 E4 E4 F4 E4 F4",
+      lower: "F3 G3 A3 F3 D3 E3 F3 C4 A3 F3 G3 F3",
+    },
+  },
+  {
+    id: "X-FUX3-FIG113",
+    cantusId: "fux-g",
+    species: 1,
+    position: "above",
+    figure: "Fig.113",
+    page: 83,
+    final: "G",
+    cf: "G3 C4 B3 G3 C4 E4 D4 G4 E4 C4 D4 B3 A3 G3",
+    cpt: "",
+    three: {
+      cf: "upper",
+      upper: "G3 C4 B3 G3 C4 E4 D4 G4 E4 C4 D4 B3 A3 G3",
+      middle: "B3 G3 G3 B3 E4 C4 B3 G3 G3 A3 F#3 G3 F#3 G3",
+      lower: "G3 E3 E3 E3 C3 C3 G3 E3 C3 A2 B2 G2 D3 G2",
+    },
+  },
+  {
+    id: "X-FUX3-FIG114",
+    cantusId: "fux-g",
+    species: 1,
+    position: "above",
+    figure: "Fig.114",
+    page: 83,
+    final: "G",
+    cf: "G3 C4 B3 G3 C4 E4 D4 G4 E4 C4 D4 B3 A3 G3",
+    cpt: "",
+    three: {
+      cf: "middle",
+      upper: "B4 G4 G4 B4 G4 A4 B4 B4 C5 E4 F#4 G4 F#4 G4",
+      middle: "G3 C4 B3 G3 C4 E4 D4 G4 E4 C4 D4 B3 A3 G3",
+      lower: "G3 E3 E3 E3 E3 C3 G3 E3 C3 C3 B2 G2 D3 G2",
+    },
+  },
+  {
+    id: "X-FUX3-FIG115",
+    cantusId: "fux-a",
+    species: 1,
+    position: "above",
+    figure: "Fig.115",
+    page: 84,
+    final: "A",
+    cf: "A4 C5 B4 D5 C5 E5 F5 E5 D5 C5 B4 A4",
+    cpt: "",
+    three: {
+      cf: "upper",
+      upper: "A4 C5 B4 D5 C5 E5 F5 E5 D5 C5 B4 A4",
+      middle: "C4 E4 G4 F4 E4 G4 A4 G4 F4 A4 G#4 A4",
+      lower: "A3 A3 E4 D4 A3 G3 F3 C4 D4 A3 E4 A3",
+    },
+  },
+  {
+    id: "X-FUX3-FIG116",
+    cantusId: "fux-a",
+    species: 1,
+    position: "above",
+    figure: "Fig.116",
+    page: 84,
+    final: "A",
+    cf: "A3 C4 B3 D4 C4 E4 F4 E4 D4 C4 B3 A3",
+    cpt: "",
+    three: {
+      cf: "middle",
+      upper: "E4 E4 G4 F4 E4 C5 A4 C5 B4 A4 G#4 A4",
+      middle: "A3 C4 B3 D4 C4 E4 F4 E4 D4 C4 B3 A3",
+      lower: "A2 A2 E3 D3 A3 A3 D3 C3 G3 A3 E3 A2",
+    },
+  },
+  {
+    id: "X-FUX3-FIG117",
+    cantusId: "fux-a",
+    species: 1,
+    position: "above",
+    figure: "Fig.117",
+    page: 84,
+    final: "A",
+    cf: "A2 C3 B2 D3 C3 E3 F3 E3 D3 C3 B2 A2",
+    cpt: "",
+    three: {
+      cf: "lower",
+      upper: "C4 E4 D4 F4 E4 C4 C4 C4 D4 A3 G#3 A3",
+      middle: "A3 A3 B3 B3 C4 G3 A3 G3 F3 E3 D3 E3",
+      lower: "A2 C3 B2 D3 C3 E3 F3 E3 D3 C3 B2 A2",
+    },
+  },
+  {
+    id: "X-FUX3-FIG118",
+    cantusId: "fux-c",
+    species: 1,
+    position: "above",
+    figure: "Fig.118",
+    page: 84,
+    final: "C",
+    cf: "C4 E4 F4 G4 E4 A4 G4 E4 F4 E4 D4 C4",
+    cpt: "",
+    three: {
+      cf: "upper",
+      upper: "C4 E4 F4 G4 E4 A4 G4 E4 F4 E4 D4 C4",
+      middle: "G3 C4 A3 G3 C4 C4 E4 C4 B3 C4 B3 C4",
+      lower: "C3 C3 D3 E3 C3 F3 E3 A3 D3 C3 G3 C3",
+    },
+  },
+  {
+    id: "X-FUX3-FIG119",
+    cantusId: "fux-c",
+    species: 1,
+    position: "above",
+    figure: "Fig.119",
+    page: 85,
+    final: "C",
+    cf: "C4 E4 F4 G4 E4 A4 G4 E4 F4 E4 D4 C4",
+    cpt: "",
+    three: {
+      cf: "middle",
+      upper: "E4 G4 A4 B4 C5 C5 E5 C5 A4 C5 B4 C5",
+      middle: "C4 E4 F4 G4 E4 A4 G4 E4 F4 E4 D4 C4",
+      lower: "C4 C4 A3 G3 A3 F3 C4 C4 D4 C4 G3 C4",
+    },
+  },
+];
+
+/** Fux's three-voice setting for this cantus with the cantus in `part`, if he wrote one. */
+export const threeModelFor = (cantusId: string, part: Voice3): HistoricalModel | null =>
+  THREE_MODELS.find((m) => m.cantusId === cantusId && m.three?.cf === part) ?? null;
+
 export const ALL_MODELS: readonly HistoricalModel[] = [
   ...MODELS,
   ...CHERUBINI_MODELS,
@@ -1819,6 +2108,25 @@ export function modelCitation(m: HistoricalModel): string {
 
 /** The model as a read-only score. */
 export function modelScore(m: HistoricalModel): Score {
+  if (m.three) {
+    const score = threeFixtureToScore({
+      id: m.id,
+      description: `${authorOf(m)}, ${m.figure}`,
+      profile: "fux-literal",
+      final: m.final,
+      cf: m.three.cf,
+      voices: { upper: m.three.upper, middle: m.three.middle, lower: m.three.lower },
+    });
+    return {
+      ...score,
+      id: `model-${m.id}`,
+      title: `${authorOf(m)}, ${m.figure}`,
+      context: {
+        ...(score.context as NonNullable<Score["context"]>),
+        provenance: { origin: "curated", sourceCitation: modelCitation(m) },
+      },
+    };
+  }
   const f = {
     id: m.id,
     description: `${authorOf(m)}, ${m.figure}`,
