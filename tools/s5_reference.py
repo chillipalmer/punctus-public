@@ -167,6 +167,8 @@ PROFILES5 = {
         "dissonant_neighbour": "both",
         "third_quarter": "passing_or_neighbour",
         "cambiata_up": "off",
+        # the whole note is "confined to the last measure" (p.101; profile audit 2026-12-10)
+        "whole": "error",
     },
     "prout": {
         # Prout, Counterpoint: Strict and Free (1890). Shared with salzer-schachter: the rising major
@@ -192,8 +194,12 @@ PROFILES5 = {
         "four_eighths": True,
         "eighth_count": "warning",
         "cadence_bass_dominant": True,
+        # "The first species can only be employed against the last note of the subject" (section 292)
+        "whole": "error",
     },
     "renaissance-vocal": {
+        # Gauldin 16c p.29: the voices are "never" more than a twelfth apart (profile audit 2026-12-10)
+        "spacing_max_twelfth": "warning",
         # The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md section 10)
         "phrygian_fifth_close": True,
         "third_quarter_neighbour": True,

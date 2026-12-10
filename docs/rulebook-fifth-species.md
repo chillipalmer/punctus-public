@@ -202,7 +202,7 @@ All earlier parameters still apply. CP2 rules and the CP3 rules not named above 
 | Parameter | S `strict-fux-2v` | L `fux-literal` | R `renaissance-vocal` | Basis |
 |---|---|---|---|---|
 | `open_rest` | suggestion | suggestion | off | S&S p.107; Fux figures |
-| `whole` | warning | warning | off | S&S p.101 |
+| `whole` | warning | warning | off | S&S p.101 (error in `salzer-schachter`, and in `prout` after Prout §292) |
 | `short_long` | error | suggestion | warning | S&S p.103; Fux p.67; Jeppesen p.140 |
 | `uniform_max` / `uniform` | 20 eighths / warning | off | 20 / suggestion | S&S pp.102–104 [P] |
 | `rhythm_repeat` | suggestion | off | suggestion | S&S p.103 |

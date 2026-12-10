@@ -64,7 +64,7 @@ Salzer & Schachter (S&S), Jeppesen, and Gauldin's two books were added on 2026-1
 | `strict-fux-2v` | **The MVP profile.** Fux-inspired strict modal species in two voices. | Specified in `counterpoint-rulebook.md` and executable in the reference checker. |
 | `fux-literal` | Fux exactly as he states it, for comparison and research. It differs from the strict profile only where Punctus adds a convention, such as allowing any perfect final (`closing_classes` = {1,5,8}), and wherever Fux's own figures break a rule that later sources state (for example a note held for three bars, Fig.15, Q60). | A delta on `strict-fux-2v` |
 | `kennan-tonal-1to1` | Course B, two-voice 1:1 in major and minor. Sources: Kennan and Gauldin 18c. | The differences are listed in §2 and §2A. `consecutive_perfect_contrary` = error (Gauldin 18c pp.46–47). Rules, the harmony layer and fixtures: `rulebook-tonal.md` (2026-12-10); in the app from part 2 of the tonal stage. |
-| `renaissance-vocal` | Repertoire style, not species pedagogy. Sources: Jeppesen (species checked against Palestrina) and Gauldin 16c (direct writing with text). | Later. Differs from `strict-fux-2v` mainly in rhythm, text setting and free dissonance, not in first-species rules, where the three agree. |
+| `renaissance-vocal` | Repertoire style, not species pedagogy. Sources: Jeppesen (species checked against Palestrina) and Gauldin 16c (direct writing with text). | Built for all five species (draft). Differs from `strict-fux-2v` mainly in the later species (§§5–7, §10); text setting and free dissonance are not judged. |
 | `gran-lectures` | Strict species as taught in Jacob Gran's "Species Counterpoint" video lectures (YouTube, 2019, Parts 1–7), which follow Fux. Added at the project owner's request after the comparison with the lectures. | A draft delta on `strict-fux-2v`, all five species; see §8 |
 | `salzer-schachter` | Two-part species as taught in Salzer and Schachter, *Counterpoint in Composition*. Their book is tonal, but they allow modal exercises (p.10), and much of `strict-fux-2v` already follows their species chapters. Added at the project owner's request. | A draft delta on `strict-fux-2v`, all five species; see §9 |
 | `free-composition` | Course C, built on Belkin's principles: errors become warnings and suggestions with an explanation of why | Later |
@@ -179,7 +179,7 @@ Added 2026-12-08 with `rulebook-fifth-species.md`. Pages are given in the rulebo
 | Question | Fux/Mann | Jeppesen | S&S | Cherubini | Setting and defaults (S / L / R) |
 |---|---|---|---|---|---|
 | Rest at the start | Always (figures) | – | Preferable; half rest, or quarter rest and three quarters | As in fourth species | `open_rest`: suggestion / suggestion / off |
-| Whole note before the last bar | Not used | Used in his examples | Excluded | – | `whole`: warning / warning / off |
+| Whole note before the last bar | Not used | Used in his examples | Excluded | – | `whole`: warning / warning / off (error in `salzer-schachter` since 2026-12-10, p.101) |
 | Two quarters before an untied half | Advice: tie or add quarters | Preferably not | Must not | – | `short_long`: error / suggestion / warning |
 | Pairs of eighths in a bar | Figures | Rules on p.94 | One | Two, split between the halves | `eighth_count`: error / warning / warning |
 | Leap into an eighth | – | By step | Very occasionally | Conjunct | `eighth_leap_in`: suggestion / suggestion / warning |
@@ -230,6 +230,7 @@ S&S teach in major and minor. They allow modal exercises (p.10): Ionian and Aeol
 | 4:1: the double neighbour (upper and lower neighbour, either order, between two statements of the main tone in one bar of quarters) | pp.59–62 | judged as a skip into or out of a dissonance | new `double_neighbour` = true |
 | 4:1: the cambiata may ascend | p.63 | error | `cambiata_up` = off |
 | Fourth species: "A rest always occupies the first half of the opening measure" | pp.78, 87 | suggestion | `open_rest` = warning |
+| Fifth species: the whole note is "confined to the last measure" (added 2026-12-10 after the profile audit; version 0.3.0) | p.101 | warning | `whole` = error |
 | Fifth species: each value follows its own species, so quarters take both neighbours and the third-quarter neighbour, and the upward cambiata | p.105 | Jeppesen's neighbour rule; passing only on the third quarter | `dissonant_neighbour` = both (new value), `third_quarter` = passing_or_neighbour (new value), `cambiata_up` = off |
 
 **Already the same in strict** (with the S&S page cited in the rulebooks): opening and closing intervals (pp.19–20); no more than three parallel imperfects (p.17); at most two tied notes and two ties per exercise (p.19); spacing beyond a tenth (p.19); simultaneous leaps (p.19); second species: the half rest, the whole-note penultimate, weak-beat unisons, afterbeat perfects, the three-bar run of one downbeat interval, no repeated notes, leaps across the bar line (pp.39–46); third species: the opening rest, the cadence, perfects with one, two and three notes between, skips (pp.56–68); fourth species: suspension kinds, chains, perfects between suspensions, breaking the species, the cadential suspension (pp.78–87); fifth species: rhythm, eighths, decorated resolutions, accented and afterbeat perfects, unisons (pp.101–107).
@@ -252,6 +253,8 @@ Decided by the project owner on 2026-12-09. The private source fixtures (Salzer 
 | `third_quarter_neighbour` | 5 | A dissonant neighbour on the third quarter after an accented half, between consonances (CP5.VERT.THIRD_QUARTER) | Zarlino (Gauldin 16c p.284) | `renaissance-vocal` |
 
 `renaissance-vocal` is now 0.2.0 and judges Jeppesen's first-species examples (before, strict did, since the two agreed in first species). `salzer-schachter` is now 0.2.0. Rule versions: second species 2.5.0, third 3.4.0, fourth 4.3.0, fifth 5.4.0; CP1.UNISON.LEFT_BY_SKIP 1.1.0, CP1.CAD.PENULT_INTERVAL 1.2.0. Fixtures: REN1-OPENING-UNISON-LEAP and O1-OPENING-UNISON-LEAP; REN1-PHRYGIAN-FIFTH and O1-PHRYGIAN-FIFTH; SS2-MAJOR-SIXTH-UP (and -STRICT); REN3-LT-LEAP, SS3-LT-LEAP, O3-LT-LEAP, SS3-DOUBLE-PASSING (and -STRICT); REN5-THIRD-QUARTER-NEIGHBOUR (and -OFF), O5-THIRD-QUARTER-NEIGHBOUR. The public historical fixtures that had these errors now pass under `salzer-schachter` (see the fixture files' changelogs).
+
+**Profile audit fixes (2026-12-10).** After the audit of every profile against its books, the project owner approved: `salzer-schachter` 0.3.0 makes a fifth-species whole note before the last bar an error (`whole`, S&S p.101); `renaissance-vocal` 0.3.0 turns CP1.SPACING.TWELFTH on as a warning in every species (`spacing_max_twelfth`, Gauldin 16c p.29, the profile's own source); `appliesTo.species` of `strict-fux-2v`, `fux-literal` and `renaissance-vocal` now lists all five species (metadata only); and the Settings texts of `renaissance-vocal`, `salzer-schachter` and `kennan-tonal-1to1` were brought up to date. Fixtures REN1-TWELFTH and SS5-WHOLE.
 
 ## 11. The student's rule selector
 
@@ -291,6 +294,7 @@ It is a delta on `strict-fux-2v`, like `salzer-schachter`, and shares that profi
 | The tonic may be suspended below the leading tone, which then rises | §§255, 298 | error | new `lt_suspension_up` = on (fourth and fifth species) |
 | The inverted ninth (7-8 below) is "possible" | §277 | error | `susp_7_8` = warning |
 | 5th species: not more than one group of quavers in a bar; four quavers are possible on the second half | §§301, 304–305 | pairs only, one pair an error | new `four_eighths` = on; `eighth_count` = warning |
+| 5th species: the whole note only against the last note of the subject (added 2026-12-10) | §292 | warning | `whole` = error |
 
 Rule versions: CP1.OPEN.INTERVAL 1.1.0, CP1.CAD.PENULT_INTERVAL 1.3.0, CP1.CAD.APPROACH 1.1.0. Prout's own 50 settings now pass with no error (their remaining warnings and suggestions are listed in historical-examples.md §4).
 

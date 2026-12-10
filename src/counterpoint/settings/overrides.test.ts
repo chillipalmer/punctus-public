@@ -15,6 +15,6 @@ describe("rule-set overrides reach species 2-5", () => {
   });
 
   it("leaves a plain profile without species changes", () => {
-    expect(resolveProfile({ id: "salzer-schachter", version: "0.2.0" }).species).toEqual({});
+    expect(resolveProfile({ id: "salzer-schachter", version: "0.3.0" }).species).toEqual({});
   });
 });

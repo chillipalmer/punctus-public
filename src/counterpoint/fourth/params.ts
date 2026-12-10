@@ -173,6 +173,8 @@ export const PROFILES4: Readonly<Record<string, Partial<Params4>>> = {
     susp_7_8: "warning",
   },
   "renaissance-vocal": {
+    // Gauldin 16c p.29: the voices are "never" more than a twelfth apart (profile audit 2026-12-10)
+    spacing_max_twelfth: "warning",
     // The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md §10)
     phrygian_fifth_close: true,
     minor_sixth_down: "error",

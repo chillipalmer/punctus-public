@@ -1,5 +1,5 @@
 {
-  "version": "0.13.0",
+  "version": "0.14.0",
   "profile": "strict-fux-2v",
   "notes": "Fifth species (florid counterpoint), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'. Each token is 'x/d': x is a pitch, 'r' (a rest), '~' (the previous note tied over) or '_' (a note not yet entered); d is the value: 1 whole, 2 half, 2. dotted half, 4 quarter, 8 eighth. A bar holds eight eighths. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/s5_reference.py. The X-FUX fixtures are Fux's Figs.82-88 (open question Q53; Figs.84-88 each hold a counterpoint above and one below, suffixed A and B), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
@@ -67,6 +67,11 @@
       "version": "0.13.0",
       "date": "2026-12-10",
       "change": "New profile prout (rule-profile-comparison.md §12) and new options four_eighths and cadence_bass_dominant (with lt_suspension_up from fourth species), off in every other profile. X-PROUT-* now name the prout profile and lose their errors. No other expectation changed. New: PROUT-OFF-316 (judged by salzer-schachter)."
+    },
+    {
+      "version": "0.14.0",
+      "date": "2026-12-10",
+      "change": "Profile audit fixes: whole = error in salzer-schachter (S&S p.101) and prout (Prout §292); renaissance-vocal gains spacing_max_twelfth = warning (Gauldin 16c p.29). No existing expectation changed. New: SS5-WHOLE."
     }
   ],
   "fixtures": [
@@ -1115,6 +1120,27 @@
           "bar": 2
         }
       ]
+    },
+    {
+      "id": "SS5-WHOLE",
+      "description": "F5-WHOLE under salzer-schachter 0.3.0: a whole note before the last bar is an error, as S&S say it is 'confined to the last measure' (p.101; profile audit 2026-12-10).",
+      "provenance": "original (Punctus)",
+      "sources": [
+        "S&S pp.101-110"
+      ],
+      "final": "D",
+      "cf": "D4 F4 E4",
+      "cpt": "A4/2 D5/2 | C5/1 | G4/2 B4/2",
+      "cfPosition": "lower",
+      "fragment": true,
+      "expect": [
+        {
+          "rule": "CP5.RHYTHM.WHOLE",
+          "severity": "error",
+          "bar": 2
+        }
+      ],
+      "profile": "salzer-schachter"
     },
     {
       "id": "F5-WHOLE-REN",
