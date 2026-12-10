@@ -107,6 +107,18 @@ def classify(iv: Interval) -> str:
     return "dissonant"
 
 
+def classify_over(iv: Interval, a: Pitch, b: Pitch, floor: Pitch = None, floor_tritone: bool = False) -> str:
+    """classify() for two voices of three (rulebook-three-voice-species.md section 3): when a third voice
+    sounds below both, the fourth between them is consonant (Fux p.71 reckons from the bass), and so is
+    the tritone where the profile allows it there (T3.VERT.UPPER_TRITONE)."""
+    if floor is not None and floor.midi < min(a.midi, b.midi):
+        if iv.simple == 4 and iv.quality == "P":
+            return "imperfect"
+        if floor_tritone and iv.simple in (4, 5) and iv.quality in ("A", "d") and iv.semis % 12 == 6:
+            return "imperfect"
+    return classify(iv)
+
+
 def perfect_class(iv: Interval):
     """'1' for a true unison, '8' for octaves and compound octaves, '5' for fifths and compounds."""
     if classify(iv) != "perfect":
