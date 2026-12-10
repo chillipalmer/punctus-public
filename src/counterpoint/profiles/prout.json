@@ -1,0 +1,38 @@
+{
+  "id": "prout",
+  "version": "0.1.0",
+  "status": "draft",
+  "basedOn": {
+    "id": "strict-fux-2v",
+    "version": "1.0.0"
+  },
+  "label": "Prout — draft",
+  "description": "Two-part species in major and minor as Ebenezer Prout teaches it in Counterpoint: Strict and Free (1890), chapters II and IV-VIII (§§17-31, 109-318). Like salzer-schachter, it forbids fifths and octaves in a row even by contrary motion (§25) and points out overlap and crossing (§31). Its own allowances: every sixth (§17); a diminished fourth, fifth or seventh followed by a note within it (§19); an opening on the root-position tonic chord, with a third or fifth over the tonic (§§123, 182, 229, 266); the raised leading tone and sixth of the minor key as scale notes (§§186, 219-220); a cantus ending 7-1 closed from the second degree (§§120-122); the bass leaping from dominant to tonic at the close (§§119-120, 184, 309); auxiliary notes in second species and changing notes in 3:1 (§§165-171, 237); the suspended leading tone rising to the tonic (§§255, 298); four quavers on the second half of a bar (§§304-305). Prout's harmonic rules (root progressions, implied second inversions, the false relation of the tritone) are not judged. See rule-profile-comparison.md §12.",
+  "sources": ["Prout 1890"],
+  "appliesTo": {
+    "voices": [2],
+    "species": [1, 2, 3, 4, 5],
+    "frames": ["key"]
+  },
+  "params": {
+    "opening_unison_leap": true,
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true
+  },
+  "rules": {
+    "CP1.PERFECT.CONSECUTIVE_CONTRARY": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "CP1.OVERLAP": {
+      "severity": "warning"
+    }
+  }
+}

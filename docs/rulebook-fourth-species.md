@@ -199,7 +199,8 @@ All earlier parameters still apply. CP2 and CP3 rules do not apply to fourth spe
 | `susp_9_8` | suggestion | off | error | S&S p.81; Fux pp.56–57; Jeppesen p.132 |
 | `susp_2_1` | warning | off | error | S&S p.81; Fux pp.56–57, 59; Jeppesen p.132 |
 | `susp_4_5` | suggestion | off | error | S&S pp.81–82; Fux p.58; Jeppesen p.132 |
-| `susp_7_8` | error | error | error | all |
+| `susp_7_8` | error | error | error | all; warning in `prout` (the inverted ninth is "possible", Prout §277) |
+| `lt_suspension_up` (also fifth species) | false | false | false | Fux pp.56, 59–60; S&S pp.80–81 (every suspension falls); true in `prout`: the suspended leading tone rises a step to the tonic (Prout §§255, 298) |
 | `susp_altered` | off | off | warning | S&S p.81; Jeppesen p.132 n.12 |
 | `susp_chain` | suggestion (more than 3) | off | off | S&S p.84 |
 | `weak_perfect_run` | 3 (2 after a leap), warning | off | 3 (2 after a leap), warning | S&S p.84 |

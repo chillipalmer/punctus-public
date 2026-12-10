@@ -26,6 +26,7 @@ from dataclasses import dataclass, replace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fs_reference import (  # noqa: E402
+    key_raised, tonic_chord_open, tonic_pc,
     CADENTIAL_RAISE, Finding, P, Params, Pitch, classify, interval, melodic, motion, perfect_class,
 )
 from ss_reference import melodic_rules  # noqa: E402
@@ -35,6 +36,9 @@ from ss_reference import melodic_rules  # noqa: E402
 class Params4(Params):
     """First-species parameters (inherited) plus the fourth-species ones (rulebook §5).
     The defaults are the strict-fux-2v profile."""
+    # Added 2026-12-10 for the prout profile: a dissonant suspension of the leading tone may
+    # resolve up by step to the tonic (Prout sections 255, 298). Off: every suspension steps down.
+    lt_suspension_up: bool = False
     # CP4.RHYTHM.OPEN_REST: the line should begin after a half rest (Fux Figs.74-78; S&S p.87
     # "must always"); Jeppesen p.133 rule 6 and Cherubini p.18 make it a permission.
     open_rest: str = "suggestion"              # off | suggestion | warning
@@ -122,6 +126,26 @@ PROFILES4 = {
         # "A rest always occupies the first half of the opening measure" (p.78; p.87: "must always")
         "open_rest": "warning",
     },
+    "prout": {
+        # Prout, Counterpoint: Strict and Free (1890). Shared with salzer-schachter: the rising major
+        # sixth, contrary fifths and octaves (section 25), overlap and crossing (section 31)
+        "major_sixth_up": "off",
+        "consecutive_perfect_contrary": "error",
+        "overlap": "warning",
+        "crossing_suggest_bars": 0,
+        # every sixth (section 17), diminished leaps that return within (section 19), the tonic-chord opening
+        # (sections 123, 182, 229, 266), the raised sixth and seventh as scale notes (sections 186, 219-220)
+        "minor_sixth_down": "off",
+        "major_sixth_down": "off",
+        "dim_leap_return": True,
+        "open_tonic_chord": True,
+        "key_raised_degrees": True,
+        # the opening rest (section 266); the suspended leading tone may rise to the tonic (section 255); the 7-8
+        # suspension (the ninth inverted) is "possible" (section 277)
+        "open_rest": "warning",
+        "lt_suspension_up": True,
+        "susp_7_8": "warning",
+    },
     "renaissance-vocal": {
         # The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md section 10)
         "phrygian_fifth_close": True,
@@ -174,6 +198,13 @@ def events_from(bars):
             evs.append(e)
             prev = e
     return evs
+
+
+def lt_up(p, q, final, params) -> bool:
+    """lt_suspension_up (Prout sections 255, 298): the suspended leading tone rises a step to the tonic."""
+    t = tonic_pc(final)
+    return (params.lt_suspension_up and p.midi % 12 == (t + 11) % 12 and q.midi % 12 == t
+            and q.midi - p.midi in (1, 2) and melodic(p, q)[0].size == 2)
 
 
 def susp_form(cpt: Pitch, cf: Pitch):
@@ -297,6 +328,12 @@ def analyse4(final: str, cf, bars, cf_position: str, fragment: bool = False, par
             continue
         resolutions.add(i)
         step, d = melodic(e.pitch, w.pitch)
+        if lt_up(e.pitch, w.pitch, final, params):
+            if diss(w):
+                add("CP4.SUSP.RESOLUTION", "error", [i], f"{iv.name} resolves to a dissonance ({iv_of(w).name})")
+            else:
+                forms[i] = "LT"   # the leading tone rising to the tonic (Prout section 255)
+            continue
         if step.size != 2 or d >= 0:
             how = "up" if d > 0 else "by skip" if step.size > 2 else "not at all"
             add("CP4.SUSP.RESOLUTION", "error", [i], f"{iv.name} resolves {how}; it must step down")
@@ -502,6 +539,8 @@ def analyse4(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         cadential = final in CADENTIAL_RAISE and p.step == CADENTIAL_RAISE[final] and p.alter == 1
         if cadential and e is pen_last and not fragment:
             continue
+        if params.key_raised_degrees and key_raised(p, final):
+            continue                      # a scale note of the key (Prout sections 186, 219-220)
         if p.alter == 1 and p.step in "CFG":
             add("CP1.MODE.FICTA_NONCADENTIAL", "warning", [e.bar], str(p))
         else:
@@ -515,7 +554,8 @@ def analyse4(final: str, cf, bars, cf_position: str, fragment: bool = False, par
     if first is not None and first.pitch is not None and cf[first.bar] is not None:
         iv = iv_of(first)
         allowed = ("1", "5", "8") if cf_position == "lower" else ("1", "8")
-        if perfect_class(iv) not in allowed:
+        if perfect_class(iv) not in allowed \
+                and not (params.open_tonic_chord and tonic_chord_open(low_up(first)[0], iv, final)):
             add("CP4.OPEN.INTERVAL", "error", [first.bar], iv.name)
     else:
         deferred.add("CP4.OPEN.INTERVAL")

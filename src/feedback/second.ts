@@ -90,8 +90,14 @@ export const EXPLANATIONS2: Record<string, Explanation> = {
   "CP2.VERT.WEAK_DISSONANCE": {
     title: "Dissonance that does not pass",
     message: () => "",
-    why: "On the second half of a bar a dissonance is allowed only as a passing note: it is reached by step from a consonance and left by step, in the same direction, to the next consonance. A dissonant neighbour note (step away and back) is kept for third species.",
-    sources: [S(`${FUX} p.41`), S("Jeppesen p.116"), S("S&S p.40"), S("Gauldin 16c p.30")],
+    why: "On the second half of a bar a dissonance is allowed only as a passing note: it is reached by step from a consonance and left by step, in the same direction, to the next consonance. A dissonant neighbour note (step away and back) is kept for third species. Prout allows it here as an auxiliary note, and a passing note left by a third; the Prout profile accepts both.",
+    sources: [
+      S(`${FUX} p.41`),
+      S("Jeppesen p.116"),
+      S("S&S p.40"),
+      S("Gauldin 16c p.30"),
+      S("Prout §§165-171"),
+    ],
   },
   "CP2.TERNARY.DISSONANT_BEAT": {
     title: "Dissonance on a beat that must be consonant",

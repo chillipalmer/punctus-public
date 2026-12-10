@@ -416,6 +416,12 @@ The answers shown use B♭ only as a correction: where B♮ would form a tritone
 | `major_sixth_up` | error (option: warning, suggestion, off) | Fux/Mann p.37; off in `salzer-schachter`, which follows the masters (rule-profile-comparison.md §10) |
 | `phrygian_fifth_close` | no (option) | Fux/Mann p.28; on in `renaissance-vocal` (Jeppesen p.112 rule 2; rule-profile-comparison.md §10) |
 | `opening_unison_leap` | no (option) | Fux/Mann p.39; on in `salzer-schachter` and `renaissance-vocal` (Jeppesen pp.112–113; rule-profile-comparison.md §10) |
+| `minor_sixth_down` / `major_sixth_down` | error / error (option: warning, suggestion, off) | Fux/Mann p.37; off in `prout` (Prout §17; rule-profile-comparison.md §12). Species 2–5 keep their own `minor_sixth_down` default (Q56) |
+| `dim_leap_return` | no (option) | Fux/Mann p.37; on in `prout`: a diminished fourth, fifth or seventh followed by a note within it (Prout §19) |
+| `open_tonic_chord` | no (option) | p.28, p.31; on in `prout`: the opening may be a third or fifth over the tonic in the lower voice (Prout §§123, 182, 229, 266). Every species reads it |
+| `key_raised_degrees` | no (option) | p.39; on in `prout`: the raised sixth and seventh above the tonic are not ficta (Prout §§186, 219–220). Every species reads it |
+| `cantus_lt_close` | no (option) | p.28; on in `prout`: a cantus ending 7-1 takes the second degree in the counterpoint, m3 above or M6 below (Prout §§120–122). First species |
+| `cadence_bass_dominant` | no (option) | p.28; on in `prout`: the counterpoint below may leap from the dominant to the tonic, up a fourth or down a fifth (Prout §§119–120, 184, 309). First and fifth species |
 | `penultimate_above` / `penultimate_below` | M6 / m3 (+compounds) | p.28 |
 | `allow_b_flat` | true | Fig.14 |
 

@@ -27,7 +27,14 @@
     "flat_mixed_window": 4,
     "opening_unison_leap": false,
     "major_sixth_up": "error",
-    "phrygian_fifth_close": false
+    "phrygian_fifth_close": false,
+    "minor_sixth_down": "error",
+    "major_sixth_down": "error",
+    "dim_leap_return": false,
+    "open_tonic_chord": false,
+    "key_raised_degrees": false,
+    "cantus_lt_close": false,
+    "cadence_bass_dominant": false
   },
   "rules": {
     "CP1.VERT.DISSONANCE": {

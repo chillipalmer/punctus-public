@@ -25,16 +25,20 @@ from dataclasses import dataclass, replace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fs_reference import (  # noqa: E402
+    bass_dominant_close, key_raised, tonic_chord_open, tonic_pc,
     CADENTIAL_RAISE, Finding, P, Params, Pitch, classify, interval, melodic, motion, perfect_class,
 )
 from ss_reference import melodic_rules  # noqa: E402
-from s4_reference import susp_form  # noqa: E402
+from s4_reference import lt_up, susp_form  # noqa: E402
 
 
 @dataclass
 class Params5(Params):
     """First-species parameters (inherited) plus the fifth-species ones (rulebook §5).
     The defaults are the strict-fux-2v profile."""
+    # Added 2026-12-10 for the prout profile: a dissonant suspension of the leading tone may
+    # resolve up by step to the tonic (Prout sections 255, 298). Off: every suspension steps down.
+    lt_suspension_up: bool = False
     # CP5.RHYTHM.OPEN_REST: begin after a rest (Fux Figs.82-89; S&S p.107 "preferable").
     open_rest: str = "suggestion"              # off | suggestion | warning
     # CP5.RHYTHM.WHOLE: no whole note before the last bar (S&S p.101).
@@ -50,6 +54,9 @@ class Params5(Params):
     rhythm_repeat: str = "suggestion"          # off | suggestion
     # CP5.EIGHTH.COUNT: one pair of eighths per bar (S&S p.103; Cherubini p.19 Rule XXX allows two).
     eighth_count: str = "error"                # suggestion | warning | error
+    # CP5.RHYTHM.PLACE: four eighths on the second half of a bar, counted as one group
+    # (Prout sections 304-305). Off: eighths come in pairs.
+    four_eighths: bool = False
     # CP5.EIGHTH.MOTION: a leap into the first eighth (S&S p.103 "very occasionally").
     eighth_leap_in: str = "suggestion"         # off | suggestion | warning
     # ...the second eighth above the first, then turning down (Jeppesen p.94).
@@ -160,6 +167,31 @@ PROFILES5 = {
         "dissonant_neighbour": "both",
         "third_quarter": "passing_or_neighbour",
         "cambiata_up": "off",
+    },
+    "prout": {
+        # Prout, Counterpoint: Strict and Free (1890). Shared with salzer-schachter: the rising major
+        # sixth, contrary fifths and octaves (section 25), overlap and crossing (section 31)
+        "major_sixth_up": "off",
+        "consecutive_perfect_contrary": "error",
+        "overlap": "warning",
+        "crossing_suggest_bars": 0,
+        # every sixth (section 17), diminished leaps that return within (section 19), the tonic-chord opening
+        # (sections 123, 182, 229, 266), the raised sixth and seventh as scale notes (sections 186, 219-220)
+        "minor_sixth_down": "off",
+        "major_sixth_down": "off",
+        "dim_leap_return": True,
+        "open_tonic_chord": True,
+        "key_raised_degrees": True,
+        # quarters as in third species (section 295); the suspended leading tone may rise (section 298); four
+        # eighths on the second half (sections 304-305); a second pair of eighths is not advisable (section 301); the bass
+        # may leap from the dominant to the tonic at the close (section 309)
+        "dissonant_neighbour": "both",
+        "third_quarter": "passing_or_neighbour",
+        "cambiata_up": "off",
+        "lt_suspension_up": True,
+        "four_eighths": True,
+        "eighth_count": "warning",
+        "cadence_bass_dominant": True,
     },
     "renaissance-vocal": {
         # The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md section 10)
@@ -299,7 +331,15 @@ def analyse5(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         if total != 8:
             add("CP5.RHYTHM.BAR", "error", [i], f"the bar holds {total} eighths, not 8")
         pairs = 0
+        quad = set()
+        if params.four_eighths:
+            run = [e for e in bar if not e.rest and e.dur == 1 and 4 <= e.pos <= 7]
+            if len(run) == 4:
+                quad = {id(e) for e in run}
+                pairs += 1
         for e in bar:
+            if id(e) in quad:
+                continue
             if e.rest:
                 if not (i == 0 and e.pos == 0 and e.dur in (4, 2)):
                     add("CP5.RHYTHM.REST", "error", [i], "only a half or quarter rest at the start of the first bar")
@@ -472,6 +512,10 @@ def analyse5(final: str, cf, bars, cf_position: str, fragment: bool = False, par
                 liv, ld = melodic(e.pitch, decor[0].pitch)
                 if liv.size > 2 and ld > 0:
                     add("CP5.SUSP.DECORATION", params.decoration_leap_up, [e.bar], f"{e.pitch} leaps up to {decor[0].pitch}")
+        elif lt_up(e.pitch, res.pitch, final, params) and not diss(res):
+            forms[e.bar] = "LT"   # the leading tone rising to the tonic (Prout section 298)
+            suspensions[e.bar] = (prep, res)
+            continue
         else:
             d0 = decor[0] if decor else None
             # a quarter, or (Q58, Fux Fig.85) the first of two eighths, on the second quarter
@@ -657,7 +701,9 @@ def analyse5(final: str, cf, bars, cf_position: str, fragment: bool = False, par
                 and any(x.semis > params.simultaneous_leap_max_semis and not (x.size == 8 and x.quality == "P")
                         for x in (cpt_iv, cf_iv))):
             add("CP1.LEAP.SIMULTANEOUS", "warning", [e.bar, f.bar], f"cpt {cpt_iv.name}, cf {cf_iv.name}")
-        if pc_b in ("1", "8") and mo == "contrary" and a.semis > b.semis and cpt_iv.size >= 3:
+        bass_v = (params.cadence_bass_dominant and not fragment and f.bar == n - 1 and cf_position == "upper"
+                  and bass_dominant_close(e.pitch, f.pitch, final))
+        if pc_b in ("1", "8") and mo == "contrary" and a.semis > b.semis and cpt_iv.size >= 3 and not bass_v:
             add("CP1.PERFECT.LEAP_INTO_OCTAVE", "error", [e.bar, f.bar], f"cpt skips {cpt_iv.name}")
 
     # cross relations at every change of cantus note
@@ -808,6 +854,8 @@ def analyse5(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         if cadential and cad is not None and e.bar == pen_bar and cad.pitch is not None \
                 and cad.pitch.step == p.step and cad.pitch.alter == 1:
             continue
+        if params.key_raised_degrees and key_raised(p, final):
+            continue                      # a scale note of the key (Prout sections 186, 219-220)
         if p.alter == 1 and p.step in "CFG":
             add("CP1.MODE.FICTA_NONCADENTIAL", "warning", [e.bar], str(p))
         else:
@@ -823,7 +871,8 @@ def analyse5(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         iv = iv_of(first)
         allowed = ("1", "5", "8") if cf_position == "lower" else ("1", "8")
         imperfect_ok = params.open_imperfect_after_rest and opening_rest and classify(iv) == "imperfect"
-        if perfect_class(iv) not in allowed and not imperfect_ok:
+        if perfect_class(iv) not in allowed and not imperfect_ok \
+                and not (params.open_tonic_chord and tonic_chord_open(low_up(first)[0], iv, final)):
             add("CP5.OPEN.INTERVAL", "error", [first.bar], iv.name)
     else:
         deferred.add("CP5.OPEN.INTERVAL")
@@ -841,10 +890,13 @@ def analyse5(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         want = ("M", 3) if phr else ("M", 6) if cf_position == "lower" else ("m", 3)
         unraised = "m" if cf_position == "lower" else "M"  # accepted where the raise is optional (gran-lectures)
         ok_q = pen.quality == want[0] or (params.leading_tone != "error" and pen.quality == unraised)
-        if not (ok_q and pen.simple == want[1]):
+        # the lower counterpoint's dominant leap to the tonic (cadence_bass_dominant; Prout section 309)
+        bass_v = (params.cadence_bass_dominant and cf_position == "upper"
+                  and bass_dominant_close(cad.pitch, fin.pitch, final))
+        if not (ok_q and pen.simple == want[1]) and not bass_v:
             add("CP1.CAD.PENULT_INTERVAL", "error", [pen_bar], f"{pen.name}, expected {want[0]}{want[1]} (or compound)")
         civ, _ = melodic(cad.pitch, fin.pitch)
-        if civ.size != 2:
+        if civ.size != 2 and not bass_v:
             add("CP1.CAD.APPROACH", "error", [pen_bar, n - 1], f"counterpoint moves {civ.name} into the final")
         if final in CADENTIAL_RAISE and cad.pitch.step == CADENTIAL_RAISE[final] and cad.pitch.alter == 0:
             add("CP1.CAD.LEADING_TONE", params.leading_tone, [pen_bar], f"{cad.pitch} should be raised")

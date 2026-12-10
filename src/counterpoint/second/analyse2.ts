@@ -24,10 +24,49 @@ import {
   type Pitch,
   type Step,
 } from "../../music/pitch";
-import { acceptedOutline, flatMixed } from "../rules/melody";
+import { tonicChordOpen } from "../rules/cadence";
+import { acceptedOutline, dimLeapReturns, flatMixed, sixthDownSeverity } from "../rules/melody";
+import { keyRaised } from "../rules/mode";
 import { CADENTIAL_RAISE, name } from "../rules/util";
 import type { Severity } from "../types";
 import { DEFAULT_PARAMS2, type Params2, type Sev } from "./params";
+
+/** The tonic's pitch class. */
+export const tonicPcOf = (final: Step): number => midi(parsePitch(`${final}4`)) % 12;
+
+/**
+ * changing_notes (Prout §237): in 3:1, the second and third notes of a bar (x, y) lie a step
+ * either side of the next downbeat z, a third apart; x is reached by step from the downbeat w and
+ * leaps on to y in the same direction; y returns to z by step. sounding[k] is x or y. Mirrors
+ * changing_figure() in tools/ss_reference.py.
+ */
+function changingFigure(sounding: readonly Ev2[], k: number): boolean {
+  const e = sounding[k] as Ev2;
+  const i = e.beat === 1 ? k : e.beat === 2 ? k - 1 : -1;
+  if (i < 1 || i + 2 >= sounding.length) return false;
+  const [w, x, y, z] = [i - 1, i, i + 1, i + 2].map((j) => sounding[j] as Ev2) as [
+    Ev2,
+    Ev2,
+    Ev2,
+    Ev2,
+  ];
+  if (!w.pitch || !x.pitch || !y.pitch || !z.pitch) return false;
+  if (w.beat !== 0 || x.beat !== 1 || y.beat !== 2 || z.beat !== 0) return false;
+  const a = melodic(w.pitch, x.pitch);
+  const b = melodic(x.pitch, y.pitch);
+  const c = melodic(y.pitch, z.pitch);
+  const lo = Math.min(midi(x.pitch), midi(y.pitch));
+  const hi = Math.max(midi(x.pitch), midi(y.pitch));
+  return (
+    a.size === 2 &&
+    b.size === 3 &&
+    c.size === 2 &&
+    a.direction === b.direction &&
+    c.direction === -b.direction &&
+    lo < midi(z.pitch) &&
+    midi(z.pitch) < hi
+  );
+}
 
 /** One position of the counterpoint: a half note, a whole note or the opening rest. */
 export interface Ev2 {
@@ -210,7 +249,22 @@ export function analyse2(
       } else {
         const a = melodic(prev.pitch, p);
         const b = melodic(p, nxt.pitch);
-        if (a.size !== 2 || b.size !== 2)
+        const nbOk =
+          params.dissonant_neighbour === "both" ||
+          (params.dissonant_neighbour === "lower" && a.direction < 0);
+        if (ternary && params.changing_notes && changingFigure(sounding, k)) {
+          // Prout's changing notes (§237)
+        } else if (
+          params.passing_leap_third &&
+          !ternary &&
+          cfPosition === "lower" &&
+          a.size === 2 &&
+          b.size === 3 &&
+          a.direction !== b.direction &&
+          melodic(prev.pitch, nxt.pitch).size === 2
+        ) {
+          // Prout §§165-166
+        } else if (a.size !== 2 || b.size !== 2)
           add(
             "CP2.VERT.WEAK_DISSONANCE",
             "error",
@@ -218,7 +272,7 @@ export function analyse2(
             `${ivName(iv)} approached or left by skip`,
             [prev, e, nxt],
           );
-        else if (a.direction !== b.direction)
+        else if (a.direction !== b.direction && !nbOk)
           add("CP2.VERT.WEAK_DISSONANCE", "error", [e.bar], `${ivName(iv)} is a neighbour note`, [
             prev,
             e,
@@ -553,6 +607,7 @@ export function analyse2(
     if (p.step === "B" && p.alter === -1) continue;
     const cadential = raise !== undefined && p.step === raise && p.alter === 1;
     if (cadential && e === lastPen && !fragment) continue;
+    if (params.key_raised_degrees && keyRaised(p, midi(p) % 12, tonicPcOf(final))) continue;
     if (p.alter === 1 && "CFG".includes(p.step))
       add("CP1.MODE.FICTA_NONCADENTIAL", "warning", [e.bar], name(p), [e]);
     else add("CP1.MODE.CHROMATIC", "error", [e.bar], name(p), [e]);
@@ -565,7 +620,10 @@ export function analyse2(
   if (first && first.pitch && cf[0]) {
     const iv = ivOf(first) as Interval;
     const allowed = cfPosition === "lower" ? ["1", "5", "8"] : ["1", "8"];
-    if (!allowed.includes(perfectClass(iv) ?? ""))
+    if (
+      !allowed.includes(perfectClass(iv) ?? "") &&
+      !(params.open_tonic_chord && tonicChordOpen(lowUp(first)[0], iv, tonicPcOf(final)))
+    )
       add("CP2.OPEN.INTERVAL", "error", [0], ivName(iv), [first]);
   } else deferred.add("CP2.OPEN.INTERVAL");
   const fin = down.get(n - 1);
@@ -673,6 +731,10 @@ export type MelodicParams = Pick<
   | "outline_dissonant"
   | "ambitus_warn_semis"
   | "ambitus_error_semis"
+  | "dim_leap_return"
+  | "minor_sixth_down"
+  | "major_sixth_down"
+  | "major_sixth_up"
 >;
 
 /**
@@ -712,15 +774,22 @@ export function melodicRules<E>(
       (iv.quality === "P" && [1, 4, 5, 8].includes(iv.size)) ||
       (intervalName(iv) === "m6" && d > 0);
     if (iv.size === 1 && iv.quality !== "P") ok = false;
+    // Prout §19: a diminished leap whose next note lies within it (dim_leap_return)
+    if (
+      !ok &&
+      params.dim_leap_return &&
+      dimLeapReturns(p, q, k + 2 < notes.length ? p_(k + 2) : null)
+    )
+      ok = true;
     // Q56: Fux leaps down a minor sixth in his second-, third- and fourth-species figures
     // (Figs.41, 42, 57, 75); species 2-5 set this per profile, first species keeps the error
     // The masters (S&S's own settings, Mozart, Kirnberger) leap up a major sixth: major_sixth_up
     // sets it per profile (rule-profile-comparison.md §10)
     const sev: Sev =
-      !ok && intervalName(iv) === "m6" && d < 0
-        ? ((params as { minor_sixth_down?: Sev }).minor_sixth_down ?? "error")
+      !ok && d < 0 && (intervalName(iv) === "m6" || intervalName(iv) === "M6")
+        ? (sixthDownSeverity(intervalName(iv), d, params) ?? "error")
         : !ok && intervalName(iv) === "M6" && d > 0
-          ? ((params as { major_sixth_up?: Sev }).major_sixth_up ?? "error")
+          ? params.major_sixth_up
           : "error";
     if (!ok && sev !== "off")
       add(

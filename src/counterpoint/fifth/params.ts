@@ -8,6 +8,11 @@ import type { Sev } from "../second/params";
 export type { Sev };
 
 export interface Params5 extends Params {
+  /** CP5.SUSP.RESOLUTION: a suspended leading tone may rise a step to the tonic (Prout §298). */
+  lt_suspension_up: boolean;
+  /** CP5.RHYTHM.PLACE: four eighths on the second half of a bar, counted as one group (Prout
+   * §§304-305). Off: eighths come in pairs. */
+  four_eighths: boolean;
   spacing_max_twelfth: Sev;
   overlap: Sev;
   consecutive_perfect_contrary: Sev;
@@ -80,6 +85,8 @@ export interface Params5 extends Params {
 
 /** The reference checker's defaults: the strict profile. */
 export const DEFAULT_PARAMS5: Params5 = {
+  lt_suspension_up: false,
+  four_eighths: false,
   max_parallel_imperfect_run: 3,
   leap_recovery_min_semis: 6,
   ambitus_warn_semis: 17,
@@ -137,6 +144,12 @@ export const DEFAULT_PARAMS5: Params5 = {
   minor_sixth_down: "warning",
   major_sixth_up: "error",
   phrygian_fifth_close: false,
+  major_sixth_down: "error",
+  dim_leap_return: false,
+  open_tonic_chord: false,
+  key_raised_degrees: false,
+  cantus_lt_close: false,
+  cadence_bass_dominant: false,
   leading_tone: "error",
   imperfect_run: "warning",
   suspended_fifths_4_5: "warning",
@@ -193,6 +206,31 @@ export const PROFILES5: Readonly<Record<string, Partial<Params5>>> = {
     dissonant_neighbour: "both",
     third_quarter: "passing_or_neighbour",
     cambiata_up: "off",
+  },
+  prout: {
+    // Prout, Counterpoint: Strict and Free (1890). Shared with salzer-schachter: the rising major
+    // sixth, contrary fifths and octaves (§25), overlap and crossing (§31)
+    major_sixth_up: "off",
+    consecutive_perfect_contrary: "error",
+    overlap: "warning",
+    crossing_suggest_bars: 0,
+    // every sixth (§17), diminished leaps that return within (§19), the tonic-chord opening
+    // (§§123, 182, 229, 266), the raised sixth and seventh as scale notes (§§186, 219-220)
+    minor_sixth_down: "off",
+    major_sixth_down: "off",
+    dim_leap_return: true,
+    open_tonic_chord: true,
+    key_raised_degrees: true,
+    // quarters as in third species (§295); the suspended leading tone may rise (§298); four
+    // eighths on the second half (§§304-305); a second pair of eighths is not advisable (§301); the bass
+    // may leap from the dominant to the tonic at the close (§309)
+    dissonant_neighbour: "both",
+    third_quarter: "passing_or_neighbour",
+    cambiata_up: "off",
+    lt_suspension_up: true,
+    four_eighths: true,
+    eighth_count: "warning",
+    cadence_bass_dominant: true,
   },
   "renaissance-vocal": {
     // The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md §10)

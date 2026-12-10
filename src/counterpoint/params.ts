@@ -38,6 +38,39 @@ export interface Params {
    * pp.113, 150). Every species reads it (rule-profile-comparison.md §10).
    */
   phrygian_fifth_close: boolean;
+  /**
+   * MEL.INTERVAL.FORBIDDEN for a descending minor sixth. First species keeps the error (Fux/Mann
+   * p.37); species 2-5 lower it per profile (Q56). Prout §17 allows every sixth.
+   */
+  minor_sixth_down: "error" | "warning" | "suggestion" | "info" | "off";
+  /** MEL.INTERVAL.FORBIDDEN for a descending major sixth (Fux/Mann p.37; Prout §17 allows it). */
+  major_sixth_down: "error" | "warning" | "suggestion" | "info" | "off";
+  /**
+   * MEL.INTERVAL.FORBIDDEN: a diminished fourth, fifth or seventh is allowed when the next note
+   * lies within it (Prout §19). Off: every diminished leap is an error (Fux/Mann p.37).
+   */
+  dim_leap_return: boolean;
+  /**
+   * The opening (CP1/CP2/CP4/CP5.OPEN.INTERVAL) may also be a third or a fifth above the tonic in
+   * the lower voice: the root-position tonic chord (Prout §§123, 182, 229, 266).
+   */
+  open_tonic_chord: boolean;
+  /**
+   * In a key, the raised sixth and seventh above the tonic are scale notes, not ficta
+   * (CP1.MODE.FICTA_NONCADENTIAL): the leading tone of the harmonic minor, and the major sixth as a passing note (Prout §§186, 219-220).
+   */
+  key_raised_degrees: boolean;
+  /**
+   * CP1.CAD.PENULT_INTERVAL when the cantus ends 7-1: the counterpoint takes the second degree, a
+   * minor third above or a major sixth below the leading tone (Prout §§120-122). First species.
+   */
+  cantus_lt_close: boolean;
+  /**
+   * The counterpoint below may take the dominant in the penultimate bar and leap to the tonic,
+   * up a fourth or down a fifth (Prout §§119-120, 184, 309): CP1.CAD.PENULT_INTERVAL,
+   * CP1.CAD.APPROACH and CP1.PERFECT.LEAP_INTO_OCTAVE then let it pass. First and fifth species.
+   */
+  cadence_bass_dominant: boolean;
 }
 
 export const PARAM_NAMES: readonly (keyof Params)[] = [
@@ -58,6 +91,13 @@ export const PARAM_NAMES: readonly (keyof Params)[] = [
   "opening_unison_leap",
   "major_sixth_up",
   "phrygian_fifth_close",
+  "minor_sixth_down",
+  "major_sixth_down",
+  "dim_leap_return",
+  "open_tonic_chord",
+  "key_raised_degrees",
+  "cantus_lt_close",
+  "cadence_bass_dominant",
 ];
 
 /**

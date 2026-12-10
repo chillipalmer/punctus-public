@@ -190,6 +190,7 @@ describe("third species against the reference checker", () => {
         "fux-literal",
         "renaissance-vocal",
         "salzer-schachter",
+        "prout",
       ]);
       const params: Record<string, unknown> = {};
       if (r.chance(0.15)) params.dissonant_neighbour = r.pick(["none", "lower", "both"]);

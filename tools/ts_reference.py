@@ -25,6 +25,7 @@ from dataclasses import dataclass, replace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fs_reference import (  # noqa: E402
+    key_raised, tonic_chord_open,
     CADENTIAL_RAISE, Finding, P, Params, Pitch, accepted_outline, classify, interval, melodic,
     motion, perfect_class,
 )
@@ -120,6 +121,29 @@ PROFILES3 = {
         "crossing_suggest_bars": 0,
         # both dissonant neighbours (pp.58-59), a third-quarter neighbour used sparingly (p.59),
         # the double neighbour (pp.59-62) and the upward cambiata (p.63)
+        "dissonant_neighbour": "both",
+        "third_beat": "passing_or_neighbour",
+        "double_neighbour": True,
+        "cambiata_up": "off",
+    },
+    "prout": {
+        # Prout, Counterpoint: Strict and Free (1890). Shared with salzer-schachter: the rising major
+        # sixth, contrary fifths and octaves (section 25), overlap and crossing (section 31)
+        "major_sixth_up": "off",
+        "consecutive_perfect_contrary": "error",
+        "overlap": "warning",
+        "crossing_suggest_bars": 0,
+        # every sixth (section 17), diminished leaps that return within (section 19), the tonic-chord opening
+        # (sections 123, 182, 229, 266), the raised sixth and seventh as scale notes (sections 186, 219-220)
+        "minor_sixth_down": "off",
+        "major_sixth_down": "off",
+        "dim_leap_return": True,
+        "open_tonic_chord": True,
+        "key_raised_degrees": True,
+        # quarters: passing notes on any quarter, auxiliary notes above and below, changing notes
+        # (sections 205-216), as salzer-schachter
+        "double_passing": True,
+        "cadence_lt_leap": True,
         "dissonant_neighbour": "both",
         "third_beat": "passing_or_neighbour",
         "double_neighbour": True,
@@ -570,6 +594,8 @@ def analyse3(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         if cadential and not fragment and e.bar == n - 2 and last_pen is not None \
                 and last_pen.pitch is not None and last_pen.pitch.step == p.step and last_pen.pitch.alter == 1:
             continue
+        if params.key_raised_degrees and key_raised(p, final):
+            continue                      # a scale note of the key (Prout sections 186, 219-220)
         if p.alter == 1 and p.step in "CFG":
             add("CP1.MODE.FICTA_NONCADENTIAL", "warning", [e.bar], str(p))
         else:
@@ -584,7 +610,8 @@ def analyse3(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         iv = iv_of(first)
         allowed = ("1", "5", "8") if cf_position == "lower" else ("1", "8")
         imperfect_ok = params.open_imperfect_after_rest and opening_rest and classify(iv) == "imperfect"
-        if perfect_class(iv) not in allowed and not imperfect_ok:
+        if perfect_class(iv) not in allowed and not imperfect_ok \
+                and not (params.open_tonic_chord and tonic_chord_open(low_up(first)[0], iv, final)):
             add("CP3.OPEN.INTERVAL", "error", [0], iv.name)
     else:
         deferred.add("CP3.OPEN.INTERVAL")

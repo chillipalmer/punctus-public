@@ -26,8 +26,8 @@ from dataclasses import dataclass, field, replace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fs_reference import (  # noqa: E402
-    CADENTIAL_RAISE, Finding, P, Params, Pitch, accepted_outline, classify, flat_mixed, interval,
-    melodic, motion, perfect_class,
+    CADENTIAL_RAISE, Finding, P, Params, Pitch, accepted_outline, classify, dim_leap_returns,
+    flat_mixed, interval, key_raised, melodic, motion, perfect_class, tonic_chord_open,
 )
 
 
@@ -82,6 +82,16 @@ class Params2(Params):
     # passing dissonance: Fux p.49 and the Gran lectures, the middle note only; S&S pp.76-77, either
     # weak beat; Jeppesen p.119, none (every half note consonant).
     ternary_dissonant_beats: tuple = (2,)
+    # Added 2026-12-10 for the prout profile. CP2.VERT.WEAK_DISSONANCE: a dissonant neighbour
+    # (auxiliary) note on a weak beat, in 2:1 and 3:1 (Prout sections 171, 237). Fux, S&S and
+    # Jeppesen allow only passing notes in second species.
+    dissonant_neighbour: str = "none"          # none | lower | both
+    # A weak-beat dissonance reached by step from the downbeat and left by a third in the other
+    # direction, to a note a step from that downbeat (Prout sections 165-166; counterpoint above).
+    passing_leap_third: bool = False
+    # 3:1 changing notes: the second and third notes step to one side of the next downbeat and
+    # leap a third to the other, then resolve to it by step; either may be dissonant (Prout 237).
+    changing_notes: bool = False
 
 
 # Profiles for second species (rulebook §5). Each is a set of overrides on Params2().
@@ -127,6 +137,32 @@ PROFILES2 = {
         "penult_fifth": "off",
         # 3:1: a passing dissonance on either weak beat (pp.76-77)
         "ternary_dissonant_beats": (2, 3),
+    },
+    "prout": {
+        # Prout, Counterpoint: Strict and Free (1890). Shared with salzer-schachter: the rising major
+        # sixth, contrary fifths and octaves (section 25), overlap and crossing (section 31)
+        "major_sixth_up": "off",
+        "consecutive_perfect_contrary": "error",
+        "overlap": "warning",
+        "crossing_suggest_bars": 0,
+        # every sixth (section 17), diminished leaps that return within (section 19), the tonic-chord opening
+        # (sections 123, 182, 229, 266), the raised sixth and seventh as scale notes (sections 186, 219-220)
+        "minor_sixth_down": "off",
+        "major_sixth_down": "off",
+        "dim_leap_return": True,
+        "open_tonic_chord": True,
+        "key_raised_degrees": True,
+        # accented fifths and octaves are forbidden with no saving leap (section 174); the penultimate fifth
+        # is not asked for (section 184); 3:1 allows a passing note on either weak beat (section 237)
+        "accented_perfects": "error",
+        "accented_save_leap": 0,
+        "accented_direct": "off",
+        "penult_fifth": "off",
+        "ternary_dissonant_beats": (2, 3),
+        # auxiliary notes (section 171), the passing note left by a third (sections 165-166), changing notes (section 237)
+        "dissonant_neighbour": "both",
+        "passing_leap_third": True,
+        "changing_notes": True,
     },
     "renaissance-vocal": {
         # The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md section 10)
@@ -174,6 +210,24 @@ def events_from(bars, beats=2):
                 rest = t == "r"
                 evs.append(Ev(i, beat, None if t in ("r", "_", "?") else P(t), rest=rest))
     return evs
+
+
+def changing_figure(sounding, k) -> bool:
+    """changing_notes (Prout section 237): in 3:1, the second and third notes of a bar (x, y) lie a
+    step either side of the next downbeat z, a third apart; x is reached by step from the downbeat
+    w and leaps on to y in the same direction; y returns to z by step. sounding[k] is x or y."""
+    e = sounding[k]
+    i = k if e.beat == 1 else k - 1 if e.beat == 2 else None
+    if i is None or i < 1 or i + 2 >= len(sounding):
+        return False
+    w, x, y, z = sounding[i - 1], sounding[i], sounding[i + 1], sounding[i + 2]
+    if any(v.pitch is None for v in (w, x, y, z)) or w.beat != 0 or x.beat != 1 or y.beat != 2 or z.beat != 0:
+        return False
+    a, ad = melodic(w.pitch, x.pitch)
+    b, bd = melodic(x.pitch, y.pitch)
+    c, cd = melodic(y.pitch, z.pitch)
+    return (a.size == 2 and b.size == 3 and c.size == 2 and ad == bd and cd == -bd
+            and min(x.pitch.midi, y.pitch.midi) < z.pitch.midi < max(x.pitch.midi, y.pitch.midi))
 
 
 def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, params: Params2 = None,
@@ -244,9 +298,15 @@ def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, par
             else:
                 a_iv, a_d = melodic(prev.pitch, e.pitch)
                 b_iv, b_d = melodic(e.pitch, nxt.pitch)
-                if a_iv.size != 2 or b_iv.size != 2:
+                nb_ok = params.dissonant_neighbour == "both" or (params.dissonant_neighbour == "lower" and a_d < 0)
+                if ternary and params.changing_notes and changing_figure(sounding, k):
+                    pass                  # Prout's changing notes (section 237)
+                elif (params.passing_leap_third and not ternary and cf_position == "lower" and a_iv.size == 2
+                      and b_iv.size == 3 and a_d != b_d and melodic(prev.pitch, nxt.pitch)[0].size == 2):
+                    pass                  # Prout sections 165-166
+                elif a_iv.size != 2 or b_iv.size != 2:
                     add("CP2.VERT.WEAK_DISSONANCE", "error", [e.bar], f"{iv.name} approached or left by skip")
-                elif a_d != b_d:
+                elif a_d != b_d and not nb_ok:
                     add("CP2.VERT.WEAK_DISSONANCE", "error", [e.bar], f"{iv.name} is a neighbour note, not a passing note")
         if iv.size == 1 and e.beat == 0 and (fragment or 0 < e.bar < n - 1):
             add("CP2.VERT.UNISON_DOWNBEAT", "error", [e.bar])
@@ -467,6 +527,8 @@ def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         cadential = final in CADENTIAL_RAISE and p.step == CADENTIAL_RAISE[final] and p.alter == 1
         if cadential and e is last_pen and not fragment:
             continue
+        if params.key_raised_degrees and key_raised(p, final):
+            continue
         if p.alter == 1 and p.step in "CFG":
             add("CP1.MODE.FICTA_NONCADENTIAL", "warning", [e.bar], str(p))
         else:
@@ -480,7 +542,7 @@ def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, par
     if first is not None and first.pitch is not None and cf[0] is not None:
         iv = iv_of(first)
         allowed = ("1", "5", "8") if cf_position == "lower" else ("1", "8")
-        if perfect_class(iv) not in allowed:
+        if perfect_class(iv) not in allowed and not (params.open_tonic_chord and tonic_chord_open(low_up(first)[0], iv, final)):
             add("CP2.OPEN.INTERVAL", "error", [0], iv.name)
     else:
         deferred.add("CP2.OPEN.INTERVAL")
@@ -561,11 +623,15 @@ def melodic_rules(notes, sounding, n, complete, params, add):
             or (iv.name == "m6" and d > 0)
         if iv.size == 1 and iv.quality != "P":
             ok = False
+        if not ok and params.dim_leap_return and dim_leap_returns(p, q, notes[k + 2][1] if k + 2 < len(notes) else None):
+            ok = True                     # Prout section 19
         sev = "error"
         if not ok and iv.name == "m6" and d < 0:
             # Q56: Fux leaps down a minor sixth in his second-, third- and fourth-species figures
             # (Figs.41, 42, 57, 75); species 2-5 set this per profile, first species keeps the error.
             sev = getattr(params, "minor_sixth_down", "error")
+        elif not ok and iv.name == "M6" and d < 0:
+            sev = params.major_sixth_down  # Prout section 17
         elif not ok and iv.name == "M6" and d > 0:
             # The masters (S&S's own settings, Mozart, Kirnberger) leap up a major sixth; species
             # 2-5 set it per profile (rule-profile-comparison.md section 10).

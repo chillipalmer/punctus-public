@@ -87,6 +87,7 @@ export const EXPLANATIONS4: Record<string, Explanation> = {
       S("Jeppesen pp.131, 133"),
       S("S&S pp.80–81, 86"),
       S("Cherubini p.17"),
+      S("Prout §255"),
     ],
   },
   "CP4.SUSP.UNPREPARED": {
@@ -98,7 +99,7 @@ export const EXPLANATIONS4: Record<string, Explanation> = {
   "CP4.SUSP.RESOLUTION": {
     title: "Suspension not resolved down by step",
     message: () => "",
-    why: "A suspension resolves by stepping down to a consonance on the second half of the same bar. Fux advises resolving every dissonance downward.",
+    why: "A suspension resolves by stepping down to a consonance on the second half of the same bar. Fux advises resolving every dissonance downward. Prout lets the leading tone, suspended below the tonic, rise to it; the Prout profile accepts that.",
     sources: [
       S(`${FUX} pp.56, 59–60`),
       S("Jeppesen p.131"),

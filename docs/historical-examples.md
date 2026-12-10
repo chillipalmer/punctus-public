@@ -25,7 +25,7 @@ Fux profiles are unchanged.
 |---|---|---|---|---|
 | Fux, *Gradus* (1725) | 45 figures, species 1–5 | Modal | `X-FUX-FIG*`, `MODELS` | In the app since 2026-12-08 |
 | Cherubini, *Treatise* (Clarke tr. 1854), pp.11–20 | 10 lessons: five orders, subject above and below | Major (C) | `X-CHE-*`, `CHERUBINI_MODELS` | This document, §3 |
-| Prout, *Counterpoint: Strict and Free* (1890), §§134–316 | 50 worked examples: first species complete (24), second species complete (8), three against one complete (4), fourth species in two parts complete (8), fifth species in common time complete (4), two of the third | Major and minor | `X-PROUT-*`, `PROUT_MODELS` (38) | This document, §4 |
+| Prout, *Counterpoint: Strict and Free* (1890), §§134–316 | 50 worked examples, judged by `prout`: first species complete (24), second species complete (8), three against one complete (4), fourth species in two parts complete (8), fifth species in common time complete (4), two of the third | Major and minor | `X-PROUT-*`, `PROUT_MODELS` (38) | This document, §4 |
 | Dubois, *Traité de contrepoint et de fugue* (1901), pp.10–21 | 18 worked examples: first species (6, on Cherubini's second subject), second (1), third (4), fourth (4), fifth (3) | Major and minor | `X-DUBOIS-*`, `DUBOIS_MODELS` (15) | This document, §5 |
 | Lehmann, *A Treatise on Simple Counterpoint in Forty Lessons* (Schirmer), Lessons I–IX | 5 worked examples, one per species (Figs.6, 17, 41, 62, 78), and 7 exercise subjects | Major and minor | `X-LEHMANN-*`; library `lehmann-*` | This document, §6 |
 | Schenker, *Kontrapunkt* I (1910), his own settings in the task lists | 11: first species (4), second (4), 3:1 (1), fourth (2) | Major and minor on his own cantus; modal on Fux's D cantus | `X-SCHENKER-*`, `SCHENKER_MODELS` (10); library `schenker-major-1` | This document, §7 |
@@ -45,10 +45,10 @@ Species counterpoint can be taught in the modes (Fux, Jeppesen) or in major and 
   `"mode"` admits the modal cantus, `"key"` the tonal ones (`profileStyles`, `libraryFor`).
   * strict-fux-2v, fux-literal, renaissance-vocal and gran-lectures: modal only.
   * salzer-schachter: both (they teach in major and minor and allow the modes, S&S p.10).
-  * kennan-tonal-1to1: tonal only.
+  * kennan-tonal-1to1 and prout: tonal only.
 * A tonal example is never judged by a modal profile. Its fixtures name salzer-schachter (first
   species: the profile's settings as params, as for the other S&S fixtures), and the app shows its
-  model with that profile.
+  model with that profile. Prout's own examples name `prout` instead (since 2026-12-10).
 * `LIBRARY` keeps the modal cantus that the modal lessons, the generator and Fux's models are built
   on; `TONAL_LIBRARY` holds the tonal ones. The exercise picker lists a tonal cantus under
   "Historical, major and minor" when the chosen profile admits it, and hides "Generate a new cantus"
@@ -57,7 +57,8 @@ Species counterpoint can be taught in the modes (Fux, Jeppesen) or in major and 
   the salzer-schachter fixtures already are. So the rules that speak of "the mode" still apply: a
   sharp outside the cadence is a warning (CP1.MODE.FICTA_NONCADENTIAL) and a chromatic note an error
   (CP1.MODE.CHROMATIC). Those findings in §3 are limits of the modal frame, not faults of
-  Cherubini's.
+  Cherubini's. The `prout` profile's `key_raised_degrees` treats the raised sixth and seventh above
+  the tonic as scale notes instead.
 * A tonal cantus is not held to the modal cantus rules (Cherubini's subjects repeat a note and touch
   their climax twice); it must still be solvable above and below under its profile
   (`src/library/historical.test.ts`).
@@ -131,42 +132,38 @@ description names the key Prout wrote it in.
 | `prout-minor-3` | A3 B3 C4 D4 E4 C4 B3 A3 | §273 p.109 | §§274–277 (fourth species; C, G and E minor), §§315–316 (fifth; C and G minor) |
 
 His first minor subject begins on the dominant and ends leading note to tonic in the subject
-itself, "the less usual form of cadence" (§147). The salzer-schachter cadence rule expects the
-cantus to end on the second degree, so all twelve of his settings get a penultimate-interval
-error, and the solver finds no setting of this subject without one. The subject is therefore
-not in the library and the twelve settings are fixtures only.
+itself, "the less usual form of cadence" (§147). Until 2026-12-10 the examples were judged by
+`salzer-schachter`, whose cadence rule expects the cantus to end on the second degree, so the
+subject stayed out of the library and its twelve settings are fixtures only.
 
-**What the salzer-schachter rules make of them.** Most findings are where Prout, writing tonal
-strict counterpoint, allows what the S&S profile does not:
+**Judged by the `prout` profile** (since 2026-12-10, rule-profile-comparison.md §12). All fifty
+settings pass with no error. Under `salzer-schachter` they had about sixty, nearly all where
+Prout allows what that profile does not; each became a named setting of the new profile:
 
-- He begins on a third or sixth when it gives variety (§§140, 141, 151): an open-interval error
-  in X-PROUT-140, 141, 148, 150, 153, 156, 193 and 197.
-- He allows the leap of a diminished fifth that turns back inside the interval (§19), marking it
-  each time: X-PROUT-145 bar 4, 151 and 155 bar 6, 190 bar 7, 197 bar 5, 198 bar 7. A descending
-  minor sixth (X-PROUT-135, 143, 148, 149, 158) also counts as a forbidden leap.
-- In second species he uses the auxiliary (neighbour) note on the weak half (§171; X-PROUT-191
-  and 196 bar 4) and a passing note left by a leap of a third (§165; X-PROUT-198 bar 5): weak-beat
-  dissonance errors.
-- A unison left by a skip at the start (X-PROUT-134, 138, 159), accepted since 2026-12-09
-  (`opening_unison_leap`).
+- Openings on a third or fifth over the tonic (§§140, 141, 151): X-PROUT-140, 141, 148, 150,
+  153, 156, 193, 197, 269, 315 (`open_tonic_chord`).
+- Diminished fifths that turn back inside the interval (§19): X-PROUT-145 bar 4, 151 and 155
+  bar 6, 190 bar 7, 197 bar 5, 198 bar 7 (`dim_leap_return`); falling sixths (§17): X-PROUT-135,
+  143, 148, 149, 158, 241 bar 6 (`minor_sixth_down`, `major_sixth_down`).
+- The cadence of his first minor subject, 7-1 in the subject (§§120–122; X-PROUT-148 to 159,
+  `cantus_lt_close`), and the bass leaping from the dominant to the tonic (X-PROUT-152, 314, 316;
+  `cadence_bass_dominant`).
+- In second species the auxiliary note (§171; X-PROUT-191 and 196 bar 4) and the passing note
+  left by a third (§165; X-PROUT-198 bar 5): `dissonant_neighbour`, `passing_leap_third`.
+- In three against one (§§239–242, `ratio` [3, 1]) auxiliary and changing notes (§237):
+  X-PROUT-239 bar 5, 240 bar 1, 241 bars 2 and 4, 242 bars 2 and 5 (`changing_notes`).
+- In fourth and fifth species the leading-note suspension resolving upward (§255; X-PROUT-270,
+  271, 274, 275, 277, 314 bar 3; `lt_suspension_up`), the inverted ninth "possible" in §277
+  (bar 5, now a warning), and in X-PROUT-316 bar 5 four running quavers on the second half
+  (§§304–305, `four_eighths`).
+- The raised sixth and seventh of the minor key are no longer ficta warnings (`key_raised_degrees`).
 
-- In three against one (§§239–242, `ratio` [3, 1], shown beside 3:1 exercises only) he uses
-  changing notes (§237: a note either side of the next harmony note, the second reached by a
-  leap of a third) and auxiliary notes, which the 3:1 rules (dissonance on the second or third
-  half only as a passing note) flag: X-PROUT-239 bar 5, 240 bar 1, 241 bars 2 and 4, 242 bars 2
-  and 5. X-PROUT-241 bar 6 also leaps down a major sixth after the fifth Prout marks (a).
-
-None of these was changed; they are recorded as the fixtures' expectations. Third species
-X-PROUT-231 and 233 use Prout's changing-note figures (A G B A, F♯ G E F♯), which the
-salzer-schachter rules accept.
-
-- In fourth species (§§268–277) he resolves a suspension upward when it is the leading note
-  going to the tonic (§255; X-PROUT-270, 271, 274), and twice breaks the syncopation on purpose
-  (§269 bar 6, §277 bar 4), which the profile reports as findings.
-- In fifth species (§§312–316) X-PROUT-312 is clean. In 314 the leading-note suspension again
-  resolves upward (bar 3), and in 314 and 316 the bass closes by leaping from the dominant, which
-  the cadence rules report. 315 rises a major sixth in bar 1, which Prout allows (§§20–22) and the profile now accepts, and
-  316 bar 5 has the four running quavers Prout says should be "seldom employed" (§316).
+What is left are warnings and suggestions about the line (leaps not recovered, dissonant or
+tritone outlines, simultaneous leaps, wide spacing, the leading tone reached by a skip up), which
+Prout's harmonic view does not address in the same terms. X-PROUT-231 and 233 use Prout's
+changing-note figures (A G B A, F♯ G E F♯), which the third-species rules already accepted. He
+twice breaks the syncopation on purpose (§269 bar 6, §277 bar 4), which the fourth-species rules
+report as findings.
 
 **Reading notes for 3:1.** Several counterpoints are in C clefs: §239 alto, §240 and §241 tenor,
 §242 alto. §241 is in G minor (two flats; the B♭ of the signature sits low and is easy to miss)

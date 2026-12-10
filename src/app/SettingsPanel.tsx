@@ -42,6 +42,11 @@ export const PROFILE_TEXT: Record<string, { line: string; draft?: string; unavai
       draft:
         "Draft: built from their two-part chapters. They teach in major and minor; here their rules are applied to the modes, as they allow (p.10). Anything they leave open follows the strict profile.",
     },
+    prout: {
+      line: "Species in major and minor as Prout teaches it in Counterpoint: Strict and Free (1890). Like Salzer and Schachter, fifths or octaves in a row are wrong even in contrary motion; it also allows every sixth, a diminished leap that turns back within itself, an opening on the tonic chord, auxiliary and changing notes, the leading tone suspended below the tonic, and the bass leaping from dominant to tonic at the close.",
+      draft:
+        "Draft: built from his two-part chapters. His harmonic rules (root progressions, implied second inversions) are not judged yet. Anything he leaves open follows the strict profile.",
+    },
     "kennan-tonal-1to1": {
       line: "Tonal counterpoint in major and minor, after Kennan (with Gauldin's eighteenth-century book where Kennan is silent). Short metred exercises, one note per beat, judged by the harmony the two voices imply, shown as Roman numerals you can pin.",
       draft:
@@ -55,6 +60,7 @@ export const PROFILE_ORDER = [
   "renaissance-vocal",
   "gran-lectures",
   "salzer-schachter",
+  "prout",
   "kennan-tonal-1to1",
 ] as const;
 
