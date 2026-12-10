@@ -152,4 +152,15 @@ test("stage V: divided activity converts a given 1:1 setting", async ({ page }) 
   await expect(page.getByTestId("view-solution")).toHaveCount(1);
   await page.getByTestId("view-solution").click();
   if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
+
+  // the answer plays each note once: the playhead's re-renders must not restart the playback
+  await page.getByTestId("play").click();
+  await expect
+    .poll(async () => page.evaluate(() => window.__punctusAudio?.log.length ?? 0))
+    .toBeGreaterThan(8);
+  await page.waitForTimeout(1000);
+  const ids = await page.evaluate(() => (window.__punctusAudio?.log ?? []).map((e) => e.eventId));
+  expect(ids.length).toBeGreaterThan(8);
+  expect(new Set(ids).size).toBe(ids.length);
+  await page.getByTestId("play").click();
 });

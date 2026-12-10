@@ -3,7 +3,7 @@
  * solutions. Each runs in the solver worker; a newer request of the same kind cancels the older
  * one, and an answer for a score that has since changed is ignored.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Analysis } from "../counterpoint/analysis";
 import type { Place } from "../counterpoint/corrections";
 import type { RankedSolution } from "../counterpoint/solutions";
@@ -95,21 +95,26 @@ export function useDeadEnd(score: Score, analysis: Analysis, enabled: boolean): 
 export function useSolutions(score: Score, asked: boolean): Pending<RankedSolution[]> | "idle" {
   const divided = isDivided(score);
   const r = useJob(score, asked && !divided ? "solutions" : null, (s) => runSolutions(s, 5));
-  if (divided) {
-    // divided activity: the answer Punctus keeps, both voices rewritten (library/kennan.ts)
-    if (!asked) return "idle";
-    const answer = dividedAnswer(score);
-    if (!answer) return [];
-    const remarks = analyse(answer).findings.filter((f) => f.severity !== "info").length;
-    return [{ line: [], score: answer, preference: 0, remarks }];
-  }
-  const kept = floridAnswer(score);
-  if (r === "idle" || r === undefined || !kept) return r;
-  const same = (x: RankedSolution) =>
-    x.line.length === kept.length &&
-    x.line.every((p, i) => pitchName(p) === pitchName(kept[i] as Pitch));
-  const list = r ?? [];
-  if (list.some(same)) return list;
-  const remarks = analyse(withLine(score, kept)).findings.length;
-  return [...list, { line: kept, preference: 0, remarks }];
+  // The list must keep its identity between renders: the workspace plays the solution being
+  // viewed, and a new list each render (the playhead re-renders every frame) would hand the
+  // player a new score every frame, restarting the notes each time.
+  return useMemo(() => {
+    if (divided) {
+      // divided activity: the answer Punctus keeps, both voices rewritten (library/kennan.ts)
+      if (!asked) return "idle";
+      const answer = dividedAnswer(score);
+      if (!answer) return [];
+      const remarks = analyse(answer).findings.filter((f) => f.severity !== "info").length;
+      return [{ line: [], score: answer, preference: 0, remarks }];
+    }
+    const kept = floridAnswer(score);
+    if (r === "idle" || r === undefined || !kept) return r;
+    const same = (x: RankedSolution) =>
+      x.line.length === kept.length &&
+      x.line.every((p, i) => pitchName(p) === pitchName(kept[i] as Pitch));
+    const list = r ?? [];
+    if (list.some(same)) return list;
+    const remarks = analyse(withLine(score, kept)).findings.length;
+    return [...list, { line: kept, preference: 0, remarks }];
+  }, [score, asked, divided, r]);
 }

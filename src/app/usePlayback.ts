@@ -35,6 +35,27 @@ declare global {
   }
 }
 
+/** Do two playback scores sound exactly the same? */
+export function sameEvents(a: PlaybackScore, b: PlaybackScore): boolean {
+  return (
+    a.length === b.length &&
+    a.barSeconds === b.barSeconds &&
+    a.events.length === b.events.length &&
+    a.events.every((e, i) => {
+      const f = b.events[i];
+      return (
+        f !== undefined &&
+        e.voiceId === f.voiceId &&
+        e.midi === f.midi &&
+        e.startSeconds === f.startSeconds &&
+        e.durationSeconds === f.durationSeconds &&
+        e.velocity === f.velocity &&
+        e.eventId === f.eventId
+      );
+    })
+  );
+}
+
 const DEFAULT_MIX: VoiceMix = { volume: 0.8, muted: false, solo: false };
 
 /** The sound chosen for the whole app (audio/sound.ts), as React state. */
@@ -71,9 +92,13 @@ export function usePlayback(score: Score): Playback {
   }, [mix]);
 
   // a new score or tempo while playing: keep the place
+  // (a new score that sounds the same is left alone: a swap cuts and restarts every sounding note)
+  const swapped = useRef<PlaybackScore | null>(null);
   useEffect(() => {
     const s = sched.current;
-    if (s?.playing) s.swap(events);
+    const same = swapped.current !== null && sameEvents(swapped.current, events);
+    swapped.current = events;
+    if (s?.playing && !same) s.swap(events);
     if (window.__punctusAudio) window.__punctusAudio.barSeconds = events.barSeconds;
   }, [events]);
 
