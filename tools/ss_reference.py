@@ -26,6 +26,7 @@ from dataclasses import dataclass, field, replace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fs_reference import (  # noqa: E402
+    classify_over,
     CADENTIAL_RAISE, Finding, P, Params, Pitch, accepted_outline, classify, dim_leap_returns,
     flat_mixed, interval, key_raised, melodic, motion, perfect_class, tonic_chord_open,
 )
@@ -233,7 +234,7 @@ def changing_figure(sounding, k) -> bool:
 
 
 def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, params: Params2 = None,
-             beats: int = 2):
+             beats: int = 2, floor=None, floor_tritone: bool = False):
     """cf: list of Pitch (or None). bars: list of token lists (see parse_bars).
     beats: half notes per bar, 2 (2:1) or 3 (ternary 3:1, rulebook §8).
     Returns (findings, deferred_rule_ids). Bar numbers in findings are 1-based."""
@@ -257,6 +258,12 @@ def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, par
             return None
         lo, up = low_up(e)
         return interval(lo, up)
+
+
+    def vclass(e, iv):
+        if floor is None or e.bar >= len(floor):
+            return classify(iv)
+        return classify_over(iv, cf[e.bar], e.pitch, floor[e.bar], floor_tritone)
 
     complete = not fragment and all(e.pitch is not None or e.rest for e in evs) and len(bars) == n
 
@@ -283,7 +290,7 @@ def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         iv = iv_of(e)
         if iv is None:
             continue
-        diss = classify(iv) == "dissonant"
+        diss = vclass(e, iv) == "dissonant"
         if diss and (e.beat == 0):
             add("CP2.VERT.DOWNBEAT_DISSONANCE", "error", [e.bar], iv.name)
         if diss and e.beat >= 1 and ternary and (e.beat + 1) not in params.ternary_dissonant_beats:

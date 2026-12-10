@@ -25,6 +25,7 @@ from dataclasses import dataclass, replace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fs_reference import (  # noqa: E402
+    classify_over,
     bass_dominant_close, key_raised, tonic_chord_open, tonic_pc,
     CADENTIAL_RAISE, Finding, P, Params, Pitch, classify, interval, melodic, motion, perfect_class,
 )
@@ -279,7 +280,8 @@ def same(p: Pitch, q: Pitch):
     return p is not None and q is not None and p.midi == q.midi and p.dia == q.dia
 
 
-def analyse5(final: str, cf, bars, cf_position: str, fragment: bool = False, params: Params5 = None):
+def analyse5(final: str, cf, bars, cf_position: str, fragment: bool = False, params: Params5 = None,
+             floor=None, floor_tritone: bool = False):
     """cf: list of Pitch (or None). bars: list of token lists (see parse_bars).
     Returns (findings, deferred_rule_ids). Bar numbers in findings are 1-based."""
     params = params or Params5()
@@ -301,13 +303,18 @@ def analyse5(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         lo, up = low_up(e)
         return interval(lo, up)
 
+    def vclass(e, iv):
+        if floor is None or e.bar >= len(floor):
+            return classify(iv)
+        return classify_over(iv, cf[e.bar], e.pitch, floor[e.bar], floor_tritone)
+
     def diss(e: Ev):
         iv = iv_of(e)
-        return iv is not None and classify(iv) == "dissonant"
+        return iv is not None and vclass(e, iv) == "dissonant"
 
     def consonant(e: Ev):
         iv = iv_of(e)
-        return iv is not None and classify(iv) != "dissonant"
+        return iv is not None and vclass(e, iv) != "dissonant"
 
     complete = not fragment and all(e.pitch is not None or e.rest for e in evs) and len(bars) == n
     in_bar = {i: [e for e in evs if e.bar == i] for i in range(len(bars))}
@@ -583,7 +590,7 @@ def analyse5(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         if e.tied or id(e) in judged or e.pitch is None:
             continue
         iv = iv_of(e)
-        if iv is None or classify(iv) != "dissonant":
+        if iv is None or vclass(e, iv) != "dissonant":
             continue
         if e.pos == 0:
             if not fragment and e.bar == n - 1:

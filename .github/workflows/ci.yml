@@ -26,6 +26,7 @@ jobs:
           python3 -I tools/tn4_reference.py fixtures/tonal-fourth.json
           python3 -I tools/tnd_reference.py fixtures/tonal-divided.json
           python3 -I tools/t3_reference.py fixtures/three-voice-first.json
+          python3 -I tools/t3s_reference.py fixtures/three-voice-species.json
 
   web:
     name: Lint, typecheck, unit tests, build

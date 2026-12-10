@@ -26,6 +26,7 @@ from dataclasses import dataclass, replace
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fs_reference import (  # noqa: E402
+    classify_over,
     key_raised, tonic_chord_open, tonic_pc,
     CADENTIAL_RAISE, Finding, P, Params, Pitch, classify, interval, melodic, motion, perfect_class,
 )
@@ -227,7 +228,8 @@ def susp_form(cpt: Pitch, cf: Pitch):
     return {4: "4-5", 7: "7-8", 5: "5-6"}.get(s, f"{s}-{s + 1}")
 
 
-def analyse4(final: str, cf, bars, cf_position: str, fragment: bool = False, params: Params4 = None):
+def analyse4(final: str, cf, bars, cf_position: str, fragment: bool = False, params: Params4 = None,
+             floor=None, floor_tritone: bool = False):
     """cf: list of Pitch (or None). bars: list of token lists (see parse_bars).
     Returns (findings, deferred_rule_ids). Bar numbers in findings are 1-based."""
     params = params or Params4()
@@ -249,9 +251,14 @@ def analyse4(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         lo, up = low_up(e)
         return interval(lo, up)
 
+    def vclass(e, iv):
+        if floor is None or e.bar >= len(floor):
+            return classify(iv)
+        return classify_over(iv, cf[e.bar], e.pitch, floor[e.bar], floor_tritone)
+
     def diss(e: Ev):
         iv = iv_of(e)
-        return iv is not None and classify(iv) == "dissonant"
+        return iv is not None and vclass(e, iv) == "dissonant"
 
     complete = not fragment and all(e.pitch is not None or e.rest for e in evs) and len(bars) == n
 
