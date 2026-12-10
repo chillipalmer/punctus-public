@@ -230,7 +230,8 @@ test("linking lessons show a frame through the species, and the frame drill expl
   await page.goto("/#learn/9.2");
   await expect(page.getByTestId("ex-9.2-displaced")).toContainText("✗ Weak");
   await expect(page.getByTestId("ex-9.2-reduced")).toContainText("✓ Good");
-  await expect(page.getByRole("button", { name: /Go to the exercises/ })).toBeVisible();
+  // Course A ends here; Course B follows
+  await expect(page.getByRole("button", { name: /10\.1 Two voices, one harmony/ })).toBeVisible();
 });
 
 test("a lesson's margins carry its terms and references", async ({ page }) => {

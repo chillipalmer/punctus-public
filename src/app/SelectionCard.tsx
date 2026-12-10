@@ -28,15 +28,18 @@ export function SelectionCard({ score, selection }: { score: Score; selection: N
   const iv =
     event.kind === "note" && against?.kind === "note" ? interval(event.pitch, against.pitch) : null;
   const cls = iv ? classify(iv) : null;
+  // the tonal stage counts beats: one note on each
+  const tonal = score.frame.kind === "key" && (score.context?.species ?? 1) === 1;
+  const index = voice.events.indexOf(event);
   return (
     <section className="selection-card" aria-label="Selected bar">
       <h2>Selected</h2>
       <dl>
         <div>
-          <dt>Bar</dt>
+          <dt>{tonal ? "Beat" : "Bar"}</dt>
           <dd>
-            {barOf(event) + 1}
-            <span className="of"> of {barCount(score)}</span>
+            {tonal ? index + 1 : barOf(event) + 1}
+            <span className="of"> of {tonal ? voice.events.length : barCount(score)}</span>
           </dd>
         </div>
         <div>

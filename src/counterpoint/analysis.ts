@@ -11,6 +11,7 @@ import { analyseSecond } from "./second/score";
 import { analyseThird } from "./third/score";
 import { analyseFourth } from "./fourth/score";
 import { analyseFifth } from "./fifth/score";
+import { analyseTonalScore, isTonal, numerals } from "./tonal/score";
 import {
   checkElaboration,
   checkReduction,
@@ -40,6 +41,11 @@ export interface AnalyseOptions {
 export interface Analysis extends AnalysisResult {
   /** Set when the score is not something this engine analyses yet; nothing else is reported. */
   unsupported?: string;
+  /**
+   * A tonal exercise: the implied harmony per beat as Roman numerals (rulebook-tonal.md §2),
+   * "?" where a filled beat has no reading, null where it is not filled.
+   */
+  harmony?: (string | null)[];
 }
 
 function severityFor(rule: Rule, raw: RawFinding, profile: ResolvedProfile): Severity | null {
@@ -164,6 +170,25 @@ function analyseSpecies(score: Score, options: AnalyseOptions): Analysis {
   if (score.context?.species === 3) return analyseThird(score, profile, ENGINE_VERSION);
   if (score.context?.species === 4) return analyseFourth(score, profile, ENGINE_VERSION);
   if (score.context?.species === 5) return analyseFifth(score, profile, ENGINE_VERSION);
+  if (score.frame.kind === "mode" && profile.rules["TN.VERT.DISSONANT"])
+    return {
+      ...base,
+      unsupported:
+        "this exercise is modal, and the Tonal (Kennan) rules judge major and minor keys: choose one of their exercises",
+    };
+  if (isTonal(score)) {
+    const t = analyseTonalScore(score, profile);
+    if (t.unsupported) return { ...base, unsupported: t.unsupported };
+    const built = buildContext(score);
+    const have = built.ok ? built.ctx.have : [];
+    sortAndName(t.findings);
+    return {
+      ...base,
+      findings: t.findings,
+      deferred: t.deferred,
+      harmony: numerals(t.reading, have),
+    };
+  }
   const built = buildContext(score);
   if (!built.ok) return { ...base, unsupported: built.problem };
   const ctx = built.ctx;

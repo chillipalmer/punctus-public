@@ -18,4 +18,4 @@ export const isThird = (d: Rational): boolean => d.n * 3 === d.d;
 
 /** Is this a 3:1 score (an exercise or a lesson example)? Its metre says so. */
 export const isTernary = (score: Pick<Score, "metre">): boolean =>
-  score.metre.beats === 3 && isThird(score.metre.beatUnit);
+  score.metre.beats === 3 && isThird(score.metre.beatUnit) && !score.metre.written;

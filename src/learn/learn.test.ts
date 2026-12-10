@@ -12,7 +12,7 @@ import {
   semitonesOf,
   weakSpot,
 } from "./drills";
-import { judgeDuo, judgeLine } from "./lines";
+import { judgeDuo, judgeLine, judgeTonal } from "./lines";
 import { motion } from "../music/intervals";
 import { parsePitch as pp } from "../music/pitch";
 import { exampleIntervals, scoreOfExample } from "./examples";
@@ -24,6 +24,7 @@ import { EXPLANATIONS5 } from "../feedback/fifth";
 import type { Progress } from "../persistence/progress";
 import { RULE_LESSON, UNTAUGHT, recommend } from "./recommend";
 import { EXPLANATIONS_LINK } from "../feedback/link";
+import { EXPLANATIONS_TN } from "../feedback/tonal";
 
 const examples: Example[] = LESSONS.flatMap((l) =>
   l.sections.flatMap((s) => s.body.flatMap((b) => (typeof b === "string" ? [] : [b.example]))),
@@ -38,8 +39,9 @@ describe("lesson content", () => {
     expect(findLesson("1.1")?.title).toBe("Counting intervals");
   });
 
-  it("lists units 1-9 of Course A in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  it("lists units 1-9 of Course A, then Course B, in order", () => {
+    expect(UNITS.map((u) => u.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(UNITS.filter((u) => u.course === "B").map((u) => u.id)).toEqual([10]);
     expect(UNITS.every((u) => u.lessons.length > 0)).toBe(true);
   });
 
@@ -65,6 +67,19 @@ describe("lesson content", () => {
           return a1 && a2 && b1 && b2 ? motion(a1, b1, a2, b2) : "static";
         });
         expect(got).toEqual(ex.motions);
+      }
+      if (ex.tonal) {
+        const t = judgeTonal(ex);
+        const found = t.findings.map((f) => f.ruleId);
+        expect([...new Set(found)].sort()).toEqual([...(ex.findings ?? [])].sort());
+        if (ex.tonal.harmony) expect(t.harmony.join(" ")).toBe(ex.tonal.harmony);
+        if (ex.verdict)
+          expect(ex.verdict).toBe(
+            t.findings.some((f) => f.severity === "error" || f.severity === "warning")
+              ? "faulty"
+              : "good",
+          );
+        return;
       }
       if (ex.duo) {
         const [up, lo] = ex.voices.map((v) => v.notes);
@@ -219,6 +234,7 @@ describe("recommendations from progress", () => {
       ...Object.keys(EXPLANATIONS4),
       ...Object.keys(EXPLANATIONS5),
       ...Object.keys(EXPLANATIONS_LINK),
+      ...Object.keys(EXPLANATIONS_TN),
     ];
     for (const id of ids) {
       const mapped = id in RULE_LESSON;

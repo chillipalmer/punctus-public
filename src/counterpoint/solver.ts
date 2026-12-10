@@ -10,6 +10,7 @@
 import { midi, pitch, pitchName, STEPS, type Alter, type Pitch } from "../music/pitch";
 import type { MusicEvent, Score, Voice } from "../model/types";
 import { analyse } from "./analysis";
+import { isTonal, tonalPrefixDead } from "./tonal/score";
 import { resolveProfile, type ResolvedProfile } from "./profiles";
 import type { Finding, Severity } from "./types";
 
@@ -77,6 +78,8 @@ export function counterpointLine(score: Score): (Pitch | null)[] {
 
 /** The 0-based bar of each line position (the bar itself in first species). */
 export function lineBars(score: Score): number[] {
+  // a tonal 1:1 exercise reports findings by beat (rulebook-tonal.md T.METRE): each beat counts
+  if (isTonal(score)) return lineEvents(score).map((_, i) => i);
   return lineEvents(score).map((e) => Math.floor(e.onset.n / e.onset.d));
 }
 
@@ -515,11 +518,21 @@ export function solve(req: SolveRequest): SolveResult {
     return false;
   };
 
+  const tonal = isTonal(score);
   const prefixBad = (trial: (Pitch | null)[]): boolean => {
     let filled = 0;
     while (filled < n && trial[filled] !== null) filled++;
     if (flatsBad(trial, filled)) return true;
-    const a = analyse(withLine(score, trial), { profile });
+    const sc = withLine(score, trial);
+    // a tonal exercise: the harmony of the prefix may already rule every completion out
+    if (
+      tonal &&
+      filled < n &&
+      !req.ignore?.size &&
+      tonalPrefixDead(sc, profile, filled, req.avoid ?? ["error"])
+    )
+      return true;
+    const a = analyse(sc, { profile });
     if (filled === n) return a.findings.some((f) => hard(f, req.ignore, req.avoid));
     const lastBar = filled === 0 ? 0 : (barOf[filled - 1] as number) + 1;
     return a.findings.some(

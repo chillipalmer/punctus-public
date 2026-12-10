@@ -1,0 +1,438 @@
+/**
+ * Kennan's note-against-note rules (rulebook-tonal.md §3), on plain pitch lists. Mirrors
+ * tools/tn_reference.py; the shared first-species rules run separately (score.ts) through the
+ * ordinary rule table with the profile's settings (§3.6).
+ *
+ * Severities come from the profile, through `sev`, so every rule is a named setting a student
+ * may later switch off; the best reading is searched with the same severities, so a rule that is
+ * off does not steer the harmony either.
+ */
+import { classify, interval, melodic, motion } from "../../music/intervals";
+import { midi, pitchName, type Pitch } from "../../music/pitch";
+import type { Severity } from "../types";
+import {
+  bestReading,
+  isRootPosition,
+  isSixFour,
+  label,
+  matchesPin,
+  readings,
+  roleOf,
+  sameHarmony,
+  TONIC,
+  type HarmonyFinding,
+  type Reading,
+} from "./harmony";
+import { degreeOf, inKey, isLeadingTone, isTonic, type Key } from "./key";
+
+/** Per note: "S" a bar's downbeat, "s" the third beat of a quadruple bar, "w" weak (T.METRE). */
+export type Strength = "S" | "s" | "w";
+export const isStrong = (x: Strength | undefined): boolean => x === "S" || x === "s";
+
+/** The severity of a rule (and case) under the profile; null when the rule is switched off. */
+export type SeverityOf = (rule: string, kase?: string) => Severity | null;
+
+export interface TonalInput {
+  key: Key;
+  strength: readonly Strength[];
+  cf: readonly (Pitch | null)[];
+  cpt: readonly (Pitch | null)[];
+  cfPosition: "lower" | "upper";
+  fragment: boolean;
+  /** The student's pinned numerals, per beat. */
+  pins: readonly (string | null)[];
+}
+
+export interface TonalFinding {
+  rule: string;
+  severity: Severity;
+  /** 1-based note index (beat). */
+  beat: number;
+  case?: string;
+  detail: string;
+}
+
+export interface TonalResult {
+  findings: TonalFinding[];
+  /** The reading per beat, or null where the beat has no reading (or is not filled). */
+  reading: (Reading | null)[] | null;
+}
+
+const D_DOWN = new Set(["d"]);
+
+/** TN.MEL.INTERVAL (Kennan pp.14-15; Gauldin 18c p.42): the case, or null when allowed. */
+function leapCase(p: Pitch, q: Pitch): "forbidden" | "awkward" | null {
+  const iv = melodic(p, q);
+  const s = iv.simple;
+  const qual = iv.quality;
+  if (iv.size > 8) return "forbidden";
+  if (qual === "A" || qual === "AA") return "forbidden";
+  if ((s === 5 || s === 7) && D_DOWN.has(qual)) return iv.direction < 0 ? null : "awkward";
+  if (s === 7) return "awkward";
+  if (qual === "d" || qual === "dd") return "awkward";
+  return null;
+}
+
+/** Harmony findings of beat i, given the readings either side (rulebook-tonal.md §3.3-3.4). */
+export function harmonyAt(
+  inp: TonalInput,
+  lower: readonly Pitch[],
+  upper: readonly Pitch[],
+  sev: SeverityOf,
+  i: number,
+  prev: Reading | null,
+  cur: Reading | null,
+  nxt: Reading | null,
+): HarmonyFinding[] {
+  const out: HarmonyFinding[] = [];
+  if (cur === null) return out;
+  const { key, strength } = inp;
+  const n = lower.length;
+  const push = (rule: string, detail: string, kase?: string) => {
+    const s = sev(rule, kase);
+    if (s) out.push({ rule, severity: s, detail, ...(kase ? { case: kase } : {}) });
+  };
+  const tonic = TONIC[key.mode];
+  const m = (j: number) => midi(lower[j] as Pitch);
+  const bassStep = (a: number, b: number) =>
+    interval(lower[a] as Pitch, lower[b] as Pitch).size === 2;
+  const bassDir = (a: number, b: number) => Math.sign(m(b) - m(a));
+  const passingBass = () =>
+    i > 0 &&
+    i < n - 1 &&
+    bassStep(i - 1, i) &&
+    bassStep(i, i + 1) &&
+    bassDir(i - 1, i) === bassDir(i, i + 1);
+
+  // TN.HARM.SIX_FOUR, SIX_FOUR_LEAP, SIX_FOUR_DEGREE (Kennan pp.25-27, Ex.3c)
+  if (isSixFour(cur)) {
+    if (["ii", "ii°", "iii", "III", "vi", "VI"].includes(cur.chord.name))
+      push("TN.HARM.SIX_FOUR_DEGREE", label(cur));
+    const cadential =
+      cur.chord.name === tonic &&
+      isStrong(strength[i]) &&
+      nxt !== null &&
+      nxt.chord.name === "V" &&
+      isRootPosition(nxt);
+    const repetition = sameHarmony(prev, cur) || sameHarmony(cur, nxt);
+    const embellishing = i > 0 && i < n - 1 && m(i - 1) === m(i) && m(i) === m(i + 1);
+    if (!(cadential || repetition || passingBass() || embellishing))
+      push("TN.HARM.SIX_FOUR", label(cur));
+    // an octave leap keeps the same bass note (Q78)
+    const samePc = (a: number, b: number) => (m(a) - m(b)) % 12 === 0;
+    if (i > 0 && prev !== null && !bassStep(i - 1, i) && !samePc(i - 1, i)) {
+      const ok = sameHarmony(prev, cur) || (cadential && ["ii", "ii°"].includes(prev.chord.name));
+      if (!ok) push("TN.HARM.SIX_FOUR_LEAP", "approached by leap");
+    }
+    if (i < n - 1 && nxt !== null && !bassStep(i, i + 1) && !samePc(i, i + 1))
+      if (!sameHarmony(cur, nxt)) push("TN.HARM.SIX_FOUR_LEAP", "left by leap");
+  }
+  // TN.HARM.MEDIANT_SIX: iii6 and vi6 only as passing chords over a stepwise bass (p.25 Ex.11c)
+  if (["iii", "vi", "III", "VI"].includes(cur.chord.name) && cur.bass === "3" && !passingBass())
+    push("TN.HARM.MEDIANT_SIX", label(cur));
+  // TN.HARM.RETROGRESSION: V-IV and ii-I, both in root position (p.25 Ex.11a-b)
+  if (prev !== null && isRootPosition(prev) && isRootPosition(cur)) {
+    const pair = `${prev.chord.name}-${cur.chord.name}`;
+    if (["V-IV", "V-iv", "ii-I", "ii°-i", "ii-i"].includes(pair))
+      push("TN.HARM.RETROGRESSION", `${label(prev)}-${label(cur)}`);
+  }
+  // TN.HARM.HELD: one harmony from a weak beat into a strong beat (p.27 Ex.15; p.37 Ex.3d)
+  if (
+    prev !== null &&
+    isStrong(strength[i]) &&
+    !isStrong(strength[i - 1]) &&
+    sameHarmony(prev, cur) &&
+    i !== n - 1
+  ) {
+    if (m(i - 1) === m(i))
+      push("TN.HARM.HELD", `${label(prev)}-${label(cur)}, same bass`, "same-bass");
+    else push("TN.HARM.HELD", `${label(prev)}-${label(cur)}`, "bass-moves");
+  }
+  // TN.LT.RESOLUTION: the leading tone of a dominant harmony rises to the tonic (p.37 Ex.3c)
+  if (
+    nxt !== null &&
+    (cur.chord.name === "V" || cur.chord.name === "vii°") &&
+    [tonic, "vi", "VI"].includes(nxt.chord.name)
+  ) {
+    for (const line of [lower, upper]) {
+      const p = line[i] as Pitch;
+      const q = line[i + 1] as Pitch;
+      const rise = midi(q) - midi(p);
+      if (isLeadingTone(key, p) && !(isTonic(key, q) && (rise === 1 || rise === 2))) {
+        // a descending scale 1-7-6 (Kennan p.14, Ex.14a)
+        const before = line[i - 1];
+        const scaleDown =
+          i > 0 &&
+          before !== undefined &&
+          isTonic(key, before) &&
+          midi(before) - midi(p) > 0 &&
+          midi(before) - midi(p) <= 2 &&
+          midi(p) - midi(q) > 0 &&
+          midi(p) - midi(q) <= 2;
+        if (!scaleDown) push("TN.LT.RESOLUTION", `${pitchName(p)} to ${pitchName(q)}`);
+      }
+    }
+  }
+  // TN.SEVENTH.RESOLUTION: the seventh of V7 falls by step (p.21 Ex.3d; p.31)
+  if (cur.chord.seventh && nxt !== null && i < n - 1) {
+    for (const line of [lower, upper]) {
+      const p = line[i] as Pitch;
+      const q = line[i + 1] as Pitch;
+      if (roleOf(cur.chord, key, p) === "7") {
+        const iv = melodic(p, q);
+        if (!(iv.direction < 0 && iv.size === 2))
+          push("TN.SEVENTH.RESOLUTION", `${pitchName(p)} to ${pitchName(q)}`);
+      }
+    }
+  }
+  // TN.VERT.DOUBLED_THIRD (p.24 Ex.9-10)
+  if (cur.bass === "3" && cur.upper === "3" && !isLeadingTone(key, lower[i] as Pitch)) {
+    const contrarySteps =
+      i > 0 &&
+      i < n - 1 &&
+      !isStrong(strength[i]) &&
+      [lower, upper].every(
+        (line) =>
+          interval(line[i - 1] as Pitch, line[i] as Pitch).size === 2 &&
+          interval(line[i] as Pitch, line[i + 1] as Pitch).size === 2,
+      ) &&
+      motion(lower[i - 1] as Pitch, upper[i - 1] as Pitch, lower[i] as Pitch, upper[i] as Pitch) ===
+        "contrary";
+    if (!contrarySteps) push("TN.VERT.DOUBLED_THIRD", label(cur));
+  }
+  if (inp.fragment) return out;
+  // TN.OPEN.TONIC (Gauldin 18c p.43; Kennan p.13)
+  if (i === 0) {
+    let ok = cur.chord.name === tonic && (cur.bass === "R" || cur.bass === "3");
+    if (!isStrong(strength[0]))
+      ok ||= cur.chord.name === "V" && (cur.bass === "R" || cur.bass === "3");
+    if (!ok) push("TN.OPEN.TONIC", label(cur));
+  }
+  // TN.CAD.* (p.28): ... (I6/4) V I, the dominant in root position
+  if (i === n - 1 && !(cur.chord.name === tonic && isRootPosition(cur)))
+    push("TN.CAD.FINAL", label(cur));
+  if (i === n - 2 && !(cur.chord.name === "V" && isRootPosition(cur)))
+    push("TN.CAD.DOMINANT", label(cur));
+  if (i === n - 3 && n >= 3) {
+    const pre: ReadonlySet<string> =
+      key.mode === "major"
+        ? new Set(["I", "I6", "vi", "IV", "ii", "ii6"])
+        : new Set(["i", "i6", "VI", "iv", "ii°", "ii°6", "ii", "ii6"]);
+    if (isSixFour(cur) && cur.chord.name === tonic) {
+      const before = new Set([...pre].filter((x) => !["IV", "iv", "vi", "VI"].includes(x)));
+      if (prev !== null && !before.has(label(prev)))
+        push("TN.CAD.APPROACH", `${label(prev)} before the cadential 6/4`);
+    } else if (!pre.has(label(cur))) push("TN.CAD.APPROACH", label(cur));
+  }
+  return out;
+}
+
+/** Kennan's rules on a 1:1 exercise, and the reading they were judged against. */
+export function analyseTonal(inp: TonalInput, sev: SeverityOf): TonalResult {
+  const { key, strength, cf, cpt, cfPosition } = inp;
+  const n = cf.length;
+  const [lower, upper] = cfPosition === "lower" ? [cf, cpt] : [cpt, cf];
+  const F: TonalFinding[] = [];
+  const add = (rule: string, beat: number, detail = "", kase?: string) => {
+    const s = sev(rule, kase);
+    if (s) F.push({ rule, severity: s, beat, detail, ...(kase ? { case: kase } : {}) });
+  };
+  const have = cf.map((p, i) => p !== null && cpt[i] !== null);
+  const lo = (j: number) => lower[j] as Pitch;
+  const hi = (j: number) => upper[j] as Pitch;
+
+  for (let i = 0; i < n; i++) {
+    if (!have[i]) continue;
+    const l = lo(i);
+    const h = hi(i);
+    const iv = interval(l, h);
+    const tritone =
+      (iv.simple === 4 || iv.simple === 5) &&
+      (iv.quality === "A" || iv.quality === "d") &&
+      (isLeadingTone(key, l) || isLeadingTone(key, h)) &&
+      [l, h].some((p) => {
+        const [d, diff] = degreeOf(key, p);
+        return d === 3 && diff === 0;
+      });
+    if (classify(iv) === "dissonant" && !tritone)
+      add("TN.VERT.DISSONANT", i + 1, `${iv.quality}${iv.size}`); // p.37, p.45
+    if (iv.simple === 8 || iv.size === 1) {
+      if (isLeadingTone(key, l))
+        add("TN.VERT.DOUBLED_LT", i + 1); // p.24, p.37, Ex.3e
+      else if (i > 0 && i < n - 1 && ![0, 4].includes(degreeOf(key, l)[0])) {
+        const steps = (a: Pitch, b: Pitch) => interval(a, b).size === 2;
+        const ok =
+          !isStrong(strength[i]) &&
+          have[i - 1] &&
+          have[i + 1] &&
+          motion(lo(i - 1), hi(i - 1), l, h) === "contrary" &&
+          motion(l, h, lo(i + 1), hi(i + 1)) === "contrary" &&
+          steps(lo(i - 1), l) &&
+          steps(l, lo(i + 1)) &&
+          steps(hi(i - 1), h) &&
+          steps(h, hi(i + 1));
+        if (!ok) add("TN.VERT.OCTAVE", i + 1, pitchName(l)); // p.37
+      }
+    }
+    if (iv.simple === 5 && iv.quality === "P") {
+      const around = [i - 1, i + 1].map((j) =>
+        j >= 0 && j < n && have[j] ? interval(lo(j), hi(j)) : null,
+      );
+      if (around.some((a) => a !== null && classify(a) !== "imperfect"))
+        add("TN.VERT.FIFTH", i + 1); // p.37, Ex.3a-b
+    }
+    if (i + 1 < n && have[i + 1]) {
+      const nx = interval(lo(i + 1), hi(i + 1));
+      if (iv.simple === 5 && iv.quality === "d" && nx.simple === 5 && nx.quality === "P")
+        add("TN.PERFECT.DIM_TO_PERFECT", i + 1); // p.21 Ex.3c
+    }
+    if (midi(l) > midi(h)) add("TN.CROSSING", i + 1); // p.38
+  }
+
+  // the counterpoint as a line
+  const notes = cpt.flatMap((p, i) => (p ? [[i, p] as const] : []));
+  for (let k = 0; k + 1 < notes.length; k++) {
+    const [i, p] = notes[k] as readonly [number, Pitch];
+    const [j, q] = notes[k + 1] as readonly [number, Pitch];
+    if (j !== i + 1) continue;
+    if (midi(p) === midi(q)) {
+      add("TN.MEL.REPEAT", i + 1); // p.38 direction 1
+      continue;
+    }
+    const iv = melodic(p, q);
+    const c = leapCase(p, q);
+    if (c)
+      add(
+        "TN.MEL.INTERVAL",
+        i + 1,
+        `${iv.quality}${iv.size} ${iv.direction > 0 ? "up" : "down"}`,
+        c,
+      );
+    if (key.mode === "minor") {
+      const [dg, diff] = degreeOf(key, p);
+      if (dg === 5 && diff === 1 && iv.direction < 0)
+        add("TN.MINOR.SIX_SEVEN", i + 1, `raised 6th ${pitchName(p)} falls`); // p.14
+      if (dg === 6 && diff === 0 && iv.direction > 0)
+        add("TN.MINOR.SIX_SEVEN", i + 1, `lowered 7th ${pitchName(p)} rises`);
+    }
+  }
+  for (const [i, p] of notes) if (!inKey(key, p)) add("TN.KEY.CHROMATIC", i + 1, pitchName(p));
+
+  // the harmony layer: judged once every beat is filled
+  if (!have.every(Boolean) || n === 0) return { findings: F, reading: null };
+  const L = lower as readonly Pitch[];
+  const U = upper as readonly Pitch[];
+  const cands = L.map((l, i) => {
+    let rs = readings(key, l, U[i] as Pitch);
+    const pin = inp.pins[i];
+    if (pin) {
+      const keep = rs.filter((r) => matchesPin(r, pin));
+      if (keep.length) rs = keep;
+      else
+        add(
+          "TN.HARM.PIN",
+          i + 1,
+          `${pin} does not fit ${pitchName(l)}-${pitchName(U[i] as Pitch)}`,
+        );
+    }
+    return rs.length ? rs : [null];
+  });
+  const at = (i: number, a: Reading | null, b: Reading | null, c: Reading | null) =>
+    harmonyAt(inp, L, U, sev, i, a, b, c);
+  const path = bestReading(cands, at);
+  for (let i = 0; i < n; i++) {
+    for (const f of at(i, path[i - 1] ?? null, path[i] ?? null, path[i + 1] ?? null))
+      F.push({
+        rule: f.rule,
+        severity: f.severity,
+        beat: i + 1,
+        detail: f.detail,
+        ...(f.case ? { case: f.case } : {}),
+      });
+  }
+  return { findings: F, reading: path };
+}
+
+/** Kennan's rules by id, with the cases a profile must give a severity (rulebook-tonal.md §3). */
+export const TONAL_RULES: Readonly<Record<string, readonly string[] | null>> = {
+  "TN.VERT.DISSONANT": null,
+  "TN.VERT.FIFTH": null,
+  "TN.VERT.OCTAVE": null,
+  "TN.VERT.DOUBLED_LT": null,
+  "TN.VERT.DOUBLED_THIRD": null,
+  "TN.CROSSING": null,
+  "TN.PERFECT.DIM_TO_PERFECT": null,
+  "TN.HARM.SIX_FOUR": null,
+  "TN.HARM.SIX_FOUR_LEAP": null,
+  "TN.HARM.SIX_FOUR_DEGREE": null,
+  "TN.HARM.MEDIANT_SIX": null,
+  "TN.HARM.RETROGRESSION": null,
+  "TN.HARM.HELD": ["same-bass", "bass-moves"],
+  "TN.HARM.PIN": null,
+  "TN.LT.RESOLUTION": null,
+  "TN.SEVENTH.RESOLUTION": null,
+  "TN.OPEN.TONIC": null,
+  "TN.CAD.FINAL": null,
+  "TN.CAD.DOMINANT": null,
+  "TN.CAD.APPROACH": null,
+  "TN.MEL.REPEAT": null,
+  "TN.MEL.INTERVAL": ["forbidden", "awkward"],
+  "TN.MINOR.SIX_SEVEN": null,
+  "TN.KEY.CHROMATIC": null,
+};
+
+const WEIGHTS: Readonly<Record<Severity, number>> = {
+  error: 1e6,
+  warning: 1e4,
+  suggestion: 1e2,
+  info: 1,
+};
+
+/**
+ * For the solver: the least weight of harmony findings on beats 0..k-2 over every reading of the
+ * first k beats (all filled). Those findings look at most one beat ahead, so no later note can
+ * remove them: when even the best reading has an error there, no completion of the line is free
+ * of errors. `inp` holds the whole exercise (later beats may be empty).
+ */
+export function harmonyPrefixCost(inp: TonalInput, sev: SeverityOf, k: number): number {
+  if (k < 2) return 0;
+  const [lower, upper] = inp.cfPosition === "lower" ? [inp.cf, inp.cpt] : [inp.cpt, inp.cf];
+  const L = lower as readonly Pitch[];
+  const U = upper as readonly Pitch[];
+  const cands: (Reading | null)[][] = [];
+  for (let i = 0; i < k; i++) {
+    let rs = readings(inp.key, L[i] as Pitch, U[i] as Pitch);
+    const pin = inp.pins[i];
+    if (pin) {
+      const keep = rs.filter((r) => matchesPin(r, pin));
+      if (keep.length) rs = keep;
+    }
+    cands.push(rs.length ? rs : [null]);
+  }
+  const at = (i: number, a: Reading | null, b: Reading | null, c: Reading | null) =>
+    harmonyAt({ ...inp, fragment: false }, L, U, sev, i, a, b, c).reduce(
+      (s, f) => s + WEIGHTS[f.severity],
+      0,
+    );
+  // states after beat j: (reading j-1, reading j) -> least cost of findings on beats < j
+  let states = new Map<string, { a: Reading | null; b: Reading | null; cost: number }>();
+  (cands[0] as (Reading | null)[]).forEach((c, x) =>
+    states.set(`x,${x}`, { a: null, b: c, cost: 0 }),
+  );
+  for (let j = 1; j < k; j++) {
+    const next = new Map<string, { a: Reading | null; b: Reading | null; cost: number }>();
+    const prevRow = cands[j - 1] as (Reading | null)[];
+    for (const s of states.values()) {
+      (cands[j] as (Reading | null)[]).forEach((c, x) => {
+        const cost = s.cost + at(j - 1, s.a, s.b, c);
+        const key = `${prevRow.indexOf(s.b)},${x}`;
+        const old = next.get(key);
+        if (!old || cost < old.cost) next.set(key, { a: s.b, b: c, cost });
+      });
+    }
+    states = next;
+  }
+  let best = Infinity;
+  for (const s of states.values()) best = Math.min(best, s.cost);
+  return best;
+}

@@ -26,6 +26,7 @@ import type { NoteRef, Score } from "../model/types";
 import { interval, motion } from "../music/intervals";
 import { pitch as makePitch, type Pitch } from "../music/pitch";
 import { keySignature } from "../music/scales";
+import type { PinOption } from "../counterpoint/tonal/score";
 
 interface Props {
   score: Score;
@@ -50,6 +51,17 @@ interface Props {
   readOnly?: boolean;
   /** Bars (1-based) a musical-shape observation points at, shaded on the counterpoint staff. */
   shapeBars?: readonly number[];
+  /** A tonal exercise: the implied harmony under the staves, and the student's pins. */
+  harmony?: HarmonyRow;
+}
+
+export interface HarmonyRow {
+  /** The numeral per beat (null: nothing to show yet). */
+  labels: readonly (string | null)[];
+  /** The student's pinned numeral per beat. */
+  pins: readonly (string | null)[];
+  options: (beat: number) => PinOption[];
+  onPin: (beat: number, label: string | null) => void;
 }
 
 /** The horizontal extent of bars b0 to b1 (1-based, inclusive), in layout units. */
@@ -57,6 +69,33 @@ export function barSpanX(layout: Layout, b0: number, b1: number): { x0: number; 
   const x0 = b0 === 1 ? noteX(layout, 0) - layout.barWidth / 2 : barX(layout, b0 - 1);
   const x1 = barX(layout, b1 - 1) + barWidthOf(layout, b1 - 1);
   return { x0, x1 };
+}
+
+/**
+ * The horizontal extent of a finding's bars; in a tonal exercise its numbers count beats (one note
+ * each), so the extent runs from the first note's start to the last note's end.
+ */
+export function spanX(
+  layout: Layout,
+  score: Score,
+  b0: number,
+  b1: number,
+): { x0: number; x1: number } {
+  if (
+    layout.harmonyY !== undefined ||
+    (score.frame.kind === "key" && (score.context?.species ?? 1) === 1)
+  ) {
+    const evs = score.voices.find((v) => v.role === "cantus")?.events ?? [];
+    const a = evs[b0 - 1];
+    const b = evs[b1 - 1];
+    const at = (t: number) => layout.left + layout.header + layout.barWidth * t;
+    if (a && b)
+      return {
+        x0: at(a.onset.n / a.onset.d),
+        x1: at(b.onset.n / b.onset.d + b.duration.n / b.duration.d),
+      };
+  }
+  return barSpanX(layout, b0, b1);
 }
 
 /** Height of one marker row, in staff spaces. */
@@ -98,7 +137,9 @@ export function ScoreView({
   playhead = null,
   readOnly = false,
   shapeBars = [],
+  harmony,
 }: Props) {
+  const [pinMenu, setPinMenu] = useState<number | null>(null);
   const host = useRef<HTMLDivElement>(null);
   const overlay = useRef<SVGSVGElement>(null);
   const drag = useRef<Drag | null>(null);
@@ -245,7 +286,8 @@ export function ScoreView({
 
   // feedback geometry
   const sp = layout.space;
-  const barSpan = (b0: number, b1: number) => barSpanX(layout, b0, b1);
+  const tonal = layout.harmonyY !== undefined;
+  const barSpan = (b0: number, b1: number) => spanX(layout, score, b0, b1);
   const notePos = new Map(anchors.map((a) => [a.key, a]));
   const rings = [...noteMarks(findings)].flatMap(([id, sev]) => {
     const a = notePos.get(id);
@@ -286,7 +328,8 @@ export function ScoreView({
   const figures: { key: string; x: number; y: number; text: string }[] = [];
   if (cantus && cpt && (showIntervals || showMotion)) {
     // the cantus note sounding with each counterpoint note (one whole note per bar)
-    const against = (e: (typeof cpt.events)[number]) => eventAt(cantus.events, barOf(e) + 1e-6);
+    const against = (e: (typeof cpt.events)[number]) =>
+      eventAt(cantus.events, e.onset.n / e.onset.d + 1e-6);
     cpt.events.forEach((e, k) => {
       const c = against(e);
       if (e.kind !== "note" || c?.kind !== "note") return;
@@ -303,7 +346,7 @@ export function ScoreView({
       if (showMotion && e2?.kind === "note" && c2?.kind === "note" && c2 !== c)
         figures.push({
           key: `m${e.id}`,
-          x: barX(layout, barOf(e2)),
+          x: tonal ? (eventX(layout, e) + eventX(layout, e2)) / 2 : barX(layout, barOf(e2)),
           y: midY + (showIntervals ? sp * 1.6 : 0),
           text: MOTION_ABBR[motion(c.pitch, e.pitch, c2.pitch, e2.pitch)] ?? "",
         });
@@ -456,6 +499,109 @@ export function ScoreView({
           />
         )}
       </svg>
+      {harmony && layout.harmonyY !== undefined && cantus && (
+        <div
+          className="harmony-row"
+          role="group"
+          aria-label="Implied harmony"
+          data-testid="harmony-row"
+        >
+          {cantus.events.map((e, i) => {
+            const text = harmony.labels[i] ?? null;
+            const pin = harmony.pins[i] ?? null;
+            if (text === null && pin === null) return null;
+            const left = (eventX(layout, e) / layout.width) * 100;
+            const top = ((layout.harmonyY as number) / layout.height) * 100;
+            const open = pinMenu === i;
+            const options = open ? harmony.options(i) : [];
+            return (
+              <div key={e.id} className="numeral-slot" style={{ left: `${left}%`, top: `${top}%` }}>
+                <button
+                  type="button"
+                  className={`numeral${pin ? " pinned" : ""}${text === "?" ? " unread" : ""}`}
+                  data-testid="numeral"
+                  data-beat={i + 1}
+                  aria-expanded={open}
+                  aria-label={`Beat ${i + 1}: ${text === "?" ? "no chord" : (text ?? pin)}${pin ? `, your pinned ${pin}` : ""}. Choose a chord`}
+                  disabled={readOnly}
+                  onClick={() => setPinMenu(open ? null : i)}
+                >
+                  {numeralText(text ?? pin ?? "")}
+                </button>
+                {open && (
+                  <div
+                    className="pin-menu"
+                    role="menu"
+                    data-testid="pin-menu"
+                    onKeyDown={(ev) => {
+                      if (ev.key === "Escape") setPinMenu(null);
+                    }}
+                  >
+                    <p className="eyebrow">Beat {i + 1}: hear it as</p>
+                    {options.length === 0 && <p className="hint">No chord holds both notes.</p>}
+                    {options.map((o) => (
+                      <button
+                        key={o.label}
+                        type="button"
+                        role="menuitemradio"
+                        aria-checked={pin === o.label}
+                        data-testid="pin-option"
+                        onClick={() => {
+                          harmony.onPin(i, o.label);
+                          setPinMenu(null);
+                        }}
+                      >
+                        <span className="numeral-text">{numeralText(o.label)}</span>
+                        {o.note && <span className="pin-note">{o.note}</span>}
+                        {pin === o.label && <span className="pin-note">pinned</span>}
+                      </button>
+                    ))}
+                    {pin && (
+                      <button
+                        type="button"
+                        role="menuitem"
+                        data-testid="unpin"
+                        onClick={() => {
+                          harmony.onPin(i, null);
+                          setPinMenu(null);
+                        }}
+                      >
+                        Unpin: let Punctus read it
+                      </button>
+                    )}
+                    <button type="button" role="menuitem" onClick={() => setPinMenu(null)}>
+                      Close
+                    </button>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
+  );
+}
+
+/** "V65" as figures: the inversion digits set apart, so I64 reads as I with 6 over 4. */
+function numeralText(label: string) {
+  const m = /^([ivIV]+°?)(\d*)$/.exec(label);
+  if (!m) return label;
+  const [, name, fig = ""] = m;
+  if (fig.length === 2)
+    return (
+      <>
+        {name}
+        <span className="fig-stack">
+          <sup>{fig[0]}</sup>
+          <sub>{fig[1]}</sub>
+        </span>
+      </>
+    );
+  return (
+    <>
+      {name}
+      {fig && <sup>{fig}</sup>}
+    </>
   );
 }

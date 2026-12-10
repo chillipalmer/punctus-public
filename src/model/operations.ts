@@ -15,6 +15,11 @@ export type Op =
   | { type: "toggleTie"; ref: NoteRef }
   /** Puts an event back exactly as it was. The inverse of every single-event operation. */
   | { type: "restore"; ref: NoteRef; event: MusicEvent }
+  /**
+   * The student's own chord on a beat (rulebook-tonal.md T.PIN): a "label" annotation from the
+   * user on the cantus note, or none. Allowed on the locked cantus: it changes no note.
+   */
+  | { type: "pin"; ref: NoteRef; label: string | null }
   /** Several operations as one step, undone together (a correction that changes two notes). */
   | { type: "group"; ops: readonly Op[] }
   /**
@@ -29,7 +34,7 @@ export type Op =
       events: readonly MusicEvent[];
     };
 
-type SingleOp = Exclude<Op, { type: "group" } | { type: "splice" }>;
+type SingleOp = Exclude<Op, { type: "group" } | { type: "splice" } | { type: "pin" }>;
 
 export type Rejection =
   | { reason: "not-found"; ref: NoteRef }
@@ -102,6 +107,7 @@ export function apply(score: Score, op: Op, options: ApplyOptions = {}): Result 
     return { ok: true, score: current, inverse: { type: "group", ops: inverses } };
   }
   if (op.type === "splice") return applySplice(score, op, options);
+  if (op.type === "pin") return applyPin(score, op);
   const at = locate(score, op.ref);
   if (!at) return reject({ reason: "not-found", ref: op.ref });
   const voice = score.voices[at.vi];
@@ -126,6 +132,36 @@ export function apply(score: Score, op: Op, options: ApplyOptions = {}): Result 
   const violations = checkInvariants(out);
   if (violations.length > 0) return reject({ reason: "invariant", violations });
   return { ok: true, score: out, inverse: { type: "restore", ref: op.ref, event: old } };
+}
+
+const isPin = (a: { kind: string; source: string }) => a.kind === "label" && a.source === "user";
+
+/** The pinned numeral on an event, if any. */
+export function pinOf(e: MusicEvent): string | null {
+  return e.annotations?.find(isPin)?.value ?? null;
+}
+
+function applyPin(score: Score, op: Extract<Op, { type: "pin" }>): Result {
+  const at = locate(score, op.ref);
+  const voice = at ? score.voices[at.vi] : undefined;
+  const old = voice && at ? voice.events[at.ei] : undefined;
+  if (!at || !voice || !old) return reject({ reason: "not-found", ref: op.ref });
+  const rest = (old.annotations ?? []).filter((a) => !isPin(a));
+  const annotations = op.label
+    ? [...rest, { kind: "label" as const, value: op.label, source: "user" as const }]
+    : rest;
+  const { annotations: _drop, ...bare } = old;
+  void _drop;
+  const next: MusicEvent = annotations.length ? { ...bare, annotations } : bare;
+  const events = voice.events.slice();
+  events[at.ei] = next;
+  const voices = score.voices.slice();
+  voices[at.vi] = { ...voice, events };
+  return {
+    ok: true,
+    score: { ...score, voices },
+    inverse: { type: "pin", ref: op.ref, label: pinOf(old) },
+  };
 }
 
 function applySplice(

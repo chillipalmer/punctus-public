@@ -104,6 +104,10 @@ function tryThis(g: Group): string {
   }
 }
 
+/** A tonal 1:1 exercise: one note per beat, and findings counted in beats. */
+const isBeatScore = (score: Score) =>
+  score.frame.kind === "key" && (score.context?.species ?? 1) === 1;
+
 /** "Change bar 2 from A4 to F4." */
 /** "bar 4", "bar 4, second half" in a bar of two half notes, "bar 4, third quarter" in quarters. */
 export const placeText = (p: {
@@ -115,10 +119,15 @@ export const placeText = (p: {
 }): string =>
   `bar ${p.bar + 1}${p.eighth ? `, ${p.eighth} eighth of the ${p.quarter ?? "first"} quarter` : p.quarter ? `, ${p.quarter} quarter` : p.half ? `, ${p.half} half` : p.beat ? `, ${p.beat} beat` : ""}`;
 
-export function changeText(changes: readonly Change[]): string {
-  const parts = changes.map(
-    (c) => `${placeText(c)} from ${shownPitch(c.from)} to ${shownPitch(c.to)}`,
-  );
+export function changeText(changes: readonly Change[], score?: Score): string {
+  // the tonal stage counts beats: name the note by its place in the counterpoint
+  const cpt =
+    score && isBeatScore(score) ? score.voices.find((v) => v.role === "counterpoint") : null;
+  const where = (c: Change) => {
+    const i = cpt ? cpt.events.findIndex((e) => e.id === c.eventId) : -1;
+    return i >= 0 ? `beat ${i + 1}` : placeText(c);
+  };
+  const parts = changes.map((c) => `${where(c)} from ${shownPitch(c.from)} to ${shownPitch(c.to)}`);
   return `Change ${parts.join(" and ")}.`;
 }
 
@@ -136,16 +145,19 @@ export function hintLevels(
 ): string[] {
   const g = groupOf(f.ruleId);
   const { title, text, ex } = explain(score, f);
+  const beats = isBeatScore(score);
+  const inBeats = (t: string) =>
+    beats ? t.replace(/\bbars\b/g, "beats").replace(/\bbar\b/g, "beat") : t;
   const levels = [
-    `Look at ${barsText(f.bars)}.`,
-    compare(g, f.bars),
+    inBeats(`Look at ${barsText(f.bars)}.`),
+    inBeats(compare(g, f.bars)),
     `${cap(title)}. ${text}`,
     `${ex.why} ${tryThis(g)}`.trim(),
     state.changes === undefined
       ? "Working out a repair…"
       : state.changes === null
         ? "No change of up to three notes fixes this without breaking another rule. Try rewriting this passage."
-        : `${changeText(state.changes)} This repair has been checked against every rule.`,
+        : `${changeText(state.changes, score)} This repair has been checked against every rule.`,
   ];
   return levels.slice(0, Math.max(0, Math.min(upto, HINT_LEVELS)));
 }

@@ -13,6 +13,7 @@ import { parsePitch, type Pitch } from "../music/pitch";
 import { rat, ZERO } from "../music/rational";
 import type { Example, ExampleVoice } from "./content";
 import { TERNARY_METRE, THIRD } from "../model/ternary";
+import { tonalFixtureToScore } from "../model/tonalLoader";
 
 const STAMP = "1970-01-01T00:00:00.000Z";
 const VALUE5: Record<string, number> = { "1": 8, "2.": 6, "2": 4, "4": 2, "8": 1 };
@@ -154,8 +155,38 @@ export function exampleScore(
   };
 }
 
+/** A Course B example: two voices in a key, one note per beat, every note locked. */
+export function tonalExampleScore(ex: Example): Score {
+  const t = ex.tonal;
+  if (!t) throw new RangeError(`${ex.id} is not a tonal example`);
+  const [upper = "", lower = ""] = ex.voices.map((v) => v.notes);
+  const score = tonalFixtureToScore({
+    id: ex.id,
+    description: ex.caption,
+    key: t.key,
+    metre: t.metre,
+    cfPosition: t.cantus,
+    cf: t.cantus === "upper" ? upper : lower,
+    cpt: t.cantus === "upper" ? lower : upper,
+    ...(t.pins ? { harmony: t.pins } : {}),
+    fragment: t.fragment ?? false,
+  });
+  return {
+    ...score,
+    id: `learn-${ex.id}`,
+    voices: score.voices.map((v, i) => ({
+      ...v,
+      name: ex.voices[i]?.name ?? v.name,
+      editable: false,
+      events: v.events.map((e) => ({ ...e, locked: true })),
+    })),
+  };
+}
+
 export const scoreOfExample = (ex: Example): Score =>
-  exampleScore(ex.id, ex.voices, ex.caption, ex.duo?.cantus, ex.duo?.species === 3);
+  ex.tonal
+    ? tonalExampleScore(ex)
+    : exampleScore(ex.id, ex.voices, ex.caption, ex.duo?.cantus, ex.duo?.species === 3);
 
 const notesOf = (v: ExampleVoice): Pitch[] => v.notes.trim().split(/\s+/).map(parsePitch);
 

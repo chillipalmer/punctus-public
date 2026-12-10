@@ -74,6 +74,19 @@ const contentOf = (v: Voice, i: number): string => {
   return e.kind === "slot" ? "empty" : "rest";
 };
 
+/**
+ * Where a note of a tonal exercise sits in its metre: "bar 2, beat 3", or "upbeat" for an
+ * anacrusis (its bar is numbered 0, as printed music leaves it unnumbered).
+ */
+export function beatPlace(score: Score, event: { onset: { n: number; d: number } }): string {
+  const t = event.onset.n / event.onset.d;
+  const bar = Math.floor(t + 1e-9);
+  const beat = Math.round((t - bar) * score.metre.beats) + 1;
+  const pickup = score.metre.pickup !== undefined;
+  if (pickup && bar === 0) return "upbeat";
+  return `bar ${pickup ? bar : bar + 1}, beat ${beat}`;
+}
+
 /** One line about the selected bar: what is there and the interval against the other voice. */
 export function describeSelection(score: Score, ref: NoteRef | null): string {
   if (!ref) return "No bar selected.";
@@ -97,7 +110,9 @@ export function describeSelection(score: Score, ref: NoteRef | null): string {
             ? `, ${place.beat} beat`
             : "";
   const parts = [
-    `Bar ${bar + 1} of ${barCount(score)}${half}, ${voice.name.toLowerCase()}: ${contentOf(voice, index)}.`,
+    score.frame.kind === "key" && (score.context?.species ?? 1) === 1
+      ? `Beat ${index + 1} of ${voice.events.length} (${beatPlace(score, event)}), ${voice.name.toLowerCase()}: ${contentOf(voice, index)}.`
+      : `Bar ${bar + 1} of ${barCount(score)}${half}, ${voice.name.toLowerCase()}: ${contentOf(voice, index)}.`,
   ];
   const before = voice.events[index - 1];
   if (event.kind === "note" && before?.kind === "note" && before.tieToNext)

@@ -19,6 +19,7 @@ import {
 } from "../model/fixtureLoader";
 import type { Score } from "../model/types";
 import type { Example } from "./content";
+import { tonalExampleScore } from "./examples";
 import type { Step } from "../music/pitch";
 
 export type LineKind = "melody" | "cantus";
@@ -111,4 +112,16 @@ function withLink(score: Score, link: NonNullable<Example["link"]>): Score {
     ...score,
     context: { ...context, instructions: { text: "", lessonConstraints: [constraint] } },
   };
+}
+
+/** A Course B example judged by the Kennan profile: its findings and the harmony Punctus reads. */
+export function judgeTonal(ex: Example): {
+  score: Score;
+  findings: Finding[];
+  harmony: (string | null)[];
+} {
+  const score = tonalExampleScore(ex);
+  const a = analyse(score);
+  if (a.unsupported) throw new Error(a.unsupported);
+  return { score, findings: a.findings, harmony: a.harmony ?? [] };
 }

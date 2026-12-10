@@ -178,3 +178,24 @@ Three rows, each a labelled control with a small capitals label above it:
   burgundy. It replaces the old "Counterpoint above / below" choices and the elaborate and reduce
   "Side" menu; the stored exercise kinds (`above`, `below`) are unchanged, so saved work opens as
   before.
+
+## The tonal stage (Kennan)
+
+With the Tonal (Kennan) rules chosen in Settings:
+
+- **The picker** offers only Kennan's exercises: the metred originals ("Punctus originals, in a
+  metre") and the whole-note tonal cantus ("Historical, whole notes"). The stage control reads
+  I 1:1, II 2:1, II 3:1, III 4:1, IV sync, V div (Kennan's numbering); only I is enabled for
+  now. The ratio control is hidden, and a side the cantus does not offer is disabled.
+- **The heading** reads "Tonal counterpoint (Kennan) · Stage I", "Note against note", and the
+  key and metre.
+- **The harmony row**: under the staves, one Roman numeral per beat, figures stacked
+  (I⁶₄). A numeral is a button: it opens a small menu above it, "Beat 5: hear it as", with the
+  chords that hold both notes and a note on each ("six-four", "root left out", "melodic
+  minor"); a pinned numeral is drawn in the accent colour, and the menu offers "Unpin: let
+  Punctus read it". `?` marks a beat no chord explains. The Harmony chip in the toolbar hides
+  the row.
+- **Beats, not bars**: the status line ("Beat 5 of 9 (bar 2, beat 1)"), the selection card,
+  feedback, hints and playback name beats. The time signature is engraved, an anacrusis bar is
+  drawn at full width with its note at the end, and the Musical shape panel is hidden (it is
+  calibrated on Fux).

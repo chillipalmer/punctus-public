@@ -1,6 +1,6 @@
 # Counterpoint rulebook: tonal note-against-note (Kennan)
 
-Status: draft 1 (2026-12-10), first part of the tonal stage (research). Executable twin: `tools/tn_reference.py`. Shared contract: `fixtures/tonal-first.json`. Profile: `kennan-tonal-1to1`. The first-species chapter (`counterpoint-rulebook.md`) still applies wherever this chapter says so in §3.6; its fixtures pass unchanged, because `fs_reference.py` was not touched.
+Status: draft 1 (2026-12-10). Part 1 (research) and part 2 (the app: §8) are written. Executable twin: `tools/tn_reference.py`. Shared contract: `fixtures/tonal-first.json`. Profile: `kennan-tonal-1to1`. The first-species chapter (`counterpoint-rulebook.md`) still applies wherever this chapter says so in §3.6; its fixtures pass unchanged, because `fs_reference.py` was not touched.
 
 Citation and claim-type tags (S, S-ed, S-ex, E, I, P, U): see `source-review.md` §1. "Kennan" is Kent Kennan, *Counterpoint: Based on Eighteenth-Century Practice*, 4th ed. (Prentice Hall, 1998); "Workbook" is his *Counterpoint Workbook*; "Gauldin 18c" is Robert Gauldin, *A Practical Approach to Eighteenth-Century Counterpoint*. Both books are under copyright: their examples are private test fixtures only (§6), never shipped, shown or played.
 
@@ -208,4 +208,15 @@ Private (project folder only, `private-fixtures/kennan-first-species.json`): Ken
 
 ## 7. Open questions
 
-Q72–Q78 in `open-questions.md`. Q72 (which reading is shown), Q73 (which exercises) and Q76 (the cadential octave) were decided by the project owner on 2026-12-10: the defaults stand.
+Q72–Q79 in `open-questions.md`. Q72 (which reading is shown), Q73 (which exercises) and Q76 (the cadential octave) were decided by the project owner on 2026-12-10: the defaults stand.
+
+---
+
+## 8. In the app (part 2)
+
+* **Engine.** `src/counterpoint/tonal/` (key.ts, harmony.ts, rules.ts, score.ts) is the TypeScript twin of `tn_reference.py`. `tonal.test.ts` runs the 27 fixtures and 1,000 generated exercises (600 random, 400 near misses) against the reference and requires the same findings and the same reading. `analysis.ts` sends a score with a key frame and species 1 to it; a modal exercise under the Kennan profile is reported as unsupported. Harmony findings wait until every beat is filled; until then each filled run is read as a fragment so the numerals still show.
+* **Scores.** `Metre.written` is the time signature to engrave; `pickup` the length of an anacrusis. Findings in a tonal exercise count beats, not bars. `model/tonalLoader.ts` turns the fixture format into a score; pins are `label` annotations with source `user` on the cantus, set by the `pin` operation (undoable, allowed on locked notes).
+* **Exercises.** `src/library/kennan.ts`: K1–K10, original metred cantus in C, G, D, F, B♭ and E major and A and G minor, in 4/4, 3/4, 2/2 and 4/2, two with an anacrusis, each offered on the side where the solver finds a Kennan solution; and 28 whole-note tonal cantus from the library on the sides where one exists (§5). Under the Kennan profile the picker offers only these; stage I (1:1) is enabled and the later stages are shown greyed.
+* **Workspace.** The implied harmony is written under the staves, one numeral per beat (`?` for a beat no chord explains); a Harmony chip hides it. Tapping a numeral lists the chords that hold both notes, likeliest first, with notes such as "six-four" or "root left out"; choosing one pins it, and the rules judge that reading (TN.HARM.PIN when it does not fit). Feedback, hints, the status line and the selection card speak of beats. The solver prunes with the least harmony cost of a prefix (`harmonyPrefixCost`), so solutions and hints come in about a second on most cantus.
+* **Lessons.** Course B, Unit X "Note against note in a key" (`src/learn/unit10.ts`): 10.1 Two voices, one harmony; 10.2 Choosing the chords; 10.3 Opening and closing in a key. The 16 examples are original (K1–K5 and the fixtures); `learn.test.ts` checks each one's findings and the numerals shown.
+* **Not yet.** A consonant vertical that implies no chord in the vocabulary (for example a minor v with the lowered seventh) shows `?` and raises no finding, in the reference as in the app (Q79).

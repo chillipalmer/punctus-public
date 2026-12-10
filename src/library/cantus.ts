@@ -7,6 +7,7 @@
 import { PROFILES } from "../counterpoint/profiles";
 import type { Step } from "../music/pitch";
 import type { Starter } from "./exercises";
+import { isTonalProfile, KENNAN_LIBRARY, KENNAN_SIDES } from "./kennan";
 
 export interface CleanCount {
   count: number;
@@ -24,6 +25,13 @@ export interface CantusEntry extends Starter {
   style: CantusStyle;
   /** For a tonal cantus, its key ("C major"). */
   key?: string;
+  /**
+   * A metred cantus of the tonal stage (library/kennan.ts): its time signature, with the bars of
+   * `cf` separated by "|". Absent: one whole note per bar.
+   */
+  metre?: string;
+  /** The sides on which a Kennan 1:1 solution exists: the tonal stage offers only those. */
+  kennan?: readonly ("above" | "below")[];
   origin: "historical" | "original";
   /** Originals are checked by the rules and the solver, and still need a teacher's review. */
   teacherReviewed: boolean;
@@ -608,9 +616,21 @@ export const TONAL_LIBRARY: readonly CantusEntry[] = [
 /** Every curated cantus, modal then tonal. */
 export const ALL_CANTUS: readonly CantusEntry[] = [...LIBRARY, ...TONAL_LIBRARY];
 
-/** A curated cantus by id, modal or tonal. */
+/**
+ * What the tonal stage offers (rulebook-tonal.md §5): the metred cantus, then the whole-note
+ * tonal cantus on the sides where a Kennan solution exists (KENNAN_SIDES).
+ */
+export const KENNAN_OFFER: readonly CantusEntry[] = [
+  ...KENNAN_LIBRARY,
+  ...TONAL_LIBRARY.flatMap((e) => {
+    const sides = KENNAN_SIDES[e.id];
+    return sides?.length ? [{ ...e, kennan: sides }] : [];
+  }),
+];
+
+/** A curated cantus by id, modal or tonal, the tonal stage's metred cantus included. */
 export function findCantus(id: string): CantusEntry | undefined {
-  return ALL_CANTUS.find((e) => e.id === id);
+  return ALL_CANTUS.find((e) => e.id === id) ?? KENNAN_OFFER.find((e) => e.id === id);
 }
 
 /** Budget for the library's clean counts: exact below this many answers and nodes. */
@@ -628,6 +648,7 @@ export function profileStyles(profileId: string | undefined): readonly CantusSty
 
 /** The library cantus a profile offers (docs/historical-examples.md §2). */
 export function libraryFor(profileId: string | undefined): readonly CantusEntry[] {
+  if (isTonalProfile(profileId)) return KENNAN_OFFER;
   const styles = profileStyles(profileId);
   return ALL_CANTUS.filter((e) => styles.includes(e.style));
 }

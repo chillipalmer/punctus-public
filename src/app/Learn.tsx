@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
-import { EXPLANATIONS } from "../feedback/explanations";
+import { Fragment, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { ruleTitle } from "../feedback/explanations";
 import { recommend, type Recommendation } from "../learn/recommend";
 import { progress } from "../persistence/progress";
 import type { Store } from "../persistence/store";
@@ -16,6 +16,8 @@ import {
 } from "../learn/content";
 import { makeQuestions, makeSpotQuestions, type Question } from "../learn/drills";
 import { exampleScore, scoreOfExample } from "../learn/examples";
+import { judgeTonal } from "../learn/lines";
+import { pinsOf } from "../counterpoint/tonal/score";
 import { makeFrameQuestions } from "../learn/frameDrill";
 import { glossOf, parseParagraph } from "../learn/margin";
 import { ScoreView } from "./ScoreView";
@@ -106,7 +108,7 @@ function useSuggestions(store: Store | null): Recommendation[] {
   return recs;
 }
 
-const ruleName = (id: string) => EXPLANATIONS[id]?.title ?? id;
+const ruleName = ruleTitle;
 const times = (n: number) => (n === 1 ? "once" : n === 2 ? "twice" : `${n} times`);
 
 function LearnHome({ onOpen, store }: { onOpen: (id: string) => void; store: Store | null }) {
@@ -137,31 +139,43 @@ function LearnHome({ onOpen, store }: { onOpen: (id: string) => void; store: Sto
         </section>
       )}
       <ol className="units">
-        {UNITS.map((u) => (
-          <li key={u.id} className="unit" data-testid={`unit-${u.id}`}>
-            <h2>
-              <span className="unit-num" aria-hidden="true">
-                {roman(u.id)}
-              </span>
-              <span className="visually-hidden">Unit {u.id}. </span>
-              {u.title}
-            </h2>
-            <p className="unit-blurb">{u.blurb}</p>
-            {u.lessons.length ? (
-              <ol className="lesson-list">
-                {u.lessons.map((l) => (
-                  <li key={l.id}>
-                    <button type="button" className="link" onClick={() => onOpen(l.id)}>
-                      <span className="lesson-num">{l.id}</span> {l.title}
-                    </button>
-                    {l.status === "draft" && <span className="badge">draft</span>}
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <p className="unit-soon">Lessons in preparation.</p>
+        {UNITS.map((u, k) => (
+          <Fragment key={u.id}>
+            {u.course === "B" && UNITS[k - 1]?.course !== "B" && (
+              <li className="course-head" data-testid="course-b">
+                <p className="eyebrow">Course B</p>
+                <h2>Tonal counterpoint</h2>
+                <p className="unit-blurb">
+                  Counterpoint in major and minor keys after Kennan, judged by the harmony the
+                  voices imply. Choose the Tonal (Kennan) rules in Settings for its exercises.
+                </p>
+              </li>
             )}
-          </li>
+            <li key={u.id} className="unit" data-testid={`unit-${u.id}`}>
+              <h2>
+                <span className="unit-num" aria-hidden="true">
+                  {roman(u.id)}
+                </span>
+                <span className="visually-hidden">Unit {u.id}. </span>
+                {u.title}
+              </h2>
+              <p className="unit-blurb">{u.blurb}</p>
+              {u.lessons.length ? (
+                <ol className="lesson-list">
+                  {u.lessons.map((l) => (
+                    <li key={l.id}>
+                      <button type="button" className="link" onClick={() => onOpen(l.id)}>
+                        <span className="lesson-num">{l.id}</span> {l.title}
+                      </button>
+                      {l.status === "draft" && <span className="badge">draft</span>}
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className="unit-soon">Lessons in preparation.</p>
+              )}
+            </li>
+          </Fragment>
         ))}
       </ol>
     </>
@@ -319,19 +333,49 @@ function MiniScore({
   showIntervals = false,
   showMotion = false,
   playhead,
+  harmony,
 }: {
   score: Score;
   showIntervals?: boolean | undefined;
   showMotion?: boolean | undefined;
   playhead: number | null;
+  /** A Course B example: the numerals Punctus reads, shown read-only under the staves. */
+  harmony?: readonly (string | null)[] | undefined;
 }) {
   // a bar of two half notes needs more room than a whole note, four quarters more still
   const shortest = Math.max(
     1,
     ...score.voices.flatMap((v) => v.events.map((e) => Math.round(e.duration.d / e.duration.n))),
   );
-  const barWidth = shortest >= 8 ? 250 : shortest >= 4 ? 210 : shortest >= 2 ? 130 : 90;
-  const layout = useMemo(() => layoutScore(score, { barWidth }), [score, barWidth]);
+  const barWidth = harmony
+    ? 40 + 70 * score.metre.beats
+    : shortest >= 8
+      ? 250
+      : shortest >= 4
+        ? 210
+        : shortest >= 2
+          ? 130
+          : 90;
+  const tonal = harmony !== undefined;
+  const layout = useMemo(
+    () => layoutScore(score, { barWidth, harmony: tonal }),
+    [score, barWidth, tonal],
+  );
+  const row = useMemo(
+    () =>
+      harmony
+        ? {
+            labels: harmony,
+            pins: (() => {
+              const cantus = score.voices.find((v) => v.role === "cantus");
+              return cantus ? pinsOf(cantus) : harmony.map(() => null);
+            })(),
+            options: () => [],
+            onPin: noop,
+          }
+        : undefined,
+    [harmony, score],
+  );
   // eighths stay readable: a long florid example keeps a minimum size and scrolls sideways
   const style: CSSProperties & Record<"--mini-min", string> = {
     maxWidth: `${Math.round(layout.width * 1.35)}px`,
@@ -351,6 +395,7 @@ function MiniScore({
         showMotion={showMotion}
         playhead={playhead}
         readOnly
+        {...(row ? { harmony: row } : {})}
       />
     </div>
   );
@@ -368,10 +413,15 @@ function ExampleCard({
   onPlay: (score: Score) => void;
 }) {
   const score = useMemo(() => scoreOfExample(example), [example]);
+  const harmony = useMemo(
+    () => (example.tonal ? judgeTonal(example).harmony : undefined),
+    [example],
+  );
   return (
     <figure className="example" data-testid={example.id}>
       <MiniScore
         score={score}
+        harmony={harmony}
         showIntervals={example.showIntervals}
         showMotion={example.showMotion}
         playhead={playhead}

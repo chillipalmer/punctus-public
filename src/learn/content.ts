@@ -16,6 +16,7 @@ import { lesson61, lesson62, lesson63 } from "./unit6";
 import { lesson71, lesson72, lesson73 } from "./unit7";
 import { lesson81, lesson82, lesson83 } from "./unit8";
 import { lesson91, lesson92 } from "./unit9";
+import { lesson101, lesson102, lesson103 } from "./unit10";
 import { lesson21, lesson22, lesson23, lesson24, lesson31, lesson32 } from "./units23";
 
 export type LessonStatus = "draft" | "reviewed";
@@ -65,6 +66,21 @@ export interface Example {
    * its species), so `findings` includes the LINK.* checks.
    */
   link?: { frame: string } | { passage: { species: 2 | 3 | 4 | 5; cpt: string } };
+  /**
+   * Course B: two voices in a key, judged by the Kennan profile. The voices are written as in
+   * the tonal fixtures (one note per beat, bars separated by "|", an incomplete first bar is an
+   * anacrusis). `harmony` is the reading Punctus shows under the staves, one numeral per beat
+   * ("?" for a beat no chord explains), checked by the tests; `pins` the student's numerals
+   * ("_" for none).
+   */
+  tonal?: {
+    key: string;
+    metre: string;
+    cantus: "upper" | "lower";
+    fragment?: boolean;
+    pins?: string;
+    harmony?: string;
+  };
   /** The motion between each pair of bars (two voices). Checked by the tests. */
   motions?: Motion[];
   /** Show motion labels between the bars. */
@@ -120,6 +136,8 @@ export interface Lesson {
 
 export interface Unit {
   id: number;
+  /** Course A (species counterpoint, modal) or B (tonal counterpoint, Kennan). Default A. */
+  course?: "A" | "B";
   title: string;
   blurb: string;
   lessons: Lesson[];
@@ -493,6 +511,14 @@ export const UNITS: Unit[] = [
     blurb:
       "The note-against-note frame under every florid line: finding it, and elaborating it through the species.",
     lessons: [lesson91, lesson92],
+  },
+  {
+    id: 10,
+    course: "B",
+    title: "Note against note in a key",
+    blurb:
+      "Tonal counterpoint after Kennan: the harmony two voices imply, the chords to choose, and how to open and close in a key.",
+    lessons: [lesson101, lesson102, lesson103],
   },
 ];
 

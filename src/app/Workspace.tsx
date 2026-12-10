@@ -4,7 +4,8 @@ import { describeScore, describeSelection } from "../editor/describe";
 import { initialState, previewScore, reduce, type Command } from "../editor/editor";
 import type { NoteRef, Score } from "../model/types";
 import type { Pitch, Step } from "../music/pitch";
-import { findCantus, LIBRARY } from "../library/cantus";
+import { findCantus, LIBRARY, libraryFor } from "../library/cantus";
+import { isTonalProfile, kennanExercise } from "../library/kennan";
 import { counterpointExercise, type Starter } from "../library/exercises";
 import { ExercisePicker, type Loaded } from "./ExercisePicker";
 import { MARKER_ROW, ScoreView } from "./ScoreView";
@@ -57,6 +58,9 @@ import { shownPitch } from "../feedback/explanations";
 import type { Position } from "../library/exercises";
 import { SettingsPanel } from "./SettingsPanel";
 import { isTernary } from "../model/ternary";
+import { isTonal, pinOptions } from "../counterpoint/tonal/score";
+import { pinOf } from "../model/operations";
+import { keyName, keyOf } from "../counterpoint/tonal/key";
 
 const FIRST = LIBRARY[0] as Starter;
 
@@ -109,7 +113,9 @@ export function commandForKey(
 const now = () => new Date().toISOString();
 
 /** Room per bar: two half notes need room for an accidental each, four quarters more. */
-function barWidthFor(species: unknown, space: number, ternary = false): number {
+function barWidthFor(species: unknown, space: number, ternary = false, beats = 0): number {
+  // the tonal stage: one note per beat, each with room for an accidental
+  if (beats > 0) return space * (4 + 4 * beats);
   if (species === 2 && ternary) return space * 16; // 3:1: three half notes
   if (species === 2 || species === 4) return space * 12;
   if (species === 3) return space * 20;
@@ -222,6 +228,8 @@ export function Workspace({
   const [preview, setPreview] = useState<{ ref: NoteRef; pitch: Pitch } | null>(null);
   const [submitted, setSubmitted] = useState<Score | null>(null);
   const [showKeys, setShowKeys] = useState(false);
+  // the tonal stage: Roman numerals under the score (they can be hidden to work them out first)
+  const [showNumerals, setShowNumerals] = useState(true);
   // full screen (docs/interface-design.md): only the score, its toolbar and playback
   const [focusMode, setFocusMode] = useState(false);
   const toggleFocusMode = () => {
@@ -267,17 +275,23 @@ export function Workspace({
   const exerciseKind = work.current.kind;
   // (an elaborate exercise keeps its cantus and side in its source: "fux-d|above|fux")
   const [elabCantus, elabSide] = work.current.source.split("|");
+  // the historical settings follow the strict clausula, so they are not Kennan models
+  // (rulebook-tonal.md §5.1): a tonal exercise shows none
   const model =
-    exerciseKind === "above" || exerciseKind === "below"
-      ? (modelsFor(
-          work.current.source,
-          Number(state.score.context?.species ?? 1),
-          exerciseKind,
-          isTernary(state.score),
-        )[0] ?? null)
-      : exerciseKind === "elaborate" && elabCantus && (elabSide === "above" || elabSide === "below")
-        ? (modelsFor(elabCantus, Number(state.score.context?.species ?? 2), elabSide)[0] ?? null)
-        : null;
+    state.score.frame.kind === "key"
+      ? null
+      : exerciseKind === "above" || exerciseKind === "below"
+        ? (modelsFor(
+            work.current.source,
+            Number(state.score.context?.species ?? 1),
+            exerciseKind,
+            isTernary(state.score),
+          )[0] ?? null)
+        : exerciseKind === "elaborate" &&
+            elabCantus &&
+            (elabSide === "above" || elabSide === "below")
+          ? (modelsFor(elabCantus, Number(state.score.context?.species ?? 2), elabSide)[0] ?? null)
+          : null;
   const [viewingModel, setViewingModel] = useState(false);
   // an exercise that links the species: the frame or passage it works from (link.ts)
   const link = useMemo(() => linkOf(state.score), [state.score]);
@@ -436,7 +450,21 @@ export function Workspace({
     if (state.score.profile.id !== profileId) {
       const p = PROFILES[profileId];
       if (p) dispatch({ type: "set-profile", profile: { id: p.id, version: p.version } });
+      // the tonal stage and the modal species have exercises of their own: open the first one
+      // of the other kind when the rules change between them
+      if (p && isTonalProfile(profileId) !== (state.score.frame.kind === "key")) {
+        const first = libraryFor(profileId)[0];
+        if (first) {
+          const side = first.kennan?.[0] ?? "above";
+          const score = isTonalProfile(profileId)
+            ? kennanExercise(first, side)
+            : counterpointExercise(first, "above");
+          void load({ score, kind: isTonalProfile(profileId) ? side : "above", source: first.id });
+          setPickerKey((k) => k + 1);
+        }
+      }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [profileId, state.score.profile.id]);
 
   // autosave after each committed edit (architecture §7)
@@ -475,6 +503,7 @@ export function Workspace({
   const third = species === 3;
   const fourth = species === 4;
   const fifth = species === 5;
+  const tonal = isTonal(state.score);
   const hidden = answer !== null && !spotted; // spot the error: no feedback until found
   const visible = !hidden && (mode === "guided" || submitted === state.score) ? analysis : null;
   const summary = useMemo(
@@ -536,7 +565,9 @@ export function Workspace({
     }
     if ((exerciseKind === "above" || exerciseKind === "below") && sp === 1 && !link) {
       const c = findCantus(work.current.source);
-      if (!c || state.score.id !== counterpointExercise(c, exerciseKind).id) return null;
+      // the tonal stage has no chain through the species yet
+      if (!c || c.metre || tonal || state.score.id !== counterpointExercise(c, exerciseKind).id)
+        return null;
       const line = counterpointLine(state.score);
       return {
         cantus: c,
@@ -548,7 +579,7 @@ export function Workspace({
       };
     }
     return null;
-  }, [state.score, link, finishedNow, exerciseKind]);
+  }, [state.score, link, finishedNow, exerciseKind, tonal]);
   const chainKey = chain
     ? `${chain.cantus.id}|${chain.position}|${chain.origin}|${chain.frame ? frameText(chain.frame) : ""}|${chain.current}|${finishedNow}`
     : "";
@@ -689,10 +720,16 @@ export function Workspace({
     const space = 10;
     return layoutScore(state.score, {
       space,
-      barWidth: barWidthFor(layoutSpecies, space, isTernary(state.score)),
+      barWidth: barWidthFor(
+        layoutSpecies,
+        space,
+        isTernary(state.score),
+        tonal ? state.score.metre.beats : 0,
+      ),
       footer: rowCount ? space * (MARKER_ROW * rowCount + 0.6) : 0,
+      harmony: tonal && showNumerals,
     });
-  }, [state.score, rowCount, layoutSpecies]);
+  }, [state.score, rowCount, layoutSpecies, tonal, showNumerals]);
   const referenceLayout = useMemo(
     () =>
       reference
@@ -714,6 +751,25 @@ export function Workspace({
         : null,
     [previousStep, layoutSpecies],
   );
+
+  // the tonal stage: the implied harmony of the score on show, and the student's pins
+  const displayed = solutionScore ?? (onB ? kept : shown) ?? state.score;
+  const harmonyRow = useMemo(() => {
+    if (!tonal || hidden) return undefined;
+    const a = displayed === state.score ? analysis : analyse(displayed);
+    const cantus = displayed.voices.find((v) => v.role === "cantus");
+    if (!cantus) return undefined;
+    return {
+      labels: a.harmony ?? [],
+      pins: cantus.events.map(pinOf),
+      options: (beat: number) => pinOptions(displayed, beat),
+      onPin: (beat: number, label: string | null) => {
+        const live = state.score.voices.find((v) => v.role === "cantus");
+        const e = live?.events[beat];
+        if (live && e) dispatch({ type: "pin", ref: { voiceId: live.id, eventId: e.id }, label });
+      },
+    };
+  }, [tonal, hidden, displayed, state.score, analysis]);
 
   const focusFinding = (f: Finding) => {
     if (f.id === focus) {
@@ -801,6 +857,15 @@ export function Workspace({
         title: "Compose a cantus",
         sub: "A single line for counterpoint to be written against",
       };
+    if (tonal && state.score.frame.kind === "key") {
+      const k = keyOf(state.score.frame);
+      const w = state.score.metre.written;
+      return {
+        eyebrow: "Tonal counterpoint (Kennan) · Stage I",
+        title: "Note against note",
+        sub: `${keyName(k)}${w ? `, ${w.top}/${w.bottom}` : ", whole notes"}, judged by the harmony the voices imply`,
+      };
+    }
     const name = ["", "First", "Second", "Third", "Fourth", "Fifth"][sp] ?? "First";
     const sub = fifth
       ? "Florid counterpoint, the earlier species combined"
@@ -819,7 +884,8 @@ export function Workspace({
   // the footer's one line about where the exercise stands (no findings before they are shown)
   const stageState = (() => {
     const left = summarise(state.score, analysis).emptyBars;
-    const toWrite = left === 0 ? "" : `${left} ${left === 1 ? "bar" : "bars"} still to write`;
+    const unit = tonal ? (left === 1 ? "note" : "notes") : left === 1 ? "bar" : "bars";
+    const toWrite = left === 0 ? "" : `${left} ${unit} still to write`;
     if (summary?.correct) return "Complete, with no errors.";
     if (summary && summary.counts.error > 0) {
       const n = summary.counts.error;
@@ -828,7 +894,7 @@ export function Workspace({
         .join(" · ");
     }
     if (mode === "traditional" && !visible && left === 0) return "Finished. Submit it to check.";
-    return toWrite || "Every bar is written.";
+    return toWrite || (tonal ? "Every beat is written." : "Every bar is written.");
   })();
 
   const button = (label: string, cmd: Command, title: string) => (
@@ -1071,6 +1137,20 @@ export function Workspace({
                   />{" "}
                   Motion
                 </label>
+                {tonal && (
+                  <label
+                    className="chip"
+                    title="The chords your two voices imply, as Roman numerals. Tap one to pin your own reading."
+                  >
+                    <input
+                      type="checkbox"
+                      data-testid="show-numerals"
+                      checked={showNumerals}
+                      onChange={(e) => setShowNumerals(e.target.checked)}
+                    />{" "}
+                    Harmony
+                  </label>
+                )}
               </fieldset>
             </div>
           </div>
@@ -1157,6 +1237,7 @@ export function Workspace({
               playhead={player.playhead}
               readOnly={readOnly}
               shapeBars={shapeShown?.score === shapeScore ? shapeShown.bars : []}
+              {...(harmonyRow && showNumerals ? { harmony: harmonyRow } : {})}
             />
           </div>
           {hint && hintBeside && hintFinding && (
@@ -1164,6 +1245,7 @@ export function Workspace({
               scroller={scrollerRef}
               layout={layout}
               bars={hintFinding.bars}
+              score={state.score}
               onClose={closeHint}
             >
               {hintCard}
@@ -1211,6 +1293,13 @@ export function Workspace({
 
           <PlaybackBar
             player={player}
+            beatName={
+              state.score.metre.written?.bottom === 4
+                ? "quarter notes"
+                : state.score.metre.written?.bottom === 8
+                  ? "eighth notes"
+                  : "half notes"
+            }
             voices={state.score.voices}
             kept={kept !== null}
             hear={hear}
@@ -1276,7 +1365,7 @@ export function Workspace({
             fixFor={(f) =>
               f.span.notes.some((n) => n.voiceId !== state.score.context?.cantusVoiceId) ? (
                 fixTarget === f.id ? (
-                  <Fixes fixes={fixes} onApply={applyFix} />
+                  <Fixes fixes={fixes} onApply={applyFix} score={state.score} />
                 ) : (
                   <button type="button" data-testid="show-fix" onClick={() => setFixTarget(f.id)}>
                     Show a repair
@@ -1286,7 +1375,7 @@ export function Workspace({
             }
           />
 
-          {!isCantus && !hidden && link?.id !== "link.passage" && (
+          {!isCantus && !hidden && !tonal && link?.id !== "link.passage" && (
             <QualityPanel
               shown={shapeShown?.score === shapeScore ? shapeShown.id : null}
               onShow={(o) =>

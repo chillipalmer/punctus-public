@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { profileDifferences } from "../counterpoint/profileDiff";
 import { PROFILES } from "../counterpoint/profiles";
-import { EXPLANATIONS } from "../feedback/explanations";
+import { ruleTitle } from "../feedback/explanations";
 import { ALL_CANTUS } from "../library/cantus";
 import { SoundPicker } from "./SoundPicker";
 import { classHash } from "../persistence/classLink";
@@ -42,10 +42,9 @@ export const PROFILE_TEXT: Record<string, { line: string; draft?: string; unavai
         "Draft: built from their two-part chapters. They teach in major and minor; here their rules are applied to the modes, as they allow (p.10). Anything they leave open follows the strict profile.",
     },
     "kennan-tonal-1to1": {
-      line: "Tonal species in major and minor, after Kennan and Gauldin's eighteenth-century book.",
+      line: "Tonal counterpoint in major and minor, after Kennan (with Gauldin's eighteenth-century book where Kennan is silent). Short metred exercises, one note per beat, judged by the harmony the two voices imply, shown as Roman numerals you can pin.",
       draft:
-        "Draft: it sets only one difference so far (perfect intervals in a row by contrary motion are an error). Crossing, repeated notes, leaps and cadences in a key are not yet checked.",
-      unavailable: "It is for exercises in a key, and the library has none yet.",
+        "Draft: stage I (note against note) is ready; 2:1, 3:1, 4:1, syncopation and divided activity follow.",
     },
   };
 
@@ -58,7 +57,7 @@ export const PROFILE_ORDER = [
   "kennan-tonal-1to1",
 ] as const;
 
-const ruleName = (id: string) => EXPLANATIONS[id]?.title ?? id;
+const ruleName = ruleTitle;
 
 function Differences({ id }: { id: string }) {
   const diffs = useMemo(() => profileDifferences(id), [id]);
