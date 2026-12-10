@@ -208,4 +208,4 @@ Private (project folder only, `private-fixtures/kennan-first-species.json`): Ken
 
 ## 7. Open questions
 
-Q72–Q78 in `open-questions.md`; ★ on Q72 (which reading is shown), Q73 (which exercises) and Q76 (the cadential octave).
+Q72–Q78 in `open-questions.md`. Q72 (which reading is shown), Q73 (which exercises) and Q76 (the cadential octave) were decided by the project owner on 2026-12-10: the defaults stand.
