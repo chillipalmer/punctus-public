@@ -8,7 +8,7 @@ The tonal stage is planned as four parts:
 
 1. This chapter: key frames, the harmony layer, Kennan's 1:1 rules, the reference checker and the fixtures.
 2. Key frames and the harmony layer in the app; Kennan 1:1 exercises; Course B lessons.
-3. Kennan's 2:1, 3:1 and 4:1 (his "second" and "third species", p.35).
+3. Kennan's 2:1, 3:1 and 4:1 (his "second" and "third species", p.35): `rulebook-tonal-florid.md`.
 4. Kennan's fourth species (syncopation, pp.65–75) and "rhythmic activity divided between the voices" (p.77). Kennan assigns no fifth-species exercises (p.75 [S]).
 
 Sources read for this chapter:
