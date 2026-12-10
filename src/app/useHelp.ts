@@ -11,6 +11,8 @@ import { counterpointLine, withLine } from "../counterpoint/solver";
 import { analyse } from "../counterpoint/analysis";
 import type { Score } from "../model/types";
 import { dividedAnswer, floridAnswer } from "../library/kennan";
+import { threeAnswer } from "../library/three";
+import { isThree } from "../counterpoint/three/score";
 import { isDivided } from "../counterpoint/tonal/dividedScore";
 import { pitchName, type Pitch } from "../music/pitch";
 import { Cancelled, run, runSolutions } from "../solver/client";
@@ -106,6 +108,19 @@ export function useSolutions(score: Score, asked: boolean): Pending<RankedSoluti
       if (!answer) return [];
       const remarks = analyse(answer).findings.filter((f) => f.severity !== "info").length;
       return [{ line: [], score: answer, preference: 0, remarks }];
+    }
+    if (isThree(score)) {
+      // three voices: the answer Punctus keeps comes first, then the ones the solver writes now
+      const answer = threeAnswer(score);
+      if (r === "idle" || r === undefined || !answer) return r;
+      const remarks = analyse(answer).findings.filter((f) => f.severity !== "info").length;
+      const same = (x: RankedSolution) =>
+        JSON.stringify(x.score?.voices) === JSON.stringify(answer.voices);
+      const found = (r ?? []).filter((x) => !same(x));
+      return [
+        { line: [], score: answer, preference: 0, remarks, note: "Punctus's answer, both voices" },
+        ...found,
+      ];
     }
     const kept = floridAnswer(score);
     if (r === "idle" || r === undefined || !kept) return r;

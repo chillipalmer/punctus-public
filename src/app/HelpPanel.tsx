@@ -179,14 +179,16 @@ export function Solutions({
                   Solution {i + 1}
                 </button>{" "}
                 <span className="solution-notes">
-                  {s.line.length === 0
-                    ? "Punctus's answer, both voices rewritten"
-                    : s.line
-                        .map((p, k) => {
-                          const bs = s.bars ?? bars;
-                          return (grouped(s) && bs[k] !== bs[k - 1] ? "| " : "") + shownPitch(p);
-                        })
-                        .join(" ")}
+                  {s.note
+                    ? s.note
+                    : s.line.length === 0
+                      ? "Punctus's answer, both voices rewritten"
+                      : s.line
+                          .map((p, k) => {
+                            const bs = s.bars ?? bars;
+                            return (grouped(s) && bs[k] !== bs[k - 1] ? "| " : "") + shownPitch(p);
+                          })
+                          .join(" ")}
                 </span>
                 {s.remarks > 0 && (
                   <span className="hint">

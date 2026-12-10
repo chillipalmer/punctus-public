@@ -72,6 +72,9 @@ import { isTonal, pinOptions } from "../counterpoint/tonal/score";
 import { floridPinOptions, floridRatio, isFlorid } from "../counterpoint/tonal/floridScore";
 import { isSync, syncPinOptions } from "../counterpoint/tonal/fourthScore";
 import { eventsInBeat, isDivided } from "../counterpoint/tonal/dividedScore";
+import { isThree, partOf } from "../counterpoint/three/score";
+import { pinOptions3 } from "../counterpoint/three/pins";
+import { threeModelFor } from "../library/models";
 import { pinOf } from "../model/operations";
 import { keyName, keyOf } from "../counterpoint/tonal/key";
 
@@ -84,6 +87,8 @@ export function commandForKey(
   e: Pick<KeyboardEvent, "key" | "shiftKey" | "ctrlKey" | "metaKey" | "altKey">,
   /** Divided activity: digits choose a note's length in pulses, V the other voice. */
   divided = false,
+  /** Three voices: V moves to the other voice being written. */
+  three = false,
 ): Command | null {
   const mod = e.ctrlKey || e.metaKey;
   const key = e.key.length === 1 ? e.key.toUpperCase() : e.key;
@@ -91,7 +96,7 @@ export function commandForKey(
   if (mod && key === "Y") return { type: "redo" };
   if (mod || e.altKey) return null;
   if (LETTERS.has(key)) return { type: "letter", step: key as Step };
-  if (divided && key === "V") return { type: "switch-voice" };
+  if ((divided || three) && key === "V") return { type: "switch-voice" };
   if (divided && /^[1-4]$/.test(key)) return { type: "set-pulses", pulses: Number(key) };
   switch (key) {
     case "ArrowUp":
@@ -326,21 +331,27 @@ export function Workspace({
   const [elabCantus, elabSide] = work.current.source.split("|");
   // the historical settings follow the strict clausula, so they are not Kennan models
   // (rulebook-tonal.md §5.1): a tonal exercise shows none
+  const threeCantus = isThree(state.score)
+    ? partOf(state.score, state.score.context?.cantusVoiceId ?? "")
+    : null;
   const model =
     state.score.frame.kind === "key"
       ? null
-      : exerciseKind === "above" || exerciseKind === "below"
-        ? (modelsFor(
-            work.current.source,
-            Number(state.score.context?.species ?? 1),
-            exerciseKind,
-            isTernary(state.score),
-          )[0] ?? null)
-        : exerciseKind === "elaborate" &&
-            elabCantus &&
-            (elabSide === "above" || elabSide === "below")
-          ? (modelsFor(elabCantus, Number(state.score.context?.species ?? 2), elabSide)[0] ?? null)
-          : null;
+      : threeCantus
+        ? threeModelFor(work.current.source, threeCantus)
+        : exerciseKind === "above" || exerciseKind === "below"
+          ? (modelsFor(
+              work.current.source,
+              Number(state.score.context?.species ?? 1),
+              exerciseKind,
+              isTernary(state.score),
+            )[0] ?? null)
+          : exerciseKind === "elaborate" &&
+              elabCantus &&
+              (elabSide === "above" || elabSide === "below")
+            ? (modelsFor(elabCantus, Number(state.score.context?.species ?? 2), elabSide)[0] ??
+              null)
+            : null;
   const [viewingModel, setViewingModel] = useState(false);
   // an exercise that links the species: the frame or passage it works from (link.ts)
   const link = useMemo(() => linkOf(state.score), [state.score]);
@@ -557,7 +568,13 @@ export function Workspace({
   const sync = isSync(state.score);
   const divided = isDivided(state.score);
   const pulse = divided ? (state.score.context?.ratio?.[0] ?? 2) : 1;
-  const tonal = isTonal(state.score) || florid || sync || divided;
+  const three = isThree(state.score);
+  const tonal =
+    isTonal(state.score) ||
+    florid ||
+    sync ||
+    divided ||
+    (three && state.score.frame.kind === "key");
   const hidden = answer !== null && !spotted; // spot the error: no feedback until found
   const visible = !hidden && (mode === "guided" || submitted === state.score) ? analysis : null;
   const summary = useMemo(
@@ -586,7 +603,9 @@ export function Workspace({
   const rowCount = listed.length ? Math.max(...rows.values()) + 1 : 0;
   const focus = focused && numbers.has(focused) ? focused : null;
   const deadEnd = useDeadEnd(state.score, analysis, mode === "guided");
-  const complete = counterpointLine(state.score).every((p) => p !== null);
+  const complete = three
+    ? state.score.voices.every((v) => v.events.every((e) => e.kind !== "slot"))
+    : counterpointLine(state.score).every((p) => p !== null);
 
   // step by step through the species (docs/linking-species.md §5): an elaborate exercise, or a
   // finished first-species exercise on a library cantus, whose line becomes the frame
@@ -829,11 +848,13 @@ export function Workspace({
       labels: a.harmony ?? [],
       pins: cantus.events.map(pinOf),
       options: (beat: number) =>
-        isFlorid(displayed)
-          ? floridPinOptions(displayed, beat)
-          : isSync(displayed)
-            ? syncPinOptions(displayed, beat)
-            : pinOptions(displayed, beat),
+        isThree(displayed)
+          ? pinOptions3(displayed, beat)
+          : isFlorid(displayed)
+            ? floridPinOptions(displayed, beat)
+            : isSync(displayed)
+              ? syncPinOptions(displayed, beat)
+              : pinOptions(displayed, beat),
       onPin: (beat: number, label: string | null) => {
         const live = state.score.voices.find((v) => v.role === "cantus");
         const e = live?.events[beat];
@@ -848,7 +869,10 @@ export function Workspace({
       return;
     }
     setFocused(f.id);
-    const cptVoice = state.score.voices.find((v) => v.role === "counterpoint");
+    // the voice the finding is about, where it names one being written
+    const cptVoice =
+      state.score.voices.find((v) => v.editable && f.span.voices.includes(v.id)) ??
+      state.score.voices.find((v) => v.role === "counterpoint");
     const note = f.span.notes.find((n) => n.voiceId === cptVoice?.id);
     const ev = cptVoice?.events[f.bars[0] - 1];
     const ref = note ?? (cptVoice && ev ? { voiceId: cptVoice.id, eventId: ev.id } : null);
@@ -882,7 +906,7 @@ export function Workspace({
       return;
     }
     if (readOnly) return;
-    const cmd = commandForKey(e, divided);
+    const cmd = commandForKey(e, divided, three);
     if (!cmd) return;
     e.preventDefault();
     dispatch(cmd);
@@ -928,6 +952,28 @@ export function Workspace({
         title: "Compose a cantus",
         sub: "A single line for counterpoint to be written against",
       };
+    if (three) {
+      const at =
+        threeCantus === "upper"
+          ? "on top"
+          : threeCantus === "lower"
+            ? "at the bottom"
+            : "in the middle";
+      if (state.score.frame.kind === "key") {
+        const k = keyOf(state.score.frame);
+        const w = state.score.metre.written;
+        return {
+          eyebrow: "Tonal counterpoint (Kennan) · Three voices",
+          title: "Note against note in three voices",
+          sub: `${keyName(k)}${w ? `, ${w.top}/${w.bottom}` : ""}, the cantus ${at}, judged by the chord the three voices make`,
+        };
+      }
+      return {
+        eyebrow: "Species counterpoint · Three voices",
+        title: "First species in three voices",
+        sub: `Note against note, the cantus ${at}`,
+      };
+    }
     if (tonal && state.score.frame.kind === "key") {
       const k = keyOf(state.score.frame);
       const w = state.score.metre.written;
@@ -1054,6 +1100,8 @@ export function Workspace({
                     : 1,
           ternary: isTernary(state.score) || (florid && floridRatio(state.score) === 3),
           pulse: pulse === 3 || pulse === 4 ? pulse : 2,
+          voices: three ? 3 : 2,
+          ...(threeCantus ? { part: threeCantus } : {}),
         }}
         classExercises={cls?.exercises ?? []}
         ownFinished={ownFinished}
@@ -1163,7 +1211,7 @@ export function Workspace({
                     )}
                   </Fragment>
                 ))}
-              {divided &&
+              {(divided || three) &&
                 button("Other voice", { type: "switch-voice" }, "Edit the other voice (V)")}
               {iconButton("undo", { type: "undo" }, "Undo")}
               {iconButton("redo", { type: "redo" }, "Redo")}

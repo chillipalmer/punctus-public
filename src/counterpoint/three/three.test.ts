@@ -1,6 +1,6 @@
 // Three voices note against note (rulebook-three-voice.md): the shared fixtures, and the engine
 // against tools/t3_reference.py on cases near them.
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 import { parsePitch, type Pitch, type Step } from "../../music/pitch";
@@ -13,6 +13,8 @@ import { params3v, type Voice3 } from "./params";
 import { beatStrength } from "./score";
 import { analyse } from "../analysis";
 import { threeFixtureToScore } from "../../model/threeLoader";
+import { explain } from "../../feedback/explanations";
+import { EXPLANATIONS_3V } from "../../feedback/three";
 
 export interface Fx3 {
   id: string;
@@ -228,5 +230,27 @@ describe("three voices on the score model", () => {
       profile: { id: "salzer-schachter", version: "0.3.0" },
     };
     expect(analyse(score).unsupported).toMatch(/three voices/);
+  });
+});
+
+describe("three-voice explanations", () => {
+  it("explain every three-voice rule the engine can raise", () => {
+    const src = readFileSync("src/counterpoint/three/engine.ts", "utf8");
+    const ids = [...new Set(src.match(/"TN?3\.[A-Z_.]+"/g) ?? [])].map((s) => s.slice(1, -1));
+    expect(ids.length).toBeGreaterThan(25);
+    for (const id of ids) expect(EXPLANATIONS_3V[id], id).toBeDefined();
+  });
+  it("read every fixture finding in words, naming the voices", () => {
+    const seen: string[] = [];
+    for (const f of FIXTURES3) {
+      const score = threeFixtureToScore(f);
+      for (const x of analyse(score).findings) {
+        const e = explain(score, x);
+        expect(e.title, x.ruleId).not.toBe(x.ruleId);
+        expect(e.text, x.ruleId).not.toMatch(/undefined|missing interval|NaN|\$\{/);
+        seen.push(`${f.id} ${x.ruleId}: ${e.text}`);
+      }
+    }
+    if (process.env.SHOW3) writeFileSync("/tmp/seen3.txt", seen.join("\n"));
   });
 });

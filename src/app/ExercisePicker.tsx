@@ -34,6 +34,8 @@ import type { Finding } from "../counterpoint/types";
 import { Cancelled, run } from "../solver/client";
 
 import type { Kind } from "../persistence/records";
+import { judgesThree, type Voice3 } from "../counterpoint/three/params";
+import { CANTUS_AT, threeOffered, threeVoiceExercise } from "../library/three";
 
 export type { Kind };
 const GENERATE = "generate";
@@ -187,6 +189,9 @@ export function ExercisePicker({
     species?: Species;
     ternary?: boolean;
     pulse?: Pulse;
+    /** Three voices (rulebook-three-voice.md), and the part the cantus is in. */
+    voices?: 2 | 3;
+    part?: Voice3;
   };
   /** Library ids a teacher chose for the class, listed first. */
   classExercises?: readonly string[];
@@ -206,6 +211,11 @@ export function ExercisePicker({
   // second species as 3:1 (rulebook-second-species.md §8)
   const [ternary, setTernary] = useState<boolean>(initial?.ternary ?? false);
   const [pulse, setPulse] = useState<Pulse>(initial?.pulse ?? 2);
+  // three voices, note against note, under the profiles that judge them
+  const threeOk = profile !== undefined && judgesThree(profile.id);
+  const [voices, setVoices] = useState<2 | 3>(threeOk ? (initial?.voices ?? 2) : 2);
+  const [part, setPart] = useState<Voice3>(initial?.part ?? "upper");
+  const three = threeOk && voices === 3;
   // each profile offers only the cantus that fit its style, modal or major/minor; the tonal
   // florid stages only the metred cantus
   const florid = tonal && species > 1;
@@ -216,8 +226,10 @@ export function ExercisePicker({
       : typeof ratio === "string"
         ? dividedOffered(e, e.kennan?.[0] ?? "above", ratio)
         : floridRatios(e, e.kennan?.[0] ?? "above").includes(ratio as FloridRatio));
-  const offered = libraryFor(profile?.id).filter(
-    (e) => !florid || floridOffered(e, ratioOf(species, ternary, pulse)),
+  const offered = libraryFor(profile?.id).filter((e) =>
+    three
+      ? threeOffered(e, profile?.id).length > 0
+      : !florid || floridOffered(e, ratioOf(species, ternary, pulse)),
   );
   const elab = initial?.kind === "elaborate" ? parseElaborate(initial.source) : null;
   const red = initial?.kind === "reduce" ? parseReduce(initial.source) : null;
@@ -378,6 +390,18 @@ export function ExercisePicker({
           sp === 1 ? 2 : sp,
         );
 
+  /** A three-voice exercise on a cantus, with the cantus in `pt` (or the first part offered). */
+  const loadThree = (src: string, pt: Voice3 = part) => {
+    setMessage(null);
+    const e = findCantus(src);
+    if (!e || !profile) return;
+    const parts = threeOffered(e, profile.id);
+    const p = parts.includes(pt) ? pt : parts[0];
+    if (!p) return;
+    if (p !== part) setPart(p);
+    onLoad({ score: threeVoiceExercise(e, p, profile.id), kind: "above", source: e.id });
+  };
+
   const load = async (
     k: Kind,
     src: string,
@@ -386,6 +410,7 @@ export function ExercisePicker({
     pl: Pulse = pulse,
   ) => {
     setMessage(null);
+    if (three && (k === "above" || k === "below")) return loadThree(src);
     if (k === "elaborate") {
       const s = src === GENERATE ? (offered[0]?.id ?? "") : src;
       if (sp === 1) setSpecies(2);
@@ -610,13 +635,72 @@ export function ExercisePicker({
             {kind !== "spot" &&
               !elaborate &&
               !reduce &&
+              !three &&
               offered.some((x) => x.style === "modal") && (
                 <option value={GENERATE}>Generate a new cantus…</option>
               )}
           </select>
         </label>
       )}
-      {tonal && counterpoint && (
+      {threeOk && counterpoint && (
+        <fieldset className="field ratio" data-testid="voices">
+          <legend className="eyebrow">Voices</legend>
+          <div className="seg">
+            {([2, 3] as const).map((n) => (
+              <label
+                key={n}
+                title={n === 3 ? "Three voices, note against note" : "Two voices, every species"}
+              >
+                <input
+                  type="radio"
+                  name="voices"
+                  value={n}
+                  checked={voices === n}
+                  onChange={() => {
+                    setVoices(n);
+                    if (n === 3) {
+                      setSpecies(1);
+                      setTernary(false);
+                      const fits = libraryFor(profile?.id).filter(
+                        (x) => threeOffered(x, profile?.id).length > 0,
+                      );
+                      const src = fits.some((x) => x.id === source) ? source : (fits[0]?.id ?? "");
+                      if (src !== source) setSource(src);
+                      loadThree(src);
+                    } else
+                      void load(kind === "above" || kind === "below" ? kind : "above", source, 1);
+                  }}
+                />
+                {n}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      {three && counterpoint && (
+        <fieldset className="field side" data-testid="cantus-part">
+          <legend className="eyebrow">Cantus</legend>
+          <div className="seg">
+            {(["upper", "middle", "lower"] as const).map((pt) => (
+              <label key={pt} title={CANTUS_AT[pt]}>
+                <input
+                  type="radio"
+                  name="cantus-part"
+                  value={pt}
+                  checked={part === pt}
+                  disabled={!entry || !threeOffered(entry, profile?.id).includes(pt)}
+                  onChange={() => {
+                    setPart(pt);
+                    loadThree(source, pt);
+                  }}
+                />
+                {pt === "upper" ? "On top" : pt === "middle" ? "Middle" : "Bottom"}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      {tonal && counterpoint && !three && (
         <fieldset className="field species" data-testid="stage">
           <legend className="eyebrow">Stage</legend>
           <div className="seg">
@@ -656,7 +740,7 @@ export function ExercisePicker({
           </div>
         </fieldset>
       )}
-      {tonal && counterpoint && species === 5 && (
+      {tonal && counterpoint && !three && species === 5 && (
         <fieldset className="field ratio" data-testid="pulse">
           <legend className="eyebrow">Notes per beat</legend>
           <div className="seg">
@@ -687,7 +771,7 @@ export function ExercisePicker({
           </div>
         </fieldset>
       )}
-      {!tonal && (counterpoint || elaborate || reduceLine) && (
+      {!tonal && !(three && counterpoint) && (counterpoint || elaborate || reduceLine) && (
         <fieldset className="field species" data-testid="species">
           <legend className="eyebrow">{elaborate ? "Into species" : "Species"}</legend>
           <div className="seg">
@@ -716,7 +800,7 @@ export function ExercisePicker({
           </div>
         </fieldset>
       )}
-      {!tonal && counterpoint && species === 2 && (
+      {!tonal && !three && counterpoint && species === 2 && (
         <fieldset className="field ratio" data-testid="ratio">
           <legend className="eyebrow">Notes per bar</legend>
           <div className="seg">
@@ -745,7 +829,7 @@ export function ExercisePicker({
           </div>
         </fieldset>
       )}
-      {(counterpoint || elaborate || reduceLine) && (
+      {!(three && counterpoint) && (counterpoint || elaborate || reduceLine) && (
         <fieldset className="field side" data-testid="position">
           <legend className="eyebrow">Your voice</legend>
           <div className="seg">

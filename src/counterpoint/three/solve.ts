@@ -368,3 +368,31 @@ export function withAnswer(score: Score, a: ThreeAnswer): Score {
     }),
   };
 }
+
+/**
+ * Other solutions for the solutions panel: answers from a few seeds, cleanest and smoothest
+ * first, each as a whole score (both added voices are rewritten).
+ */
+export function threeSolutions(
+  score: Score,
+  count: number,
+): { line: Pitch[]; score: Score; preference: number; remarks: number; note: string }[] {
+  const all: ThreeAnswer[] = [];
+  const seen = new Set<string>();
+  for (let seed = 1; seed <= 4 && all.length < count * 3; seed++)
+    for (const a of solveThree(score, { count: 3, seed, budget: 6000 })) {
+      const id = JSON.stringify(a.lines);
+      if (!seen.has(id)) {
+        seen.add(id);
+        all.push(a);
+      }
+    }
+  all.sort((a, b) => a.remarks - b.remarks || a.motion - b.motion);
+  return all.slice(0, count).map((a, i) => ({
+    line: [],
+    score: withAnswer(score, a),
+    preference: count - i,
+    remarks: a.remarks,
+    note: "Both voices, written by the solver just now",
+  }));
+}
