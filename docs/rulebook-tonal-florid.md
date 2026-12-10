@@ -93,7 +93,7 @@ Not carried over from 1:1: TN.VERT.DISSONANT (replaced by §3), TN.VERT.FIFTH an
 
 **Lessons.** Course B Unit 11 (11.1 two notes against one, 11.2 three, 11.3 four), every example a florid fixture.
 
-**Notation.** 2:1 in a quarter-note beat is written in eighths, 4:1 in sixteenths, 3:1 in triplet eighths with a 3 over each beat (in half-note metres, quarters, eighths and triplet quarters). Notes carry flags rather than beams for now.
+**Notation.** 2:1 in a quarter-note beat is written in eighths, 4:1 in sixteenths, 3:1 in triplet eighths with a 3 over each beat (in half-note metres, quarters, eighths and triplet quarters), beamed by the beat.
 
 **Solver.** The search judges a line as the reference checker's search does: line and vertical rules on every note, the harmony when a beat is complete (as a fragment, the last beat waiting for the next), and before that two cheap tests that are always sound: the penultimate beat must allow a root-position V and the last note a root-position I.
 

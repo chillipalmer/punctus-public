@@ -11,8 +11,15 @@ import type { ResolvedProfile } from "../profiles";
 import type { Finding, Severity } from "../types";
 import { isRootless, isSixFour, label, matchesPin, type Reading } from "./harmony";
 import { keyOf } from "./key";
-import { analyseFlorid, beatReadings, type BeatReading, type FloridInput } from "./florid";
+import {
+  analyseFlorid,
+  beatReadings,
+  floridPrefixCost,
+  type BeatReading,
+  type FloridInput,
+} from "./florid";
 import { pinsOf, severityOf, strengths, TONAL_RULE_VERSION, type PinOption } from "./score";
+import type { SeverityOf } from "./rules";
 
 /** Is this a tonal florid exercise (a key frame, second or third species)? */
 export const isFlorid = (score: Score): boolean =>
@@ -278,21 +285,22 @@ export function floridPrefixDead(
       return true;
   }
   if (full < 2) return false;
-  // the harmony of the full beats, as a fragment; the last one waits for the next beat
-  const pre = analyseFlorid(
-    { ...inp, beats: inp.beats.slice(0, full), prefix: true, fragment: true },
-    sev,
-  );
-  return pre.findings.some(
-    (f) => bad(f.severity) && HARMONY.test(f.rule) && !(f.beat === full && WAITS.test(f.rule)),
+  // the harmony of the full beats: dead only when every reading has an avoided finding on a
+  // beat the next notes cannot change (floridPrefixCost)
+  const weights: Record<Severity, number> = { error: 1e6, warning: 1e4, suggestion: 1e2, info: 1 };
+  const threshold = Math.min(...avoid.map((x) => weights[x]));
+  const only: SeverityOf = (rule, kase) => {
+    const s = sev(rule, kase);
+    return s && bad(s) ? s : null;
+  };
+  return (
+    floridPrefixCost({ ...inp, beats: inp.beats.slice(0, full), fragment: true }, only) >= threshold
   );
 }
 
 /** Findings of the harmony layer (they need whole beats). */
 const HARMONY =
   /^(TN\.HARM|TN2\.BEAT|TN2\.NHT|TN\.LT|TN\.SEVENTH|TN\.VERT|TN\.OPEN|TN\.CAD|TN2\.LINE)/;
-/** Harmony findings on the last full beat that the next beat can still change. */
-const WAITS = /^(TN2\.NHT|TN\.HARM|TN2\.BEAT|TN\.LT|TN\.SEVENTH)/;
 
 /** The chords a student may pin on a beat (0-based) of a florid exercise. */
 export function floridPinOptions(score: Score, beat: number): PinOption[] {

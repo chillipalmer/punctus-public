@@ -604,3 +604,64 @@ export const floridDefaults: SeverityOf = (rule, kase) => {
   if (typeof d === "string") return d;
   return kase !== undefined ? (d[kase] ?? null) : null;
 };
+
+/**
+ * For the solver: the least weight of the findings on beats 0..n-2 of a prefix of full beats,
+ * over every reading of the beats (no preference costs). The last beat's own findings wait for
+ * the next beat; every earlier finding depends only on readings inside the prefix, so when even
+ * the least weight reaches an avoided severity, no completion of the line can avoid it.
+ */
+export function floridPrefixCost(inp: FloridInput, sev: SeverityOf): number {
+  const n = inp.beats.length;
+  if (n < 2) return 0;
+  const cf = inp.cf.slice(0, n);
+  const cands = cf.map((c, i) => {
+    let rs = beatReadings(inp.key, c, inp.beats[i] as Pitch[], inp.cfPosition, false);
+    const pin = inp.pins[i];
+    if (pin) {
+      const keep = rs.filter((r) => matchesPin(r.reading, pin));
+      if (keep.length) rs = keep;
+    }
+    return rs.length ? rs : [null];
+  });
+  const ctx: Ctx = {
+    inp,
+    cf,
+    n,
+    fragment: true,
+    sev,
+    lower: cf.slice(),
+    upper: cf.slice(),
+  };
+  type State = {
+    a: BeatReading | null;
+    b: BeatReading | null;
+    cost: number;
+    path: (BeatReading | null)[];
+  };
+  let states = new Map<string, State>();
+  (cands[0] ?? []).forEach((c, k) => states.set(`x,${k}`, { a: null, b: c, cost: 0, path: [c] }));
+  // after choosing beat i, score beat i-1 (it needs i-2..i); the last beat is never scored
+  for (let i = 1; i < n; i++) {
+    const next = new Map<string, State>();
+    const bIndex = new Map<BeatReading | null, number>();
+    (cands[i - 1] ?? []).forEach((c, k) => bIndex.set(c, k));
+    for (const s of states.values())
+      (cands[i] ?? []).forEach((c, k) => {
+        const path: (BeatReading | null)[] = Array.from({ length: n }, () => null);
+        path[i - 1] = s.b;
+        if (i >= 2) path[i - 2] = s.a;
+        path[i] = c;
+        if (i >= 3) path[i - 3] = s.path[i - 3] ?? null;
+        const cost =
+          s.cost + beatRules(ctx, path, i - 1).reduce((t, f) => t + WEIGHT[f.severity], 0);
+        const key = `${bIndex.get(s.b) ?? "x"},${k}`;
+        const old = next.get(key);
+        if (!old || cost < old.cost) next.set(key, { a: s.b, b: c, cost, path: [...s.path, c] });
+      });
+    states = next;
+  }
+  let best = Infinity;
+  for (const s of states.values()) best = Math.min(best, s.cost);
+  return best;
+}
