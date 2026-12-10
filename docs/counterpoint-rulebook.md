@@ -408,7 +408,7 @@ The answers shown use B♭ only as a correction: where B♮ would form a tritone
 | `double_leap_strict` | off (option) | S&S pp.6–7; the maintainer 2026-12-03 |
 | `flat_mixed` / `flat_mixed_window` | warning / 4 notes | Fux/Mann p.54; Gauldin 16c p.19; window P (Q11) |
 | `overlap` | suggestion | S&S p.19; the maintainer (Q16) |
-| `spacing_max_twelfth` | off (option) | Gauldin 16c p.29; the maintainer (Q17) |
+| `spacing_max_twelfth` | off (option) | Gauldin 16c p.29; the maintainer (Q17). A warning in `renaissance-vocal` (every species) since 2026-12-10, as Gauldin 16c is its own source |
 | `spacing_suggest_semis` / `spacing_suggest_notes` | 16 / 2 | Jeppesen p.112; S&S p.19; bar count non-textbook (Open Music Theory) |
 | `opening_above` / `opening_below` | {1,5,8} / {1,8} | p.28, p.31 |
 | `closing_classes` | {1,8} (option) | p.28 + I |

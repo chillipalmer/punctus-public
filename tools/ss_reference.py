@@ -165,6 +165,8 @@ PROFILES2 = {
         "changing_notes": True,
     },
     "renaissance-vocal": {
+        # Gauldin 16c p.29: the voices are "never" more than a twelfth apart (profile audit 2026-12-10)
+        "spacing_max_twelfth": "warning",
         # The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md section 10)
         "phrygian_fifth_close": True,
         "minor_sixth_down": "error",

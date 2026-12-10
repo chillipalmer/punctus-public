@@ -1,24 +1,29 @@
 {
   "id": "renaissance-vocal",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "draft",
   "basedOn": {
     "id": "strict-fux-2v",
     "version": "1.0.0"
   },
   "label": "Renaissance vocal — draft",
-  "description": "Repertoire style (Jeppesen; Gauldin 16c). In first species it agrees with strict-fux-2v (rule-profile-comparison.md §3) except that the opening unison may be left by a skip and a Phrygian counterpoint above may close on the fifth, as in Jeppesen's own examples and rules; in third species it accepts the leading-tone cadence that leaps up to the final, and in fifth species Zarlino's third-quarter neighbour after a half (rule-profile-comparison.md §10). It will differ in rhythm, text setting and free dissonance, which come later.",
+  "description": "Repertoire style after Jeppesen and Gauldin 16c, in all five species. In first species it agrees with strict-fux-2v (rule-profile-comparison.md §3) except that the opening unison may be left by a skip and a Phrygian counterpoint above may close on the fifth, as in Jeppesen's own examples and rules, and voices more than a twelfth apart get a warning (Gauldin 16c p.29). In the later species it follows Jeppesen where the books differ (rule-profile-comparison.md §§5-7): every half note of 3:1 consonant, the whole note allowed in the two bars before the last, only the lower dissonant neighbour and the downward cambiata in quarters, and only the good suspension forms. It also accepts the leading-tone cadence that leaps up to the final in third species and Zarlino's third-quarter neighbour after a half in fifth species (rule-profile-comparison.md §10). Text setting and the freer dissonance of the repertoire are not judged.",
   "sources": ["Jeppesen", "Gauldin 16c"],
   "appliesTo": {
     "voices": [2],
-    "species": [1],
+    "species": [1, 2, 3, 4, 5],
     "frames": ["mode"]
   },
   "params": {
     "opening_unison_leap": true,
     "phrygian_fifth_close": true
   },
-  "rules": {},
+  "rules": {
+    "CP1.SPACING.TWELFTH": {
+      "enabled": true,
+      "severity": "warning"
+    }
+  },
   "quality": {
     "version": "1.0.0",
     "measures": {

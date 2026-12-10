@@ -28,9 +28,8 @@ export const PROFILE_TEXT: Record<string, { line: string; draft?: string; unavai
       line: "Fux exactly as he wrote it, for example any perfect consonance at the close. For comparison and research.",
     },
     "renaissance-vocal": {
-      line: "Renaissance vocal style, after Jeppesen and Gauldin's sixteenth-century book. In first species it matches the strict profile.",
-      draft:
-        "Draft: it will differ from the strict profile in rhythm, text setting and dissonance, which arrive with the later species.",
+      line: "Renaissance vocal style, after Jeppesen and Gauldin's sixteenth-century book, in all five species. It follows Jeppesen where the books differ: for example all three half notes of 3:1 consonant, only the lower dissonant neighbour in quarters, and only the good suspensions. Voices more than a twelfth apart are pointed out.",
+      draft: "Draft: text setting and the freer dissonance of the repertoire are not judged.",
     },
     "gran-lectures": {
       line: "Strict species as taught in Jacob Gran's video lectures. The raised leading tone is optional, perfect intervals in a row are avoided even in contrary motion, and three thirds or sixths in a row or any crossing are pointed out.",
@@ -38,9 +37,9 @@ export const PROFILE_TEXT: Record<string, { line: string; draft?: string; unavai
         "Draft: built from the lecture transcripts. Everything they do not mention follows the strict profile.",
     },
     "salzer-schachter": {
-      line: "Species as Salzer and Schachter teach it in Counterpoint in Composition. Fifths or octaves in a row are wrong even in contrary motion, overlap and crossing are pointed out, and quarters may use both neighbour notes, the double neighbour and the upward cambiata.",
+      line: "Species as Salzer and Schachter teach it in Counterpoint in Composition, in major and minor or in the modes. Fifths or octaves in a row are wrong even in contrary motion, overlap and crossing are pointed out, and quarters may use both neighbour notes, the double neighbour and the upward cambiata.",
       draft:
-        "Draft: built from their two-part chapters. They teach in major and minor; here their rules are applied to the modes, as they allow (p.10). Anything they leave open follows the strict profile.",
+        "Draft: built from their two-part chapters. It offers both the modal cantus and the major and minor ones, since they allow the modes (p.10). Anything they leave open follows the strict profile.",
     },
     prout: {
       line: "Species in major and minor as Prout teaches it in Counterpoint: Strict and Free (1890). Like Salzer and Schachter, fifths or octaves in a row are wrong even in contrary motion; it also allows every sixth, a diminished leap that turns back within itself, an opening on the tonic chord, auxiliary and changing notes, the leading tone suspended below the tonic, and the bass leaping from dominant to tonic at the close.",
@@ -50,7 +49,7 @@ export const PROFILE_TEXT: Record<string, { line: string; draft?: string; unavai
     "kennan-tonal-1to1": {
       line: "Tonal counterpoint in major and minor, after Kennan (with Gauldin's eighteenth-century book where Kennan is silent). Short metred exercises, one note per beat, judged by the harmony the two voices imply, shown as Roman numerals you can pin.",
       draft:
-        "Draft: stage I (note against note) is ready; 2:1, 3:1, 4:1, syncopation and divided activity follow.",
+        "Draft: all five stages are ready (note against note, 2:1 and 3:1, 4:1, syncopation, divided activity). Kennan's chromatic chapter and 6:1 are not covered yet.",
     },
   };
 

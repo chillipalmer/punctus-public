@@ -7,7 +7,7 @@
   "sources": ["Fux/Mann", "Jeppesen", "S&S", "Gauldin 16c", "Kennan"],
   "appliesTo": {
     "voices": [2],
-    "species": [1],
+    "species": [1, 2, 3, 4, 5],
     "frames": ["mode"]
   },
   "params": {

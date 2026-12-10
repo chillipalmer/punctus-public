@@ -5,6 +5,7 @@ describe("profile differences", () => {
   it("come from the profile data", () => {
     expect(profileDifferences("strict-fux-2v")).toEqual([]);
     expect(profileDifferences("renaissance-vocal")).toEqual([
+      { kind: "rule", ruleId: "CP1.SPACING.TWELFTH", from: "off", to: "warning" },
       { kind: "param", name: "opening_unison_leap", from: "false", to: "true" },
       { kind: "param", name: "phrygian_fifth_close", from: "false", to: "true" },
     ]);
