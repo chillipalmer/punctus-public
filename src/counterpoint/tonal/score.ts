@@ -44,7 +44,10 @@ export function severityOf(profile: ResolvedProfile): SeverityOf {
   return (rule, kase) => {
     const s = profile.rules[rule];
     if (!s?.enabled) return null;
-    if (kase !== undefined) return s.cases?.[kase] ?? s.severity ?? null;
+    if (kase !== undefined) {
+      const c = s.cases?.[kase] ?? s.severity ?? null;
+      return c === "off" ? null : c;
+    }
     return s.severity ?? null;
   };
 }
@@ -105,9 +108,9 @@ export function analyseTonalScore(score: Score, profile: ResolvedProfile): Tonal
     for (const raw of rule.evaluate(ctx, profile.params, profile.rules)) {
       if (rule.id === "CP1.PERFECT.SIMILAR" && cadentialOctave(ctx.lower, ctx.upper, raw)) continue;
       const s = profile.rules[rule.id];
-      const severity: Severity | undefined =
-        raw.severity ?? (raw.case !== undefined ? s?.cases?.[raw.case] : s?.severity);
-      if (!severity) continue;
+      const sev = raw.severity ?? (raw.case !== undefined ? s?.cases?.[raw.case] : s?.severity);
+      if (!sev || sev === "off") continue;
+      const severity: Severity = sev;
       findings.push({
         id: "",
         ruleId: rule.id,

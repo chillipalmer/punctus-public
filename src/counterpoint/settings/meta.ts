@@ -1,0 +1,870 @@
+/**
+ * What the rule selector says about each parameter: a title, one line on what it does, the group
+ * it sits in, the rule it changes, and the sources it rests on. The sources are the "Basis"
+ * columns of the rulebooks' §5 tables (counterpoint-rulebook.md and rulebook-*-species.md) and
+ * rule-profile-comparison.md §8-§10; nothing here is new. Rules (CP1.*, MEL.*, TN.* and so on)
+ * take their title and sources from feedback/explanations.ts instead. A test fails if a
+ * parameter that a profile can change has no entry.
+ */
+
+export type Group =
+  | "Opening and close"
+  | "Intervals between the voices"
+  | "Dissonance"
+  | "Suspensions"
+  | "Perfect intervals"
+  | "Motion"
+  | "Spacing and crossing"
+  | "Melody"
+  | "Rhythm"
+  | "Harmony"
+  | "Writing a cantus";
+
+export const GROUP_ORDER: readonly Group[] = [
+  "Opening and close",
+  "Intervals between the voices",
+  "Dissonance",
+  "Suspensions",
+  "Perfect intervals",
+  "Motion",
+  "Spacing and crossing",
+  "Melody",
+  "Rhythm",
+  "Harmony",
+  "Writing a cantus",
+];
+
+/** A choice's options: the stored value and what the student reads. */
+export type Options = readonly (readonly [string, string])[];
+
+export interface ParamMeta {
+  title: string;
+  what: string;
+  group: Group;
+  /** The rule whose findings this setting changes (for "Why?" and for "Change this rule"). */
+  rule?: string;
+  /** Options for a choice, or for a set (an array value: tick any of them). */
+  options?: Options;
+  /** For a number: its unit as the student reads it, and the range offered. */
+  unit?: string;
+  min?: number;
+  max?: number;
+  step?: number;
+  /** The sources, as the rulebook's §5 table gives them. */
+  basis: string;
+  /** Not offered: an internal setting the student has no reason to change. */
+  hidden?: boolean;
+}
+
+export const PARAM_META: Readonly<Record<string, ParamMeta>> = {
+  // ---- first-species parameters (counterpoint-rulebook.md §5); every species carries them ----
+  max_parallel_imperfect_run: {
+    title: "Thirds or sixths in a row",
+    what: "How many parallel thirds or sixths may follow one another before it is pointed out.",
+    group: "Motion",
+    rule: "CP1.IMPERFECT.RUN",
+    unit: "in a row",
+    min: 2,
+    max: 8,
+    basis: 'Mann n.2 p.21; Kennan p.37 ("three or four"); Gran Part 3',
+  },
+  leap_recovery_min_semis: {
+    title: "Leap that needs a step back",
+    what: "The size of leap, in semitones, above which the line should turn back by step.",
+    group: "Melody",
+    rule: "MEL.LEAP.RECOVERY",
+    unit: "semitones",
+    min: 3,
+    max: 12,
+    basis: "Punctus default; Kennan's profile uses 8",
+  },
+  ambitus_warn_semis: {
+    title: "Range of the line: warning from",
+    what: "The span, in semitones, at which a wide range becomes a warning.",
+    group: "Melody",
+    rule: "MEL.RANGE.AMBITUS",
+    unit: "semitones",
+    min: 12,
+    max: 24,
+    basis: "Kennan p.11; Fux p.79",
+  },
+  ambitus_error_semis: {
+    title: "Range of the line: error from",
+    what: "The span, in semitones, at which the range becomes an error.",
+    group: "Melody",
+    rule: "MEL.RANGE.AMBITUS",
+    unit: "semitones",
+    min: 12,
+    max: 28,
+    basis: "Kennan p.11; Fux p.79",
+  },
+  spacing_warn_semis: {
+    title: "Widest spacing",
+    what: "How far apart, in semitones, the voices may be before it is a warning.",
+    group: "Spacing and crossing",
+    rule: "CP1.SPACING.WIDE",
+    unit: "semitones",
+    min: 12,
+    max: 36,
+    basis: "Kennan p.38",
+  },
+  spacing_suggest_semis: {
+    title: "Wide spacing that lasts: from",
+    what: "The spacing, in semitones, that is pointed out when it lasts.",
+    group: "Spacing and crossing",
+    rule: "CP1.SPACING.SUSTAINED",
+    unit: "semitones",
+    min: 12,
+    max: 24,
+    basis: "Jeppesen p.112; S&S p.19",
+  },
+  spacing_suggest_notes: {
+    title: "Wide spacing that lasts: for",
+    what: "How many notes in a row the wide spacing must last to be pointed out.",
+    group: "Spacing and crossing",
+    rule: "CP1.SPACING.SUSTAINED",
+    unit: "notes",
+    min: 1,
+    max: 8,
+    basis: "Punctus default (Open Music Theory)",
+  },
+  similar_share_suggest: {
+    title: "Share of similar motion",
+    what: "The share of moves in similar or parallel motion above which it is pointed out.",
+    group: "Motion",
+    rule: "CP1.MOTION.SIMILAR_SHARE",
+    unit: "share",
+    min: 0.2,
+    max: 1,
+    step: 0.05,
+    basis: "Fux p.27",
+  },
+  max_repetitions_total: {
+    title: "Repeated notes in the line",
+    what: "How many times the line may repeat a note before it is pointed out.",
+    group: "Melody",
+    rule: "MEL.REPEAT.COUNT",
+    unit: "repeats",
+    min: 0,
+    max: 6,
+    basis: "Mann n.3 p.29; Fux Fig.5",
+  },
+  crossing_suggest_bars: {
+    title: "Voice crossing",
+    what: "How many bars the voices may cross before it is pointed out (0: any crossing).",
+    group: "Spacing and crossing",
+    rule: "CP1.CROSSING.EXTENDED",
+    unit: "bars",
+    min: 0,
+    max: 8,
+    basis: "Fux Fig.14; S&S p.19 and Gran Part 3 point out any crossing",
+  },
+  closing_classes: {
+    title: "Closing intervals",
+    what: "Which perfect consonances the exercise may end on.",
+    group: "Opening and close",
+    rule: "CP1.CLOSE.INTERVAL",
+    options: [
+      ["1", "Unison"],
+      ["5", "Fifth"],
+      ["8", "Octave"],
+    ],
+    basis: "Fux p.28; Fux literal allows any perfect consonance (rule-profile-comparison.md §3)",
+  },
+  leap_share_suggest: {
+    title: "Share of leaps",
+    what: "The share of leaps in the line above which it is pointed out.",
+    group: "Melody",
+    rule: "MEL.STEPWISE.SHARE",
+    unit: "share",
+    min: 0.2,
+    max: 1,
+    step: 0.05,
+    basis: "Kennan p.20",
+  },
+  simultaneous_leap_max_semis: {
+    title: "Both voices leaping",
+    what: "The largest leap, in semitones, both voices may make at once in the same direction.",
+    group: "Motion",
+    rule: "CP1.LEAP.SIMULTANEOUS",
+    unit: "semitones",
+    min: 3,
+    max: 12,
+    basis: "Jeppesen p.112; S&S p.19",
+  },
+  flat_mixed_window: {
+    title: "B-flat and B-natural close together",
+    what: "How many notes apart a B-flat and a B-natural must be.",
+    group: "Melody",
+    rule: "MEL.FLAT.MIXED",
+    unit: "notes",
+    min: 1,
+    max: 8,
+    basis: "Fux/Mann p.54; Gauldin 16c p.19; window a Punctus default (Q11)",
+  },
+  opening_unison_leap: {
+    title: "Opening unison left by a skip",
+    what: "Whether the counterpoint may leave an opening unison by a skip.",
+    group: "Opening and close",
+    rule: "CP1.UNISON.LEFT_BY_SKIP",
+    options: [
+      ["false", "Not allowed"],
+      ["true", "Allowed"],
+    ],
+    basis:
+      "Fux/Mann p.39 (not allowed); Jeppesen pp.112-113 and Kirnberger allow it (rule-profile-comparison.md §10)",
+  },
+  major_sixth_up: {
+    title: "Rising major sixth",
+    what: "A leap up by a major sixth in the counterpoint.",
+    group: "Melody",
+    rule: "MEL.INTERVAL.FORBIDDEN",
+    basis:
+      "Fux/Mann p.37; the masters write it, so it is off in Salzer and Schachter (rule-profile-comparison.md §10)",
+  },
+  phrygian_fifth_close: {
+    title: "Phrygian close on the fifth",
+    what: "In Phrygian with the counterpoint above, closing on a fifth reached from a major third.",
+    group: "Opening and close",
+    rule: "CP1.CLOSE.INTERVAL",
+    options: [
+      ["false", "Not allowed"],
+      ["true", "Allowed"],
+    ],
+    basis:
+      "Fux/Mann p.28 (not allowed); Jeppesen p.112 rule 2 and pp.113, 150 (rule-profile-comparison.md §10)",
+  },
+
+  // ---- first-species rule severities that species 2-5 keep as parameters ----
+  spacing_max_twelfth: {
+    title: "Voices more than a twelfth apart",
+    what: "Spacing wider than a twelfth.",
+    group: "Spacing and crossing",
+    rule: "CP1.SPACING.TWELFTH",
+    basis: "Gauldin 16c p.29; an option (Q17)",
+  },
+  overlap: {
+    title: "Overlapping voices",
+    what: "One voice moving past where the other just was.",
+    group: "Spacing and crossing",
+    rule: "CP1.OVERLAP",
+    basis: "S&S p.19 (Q16)",
+  },
+  consecutive_perfect_contrary: {
+    title: "Fifths or octaves in a row by contrary motion",
+    what: "Two fifths or two octaves in a row, the voices moving in opposite directions.",
+    group: "Perfect intervals",
+    rule: "CP1.PERFECT.CONSECUTIVE_CONTRARY",
+    basis: "Fux 1725 p.42 Rule 1 (off in strict); S&S p.18 (an error); Gran Part 3 (a warning)",
+  },
+  outline_dissonant: {
+    title: "Dissonant outline",
+    what: "A run in one direction that outlines a dissonant interval.",
+    group: "Melody",
+    rule: "MEL.OUTLINE.DISSONANT",
+    basis: "S&S pp.7-8; Gauldin 16c p.19",
+  },
+  double_leap_strict: {
+    title: "Two leaps in a row (strict)",
+    what: "Two leaps in the same direction that are not both thirds.",
+    group: "Melody",
+    rule: "MEL.LEAP.CONSECUTIVE_STRICT",
+    basis: "S&S pp.6-7; Jeppesen p.119; S&S p.65",
+  },
+  flat_mixed: {
+    title: "B-flat and B-natural close together",
+    what: "A B-flat and a B-natural within a few notes of each other.",
+    group: "Melody",
+    rule: "MEL.FLAT.MIXED",
+    basis: "Fux/Mann p.54; Gauldin 16c p.19 (Q11)",
+  },
+  repeat_triple: {
+    title: "Note held for three bars",
+    what: "The same note three times in a row (first-species setting).",
+    group: "Melody",
+    rule: "MEL.REPEAT.TRIPLE",
+    basis: "Fux Fig.15 (Q60)",
+    hidden: true,
+  },
+  leading_tone: {
+    title: "Raised leading tone at the cadence",
+    what: "Whether the cadence must raise the leading tone.",
+    group: "Opening and close",
+    rule: "CP1.CAD.LEADING_TONE",
+    basis: "Fux p.28; customary but optional in Gran Part 3",
+  },
+  imperfect_run: {
+    title: "Thirds or sixths in a row",
+    what: "Severity of a long run of parallel thirds or sixths.",
+    group: "Motion",
+    rule: "CP1.IMPERFECT.RUN",
+    basis: "Mann n.2 p.21",
+    hidden: true,
+  },
+  minor_sixth_down: {
+    title: "Falling minor sixth",
+    what: "A leap down by a minor sixth in the counterpoint.",
+    group: "Melody",
+    rule: "MEL.INTERVAL.FORBIDDEN",
+    basis: "Fux writes it in Figs.41, 42, 57 and 75 (Q56)",
+  },
+  mel_leap_severity: {
+    title: "Leaps not recovered",
+    what: "Severity of a leap not followed by a step back, or two leaps in a row in one direction.",
+    group: "Melody",
+    rule: "MEL.LEAP.RECOVERY",
+    basis: "Fux Fig.35; Jeppesen p.130",
+  },
+  lt_skip_up: {
+    title: "Leading tone left by a skip up",
+    what: "The leading tone left by an upward skip instead of rising to the final.",
+    group: "Melody",
+    rule: "MEL.LEADING_TONE.SKIP_UP",
+    basis: "Jeppesen p.111; S&S p.8",
+  },
+  repeat: {
+    title: "Repeated note",
+    what: "The same note struck twice in a row in the counterpoint.",
+    group: "Melody",
+    options: [
+      ["error", "Error"],
+      ["warning", "Warning"],
+      ["inherit", "As in first species"],
+    ],
+    basis: "Jeppesen p.114; S&S p.42, p.78, p.101; Fux literal follows first species",
+  },
+
+  // ---- second species and 3:1 (rulebook-second-species.md §5, §8) ----
+  accented_perfects: {
+    title: "Fifths or octaves on successive downbeats",
+    what: "The same perfect interval on two downbeats in a row, with a note between.",
+    group: "Perfect intervals",
+    rule: "CP2.PERFECT.ACCENTED",
+    basis: "Fux p.43; Jeppesen p.117; S&S pp.41-42 (avoided as a rule)",
+  },
+  accented_save_leap: {
+    title: "Saved by a skip",
+    what: "The skip inside the bar that saves fifths or octaves on successive downbeats (0: never saved).",
+    group: "Perfect intervals",
+    rule: "CP2.PERFECT.ACCENTED",
+    options: [
+      ["0", "Never saved"],
+      ["3", "A third or more"],
+      ["4", "A fourth or more"],
+      ["5", "A fifth or more"],
+    ],
+    basis: "Fux pp.43-44 (a fourth); Jeppesen p.117 and S&S (never)",
+  },
+  accented_save_step: {
+    title: "Saved by contrary steps",
+    what: "Fifths or octaves on successive downbeats saved when the second is reached by step in contrary motion and left the same way.",
+    group: "Perfect intervals",
+    rule: "CP2.PERFECT.ACCENTED",
+    options: [
+      ["false", "Not saved"],
+      ["true", "Saved"],
+    ],
+    basis: "S&S pp.41-42, Ex.2-7",
+  },
+  accented_direct: {
+    title: "Direct fifth or octave between downbeats",
+    what: "A perfect interval on a downbeat reached by similar motion from the previous downbeat.",
+    group: "Perfect intervals",
+    rule: "CP2.PERFECT.ACCENTED_DIRECT",
+    basis: "Fux p.44, Figs.31-32 (Punctus's reading); S&S p.42 (no new problems)",
+  },
+  afterbeat_perfects: {
+    title: "Fifths or octaves on successive weak beats",
+    what: "The same perfect interval on two weak beats in a row.",
+    group: "Perfect intervals",
+    rule: "CP2.PERFECT.AFTERBEAT",
+    basis: "S&S p.42 and p.106; Cherubini p.14",
+  },
+  weak_unison_exit: {
+    title: "Weak-beat unison left in the same direction",
+    what: "A weak-beat unison left by step in the same direction the counterpoint came in.",
+    group: "Intervals between the voices",
+    rule: "CP2.UNISON.WEAK_EXIT",
+    basis: "Jeppesen pp.116-117; S&S p.41",
+  },
+  weak_unison_skip: {
+    title: "Weak-beat unison left by a skip",
+    what: "A unison on a weak beat left by a skip.",
+    group: "Intervals between the voices",
+    rule: "CP2.UNISON.WEAK_EXIT",
+    basis: "Jeppesen pp.116-117; S&S p.41; Fux Fig.46",
+  },
+  penult_fifth: {
+    title: "Fifth before the cadence",
+    what: "Fux's fifth on the downbeat of the next-to-last bar (counterpoint above).",
+    group: "Opening and close",
+    rule: "CP2.CAD.PENULT_FIFTH",
+    basis: "Fux p.42; Cherubini p.14; not asked for by S&S p.42",
+  },
+  whole_note_bars: {
+    title: "Whole notes allowed near the end",
+    what: "Which bars before the last may hold a whole note instead of two halves.",
+    group: "Rhythm",
+    rule: "CP2.RHYTHM.WHOLE_NOTE",
+    options: [
+      ["penultimate", "Next-to-last bar"],
+      ["antepenultimate", "The bar before that"],
+    ],
+    basis: "S&S p.39; Fux figures; Jeppesen p.114",
+  },
+  downbeat_same_run: {
+    title: "Same interval on many downbeats: after",
+    what: "How many downbeats in a row may hold the same interval.",
+    group: "Intervals between the voices",
+    rule: "CP2.DOWNBEAT.SAME_RUN",
+    unit: "downbeats",
+    min: 2,
+    max: 6,
+    basis: "S&S p.41",
+  },
+  downbeat_same_run_severity: {
+    title: "Same interval on many downbeats",
+    what: "The same interval on several downbeats in a row.",
+    group: "Intervals between the voices",
+    rule: "CP2.DOWNBEAT.SAME_RUN",
+    basis: "S&S p.41",
+  },
+  leap_across_bar: {
+    title: "Skip across the bar line not turned",
+    what: "A skip across the bar line not followed by a change of direction.",
+    group: "Melody",
+    rule: "CP2.MEL.LEAP_ACROSS_BAR",
+    basis: "S&S pp.43, 46",
+  },
+  ternary_dissonant_beats: {
+    title: "3:1: weak beats that may be dissonant",
+    what: "Which weak beats of a 3:1 bar may hold a passing dissonance.",
+    group: "Dissonance",
+    rule: "CP2.TERNARY.DISSONANT_BEAT",
+    options: [
+      ["2", "The middle note"],
+      ["3", "The last note"],
+    ],
+    basis: "Fux p.49 (middle only); S&S pp.76-77 (either); Jeppesen p.119 (none)",
+  },
+
+  // ---- third species (rulebook-third-species.md §5) ----
+  rest_quarters: {
+    title: "Opening rest",
+    what: "The longest rest, in quarters, the counterpoint may begin with.",
+    group: "Rhythm",
+    rule: "CP3.RHYTHM.REST",
+    unit: "quarters",
+    min: 0,
+    max: 3,
+    basis: "Fux n.5 p.53; S&S p.56; Cherubini p.16; Jeppesen p.119",
+  },
+  penult_shapes: {
+    title: "Rhythm of the next-to-last bar",
+    what: "Which rhythms the next-to-last bar may have.",
+    group: "Rhythm",
+    rule: "CP3.RHYTHM.BAR",
+    options: [
+      ["quarters", "Four quarters"],
+      ["halves", "Two halves"],
+      ["whole", "A whole note"],
+    ],
+    basis: "Fux Figs.53-54; S&S p.56; Jeppesen p.119",
+  },
+  third_beat: {
+    title: "Dissonance on the third quarter",
+    what: "Whether the half-bar quarter may be dissonant, and how.",
+    group: "Dissonance",
+    rule: "CP3.VERT.THIRD_BEAT",
+    options: [
+      ["never", "Never"],
+      ["passing", "Passing"],
+      ["passing_or_neighbour", "Passing or neighbour"],
+    ],
+    basis: "Fux pp.50-51 (passing); Jeppesen pp.123-124 (never); S&S p.59 (also a neighbour)",
+  },
+  dissonant_neighbour: {
+    title: "Dissonant neighbour notes",
+    what: "Which neighbour notes a weak quarter may hold as a dissonance.",
+    group: "Dissonance",
+    rule: "CP3.VERT.WEAK_DISSONANCE",
+    options: [
+      ["none", "None"],
+      ["lower", "Lower only"],
+      ["both", "Both"],
+    ],
+    basis: "Jeppesen pp.124-125 (lower); Fux shows none; S&S pp.58-59 (both)",
+  },
+  cambiata_up: {
+    title: "Ascending cambiata",
+    what: "The cambiata figure rising instead of falling.",
+    group: "Dissonance",
+    rule: "CP3.CAMBIATA.UP",
+    basis: "Fux p.51 and Jeppesen p.125 give only the falling form; S&S pp.62-63 accept it rising",
+  },
+  double_neighbour: {
+    title: "Double neighbour",
+    what: "Upper and lower neighbours around one note, by skip between them.",
+    group: "Dissonance",
+    rule: "CP3.VERT.WEAK_DISSONANCE",
+    options: [
+      ["false", "Not allowed"],
+      ["true", "Allowed"],
+    ],
+    basis: "S&S pp.59-62",
+  },
+  double_passing: {
+    title: "Two passing dissonances in a row",
+    what: "Two passing quarters filling a fourth, as in a master's setting.",
+    group: "Dissonance",
+    rule: "CP3.VERT.THIRD_BEAT",
+    options: [
+      ["false", "Not allowed"],
+      ["true", "Allowed"],
+    ],
+    basis: "S&S Ex.3-41a (rule-profile-comparison.md §10)",
+  },
+  cadence_lt_leap: {
+    title: "Leading tone that leaps to the final",
+    what: "The leading tone on the next-to-last quarter, then a third down and a fourth up to the final.",
+    group: "Opening and close",
+    rule: "CP1.CAD.APPROACH",
+    options: [
+      ["false", "Not allowed"],
+      ["true", "Allowed"],
+    ],
+    basis: "Mozart in S&S p.70; Jeppesen p.126 (rule-profile-comparison.md §10)",
+  },
+  near_perfects: {
+    title: "Fifths or octaves a few notes apart",
+    what: "The same fifth or octave with only one or two quarters between them.",
+    group: "Perfect intervals",
+    rule: "CP3.PERFECT.NEAR",
+    basis: "S&S p.64; Cherubini p.16; Jeppesen p.126",
+  },
+  downbeat_perfect_run: {
+    title: "Same perfect consonance on many downbeats",
+    what: "The same perfect interval on several downbeats in a row.",
+    group: "Perfect intervals",
+    rule: "CP3.PERFECT.DOWNBEAT_RUN",
+    basis: "S&S pp.64-65",
+  },
+  open_imperfect_after_rest: {
+    title: "Imperfect consonance after an opening rest",
+    what: "Whether the first note after an opening rest may be a third or sixth.",
+    group: "Opening and close",
+    rule: "CP3.OPEN.INTERVAL",
+    options: [
+      ["false", "Not allowed"],
+      ["true", "Allowed"],
+    ],
+    basis: "Jeppesen p.125",
+  },
+  skip_up_accented: {
+    title: "Upward skip from an accented quarter",
+    what: "A skip up from the first or third quarter.",
+    group: "Melody",
+    rule: "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+    basis: "Jeppesen p.120",
+  },
+  weak_third_down: {
+    title: "Skip of a third down not recovered",
+    what: "A skip down a third from a weak quarter not filled in afterwards.",
+    group: "Melody",
+    rule: "CP3.MEL.LOWER_THIRD_RECOVERY",
+    basis: "Jeppesen p.121 n.",
+  },
+  leap_after_run: {
+    title: "Skip after a long run",
+    what: "A skip the same way after four or more steps in one direction.",
+    group: "Melody",
+    rule: "CP3.MEL.LEAP_AFTER_RUN",
+    basis: "S&S p.65",
+  },
+
+  // ---- fourth species (rulebook-fourth-species.md §5) ----
+  open_rest: {
+    title: "Opening rest",
+    what: "Beginning after a rest.",
+    group: "Rhythm",
+    rule: "CP4.RHYTHM.OPEN_REST",
+    basis: "Fux Figs.74-78; S&S pp.87, 107; Jeppesen p.133; Cherubini p.18",
+  },
+  penult_whole: {
+    title: "Whole note in the next-to-last bar",
+    what: "Whether the next-to-last bar may hold a whole note.",
+    group: "Rhythm",
+    rule: "CP4.RHYTHM.BAR",
+    options: [
+      ["false", "Not allowed"],
+      ["true", "Allowed"],
+    ],
+    basis: "Jeppesen p.134",
+  },
+  max_untied_run: {
+    title: "Bars without a tie: after",
+    what: "How many bars in a row may go without a tie.",
+    group: "Suspensions",
+    rule: "CP4.SYNC.BROKEN_RUN",
+    unit: "bars",
+    min: 1,
+    max: 6,
+    basis: "Cherubini p.18",
+  },
+  broken_run: {
+    title: "Too many bars without a tie",
+    what: "Several bars in a row without a tie.",
+    group: "Suspensions",
+    rule: "CP4.SYNC.BROKEN_RUN",
+    basis: "Cherubini p.18",
+  },
+  sync_share_min: {
+    title: "Ties written: at least",
+    what: "The share of possible ties that should be written.",
+    group: "Suspensions",
+    rule: "CP4.SYNC.SHARE",
+    unit: "share",
+    min: 0,
+    max: 1,
+    step: 0.05,
+    basis: "Punctus default",
+  },
+  sync_share: {
+    title: "Too few ties",
+    what: "Fewer ties than the share above.",
+    group: "Suspensions",
+    rule: "CP4.SYNC.SHARE",
+    basis: "Punctus default",
+  },
+  susp_9_8: {
+    title: "9-8 suspension",
+    what: "A suspension of a ninth resolving to an octave (counterpoint above).",
+    group: "Suspensions",
+    rule: "CP4.SUSP.KIND",
+    basis: "S&S p.81; Fux pp.56-57; Jeppesen p.132",
+  },
+  susp_2_1: {
+    title: "2-1 suspension",
+    what: "A suspension of a second resolving to a unison (counterpoint below).",
+    group: "Suspensions",
+    rule: "CP4.SUSP.KIND",
+    basis: "S&S p.81; Fux pp.56-57, 59; Jeppesen p.132",
+  },
+  susp_4_5: {
+    title: "4-5 suspension",
+    what: "A suspension of a fourth resolving to a fifth (counterpoint below).",
+    group: "Suspensions",
+    rule: "CP4.SUSP.KIND",
+    basis: "S&S pp.81-82; Fux p.58; Jeppesen p.132",
+  },
+  susp_7_8: {
+    title: "7-8 suspension",
+    what: "A suspension of a seventh resolving up to an octave.",
+    group: "Suspensions",
+    rule: "CP4.SUSP.KIND",
+    basis: "All the sources",
+  },
+  susp_altered: {
+    title: "Augmented or diminished suspension",
+    what: "A suspension that is an augmented or diminished interval.",
+    group: "Suspensions",
+    rule: "CP4.SUSP.ALTERED",
+    basis: "S&S p.81; Jeppesen p.132 n.12",
+  },
+  susp_chain_max: {
+    title: "One suspension in a row: after",
+    what: "How many of the same suspension may follow one another.",
+    group: "Suspensions",
+    rule: "CP4.SUSP.CHAIN",
+    unit: "in a row",
+    min: 2,
+    max: 8,
+    basis: "S&S p.84",
+  },
+  susp_chain: {
+    title: "Too many of one suspension in a row",
+    what: "A long chain of the same suspension.",
+    group: "Suspensions",
+    rule: "CP4.SUSP.CHAIN",
+    basis: "S&S p.84",
+  },
+  consonant_share: {
+    title: "More consonant than dissonant ties",
+    what: "More consonant syncopations than dissonant ones.",
+    group: "Suspensions",
+    rule: "CP4.SYNC.CONSONANT_SHARE",
+    basis: "S&S p.83; Jeppesen p.132",
+  },
+  weak_perfect_run: {
+    title: "Same perfect interval on second halves: after",
+    what: "How many second halves in a row may hold the same perfect interval (0: no limit).",
+    group: "Perfect intervals",
+    rule: "CP4.PERFECT.WEAK_RUN",
+    unit: "in a row",
+    min: 0,
+    max: 6,
+    basis: "S&S p.84",
+  },
+  weak_perfect_run_severity: {
+    title: "Same perfect interval on many second halves",
+    what: "The same perfect interval on several second halves in a row.",
+    group: "Perfect intervals",
+    rule: "CP4.PERFECT.WEAK_RUN",
+    basis: "S&S p.84",
+  },
+  cad_suspension: {
+    title: "No cadential suspension",
+    what: "A close without the suspension before the final.",
+    group: "Opening and close",
+    rule: "CP4.CAD.SUSPENSION",
+    basis: "Fux p.60; Jeppesen p.133; Cherubini pp.18-19; S&S pp.87, 107",
+  },
+  suspended_fifths_4_5: {
+    title: "Fifths behind a 4-5 suspension",
+    what: "Parallel fifths around a 4-5 suspension below.",
+    group: "Perfect intervals",
+    rule: "CP4.PERFECT.SUSPENDED",
+    basis: "Fux writes it in Fig.76 (Q57)",
+  },
+
+  // ---- fifth species (rulebook-fifth-species.md §5) ----
+  whole: {
+    title: "Whole note before the last bar",
+    what: "A whole note anywhere but the last bar.",
+    group: "Rhythm",
+    rule: "CP5.RHYTHM.WHOLE",
+    basis: "S&S p.101",
+  },
+  short_long: {
+    title: "Two quarters, then a half",
+    what: "A half on the third quarter straight after two quarters.",
+    group: "Rhythm",
+    rule: "CP5.RHYTHM.SHORT_LONG",
+    basis: "S&S p.103; Fux p.67; Jeppesen p.140",
+  },
+  uniform_max: {
+    title: "One note value for too long: after",
+    what: "How many eighths' worth of one note value in a row (0: no limit).",
+    group: "Rhythm",
+    rule: "CP5.RHYTHM.UNIFORM",
+    unit: "eighths",
+    min: 0,
+    max: 40,
+    basis: "S&S pp.102-104; the length is a Punctus default",
+  },
+  uniform: {
+    title: "One note value for too long",
+    what: "A long stretch in a single note value.",
+    group: "Rhythm",
+    rule: "CP5.RHYTHM.UNIFORM",
+    basis: "S&S pp.102-104",
+  },
+  rhythm_repeat: {
+    title: "Same rhythm two bars running",
+    what: "Two bars in a row with the same rhythm.",
+    group: "Rhythm",
+    rule: "CP5.RHYTHM.REPEAT",
+    basis: "S&S p.103",
+  },
+  eighth_count: {
+    title: "Too many eighths in a bar",
+    what: "More than one pair of eighths in a bar.",
+    group: "Rhythm",
+    rule: "CP5.EIGHTH.COUNT",
+    basis: "S&S p.103; Cherubini p.19",
+  },
+  eighth_leap_in: {
+    title: "Leap into eighths",
+    what: "A leap into the first of a pair of eighths.",
+    group: "Melody",
+    rule: "CP5.EIGHTH.MOTION",
+    basis: "S&S p.103; Jeppesen pp.93-94",
+  },
+  eighth_upper_neighbour: {
+    title: "Eighths turning back above",
+    what: "A pair of eighths forming an upper neighbour.",
+    group: "Melody",
+    rule: "CP5.EIGHTH.MOTION",
+    basis: "Jeppesen p.94",
+  },
+  decoration_leap_up: {
+    title: "Decoration that leaps up from the suspension",
+    what: "An upward leap from the suspended note before it resolves.",
+    group: "Suspensions",
+    rule: "CP5.SUSP.DECORATION",
+    basis: "S&S p.104",
+  },
+  early_resolution: {
+    title: "Suspension resolved on the second quarter",
+    what: "A suspension that resolves early, on the second quarter.",
+    group: "Suspensions",
+    rule: "CP5.SUSP.EARLY_RESOLUTION",
+    basis: "S&S p.104; Jeppesen pp.143, 148",
+  },
+  half_after_quarter: {
+    title: "Dissonant half after a quarter",
+    what: "A dissonant half note on a weak beat following a quarter.",
+    group: "Dissonance",
+    rule: "CP5.VERT.WEAK_DISSONANCE",
+    basis: "Jeppesen p.142",
+  },
+  third_quarter: {
+    title: "Dissonance on the third quarter",
+    what: "Whether the half-bar quarter may be dissonant, and how.",
+    group: "Dissonance",
+    rule: "CP5.VERT.THIRD_QUARTER",
+    options: [
+      ["passing", "Passing"],
+      ["after_half_descending", "Descending, after a half"],
+      ["passing_or_neighbour", "Passing or neighbour"],
+    ],
+    basis: "Fux pp.50-51; Jeppesen pp.143-144; S&S p.59",
+  },
+  third_quarter_neighbour: {
+    title: "Neighbour on the third quarter after a half",
+    what: "A dissonant neighbour on the third quarter after an accented half.",
+    group: "Dissonance",
+    rule: "CP5.VERT.THIRD_QUARTER",
+    options: [
+      ["false", "Not allowed"],
+      ["true", "Allowed"],
+    ],
+    basis: "Zarlino in Gauldin 16c p.284 (rule-profile-comparison.md §10)",
+  },
+  unison_exit: {
+    title: "Weak unison left by a skip",
+    what: "A unison off the downbeat left by a skip.",
+    group: "Intervals between the voices",
+    rule: "CP5.VERT.UNISON",
+    basis: "S&S p.106",
+  },
+  accented_octaves: {
+    title: "Octaves on downbeats, a half between",
+    what: "Octaves on successive downbeats with only a half between them.",
+    group: "Perfect intervals",
+    rule: "CP5.PERFECT.ACCENTED",
+    basis: "S&S p.106",
+  },
+  accented_fifths: {
+    title: "Fifths on downbeats, a half between",
+    what: "Fifths on successive downbeats with only a half between them.",
+    group: "Perfect intervals",
+    rule: "CP5.PERFECT.ACCENTED",
+    basis: "S&S p.106",
+  },
+  leap_from_quarter: {
+    title: "Large leap from a short note",
+    what: "A large leap from a quarter.",
+    group: "Melody",
+    rule: "CP5.MEL.LEAP_FROM_QUARTER",
+    basis: "S&S p.107",
+  },
+};
+
+/** The fifth species' wider choice of dissonant neighbours (rulebook-fifth-species.md §5). */
+export const FIFTH_DISSONANT_NEIGHBOUR: Options = [
+  ["none", "None"],
+  ["lower", "Lower only"],
+  ["lower_or_upper_before_long", "Lower, or upper before a long note"],
+  ["both", "Both"],
+];

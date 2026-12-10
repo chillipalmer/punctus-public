@@ -12,10 +12,13 @@ import renaissance from "./renaissance-vocal.json";
 import salzerSchachter from "./salzer-schachter.json";
 import strict from "./strict-fux-2v.json";
 
+/** A case's severity, or "off" to silence that case alone (a student's rule set may do so). */
+export type CaseSeverity = Severity | "off";
+
 export interface RuleSetting {
   enabled: boolean;
   severity?: Severity;
-  cases?: Record<string, Severity>;
+  cases?: Record<string, CaseSeverity>;
 }
 
 /**
@@ -42,9 +45,18 @@ export interface Profile {
   quality?: Partial<QualitySettings>;
 }
 
+/** The species whose engines read their own parameter tables (second/params.ts and on). */
+export type SpeciesKey = "2" | "3" | "4" | "5";
+
 export interface ProfileOverrides {
   params?: Partial<Params>;
   rules?: Record<string, Partial<RuleSetting>>;
+  /**
+   * Changes to the species 2-5 parameter tables, by species ("2" also covers 3:1). A student's
+   * rule set compiles to these (counterpoint/settings), and each species' engine applies them on
+   * top of the profile's own table.
+   */
+  species?: Partial<Record<SpeciesKey, Record<string, unknown>>>;
 }
 
 /** A profile with every parameter and rule setting filled in. */
@@ -54,6 +66,8 @@ export interface ResolvedProfile {
   params: Params;
   rules: Record<string, RuleSetting>;
   quality: QualitySettings;
+  /** The score's changes to the species 2-5 parameter tables (empty without a rule set). */
+  species: Partial<Record<SpeciesKey, Record<string, unknown>>>;
 }
 
 export const PROFILES: Readonly<Record<string, Profile>> = Object.fromEntries(
@@ -99,7 +113,8 @@ export function resolveProfile(
         measures: { ...quality.measures, ...p.quality.measures },
       };
   }
-  if (ref.overrides) acc = merge(acc, ref.overrides as ProfileOverrides);
+  const overrides = ref.overrides as ProfileOverrides | undefined;
+  if (overrides) acc = merge(acc, overrides);
   const top = chain[chain.length - 1] as Profile;
-  return { id: top.id, version: top.version, ...acc, quality };
+  return { id: top.id, version: top.version, ...acc, quality, species: overrides?.species ?? {} };
 }

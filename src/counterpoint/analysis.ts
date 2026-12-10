@@ -59,7 +59,7 @@ function severityFor(rule: Rule, raw: RawFinding, profile: ResolvedProfile): Sev
     const c = s.cases?.[raw.case];
     if (!c)
       throw new Error(`Profile ${profile.id} has no severity for ${rule.id} case ${raw.case}`);
-    return c;
+    return c === "off" ? null : c;
   }
   if (!s.severity) throw new Error(`Profile ${profile.id} has no severity for ${rule.id}`);
   return s.severity;

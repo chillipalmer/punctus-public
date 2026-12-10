@@ -319,6 +319,7 @@ function cachedDomains(
     profile.version,
     JSON.stringify(profile.rules),
     JSON.stringify(profile.params ?? null),
+    JSON.stringify(profile.species ?? null),
   ].join("|");
   let byKey = domainCache.get(score);
   if (!byKey) domainCache.set(score, (byKey = new Map()));
@@ -488,9 +489,13 @@ export function solve(req: SolveRequest): SolveResult {
   let tiedDoms: Map<number, Pitch[]> | null = null;
   // tonal syncopation is judged by its own prefix test (syncPrefixDead), not tied domains
   if (tieAt.size > 0 && !isSync(score)) {
-    const key = [free.join(","), profile.id, profile.version, JSON.stringify(profile.rules)].join(
-      "|",
-    );
+    const key = [
+      free.join(","),
+      profile.id,
+      profile.version,
+      JSON.stringify(profile.rules),
+      JSON.stringify(profile.species ?? null),
+    ].join("|");
     let byKey = tiedCache.get(score);
     if (!byKey) tiedCache.set(score, (byKey = new Map()));
     tiedDoms = byKey.get(key) ?? null;

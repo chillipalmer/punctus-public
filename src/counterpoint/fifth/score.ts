@@ -12,7 +12,7 @@ import type { ResolvedProfile } from "../profiles";
 import { SEVERITIES, type AnalysisResult, type Finding } from "../types";
 import { NEEDS5 } from "../../feedback/fifth";
 import { analyse5, type Ev5 } from "./analyse5";
-import { PROFILES5, params5 } from "./params";
+import { PROFILES5, params5, type Params5 } from "./params";
 
 export interface FifthInput {
   cantus: Voice;
@@ -121,7 +121,14 @@ export function analyseFifth(
   if (score.frame.kind !== "mode")
     return { ...base, unsupported: "fifth species needs a modal frame" };
   const fragment = score.context?.fragment ?? false;
-  const r = analyse5(score.frame.final, cf, bars, cfPosition, fragment, params5(profile.id));
+  const r = analyse5(
+    score.frame.final,
+    cf,
+    bars,
+    cfPosition,
+    fragment,
+    params5(profile.id, profile.species["5"] as Partial<Params5> | undefined),
+  );
 
   const refOf = (e: Ev5): NoteRef | null => {
     const m = eventAt(e.bar, e.pos);

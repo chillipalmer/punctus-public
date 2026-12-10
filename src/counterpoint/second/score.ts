@@ -11,7 +11,7 @@ import type { MusicEvent, NoteRef, Score, Voice } from "../../model/types";
 import type { ResolvedProfile } from "../profiles";
 import { SEVERITIES, type AnalysisResult, type Finding } from "../types";
 import { analyse2, type Ev2 } from "./analyse2";
-import { PROFILES2, params2 } from "./params";
+import { PROFILES2, params2, type Params2 } from "./params";
 import { isTernary, isThird } from "../../model/ternary";
 
 export interface SecondInput {
@@ -110,7 +110,15 @@ export function analyseSecond(
   if (score.frame.kind !== "mode")
     return { ...base, unsupported: "second species needs a modal frame" };
   const fragment = score.context?.fragment ?? false;
-  const r = analyse2(score.frame.final, cf, bars, cfPosition, fragment, params2(profile.id), beats);
+  const r = analyse2(
+    score.frame.final,
+    cf,
+    bars,
+    cfPosition,
+    fragment,
+    params2(profile.id, profile.species["2"] as Partial<Params2> | undefined),
+    beats,
+  );
 
   const refOf = (e: Ev2): NoteRef | null => {
     const m = eventAt(e.bar, e.beat);

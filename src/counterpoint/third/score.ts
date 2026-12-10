@@ -11,7 +11,7 @@ import type { MusicEvent, NoteRef, Score, Voice } from "../../model/types";
 import type { ResolvedProfile } from "../profiles";
 import { SEVERITIES, type AnalysisResult, type Finding } from "../types";
 import { analyse3, type Ev3 } from "./analyse3";
-import { PROFILES3, params3 } from "./params";
+import { PROFILES3, params3, type Params3 } from "./params";
 
 export interface ThirdInput {
   cantus: Voice;
@@ -99,7 +99,14 @@ export function analyseThird(
   if (score.frame.kind !== "mode")
     return { ...base, unsupported: "third species needs a modal frame" };
   const fragment = score.context?.fragment ?? false;
-  const r = analyse3(score.frame.final, cf, bars, cfPosition, fragment, params3(profile.id));
+  const r = analyse3(
+    score.frame.final,
+    cf,
+    bars,
+    cfPosition,
+    fragment,
+    params3(profile.id, profile.species["3"] as Partial<Params3> | undefined),
+  );
 
   const refOf = (e: Ev3): NoteRef | null => {
     const m = eventAt(e.bar, e.beat);
