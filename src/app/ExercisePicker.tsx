@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { findCantus, libraryFor } from "../library/cantus";
+import { findCantus, libraryFor, type CantusEntry } from "../library/cantus";
 import { cantusExercise } from "../library/drills";
 import { counterpointExercise, speciesExercise } from "../library/exercises";
-import { isTonalProfile, kennanExercise } from "../library/kennan";
+import { floridRatios, isTonalProfile, kennanExercise, type FloridRatio } from "../library/kennan";
 import { BANDS, FINALS, type Band } from "../library/generator";
 import {
   fuxFrame,
@@ -54,14 +54,27 @@ const TASKS: readonly [Task, string][] = [
 const ROMAN = ["", "I", "II", "III", "IV", "V"] as const;
 
 /** The tonal stage's steps (Kennan pp.35-77): [ratio, stage, name, built yet]. */
+// stage II and III exercises are on the metred cantus only (rulebook-tonal-florid.md F.SHAPE)
 const STAGES: readonly [string, string, string, boolean][] = [
   ["1:1", "I", "Stage I, note against note", true],
-  ["2:1", "II", "Stage II, two notes against one", false],
-  ["3:1", "II", "Stage II, three notes against one", false],
-  ["4:1", "III", "Stage III, four notes against one", false],
+  ["2:1", "II", "Stage II, two notes against one", true],
+  ["3:1", "II", "Stage II, three notes against one", true],
+  ["4:1", "III", "Stage III, four notes against one", true],
   ["sync", "IV", "Stage IV, syncopation", false],
   ["div", "V", "Divided activity between the voices", false],
 ];
+/** A tonal stage as the picker's species and 3:1 switch: 2:1 and 3:1 are second species. */
+const STAGE_SPECIES: Record<string, [Species, boolean]> = {
+  "1:1": [1, false],
+  "2:1": [2, false],
+  "3:1": [2, true],
+  "4:1": [3, false],
+};
+const stageOf = (sp: Species, tern: boolean): string =>
+  sp === 3 ? "4:1" : sp === 2 ? (tern ? "3:1" : "2:1") : "1:1";
+const ratioOf = (sp: Species, tern: boolean): 1 | 2 | 3 | 4 =>
+  sp === 3 ? 4 : sp === 2 ? (tern ? 3 : 2) : 1;
+
 const SPECIES_NAME: Record<Species, string> = {
   1: "First species, note against note",
   2: "Second species, two notes against one",
@@ -149,8 +162,6 @@ export function ExercisePicker({
   /** The rules the exercise will be checked with, so the check before showing it uses them. */
   profile?: ProfileRef;
 }) {
-  // each profile offers only the cantus that fit its style, modal or major/minor
-  const offered = libraryFor(profile?.id);
   // the tonal stage (Kennan): note against note in a key, on the side each cantus allows
   const tonal = isTonalProfile(profile?.id);
   const [kind, setKind] = useState<Kind>(initial?.kind ?? "above");
@@ -161,6 +172,15 @@ export function ExercisePicker({
   );
   // second species as 3:1 (rulebook-second-species.md §8)
   const [ternary, setTernary] = useState<boolean>(initial?.ternary ?? false);
+  // each profile offers only the cantus that fit its style, modal or major/minor; the tonal
+  // florid stages only the metred cantus
+  const florid = tonal && species > 1;
+  const floridOffered = (e: CantusEntry, ratio: number) =>
+    e.metre !== undefined &&
+    floridRatios(e, e.kennan?.[0] ?? "above").includes(ratio as FloridRatio);
+  const offered = libraryFor(profile?.id).filter(
+    (e) => !florid || floridOffered(e, ratioOf(species, ternary)),
+  );
   const elab = initial?.kind === "elaborate" ? parseElaborate(initial.source) : null;
   const red = initial?.kind === "reduce" ? parseReduce(initial.source) : null;
   const [chosenSource, setSource] = useState<string>(
@@ -367,7 +387,8 @@ export function ExercisePicker({
         : (sides[0] ?? "above");
       if (side !== k) setKind(side);
       if (side !== position) setPosition(side);
-      onLoad({ score: kennanExercise(e, side), kind: side, source: src });
+      const ratio = e.metre ? ratioOf(sp, tern) : 1;
+      onLoad({ score: kennanExercise(e, side, ratio), kind: side, source: src });
       return;
     }
     if (e)
@@ -564,9 +585,23 @@ export function ExercisePicker({
                   type="radio"
                   name="stage"
                   value={id}
-                  checked={id === "1:1"}
+                  checked={id === stageOf(species, ternary)}
                   disabled={!ready}
-                  onChange={() => void load(kind, source, 1)}
+                  onChange={() => {
+                    const [sp, tern] = STAGE_SPECIES[id] ?? [1, false];
+                    setSpecies(sp);
+                    setTernary(tern);
+                    // the florid stages are written on the metred cantus
+                    const ratio = ratioOf(sp, tern);
+                    const fits = libraryFor(profile?.id).filter((x) => floridOffered(x, ratio));
+                    const here = findCantus(source);
+                    const src =
+                      sp > 1 && !(here && floridOffered(here, ratio))
+                        ? (fits[0]?.id ?? source)
+                        : source;
+                    if (src !== source) setSource(src);
+                    void load(kind, src, sp, tern);
+                  }}
                 />
                 <span aria-hidden="true">
                   {numeral} <small>{id}</small>

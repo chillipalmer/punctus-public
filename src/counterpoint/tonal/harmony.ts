@@ -19,7 +19,7 @@ export interface Chord {
   readonly seventh: boolean;
 }
 
-function triad(
+export function triad(
   name: string,
   root: number,
   diffs: readonly [number, number, number],

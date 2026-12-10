@@ -104,9 +104,30 @@ function tryThis(g: Group): string {
   }
 }
 
-/** A tonal 1:1 exercise: one note per beat, and findings counted in beats. */
-const isBeatScore = (score: Score) =>
-  score.frame.kind === "key" && (score.context?.species ?? 1) === 1;
+/** A tonal exercise: findings counted in beats (one cantus note each). */
+const isBeatScore = (score: Score) => score.frame.kind === "key";
+
+/** "beat 3", or "beat 3, note 2" when a beat holds several counterpoint notes (florid). */
+function beatPlace(score: Score, eventId: string): string | null {
+  const cpt = score.voices.find((v) => v.role === "counterpoint");
+  const cf = score.voices.find((v) => v.role === "cantus");
+  const e = cpt?.events.find((x) => x.id === eventId);
+  if (!cpt || !cf || !e) return null;
+  if ((score.context?.species ?? 1) === 1) return `beat ${cpt.events.indexOf(e) + 1}`;
+  const t = e.onset.n / e.onset.d + 1e-9;
+  const b = cf.events.findIndex(
+    (c) => c.onset.n / c.onset.d <= t && t < c.onset.n / c.onset.d + c.duration.n / c.duration.d,
+  );
+  if (b < 0) return null;
+  const c = cf.events[b] as (typeof cf.events)[number];
+  const start = c.onset.n / c.onset.d;
+  const end = start + c.duration.n / c.duration.d;
+  const inBeat = cpt.events.filter((x) => {
+    const o = x.onset.n / x.onset.d;
+    return o >= start - 1e-9 && o < end - 1e-9;
+  });
+  return inBeat.length > 1 ? `beat ${b + 1}, note ${inBeat.indexOf(e) + 1}` : `beat ${b + 1}`;
+}
 
 /** "Change bar 2 from A4 to F4." */
 /** "bar 4", "bar 4, second half" in a bar of two half notes, "bar 4, third quarter" in quarters. */
@@ -123,10 +144,7 @@ export function changeText(changes: readonly Change[], score?: Score): string {
   // the tonal stage counts beats: name the note by its place in the counterpoint
   const cpt =
     score && isBeatScore(score) ? score.voices.find((v) => v.role === "counterpoint") : null;
-  const where = (c: Change) => {
-    const i = cpt ? cpt.events.findIndex((e) => e.id === c.eventId) : -1;
-    return i >= 0 ? `beat ${i + 1}` : placeText(c);
-  };
+  const where = (c: Change) => (cpt && score && beatPlace(score, c.eventId)) || placeText(c);
   const parts = changes.map((c) => `${where(c)} from ${shownPitch(c.from)} to ${shownPitch(c.to)}`);
   return `Change ${parts.join(" and ")}.`;
 }

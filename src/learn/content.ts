@@ -17,6 +17,7 @@ import { lesson71, lesson72, lesson73 } from "./unit7";
 import { lesson81, lesson82, lesson83 } from "./unit8";
 import { lesson91, lesson92 } from "./unit9";
 import { lesson101, lesson102, lesson103 } from "./unit10";
+import { lesson111, lesson112, lesson113 } from "./unit11";
 import { lesson21, lesson22, lesson23, lesson24, lesson31, lesson32 } from "./units23";
 
 export type LessonStatus = "draft" | "reviewed";
@@ -80,6 +81,8 @@ export interface Example {
     fragment?: boolean;
     pins?: string;
     harmony?: string;
+    /** Florid counterpoint: the counterpoint's notes per cantus beat (2, 3 or 4). */
+    ratio?: 2 | 3 | 4;
   };
   /** The motion between each pair of bars (two voices). Checked by the tests. */
   motions?: Motion[];
@@ -519,6 +522,14 @@ export const UNITS: Unit[] = [
     blurb:
       "Tonal counterpoint after Kennan: the harmony two voices imply, the chords to choose, and how to open and close in a key.",
     lessons: [lesson101, lesson102, lesson103],
+  },
+  {
+    id: 11,
+    course: "B",
+    title: "Florid counterpoint in a key",
+    blurb:
+      "Kennan's second and third species: two, three and four notes against each beat, one chord per beat, and the non-harmonic tones between.",
+    lessons: [lesson111, lesson112, lesson113],
   },
 ];
 

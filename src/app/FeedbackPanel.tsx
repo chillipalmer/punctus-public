@@ -49,8 +49,8 @@ export function FeedbackPanel({
   emptyText,
 }: Props) {
   const list = useRef<HTMLOListElement>(null);
-  // the tonal stage counts beats: one note on each
-  const unit = score.frame.kind === "key" && (score.context?.species ?? 1) === 1 ? "beat" : "bar";
+  // the tonal stage counts beats: one cantus note on each
+  const unit = score.frame.kind === "key" ? "beat" : "bar";
 
   // a marker picked on the score brings its entry into view
   useEffect(() => {

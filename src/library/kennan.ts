@@ -10,7 +10,7 @@ import { PROFILES } from "../counterpoint/profiles";
 import type { Score } from "../model/types";
 import type { CantusEntry } from "./cantus";
 import { counterpointExercise, type Position } from "./exercises";
-import { parsePitch } from "../music/pitch";
+import { parsePitch, type Pitch } from "../music/pitch";
 
 export const KENNAN_PROFILE = "kennan-tonal-1to1";
 
@@ -118,24 +118,49 @@ const RANGES: Record<
 
 const keyText = (e: CantusEntry) => (e.key ?? "").replace("b ", "♭ ").replace("# ", "♯ ");
 
-/** A Kennan 1:1 exercise on a cantus of the tonal stage, on the given side. */
-export function kennanExercise(e: CantusEntry, position: Position): Score {
+const FLORID_TEXT: Record<FloridRatio, string> = {
+  2: "two notes on each beat",
+  3: "three notes on each beat",
+  4: "four notes on each beat",
+};
+
+/** The counterpoint's notes per beat in the florid stages: 2:1 and 3:1 (II), 4:1 (III). */
+export type FloridRatio = 2 | 3 | 4;
+
+/**
+ * A Kennan exercise on a cantus of the tonal stage, on the given side: 1:1 (stage I), or florid
+ * with `ratio` notes against each beat and one against the last (rulebook-tonal-florid.md),
+ * offered on the metred cantus only.
+ */
+export function kennanExercise(
+  e: CantusEntry,
+  position: Position,
+  ratio: 1 | FloridRatio = 1,
+): Score {
   const profile = PROFILES[KENNAN_PROFILE];
   const ref = { id: KENNAN_PROFILE, version: profile?.version ?? "" };
   const text =
-    `Write one note on each beat ${position} the cantus, in ${keyText(e)}. ` +
-    "Every pair of notes implies a chord: aim for a good progression, open on the tonic and close with an authentic cadence (V in root position, then I).";
+    ratio === 1
+      ? `Write one note on each beat ${position} the cantus, in ${keyText(e)}. ` +
+        "Every pair of notes implies a chord: aim for a good progression, open on the tonic and close with an authentic cadence (V in root position, then I)."
+      : `Write ${FLORID_TEXT[ratio]} ${position} the cantus, and one note against the last, in ${keyText(e)}. ` +
+        "Each beat implies one chord: start the beat on a chord tone or an accented non-harmonic tone, use passing and neighbour tones between, and close with an authentic cadence.";
   let score: Score;
   if (e.metre) {
-    const blanks = e.cf.replace(/[A-G][#b]?\d/g, "_");
+    const beats = e.cf.split(/[\s|]+/).filter(Boolean);
+    const blanks =
+      ratio === 1
+        ? e.cf.replace(/[A-G][#b]?\d/g, "_")
+        : Array.from({ length: (beats.length - 1) * ratio + 1 }, () => "_").join(" ");
     score = tonalFixtureToScore({
-      id: `${e.id}-${position}`,
+      id: `${e.id}-${position}${ratio > 1 ? `-${ratio}to1` : ""}`,
       description: `Counterpoint ${position}, ${e.name}`,
       key: e.key ?? "C major",
       metre: e.metre,
       cfPosition: position === "above" ? "lower" : "upper",
       cf: e.cf,
       cpt: blanks,
+      ...(ratio > 1 ? { ratio } : {}),
     });
     const r = RANGES[position];
     score = {
@@ -152,6 +177,7 @@ export function kennanExercise(e: CantusEntry, position: Position): Score {
       ),
     };
   } else {
+    if (ratio > 1) throw new RangeError(`${e.id}: florid exercises need a metred cantus`);
     // a whole-note cantus: one beat per bar, every beat strong (rulebook-tonal.md T.METRE)
     const base = counterpointExercise(e, position);
     score = {
@@ -170,3 +196,71 @@ export function kennanExercise(e: CantusEntry, position: Position): Score {
     },
   };
 }
+
+/**
+ * A clean answer for each florid exercise offered (by cantus, side and ratio), found by the
+ * solver and checked by src/library/kennan.test.ts: shown among the solutions, since the search
+ * may not reach one in the time it has, above all in 4:1.
+ */
+export const KENNAN_FLORID_ANSWERS: Readonly<Record<string, string>> = {
+  "kennan-k1-below-2to1": "C4 B3 D4 B3 A3 G3 B3 A3 G3 F3 G3 A3 B3 C4 A3 G3 C4",
+  "kennan-k1-below-3to1":
+    "C4 B3 C4 B3 C4 B3 A3 G3 F3 E3 D3 E3 D3 C3 B2 C3 B2 D3 E3 D3 C3 F3 G3 A3 C3",
+  "kennan-k1-below-4to1":
+    "C4 D4 C4 B3 A3 B3 C4 D4 B3 C4 B3 A3 C4 D4 B3 A3 C4 B3 C4 B3 A3 C4 D4 A3 B3 C4 B3 C4 A3 G3 F3 D3 C3",
+  "kennan-k2-above-2to1": "A4 C5 B4 A4 C5 B4 C5 D5 B4 A4 G4 F#4 A4 B4 C5 D5 C5 B4 A4",
+  "kennan-k2-above-3to1":
+    "A4 G4 F4 E4 G4 E4 D4 E4 F4 E4 G4 F4 E4 F4 E4 F4 E4 D4 F4 G4 E4 F4 G4 F4 E4 F4 D4 C4",
+  "kennan-k2-above-4to1":
+    "C4 E4 F4 E4 A4 C5 B4 C5 D5 B4 C5 B4 D5 E5 F5 D5 B4 C5 D5 E5 A4 G4 F4 E4 D4 C4 D4 E4 F4 E4 F4 G4 E4 D4 E4 F4 C4",
+  "kennan-k3-above-2to1": "A4 F#4 G4 A4 G4 F#4 A4 B4 C5 B4 A4 G4 B4 A4 G4",
+  "kennan-k3-above-3to1": "C4 D4 E4 C4 D4 C4 D4 C4 D4 E4 D4 C4 D4 E4 D4 C4 D4 C4 D4 C4 A4 G4",
+  "kennan-k3-above-4to1":
+    "C4 D4 E4 D4 C4 D4 C4 D4 E4 D4 C4 D4 E4 D4 C4 E4 D4 C4 D4 E4 C4 D4 C4 E4 G4 A4 B4 F#4 G4",
+  "kennan-k4-below-2to1": "F3 D3 C3 E3 F3 D3 E3 D3 E3 F3 G3 A3 Bb3 A3 C4 G3 F3",
+  "kennan-k4-below-3to1":
+    "F3 G3 F3 E3 D3 E3 F3 E3 G3 F3 E3 D3 E3 F3 E3 F3 G3 A3 F3 G3 A3 Bb3 C4 D4 F3",
+  "kennan-k4-below-4to1":
+    "F3 G3 A3 G3 F3 E3 F3 E3 G3 E3 D3 E3 F3 E3 F3 E3 D3 C3 D3 E3 F3 E3 D3 C3 E3 D3 F3 E3 D3 C3 D3 C3 F3",
+  "kennan-k5-above-2to1": "G4 A4 B4 C5 A4 G4 F#4 G4 A4 B4 A4 B4 C5 D5 B4 A4 G4",
+  "kennan-k5-above-3to1":
+    "D4 E4 D4 E4 D4 E4 D4 C4 D4 C4 E4 D4 E4 D4 E4 C4 D4 E4 D4 E4 C4 D4 E4 C4 D4",
+  "kennan-k5-above-4to1":
+    "G4 A4 G4 F#4 E4 D4 E4 D4 G4 A4 G4 A4 E4 D4 E4 D4 G4 A4 G4 A4 D4 E4 D4 E4 C4 E4 D4 E4 C4 D4 E4 C4 D4",
+  "kennan-k6-below-2to1": "D4 C#4 B3 A3 B3 A3 G3 A3 B3 C#4 B3 A3 G3 F#3 E3 D3 A3 G3 D4",
+  "kennan-k6-below-3to1":
+    "D3 B2 A2 B2 G2 A2 B2 A2 B2 C#3 D3 B2 D3 E3 D3 E3 D3 E3 D3 E3 D3 E3 D3 E3 D3 A3 B3 D3",
+  "kennan-k6-below-4to1":
+    "D3 C#3 D3 E3 F#3 E3 D3 E3 B2 A2 G2 B2 D3 E3 D3 E3 F#3 G3 A3 G3 B3 A3 B3 A3 G3 F#3 A3 G3 F#3 E3 D3 E3 F#3 G3 A3 G3 D4",
+  "kennan-k7-below-2to1": "D4 C4 Bb3 A3 C4 Bb3 A3 C4 D4 C4 Bb3 A3 G3 A3 Bb3 C4 G3 F3 Bb3",
+  "kennan-k7-below-3to1":
+    "D4 C4 D4 A3 G3 F3 A3 G3 F3 G3 F3 G3 F3 G3 A3 Bb3 G3 C4 D4 C4 D4 C4 D4 G3 F3 G3 F3 Bb3",
+  "kennan-k7-below-4to1":
+    "D4 C4 D4 C4 Bb3 C4 A3 F3 G3 F3 G3 A3 Bb3 A3 G3 A3 F3 D3 F3 G3 A3 Bb3 G3 Eb3 C3 D3 C3 D3 Eb3 D3 C3 D3 Eb3 F3 G3 F3 Bb3",
+  "kennan-k8-below-2to1":
+    "G3 E3 F3 D3 E3 F3 G3 A3 G3 F3 E3 D3 E3 D3 E3 D3 E3 F3 G3 A3 G3 F3 G3 F3 C4 D4 F3",
+  "kennan-k8-below-3to1":
+    "G3 A3 E3 F3 G3 F3 E3 G3 F3 G3 E3 F3 E3 F3 E3 F3 G3 F3 E3 F3 G3 E3 F3 D3 E3 F3 E3 F3 E3 F3 D3 F3 E3 D3 F3 G3 F3 C4 D4 F3",
+  "kennan-k8-below-4to1":
+    "E3 F3 E3 F3 G3 A3 G3 F3 E3 D3 E3 F3 D3 E3 F3 E3 D3 E3 F3 E3 G3 F3 E3 F3 D3 E3 F3 E3 D3 C3 A2 G2 C3 D3 C3 D3 E3 D3 E3 D3 C3 D3 E3 F3 G3 F3 G3 A3 Bb3 C4 D4 G3 F3",
+  "kennan-k9-below-2to1":
+    "G3 F3 E3 F3 D3 C3 D3 C3 E3 F3 D3 Eb3 F3 C3 E3 F#3 G3 A3 G3 F3 E3 A3 C4 D4 G3",
+  "kennan-k9-below-3to1":
+    "G3 F3 Eb3 D3 E3 F#3 G3 F3 D3 E3 G3 A3 Bb3 G3 F3 Eb3 D3 C3 A3 D3 C3 D3 C3 D3 E3 F3 E3 G3 F3 D3 C3 D3 E3 F3 D3 C3 G3",
+  "kennan-k10-above-2to1": "B4 A4 B4 A4 G#4 F#4 E4 A4 B4 A4 C#5 E5 G#4 A4 G#4 F#4 E4",
+  "kennan-k10-above-3to1":
+    "E4 F#4 E4 D#4 E4 D#4 F#4 E4 F#4 E4 D#4 E4 F#4 G#4 A4 E4 F#4 E4 D#4 E4 D#4 E4 C#4 D#4 E4",
+  "kennan-k10-above-4to1":
+    "E5 B4 A4 B4 E4 A4 B4 A4 G#4 F#4 A4 B4 C#5 B4 A4 B4 E4 F#4 E4 D#4 F#4 E4 D#4 E4 C#4 E4 D#4 E4 C#4 E4 D#4 C#4 G#4",
+};
+
+/** The kept answer of a tonal florid exercise, if it has one. */
+export function floridAnswer(score: Score): Pitch[] | null {
+  const id = score.context?.exerciseId;
+  const line = id ? KENNAN_FLORID_ANSWERS[id] : undefined;
+  return line ? line.split(" ").map(parsePitch) : null;
+}
+
+/** The ratios a metred cantus is offered in (those with a kept answer). */
+export const floridRatios = (e: CantusEntry, side: Position): FloridRatio[] =>
+  ([2, 3, 4] as const).filter((r) => `${e.id}-${side}-${r}to1` in KENNAN_FLORID_ANSWERS);

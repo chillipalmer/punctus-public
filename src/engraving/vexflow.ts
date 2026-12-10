@@ -100,6 +100,11 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
   const written = score.metre.written;
   const fifths = signatureFifths(score.frame);
   const noteheads = new Map<string, NoteheadPosition>();
+  const beats = score.metre.beats;
+  const num = (r: { n: number; d: number }) => r.n / r.d;
+  // tonal florid counterpoint is beamed by the beat; fifth species keeps the flags of a vocal part
+  const beamed =
+    score.frame.kind === "key" && (score.context?.species === 2 || score.context?.species === 3);
   const firstStaves: InstanceType<VF["Stave"]>[] = [];
 
   for (let i = 0; i < layout.bars; i++) {
@@ -129,27 +134,36 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
       // an accidental holds to the end of the bar, so a later note on the same line and octave
       // shows its own accidental (or a natural) when it differs
       const shownAlter = new Map<string, number>();
+      const triplets: { beat: number; x: number; y: number }[] = [];
+      const beamGroups = new Map<number, InstanceType<VF["StaveNote"]>[]>();
       voice.events
         .filter((x) => barOf(x) === i)
         .forEach((e: MusicEvent) => {
           if (e.kind === "slot") return;
-          const eighths = ternary
+          const value = ternary
             ? (e.duration.n * 12) / e.duration.d
             : written
               ? (e.duration.n * 8 * written.top) / (e.duration.d * written.bottom)
               : (e.duration.n * 8) / e.duration.d;
+          // a value that is not a whole number of sixteenths is a triplet (tonal 3:1): drawn as
+          // the plain value it is two thirds of, with a 3 over the group
+          const triplet = Math.abs(value * 2 - Math.round(value * 2)) > 1e-9;
+          const eighths = Math.round((triplet ? (value * 3) / 2 : value) * 2) / 2;
           // fifth species adds eighths (drawn with flags, as in a vocal part) and the dotted half;
-          // the tonal stage a dotted quarter, and a breve for the last bar of 4/2
+          // the tonal stage a dotted quarter, a breve for the last bar of 4/2, and in florid
+          // counterpoint sixteenths and triplets
           const code =
-            eighths === 1
-              ? "8"
-              : eighths === 2 || eighths === 3
-                ? "q"
-                : eighths === 4 || eighths === 6
-                  ? "h"
-                  : eighths === 16
-                    ? "1/2"
-                    : "w";
+            eighths === 0.5
+              ? "16"
+              : eighths === 1
+                ? "8"
+                : eighths === 2 || eighths === 3
+                  ? "q"
+                  : eighths === 4 || eighths === 6
+                    ? "h"
+                    : eighths === 16
+                      ? "1/2"
+                      : "w";
           const dotted = eighths === 3 || eighths === 6 || eighths === 12;
           if (e.kind === "rest") {
             const rest = new vf.StaveNote({
@@ -192,10 +206,29 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
           const group = svg.querySelector<SVGGElement>(`#vf-ev-${CSS.escape(e.id)}`);
           const head = group?.querySelector<SVGTextElement>(".vf-notehead text");
           const drawnX = head ? Number(head.getAttribute("x")) + note.getGlyphWidth() / 2 : target;
-          if (group && Math.abs(drawnX - target) > 0.01)
+          if (beamed && (code === "8" || code === "16")) {
+            // tonal florid: beamed by the beat, so the note is drawn again with its beam, put
+            // where the first drawing shows the head should go
+            group?.remove();
+            tc.setX(tc.getX() + (target - drawnX));
+            const beat = Math.floor(num(e.onset) * beats + 1e-9);
+            beamGroups.set(beat, [...(beamGroups.get(beat) ?? []), note]);
+          } else if (group && Math.abs(drawnX - target) > 0.01)
             group.setAttribute("transform", `translate(${(target - drawnX).toFixed(2)} 0)`);
           noteheads.set(e.id, { x: target, y: note.getYs()[0] ?? 0 });
+          if (triplet)
+            triplets.push({
+              beat: Math.floor(num(e.onset) * beats + 1e-9),
+              x: target,
+              y: note.getYs()[0] ?? 0,
+            });
         });
+      for (const notes of beamGroups.values()) {
+        const beam = notes.length > 1 ? new vf.Beam(notes, true) : null;
+        for (const n of notes) n.setContext(ctx).draw();
+        beam?.setContext(ctx).draw();
+      }
+      drawTriplets(svg, triplets, layout, vi === 0 && score.voices.length > 1);
     });
   }
 
@@ -237,4 +270,32 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
     new vf.StaveConnector(top, bottom).setType("singleLeft").setContext(ctx).draw();
   }
   return { svg, noteheads };
+}
+
+/** A "3" over (or under, in the lower voice) each group of triplet notes in one beat. */
+function drawTriplets(
+  svg: SVGSVGElement,
+  notes: readonly { beat: number; x: number; y: number }[],
+  layout: Layout,
+  above: boolean,
+): void {
+  const groups = new Map<number, { x: number; y: number }[]>();
+  for (const n of notes) groups.set(n.beat, [...(groups.get(n.beat) ?? []), n]);
+  const sp = layout.space;
+  for (const g of groups.values()) {
+    const xs = g.map((n) => n.x);
+    const ys = g.map((n) => n.y);
+    const x = (Math.min(...xs) + Math.max(...xs)) / 2;
+    // clear of the stems: three and a half spaces past the outermost notehead
+    const y = above ? Math.min(...ys) - sp * 4 : Math.max(...ys) + sp * 4.8;
+    const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("x", x.toFixed(2));
+    t.setAttribute("y", y.toFixed(2));
+    t.setAttribute("class", "tuplet");
+    t.setAttribute("text-anchor", "middle");
+    t.setAttribute("font-size", (sp * 1.3).toFixed(1));
+    t.setAttribute("font-style", "italic");
+    t.textContent = "3";
+    svg.appendChild(t);
+  }
 }

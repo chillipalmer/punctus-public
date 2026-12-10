@@ -1,17 +1,17 @@
 {
   "id": "kennan-tonal-1to1",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "status": "draft",
   "basedOn": {
     "id": "strict-fux-2v",
     "version": "1.0.0"
   },
   "label": "Tonal (Kennan)",
-  "description": "Course B: two-voice species in major and minor after Kennan's Counterpoint (4th ed.), with Gauldin 18c where Kennan is silent. Stage I, note against note, one note per beat in a metre, judged by the harmony the two voices imply (docs/rulebook-tonal.md). Shared rules keep only what rulebook-tonal.md §3.6 lists.",
+  "description": "Course B: two-voice species in major and minor after Kennan's Counterpoint (4th ed.), with Gauldin 18c where Kennan is silent. Stage I, note against note, one note per beat in a metre, judged by the harmony the two voices imply (docs/rulebook-tonal.md); stages II and III, 2:1 and 3:1 (Kennan's second species) and 4:1 (his third), one chord per beat (docs/rulebook-tonal-florid.md), by Kennan's rules alone. Shared rules keep only what rulebook-tonal.md §3.6 lists.",
   "sources": ["Kennan", "Gauldin 18c"],
   "appliesTo": {
     "voices": [2],
-    "species": [1],
+    "species": [1, 2, 3],
     "frames": ["key"]
   },
   "params": {
@@ -252,6 +252,59 @@
         "forbidden": "error",
         "awkward": "warning"
       }
+    },
+    "TN.SPACING.WIDE": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "TN2.NHT.UNRESOLVED": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN2.BEAT.ESSENTIAL": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN2.PARALLEL": {
+      "enabled": true,
+      "cases": {
+        "any": "error",
+        "second-of-four": "warning"
+      }
+    },
+    "TN2.PARALLEL.OFFBEAT": {
+      "enabled": true,
+      "cases": {
+        "consonant": "suggestion",
+        "dissonant-beat": "warning"
+      }
+    },
+    "TN2.PERFECT.DIRECT": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN2.MEL.STEP_LEAP": {
+      "enabled": true,
+      "cases": {
+        "into-beat": "warning",
+        "within-beat": "suggestion"
+      }
+    },
+    "TN2.MEL.LEAPS": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "TN2.MEL.LEAP_TURN": {
+      "enabled": true,
+      "severity": "suggestion"
+    },
+    "TN2.MEL.ANTICIPATED": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "TN2.LINE.ARPEGGIO": {
+      "enabled": true,
+      "severity": "suggestion"
     }
   }
 }

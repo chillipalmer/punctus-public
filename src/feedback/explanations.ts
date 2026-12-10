@@ -15,6 +15,7 @@ import { EXPLANATIONS4, MESSAGES4, viewOf4 } from "./fourth";
 import { EXPLANATIONS5, MESSAGES5, viewOf5 } from "./fifth";
 import { EXPLANATIONS_LINK } from "./link";
 import { EXPLANATIONS_TN } from "./tonal";
+import { EXPLANATIONS_TN2 } from "./tonalFlorid";
 
 /** Claim types (source-review.md §1). */
 export type Claim = "S" | "S-ed" | "S-ex" | "E" | "I" | "P";
@@ -565,7 +566,7 @@ const fixArticles = (text: string) => text.replace(/\b([aA]) (?=[aeio]|u(?!ni))/
 
 /** A rule's short name, from whichever table explains it. */
 export const ruleTitle = (id: string): string =>
-  EXPLANATIONS[id]?.title ?? EXPLANATIONS_TN[id]?.title ?? id;
+  EXPLANATIONS[id]?.title ?? EXPLANATIONS_TN[id]?.title ?? EXPLANATIONS_TN2[id]?.title ?? id;
 
 export function explain(
   score: Score,
@@ -590,6 +591,11 @@ export function explain(
         ex,
       };
     }
+  }
+  if (score.frame.kind === "key" && [2, 3].includes(score.context?.species as number)) {
+    // tonal florid: Kennan's rules only, by beat
+    const ex = EXPLANATIONS_TN2[f.ruleId] ?? EXPLANATIONS_TN[f.ruleId];
+    if (ex) return { title: ex.title, text: fixArticles(ex.message(viewOf(score, f))), ex };
   }
   if (score.context?.species === 2) {
     const ex = EXPLANATIONS[f.ruleId] ?? EXPLANATIONS2[f.ruleId];

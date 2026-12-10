@@ -61,7 +61,7 @@ export interface TonalResult {
 const D_DOWN = new Set(["d"]);
 
 /** TN.MEL.INTERVAL (Kennan pp.14-15; Gauldin 18c p.42): the case, or null when allowed. */
-function leapCase(p: Pitch, q: Pitch): "forbidden" | "awkward" | null {
+export function leapCase(p: Pitch, q: Pitch): "forbidden" | "awkward" | null {
   const iv = melodic(p, q);
   const s = iv.simple;
   const qual = iv.quality;
