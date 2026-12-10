@@ -45,6 +45,7 @@ export interface Analysis extends AnalysisResult {
 function severityFor(rule: Rule, raw: RawFinding, profile: ResolvedProfile): Severity | null {
   const s = profile.rules[rule.id];
   if (!s?.enabled) return null;
+  if (raw.severity !== undefined) return raw.severity;
   if (raw.case !== undefined) {
     const c = s.cases?.[raw.case];
     if (!c)

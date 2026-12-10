@@ -114,6 +114,8 @@ PROFILES4 = {
     # fifths and octaves are to be avoided (p.18), overlap is avoided (p.19), and crossings are best
     # excluded at this stage (p.19).
     "salzer-schachter": {
+        # The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md section 10)
+        "major_sixth_up": "off",
         "consecutive_perfect_contrary": "error",
         "overlap": "warning",
         "crossing_suggest_bars": 0,
@@ -121,6 +123,8 @@ PROFILES4 = {
         "open_rest": "warning",
     },
     "renaissance-vocal": {
+        # The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md section 10)
+        "phrygian_fifth_close": True,
         "minor_sixth_down": "error",
         "suspended_fifths_4_5": "error",
         "open_rest": "off",
@@ -516,14 +520,17 @@ def analyse4(final: str, cf, bars, cf_position: str, fragment: bool = False, par
     else:
         deferred.add("CP4.OPEN.INTERVAL")
     fin = down.get(n - 1)
+    # the masters' Phrygian close on a fifth (phrygian_fifth_close; Jeppesen p.112 rule 2)
+    phr = (params.phrygian_fifth_close and final == "E" and cf_position == "lower" and fin is not None
+           and fin.pitch is not None and iv_of(fin).quality == "P" and iv_of(fin).simple == 5)
     if fin is not None and fin.pitch is not None:
-        if perfect_class(iv_of(fin)) not in params.closing_classes:
+        if perfect_class(iv_of(fin)) not in params.closing_classes and not phr:
             add("CP1.CLOSE.INTERVAL", "error", [n - 1], iv_of(fin).name)
     else:
         deferred.add("CP1.CLOSE.INTERVAL")
     if pen_last is not None and pen_last.pitch is not None and fin is not None and fin.pitch is not None:
         pen = iv_of(pen_last)
-        want = ("M", 6) if cf_position == "lower" else ("m", 3)
+        want = ("M", 3) if phr else ("M", 6) if cf_position == "lower" else ("m", 3)
         unraised = "m" if cf_position == "lower" else "M"  # accepted where the raise is optional (gran-lectures)
         ok_q = pen.quality == want[0] or (params.leading_tone != "error" and pen.quality == unraised)
         if not (ok_q and pen.simple == want[1]):

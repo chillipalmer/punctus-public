@@ -28,6 +28,14 @@ export interface Params3 extends Params {
   cambiata_up: Sev;
   /** The double neighbour (S&S pp.59–62): allowed, or judged as a skip into or out of a dissonance. */
   double_neighbour: boolean;
+  /** CP3.VERT.THIRD_BEAT: two passing dissonances in a row filling a fourth, on the second and
+   * third or third and fourth quarters (S&S's own Ex. 3-41a). One of the masters' allowances
+   * (rule-profile-comparison.md §10). */
+  double_passing: boolean;
+  /** The leading tone on the next-to-last quarter of the penultimate bar, then a third down and a
+   * fourth up to the final (Mozart in S&S p.70; Jeppesen p.126). Off: judged as a leap into the
+   * final (CP1.CAD.APPROACH, CP1.CAD.PENULT_INTERVAL, CP1.PERFECT.LEAP_INTO_OCTAVE). */
+  cadence_lt_leap: boolean;
   near_perfects: Sev;
   downbeat_perfect_run: Sev;
   open_imperfect_after_rest: boolean;
@@ -60,6 +68,7 @@ export const DEFAULT_PARAMS3: Params3 = {
   leap_share_suggest: 0.5,
   simultaneous_leap_max_semis: 5,
   flat_mixed_window: 4,
+  opening_unison_leap: false,
   spacing_max_twelfth: "off",
   overlap: "suggestion",
   consecutive_perfect_contrary: "off",
@@ -71,6 +80,8 @@ export const DEFAULT_PARAMS3: Params3 = {
   dissonant_neighbour: "lower",
   cambiata_up: "error",
   double_neighbour: false,
+  double_passing: false,
+  cadence_lt_leap: false,
   near_perfects: "error",
   downbeat_perfect_run: "warning",
   open_imperfect_after_rest: false,
@@ -82,6 +93,8 @@ export const DEFAULT_PARAMS3: Params3 = {
   mel_leap_severity: "warning",
   lt_skip_up: "warning",
   minor_sixth_down: "warning",
+  major_sixth_up: "error",
+  phrygian_fifth_close: false,
   leading_tone: "error",
 };
 
@@ -114,6 +127,10 @@ export const PROFILES3: Readonly<Record<string, Partial<Params3>>> = {
   // fifths and octaves are to be avoided (p.18), overlap is avoided (p.19), and crossings are best
   // excluded at this stage (p.19).
   "salzer-schachter": {
+    // The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md §10)
+    major_sixth_up: "off",
+    double_passing: true,
+    cadence_lt_leap: true,
     consecutive_perfect_contrary: "error",
     overlap: "warning",
     crossing_suggest_bars: 0,
@@ -125,6 +142,9 @@ export const PROFILES3: Readonly<Record<string, Partial<Params3>>> = {
     cambiata_up: "off",
   },
   "renaissance-vocal": {
+    // The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md §10)
+    phrygian_fifth_close: true,
+    cadence_lt_leap: true,
     minor_sixth_down: "error",
     rest_quarters: 3,
     penult_shapes: ["quarters", "halves", "whole"],

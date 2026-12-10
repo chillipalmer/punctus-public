@@ -48,6 +48,10 @@ export interface Params5 extends Params {
   dissonant_neighbour: "none" | "lower" | "lower_or_upper_before_long" | "both";
   /** CP5.VERT.THIRD_QUARTER (Fux pp.50–51; Jeppesen pp.143–144). */
   third_quarter: "passing" | "after_half_descending" | "passing_or_neighbour";
+  /** CP5.VERT.THIRD_QUARTER: also a dissonant neighbour on the third quarter after an accented
+   * half, between consonances (Zarlino in Gauldin 16c p.284). One of the masters' allowances
+   * (rule-profile-comparison.md §10). */
+  third_quarter_neighbour: boolean;
   cambiata_up: Sev;
   /** CP5.VERT.UNISON: a weak unison left by skip (S&S p.106). */
   unison_exit: Sev;
@@ -90,6 +94,7 @@ export const DEFAULT_PARAMS5: Params5 = {
   leap_share_suggest: 0.5,
   simultaneous_leap_max_semis: 5,
   flat_mixed_window: 4,
+  opening_unison_leap: false,
   spacing_max_twelfth: "off",
   overlap: "suggestion",
   consecutive_perfect_contrary: "off",
@@ -116,6 +121,7 @@ export const DEFAULT_PARAMS5: Params5 = {
   half_after_quarter: "error",
   dissonant_neighbour: "lower_or_upper_before_long",
   third_quarter: "passing",
+  third_quarter_neighbour: false,
   cambiata_up: "error",
   unison_exit: "warning",
   accented_octaves: "warning",
@@ -129,6 +135,8 @@ export const DEFAULT_PARAMS5: Params5 = {
   mel_leap_severity: "warning",
   lt_skip_up: "warning",
   minor_sixth_down: "warning",
+  major_sixth_up: "error",
+  phrygian_fifth_close: false,
   leading_tone: "error",
   imperfect_run: "warning",
   suspended_fifths_4_5: "warning",
@@ -175,6 +183,8 @@ export const PROFILES5: Readonly<Record<string, Partial<Params5>>> = {
   // fifths and octaves are to be avoided (p.18), overlap is avoided (p.19), and crossings are best
   // excluded at this stage (p.19).
   "salzer-schachter": {
+    // The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md §10)
+    major_sixth_up: "off",
     consecutive_perfect_contrary: "error",
     overlap: "warning",
     crossing_suggest_bars: 0,
@@ -185,6 +195,9 @@ export const PROFILES5: Readonly<Record<string, Partial<Params5>>> = {
     cambiata_up: "off",
   },
   "renaissance-vocal": {
+    // The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md §10)
+    phrygian_fifth_close: true,
+    third_quarter_neighbour: true,
     minor_sixth_down: "error",
     suspended_fifths_4_5: "error",
     open_rest: "off",

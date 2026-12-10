@@ -112,7 +112,7 @@ function consecutiveSkips(
 }
 
 export const melodyRules: Rule[] = [
-  melodic("MEL.INTERVAL.FORBIDDEN", (ctx) => {
+  melodic("MEL.INTERVAL.FORBIDDEN", (ctx, params) => {
     const out: RawFinding[] = [];
     for (const { i, j, iv } of contiguous(ctx)) {
       let ok =
@@ -122,8 +122,13 @@ export const melodyRules: Rule[] = [
         (iv.quality === "P" && [1, 4, 5, 8].includes(iv.size)) ||
         (intervalName(iv) === "m6" && iv.direction > 0);
       if (iv.size === 1 && iv.quality !== "P") ok = false;
-      if (!ok)
-        out.push(bars(i + 1, j + 1, `${intervalName(iv)} ${iv.direction > 0 ? "up" : "down"}`));
+      if (ok) continue;
+      const detail = `${intervalName(iv)} ${iv.direction > 0 ? "up" : "down"}`;
+      // the masters' rising major sixth (major_sixth_up, rule-profile-comparison.md §10)
+      if (intervalName(iv) === "M6" && iv.direction > 0) {
+        if (params.major_sixth_up !== "off")
+          out.push({ ...bars(i + 1, j + 1, detail), severity: params.major_sixth_up });
+      } else out.push(bars(i + 1, j + 1, detail));
     }
     return out;
   }),

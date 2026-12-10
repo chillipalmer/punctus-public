@@ -185,6 +185,20 @@ export function analyse3(
     return same(q0.pitch, q3.pitch);
   };
 
+  /** The masters' two passing dissonances in a row (double_passing): sounding[k + side] is the
+   * other dissonance, and the run goes on by step in the same direction to a consonance at
+   * sounding[k + 2 * side]. */
+  const doublePassing = (k: number, side: 1 | -1): boolean => {
+    const e = sounding[k] as Ev3;
+    const x = sounding[k + side];
+    const y = sounding[k + 2 * side];
+    if (!params.double_passing || !x || !y || x.pitch === null || y.pitch === null) return false;
+    if (!consonant(y)) return false;
+    const i1 = melodic(e.pitch as Pitch, x.pitch);
+    const i2 = melodic(x.pitch, y.pitch);
+    return i1.size === 2 && i2.size === 2 && i1.direction === i2.direction;
+  };
+
   // ---- verticals ----------------------------------------------------------
   sounding.forEach((e, k) => {
     const iv = ivOf(e);
@@ -228,7 +242,11 @@ export function analyse3(
             e,
             nxt,
           ]);
-        else if (!(consonant(prev) && consonant(nxt)))
+        else if (!(
+          (consonant(prev) || doublePassing(k, -1)) &&
+          (consonant(nxt) || doublePassing(k, 1)) &&
+          (consonant(prev) || consonant(nxt))
+        ))
           add(
             "CP3.VERT.THIRD_BEAT",
             "error",
@@ -305,6 +323,34 @@ export function analyse3(
       add("CP1.SPACING.WIDE", "warning", [e.bar], ivName(iv), [e]);
   });
 
+  // The masters' cadence (cadence_lt_leap; Mozart in S&S p.70, Jeppesen p.126): the leading tone
+  // comes on the next-to-last quarter of the penultimate bar, the line skips down a third and leaps
+  // up a fourth to the final. The leading tone is then the cadential note.
+  let ltEscape: Ev3 | null = null;
+  let escape: Ev3 | null = null;
+  if (params.cadence_lt_leap && !fragment) {
+    const penQ = sounding.filter((e) => e.bar === n - 2);
+    const finQ = sounding.find((e) => e.bar === n - 1);
+    const lt = penQ[penQ.length - 2];
+    const esc = penQ[penQ.length - 1];
+    if (lt?.pitch && esc?.pitch && finQ?.pitch) {
+      const a = melodic(lt.pitch, finQ.pitch);
+      const b = melodic(lt.pitch, esc.pitch);
+      const c = melodic(esc.pitch, finQ.pitch);
+      if (
+        a.size === 2 &&
+        a.direction > 0 &&
+        b.size === 3 &&
+        b.direction < 0 &&
+        c.size === 4 &&
+        c.direction > 0
+      ) {
+        ltEscape = lt;
+        escape = esc;
+      }
+    }
+  }
+
   // ---- moves across the bar line (first-species motion rules) -------------
   let similarMoves = 0;
   let totalMoves = 0;
@@ -354,7 +400,10 @@ export function analyse3(
     )
       add("CP1.LEAP.SIMULTANEOUS", "warning", [e.bar, f.bar], "", [e, f]);
     if ((pcB === "1" || pcB === "8") && mo === "contrary" && a.semis > b.semis) {
-      if (c.size >= 3) add("CP1.PERFECT.LEAP_INTO_OCTAVE", "error", [e.bar, f.bar], "", [e, f]);
+      if (c.size >= 3 && e === escape) {
+        // the masters' cadence (cadence_lt_leap)
+      } else if (c.size >= 3)
+        add("CP1.PERFECT.LEAP_INTO_OCTAVE", "error", [e.bar, f.bar], "", [e, f]);
       else if (cfm.size >= 3)
         add("CP1.PERFECT.LEAP_INTO_OCTAVE", "info", [e.bar, f.bar], "cantus", [e, f]);
     }
@@ -606,7 +655,8 @@ export function analyse3(
 
   // ---- mode membership --------------------------------------------------------
   const pens = sounding.filter((e) => e.bar === n - 2);
-  const lastPen = pens.length ? (pens[pens.length - 1] as Ev3) : null;
+  // the masters' cadence (cadence_lt_leap) makes the leading tone the cadential note
+  const lastPen = ltEscape ?? (pens.length ? (pens[pens.length - 1] as Ev3) : null);
   const raise = CADENTIAL_RAISE[final];
   for (const e of sounding) {
     const p = e.pitch;
@@ -642,14 +692,23 @@ export function analyse3(
       add("CP3.OPEN.INTERVAL", "error", [0], ivName(iv), [first]);
   } else deferred.add("CP3.OPEN.INTERVAL");
   const fin = down.get(n - 1);
+  // the masters' Phrygian close on a fifth (phrygian_fifth_close; Jeppesen p.112 rule 2)
+  const finIv = fin && fin.pitch ? (ivOf(fin) as Interval) : null;
+  const phr =
+    params.phrygian_fifth_close &&
+    final === "E" &&
+    cfPosition === "lower" &&
+    finIv !== null &&
+    finIv.quality === "P" &&
+    finIv.simple === 5;
   if (fin && fin.pitch) {
     const iv = ivOf(fin) as Interval;
-    if (!(params.closing_classes as readonly string[]).includes(perfectClass(iv) ?? ""))
+    if (!phr && !(params.closing_classes as readonly string[]).includes(perfectClass(iv) ?? ""))
       add("CP1.CLOSE.INTERVAL", "error", [n - 1], ivName(iv), [fin]);
   } else deferred.add("CP1.CLOSE.INTERVAL");
   if (lastPen && lastPen.pitch && fin && fin.pitch) {
     const pen = ivOf(lastPen) as Interval;
-    const [q, s] = cfPosition === "lower" ? ["M", 6] : ["m", 3];
+    const [q, s] = phr ? ["M", 3] : cfPosition === "lower" ? ["M", 6] : ["m", 3];
     // the unraised quality is accepted where the raise is optional (gran-lectures)
     const unraised = cfPosition === "lower" ? "m" : "M";
     const okQ = pen.quality === q || (params.leading_tone !== "error" && pen.quality === unraised);

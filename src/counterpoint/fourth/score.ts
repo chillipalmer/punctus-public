@@ -139,7 +139,7 @@ export function analyseFourth(
     return {
       id: "",
       ruleId: f.rule,
-      ruleVersion: "4.2.0",
+      ruleVersion: "4.3.0",
       severity: f.severity,
       origin: "style",
       status: "confirmed",

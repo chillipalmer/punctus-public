@@ -569,14 +569,23 @@ export function analyse2(
       add("CP2.OPEN.INTERVAL", "error", [0], ivName(iv), [first]);
   } else deferred.add("CP2.OPEN.INTERVAL");
   const fin = down.get(n - 1);
+  // the masters' Phrygian close on a fifth (phrygian_fifth_close; Jeppesen p.112 rule 2)
+  const finIv = fin && fin.pitch ? (ivOf(fin) as Interval) : null;
+  const phr =
+    params.phrygian_fifth_close &&
+    final === "E" &&
+    cfPosition === "lower" &&
+    finIv !== null &&
+    finIv.quality === "P" &&
+    finIv.simple === 5;
   if (fin && fin.pitch) {
     const iv = ivOf(fin) as Interval;
-    if (!(params.closing_classes as readonly string[]).includes(perfectClass(iv) ?? ""))
+    if (!phr && !(params.closing_classes as readonly string[]).includes(perfectClass(iv) ?? ""))
       add("CP1.CLOSE.INTERVAL", "error", [n - 1], ivName(iv), [fin]);
   } else deferred.add("CP1.CLOSE.INTERVAL");
   if (lastPen && lastPen.pitch && fin && fin.pitch) {
     const pen = ivOf(lastPen) as Interval;
-    const [q, s] = cfPosition === "lower" ? ["M", 6] : ["m", 3];
+    const [q, s] = phr ? ["M", 3] : cfPosition === "lower" ? ["M", 6] : ["m", 3];
     // the unraised quality is accepted where the raise is optional (gran-lectures)
     const unraised = cfPosition === "lower" ? "m" : "M";
     const okQ = pen.quality === q || (params.leading_tone !== "error" && pen.quality === unraised);
@@ -705,10 +714,14 @@ export function melodicRules<E>(
     if (iv.size === 1 && iv.quality !== "P") ok = false;
     // Q56: Fux leaps down a minor sixth in his second-, third- and fourth-species figures
     // (Figs.41, 42, 57, 75); species 2-5 set this per profile, first species keeps the error
+    // The masters (S&S's own settings, Mozart, Kirnberger) leap up a major sixth: major_sixth_up
+    // sets it per profile (rule-profile-comparison.md §10)
     const sev: Sev =
       !ok && intervalName(iv) === "m6" && d < 0
         ? ((params as { minor_sixth_down?: Sev }).minor_sixth_down ?? "error")
-        : "error";
+        : !ok && intervalName(iv) === "M6" && d > 0
+          ? ((params as { major_sixth_up?: Sev }).major_sixth_up ?? "error")
+          : "error";
     if (!ok && sev !== "off")
       add(
         "MEL.INTERVAL.FORBIDDEN",

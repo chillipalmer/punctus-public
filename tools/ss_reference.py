@@ -112,6 +112,8 @@ PROFILES2 = {
     # fifths and octaves are to be avoided (p.18), overlap is avoided (p.19), and crossings are best
     # excluded at this stage (p.19).
     "salzer-schachter": {
+        # The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md section 10)
+        "major_sixth_up": "off",
         "consecutive_perfect_contrary": "error",
         "overlap": "warning",
         "crossing_suggest_bars": 0,
@@ -127,6 +129,8 @@ PROFILES2 = {
         "ternary_dissonant_beats": (2, 3),
     },
     "renaissance-vocal": {
+        # The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md section 10)
+        "phrygian_fifth_close": True,
         "minor_sixth_down": "error",
         "accented_perfects": "warning",
         "accented_save_leap": 0,
@@ -481,14 +485,17 @@ def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, par
     else:
         deferred.add("CP2.OPEN.INTERVAL")
     fin = down.get(n - 1)
+    # the masters' Phrygian close on a fifth (phrygian_fifth_close; Jeppesen p.112 rule 2)
+    phr = (params.phrygian_fifth_close and final == "E" and cf_position == "lower" and fin is not None
+           and fin.pitch is not None and iv_of(fin).quality == "P" and iv_of(fin).simple == 5)
     if fin is not None and fin.pitch is not None:
-        if perfect_class(iv_of(fin)) not in params.closing_classes:
+        if perfect_class(iv_of(fin)) not in params.closing_classes and not phr:
             add("CP1.CLOSE.INTERVAL", "error", [n - 1], iv_of(fin).name)
     else:
         deferred.add("CP1.CLOSE.INTERVAL")
     if last_pen is not None and last_pen.pitch is not None and fin is not None and fin.pitch is not None:
         pen = iv_of(last_pen)
-        want = ("M", 6) if cf_position == "lower" else ("m", 3)
+        want = ("M", 3) if phr else ("M", 6) if cf_position == "lower" else ("m", 3)
         unraised = "m" if cf_position == "lower" else "M"  # accepted where the raise is optional (gran-lectures)
         ok_q = pen.quality == want[0] or (params.leading_tone != "error" and pen.quality == unraised)
         if not (ok_q and pen.simple == want[1]):
@@ -559,6 +566,10 @@ def melodic_rules(notes, sounding, n, complete, params, add):
             # Q56: Fux leaps down a minor sixth in his second-, third- and fourth-species figures
             # (Figs.41, 42, 57, 75); species 2-5 set this per profile, first species keeps the error.
             sev = getattr(params, "minor_sixth_down", "error")
+        elif not ok and iv.name == "M6" and d > 0:
+            # The masters (S&S's own settings, Mozart, Kirnberger) leap up a major sixth; species
+            # 2-5 set it per profile (rule-profile-comparison.md section 10).
+            sev = getattr(params, "major_sixth_up", "error")
         if not ok and sev != "off":
             add("MEL.INTERVAL.FORBIDDEN", sev, [i, j], f"{iv.name} {'up' if d > 0 else 'down'}")
         if iv.semis > params.leap_recovery_min_semis and k + 2 < len(notes) and notes[k + 2][1] is not None:

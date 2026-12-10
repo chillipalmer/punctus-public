@@ -1,5 +1,5 @@
 {
-  "version": "0.11.0",
+  "version": "0.12.0",
   "profile": "strict-fux-2v",
   "notes": "Fifth species (florid counterpoint), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'. Each token is 'x/d': x is a pitch, 'r' (a rest), '~' (the previous note tied over) or '_' (a note not yet entered); d is the value: 1 whole, 2 half, 2. dotted half, 4 quarter, 8 eighth. A bar holds eight eighths. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/s5_reference.py. The X-FUX fixtures are Fux's Figs.82-88 (open question Q53; Figs.84-88 each hold a counterpoint above and one below, suffixed A and B), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
@@ -57,6 +57,11 @@
       "version": "0.11.0",
       "date": "2026-12-09",
       "change": "Kitson's worked examples (The Art of Counterpoint, 1907), judged by salzer-schachter. No existing expectation changed."
+    },
+    {
+      "version": "0.12.0",
+      "date": "2026-12-09",
+      "change": "The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md §10): new options major_sixth_up (off in salzer-schachter, error elsewhere) and third_quarter_neighbour (renaissance-vocal). Expectation changed: X-PROUT-315 bar 1 (MEL.INTERVAL.FORBIDDEN gone). New: REN5-THIRD-QUARTER-NEIGHBOUR (and -OFF), O5-THIRD-QUARTER-NEIGHBOUR."
     }
   ],
   "fixtures": [
@@ -2698,7 +2703,7 @@
     },
     {
       "id": "X-PROUT-315",
-      "description": "Prout §315, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in C minor; transposed here to A minor. Bar 1 rises a major sixth, which Prout allows (§§20-22); bar 4 is the ornamental resolution Prout marks (a). A mark between D and C in bar 4 of the scan is read as a blot: the bar is full without it.",
+      "description": "Prout §315, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in C minor; transposed here to A minor. Bar 1 rises a major sixth, which Prout allows (§§20-22) and the profile accepts as the masters write it (major_sixth_up); bar 4 is the ornamental resolution Prout marks (a). A mark between D and C in bar 4 of the scan is read as a blot: the bar is full without it.",
       "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
       "sources": [
         "Prout, Counterpoint: Strict and Free (1890) p.121 §315"
@@ -2719,11 +2724,6 @@
         },
         {
           "rule": "CP5.OPEN.INTERVAL",
-          "severity": "error",
-          "bar": 1
-        },
-        {
-          "rule": "MEL.INTERVAL.FORBIDDEN",
           "severity": "error",
           "bar": 1
         },
@@ -3105,6 +3105,65 @@
           "rule": "CP1.MODE.FICTA_NONCADENTIAL",
           "severity": "warning",
           "bar": 9
+        }
+      ]
+    },
+    {
+      "id": "REN5-THIRD-QUARTER-NEIGHBOUR",
+      "description": "A dissonant upper neighbour on the third quarter after an accented half: E4 (half) F4 E4 over G3. Allowed by renaissance-vocal (third_quarter_neighbour), as Zarlino writes it (Gauldin 16c p.284).",
+      "provenance": "original (Punctus)",
+      "sources": [
+        "Gauldin 16c p.284 (Zarlino)"
+      ],
+      "final": "G",
+      "cfPosition": "lower",
+      "cf": "G3 A3",
+      "cpt": "E4/2 F4/4 E4/4 | C4/2 E4/2",
+      "fragment": true,
+      "profile": "renaissance-vocal",
+      "expect": []
+    },
+    {
+      "id": "REN5-THIRD-QUARTER-NEIGHBOUR-OFF",
+      "description": "REN5-THIRD-QUARTER-NEIGHBOUR with the allowance switched off: Jeppesen's rule, only a descending passing note after an accented half (pp.143-144).",
+      "provenance": "original (Punctus)",
+      "sources": [
+        "Jeppesen pp.143-144"
+      ],
+      "final": "G",
+      "cfPosition": "lower",
+      "cf": "G3 A3",
+      "cpt": "E4/2 F4/4 E4/4 | C4/2 E4/2",
+      "fragment": true,
+      "profile": "renaissance-vocal",
+      "params": {
+        "third_quarter_neighbour": false
+      },
+      "expect": [
+        {
+          "rule": "CP5.VERT.THIRD_QUARTER",
+          "severity": "error",
+          "bar": 1
+        }
+      ]
+    },
+    {
+      "id": "O5-THIRD-QUARTER-NEIGHBOUR",
+      "description": "REN5-THIRD-QUARTER-NEIGHBOUR under strict: only a passing note between consonances on the third quarter (Fux pp.50-51).",
+      "provenance": "original (Punctus)",
+      "sources": [
+        "Fux/Mann pp.50-51"
+      ],
+      "final": "G",
+      "cfPosition": "lower",
+      "cf": "G3 A3",
+      "cpt": "E4/2 F4/4 E4/4 | C4/2 E4/2",
+      "fragment": true,
+      "expect": [
+        {
+          "rule": "CP5.VERT.THIRD_QUARTER",
+          "severity": "error",
+          "bar": 1
         }
       ]
     }

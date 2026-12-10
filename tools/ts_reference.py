@@ -51,6 +51,13 @@ class Params3(Params):
     cambiata_up: str = "error"                    # off | suggestion | warning | error
     # The double neighbour (S&S pp.59-62): allowed, or judged as a skip into or out of a dissonance.
     double_neighbour: bool = False
+    # The masters' allowances (the project owner, 2026-12-09; rule-profile-comparison.md section 10).
+    # Two passing dissonances in a row filling a fourth, on the second and third or the third and
+    # fourth quarters (S&S's own Ex. 3-41a), or judged by CP3.VERT.THIRD_BEAT.
+    double_passing: bool = False
+    # The leading tone on the next-to-last quarter of the penultimate bar, then a third down and a
+    # fourth up to the final (Mozart in S&S p.70; Jeppesen p.126), or judged as a leap into the final.
+    cadence_lt_leap: bool = False
     # CP3.PERFECT.NEAR (S&S p.64; Cherubini p.16; Jeppesen p.126).
     near_perfects: str = "error"                  # off | warning | error
     # CP3.PERFECT.DOWNBEAT_RUN (S&S pp.64-65): three or more downbeats on the same perfect class.
@@ -104,6 +111,10 @@ PROFILES3 = {
     # fifths and octaves are to be avoided (p.18), overlap is avoided (p.19), and crossings are best
     # excluded at this stage (p.19).
     "salzer-schachter": {
+        # The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md section 10)
+        "major_sixth_up": "off",
+        "double_passing": True,
+        "cadence_lt_leap": True,
         "consecutive_perfect_contrary": "error",
         "overlap": "warning",
         "crossing_suggest_bars": 0,
@@ -115,6 +126,9 @@ PROFILES3 = {
         "cambiata_up": "off",
     },
     "renaissance-vocal": {
+        # The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md section 10)
+        "phrygian_fifth_close": True,
+        "cadence_lt_leap": True,
         "minor_sixth_down": "error",
         "rest_quarters": 3,
         "penult_shapes": ("quarters", "halves", "whole"),
@@ -255,6 +269,19 @@ def analyse3(final: str, cf, bars, cf_position: str, fragment: bool = False, par
             return None
         return q0.pitch.midi == q3.pitch.midi and q0.pitch.dia == q3.pitch.dia
 
+    def double_passing(k, side):
+        """The masters' two passing dissonances in a row (double_passing): sounding[k + side] is the
+        other dissonance, and the run goes on by step in the same direction to a consonance at
+        sounding[k + 2 * side]."""
+        if not params.double_passing or not 0 <= k + 2 * side < len(sounding):
+            return False
+        e, x, y = sounding[k], sounding[k + side], sounding[k + 2 * side]
+        if x.pitch is None or y.pitch is None or not consonant(y):
+            return False
+        i1, d1 = melodic(e.pitch, x.pitch)
+        i2, d2 = melodic(x.pitch, y.pitch)
+        return i1.size == 2 and i2.size == 2 and d1 == d2
+
     # ---- verticals ----------------------------------------------------------
     for k, e in enumerate(sounding):
         iv = iv_of(e)
@@ -288,7 +315,8 @@ def analyse3(final: str, cf, bars, cf_position: str, fragment: bool = False, par
                     add("CP3.VERT.THIRD_BEAT", "error", [e.bar], f"{iv.name} on the third quarter")
                 elif not passing and not neighbour:
                     add("CP3.VERT.THIRD_BEAT", "error", [e.bar], f"{iv.name} on the third quarter is not a passing note")
-                elif not (consonant(prev) and consonant(nxt)):
+                elif not ((consonant(prev) or double_passing(k, -1)) and (consonant(nxt) or double_passing(k, 1))
+                          and (consonant(prev) or consonant(nxt))):
                     add("CP3.VERT.THIRD_BEAT", "error", [e.bar], f"{iv.name} on the third quarter without consonant neighbours")
         elif diss:
             # a weak quarter, or the second half of a penultimate bar of halves
@@ -334,6 +362,21 @@ def analyse3(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         if iv.semis > params.spacing_warn_semis:
             add("CP1.SPACING.WIDE", "warning", [e.bar], iv.name)
 
+    # The masters' cadence (cadence_lt_leap; Mozart in S&S p.70, Jeppesen p.126): the leading
+    # tone comes on the next-to-last quarter of the penultimate bar, the line skips down a third
+    # and leaps up a fourth to the final. The leading tone is then the cadential note.
+    lt_escape = escape = None
+    if params.cadence_lt_leap and not fragment:
+        pen_q = [e for e in sounding if e.bar == n - 2]
+        fin_q = [e for e in sounding if e.bar == n - 1]
+        if len(pen_q) >= 2 and fin_q and None not in (pen_q[-2].pitch, pen_q[-1].pitch, fin_q[0].pitch):
+            lt, esc, fn = pen_q[-2], pen_q[-1], fin_q[0]
+            a_iv, a_d = melodic(lt.pitch, fn.pitch)
+            b_iv, b_d = melodic(lt.pitch, esc.pitch)
+            c_iv, c_d = melodic(esc.pitch, fn.pitch)
+            if a_iv.size == 2 and a_d > 0 and b_iv.size == 3 and b_d < 0 and c_iv.size == 4 and c_d > 0:
+                lt_escape, escape = lt, esc
+
     # ---- moves across the bar line (first-species motion rules) -------------
     similar_moves = total_moves = 0
     for k in range(len(sounding) - 1):
@@ -362,7 +405,9 @@ def analyse3(final: str, cf, bars, cf_position: str, fragment: bool = False, par
                         for x in (cpt_iv, cf_iv))):
             add("CP1.LEAP.SIMULTANEOUS", "warning", [e.bar, f.bar], f"cpt {cpt_iv.name}, cf {cf_iv.name}")
         if pc_b in ("1", "8") and mo == "contrary" and a.semis > b.semis:
-            if cpt_iv.size >= 3:
+            if cpt_iv.size >= 3 and e is escape:
+                pass                                     # the masters' cadence (cadence_lt_leap)
+            elif cpt_iv.size >= 3:
                 add("CP1.PERFECT.LEAP_INTO_OCTAVE", "error", [e.bar, f.bar], f"cpt skips {cpt_iv.name}")
             elif cf_iv.size >= 3:
                 add("CP1.PERFECT.LEAP_INTO_OCTAVE", "info", [e.bar, f.bar], "only the fixed cantus skips (tolerated)")
@@ -511,6 +556,8 @@ def analyse3(final: str, cf, bars, cf_position: str, fragment: bool = False, par
     # ---- mode membership --------------------------------------------------------
     pen = [e for e in sounding if e.bar == n - 2]
     last_pen = pen[-1] if pen else None
+    if lt_escape is not None:
+        last_pen = lt_escape                             # the masters' cadence (cadence_lt_leap)
     for e in sounding:
         p = e.pitch
         if p is None or p.alter == 0:
@@ -542,14 +589,17 @@ def analyse3(final: str, cf, bars, cf_position: str, fragment: bool = False, par
     else:
         deferred.add("CP3.OPEN.INTERVAL")
     fin = down.get(n - 1)
+    # the masters' Phrygian close on a fifth (phrygian_fifth_close; Jeppesen p.112 rule 2)
+    phr = (params.phrygian_fifth_close and final == "E" and cf_position == "lower" and fin is not None
+           and fin.pitch is not None and iv_of(fin).quality == "P" and iv_of(fin).simple == 5)
     if fin is not None and fin.pitch is not None:
-        if perfect_class(iv_of(fin)) not in params.closing_classes:
+        if perfect_class(iv_of(fin)) not in params.closing_classes and not phr:
             add("CP1.CLOSE.INTERVAL", "error", [n - 1], iv_of(fin).name)
     else:
         deferred.add("CP1.CLOSE.INTERVAL")
     if last_pen is not None and last_pen.pitch is not None and fin is not None and fin.pitch is not None:
         pen_iv = iv_of(last_pen)
-        want = ("M", 6) if cf_position == "lower" else ("m", 3)
+        want = ("M", 3) if phr else ("M", 6) if cf_position == "lower" else ("m", 3)
         unraised = "m" if cf_position == "lower" else "M"  # accepted where the raise is optional (gran-lectures)
         ok_q = pen_iv.quality == want[0] or (params.leading_tone != "error" and pen_iv.quality == unraised)
         if not (ok_q and pen_iv.simple == want[1]):

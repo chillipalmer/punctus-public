@@ -213,6 +213,8 @@ All first- and second-species parameters still apply, except as listed. CP2.PERF
 | `dissonant_neighbour` | lower | none | lower | Jeppesen pp.124–125; Fux (none shown) |
 | `cambiata_up` | error | error | error | S&S p.63 allows it |
 | `double_neighbour` | no | no | no | S&S pp.59–62 allow it |
+| `double_passing` | no | no | no | S&S Ex. 3-41a; on in `salzer-schachter` (rule-profile-comparison.md §10) |
+| `cadence_lt_leap` | no | no | **yes** | Mozart (S&S p.70), Jeppesen p.126; also on in `salzer-schachter` (§10) |
 | `near_perfects` | error | off | warning | S&S p.64; Cherubini p.16; Jeppesen p.126 |
 | `downbeat_perfect_run` | warning | off | off | S&S pp.64–65 |
 | `open_imperfect_after_rest` | no | no | yes | Jeppesen p.125 |
@@ -224,7 +226,7 @@ All first- and second-species parameters still apply, except as listed. CP2.PERF
 | `mel_leap_severity` | warning | suggestion | warning | as second species |
 | `ambitus_warn_semis` | 17 | 17 | 17 | [P] |
 
-`salzer-schachter` sets `dissonant_neighbour` = both, `third_beat` = passing_or_neighbour, `double_neighbour` = yes and `cambiata_up` = off, plus the first-species settings of `rule-profile-comparison.md` §9.
+`salzer-schachter` sets `dissonant_neighbour` = both, `third_beat` = passing_or_neighbour, `double_neighbour` = yes, `cambiata_up` = off, and the masters' allowances `double_passing`, `cadence_lt_leap` and `major_sixth_up` = off (rule-profile-comparison.md §10), plus the first-species settings of `rule-profile-comparison.md` §9.
 
 The defaults the maintainer's view would change are open questions Q33 (`dissonant_neighbour`), Q34 (`third_beat`) and Q35 (`near_perfects`); Q36 covers the lighter melodic rules.
 

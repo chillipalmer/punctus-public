@@ -194,6 +194,7 @@ All earlier parameters still apply. CP2 and CP3 rules do not apply to fourth spe
 | `max_untied_run` / `broken_run` | 2 / warning | 2 / warning | 2 / warning | Cherubini p.18 |
 | `suspended_fifths_4_5` | warning | off | error | Fux Fig.76 (Q57) |
 | `minor_sixth_down` (also third and fifth species) | warning | off | error | Fux Figs.57, 75 (Q56) |
+| `major_sixth_up` (every species) | error | error | error | Fux/Mann p.37; off in `salzer-schachter` (rule-profile-comparison.md §10) |
 | `sync_share` | suggestion (below 3/4) | off | suggestion | [P] |
 | `susp_9_8` | suggestion | off | error | S&S p.81; Fux pp.56–57; Jeppesen p.132 |
 | `susp_2_1` | warning | off | error | S&S p.81; Fux pp.56–57, 59; Jeppesen p.132 |

@@ -182,6 +182,17 @@ class Params:
     # Added 2026-12-07 (Q11): B-flat and B-natural close together in one line [P]
     flat_mixed: str = "warning"                # MEL.FLAT.MIXED: off|suggestion|warning
     flat_mixed_window: int = 4                 # ...when they are at most this many notes apart
+    # Added 2026-12-09, the project owner's decision to accept the masters' own exceptions in
+    # their profiles: the opening unison left by a skip of the counterpoint (Jeppesen pp.112-113,
+    # three of his own first-species examples; Kirnberger in Gauldin 18c p.45). Off = Fux p.39.
+    opening_unison_leap: bool = False
+    # MEL.INTERVAL.FORBIDDEN for a rising major sixth: an error (Fux/Mann p.37), or lower or off where
+    # the masters write it (S&S's own settings, Mozart, Kirnberger, Prout, Kitson). Every species
+    # reads it (rule-profile-comparison.md section 10).
+    major_sixth_up: str = "error"             # off | suggestion | warning | error
+    # The Phrygian close on a fifth with the counterpoint above, reached from a major third
+    # (Jeppesen p.112 rule 2 and his own examples pp.113, 150). Every species reads it.
+    phrygian_fifth_close: bool = False
 
 
 def flat_mixed(line, window: int):
@@ -290,7 +301,9 @@ def analyse(final: str, cf, cpt, cf_position: str, fragment: bool = False, param
         if a.size == 1:
             cpt_iv, _ = melodic(cpt[i], cpt[i + 1])
             cf_iv, _ = melodic(cf[i], cf[i + 1])
-            if cpt_iv.size >= 3:
+            if cpt_iv.size >= 3 and i == 0 and not fragment and params.opening_unison_leap:
+                pass                                     # allowed by the profile
+            elif cpt_iv.size >= 3:
                 add("CP1.UNISON.LEFT_BY_SKIP", "error", [i + 1, i + 2], f"cpt skips {cpt_iv.name}")
             elif cf_iv.size >= 3:
                 add("CP1.UNISON.LEFT_BY_SKIP", "info", [i + 1, i + 2], "only the fixed cantus skips (tolerated, p.39)")
@@ -362,7 +375,9 @@ def analyse(final: str, cf, cpt, cf_position: str, fragment: bool = False, param
         if iv.size == 1 and iv.quality != "P":
             ok = False
         if not ok:
-            add("MEL.INTERVAL.FORBIDDEN", "error", [i + 1, j + 1], f"{iv.name} {'up' if d > 0 else 'down'}")
+            sev = params.major_sixth_up if (iv.name == "M6" and d > 0) else "error"
+            if sev != "off":
+                add("MEL.INTERVAL.FORBIDDEN", sev, [i + 1, j + 1], f"{iv.name} {'up' if d > 0 else 'down'}")
         if iv.size == 1 and iv.quality == "P":
             reps += 1
             if k > 0 and notes[k - 1][0] == i - 1 and notes[k - 1][1].midi == p.midi:
@@ -503,14 +518,17 @@ def analyse(final: str, cf, cpt, cf_position: str, fragment: bool = False, param
             add("CP1.OPEN.INTERVAL", "error", [1], iv.name)
     else:
         deferred.add("CP1.OPEN.INTERVAL")
+    # the masters' Phrygian close on a fifth (phrygian_fifth_close; Jeppesen p.112 rule 2)
+    phr = (params.phrygian_fifth_close and final == "E" and cf_position == "lower" and have[n - 1]
+           and ivs[n - 1].quality == "P" and ivs[n - 1].simple == 5)
     if have[n - 1]:
-        if perfect_class(ivs[n - 1]) not in params.closing_classes:
+        if perfect_class(ivs[n - 1]) not in params.closing_classes and not phr:
             add("CP1.CLOSE.INTERVAL", "error", [n], ivs[n - 1].name)
     else:
         deferred.add("CP1.CLOSE.INTERVAL")
     if have[n - 2] and have[n - 1]:
         pen = ivs[n - 2]
-        want = ("M", 6) if cf_position == "lower" else ("m", 3)
+        want = ("M", 3) if phr else ("M", 6) if cf_position == "lower" else ("m", 3)
         unraised = "m" if cf_position == "lower" else "M"  # accepted where the raise is optional (gran-lectures)
         ok_q = pen.quality == want[0] or (params.leading_tone != "error" and pen.quality == unraised)
         if not (ok_q and pen.simple == want[1]):

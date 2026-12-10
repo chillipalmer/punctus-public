@@ -127,18 +127,20 @@ export const motionRules: Rule[] = [
     { cases: ["counterpoint", "cantus"] },
   ),
   // Fux p.39: leaving a unison by skip
+  // The masters leave the opening unison by skip (opening_unison_leap, rule-profile-comparison §10)
   pairRule(
     "CP1.UNISON.LEFT_BY_SKIP",
-    (p, _c, out) => {
+    (p, ctx, out, params) => {
       if (p.a.size !== 1) return;
-      if (skipOf(p.cp1, p.cp2))
+      if (skipOf(p.cp1, p.cp2)) {
+        if (p.i === 0 && !ctx.fragment && params.opening_unison_leap) return;
         out.push(
           bars(p.i + 1, p.i + 2, `cpt skips ${intervalName(mel(p.cp1, p.cp2))}`, "counterpoint"),
         );
-      else if (skipOf(p.cf1, p.cf2))
+      } else if (skipOf(p.cf1, p.cf2))
         out.push(bars(p.i + 1, p.i + 2, "only the fixed cantus skips", "cantus"));
     },
-    { cases: ["counterpoint", "cantus"] },
+    { cases: ["counterpoint", "cantus"], version: "1.1.0" },
   ),
   // Fux pp.37–38: tenth to octave, upper voice down by step, lower up by step
   pairRule("CP1.BATTUTA", (p, ctx, out) => {

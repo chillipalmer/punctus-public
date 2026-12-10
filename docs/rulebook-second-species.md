@@ -172,7 +172,7 @@ Changes for second species:
 * **Ambitus** [P]. The warning moves from beyond a tenth to beyond an eleventh (`ambitus_warn_semis` = 17), because Fux's own Fig.37 spans an eleventh. The error stays beyond a twelfth.
 
 **MEL.INTERVAL.FORBIDDEN: the descending minor sixth (Q56)**
-* Fux leaps down a minor sixth in his own Figs.41 (bar 12) and 42 (bar 9). As in species 3–5, parameter `minor_sixth_down` sets its severity: warning in S, off in L, error in R. Every other forbidden interval stays an error. Second-species ruleVersion 2.1.0 (2026-12-08).
+* Fux leaps down a minor sixth in his own Figs.41 (bar 12) and 42 (bar 9). As in species 3–5, parameter `minor_sixth_down` sets its severity: warning in S, off in L, error in R. Every other forbidden interval stays an error, except the rising major sixth, which parameter `major_sixth_up` sets in every species (error by default, off in `salzer-schachter`, which follows the masters; rule-profile-comparison.md §10, ruleVersion 2.5.0). Second-species ruleVersion 2.1.0 (2026-12-08).
 * Fixtures: X-FUX-FIG41, X-FUX-FIG41-LIT, X-FUX-FIG42, X-FUX-FIG42-LIT.
 
 **CP2.MEL.REPEAT: no repeated notes**

@@ -655,6 +655,20 @@ export function analyse5(
         ok = passing && consonant(prev) && consonant(nxt);
         why = "only a passing note between consonances";
       }
+      // the masters' neighbour after an accented half (third_quarter_neighbour; Zarlino)
+      if (
+        !ok &&
+        params.third_quarter_neighbour &&
+        a.size === 2 &&
+        b.size === 2 &&
+        a.direction !== b.direction &&
+        prev.pos === 0 &&
+        prev.dur === 4 &&
+        prev.bar === e.bar &&
+        consonant(prev) &&
+        consonant(nxt)
+      )
+        ok = true;
       if (!ok)
         add(
           "CP5.VERT.THIRD_QUARTER",
@@ -1009,14 +1023,23 @@ export function analyse5(
       add("CP5.OPEN.INTERVAL", "error", [first.bar], ivName(iv), [first]);
   } else deferred.add("CP5.OPEN.INTERVAL");
   const fin = atp(n - 1, 0);
+  // the masters' Phrygian close on a fifth (phrygian_fifth_close; Jeppesen p.112 rule 2)
+  const finIv = fin && fin.pitch ? (ivOf(fin) as Interval) : null;
+  const phr =
+    params.phrygian_fifth_close &&
+    final === "E" &&
+    cfPosition === "lower" &&
+    finIv !== null &&
+    finIv.quality === "P" &&
+    finIv.simple === 5;
   if (fin && fin.pitch) {
     const iv = ivOf(fin) as Interval;
-    if (!(params.closing_classes as readonly string[]).includes(perfectClass(iv) ?? ""))
+    if (!phr && !(params.closing_classes as readonly string[]).includes(perfectClass(iv) ?? ""))
       add("CP1.CLOSE.INTERVAL", "error", [n - 1], ivName(iv), [fin]);
   } else deferred.add("CP1.CLOSE.INTERVAL");
   if (cad && cad.pitch && fin && fin.pitch) {
     const pen = ivOf(cad) as Interval;
-    const [q, s] = cfPosition === "lower" ? ["M", 6] : ["m", 3];
+    const [q, s] = phr ? ["M", 3] : cfPosition === "lower" ? ["M", 6] : ["m", 3];
     // the unraised quality is accepted where the raise is optional (gran-lectures)
     const unraised = cfPosition === "lower" ? "m" : "M";
     const okQ = pen.quality === q || (params.leading_tone !== "error" && pen.quality === unraised);

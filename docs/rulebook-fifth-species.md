@@ -216,6 +216,7 @@ All earlier parameters still apply. CP2 rules and the CP3 rules not named above 
 | `half_after_quarter` | error | off | error | Jeppesen p.142 |
 | `dissonant_neighbour` | lower, or upper before a long note | lower (Q59) | lower, or upper before a long note | Jeppesen p.144; Fux |
 | `third_quarter` | passing | passing | after_half_descending | Fux pp.50–51; Jeppesen pp.143–144 |
+| `third_quarter_neighbour` | no | no | **yes** | Zarlino (Gauldin 16c p.284): also a dissonant neighbour after an accented half (rule-profile-comparison.md §10) |
 | `cambiata_up` | error | error | error | Jeppesen p.146 |
 | `unison_exit` | warning | off | warning | S&S p.106 |
 | `accented_octaves` | warning | off | warning | S&S p.106 |

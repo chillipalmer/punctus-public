@@ -1,5 +1,5 @@
 {
-  "version": "0.10.0",
+  "version": "0.11.0",
   "profile": "strict-fux-2v",
   "notes": "Third species (4:1), two voices. Pitch spelling in scientific notation (C4 = middle C). Bars are separated by '|'; a bar holds four quarter notes; the last bar one whole note; the penultimate bar two half notes or one whole note only where the profile allows it. 'r' = a quarter rest (opening quarters of the first bar only). '_' = note not yet entered. 'bar' is the first bar of the finding's range. 'profile' defaults to strict-fux-2v; 'params' overrides single parameters. Fragments skip opening, cadence and whole-line rules. Checked by tools/ts_reference.py. The X-FUX fixtures are Fux's Figs.55-60 (open question Q29), also shown in the app as model solutions (src/library/models.ts); the rest are original.",
   "changelog": [
@@ -52,6 +52,11 @@
       "version": "0.10.0",
       "date": "2026-12-09",
       "change": "Albrechtsberger's settings (1790) and Bellermann's (1862) from Schenker's reprints, judged by strict. No existing expectation changed."
+    },
+    {
+      "version": "0.11.0",
+      "date": "2026-12-09",
+      "change": "The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md §10): new options double_passing (salzer-schachter) and cadence_lt_leap (salzer-schachter, renaissance-vocal), off in every other profile. Expectations changed: X-CHE-EX61A bar 9, X-DUBOIS-3A bars 8 and 12, X-DUBOIS-3C bar 8, X-LEHMANN-FIG41 bar 4 (CP3.VERT.THIRD_BEAT gone) and X-DUBOIS-3D bar 15 (cadence errors gone). New: REN3-LT-LEAP, SS3-LT-LEAP, O3-LT-LEAP, SS3-DOUBLE-PASSING (and -STRICT)."
     }
   ],
   "fixtures": [
@@ -2034,7 +2039,7 @@
     },
     {
       "id": "X-CHE-EX61A",
-      "description": "Cherubini Ex.61, his model lesson in the third order (subject in the bass, counterpoint above), C major, judged by the salzer-schachter profile (a major-key example is never judged by the modal profiles). Bar 9 (C5 Bb4 A4 G4 over E3) puts a fourth on the third quarter: an error here.",
+      "description": "Cherubini Ex.61, his model lesson in the third order (subject in the bass, counterpoint above), C major, judged by the salzer-schachter profile (a major-key example is never judged by the modal profiles). Bar 9 (C5 Bb4 A4 G4 over E3) fills a fourth with two passing dissonances in a row, which the profile accepts as the masters write it (double_passing; S&S's own Ex. 3-41a does the same).",
       "provenance": "source exemplar (public-domain 1835 music, Clarke's English translation 1854; read from the page images of the project's scan, Cherubini's printed interval figures checked where he gives them; transcription notes in docs/historical-examples.md)",
       "sources": [
         "Cherubini/Clarke p.17 Ex.61"
@@ -2077,11 +2082,6 @@
           "rule": "MEL.FLAT.MIXED",
           "severity": "warning",
           "bar": 8
-        },
-        {
-          "rule": "CP3.VERT.THIRD_BEAT",
-          "severity": "error",
-          "bar": 9
         },
         {
           "rule": "MEL.LEAP.CONSECUTIVE_STRICT",
@@ -2236,7 +2236,7 @@
     },
     {
       "id": "X-DUBOIS-3A",
-      "description": "Dubois, Traité de contrepoint et de fugue p.15, his worked example 3A (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in F major; transposed here to C major. The subject modulates. The third quarters of bars 8 and 12 are dissonant (checked against the scan), which the profile counts as an error.",
+      "description": "Dubois, Traité de contrepoint et de fugue p.15, his worked example 3A (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in F major; transposed here to C major. The subject modulates. Bars 8 and 12 have two passing dissonances in a row (checked against the scan), which the profile accepts as the masters write it (double_passing).",
       "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
       "sources": [
         "Dubois, Traité de contrepoint et de fugue (1901) p.15"
@@ -2296,11 +2296,6 @@
           "bar": 8
         },
         {
-          "rule": "CP3.VERT.THIRD_BEAT",
-          "severity": "error",
-          "bar": 8
-        },
-        {
           "rule": "MEL.LEAP.CONSECUTIVE_STRICT",
           "severity": "warning",
           "bar": 8
@@ -2323,11 +2318,6 @@
         {
           "rule": "CP3.MEL.LOWER_THIRD_RECOVERY",
           "severity": "suggestion",
-          "bar": 12
-        },
-        {
-          "rule": "CP3.VERT.THIRD_BEAT",
-          "severity": "error",
           "bar": 12
         },
         {
@@ -2432,7 +2422,7 @@
     },
     {
       "id": "X-DUBOIS-3C",
-      "description": "Dubois, Traité de contrepoint et de fugue p.15, his worked example 3C (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in D minor; transposed here to A minor. The third quarter of bar 8 is dissonant (checked against the scan).",
+      "description": "Dubois, Traité de contrepoint et de fugue p.15, his worked example 3C (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in D minor; transposed here to A minor. Bar 8 has two passing dissonances in a row (checked against the scan), which the profile accepts as the masters write it (double_passing).",
       "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
       "sources": [
         "Dubois, Traité de contrepoint et de fugue (1901) p.15"
@@ -2474,11 +2464,6 @@
         {
           "rule": "CP3.MEL.LOWER_THIRD_RECOVERY",
           "severity": "suggestion",
-          "bar": 8
-        },
-        {
-          "rule": "CP3.VERT.THIRD_BEAT",
-          "severity": "error",
           "bar": 8
         },
         {
@@ -2530,7 +2515,7 @@
     },
     {
       "id": "X-DUBOIS-3D",
-      "description": "Dubois, Traité de contrepoint et de fugue p.15, his worked example 3D (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G minor; transposed here to A minor. The bass closes by leaping up from the dominant to the tonic, which S&S's cadence rules reject.",
+      "description": "Dubois, Traité de contrepoint et de fugue p.15, his worked example 3D (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G minor; transposed here to A minor. The bass closes with the leading tone on the third quarter, a third down and a fourth up to the tonic, which the profile accepts as the masters write it (cadence_lt_leap; Mozart in S&S p.70).",
       "provenance": "source exemplar (public-domain 1901 music text; read from the page images of archive.org traitdecontrep00dub; transcription notes in docs/historical-examples.md)",
       "sources": [
         "Dubois, Traité de contrepoint et de fugue (1901) p.15"
@@ -2625,30 +2610,15 @@
           "bar": 14
         },
         {
-          "rule": "CP1.CAD.APPROACH",
-          "severity": "error",
-          "bar": 15
-        },
-        {
-          "rule": "CP1.CAD.PENULT_INTERVAL",
-          "severity": "error",
-          "bar": 15
-        },
-        {
           "rule": "CP1.MODE.FICTA_NONCADENTIAL",
           "severity": "warning",
-          "bar": 15
-        },
-        {
-          "rule": "CP1.PERFECT.LEAP_INTO_OCTAVE",
-          "severity": "error",
           "bar": 15
         }
       ]
     },
     {
       "id": "X-LEHMANN-FIG41",
-      "description": "Lehmann, Simple Counterpoint in Forty Lessons p.11, his Fig.41 (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in E major; transposed here to C major. The third quarter of bar 4 is a passing fourth below the subject, which Lehmann allows and S&S do not.",
+      "description": "Lehmann, Simple Counterpoint in Forty Lessons p.11, his Fig.41 (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in E major; transposed here to C major. Bar 4 fills a fourth with two passing dissonances in a row (a diminished fifth, then a fourth on the third quarter), which the profile accepts as the masters write it (double_passing).",
       "provenance": "source exemplar (public domain in the US, UK and EU; read from the figure images of Project Gutenberg ebook 16342; transcription notes in docs/historical-examples.md)",
       "sources": [
         "Lehmann, A Treatise on Simple Counterpoint in Forty Lessons (Schirmer) p.11 Fig.41"
@@ -2690,11 +2660,6 @@
         {
           "rule": "CP1.CLIMAX.COINCIDENT",
           "severity": "suggestion",
-          "bar": 4
-        },
-        {
-          "rule": "CP3.VERT.THIRD_BEAT",
-          "severity": "error",
           "bar": 4
         }
       ]
@@ -2878,6 +2843,140 @@
           "rule": "MEL.LEAP.RUN",
           "severity": "suggestion",
           "bar": 12
+        }
+      ]
+    },
+    {
+      "id": "REN3-LT-LEAP",
+      "description": "The masters' cadence below the cantus: the leading tone C#4 on the third quarter of the penultimate bar, then A3 and a leap of a fourth up to the final (as Mozart writes it, S&S p.70, and Jeppesen p.126). Allowed by renaissance-vocal (cadence_lt_leap): the leading tone is the cadential note. The outline F3..C#4 is the usual warning.",
+      "provenance": "original (Punctus)",
+      "sources": [
+        "S&S p.70 Ex. 3-41g (Mozart)",
+        "Jeppesen p.126"
+      ],
+      "final": "D",
+      "cfPosition": "upper",
+      "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+      "cpt": "r D3 F3 E3 | D3 E3 F3 G3 | A3 B3 C4 A3 | G3 A3 B3 C4 | D4 C4 A3 B3 | C4 D4 C4 A3 | E4 D4 C4 B3 | A3 G3 F3 G3 | A3 B3 C#4 A3 | D4",
+      "fragment": false,
+      "profile": "renaissance-vocal",
+      "expect": [
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 7
+        },
+        {
+          "rule": "MEL.OUTLINE.TRITONE",
+          "severity": "warning",
+          "bar": 8
+        }
+      ]
+    },
+    {
+      "id": "SS3-LT-LEAP",
+      "description": "REN3-LT-LEAP under salzer-schachter, which also allows the masters' cadence (cadence_lt_leap).",
+      "provenance": "original (Punctus)",
+      "sources": [
+        "S&S p.70 Ex. 3-41g (Mozart)",
+        "Jeppesen p.126"
+      ],
+      "final": "D",
+      "cfPosition": "upper",
+      "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+      "cpt": "r D3 F3 E3 | D3 E3 F3 G3 | A3 B3 C4 A3 | G3 A3 B3 C4 | D4 C4 A3 B3 | C4 D4 C4 A3 | E4 D4 C4 B3 | A3 G3 F3 G3 | A3 B3 C#4 A3 | D4",
+      "fragment": false,
+      "profile": "salzer-schachter",
+      "expect": [
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 7
+        },
+        {
+          "rule": "MEL.OUTLINE.TRITONE",
+          "severity": "warning",
+          "bar": 8
+        }
+      ]
+    },
+    {
+      "id": "O3-LT-LEAP",
+      "description": "REN3-LT-LEAP under strict, which keeps Fux's cadence: the counterpoint leaps into the final, the penultimate note is a fifth, and the C# is not the cadential note.",
+      "provenance": "original (Punctus)",
+      "sources": [
+        "Fux/Mann p.51"
+      ],
+      "final": "D",
+      "cfPosition": "upper",
+      "cf": "D4 F4 E4 G4 F4 A4 G4 F4 E4 D4",
+      "cpt": "r D3 F3 E3 | D3 E3 F3 G3 | A3 B3 C4 A3 | G3 A3 B3 C4 | D4 C4 A3 B3 | C4 D4 C4 A3 | E4 D4 C4 B3 | A3 G3 F3 G3 | A3 B3 C#4 A3 | D4",
+      "fragment": false,
+      "expect": [
+        {
+          "rule": "CP1.CAD.APPROACH",
+          "severity": "error",
+          "bar": 9
+        },
+        {
+          "rule": "CP1.CAD.PENULT_INTERVAL",
+          "severity": "error",
+          "bar": 9
+        },
+        {
+          "rule": "CP1.CROSS_RELATION.TRITONE",
+          "severity": "info",
+          "bar": 7
+        },
+        {
+          "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+          "severity": "warning",
+          "bar": 9
+        },
+        {
+          "rule": "CP1.PERFECT.LEAP_INTO_OCTAVE",
+          "severity": "error",
+          "bar": 9
+        },
+        {
+          "rule": "MEL.OUTLINE.TRITONE",
+          "severity": "warning",
+          "bar": 8
+        }
+      ]
+    },
+    {
+      "id": "SS3-DOUBLE-PASSING",
+      "description": "Two passing dissonances in a row: G4 F4 E4 D4 over B3 (a diminished fifth, then a fourth on the third quarter), filling a fourth between consonances. Allowed by salzer-schachter (double_passing), as in S&S's own Ex. 3-41a and the settings of Cherubini, Dubois and Lehmann.",
+      "provenance": "original (Punctus)",
+      "sources": [
+        "S&S p.69 Ex. 3-41a"
+      ],
+      "final": "D",
+      "cfPosition": "lower",
+      "cf": "B3 A3",
+      "cpt": "G4 F4 E4 D4 | C4 D4 E4 C4",
+      "fragment": true,
+      "profile": "salzer-schachter",
+      "expect": []
+    },
+    {
+      "id": "SS3-DOUBLE-PASSING-STRICT",
+      "description": "SS3-DOUBLE-PASSING under strict: the third-quarter dissonance needs consonant notes on both sides (Fux pp.50-51).",
+      "provenance": "original (Punctus)",
+      "sources": [
+        "Fux/Mann pp.50-51"
+      ],
+      "final": "D",
+      "cfPosition": "lower",
+      "cf": "B3 A3",
+      "cpt": "G4 F4 E4 D4 | C4 D4 E4 C4",
+      "fragment": true,
+      "expect": [
+        {
+          "rule": "CP3.VERT.THIRD_BEAT",
+          "severity": "error",
+          "bar": 1
         }
       ]
     }
