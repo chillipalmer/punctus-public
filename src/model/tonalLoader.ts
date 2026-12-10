@@ -52,7 +52,7 @@ export function beatTimes(
   return out;
 }
 
-export function tonalFixtureToScore(f: TonalFixture, profileVersion = "0.2.0"): Score {
+export function tonalFixtureToScore(f: TonalFixture, profileVersion = "0.3.0"): Score {
   const metre = parseMetre(f.metre);
   const cfBars = bars(f.cf);
   const cptBars = bars(f.cpt);

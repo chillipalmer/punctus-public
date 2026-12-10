@@ -15,7 +15,10 @@ const beat = (v: View) =>
   v.bars[0] === v.bars[1] ? `Beat ${v.bars[0]}` : `Beats ${v.bars[0]}–${v.bars[1]}`;
 const at = (v: View) => `Beat ${v.bars[0]}`;
 /** The numeral the finding names (its detail starts with it). */
-const chord = (v: View) => v.detail.split(/[ ,]/)[0] ?? "";
+const chord = (v: View) => {
+  const c = v.detail.split(/[ ,]/)[0] ?? "";
+  return c === "?" ? "no chord of the key" : c;
+};
 
 export const EXPLANATIONS_TN: Record<string, Explanation> = {
   "TN.VERT.DISSONANT": {
@@ -108,6 +111,13 @@ export const EXPLANATIONS_TN: Record<string, Explanation> = {
         : `${at(v)}: the same chord carries over from a weak beat into a strong beat. A new harmony on the strong beat moves the music forward.`,
     why: "Harmony normally changes from a weak beat to a strong one. Holding it sounds static, the more so when the bass does not move.",
     sources: [S(`${K} pp.27-28`), Sex(`${K} Ex.15`)],
+  },
+  "TN.HARM.NO_CHORD": {
+    title: "No chord of the key",
+    message: (v) =>
+      `${at(v)}: ${v.detail.replace("-", " and ")} are consonant, but together they imply no chord of the key. In minor, the dominant needs the raised leading tone.`,
+    why: "Every beat in 1:1 should imply a chord of the key. In minor, Kennan takes the harmony from the harmonic minor, so the dominant is major; a minor v sounds modal here.",
+    sources: [S(`${K} p.14`), S(`${K} p.22`), I("Punctus: Q79, decided by the project owner")],
   },
   "TN.HARM.PIN": {
     title: "Your chord does not fit",

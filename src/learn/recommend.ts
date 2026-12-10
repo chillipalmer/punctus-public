@@ -132,6 +132,7 @@ export const RULE_LESSON: Readonly<Record<string, string>> = {
   "TN.HARM.RETROGRESSION": "10.2",
   "TN.HARM.HELD": "10.2",
   "TN.HARM.PIN": "10.2",
+  "TN.HARM.NO_CHORD": "10.3",
   "TN.LT.RESOLUTION": "10.3",
   "TN.SEVENTH.RESOLUTION": "10.3",
   "TN.OPEN.TONIC": "10.3",
