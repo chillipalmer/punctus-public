@@ -129,14 +129,19 @@ export interface FloridInput {
   /** Per cantus beat (T.METRE). */
   strength: readonly Strength[];
   cf: readonly Pitch[];
-  /** The counterpoint, grouped by cantus beat: `ratio` notes, one on the last beat. */
-  beats: readonly (readonly Pitch[])[];
+  /**
+   * The counterpoint, grouped by cantus beat: `ratio` notes, one on the last beat (null: not
+   * written yet). The harmony layer waits for every note.
+   */
+  beats: readonly (readonly (Pitch | null)[])[];
   ratio: 2 | 3 | 4;
   cfPosition: "lower" | "upper";
   fragment: boolean;
   pins: readonly (string | null)[];
   /** The first beats of an exercise, every beat full (for the solver): no closing rules. */
   prefix?: boolean;
+  /** Only the line and the verticals, no harmony (for the solver, inside a beat). */
+  lineOnly?: boolean;
 }
 
 export interface FloridFinding {
@@ -177,13 +182,15 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
   };
   const C = (i: number) => cf[i] as Pitch;
   const vertical = (i: number, p: Pitch) => interval(C(i), p);
-  const line: [number, number, Pitch][] = [];
+  const line: [number, number, Pitch | null][] = [];
   beats.forEach((b, i) => b.forEach((p, j) => line.push([i, j, p])));
+  const filled = line.filter((x): x is [number, number, Pitch] => x[2] !== null);
 
   // ---- the counterpoint as a line (F.LINE) ------------------------------------------------
   for (let k = 0; k + 1 < line.length; k++) {
-    const [i, , p] = line[k] as [number, number, Pitch];
-    const [i2, , q] = line[k + 1] as [number, number, Pitch];
+    const [i, , p] = line[k] as [number, number, Pitch | null];
+    const [i2, , q] = line[k + 1] as [number, number, Pitch | null];
+    if (p === null || q === null) continue;
     if (midi(p) === midi(q)) {
       add("TN.MEL.REPEAT", i2 + 1, pitchName(p)); // p.38; p.61 (c)
       continue;
@@ -205,11 +212,12 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
         add("TN.MINOR.SIX_SEVEN", i + 1, `lowered 7th ${pitchName(p)} rises`);
     }
   }
-  for (const [i, , p] of line) if (!inKey(key, p)) add("TN.KEY.CHROMATIC", i + 1, pitchName(p));
+  for (const [i, , p] of filled) if (!inKey(key, p)) add("TN.KEY.CHROMATIC", i + 1, pitchName(p));
   for (let k = 0; k + 2 < line.length; k++) {
-    const [, , a] = line[k] as [number, number, Pitch];
-    const [, , b] = line[k + 1] as [number, number, Pitch];
-    const [i2, j2, c] = line[k + 2] as [number, number, Pitch];
+    const [, , a] = line[k] as [number, number, Pitch | null];
+    const [, , b] = line[k + 1] as [number, number, Pitch | null];
+    const [i2, j2, c] = line[k + 2] as [number, number, Pitch | null];
+    if (a === null || b === null || c === null) continue;
     const names = `${pitchName(a)} ${pitchName(b)} ${pitchName(c)}`;
     // step then leap one way (p.15 item 5; p.61 Ex.3a; p.64 Ex.8a)
     if (step(a, b) && leap(b, c) && dir(a, b) === dir(b, c))
@@ -232,12 +240,14 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
     for (let i = 0; i + 1 < n; i++) {
       const b = beats[i] ?? [];
       const nb = beats[i + 1] ?? [];
-      if (b.length === 4 && nb.length && midi(b[2] as Pitch) === midi(nb[0] as Pitch))
-        add("TN2.MEL.ANTICIPATED", i + 2, pitchName(nb[0] as Pitch));
+      const third = b[2];
+      const head = nb[0];
+      if (b.length === 4 && third && head && midi(third) === midi(head))
+        add("TN2.MEL.ANTICIPATED", i + 2, pitchName(head));
     }
 
   // ---- verticals and motion (F.VERT, F.PARALLEL) -----------------------------------------
-  for (const [i, j, p] of line) {
+  for (const [i, j, p] of filled) {
     const [lo, hi] = cfPosition === "lower" ? [C(i), p] : [p, C(i)];
     if (midi(lo) > midi(hi)) add("TN.CROSSING", i + 1); // p.38 direction 2
     const iv = vertical(i, p);
@@ -251,9 +261,10 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
     const cur = beats[i] ?? [];
     const following = beats[i + 1] ?? [];
     const nxt = following[0];
-    if (nxt === undefined || cur.length === 0) continue;
+    if (!nxt || cur.length === 0) continue;
     const b = perf(vertical(i + 1, nxt));
     cur.forEach((p, j) => {
+      if (p === null) return;
       const a = perf(vertical(i, p));
       if (a && a === b && midi(p) !== midi(nxt)) {
         const m = motion(...pair(i, p), ...pair(i + 1, nxt));
@@ -267,7 +278,8 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
       }
     });
     // similar motion into a perfect interval on the beat (p.21; Ex.4d: step above, leap below)
-    const last = cur[cur.length - 1] as Pitch;
+    const last = cur[cur.length - 1];
+    if (!last) continue;
     const [lo1, hi1] = pair(i, last);
     const [lo2, hi2] = pair(i + 1, nxt);
     if (b && motion(lo1, hi1, lo2, hi2) === "similar") {
@@ -282,12 +294,16 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
       add("TN.PERFECT.DIM_TO_PERFECT", i + 2);
     // symmetrical parallels between weak parts of the beat (p.48 item 2b and n.3)
     for (let j = 1; j < Math.min(cur.length, following.length); j++) {
-      const a = perf(vertical(i, cur[j] as Pitch));
-      const c = perf(vertical(i + 1, following[j] as Pitch));
-      if (a && a === c && midi(cur[j] as Pitch) !== midi(following[j] as Pitch)) {
-        const dissonant = [i, i + 1].some(
-          (x) => classify(vertical(x, (beats[x] as Pitch[])[0] as Pitch)) === "dissonant",
-        );
+      const x1 = cur[j];
+      const x2 = following[j];
+      if (!x1 || !x2) continue;
+      const a = perf(vertical(i, x1));
+      const c = perf(vertical(i + 1, x2));
+      if (a && a === c && midi(x1) !== midi(x2)) {
+        const dissonant = [i, i + 1].some((x) => {
+          const h = beats[x]?.[0];
+          return h ? classify(vertical(x, h)) === "dissonant" : false;
+        });
         add(
           "TN2.PARALLEL.OFFBEAT",
           i + 2,
@@ -300,8 +316,10 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
 
   // ---- the harmony layer (F.READING, F.NHT, then 1:1's harmony rules) --------------------
   const have =
-    prefix || (beats.length === n && beats.every((b, i) => b.length === (i === n - 1 ? 1 : ratio)));
-  if (!have || n === 0) return { findings: F, reading: null };
+    filled.length === line.length &&
+    (prefix ||
+      (beats.length === n && beats.every((b, i) => b.length === (i === n - 1 ? 1 : ratio))));
+  if (!have || n === 0 || inp.lineOnly) return { findings: F, reading: null };
   const fragment = prefix || inp.fragment;
   const cands = cf.map((c, i) => {
     let rs = beatReadings(key, c, beats[i] as Pitch[], cfPosition, i === n - 1 && !prefix);

@@ -5,7 +5,7 @@
  * the student's label annotations on the cantus.
  */
 import { parsePitch, type Pitch } from "../music/pitch";
-import { rat, ZERO, type Rational } from "../music/rational";
+import { add, div, mul, rat, ZERO, type Rational } from "../music/rational";
 import { parseKey } from "../counterpoint/tonal/key";
 import { fitRegister } from "./fixtureLoader";
 import { SCHEMA_VERSION, type Metre, type MusicEvent, type Score, type Voice } from "./types";
@@ -20,7 +20,13 @@ export interface TonalFixture {
   cpt: string;
   harmony?: string;
   fragment?: boolean;
+  /**
+   * Florid counterpoint (rulebook-tonal-florid.md): the counterpoint's notes per cantus beat,
+   * 2, 3 or 4, and one against the last; its "|" are only for reading. Omitted: 1:1.
+   */
+  ratio?: number;
 }
+
 
 /** "4/4", "3/4", "2/2", "4/2", "C" as a metre counted in bars (model/types.ts Metre). */
 export function parseMetre(s: string): Metre {
@@ -52,13 +58,17 @@ export function beatTimes(
   return out;
 }
 
-export function tonalFixtureToScore(f: TonalFixture, profileVersion = "0.3.0"): Score {
+export function tonalFixtureToScore(f: TonalFixture, profileVersion = "0.4.0"): Score {
   const metre = parseMetre(f.metre);
   const cfBars = bars(f.cf);
   const cptBars = bars(f.cpt);
   const shape = cfBars.map((b) => b.length);
-  if (cptBars.map((b) => b.length).join() !== shape.join())
+  const ratio = f.ratio ?? 1;
+  if (ratio === 1 && cptBars.map((b) => b.length).join() !== shape.join())
     throw new RangeError(`${f.id}: the voices have different bars`);
+  const beatsN = shape.reduce((a, b) => a + b, 0);
+  if (ratio > 1 && cptBars.flat().length !== (beatsN - 1) * ratio + 1)
+    throw new RangeError(`${f.id}: the counterpoint needs ${ratio} notes a beat and one at the end`);
   const first = shape[0] ?? 0;
   if (first < metre.beats) metre.pickup = rat(first, metre.beats);
   const times = beatTimes(shape, metre.beats);
@@ -97,7 +107,11 @@ export function tonalFixtureToScore(f: TonalFixture, profileVersion = "0.3.0"): 
     events,
   });
   const cantus = voice("cf", "cantus", line(cfBars.flat(), "cf", true, true));
-  const cpt = voice("cpt", "counterpoint", line(cptBars.flat(), "cpt", false, false));
+  const cpt = voice(
+    "cpt",
+    "counterpoint",
+    ratio === 1 ? line(cptBars.flat(), "cpt", false, false) : florid(cptBars.flat(), times, ratio),
+  );
   const stamp = "1970-01-01T00:00:00.000Z";
   return {
     schemaVersion: SCHEMA_VERSION,
@@ -111,8 +125,8 @@ export function tonalFixtureToScore(f: TonalFixture, profileVersion = "0.3.0"): 
     context: {
       exerciseId: f.id,
       type: "compose-counterpoint",
-      species: 1,
-      ratio: [1, 1],
+      species: ratio === 1 ? 1 : ratio === 4 ? 3 : 2,
+      ratio: [ratio, 1],
       cantusVoiceId: "cf",
       fragment: f.fragment ?? false,
       practiceMode: "guided",
@@ -122,4 +136,36 @@ export function tonalFixtureToScore(f: TonalFixture, profileVersion = "0.3.0"): 
     createdAt: stamp,
     modifiedAt: stamp,
   };
+}
+
+/**
+ * The florid counterpoint's events: `ratio` equal notes in each cantus beat, and one note held
+ * as long as the last cantus note. "_" is an empty slot.
+ */
+function florid(
+  tokens: readonly string[],
+  times: readonly { onset: Rational; duration: Rational }[],
+  ratio: number,
+): MusicEvent[] {
+  const out: MusicEvent[] = [];
+  let k = 0;
+  times.forEach((t, i) => {
+    const parts = i === times.length - 1 ? 1 : ratio;
+    const d = div(t.duration, rat(parts));
+    for (let j = 0; j < parts; j++) {
+      const tok = tokens[k++] ?? "_";
+      const base = {
+        id: `cpt${i + 1}${parts > 1 ? `.${j + 1}` : ""}`,
+        onset: add(t.onset, mul(d, rat(j))),
+        duration: d,
+        locked: false,
+      };
+      out.push(
+        tok === "_"
+          ? { ...base, kind: "slot" }
+          : { ...base, kind: "note", pitch: parsePitch(tok), tieToNext: false },
+      );
+    }
+  });
+  return out;
 }

@@ -4,7 +4,13 @@ import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 import { parsePitch, type Pitch } from "../../music/pitch";
-import { analyseFlorid, floridDefaults, floridNumerals } from "./florid";
+import { analyseFlorid, FLORID_RULES, floridDefaults, floridNumerals } from "./florid";
+import { analyse } from "../analysis";
+import { tonalFixtureToScore } from "../../model/tonalLoader";
+import { explain } from "../../feedback/explanations";
+import { EXPLANATIONS_TN2 } from "../../feedback/tonalFlorid";
+import { EXPLANATIONS_TN } from "../../feedback/tonal";
+import { resolveProfile } from "../profiles";
 import { keyOf, parseKey } from "./key";
 import type { Strength } from "./rules";
 
@@ -173,4 +179,47 @@ describe("tonal florid engine against tools/tn2_reference.py", () => {
     });
     expect(rules.size).toBeGreaterThan(20);
   }, 120_000);
+});
+
+describe("tonal florid exercises on the score model", () => {
+  const profile = resolveProfile({ id: "kennan-tonal-1to1", version: "0.4.0" });
+  it("the profile gives every florid rule the fixtures' severity", () => {
+    for (const [rule, cases] of Object.entries(FLORID_RULES)) {
+      const s = profile.rules[rule];
+      expect(s?.enabled, rule).toBe(true);
+      for (const c of cases ?? [undefined])
+        expect(c ? s?.cases?.[c] : s?.severity, `${rule} ${c ?? ""}`).toBe(floridDefaults(rule, c));
+    }
+  });
+  for (const f of fixtures)
+    it(`${f.id} through analyse()`, () => {
+      const score = tonalFixtureToScore({ ...f, cfPosition: f.cfPosition });
+      const r = analyse(score);
+      expect(r.unsupported).toBeUndefined();
+      const got = [...new Set(r.findings.map((x) => `${x.ruleId}|${x.severity}|${x.bars[1]}`))];
+      const want = [...new Set(f.expect.map((e) => `${e.rule}|${e.severity}|${e.beat}`))];
+      expect(got.sort()).toEqual(want.sort());
+      if (f.analysis) expect(r.harmony).toEqual(f.analysis.replaceAll("|", " ").split(/\s+/));
+      for (const x of r.findings) {
+        const { title, text } = explain(score, x);
+        expect(title, x.id).not.toBe(x.ruleId);
+        expect(text, `${f.id} ${x.id}`).not.toMatch(/undefined|\bNaN\b|missing|unknown|\bnull\b/);
+      }
+    });
+  it("every florid rule has an explanation with a source", () => {
+    for (const rule of Object.keys(FLORID_RULES)) {
+      const ex = EXPLANATIONS_TN2[rule] ?? EXPLANATIONS_TN[rule];
+      expect(ex, rule).toBeDefined();
+      expect(ex?.sources.length, rule).toBeGreaterThan(0);
+    }
+  });
+  it("shows numerals as the beats fill, and judges the harmony at the end", () => {
+    const f = fixtures[0] as Fx;
+    const tokens = barsOf(f.cpt).flat();
+    const blank = tokens.map((t, k) => (k < 4 ? t : "_")).join(" ");
+    const r = analyse(tonalFixtureToScore({ ...f, cpt: blank }));
+    expect(r.harmony?.slice(0, 2).every((x) => x !== null)).toBe(true);
+    expect(r.harmony?.[2]).toBeNull();
+    expect(r.deferred.map((d) => d.ruleId)).toContain("TN.HARM");
+  });
 });
