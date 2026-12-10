@@ -229,6 +229,9 @@ All first-species parameters still apply (first-species chapter §5), except as 
 | `weak_unison_skip` (fux-literal) | warning | **suggestion** | warning | Fux Fig.46 (added with §8) |
 | `ternary_dissonant_beats` (3:1 only) | {2} | {2} | {} | Fux p.49; S&S pp.76–77 = {2, 3}; Jeppesen p.119 = {} |
 | `accented_save_step` | false | false | false | S&S pp.41–42 (true in `salzer-schachter`) |
+| `dissonant_neighbour` | none | none | none | Fux p.41; S&S p.40 (passing notes only); both in `prout` (Prout §171, auxiliary notes; in 3:1 §237) |
+| `passing_leap_third` | false | false | false | true in `prout`: a weak-beat dissonance reached by step and left by a third the other way, to a note a step from the downbeat, counterpoint above (Prout §§165–166) |
+| `changing_notes` (3:1 only) | false | false | false | true in `prout`: the second and third notes a step either side of the next downbeat, a third apart, either dissonant (Prout §237) |
 
 `gran-lectures` and `salzer-schachter` set only a few of these; their settings are listed in `rule-profile-comparison.md` §8 and §9. `kennan-tonal-1to1` has no second-species settings. Tonal 2:1 belongs to Phase 7 (§7).
 

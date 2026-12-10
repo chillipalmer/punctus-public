@@ -1844,18 +1844,19 @@ export function modelScore(m: HistoricalModel): Score {
     id: `model-${m.id}`,
     title: `${authorOf(m)}, ${m.figure}`,
     // a tonal model is judged by the major/minor profile, never by a modal one
-    ...(m.author === "Cherubini" ||
-    m.author === "Prout" ||
-    m.author === "Dubois" ||
-    m.author === "Schenker" ||
-    m.author === "Kitson"
-      ? {
-          profile: {
-            id: "salzer-schachter",
-            version: PROFILES["salzer-schachter"]?.version ?? "0.1.0",
-          },
-        }
-      : {}),
+    ...(m.author === "Prout"
+      ? { profile: { id: "prout", version: PROFILES.prout?.version ?? "0.1.0" } }
+      : m.author === "Cherubini" ||
+          m.author === "Dubois" ||
+          m.author === "Schenker" ||
+          m.author === "Kitson"
+        ? {
+            profile: {
+              id: "salzer-schachter",
+              version: PROFILES["salzer-schachter"]?.version ?? "0.1.0",
+            },
+          }
+        : {}),
     context: {
       ...(score.context as NonNullable<Score["context"]>),
       provenance: { origin: "curated", sourceCitation: modelCitation(m) },

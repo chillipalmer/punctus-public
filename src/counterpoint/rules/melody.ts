@@ -111,10 +111,31 @@ function consecutiveSkips(
   return out;
 }
 
+/** dim_leap_return (Prout §19): a diminished fourth, fifth or seventh whose next note lies within
+ * it. Mirrors dim_leap_returns() in tools/fs_reference.py. */
+export function dimLeapReturns(p: Pitch, q: Pitch, r: Pitch | null | undefined): boolean {
+  const iv = interval(p, q);
+  if (!(iv.quality === "d" && [4, 5, 7].includes(iv.simple) && iv.size <= 8) || !r) return false;
+  return Math.min(midi(p), midi(q)) < midi(r) && midi(r) < Math.max(midi(p), midi(q));
+}
+
+type SixthSev = "error" | "warning" | "suggestion" | "info" | "off";
+/** MEL.INTERVAL.FORBIDDEN severity for a falling sixth (minor_sixth_down, major_sixth_down), or
+ * undefined for another interval. Mirrors sixth_down_severity() in tools/fs_reference.py. */
+export function sixthDownSeverity(
+  name: string,
+  direction: number,
+  params: { minor_sixth_down?: SixthSev; major_sixth_down?: SixthSev },
+): SixthSev | undefined {
+  if (direction < 0 && name === "m6") return params.minor_sixth_down ?? "error";
+  if (direction < 0 && name === "M6") return params.major_sixth_down ?? "error";
+  return undefined;
+}
+
 export const melodyRules: Rule[] = [
   melodic("MEL.INTERVAL.FORBIDDEN", (ctx, params) => {
     const out: RawFinding[] = [];
-    for (const { i, j, iv } of contiguous(ctx)) {
+    for (const { k, i, j, p, q, iv } of contiguous(ctx)) {
       let ok =
         ((iv.quality === "M" || iv.quality === "m") &&
           (iv.simple === 2 || iv.simple === 3) &&
@@ -122,13 +143,16 @@ export const melodyRules: Rule[] = [
         (iv.quality === "P" && [1, 4, 5, 8].includes(iv.size)) ||
         (intervalName(iv) === "m6" && iv.direction > 0);
       if (iv.size === 1 && iv.quality !== "P") ok = false;
+      if (!ok && params.dim_leap_return && dimLeapReturns(p, q, ctx.notes[k + 2]?.[1])) ok = true;
       if (ok) continue;
       const detail = `${intervalName(iv)} ${iv.direction > 0 ? "up" : "down"}`;
-      // the masters' rising major sixth (major_sixth_up, rule-profile-comparison.md §10)
-      if (intervalName(iv) === "M6" && iv.direction > 0) {
-        if (params.major_sixth_up !== "off")
-          out.push({ ...bars(i + 1, j + 1, detail), severity: params.major_sixth_up });
-      } else out.push(bars(i + 1, j + 1, detail));
+      // the masters' rising major sixth (major_sixth_up, rule-profile-comparison.md §10) and
+      // Prout's falling sixths (minor_sixth_down, major_sixth_down; Prout §17)
+      const sev =
+        sixthDownSeverity(intervalName(iv), iv.direction, params) ??
+        (intervalName(iv) === "M6" && iv.direction > 0 ? params.major_sixth_up : undefined);
+      if (sev === undefined) out.push(bars(i + 1, j + 1, detail));
+      else if (sev !== "off") out.push({ ...bars(i + 1, j + 1, detail), severity: sev });
     }
     return out;
   }),

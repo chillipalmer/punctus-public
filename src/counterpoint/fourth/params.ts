@@ -52,10 +52,14 @@ export interface Params4 extends Params {
   leading_tone: Sev;
   /** CP4.PERFECT.SUSPENDED around a 4-5 suspension below, as fifths (Q57): Fux writes it (Fig.76). */
   suspended_fifths_4_5: Sev;
+  /** CP4.SUSP.RESOLUTION: a suspended leading tone may rise a step to the tonic (Prout §§255,
+   * 298). Off: every suspension steps down. */
+  lt_suspension_up: boolean;
 }
 
 /** The reference checker's defaults: the strict profile. */
 export const DEFAULT_PARAMS4: Params4 = {
+  lt_suspension_up: false,
   max_parallel_imperfect_run: 3,
   leap_recovery_min_semis: 6,
   ambitus_warn_semis: 16,
@@ -100,6 +104,12 @@ export const DEFAULT_PARAMS4: Params4 = {
   minor_sixth_down: "warning",
   major_sixth_up: "error",
   phrygian_fifth_close: false,
+  major_sixth_down: "error",
+  dim_leap_return: false,
+  open_tonic_chord: false,
+  key_raised_degrees: false,
+  cantus_lt_close: false,
+  cadence_bass_dominant: false,
   leading_tone: "error",
   suspended_fifths_4_5: "warning",
 };
@@ -141,6 +151,26 @@ export const PROFILES4: Readonly<Record<string, Partial<Params4>>> = {
     crossing_suggest_bars: 0,
     // "A rest always occupies the first half of the opening measure" (p.78; p.87: "must always")
     open_rest: "warning",
+  },
+  prout: {
+    // Prout, Counterpoint: Strict and Free (1890). Shared with salzer-schachter: the rising major
+    // sixth, contrary fifths and octaves (§25), overlap and crossing (§31)
+    major_sixth_up: "off",
+    consecutive_perfect_contrary: "error",
+    overlap: "warning",
+    crossing_suggest_bars: 0,
+    // every sixth (§17), diminished leaps that return within (§19), the tonic-chord opening
+    // (§§123, 182, 229, 266), the raised sixth and seventh as scale notes (§§186, 219-220)
+    minor_sixth_down: "off",
+    major_sixth_down: "off",
+    dim_leap_return: true,
+    open_tonic_chord: true,
+    key_raised_degrees: true,
+    // the opening rest (§266); the suspended leading tone may rise to the tonic (§255); the 7-8
+    // suspension (the ninth inverted) is "possible" (§277)
+    open_rest: "warning",
+    lt_suspension_up: true,
+    susp_7_8: "warning",
   },
   "renaissance-vocal": {
     // The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md §10)

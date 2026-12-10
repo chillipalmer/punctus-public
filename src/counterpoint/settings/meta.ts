@@ -234,6 +234,68 @@ export const PARAM_META: Readonly<Record<string, ParamMeta>> = {
     basis:
       "Fux/Mann p.28 (not allowed); Jeppesen p.112 rule 2 and pp.113, 150 (rule-profile-comparison.md §10)",
   },
+  major_sixth_down: {
+    title: "Falling major sixth",
+    what: "A leap down by a major sixth in the counterpoint.",
+    group: "Melody",
+    rule: "MEL.INTERVAL.FORBIDDEN",
+    basis: "Fux/Mann p.37 (forbidden); Prout §17 allows every sixth",
+  },
+  dim_leap_return: {
+    title: "Diminished leap that turns back",
+    what: "A leap of a diminished fourth, fifth or seventh, when the next note lies within it.",
+    group: "Melody",
+    rule: "MEL.INTERVAL.FORBIDDEN",
+    options: [
+      ["false", "Not allowed"],
+      ["true", "Allowed"],
+    ],
+    basis: "Fux/Mann p.37 (not allowed); Prout §19 (allowed)",
+  },
+  open_tonic_chord: {
+    title: "Opening on the tonic chord",
+    what: "Beginning on a third or a fifth above the tonic in the lower voice, not only on a perfect consonance.",
+    group: "Opening and close",
+    rule: "CP1.OPEN.INTERVAL",
+    options: [
+      ["false", "Not allowed"],
+      ["true", "Allowed"],
+    ],
+    basis: "Fux pp.28, 31 (a perfect consonance); Prout §§123, 182, 229, 266 (the tonic chord)",
+  },
+  key_raised_degrees: {
+    title: "Raised sixth and seventh as scale notes",
+    what: "The raised sixth and seventh above the tonic (the minor key's leading tone and its major sixth) count as notes of the key, not as ficta.",
+    group: "Melody",
+    rule: "CP1.MODE.FICTA_NONCADENTIAL",
+    options: [
+      ["false", "Not allowed"],
+      ["true", "Allowed"],
+    ],
+    basis: "Fux p.39 (ficta, at the cadence); Prout §§186, 219-220 (scale notes of the minor key)",
+  },
+  cantus_lt_close: {
+    title: "Cantus ending on the leading tone",
+    what: "When the cantus ends 7-1, the counterpoint takes the second degree: a minor third above or a major sixth below.",
+    group: "Opening and close",
+    rule: "CP1.CAD.PENULT_INTERVAL",
+    options: [
+      ["false", "Not allowed"],
+      ["true", "Allowed"],
+    ],
+    basis: "Fux p.28 (the cantus ends 2-1); Prout §§120-122",
+  },
+  cadence_bass_dominant: {
+    title: "Bass leaping from dominant to tonic",
+    what: "The counterpoint below takes the dominant in the second-last bar and leaps to the tonic.",
+    group: "Opening and close",
+    rule: "CP1.CAD.APPROACH",
+    options: [
+      ["false", "Not allowed"],
+      ["true", "Allowed"],
+    ],
+    basis: "Fux p.28 (step into the final); Prout §§119-120, 184, 309",
+  },
 
   // ---- first-species rule severities that species 2-5 keep as parameters ----
   spacing_max_twelfth: {
@@ -304,7 +366,8 @@ export const PARAM_META: Readonly<Record<string, ParamMeta>> = {
     what: "A leap down by a minor sixth in the counterpoint.",
     group: "Melody",
     rule: "MEL.INTERVAL.FORBIDDEN",
-    basis: "Fux writes it in Figs.41, 42, 57 and 75 (Q56)",
+    basis:
+      "Fux/Mann p.37 (forbidden), but Fux writes it in Figs.41, 42, 57 and 75 (Q56); Prout §17 allows every sixth",
   },
   mel_leap_severity: {
     title: "Leaps not recovered",
@@ -445,6 +508,28 @@ export const PARAM_META: Readonly<Record<string, ParamMeta>> = {
     ],
     basis: "Fux p.49 (middle only); S&S pp.76-77 (either); Jeppesen p.119 (none)",
   },
+  passing_leap_third: {
+    title: "Passing note left by a third",
+    what: "A weak-beat dissonance reached by step from the downbeat and left by a third the other way, to a note a step from that downbeat (counterpoint above).",
+    group: "Dissonance",
+    rule: "CP2.VERT.WEAK_DISSONANCE",
+    options: [
+      ["false", "Not allowed"],
+      ["true", "Allowed"],
+    ],
+    basis: "Fux p.41, S&S p.40 (passing notes only); Prout §§165-166",
+  },
+  changing_notes: {
+    title: "3:1: changing notes",
+    what: "The second and third notes of a 3:1 bar a step either side of the next downbeat, a third apart, either of them dissonant.",
+    group: "Dissonance",
+    rule: "CP2.VERT.WEAK_DISSONANCE",
+    options: [
+      ["false", "Not allowed"],
+      ["true", "Allowed"],
+    ],
+    basis: "Fux p.49, S&S pp.76-77 (passing notes only); Prout §237",
+  },
 
   // ---- third species (rulebook-third-species.md §5) ----
   rest_quarters: {
@@ -483,7 +568,7 @@ export const PARAM_META: Readonly<Record<string, ParamMeta>> = {
   },
   dissonant_neighbour: {
     title: "Dissonant neighbour notes",
-    what: "Which neighbour notes a weak quarter may hold as a dissonance.",
+    what: "Which neighbour notes a weak beat may hold as a dissonance (halves in second species, quarters in third and fifth).",
     group: "Dissonance",
     rule: "CP3.VERT.WEAK_DISSONANCE",
     options: [
@@ -491,7 +576,8 @@ export const PARAM_META: Readonly<Record<string, ParamMeta>> = {
       ["lower", "Lower only"],
       ["both", "Both"],
     ],
-    basis: "Jeppesen pp.124-125 (lower); Fux shows none; S&S pp.58-59 (both)",
+    basis:
+      "Jeppesen pp.124-125 (lower); Fux shows none; S&S pp.58-59 (both); Prout §§171, 207-216 (both, also in second species)",
   },
   cambiata_up: {
     title: "Ascending cambiata",
@@ -669,6 +755,17 @@ export const PARAM_META: Readonly<Record<string, ParamMeta>> = {
     rule: "CP4.SUSP.ALTERED",
     basis: "S&S p.81; Jeppesen p.132 n.12",
   },
+  lt_suspension_up: {
+    title: "Leading tone suspended below the tonic",
+    what: "A suspended leading tone rising a step to the tonic instead of falling.",
+    group: "Suspensions",
+    rule: "CP4.SUSP.RESOLUTION",
+    options: [
+      ["false", "Not allowed"],
+      ["true", "Allowed"],
+    ],
+    basis: "Fux pp.56, 59-60, S&S pp.80-81 (every suspension falls); Prout §§255, 298",
+  },
   susp_chain_max: {
     title: "One suspension in a row: after",
     what: "How many of the same suspension may follow one another.",
@@ -770,6 +867,17 @@ export const PARAM_META: Readonly<Record<string, ParamMeta>> = {
     group: "Rhythm",
     rule: "CP5.EIGHTH.COUNT",
     basis: "S&S p.103; Cherubini p.19",
+  },
+  four_eighths: {
+    title: "Four eighths on the second half",
+    what: "A group of four eighths on the second half of a bar, counted as one group.",
+    group: "Rhythm",
+    rule: "CP5.RHYTHM.PLACE",
+    options: [
+      ["false", "Not allowed"],
+      ["true", "Allowed"],
+    ],
+    basis: "S&S pp.102-103 (pairs only); Prout §§304-305",
   },
   eighth_leap_in: {
     title: "Leap into eighths",

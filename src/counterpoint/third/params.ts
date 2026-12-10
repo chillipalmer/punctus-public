@@ -95,6 +95,12 @@ export const DEFAULT_PARAMS3: Params3 = {
   minor_sixth_down: "warning",
   major_sixth_up: "error",
   phrygian_fifth_close: false,
+  major_sixth_down: "error",
+  dim_leap_return: false,
+  open_tonic_chord: false,
+  key_raised_degrees: false,
+  cantus_lt_close: false,
+  cadence_bass_dominant: false,
   leading_tone: "error",
 };
 
@@ -136,6 +142,29 @@ export const PROFILES3: Readonly<Record<string, Partial<Params3>>> = {
     crossing_suggest_bars: 0,
     // both dissonant neighbours (pp.58-59), a third-quarter neighbour used sparingly (p.59), the
     // double neighbour (pp.59-62) and the upward cambiata (p.63)
+    dissonant_neighbour: "both",
+    third_beat: "passing_or_neighbour",
+    double_neighbour: true,
+    cambiata_up: "off",
+  },
+  prout: {
+    // Prout, Counterpoint: Strict and Free (1890). Shared with salzer-schachter: the rising major
+    // sixth, contrary fifths and octaves (§25), overlap and crossing (§31)
+    major_sixth_up: "off",
+    consecutive_perfect_contrary: "error",
+    overlap: "warning",
+    crossing_suggest_bars: 0,
+    // every sixth (§17), diminished leaps that return within (§19), the tonic-chord opening
+    // (§§123, 182, 229, 266), the raised sixth and seventh as scale notes (§§186, 219-220)
+    minor_sixth_down: "off",
+    major_sixth_down: "off",
+    dim_leap_return: true,
+    open_tonic_chord: true,
+    key_raised_degrees: true,
+    // quarters: passing notes on any quarter, auxiliary notes above and below, changing notes
+    // (§§205-216), as salzer-schachter
+    double_passing: true,
+    cadence_lt_leap: true,
     dissonant_neighbour: "both",
     third_beat: "passing_or_neighbour",
     double_neighbour: true,

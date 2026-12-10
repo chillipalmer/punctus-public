@@ -193,6 +193,22 @@ class Params:
     # The Phrygian close on a fifth with the counterpoint above, reached from a major third
     # (Jeppesen p.112 rule 2 and his own examples pp.113, 150). Every species reads it.
     phrygian_fifth_close: bool = False
+    # Added 2026-12-10 for the prout profile (Prout, Counterpoint: Strict and Free, 1890).
+    # MEL.INTERVAL.FORBIDDEN for falling sixths: first species keeps the error (Fux/Mann p.37);
+    # Prout section 17 allows every sixth. Species 2-5 give minor_sixth_down their own default (Q56).
+    minor_sixth_down: str = "error"           # off | suggestion | warning | error
+    major_sixth_down: str = "error"
+    # A diminished fourth, fifth or seventh followed by a note within it (Prout section 19)
+    dim_leap_return: bool = False
+    # The opening may be the root-position tonic chord: a third or fifth above the tonic in the
+    # lower voice (Prout sections 123, 182, 229, 266)
+    open_tonic_chord: bool = False
+    # In a key, the raised sixth and seventh above the tonic are scale notes (Prout sections 186, 219-220)
+    key_raised_degrees: bool = False
+    # Cantus ending 7-1: the counterpoint takes the second degree, m3 above or M6 below (Prout 120-122)
+    cantus_lt_close: bool = False
+    # The counterpoint below takes the dominant and leaps to the tonic (Prout 119-120, 184, 309)
+    cadence_bass_dominant: bool = False
 
 
 def flat_mixed(line, window: int):
@@ -231,6 +247,46 @@ def accepted_outline(p: Pitch, q: Pitch, r: Pitch) -> bool:
         if sorted((x - root) % 12 for x in pcs) in ([0, 3, 7], [0, 4, 7]):
             return True
     return False
+
+
+def tonic_pc(final: str) -> int:
+    return P(final + "4").midi % 12
+
+
+def dim_leap_returns(p: Pitch, q: Pitch, r) -> bool:
+    """dim_leap_return (Prout section 19): a diminished fourth, fifth or seventh whose next note
+    lies within it."""
+    iv, _ = melodic(p, q)
+    return (iv.quality == "d" and iv.simple in (4, 5, 7) and iv.size <= 8 and r is not None
+            and min(p.midi, q.midi) < r.midi < max(p.midi, q.midi))
+
+
+def sixth_down_severity(iv, d, params):
+    """MEL.INTERVAL.FORBIDDEN severity for a falling sixth, or None for another interval."""
+    if d < 0 and iv.name == "m6":
+        return params.minor_sixth_down
+    if d < 0 and iv.name == "M6":
+        return params.major_sixth_down
+    return None
+
+
+def tonic_chord_open(lower: Pitch, iv: Interval, final: str) -> bool:
+    """open_tonic_chord (Prout sections 123, 182, 229, 266): the lower voice on the tonic and the
+    upper a unison, octave, fifth or third above it."""
+    return lower.midi % 12 == tonic_pc(final) and (
+        perfect_class(iv) in ("1", "5", "8") or (iv.quality in ("M", "m") and iv.simple == 3))
+
+
+def key_raised(p: Pitch, final: str) -> bool:
+    """key_raised_degrees (Prout sections 186, 219-220): the raised sixth or seventh above the tonic."""
+    return p.alter == 1 and (p.midi - tonic_pc(final)) % 12 in (9, 11)
+
+
+def bass_dominant_close(pen: Pitch, fin: Pitch, final: str) -> bool:
+    """cadence_bass_dominant (Prout sections 119-120, 184, 309): the lower counterpoint leaps from
+    the dominant to the tonic, up a fourth or down a fifth."""
+    t = tonic_pc(final)
+    return pen.midi % 12 == (t + 7) % 12 and fin.midi % 12 == t and fin.midi - pen.midi in (5, -7)
 
 
 def analyse(final: str, cf, cpt, cf_position: str, fragment: bool = False, params: Params = None):
@@ -374,8 +430,11 @@ def analyse(final: str, cf, cpt, cf_position: str, fragment: bool = False, param
             or (iv.name == "m6" and d > 0)
         if iv.size == 1 and iv.quality != "P":
             ok = False
+        if not ok and params.dim_leap_return and dim_leap_returns(p, q, notes[k + 2][1] if k + 2 < len(notes) else None):
+            ok = True
         if not ok:
             sev = params.major_sixth_up if (iv.name == "M6" and d > 0) else "error"
+            sev = sixth_down_severity(iv, d, params) or sev
             if sev != "off":
                 add("MEL.INTERVAL.FORBIDDEN", sev, [i + 1, j + 1], f"{iv.name} {'up' if d > 0 else 'down'}")
         if iv.size == 1 and iv.quality == "P":
@@ -503,6 +562,8 @@ def analyse(final: str, cf, cpt, cf_position: str, fragment: bool = False, param
         cadential = final in CADENTIAL_RAISE and p.step == CADENTIAL_RAISE[final] and p.alter == 1
         if cadential and i == n - 2 and not fragment:
             continue                       # raised seventh in the penultimate bar (Mann n.2 p.28)
+        if params.key_raised_degrees and key_raised(p, final):
+            continue                       # a scale note of the key (Prout sections 186, 219-220)
         if p.alter == 1 and p.step in "CFG":
             add("CP1.MODE.FICTA_NONCADENTIAL", "warning", [i + 1], str(p))   # cf. Fux p.39
         else:
@@ -514,7 +575,8 @@ def analyse(final: str, cf, cpt, cf_position: str, fragment: bool = False, param
     if have[0]:
         iv = ivs[0]
         allowed = ("1", "5", "8") if cf_position == "lower" else ("1", "8")
-        if perfect_class(iv) not in allowed:
+        lower = cf[0] if cf_position == "lower" else cpt[0]
+        if perfect_class(iv) not in allowed and not (params.open_tonic_chord and tonic_chord_open(lower, iv, final)):
             add("CP1.OPEN.INTERVAL", "error", [1], iv.name)
     else:
         deferred.add("CP1.OPEN.INTERVAL")
@@ -528,13 +590,22 @@ def analyse(final: str, cf, cpt, cf_position: str, fragment: bool = False, param
         deferred.add("CP1.CLOSE.INTERVAL")
     if have[n - 2] and have[n - 1]:
         pen = ivs[n - 2]
-        want = ("M", 3) if phr else ("M", 6) if cf_position == "lower" else ("m", 3)
+        lt_pc0 = (P(final + "4").midi - 1) % 12
+        # cantus ending 7-1 (cantus_lt_close; Prout sections 120-122): the counterpoint takes the
+        # second degree, a minor third above or a major sixth below
+        swap = params.cantus_lt_close and cf[n - 2].midi % 12 == lt_pc0
+        # the lower counterpoint's dominant leap to the tonic (cadence_bass_dominant)
+        bass_v = (params.cadence_bass_dominant and cf_position == "upper"
+                  and bass_dominant_close(cpt[n - 2], cpt[n - 1], final))
+        want = ("M", 3) if phr else ("M", 6) if (cf_position == "lower") != swap else ("m", 3)
         unraised = "m" if cf_position == "lower" else "M"  # accepted where the raise is optional (gran-lectures)
         ok_q = pen.quality == want[0] or (params.leading_tone != "error" and pen.quality == unraised)
-        if not (ok_q and pen.simple == want[1]):
+        if swap:
+            ok_q = pen.quality == want[0]
+        if not (ok_q and pen.simple == want[1]) and not bass_v:
             add("CP1.CAD.PENULT_INTERVAL", "error", [n - 1], f"{pen.name}, expected {want[0]}{want[1]} (or compound)")
         civ, cd = melodic(cpt[n - 2], cpt[n - 1])
-        if civ.size != 2:
+        if civ.size != 2 and not bass_v:
             add("CP1.CAD.APPROACH", "error", [n - 1, n], f"counterpoint moves {civ.name} into the final")
         if final in CADENTIAL_RAISE:
             p = cpt[n - 2]

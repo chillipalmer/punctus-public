@@ -3,8 +3,8 @@
  * disagree, read from the profiles themselves, and a student's changes to them compiled into
  * the overrides a score's profile carries.
  *
- * A setting is "where the books disagree" when the modal profiles do not all give it the same
- * value in a species. That list is computed, never written by hand, so a new profile or a changed
+ * A setting is "where the books disagree" when the species profiles (the modal ones and Prout) do
+ * not all give it the same value in a species. That list is computed, never written by hand, so a new profile or a changed
  * setting shows up here by itself; settings/meta.ts only says what each one is called and where
  * it comes from.
  *
@@ -101,12 +101,14 @@ const PARAMS_OF: Record<SpeciesKey, (id: string, extra?: Record<string, unknown>
   "5": (id, x) => params5(id, x),
 };
 
-/** The profiles students may start a rule set from: the modal ones (Kennan has no rival yet). */
+/**
+ * The profiles whose settings are compared: the species profiles, modal and major/minor (Prout),
+ * which share one set of engines. Kennan's tonal profile has its own engines and no rival yet.
+ */
 export function familyOf(profileId: string): readonly string[] {
-  const p = PROFILES[profileId];
-  if (!p || !p.appliesTo.frames.includes("mode")) return [];
+  if (!PROFILES[profileId] || !Object.hasOwn(PROFILES2, profileId)) return [];
   return Object.values(PROFILES)
-    .filter((q) => q.appliesTo.frames.includes("mode") && Object.hasOwn(PROFILES2, q.id))
+    .filter((q) => Object.hasOwn(PROFILES2, q.id))
     .map((q) => q.id);
 }
 

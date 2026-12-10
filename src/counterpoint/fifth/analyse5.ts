@@ -18,10 +18,12 @@ import {
   type Interval,
 } from "../../music/intervals";
 import { dia, midi, parsePitch, type Pitch, type Step } from "../../music/pitch";
+import { bassDominantClose, tonicChordOpen } from "../rules/cadence";
+import { keyRaised } from "../rules/mode";
 import { CADENTIAL_RAISE, name } from "../rules/util";
 import type { Severity } from "../types";
-import { melodicRules } from "../second/analyse2";
-import { suspForm } from "../fourth/analyse4";
+import { melodicRules, tonicPcOf } from "../second/analyse2";
+import { ltUp, suspForm } from "../fourth/analyse4";
 import { DEFAULT_PARAMS5, type Params5, type Sev } from "./params";
 
 export type BarTokens5 = readonly string[];
@@ -220,7 +222,17 @@ export function analyse5(
     }
     if (total !== 8) add("CP5.RHYTHM.BAR", "error", [i], `the bar holds ${total} eighths, not 8`);
     let pairs = 0;
+    // four eighths on the second half, counted as one group (four_eighths; Prout §§304-305)
+    let quad = new Set<Ev5>();
+    if (params.four_eighths) {
+      const run = bar.filter((e) => !e.rest && e.dur === 1 && e.pos >= 4 && e.pos <= 7);
+      if (run.length === 4) {
+        quad = new Set(run);
+        pairs++;
+      }
+    }
     for (const e of bar) {
+      if (quad.has(e)) continue;
       if (e.rest) {
         if (!(i === 0 && e.pos === 0 && (e.dur === 4 || e.dur === 2)))
           add(
@@ -460,6 +472,10 @@ export function analyse5(
             [e, d0, res],
           );
       }
+    } else if (ltUp(e.pitch, res.pitch as Pitch, final, params.lt_suspension_up) && !diss(res)) {
+      forms.set(e.bar, "LT"); // the leading tone rising to the tonic (Prout §298)
+      suspensions.set(e.bar, [prep, res]);
+      continue;
     } else {
       const d0 = decor[0] ?? null;
       const m0 = d0 ? melodic(e.pitch, d0.pitch as Pitch) : null;
@@ -781,7 +797,19 @@ export function analyse5(
       )
     )
       add("CP1.LEAP.SIMULTANEOUS", "warning", [e.bar, f.bar], "", [e, f]);
-    if ((pcB === "1" || pcB === "8") && mo === "contrary" && a.semis > b.semis && c.size >= 3)
+    const bassV =
+      params.cadence_bass_dominant &&
+      !fragment &&
+      f.bar === n - 1 &&
+      cfPosition === "upper" &&
+      bassDominantClose(e.pitch as Pitch, f.pitch as Pitch, tonicPcOf(final));
+    if (
+      (pcB === "1" || pcB === "8") &&
+      mo === "contrary" &&
+      a.semis > b.semis &&
+      c.size >= 3 &&
+      !bassV
+    )
       add("CP1.PERFECT.LEAP_INTO_OCTAVE", "error", [e.bar, f.bar], `cpt skips ${ivName(c)}`, [
         e,
         f,
@@ -1004,6 +1032,7 @@ export function analyse5(
       cad.pitch.alter === 1
     )
       continue;
+    if (params.key_raised_degrees && keyRaised(p, midi(p) % 12, tonicPcOf(final))) continue;
     if (p.alter === 1 && "CFG".includes(p.step))
       add("CP1.MODE.FICTA_NONCADENTIAL", "warning", [e.bar], name(p), [e]);
     else add("CP1.MODE.CHROMATIC", "error", [e.bar], name(p), [e]);
@@ -1019,7 +1048,11 @@ export function analyse5(
     const allowed = cfPosition === "lower" ? ["1", "5", "8"] : ["1", "8"];
     const imperfectOk =
       params.open_imperfect_after_rest && openingRest && classify(iv) === "imperfect";
-    if (!allowed.includes(perfectClass(iv) ?? "") && !imperfectOk)
+    if (
+      !allowed.includes(perfectClass(iv) ?? "") &&
+      !imperfectOk &&
+      !(params.open_tonic_chord && tonicChordOpen(lowUp(first)[0], iv, tonicPcOf(final)))
+    )
       add("CP5.OPEN.INTERVAL", "error", [first.bar], ivName(iv), [first]);
   } else deferred.add("CP5.OPEN.INTERVAL");
   const fin = atp(n - 1, 0);
@@ -1043,9 +1076,14 @@ export function analyse5(
     // the unraised quality is accepted where the raise is optional (gran-lectures)
     const unraised = cfPosition === "lower" ? "m" : "M";
     const okQ = pen.quality === q || (params.leading_tone !== "error" && pen.quality === unraised);
-    if (!(okQ && pen.simple === s))
+    // the lower counterpoint's dominant leap to the tonic (cadence_bass_dominant; Prout §309)
+    const bassV =
+      params.cadence_bass_dominant &&
+      cfPosition === "upper" &&
+      bassDominantClose(cad.pitch, fin.pitch, tonicPcOf(final));
+    if (!(okQ && pen.simple === s) && !bassV)
       add("CP1.CAD.PENULT_INTERVAL", "error", [penBar], ivName(pen), [cad]);
-    if (melodic(cad.pitch, fin.pitch).size !== 2)
+    if (melodic(cad.pitch, fin.pitch).size !== 2 && !bassV)
       add("CP1.CAD.APPROACH", "error", [penBar, n - 1], "", [cad, fin]);
     if (raise !== undefined && cad.pitch.step === raise && cad.pitch.alter === 0)
       add(

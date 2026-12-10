@@ -42,6 +42,17 @@ export interface Params2 extends Params {
    * passing dissonance. Fux p.49: the middle only; S&S pp.76-77: either; Jeppesen p.119: none.
    */
   ternary_dissonant_beats: readonly number[];
+  /**
+   * CP2.VERT.WEAK_DISSONANCE: a dissonant neighbour (auxiliary) note on a weak beat, in 2:1 and
+   * 3:1 (Prout §§171, 237). Fux, S&S and Jeppesen allow only passing notes in second species.
+   */
+  dissonant_neighbour: "none" | "lower" | "both";
+  /** A weak-beat dissonance reached by step from the downbeat and left by a third the other way,
+   * to a note a step from that downbeat (Prout §§165-166; counterpoint above). */
+  passing_leap_third: boolean;
+  /** 3:1 changing notes: the second and third notes lie a step either side of the next downbeat,
+   * a third apart, and resolve to it by step; either may be dissonant (Prout §237). */
+  changing_notes: boolean;
 }
 
 /** The reference checker's defaults: the strict profile. */
@@ -85,8 +96,17 @@ export const DEFAULT_PARAMS2: Params2 = {
   minor_sixth_down: "warning",
   major_sixth_up: "error",
   phrygian_fifth_close: false,
+  major_sixth_down: "error",
+  dim_leap_return: false,
+  open_tonic_chord: false,
+  key_raised_degrees: false,
+  cantus_lt_close: false,
+  cadence_bass_dominant: false,
   leading_tone: "error",
   ternary_dissonant_beats: [2],
+  dissonant_neighbour: "none",
+  passing_leap_third: false,
+  changing_notes: false,
 };
 
 /** Second-species settings of each profile, as overrides on the defaults (rulebook §5). */
@@ -132,6 +152,32 @@ export const PROFILES2: Readonly<Record<string, Partial<Params2>>> = {
     penult_fifth: "off",
     // 3:1: a passing dissonance on either weak beat (pp.76-77)
     ternary_dissonant_beats: [2, 3],
+  },
+  prout: {
+    // Prout, Counterpoint: Strict and Free (1890). Shared with salzer-schachter: the rising major
+    // sixth, contrary fifths and octaves (§25), overlap and crossing (§31)
+    major_sixth_up: "off",
+    consecutive_perfect_contrary: "error",
+    overlap: "warning",
+    crossing_suggest_bars: 0,
+    // every sixth (§17), diminished leaps that return within (§19), the tonic-chord opening
+    // (§§123, 182, 229, 266), the raised sixth and seventh as scale notes (§§186, 219-220)
+    minor_sixth_down: "off",
+    major_sixth_down: "off",
+    dim_leap_return: true,
+    open_tonic_chord: true,
+    key_raised_degrees: true,
+    // accented fifths and octaves are forbidden with no saving leap (§174); the penultimate fifth
+    // is not asked for (§184); 3:1 allows a passing note on either weak beat (§237)
+    accented_perfects: "error",
+    accented_save_leap: 0,
+    accented_direct: "off",
+    penult_fifth: "off",
+    ternary_dissonant_beats: [2, 3],
+    // auxiliary notes (§171), the passing note left by a third (§§165-166), changing notes (§237)
+    dissonant_neighbour: "both",
+    passing_leap_third: true,
+    changing_notes: true,
   },
   "renaissance-vocal": {
     // The masters' own exceptions, accepted by the project owner (rule-profile-comparison.md §10)

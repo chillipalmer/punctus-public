@@ -84,11 +84,15 @@ describe("styles and profiles", () => {
     // Cherubini's ten, Prout's settings shown as models and the twelve on his first minor subject,
     // Dubois's eighteen (three on modulating subjects are fixtures only), Lehmann's five, and
     // Schenker's seven in major and minor (his four on Fux's D cantus are modal), and Kitson's
-    // nineteen (eight are fixtures only)
-    expect(tonal.length).toBe(CHERUBINI_MODELS.length + PROUT_MODELS.length + 12 + 18 + 5 + 7 + 19);
+    // nineteen (eight are fixtures only), and six of Prout's judged by salzer-schachter (PROUT-OFF-*)
+    expect(tonal.length).toBe(
+      CHERUBINI_MODELS.length + PROUT_MODELS.length + 12 + 6 + 18 + 5 + 7 + 19,
+    );
     for (const f of tonal)
       expect(
-        f.profile === "salzer-schachter" || f.params?.consecutive_perfect_contrary === "error",
+        f.profile === "salzer-schachter" ||
+          f.profile === "prout" ||
+          f.params?.consecutive_perfect_contrary === "error",
         f.id,
       ).toBe(true);
   });
@@ -103,6 +107,22 @@ describe("the tonal library cantus", () => {
         const score = {
           ...counterpointExercise(e, pos),
           profile: { id: defaultProfileFor(e), version: "0.1.0" },
+        };
+        expect(solve({ score, maxNodes: 50_000 }).outcome, `${e.id} ${pos}`).toBe("solved");
+      }
+    },
+  );
+});
+
+describe("the tonal library cantus under the prout profile", () => {
+  it.each(TONAL_LIBRARY.map((e) => [e.id, e] as const))(
+    "%s can be solved above and below",
+    { timeout: 60_000 },
+    (_id, e) => {
+      for (const pos of ["above", "below"] as const) {
+        const score = {
+          ...counterpointExercise(e, pos),
+          profile: { id: "prout", version: "0.1.0" },
         };
         expect(solve({ score, maxNodes: 50_000 }).outcome, `${e.id} ${pos}`).toBe("solved");
       }
@@ -228,14 +248,14 @@ describe("Prout's worked examples", () => {
   });
 
   it.each(PROUT_MODELS.map((m) => [m.id, m] as const))(
-    "%s sits on its tonal library cantus, and the app shows the fixture's errors",
+    "%s sits on its tonal library cantus, and the app shows the fixture's errors under the prout profile",
     (_id, m) => {
       const cantus = findCantus(m.cantusId);
       expect(cantus?.style).toBe("tonal");
       expect(pcs(m.cf)).toEqual(pcs(cantus?.cf ?? ""));
       expect(authorOf(m)).toBe("Prout");
       const score = modelScore(m);
-      expect(score.profile.id).toBe("salzer-schachter");
+      expect(score.profile.id).toBe("prout");
       expect(score.context?.provenance.sourceCitation).toBe(modelCitation(m));
       const f = FIXTURES.get(m.id);
       // a fixture lists a rule once per bar, as the reference does

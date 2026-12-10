@@ -74,6 +74,16 @@ const PARAM_CHOICES: Record<string, unknown>[] = [
     leap_share_suggest: 0.3,
     max_repetitions_total: 0,
   },
+  // the prout profile's first-species settings
+  {
+    minor_sixth_down: "off",
+    major_sixth_down: "warning",
+    dim_leap_return: true,
+    open_tonic_chord: true,
+    key_raised_degrees: true,
+    cantus_lt_close: true,
+    cadence_bass_dominant: true,
+  },
 ];
 
 function randomExercise(r: Rng): OracleCase {

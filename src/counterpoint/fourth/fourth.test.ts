@@ -68,7 +68,7 @@ const run = (fx: Fx4) =>
   );
 
 describe("fourth-species fixtures", () => {
-  it("has the 99 fixtures of the contract", () => expect(FIXTURES.length).toBe(99));
+  it("has the 100 fixtures of the contract", () => expect(FIXTURES.length).toBe(100));
 
   it.each(FIXTURES.map((f) => [f.id, f] as const))("%s", (_id, fx) => {
     const { findings, deferred } = run(fx);
@@ -201,6 +201,7 @@ export function randomCases4(seed: number, count: number): Case[] {
       "fux-literal",
       "renaissance-vocal",
       "salzer-schachter",
+      "prout",
     ]);
     const params: Record<string, unknown> = {};
     if (r.chance(0.1)) params.consecutive_perfect_contrary = "warning";

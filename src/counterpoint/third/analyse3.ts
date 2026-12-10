@@ -16,9 +16,11 @@ import {
 } from "../../music/intervals";
 import { dia, midi, parsePitch, type Pitch, type Step } from "../../music/pitch";
 import { acceptedOutline } from "../rules/melody";
+import { tonicChordOpen } from "../rules/cadence";
+import { keyRaised } from "../rules/mode";
 import { CADENTIAL_RAISE, name } from "../rules/util";
 import type { Severity } from "../types";
-import { melodicRules, parseBars, type BarTokens } from "../second/analyse2";
+import { melodicRules, parseBars, type BarTokens, tonicPcOf } from "../second/analyse2";
 import { DEFAULT_PARAMS3, type Params3, type Sev } from "./params";
 
 export { parseBars };
@@ -674,6 +676,7 @@ export function analyse3(
       lastPen.pitch.alter === 1
     )
       continue;
+    if (params.key_raised_degrees && keyRaised(p, midi(p) % 12, tonicPcOf(final))) continue;
     if (p.alter === 1 && "CFG".includes(p.step))
       add("CP1.MODE.FICTA_NONCADENTIAL", "warning", [e.bar], name(p), [e]);
     else add("CP1.MODE.CHROMATIC", "error", [e.bar], name(p), [e]);
@@ -688,7 +691,11 @@ export function analyse3(
     const allowed = cfPosition === "lower" ? ["1", "5", "8"] : ["1", "8"];
     const imperfectOk =
       params.open_imperfect_after_rest && openingRest && classify(iv) === "imperfect";
-    if (!allowed.includes(perfectClass(iv) ?? "") && !imperfectOk)
+    if (
+      !allowed.includes(perfectClass(iv) ?? "") &&
+      !imperfectOk &&
+      !(params.open_tonic_chord && tonicChordOpen(lowUp(first)[0], iv, tonicPcOf(final)))
+    )
       add("CP3.OPEN.INTERVAL", "error", [0], ivName(iv), [first]);
   } else deferred.add("CP3.OPEN.INTERVAL");
   const fin = down.get(n - 1);

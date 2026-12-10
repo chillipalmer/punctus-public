@@ -17,9 +17,11 @@ import {
   type Interval,
 } from "../../music/intervals";
 import { dia, midi, parsePitch, type Pitch, type Step } from "../../music/pitch";
+import { tonicChordOpen } from "../rules/cadence";
+import { keyRaised } from "../rules/mode";
 import { CADENTIAL_RAISE, name } from "../rules/util";
 import type { Severity } from "../types";
-import { melodicRules, parseBars, type BarTokens } from "../second/analyse2";
+import { melodicRules, parseBars, type BarTokens, tonicPcOf } from "../second/analyse2";
 import { DEFAULT_PARAMS4, type Params4, type Sev } from "./params";
 
 export { parseBars };
@@ -93,6 +95,20 @@ export function eventsFrom(bars: readonly BarTokens[]): Ev4[] {
     });
   });
   return evs;
+}
+
+/** lt_suspension_up (Prout §§255, 298): the suspended leading tone rises a step to the tonic.
+ * Mirrors lt_up() in tools/s4_reference.py. */
+export function ltUp(p: Pitch, q: Pitch, final: Step, on: boolean): boolean {
+  const t = tonicPcOf(final);
+  const d = midi(q) - midi(p);
+  return (
+    on &&
+    midi(p) % 12 === (t + 11) % 12 &&
+    midi(q) % 12 === t &&
+    (d === 1 || d === 2) &&
+    melodic(p, q).size === 2
+  );
 }
 
 /** The suspension form of a dissonant tied note resolving down by step (rulebook T4.FORM). */
@@ -260,6 +276,18 @@ export function analyse4(
     }
     resolutions.add(i);
     const step = melodic(e.pitch, w.pitch);
+    if (ltUp(e.pitch, w.pitch, final, params.lt_suspension_up)) {
+      if (diss(w))
+        add(
+          "CP4.SUSP.RESOLUTION",
+          "error",
+          [i],
+          `${ivName(iv)} resolves to a dissonance (${ivName(ivOf(w) as Interval)})`,
+          [prep, e, w],
+        );
+      else forms.set(i, "LT"); // the leading tone rising to the tonic (Prout §255)
+      continue;
+    }
     if (step.size !== 2 || step.direction >= 0) {
       const how = step.direction > 0 ? "up" : step.size > 2 ? "by skip" : "not at all";
       add("CP4.SUSP.RESOLUTION", "error", [i], `${ivName(iv)} resolves ${how}; it must step down`, [
@@ -605,6 +633,7 @@ export function analyse4(
     if (p.step === "B" && p.alter === -1) continue;
     const cadential = raise !== undefined && p.step === raise && p.alter === 1;
     if (cadential && e === penLast && !fragment) continue;
+    if (params.key_raised_degrees && keyRaised(p, midi(p) % 12, tonicPcOf(final))) continue;
     if (p.alter === 1 && "CFG".includes(p.step))
       add("CP1.MODE.FICTA_NONCADENTIAL", "warning", [e.bar], name(p), [e]);
     else add("CP1.MODE.CHROMATIC", "error", [e.bar], name(p), [e]);
@@ -617,7 +646,10 @@ export function analyse4(
   if (first && first.pitch && cf[first.bar]) {
     const iv = ivOf(first) as Interval;
     const allowed = cfPosition === "lower" ? ["1", "5", "8"] : ["1", "8"];
-    if (!allowed.includes(perfectClass(iv) ?? ""))
+    if (
+      !allowed.includes(perfectClass(iv) ?? "") &&
+      !(params.open_tonic_chord && tonicChordOpen(lowUp(first)[0], iv, tonicPcOf(final)))
+    )
       add("CP4.OPEN.INTERVAL", "error", [first.bar], ivName(iv), [first]);
   } else deferred.add("CP4.OPEN.INTERVAL");
   const fin = down.get(n - 1);

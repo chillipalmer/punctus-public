@@ -1,8 +1,9 @@
 {
- "version": "0.17.0",
+ "version": "0.18.0",
  "profile": "strict-fux-2v",
  "notes": "Pitch spelling in scientific notation (C4 = middle C). '_' = bar not yet entered. 'bar' is the first bar of the finding's range. Fragments skip opening, cadence and whole-line rules and treat every unison as interior.",
  "changelog": [
+  "0.18.0 (2026-12-10): new profile prout (rule-profile-comparison.md §12) and new first-species options minor_sixth_down, major_sixth_down, dim_leap_return, open_tonic_chord, key_raised_degrees, cantus_lt_close and cadence_bass_dominant, all off in every other profile. The X-PROUT-* fixtures now carry the prout profile's settings as params; every one loses its errors (CP1.OPEN.INTERVAL, MEL.INTERVAL.FORBIDDEN, CP1.CAD.PENULT_INTERVAL, CP1.CAD.APPROACH) and the ficta warnings on the raised sixth and seventh. No other expectation changed. New: PROUT-OFF-148, PROUT-OFF-152 (the same settings judged by salzer-schachter).",
   "0.17.0 (2026-12-09): the masters' own exceptions, accepted by the project owner (rule-profile-comparison.md §10): new options opening_unison_leap (on in renaissance-vocal and salzer-schachter) major_sixth_up (off in salzer-schachter, an error elsewhere) and phrygian_fifth_close (renaissance-vocal); every fixture judged by salzer-schachter gains both in its params. Expectations changed: X-PROUT-134, -138, -159, X-DUBOIS-1D, -1F and X-KITSON-1D lose CP1.UNISON.LEFT_BY_SKIP in bar 1, and X-KITSON-1E loses MEL.INTERVAL.FORBIDDEN in bar 8. New: REN1-OPENING-UNISON-LEAP, O1-OPENING-UNISON-LEAP, REN1-PHRYGIAN-FIFTH, O1-PHRYGIAN-FIFTH.",
   "0.16.0 (2026-12-09): Albrechtsberger's settings (1790) and Bellermann's (1862) from Schenker's reprints, judged by strict. No existing expectation changed.",
   "0.15.0 (2026-12-09): Kitson's worked examples (The Art of Counterpoint, 1907), judged by salzer-schachter. No existing expectation changed.",
@@ -2288,7 +2289,7 @@
   },
   {
    "id": "X-PROUT-134",
-   "description": "Prout §134, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G major; transposed here to C major. The opening unison is left by a skip, which the profile accepts as the masters write it (opening_unison_leap).",
+   "description": "Prout §134, his worked example (subject above, counterpoint below), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in G major; transposed here to C major. The opening unison is left by a skip, which the profile accepts as the masters write it (opening_unison_leap).",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.65 §134"
@@ -2301,11 +2302,18 @@
    "cpt": "C5 A4 F4 E4 F4 C5 B4 C5",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
     {
@@ -2327,7 +2335,7 @@
   },
   {
    "id": "X-PROUT-135",
-   "description": "Prout §135, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G major; transposed here to C major.",
+   "description": "Prout §135, his worked example (subject above, counterpoint below), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in G major; transposed here to C major.",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.65 §135"
@@ -2340,11 +2348,18 @@
    "cpt": "C4 G4 F4 E4 D4 G4 B3 C4",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
     {
@@ -2361,17 +2376,12 @@
      "rule": "MEL.CLIMAX.REPEATED",
      "severity": "suggestion",
      "bar": 1
-    },
-    {
-     "rule": "MEL.INTERVAL.FORBIDDEN",
-     "severity": "error",
-     "bar": 6
     }
    ]
   },
   {
    "id": "X-PROUT-136",
-   "description": "Prout §136, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G major; transposed here to C major. No error.",
+   "description": "Prout §136, his worked example (subject above, counterpoint below), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in G major; transposed here to C major. No error.",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.65 §136"
@@ -2384,11 +2394,18 @@
    "cpt": "C3 C4 A3 B3 D4 E4 B3 C4",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
     {
@@ -2410,7 +2427,7 @@
   },
   {
    "id": "X-PROUT-137",
-   "description": "Prout §137, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in D major; transposed here to C major. No error.",
+   "description": "Prout §137, his worked example (subject below, counterpoint above), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in D major; transposed here to C major. No error.",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.66 §137"
@@ -2423,11 +2440,18 @@
    "cpt": "C5 B4 C5 E5 A4 C5 B4 C5",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
     {
@@ -2439,7 +2463,7 @@
   },
   {
    "id": "X-PROUT-138",
-   "description": "Prout §138, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in D major; transposed here to C major. The opening unison is left by a skip, which the profile accepts as the masters write it (opening_unison_leap).",
+   "description": "Prout §138, his worked example (subject above, counterpoint below), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in D major; transposed here to C major. The opening unison is left by a skip, which the profile accepts as the masters write it (opening_unison_leap).",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.66 §138"
@@ -2452,11 +2476,18 @@
    "cpt": "C4 G3 F3 E3 A3 G3 B3 C4",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
     {
@@ -2473,7 +2504,7 @@
   },
   {
    "id": "X-PROUT-139",
-   "description": "Prout §139, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in D major; transposed here to C major. No error.",
+   "description": "Prout §139, his worked example (subject above, counterpoint below), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in D major; transposed here to C major. No error.",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.66 §139"
@@ -2486,11 +2517,18 @@
    "cpt": "C3 A2 F2 G2 A2 C3 B2 C3",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
     {
@@ -2517,7 +2555,7 @@
   },
   {
    "id": "X-PROUT-140",
-   "description": "Prout §140, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G major; transposed here to C major.",
+   "description": "Prout §140, his worked example (subject below, counterpoint above), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in G major; transposed here to C major.",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.66 §140"
@@ -2530,18 +2568,20 @@
    "cpt": "E5 G5 C5 B4 D5 G4 B4 C5",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
-    {
-     "rule": "CP1.OPEN.INTERVAL",
-     "severity": "error",
-     "bar": 1
-    },
     {
      "rule": "MEL.STEPWISE.SHARE",
      "severity": "suggestion",
@@ -2571,7 +2611,7 @@
   },
   {
    "id": "X-PROUT-141",
-   "description": "Prout §141, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G major; transposed here to C major.",
+   "description": "Prout §141, his worked example (subject below, counterpoint above), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in G major; transposed here to C major.",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.67 §141"
@@ -2584,21 +2624,23 @@
    "cpt": "E5 C5 F5 E5 A4 C5 B4 C5",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
     {
      "rule": "CP1.MOTION.SIMILAR_SHARE",
      "severity": "suggestion",
-     "bar": 1
-    },
-    {
-     "rule": "CP1.OPEN.INTERVAL",
-     "severity": "error",
      "bar": 1
     },
     {
@@ -2615,7 +2657,7 @@
   },
   {
    "id": "X-PROUT-142",
-   "description": "Prout §142, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G major; transposed here to C major. No error.",
+   "description": "Prout §142, his worked example (subject above, counterpoint below), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in G major; transposed here to C major. No error.",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.67 §142"
@@ -2628,11 +2670,18 @@
    "cpt": "C3 C4 F3 G3 D4 C4 B3 C4",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
     {
@@ -2644,7 +2693,7 @@
   },
   {
    "id": "X-PROUT-143",
-   "description": "Prout §143, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles).",
+   "description": "Prout §143, his worked example (subject below, counterpoint above), judged by the prout profile (a major/minor example is never judged by the modal profiles).",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.67 §143"
@@ -2657,11 +2706,18 @@
    "cpt": "C5 G4 C5 B4 D5 G5 B4 C5",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
     {
@@ -2688,17 +2744,12 @@
      "rule": "CP1.SPACING.WIDE",
      "severity": "warning",
      "bar": 6
-    },
-    {
-     "rule": "MEL.INTERVAL.FORBIDDEN",
-     "severity": "error",
-     "bar": 6
     }
    ]
   },
   {
    "id": "X-PROUT-144",
-   "description": "Prout §144, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). No error.",
+   "description": "Prout §144, his worked example (subject below, counterpoint above), judged by the prout profile (a major/minor example is never judged by the modal profiles). No error.",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.67 §144"
@@ -2711,11 +2762,18 @@
    "cpt": "G4 C4 F4 E4 A4 G4 B4 C5",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
     {
@@ -2732,7 +2790,7 @@
   },
   {
    "id": "X-PROUT-145",
-   "description": "Prout §145, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Bar 4 is the leap of a diminished fifth Prout marks (a) and defends (§145, §19).",
+   "description": "Prout §145, his worked example (subject below, counterpoint above), judged by the prout profile (a major/minor example is never judged by the modal profiles). Bar 4 is the leap of a diminished fifth Prout marks (a) and defends (§145, §19).",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.68 §145"
@@ -2745,11 +2803,18 @@
    "cpt": "C4 G4 F4 B3 D4 C4 B3 C4",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
     {
@@ -2763,11 +2828,6 @@
      "bar": 1
     },
     {
-     "rule": "MEL.INTERVAL.FORBIDDEN",
-     "severity": "error",
-     "bar": 3
-    },
-    {
      "rule": "CP1.CROSS_RELATION.TRITONE",
      "severity": "info",
      "bar": 4
@@ -2776,7 +2836,58 @@
   },
   {
    "id": "X-PROUT-148",
-   "description": "Prout §148, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G minor; transposed here to A minor.",
+   "description": "Prout §148, his worked example (subject above, counterpoint below), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in G minor; transposed here to A minor.",
+   "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Prout, Counterpoint: Strict and Free (1890) p.68 §148"
+   ],
+   "style": "tonal",
+   "key": "A minor",
+   "final": "A",
+   "cfPosition": "upper",
+   "cf": "E5 A4 D5 C5 F5 E5 D5 C5 G#4 A4",
+   "cpt": "A4 F4 D4 A4 A3 C4 F4 A3 B3 A3",
+   "fragment": false,
+   "params": {
+    "opening_unison_leap": true,
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
+   },
+   "expect": [
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "bar": 1
+    }
+   ]
+  },
+  {
+   "id": "PROUT-OFF-148",
+   "description": "X-PROUT-148 judged by salzer-schachter, where every prout setting is off: the errors that profile finds in Prout's own setting stay (rule-profile-comparison.md §12).",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.68 §148"
@@ -2835,7 +2946,7 @@
   },
   {
    "id": "X-PROUT-149",
-   "description": "Prout §149, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G minor; transposed here to A minor.",
+   "description": "Prout §149, his worked example (subject above, counterpoint below), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in G minor; transposed here to A minor.",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.69 §149"
@@ -2848,11 +2959,18 @@
    "cpt": "E4 C4 B3 A3 D4 E4 F4 A3 B3 A3",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
     {
@@ -2864,22 +2982,12 @@
      "rule": "CP1.BATTUTA",
      "severity": "info",
      "bar": 5
-    },
-    {
-     "rule": "MEL.INTERVAL.FORBIDDEN",
-     "severity": "error",
-     "bar": 7
-    },
-    {
-     "rule": "CP1.CAD.PENULT_INTERVAL",
-     "severity": "error",
-     "bar": 9
     }
    ]
   },
   {
    "id": "X-PROUT-150",
-   "description": "Prout §150, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G minor; transposed here to A minor.",
+   "description": "Prout §150, his worked example (subject above, counterpoint below), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in G minor; transposed here to A minor.",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.69 §150"
@@ -2892,18 +3000,20 @@
    "cpt": "A2 C3 B2 A2 A3 G3 F3 A3 B3 A3",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
-    {
-     "rule": "CP1.OPEN.INTERVAL",
-     "severity": "error",
-     "bar": 1
-    },
     {
      "rule": "CP1.SPACING.SUSTAINED",
      "severity": "suggestion",
@@ -2928,17 +3038,12 @@
      "rule": "MEL.OUTLINE.DISSONANT",
      "severity": "warning",
      "bar": 7
-    },
-    {
-     "rule": "CP1.CAD.PENULT_INTERVAL",
-     "severity": "error",
-     "bar": 9
     }
    ]
   },
   {
    "id": "X-PROUT-151",
-   "description": "Prout §151, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in D minor; transposed here to A minor. Bar 6 is the diminished-fifth leap Prout marks (a), as in §145.",
+   "description": "Prout §151, his worked example (subject below, counterpoint above), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in D minor; transposed here to A minor. Bar 6 is the diminished-fifth leap Prout marks (a), as in §145.",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.69 §151"
@@ -2951,11 +3056,18 @@
    "cpt": "B4 C5 B4 A4 D5 G#4 B4 C5 B4 A4",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
     {
@@ -2969,18 +3081,8 @@
      "bar": 5
     },
     {
-     "rule": "MEL.INTERVAL.FORBIDDEN",
-     "severity": "error",
-     "bar": 5
-    },
-    {
      "rule": "CP1.CROSS_RELATION.TRITONE",
      "severity": "info",
-     "bar": 6
-    },
-    {
-     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
-     "severity": "warning",
      "bar": 6
     },
     {
@@ -2992,17 +3094,73 @@
      "rule": "CP1.CROSS_RELATION.TRITONE",
      "severity": "info",
      "bar": 8
-    },
-    {
-     "rule": "CP1.CAD.PENULT_INTERVAL",
-     "severity": "error",
-     "bar": 9
     }
    ]
   },
   {
    "id": "X-PROUT-152",
-   "description": "Prout §152, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in D minor; transposed here to A minor.",
+   "description": "Prout §152, his worked example (subject above, counterpoint below), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in D minor; transposed here to A minor.",
+   "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
+   "sources": [
+    "Prout, Counterpoint: Strict and Free (1890) p.70 §152"
+   ],
+   "style": "tonal",
+   "key": "A minor",
+   "final": "A",
+   "cfPosition": "upper",
+   "cf": "E4 A3 D4 C4 F4 E4 D4 C4 G#3 A3",
+   "cpt": "E3 C3 F3 A3 F3 C3 B2 C3 E3 A2",
+   "fragment": false,
+   "params": {
+    "opening_unison_leap": true,
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
+   },
+   "expect": [
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "bar": 1
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "bar": 4
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "bar": 4
+    },
+    {
+     "rule": "CP1.BATTUTA",
+     "severity": "info",
+     "bar": 7
+    }
+   ]
+  },
+  {
+   "id": "PROUT-OFF-152",
+   "description": "X-PROUT-152 judged by salzer-schachter, where every prout setting is off: the errors that profile finds in Prout's own setting stay (rule-profile-comparison.md §12).",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.70 §152"
@@ -3066,7 +3224,7 @@
   },
   {
    "id": "X-PROUT-153",
-   "description": "Prout §153, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in D minor; transposed here to A minor.",
+   "description": "Prout §153, his worked example (subject above, counterpoint below), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in D minor; transposed here to A minor.",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.70 §153"
@@ -3079,21 +3237,23 @@
    "cpt": "A2 F2 D2 A2 D2 E2 F2 A2 B2 A2",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
     {
      "rule": "CP1.LEAP.SIMULTANEOUS",
      "severity": "warning",
-     "bar": 1
-    },
-    {
-     "rule": "CP1.OPEN.INTERVAL",
-     "severity": "error",
      "bar": 1
     },
     {
@@ -3120,17 +3280,12 @@
      "rule": "CP1.SPACING.WIDE",
      "severity": "warning",
      "bar": 5
-    },
-    {
-     "rule": "CP1.CAD.PENULT_INTERVAL",
-     "severity": "error",
-     "bar": 9
     }
    ]
   },
   {
    "id": "X-PROUT-154",
-   "description": "Prout §154, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G minor; transposed here to A minor.",
+   "description": "Prout §154, his worked example (subject below, counterpoint above), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in G minor; transposed here to A minor.",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.70 §154"
@@ -3143,11 +3298,18 @@
    "cpt": "E5 C5 B4 A4 D5 E5 F5 E5 B4 A4",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
     {
@@ -3159,17 +3321,12 @@
      "rule": "CP1.MOTION.SIMILAR_SHARE",
      "severity": "suggestion",
      "bar": 1
-    },
-    {
-     "rule": "CP1.CAD.PENULT_INTERVAL",
-     "severity": "error",
-     "bar": 9
     }
    ]
   },
   {
    "id": "X-PROUT-155",
-   "description": "Prout §155, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G minor; transposed here to A minor. Bar 6 is the diminished-fifth leap of §151 again.",
+   "description": "Prout §155, his worked example (subject below, counterpoint above), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in G minor; transposed here to A minor. Bar 6 is the diminished-fifth leap of §151 again.",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.71 §155"
@@ -3182,11 +3339,18 @@
    "cpt": "B4 C5 F4 A4 D5 G#4 B4 E4 B4 A4",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
     {
@@ -3205,30 +3369,15 @@
      "bar": 5
     },
     {
-     "rule": "MEL.INTERVAL.FORBIDDEN",
-     "severity": "error",
-     "bar": 5
-    },
-    {
      "rule": "CP1.CROSS_RELATION.TRITONE",
      "severity": "info",
      "bar": 6
-    },
-    {
-     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
-     "severity": "warning",
-     "bar": 6
-    },
-    {
-     "rule": "CP1.CAD.PENULT_INTERVAL",
-     "severity": "error",
-     "bar": 9
     }
    ]
   },
   {
    "id": "X-PROUT-156",
-   "description": "Prout §156, his worked example (subject above, counterpoint below), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in G minor; transposed here to A minor.",
+   "description": "Prout §156, his worked example (subject above, counterpoint below), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in G minor; transposed here to A minor.",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.71 §156"
@@ -3241,18 +3390,20 @@
    "cpt": "A2 C3 F3 A3 D3 C3 D3 A2 B2 A2",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
-    {
-     "rule": "CP1.OPEN.INTERVAL",
-     "severity": "error",
-     "bar": 1
-    },
     {
      "rule": "MEL.LEAP.OUTLINE_NO_TURN",
      "severity": "warning",
@@ -3277,17 +3428,12 @@
      "rule": "CP1.BATTUTA",
      "severity": "info",
      "bar": 6
-    },
-    {
-     "rule": "CP1.CAD.PENULT_INTERVAL",
-     "severity": "error",
-     "bar": 9
     }
    ]
   },
   {
    "id": "X-PROUT-157",
-   "description": "Prout §157, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in C minor; transposed here to A minor.",
+   "description": "Prout §157, his worked example (subject below, counterpoint above), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in C minor; transposed here to A minor.",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.71 §157"
@@ -3300,11 +3446,18 @@
    "cpt": "B4 C5 F4 E4 A4 B4 D5 E5 B4 A4",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
     {
@@ -3333,11 +3486,6 @@
      "bar": 8
     },
     {
-     "rule": "CP1.CAD.PENULT_INTERVAL",
-     "severity": "error",
-     "bar": 9
-    },
-    {
      "rule": "CP1.SPACING.WIDE",
      "severity": "warning",
      "bar": 9
@@ -3346,7 +3494,7 @@
   },
   {
    "id": "X-PROUT-158",
-   "description": "Prout §158, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in C minor; transposed here to A minor.",
+   "description": "Prout §158, his worked example (subject below, counterpoint above), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in C minor; transposed here to A minor.",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.71 §158"
@@ -3359,11 +3507,18 @@
    "cpt": "E4 C4 A3 E4 D4 E4 F4 A3 B3 A3",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
     {
@@ -3375,22 +3530,12 @@
      "rule": "MEL.LEAP.RUN",
      "severity": "suggestion",
      "bar": 1
-    },
-    {
-     "rule": "MEL.INTERVAL.FORBIDDEN",
-     "severity": "error",
-     "bar": 7
-    },
-    {
-     "rule": "CP1.CAD.PENULT_INTERVAL",
-     "severity": "error",
-     "bar": 9
     }
    ]
   },
   {
    "id": "X-PROUT-159",
-   "description": "Prout §159, his worked example (subject below, counterpoint above), judged by the salzer-schachter profile (a major/minor example is never judged by the modal profiles). Written in C minor; transposed here to A minor. The opening unison is left by a skip, which the profile accepts as the masters write it (opening_unison_leap).",
+   "description": "Prout §159, his worked example (subject below, counterpoint above), judged by the prout profile (a major/minor example is never judged by the modal profiles). Written in C minor; transposed here to A minor. The opening unison is left by a skip, which the profile accepts as the masters write it (opening_unison_leap).",
    "provenance": "source exemplar (public-domain 1890 music text; read from the page images of the Cornell copy on archive.org, cu31924021789650, checked against Prout's printed chord figures; transcription notes in docs/historical-examples.md)",
    "sources": [
     "Prout, Counterpoint: Strict and Free (1890) p.72 §159"
@@ -3403,11 +3548,18 @@
    "cpt": "E3 C4 B3 E4 A3 G#3 B3 E3 B3 A3",
    "fragment": false,
    "params": {
-    "crossing_suggest_bars": 0,
-    "consecutive_perfect_contrary": "error",
-    "overlap": "warning",
     "opening_unison_leap": true,
-    "major_sixth_up": "off"
+    "major_sixth_up": "off",
+    "crossing_suggest_bars": 0,
+    "minor_sixth_down": "off",
+    "major_sixth_down": "off",
+    "dim_leap_return": true,
+    "open_tonic_chord": true,
+    "key_raised_degrees": true,
+    "cantus_lt_close": true,
+    "cadence_bass_dominant": true,
+    "consecutive_perfect_contrary": "error",
+    "overlap": "warning"
    },
    "expect": [
     {
@@ -3426,19 +3578,9 @@
      "bar": 6
     },
     {
-     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
-     "severity": "warning",
-     "bar": 6
-    },
-    {
      "rule": "MEL.LEAP.RUN",
      "severity": "suggestion",
      "bar": 6
-    },
-    {
-     "rule": "CP1.CAD.PENULT_INTERVAL",
-     "severity": "error",
-     "bar": 9
     }
    ]
   },

@@ -207,6 +207,8 @@ All earlier parameters still apply. CP2 rules and the CP3 rules not named above 
 | `uniform_max` / `uniform` | 20 eighths / warning | off | 20 / suggestion | S&S pp.102–104 [P] |
 | `rhythm_repeat` | suggestion | off | suggestion | S&S p.103 |
 | `eighth_count` | error | warning | warning | S&S p.103; Cherubini p.19 |
+| `four_eighths` | false | false | false | S&S pp.102–103 (pairs only); true in `prout`: four eighths on the second half of a bar, counted as one group (Prout §§304–305) |
+| `cadence_bass_dominant` | false | false | false | true in `prout`: the counterpoint below leaps from the dominant to the final (Prout §309); CP1.CAD.APPROACH, CP1.CAD.PENULT_INTERVAL and CP1.PERFECT.LEAP_INTO_OCTAVE let it pass |
 | `eighth_leap_in` | suggestion | suggestion | warning | S&S p.103; Jeppesen pp.93–94 |
 | `eighth_upper_neighbour` | off | off | warning | Jeppesen p.94 |
 | `decoration_leap_up` | suggestion | off | suggestion | S&S p.104 |

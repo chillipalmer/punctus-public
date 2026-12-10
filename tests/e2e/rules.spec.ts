@@ -34,7 +34,7 @@ test("rules: change a setting where the books disagree; it is kept and shown", a
   // every profile's value and the sources beside each setting
   await rules.getByTestId("rules-page-3").click();
   const row = rules.locator('[data-setting="3:cambiata_up"]');
-  await expect(row).toContainText("Salzer and Schachter Off");
+  await expect(row).toContainText("Salzer and Schachter, Prout Off");
   await expect(row).toContainText("S&S pp.62-63");
   await row.getByRole("button", { name: "Off", exact: true }).click();
   await expect(row).toContainText("Changed from Error.");
