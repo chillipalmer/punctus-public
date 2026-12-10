@@ -149,18 +149,18 @@ The other modal profiles (`renaissance-vocal`, `salzer-schachter`, `prout`, the 
 
 Q101–Q111 in `open-questions.md`, each with a default the checker already uses.
 
-## 8. What the app needs (plan for the next PR)
+## 8. In the app
 
-The score model already holds a list of voices; most of the rest of the app assumes two. Planned, to be confirmed while building:
+Built after the research PR, as planned here:
 
-1. **Model and loaders**: three-voice exercises (`cf` in upper, middle or lower; Kennan: upper or lower, Q111), serialisation and backups with two editable voices.
-2. **Engraving**: Mann's layout (three staves: treble, treble-8, bass) for modal settings; Kennan allows the middle voice on either staff (p.159), so tonal settings can use a grand staff with the middle voice sharing a staff, stems by voice.
-3. **Editor**: choosing which voice a note goes to (a voice switch, as stage V's), keyboard focus per voice, playback of three voices.
-4. **Engine**: a TypeScript port of `t3_reference.py` with parity on the fixtures and on generated near-misses, as for every earlier stage.
-5. **Solver**: two voices at once. The plain depth-first search is too slow (about 150 note pairs a beat); filtering each beat's pairs to good chords first, then pruning on errors and warnings, finds a K2 setting in a fraction of a second (`search(..., vertical_ok=...)`). Kept answers for each offered exercise, as in the florid stages.
-6. **Exercises**: Fux's cantus in each voice in turn (p.77), with his figure shown as the model solution; Kennan's metred cantus K1–K10 above or below.
-7. **Rule selector**: the settings of §5 join the catalogue.
-8. **Lessons**: a short unit per family (the full triad, doubling, the clausula in three voices, hidden fifths by pair).
+1. **Model and exercises** (`src/library/three.ts`): every modal cantus with the cantus on top, in the middle or at the bottom (Fux p.77), and the metred Kennan cantus K1–K10, each in its natural place: on top if it ends 2–1 or 7–1, at the bottom if it ends 5–1 (Q111; K5 has no clean setting and is not offered), offered under `fux-literal`, `strict-fux-2v` and `kennan-tonal-1to1`. The picker has a "Voices" choice (2 or 3) and a "Cantus voice" choice. Exercise ids are `<cantus>-3v-<part>`.
+2. **Engraving**: three staves (treble, treble-8, bass; the cantus in the clef its notes fit). Kennan's middle voice on a shared staff is left for later.
+3. **Editor**: the two written voices are edited in turn; V (or "Other voice") switches. Playback plays all three.
+4. **Engine** (`src/counterpoint/three/`): a port of `t3_reference.py`, matched with it on the 58 fixtures and on 800 generated near-misses. Findings name their voices: "Bars 5–6, middle and lower voices: parallel octaves" (`src/feedback/three.ts`).
+5. **Solver** (`three/solve.ts`): writes both voices at once, each beat's pairs filtered to good chords first, with edge, cadence and progression checks before the depth-first search. Each offered exercise also keeps one clean answer (`THREE_ANSWERS`), shown first among the solutions.
+6. **Models**: Fux's 16 figures (Figs.101–119) are shown as "Fux's own solution" beside the exercise on the same cantus and in the same voice.
+7. **Rule selector**: a "Three voices" page (rule-profile-comparison.md §11).
+8. **Lessons**: Unit 13, "Three voices" (Course A, after Fux), and Unit 14, "Three voices in a key" (Course B, after Kennan). Unit 13 is listed after Unit 9, with Course A.
 
 ## 9. Later milestones (not in this scope)
 

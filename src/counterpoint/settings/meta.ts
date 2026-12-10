@@ -974,3 +974,99 @@ export const FIFTH_DISSONANT_NEIGHBOUR: Options = [
   ["lower_or_upper_before_long", "Lower, or upper before a long note"],
   ["both", "Both"],
 ];
+
+/**
+ * The three-voice settings where fux-literal and strict differ (rulebook-three-voice.md §5), by
+ * their name in three/params.ts. `line_relax` stands for the set of line rules Fux's
+ * three-voice lines do not keep; `line.minor_sixth_down` for the falling minor sixth.
+ */
+export const THREE_META: Readonly<Record<string, ParamMeta>> = {
+  direct_outer: {
+    title: "Hidden fifths and octaves in the outer voices",
+    what: "Similar motion into a perfect interval between the lowest and highest voice. Fux tolerates it there when nothing else is possible.",
+    group: "Perfect intervals",
+    rule: "T3.PERFECT.DIRECT",
+    basis: "Fux pp.76-77, Fig.101 bars 7-8; Mann n.7 p.103",
+  },
+  direct_upper: {
+    title: "Hidden fifths in the upper voices",
+    what: "Similar motion into a perfect interval, or a diminished fifth, between the two upper voices.",
+    group: "Perfect intervals",
+    rule: "T3.PERFECT.DIRECT",
+    basis: "Fux pp.76-77, Fig.99",
+  },
+  direct_inner: {
+    title: "Hidden fifths between bass and middle voice",
+    what: "Similar motion into a perfect interval between the lowest and the middle voice.",
+    group: "Perfect intervals",
+    rule: "T3.PERFECT.DIRECT",
+    basis: "Mann n.7 p.103",
+  },
+  upper_tritone: {
+    title: "Tritone between the upper voices",
+    what: "A tritone between the two upper voices over a consonant bass, as in a 6/3 chord on mi.",
+    group: "Intervals between the voices",
+    rule: "T3.VERT.UPPER_TRITONE",
+    basis: "Punctus reading (Q103); Fux Fig.110 bar 6",
+  },
+  repeat: {
+    title: "Repeated notes in three voices",
+    what: "Repeated notes in a line. Fux repeats notes freely in three voices (Figs.109, 110).",
+    group: "Melody",
+    rule: "MEL.REPEAT.TRIPLE",
+    basis: "Fux Figs.109, 110, 113",
+  },
+  line_relax: {
+    title: "Leaps in three-voice lines",
+    what: "Fux's three-voice lines, the bass above all, leap like a harmonic bass. Relaxed: leap recovery, consecutive leaps, dissonant and tritone outlines and the range are only suggestions.",
+    group: "Melody",
+    rule: "MEL.LEAP.RECOVERY",
+    options: [
+      ["relaxed", "Relaxed, as Fux writes"],
+      ["kept", "As in two voices"],
+    ],
+    basis: "Fux Figs.101-119 (Q104)",
+  },
+  "line.minor_sixth_down": {
+    title: "Falling minor sixth in three voices",
+    what: "A falling minor sixth in a line. Fux writes one in Figs.110 (bass) and 114 (top).",
+    group: "Melody",
+    rule: "MEL.INTERVAL.FORBIDDEN",
+    basis: "Fux Figs.110, 114 (Q56)",
+  },
+  crossing: {
+    title: "Voices crossing",
+    what: "Two neighbouring voices cross. Fux lets them (Fig.113 opens crossed).",
+    group: "Spacing and crossing",
+    rule: "T3.CROSSING",
+    basis: "Fux Fig.113; Kennan p.38",
+  },
+  overlap: {
+    title: "Voices overlapping",
+    what: "A voice moves past the note its neighbour has just left.",
+    group: "Spacing and crossing",
+    rule: "T3.OVERLAP",
+    basis: "S&S p.19 (two voices)",
+  },
+  unison: {
+    title: "Unisons inside the exercise",
+    what: "Two voices meet on a unison between the first and last bar.",
+    group: "Intervals between the voices",
+    rule: "T3.VERT.UNISON",
+    basis: "Fux p.79",
+  },
+  triad_share_sev: {
+    title: "Too few full triads",
+    what: "Fewer than half of the bars inside the exercise sound the full triad.",
+    group: "Harmony",
+    rule: "T3.TRIAD.SHARE",
+    basis: "Fux p.71, p.78 (Q106)",
+  },
+  close_major_third: {
+    title: "Major third in the final chord",
+    what: "A major third in the last chord, which Fux allows where a fifth would make fifths in a row.",
+    group: "Opening and close",
+    rule: "T3.CLOSE.MAJOR_THIRD",
+    basis: "Fux pp.81-82, Figs.106, 108 (Q107)",
+  },
+};

@@ -97,6 +97,9 @@ const PENDING_WHAT: Record<string, string> = {
     "checks on the whole line (range, high point, balance of steps and skips, motion and consonances)",
   "the complete cantus": "checks on the whole cantus",
   "every beat": "the harmony (chords, six-fours, the leading tone, opening and cadence)",
+  "every note": "the harmony (chords, six-fours, the leading tone, opening and cadence)",
+  "all three voices":
+    "the close, the cadence, the share of full triads and checks on each whole line",
 };
 
 /** Deferred checks grouped by what they wait for (AC10). */
@@ -125,7 +128,7 @@ export function pending(analysis: Analysis): PendingGroup[] {
       what: PENDING_WHAT[needs] ?? titles.join(", "),
       when: needs.startsWith("the complete")
         ? `once ${needs.replace("the complete", "the whole")} is written`
-        : `once ${needs} ${needs.includes("bars") ? "are" : "is"} filled`,
+        : `once ${needs} ${/bars|voices/.test(needs) ? "are" : "is"} filled`,
       titles,
     }));
 }

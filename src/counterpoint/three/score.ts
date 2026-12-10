@@ -175,7 +175,11 @@ export function analyseThreeScore(score: Score, profile: ResolvedProfile): Three
   const complete = have.every(Boolean);
   const deferred =
     !complete && !fragment
-      ? [{ ruleId: p.family === "tonal" ? "TN.HARM" : "T3.CLOSE", needs: "every note" }]
+      ? [
+          p.family === "tonal"
+            ? { ruleId: "TN.HARM", needs: "every beat" }
+            : { ruleId: "T3.CLOSE", needs: "all three voices" },
+        ]
       : [];
   return { findings, deferred, reading, have };
 }

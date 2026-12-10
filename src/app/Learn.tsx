@@ -428,7 +428,7 @@ function ExampleCard({
 }) {
   const score = useMemo(() => scoreOfExample(example), [example]);
   const harmony = useMemo(
-    () => (example.tonal ? judgeTonal(example).harmony : undefined),
+    () => (example.tonal || example.three?.key ? judgeTonal(example).harmony : undefined),
     [example],
   );
   return (

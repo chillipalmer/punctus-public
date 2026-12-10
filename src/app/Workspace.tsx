@@ -1083,7 +1083,7 @@ export function Workspace({
       )}
 
       <ExercisePicker
-        key={pickerKey}
+        key={`${pickerKey}-${three ? 3 : 2}`}
         onLoad={(l) => void load(l)}
         initial={{
           kind: work.current.kind,
@@ -1536,7 +1536,7 @@ export function Workspace({
               if (cls) return null;
               const sp = state.score.context?.species;
               const scope = (
-                typeof sp === "number" && sp >= 1 && sp <= 5 ? String(sp) : null
+                three ? "3v" : typeof sp === "number" && sp >= 1 && sp <= 5 ? String(sp) : null
               ) as Scope | null;
               const ids = scope ? settingsForRule(f.ruleId, scope).map((x) => x.id) : [];
               if (!ids.length) return null;

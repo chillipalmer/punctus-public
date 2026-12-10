@@ -65,7 +65,8 @@ export interface Params3 {
   line: Partial<Params>;
 }
 
-const FUX_RELAX: Record<string, Sev> = {
+/** The line rules fux-literal relaxes in three voices (rulebook-three-voice.md §4.2). */
+export const FUX_RELAX: Readonly<Record<string, Sev>> = {
   "MEL.LEAP.RECOVERY": "suggestion",
   "MEL.LEAP.OUTLINE_NO_TURN": "suggestion",
   "MEL.LEAP.CONSECUTIVE_SAME_DIR": "suggestion",
@@ -156,5 +157,7 @@ export const judgesThree = (profileId: string): boolean => Object.hasOwn(PROFILE
 export function params3v(id: string, extra: Record<string, unknown> = {}): Params3 {
   const base = PROFILES_3V[id];
   if (!base) throw new Error(`Profile ${id} does not judge three voices`);
-  return { ...base, ...(extra as Partial<Params3>) };
+  const x = extra as Partial<Params3>;
+  // a change to one line setting keeps the profile's others
+  return { ...base, ...x, line: { ...base.line, ...(x.line ?? {}) } };
 }

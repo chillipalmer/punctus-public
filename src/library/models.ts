@@ -14,7 +14,7 @@ import {
 } from "../model/fixtureLoader";
 import { PROFILES } from "../counterpoint/profiles";
 import type { Score } from "../model/types";
-import type { Position } from "./exercises";
+import { clefFor, type Position } from "./exercises";
 import type { Voice3 } from "../counterpoint/three/params";
 import { threeFixtureToScore } from "../model/threeLoader";
 
@@ -2117,8 +2117,15 @@ export function modelScore(m: HistoricalModel): Score {
       cf: m.three.cf,
       voices: { upper: m.three.upper, middle: m.three.middle, lower: m.three.lower },
     });
+    // the staves of the exercise it sits beside (src/library/three.ts)
+    const voices = score.voices.map((v) =>
+      v.role === "cantus"
+        ? { ...v, clef: clefFor(v.events.flatMap((e) => (e.kind === "note" ? [e.pitch] : []))) }
+        : { ...v, clef: v.id === "upper" ? "treble" : v.id === "lower" ? "bass" : "treble-8vb" },
+    ) as Score["voices"];
     return {
       ...score,
+      voices,
       id: `model-${m.id}`,
       title: `${authorOf(m)}, ${m.figure}`,
       context: {

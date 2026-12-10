@@ -679,7 +679,7 @@ export function ExercisePicker({
       )}
       {three && counterpoint && (
         <fieldset className="field side" data-testid="cantus-part">
-          <legend className="eyebrow">Cantus</legend>
+          <legend className="eyebrow">Cantus voice</legend>
           <div className="seg">
             {(["upper", "middle", "lower"] as const).map((pt) => (
               <label key={pt} title={CANTUS_AT[pt]}>
