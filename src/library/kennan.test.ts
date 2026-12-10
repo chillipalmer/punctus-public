@@ -8,9 +8,11 @@ import {
   floridAnswer,
   floridRatios,
   KENNAN_FLORID_ANSWERS,
+  KENNAN_SYNC_ANSWERS,
   KENNAN_LIBRARY,
   KENNAN_SIDES,
   kennanExercise,
+  syncOffered,
 } from "./kennan";
 
 describe("tonal stage exercises", () => {
@@ -62,6 +64,28 @@ describe("tonal florid exercises (stages II and III)", () => {
     it(`${e.id} ${ratio}:1 ${side}: the kept answer has no error or warning`, () => {
       const score = kennanExercise(e, side, ratio);
       expect(score.context?.ratio).toEqual([ratio, 1]);
+      expect(analyse(score).unsupported).toBeUndefined();
+      const line = floridAnswer(score);
+      expect(line, score.id).not.toBeNull();
+      const a = analyse(withLine(score, line ?? []));
+      const bad = a.findings.filter((f) => f.severity === "error" || f.severity === "warning");
+      expect(bad.map((f) => `${f.ruleId}@${f.bars[1]}`)).toEqual([]);
+      expect(a.harmony?.every((x) => x !== null && x !== "?")).toBe(true);
+    });
+});
+
+describe("tonal fourth-species exercises (stage IV)", () => {
+  const offered = KENNAN_LIBRARY.flatMap((e) =>
+    (e.kennan ?? []).filter((side) => syncOffered(e, side)).map((side) => [e, side] as const),
+  );
+  it("are offered on most of the metred cantus", () => {
+    expect(Object.keys(KENNAN_SYNC_ANSWERS).length).toBe(offered.length);
+    expect(offered.length).toBeGreaterThan(5);
+  });
+  for (const [e, side] of offered)
+    it(`${e.id} syncopated ${side}: the kept answer has no error or warning`, () => {
+      const score = kennanExercise(e, side, "sync");
+      expect(score.context?.species).toBe(4);
       expect(analyse(score).unsupported).toBeUndefined();
       const line = floridAnswer(score);
       expect(line, score.id).not.toBeNull();

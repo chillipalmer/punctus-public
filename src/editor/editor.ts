@@ -3,6 +3,7 @@
  * keyboard and (later) MIDI input become these commands; each edit becomes one model operation,
  * so undo, redo and autosave see the same thing whatever the device. Pure: no DOM here.
  */
+import { syncTiming } from "../model/syncTiming";
 import {
   apply,
   commit,
@@ -127,8 +128,6 @@ const fourth = (score: Score) => score.context?.species === 4;
 const fifth = (score: Score) => score.context?.species === 5;
 /** Species whose pitch edits keep ties right (see edit4). */
 const tied = (score: Score) => fourth(score) || fifth(score);
-const onBeat = (e: MusicEvent) => e.onset.n % e.onset.d === 0;
-const isHalf = (e: MusicEvent) => e.duration.n * 2 === e.duration.d;
 const refOf = (voice: Voice, e: MusicEvent): NoteRef => ({ voiceId: voice.id, eventId: e.id });
 
 /**
@@ -140,6 +139,7 @@ const refOf = (voice: Voice, e: MusicEvent): NoteRef => ({ voiceId: voice.id, ev
 function edit4(score: Score, changes: readonly { ref: NoteRef; pitch: Pitch | null }[]): Op {
   // fifth species ties only where the student asks for one
   const autoCarry = fourth(score);
+  const { onBeat, tieTarget } = syncTiming(score);
   const pre: Op[] = [];
   const mid: Op[] = [];
   const post: Op[] = [];
@@ -162,7 +162,7 @@ function edit4(score: Score, changes: readonly { ref: NoteRef; pitch: Pitch | nu
       next &&
       !touched.has(next.id) &&
       ((event.kind === "note" && event.tieToNext) ||
-        (autoCarry && !onBeat(event) && next.kind === "slot" && isHalf(next) && !next.locked));
+        (autoCarry && !onBeat(event) && next.kind === "slot" && tieTarget(next) && !next.locked));
     if (event.kind === "note" && event.tieToNext) pre.push({ type: "toggleTie", ref: c.ref });
     if (carry && next) {
       mid.push({ type: "setPitch", ref: refOf(voice, next), pitch: c.pitch });
@@ -172,7 +172,7 @@ function edit4(score: Score, changes: readonly { ref: NoteRef; pitch: Pitch | nu
       next?.kind === "note" &&
       !touched.has(next.id) &&
       !onBeat(event) &&
-      isHalf(next) &&
+      tieTarget(next) &&
       !next.locked &&
       midi(next.pitch) === midi(c.pitch) &&
       next.pitch.step === c.pitch.step
@@ -312,6 +312,7 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
       const prev = voice.events[index - 1];
       const next = voice.events[index + 1];
       // on a downbeat: the tie into this note; on a second half: the tie out of it
+      const { onBeat } = syncTiming(state.score);
       const [from, to] = onBeat(event) ? [prev, event] : [event, next];
       if (!from || !to || from.locked || to.locked || from.kind !== "note")
         return {

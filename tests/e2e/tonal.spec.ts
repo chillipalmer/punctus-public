@@ -75,3 +75,32 @@ test("stage II: two notes a beat, judged by the chord each beat implies", async 
   ]);
   if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
 });
+
+test("stage IV: syncopation, read from the 1:1 basis under the ties", async ({ page }) => {
+  await page.goto("/");
+  await ready(page);
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByTestId("settings").getByRole("radio", { name: /Tonal/ }).check();
+  await page.keyboard.press("Escape");
+  await ready(page);
+  await page.getByTestId("stage").locator('input[value="sync"]').check();
+  await ready(page);
+  await expect(page.getByTestId("exercise-heading")).toContainText("Syncopation");
+  // K1's fourth-species model below (fixtures/tonal-fourth.json F4-K1-MODEL): only the notes
+  // entering off the beat are typed, and the editor ties each one over
+  await enter(page, "C4 _ B3 _ A3 _ G3 _ F3 _ C3 _ D3 _ G3 C3");
+  await expect(page.getByTestId("numeral")).toHaveText([
+    "I",
+    "V6",
+    "IV6",
+    "I64",
+    "IV",
+    "IV",
+    "I",
+    "V",
+    "I",
+  ]);
+  await expect(page.locator(".score-canvas svg path.tie")).toHaveCount(7);
+  await expect(page.getByTestId("feedback-headline")).toHaveText(/^Correct/);
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
+});

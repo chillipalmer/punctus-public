@@ -153,6 +153,15 @@ export const RULE_LESSON: Readonly<Record<string, string>> = {
   "TN2.MEL.LEAP_TURN": "11.2",
   "TN.SPACING.WIDE": "11.2",
   "TN2.MEL.ANTICIPATED": "11.3",
+  "TN4.TIE.UNUSABLE": "12.1",
+  "TN4.OFFBEAT.UNUSABLE": "12.1",
+  "TN4.TIE.BROKEN": "12.1",
+  "TN4.SUSP.AVOIDED": "12.2",
+  "TN4.SUSP.FOUR_FIVE": "12.2",
+  "TN4.SUSP.MINOR_NINTH": "12.2",
+  "TN4.RETARDATION": "12.2",
+  "TN4.ANTICIPATION.CHAIN": "12.3",
+  "TN4.PARALLEL": "12.3",
 };
 
 /** Rules no lesson teaches yet. Each needs a lesson before it can be recommended. */

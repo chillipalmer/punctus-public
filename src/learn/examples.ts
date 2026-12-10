@@ -171,6 +171,7 @@ export function tonalExampleScore(ex: Example): Score {
     ...(t.pins ? { harmony: t.pins } : {}),
     fragment: t.fragment ?? false,
     ...(t.ratio ? { ratio: t.ratio } : {}),
+    ...(t.sync ? { sync: true } : {}),
   });
   return {
     ...score,

@@ -60,6 +60,7 @@ import { SettingsPanel } from "./SettingsPanel";
 import { isTernary } from "../model/ternary";
 import { isTonal, pinOptions } from "../counterpoint/tonal/score";
 import { floridPinOptions, floridRatio, isFlorid } from "../counterpoint/tonal/floridScore";
+import { isSync, syncPinOptions } from "../counterpoint/tonal/fourthScore";
 import { pinOf } from "../model/operations";
 import { keyName, keyOf } from "../counterpoint/tonal/key";
 
@@ -513,7 +514,8 @@ export function Workspace({
   const fourth = species === 4;
   const fifth = species === 5;
   const florid = isFlorid(state.score);
-  const tonal = isTonal(state.score) || florid;
+  const sync = isSync(state.score);
+  const tonal = isTonal(state.score) || florid || sync;
   const hidden = answer !== null && !spotted; // spot the error: no feedback until found
   const visible = !hidden && (mode === "guided" || submitted === state.score) ? analysis : null;
   const summary = useMemo(
@@ -735,12 +737,12 @@ export function Workspace({
         space,
         isTernary(state.score),
         tonal ? state.score.metre.beats : 0,
-        florid ? floridRatio(state.score) : 1,
+        florid ? floridRatio(state.score) : sync ? 2 : 1,
       ),
       footer: rowCount ? space * (MARKER_ROW * rowCount + 0.6) : 0,
       harmony: tonal && showNumerals,
     });
-  }, [state.score, rowCount, layoutSpecies, tonal, florid, showNumerals]);
+  }, [state.score, rowCount, layoutSpecies, tonal, florid, sync, showNumerals]);
   const referenceLayout = useMemo(
     () =>
       reference
@@ -774,7 +776,11 @@ export function Workspace({
       labels: a.harmony ?? [],
       pins: cantus.events.map(pinOf),
       options: (beat: number) =>
-        isFlorid(displayed) ? floridPinOptions(displayed, beat) : pinOptions(displayed, beat),
+        isFlorid(displayed)
+          ? floridPinOptions(displayed, beat)
+          : isSync(displayed)
+            ? syncPinOptions(displayed, beat)
+            : pinOptions(displayed, beat),
       onPin: (beat: number, label: string | null) => {
         const live = state.score.voices.find((v) => v.role === "cantus");
         const e = live?.events[beat];
@@ -873,8 +879,9 @@ export function Workspace({
       const k = keyOf(state.score.frame);
       const w = state.score.metre.written;
       const r = florid ? floridRatio(state.score) : 1;
-      const [stage, title] =
-        r === 1
+      const [stage, title] = sync
+        ? ["IV", "Syncopation"]
+        : r === 1
           ? ["I", "Note against note"]
           : r === 4
             ? ["III", "Four notes against one"]
@@ -882,7 +889,7 @@ export function Workspace({
       return {
         eyebrow: `Tonal counterpoint (Kennan) · Stage ${stage}`,
         title,
-        sub: `${keyName(k)}${w ? `, ${w.top}/${w.bottom}` : ", whole notes"}, judged by the harmony ${r === 1 ? "the voices imply" : "each beat implies"}`,
+        sub: `${keyName(k)}${w ? `, ${w.top}/${w.bottom}` : ", whole notes"}, judged by the harmony ${r === 1 && !sync ? "the voices imply" : "each beat implies"}`,
       };
     }
     const name = ["", "First", "Second", "Third", "Fourth", "Fifth"][sp] ?? "First";

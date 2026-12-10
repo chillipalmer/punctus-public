@@ -2,7 +2,13 @@ import { useState } from "react";
 import { findCantus, libraryFor, type CantusEntry } from "../library/cantus";
 import { cantusExercise } from "../library/drills";
 import { counterpointExercise, speciesExercise } from "../library/exercises";
-import { floridRatios, isTonalProfile, kennanExercise, type FloridRatio } from "../library/kennan";
+import {
+  floridRatios,
+  isTonalProfile,
+  kennanExercise,
+  syncOffered,
+  type FloridRatio,
+} from "../library/kennan";
 import { BANDS, FINALS, type Band } from "../library/generator";
 import {
   fuxFrame,
@@ -60,7 +66,7 @@ const STAGES: readonly [string, string, string, boolean][] = [
   ["2:1", "II", "Stage II, two notes against one", true],
   ["3:1", "II", "Stage II, three notes against one", true],
   ["4:1", "III", "Stage III, four notes against one", true],
-  ["sync", "IV", "Stage IV, syncopation", false],
+  ["sync", "IV", "Stage IV, syncopation", true],
   ["div", "V", "Divided activity between the voices", false],
 ];
 /** A tonal stage as the picker's species and 3:1 switch: 2:1 and 3:1 are second species. */
@@ -69,11 +75,12 @@ const STAGE_SPECIES: Record<string, [Species, boolean]> = {
   "2:1": [2, false],
   "3:1": [2, true],
   "4:1": [3, false],
+  sync: [4, false],
 };
 const stageOf = (sp: Species, tern: boolean): string =>
-  sp === 3 ? "4:1" : sp === 2 ? (tern ? "3:1" : "2:1") : "1:1";
-const ratioOf = (sp: Species, tern: boolean): 1 | 2 | 3 | 4 =>
-  sp === 3 ? 4 : sp === 2 ? (tern ? 3 : 2) : 1;
+  sp === 4 ? "sync" : sp === 3 ? "4:1" : sp === 2 ? (tern ? "3:1" : "2:1") : "1:1";
+const ratioOf = (sp: Species, tern: boolean): 1 | 2 | 3 | 4 | "sync" =>
+  sp === 4 ? "sync" : sp === 3 ? 4 : sp === 2 ? (tern ? 3 : 2) : 1;
 
 const SPECIES_NAME: Record<Species, string> = {
   1: "First species, note against note",
@@ -175,9 +182,11 @@ export function ExercisePicker({
   // each profile offers only the cantus that fit its style, modal or major/minor; the tonal
   // florid stages only the metred cantus
   const florid = tonal && species > 1;
-  const floridOffered = (e: CantusEntry, ratio: number) =>
+  const floridOffered = (e: CantusEntry, ratio: number | "sync") =>
     e.metre !== undefined &&
-    floridRatios(e, e.kennan?.[0] ?? "above").includes(ratio as FloridRatio);
+    (ratio === "sync"
+      ? syncOffered(e, e.kennan?.[0] ?? "above")
+      : floridRatios(e, e.kennan?.[0] ?? "above").includes(ratio as FloridRatio));
   const offered = libraryFor(profile?.id).filter(
     (e) => !florid || floridOffered(e, ratioOf(species, ternary)),
   );

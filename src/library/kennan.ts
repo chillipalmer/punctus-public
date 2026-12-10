@@ -126,41 +126,45 @@ const FLORID_TEXT: Record<FloridRatio, string> = {
 
 /** The counterpoint's notes per beat in the florid stages: 2:1 and 3:1 (II), 4:1 (III). */
 export type FloridRatio = 2 | 3 | 4;
+/** A stage of the tonal course: 1:1, florid, or syncopation (stage IV, Kennan's fourth species). */
+export type KennanStage = 1 | FloridRatio | "sync";
 
 /**
  * A Kennan exercise on a cantus of the tonal stage, on the given side: 1:1 (stage I), or florid
  * with `ratio` notes against each beat and one against the last (rulebook-tonal-florid.md),
  * offered on the metred cantus only.
  */
-export function kennanExercise(
-  e: CantusEntry,
-  position: Position,
-  ratio: 1 | FloridRatio = 1,
-): Score {
+export function kennanExercise(e: CantusEntry, position: Position, ratio: KennanStage = 1): Score {
   const profile = PROFILES[KENNAN_PROFILE];
   const ref = { id: KENNAN_PROFILE, version: profile?.version ?? "" };
   const text =
-    ratio === 1
-      ? `Write one note on each beat ${position} the cantus, in ${keyText(e)}. ` +
-        "Every pair of notes implies a chord: aim for a good progression, open on the tonic and close with an authentic cadence (V in root position, then I)."
-      : `Write ${FLORID_TEXT[ratio]} ${position} the cantus, and one note against the last, in ${keyText(e)}. ` +
-        "Each beat implies one chord: start the beat on a chord tone or an accented non-harmonic tone, use passing and neighbour tones between, and close with an authentic cadence.";
+    ratio === "sync"
+      ? `Write a syncopated line ${position} the cantus, in ${keyText(e)}: each note enters half-way through a beat and is tied over into the next, and the last falls on the last beat. ` +
+        "A tied note must be a chord tone of the new beat, or a suspension that steps down to a chord tone (or, rarely, an anticipation). Enter the notes off the beat; each is tied over for you."
+      : ratio === 1
+        ? `Write one note on each beat ${position} the cantus, in ${keyText(e)}. ` +
+          "Every pair of notes implies a chord: aim for a good progression, open on the tonic and close with an authentic cadence (V in root position, then I)."
+        : `Write ${FLORID_TEXT[ratio]} ${position} the cantus, and one note against the last, in ${keyText(e)}. ` +
+          "Each beat implies one chord: start the beat on a chord tone or an accented non-harmonic tone, use passing and neighbour tones between, and close with an authentic cadence.";
   let score: Score;
   if (e.metre) {
     const beats = e.cf.split(/[\s|]+/).filter(Boolean);
     const blanks =
-      ratio === 1
-        ? e.cf.replace(/[A-G][#b]?\d/g, "_")
-        : Array.from({ length: (beats.length - 1) * ratio + 1 }, () => "_").join(" ");
+      ratio === "sync"
+        ? beats.map(() => "_").join(" ")
+        : ratio === 1
+          ? e.cf.replace(/[A-G][#b]?\d/g, "_")
+          : Array.from({ length: (beats.length - 1) * ratio + 1 }, () => "_").join(" ");
+    const suffix = ratio === "sync" ? "-sync" : ratio > 1 ? `-${ratio}to1` : "";
     score = tonalFixtureToScore({
-      id: `${e.id}-${position}${ratio > 1 ? `-${ratio}to1` : ""}`,
+      id: `${e.id}-${position}${suffix}`,
       description: `Counterpoint ${position}, ${e.name}`,
       key: e.key ?? "C major",
       metre: e.metre,
       cfPosition: position === "above" ? "lower" : "upper",
       cf: e.cf,
       cpt: blanks,
-      ...(ratio > 1 ? { ratio } : {}),
+      ...(ratio === "sync" ? { sync: true } : ratio > 1 ? { ratio } : {}),
     });
     const r = RANGES[position];
     score = {
@@ -177,7 +181,7 @@ export function kennanExercise(
       ),
     };
   } else {
-    if (ratio > 1) throw new RangeError(`${e.id}: florid exercises need a metred cantus`);
+    if (ratio !== 1) throw new RangeError(`${e.id}: these stages need a metred cantus`);
     // a whole-note cantus: one beat per bar, every beat strong (rulebook-tonal.md T.METRE)
     const base = counterpointExercise(e, position);
     score = {
@@ -254,12 +258,42 @@ export const KENNAN_FLORID_ANSWERS: Readonly<Record<string, string>> = {
     "E5 B4 A4 B4 E4 A4 B4 A4 G#4 F#4 A4 B4 C#5 B4 A4 B4 E4 F#4 E4 D#4 F#4 E4 D#4 E4 C#4 E4 D#4 E4 C#4 E4 D#4 C#4 G#4",
 };
 
-/** The kept answer of a tonal florid exercise, if it has one. */
+/**
+ * A clean syncopated line for each fourth-species exercise offered, as the notes enter (one per
+ * cantus note), found by the solver and checked by src/library/kennan.test.ts.
+ */
+export const KENNAN_SYNC_ANSWERS: Readonly<Record<string, string>> = {
+  "kennan-k1-below-sync": "C4 B3 A3 G3 F3 E3 D3 G3 C3",
+  "kennan-k2-above-sync": "E4 A4 B4 C5 B4 G#4 A4 G#4 A4 A4",
+  "kennan-k3-above-sync": "D5 D4 E4 G4 A4 E4 D4 D4",
+  "kennan-k4-below-sync": "F3 D3 C3 D3 Bb2 A2 D3 C3 F3",
+  "kennan-k5-above-sync": "D4 C4 D4 C4 E4 G4 B4 A4 G4",
+  "kennan-k6-below-sync": "D4 C#4 B3 A3 D4 B3 G3 A3 D4 D4",
+  "kennan-k8-below-sync": "C4 F3 E3 D3 C3 F3 E3 G3 E3 A3 G3 D3 C3 F3",
+  "kennan-k9-below-sync": "G3 Eb3 D3 C3 D3 G3 F#3 G3 Eb3 C3 A2 D3 G2",
+  "kennan-k10-above-sync": "E5 B4 A4 B4 A4 E4 F#4 E4 E4",
+};
+
+/**
+ * The kept answer of a tonal florid or syncopated exercise, if it has one, one pitch per position
+ * of the line (a syncopated note counts twice: where it enters and where it is tied over).
+ */
 export function floridAnswer(score: Score): Pitch[] | null {
   const id = score.context?.exerciseId;
-  const line = id ? KENNAN_FLORID_ANSWERS[id] : undefined;
+  if (!id) return null;
+  const sync = KENNAN_SYNC_ANSWERS[id];
+  if (sync) {
+    const notes = sync.split(" ").map(parsePitch);
+    const n = notes.length;
+    return notes.flatMap((p, i) => (i === 0 || i === n - 1 ? [p] : [notes[i - 1] as Pitch, p]));
+  }
+  const line = KENNAN_FLORID_ANSWERS[id];
   return line ? line.split(" ").map(parsePitch) : null;
 }
+
+/** Is a metred cantus offered in stage IV on this side (it has a kept answer)? */
+export const syncOffered = (e: CantusEntry, side: Position): boolean =>
+  `${e.id}-${side}-sync` in KENNAN_SYNC_ANSWERS;
 
 /** The ratios a metred cantus is offered in (those with a kept answer). */
 export const floridRatios = (e: CantusEntry, side: Position): FloridRatio[] =>
