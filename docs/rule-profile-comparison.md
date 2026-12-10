@@ -68,7 +68,7 @@ Salzer & Schachter (S&S), Jeppesen, and Gauldin's two books were added on 2026-1
 | `gran-lectures` | Strict species as taught in Jacob Gran's "Species Counterpoint" video lectures (YouTube, 2019, Parts 1–7), which follow Fux. Added at the project owner's request after the comparison with the lectures. | A draft delta on `strict-fux-2v`, all five species; see §8 |
 | `salzer-schachter` | Two-part species as taught in Salzer and Schachter, *Counterpoint in Composition*. Their book is tonal, but they allow modal exercises (p.10), and much of `strict-fux-2v` already follows their species chapters. Added at the project owner's request. | A draft delta on `strict-fux-2v`, all five species; see §9 |
 | `free-composition` | Course C, built on Belkin's principles: errors become warnings and suggestions with an explanation of why | Later |
-| `custom` | User-edited copy of any profile | Phase 9 |
+| `custom` | A student's changes to a modal profile, where the profiles disagree | Built as the rule selector (2026-12-10); not a profile of its own but overrides on one, see §11 |
 
 A profile is pure data. It switches rules on or off, sets their severity and parameters, and declares the allowed opening and closing intervals, modes or keys, voice ranges and permitted alterations. A profile never forks the rule *code*. The parameter list for `strict-fux-2v` is in the rulebook, §5.
 
@@ -252,3 +252,19 @@ Decided by the project owner on 2026-12-09. The private source fixtures (Salzer 
 | `third_quarter_neighbour` | 5 | A dissonant neighbour on the third quarter after an accented half, between consonances (CP5.VERT.THIRD_QUARTER) | Zarlino (Gauldin 16c p.284) | `renaissance-vocal` |
 
 `renaissance-vocal` is now 0.2.0 and judges Jeppesen's first-species examples (before, strict did, since the two agreed in first species). `salzer-schachter` is now 0.2.0. Rule versions: second species 2.5.0, third 3.4.0, fourth 4.3.0, fifth 5.4.0; CP1.UNISON.LEFT_BY_SKIP 1.1.0, CP1.CAD.PENULT_INTERVAL 1.2.0. Fixtures: REN1-OPENING-UNISON-LEAP and O1-OPENING-UNISON-LEAP; REN1-PHRYGIAN-FIFTH and O1-PHRYGIAN-FIFTH; SS2-MAJOR-SIXTH-UP (and -STRICT); REN3-LT-LEAP, SS3-LT-LEAP, O3-LT-LEAP, SS3-DOUBLE-PASSING (and -STRICT); REN5-THIRD-QUARTER-NEIGHBOUR (and -OFF), O5-THIRD-QUARTER-NEIGHBOUR. The public historical fixtures that had these errors now pass under `salzer-schachter` (see the fixture files' changelogs).
+
+## 11. The student's rule selector
+
+Agreed with the project owner on 2026-12-10: a student starts from a modal profile and changes, one by one, the settings where the profiles disagree. Settings where every profile agrees are not offered; a student who wants different rules there needs a new profile, which is a decision about the sources, not about one student's taste.
+
+**The list is computed, not written by hand** (`src/counterpoint/settings/index.ts`). A setting is offered in a species when the modal profiles (`strict-fux-2v`, `fux-literal`, `renaissance-vocal`, `gran-lectures`, `salzer-schachter`) do not all give it the same value there. A parameter a species' engine never reads is left out. A setting that means the same in every species it lives in, and that each profile sets alike in each, is offered once as a shared setting ("Every species", or "Second to fifth species" when first species has no such setting); a change to it changes every species. On 2026-12-10 that gives 85 rows: 9 shared, 4 first species, 12 second (with 3:1), 17 third, 14 fourth and 30 fifth. A new profile or a changed setting adds or removes rows by itself.
+
+**What each row shows.** The setting's name and one line on what it does (`src/counterpoint/settings/meta.ts`), its control (a severity, a choice, a set to tick, or a number), every profile's value with the profiles that agree grouped together, and its sources. The sources are the "Basis" column of the rulebooks' §5 tables and §§8–10 above; `meta.ts` adds nothing new. A test fails if a setting a profile can change has no entry there.
+
+**Kennan.** The tonal profile is the only one of its kind, so it offers no settings yet. The selector says so.
+
+**How a change is applied.** The student's changes are kept per starting profile in Settings (`ruleChanges`), only where they differ from that profile, and travel in backups with the other settings. They compile to the score's `ProfileRef.overrides` (`musical-data-model.md` §3): first-species rules and parameters as before, and the species 2–5 parameter tables through `overrides.species`, which each engine applies on top of the profile's own table (`params2(profile, overrides.species["2"])` and so on). So feedback, hints, the solver and the solutions it shows all follow the student's rules. A rule case may also be switched off on its own (`"off"` as a case severity). In a class the teacher's profile applies and the student's changes are set aside.
+
+**Where the student finds it.** Settings, "Customise these rules"; the "Rules" chip beside the feedback mode, which counts the changes; and "Change this rule" in a finding's explanation, which opens the selector at the settings for that rule.
+
+**Not offered yet.** Comparing one exercise under two profiles side by side (proposed in the mockup, left for later); a name for a rule set, and more than one set per starting profile; letting a class link carry a teacher's own changes.

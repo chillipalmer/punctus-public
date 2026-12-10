@@ -10,7 +10,7 @@ import {
 import { layoutScore } from "../engraving/layout";
 import { describeScore, describeSelection } from "../editor/describe";
 import { initialState, previewScore, reduce, type Command } from "../editor/editor";
-import type { NoteRef, Score } from "../model/types";
+import type { NoteRef, ProfileRef, Score } from "../model/types";
 import type { Pitch, Step } from "../music/pitch";
 import { findCantus, LIBRARY, libraryFor } from "../library/cantus";
 import { isTonalProfile, kennanExercise } from "../library/kennan";
@@ -38,6 +38,8 @@ import { authorOf, modelScore, modelsFor } from "../library/models";
 import { useDeadEnd, useFixes, useSolutions } from "./useHelp";
 import type { Boot } from "./boot";
 import { PROFILES } from "../counterpoint/profiles";
+import { compile, settingsForRule, type Changes, type Scope } from "../counterpoint/settings";
+import { RuleSelector, shortName } from "./RuleSelector";
 import { deserialise, serialise } from "../model/serialise";
 import { Autosave } from "../persistence/autosave";
 import { readClassHash } from "../persistence/classLink";
@@ -146,11 +148,25 @@ function barWidthFor(
   return space * 8; // layoutScore's default
 }
 
-/** The score checked with this profile (Settings, or the class's). */
-function withProfile(score: Score, id: string): Score {
+/** The profile a score is checked with: Settings' (with the student's rule changes) or the class's. */
+function profileRef(id: string, changes: Changes | undefined): ProfileRef | null {
   const p = PROFILES[id];
-  if (!p || score.profile.id === id) return score;
-  return { ...score, profile: { id: p.id, version: p.version } };
+  if (!p) return null;
+  const overrides = changes ? compile(changes) : undefined;
+  return overrides
+    ? { id: p.id, version: p.version, overrides: overrides as Record<string, unknown> }
+    : { id: p.id, version: p.version };
+}
+
+const sameRef = (a: ProfileRef, b: ProfileRef) =>
+  a.id === b.id &&
+  a.version === b.version &&
+  JSON.stringify(a.overrides ?? null) === JSON.stringify(b.overrides ?? null);
+
+/** The score checked with this profile. */
+function withProfile(score: Score, ref: ProfileRef | null): Score {
+  if (!ref || sameRef(score.profile, ref)) return score;
+  return { ...score, profile: ref };
 }
 
 function newWork(score: Score, kind: Kind, source: string, extra: Partial<WorkRecord> = {}) {
@@ -230,7 +246,17 @@ export function Workspace({
   }, [sound]);
   const cls = settings.class;
   const profileId = cls?.profileId ?? settings.profileId;
+  // a class's rules are the teacher's: the student's own changes apply outside a class only
+  const ruleChanges = cls ? undefined : settings.ruleChanges[profileId];
+  const wantedRef = useMemo(() => profileRef(profileId, ruleChanges), [profileId, ruleChanges]);
   const mode: Mode = cls?.mode ?? settings.mode;
+  // the settings "Change this rule" opens the rule selector at
+  const [ruleFocus, setRuleFocus] = useState<readonly string[]>([]);
+  const ruleCount = ruleChanges ? Object.keys(ruleChanges).length : 0;
+  const setRuleChanges = (c: Changes) =>
+    updateSettings({
+      ruleChanges: { ...settings.ruleChanges, [settings.profileId]: { ...c } },
+    });
   const showIntervals = settings.overlays.intervals;
   const showMotion = settings.overlays.motion;
   const [joined, setJoined] = useState(boot.joined);
@@ -246,7 +272,7 @@ export function Workspace({
   const [guess, setGuess] = useState<number | null>(null);
   const [note, setNote] = useState<string | null>(start.work.note);
   const [state, dispatch] = useReducer(reduce, undefined, () =>
-    initialState(withProfile(start.score, profileId)),
+    initialState(withProfile(start.score, wantedRef)),
   );
   const [preview, setPreview] = useState<{ ref: NoteRef; pitch: Pitch } | null>(null);
   const [submitted, setSubmitted] = useState<Score | null>(null);
@@ -391,7 +417,7 @@ export function Workspace({
     setSpotted(w.spotted);
     setGuess(null);
     setNote(w.note);
-    dispatch({ type: "load", score: withProfile(score, profileId) });
+    dispatch({ type: "load", score: withProfile(score, wantedRef) });
   };
 
   /** Keeps an attempt that a fresh start replaces, so the history shows every try. */
@@ -470,9 +496,10 @@ export function Workspace({
 
   // the rules the score is checked with follow Settings, or the class
   useEffect(() => {
+    if (wantedRef && !sameRef(state.score.profile, wantedRef))
+      dispatch({ type: "set-profile", profile: wantedRef });
     if (state.score.profile.id !== profileId) {
       const p = PROFILES[profileId];
-      if (p) dispatch({ type: "set-profile", profile: { id: p.id, version: p.version } });
       // the tonal stage and the modal species have exercises of their own: open the first one
       // of the other kind when the rules change between them
       if (p && isTonalProfile(profileId) !== (state.score.frame.kind === "key")) {
@@ -488,7 +515,7 @@ export function Workspace({
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profileId, state.score.profile.id]);
+  }, [profileId, wantedRef, state.score.profile]);
 
   // autosave after each committed edit (architecture §7)
   useEffect(() => {
@@ -1189,6 +1216,24 @@ export function Workspace({
                   </label>
                 ))}
               </fieldset>
+              <button
+                type="button"
+                className="chip rules-chip"
+                data-testid="rules-chip"
+                disabled={cls !== null}
+                title={cls ? "Your teacher has set the rules for this class" : "Change the rules"}
+                onClick={() => {
+                  setRuleFocus([]);
+                  onSheet("rules");
+                }}
+              >
+                Rules: {shortName(profileId)}
+                {ruleCount > 0 && (
+                  <span className="rules-badge">
+                    {ruleCount} {ruleCount === 1 ? "change" : "changes"}
+                  </span>
+                )}
+              </button>
               <fieldset className="overlays">
                 <legend className="visually-hidden">Show on the score</legend>
                 <label className="chip">
@@ -1439,6 +1484,27 @@ export function Workspace({
             onFocus={focusFinding}
             stale={mode === "traditional" && submitted !== null && submitted !== state.score}
             emptyText={hidden ? "Feedback appears once you have found the mistake." : undefined}
+            ruleFor={(f) => {
+              if (cls) return null;
+              const sp = state.score.context?.species;
+              const scope = (
+                typeof sp === "number" && sp >= 1 && sp <= 5 ? String(sp) : null
+              ) as Scope | null;
+              const ids = scope ? settingsForRule(f.ruleId, scope).map((x) => x.id) : [];
+              if (!ids.length) return null;
+              return (
+                <button
+                  type="button"
+                  data-testid="change-rule"
+                  onClick={() => {
+                    setRuleFocus(ids);
+                    onSheet("rules");
+                  }}
+                >
+                  Change this rule
+                </button>
+              );
+            }}
             deadEnd={deadEnd === null ? null : placeText(deadEnd)}
             fixFor={(f) =>
               f.span.notes.some((n) => n.voiceId !== state.score.context?.cantusVoiceId) ? (
@@ -1539,6 +1605,23 @@ export function Workspace({
             durable={store.durable}
             onChange={updateSettings}
             onLeaveClass={() => updateSettings({ class: null })}
+            onRules={() => {
+              setRuleFocus([]);
+              onSheet("rules");
+            }}
+          />
+        </Sheet>
+      )}
+
+      {sheet === "rules" && (
+        <Sheet label="Your rules" onClose={() => onSheet(null)}>
+          <RuleSelector
+            profileId={settings.profileId}
+            changes={settings.ruleChanges[settings.profileId] ?? {}}
+            focus={ruleFocus}
+            onProfile={(id) => updateSettings({ profileId: id })}
+            onChanges={setRuleChanges}
+            onBack={() => onSheet("settings")}
           />
         </Sheet>
       )}

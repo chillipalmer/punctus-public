@@ -1,0 +1,347 @@
+/**
+ * The student's rule selector (rule-profile-comparison.md §11): the settings where the books
+ * disagree, read from the profiles themselves, and a student's changes to them compiled into
+ * the overrides a score's profile carries.
+ *
+ * A setting is "where the books disagree" when the modal profiles do not all give it the same
+ * value in a species. That list is computed, never written by hand, so a new profile or a changed
+ * setting shows up here by itself; settings/meta.ts only says what each one is called and where
+ * it comes from.
+ *
+ * First species keeps its settings in the profile JSON (rules and Params); species 2-5 keep theirs
+ * in their own tables (second/params.ts and on), where a first-species rule's severity is a plain
+ * parameter (params.ts SEVERITY_OPTIONS). A setting that means the same in every species, and
+ * that every profile sets the same way in each, is one shared setting: a change to it changes it
+ * in every species at once.
+ */
+import { SEVERITY_OPTIONS, type Params } from "../params";
+import {
+  PROFILES,
+  resolveProfile,
+  type ProfileOverrides,
+  type ResolvedProfile,
+  type RuleSetting,
+  type SpeciesKey,
+} from "../profiles";
+import { DEFAULT_PARAMS2, PROFILES2, params2 } from "../second/params";
+import { DEFAULT_PARAMS3, PROFILES3, params3 } from "../third/params";
+import { DEFAULT_PARAMS4, PROFILES4, params4 } from "../fourth/params";
+import { DEFAULT_PARAMS5, PROFILES5, params5 } from "../fifth/params";
+import {
+  FIFTH_DISSONANT_NEIGHBOUR,
+  GROUP_ORDER,
+  PARAM_META,
+  type Group,
+  type Options,
+} from "./meta";
+
+export { GROUP_ORDER, PARAM_META, type Group } from "./meta";
+
+export type Scope = "1" | SpeciesKey;
+export const SCOPES: readonly Scope[] = ["1", "2", "3", "4", "5"];
+export const SCOPE_LABEL: Record<Scope, string> = {
+  "1": "First",
+  "2": "Second and 3:1",
+  "3": "Third",
+  "4": "Fourth",
+  "5": "Fifth",
+};
+
+/** Where a setting lives in one species: a first-species rule or parameter, or a table entry. */
+export interface Target {
+  scope: Scope;
+  /** "rule": profile.rules[key] (first species); "param": profile.params[key] or the table's key. */
+  kind: "rule" | "param";
+  key: string;
+}
+
+export type Control =
+  | { kind: "severity" }
+  | { kind: "choice"; options: Options }
+  | { kind: "set"; options: Options }
+  | { kind: "number"; unit: string; min: number; max: number; step: number };
+
+export interface Setting {
+  /** "all:<name>" for a shared setting, "<species>:<name>" otherwise. Stored in Settings. */
+  id: string;
+  /** The parameter name (settings/meta.ts). */
+  name: string;
+  title: string;
+  what: string;
+  group: Group;
+  basis: string;
+  /** The rule whose findings it changes. */
+  rule?: string;
+  control: Control;
+  /** Shared: one value in every species it lives in. */
+  shared: boolean;
+  targets: readonly Target[];
+}
+
+/** A setting's value: "off" or a severity for a rule, else the parameter's own value. */
+export type Value = string | number | boolean | readonly string[] | readonly number[];
+
+/** A first-species rule that is a parameter in species 2-5, by parameter name. */
+const RULE_OF: Readonly<Record<string, string>> = SEVERITY_OPTIONS;
+const PARAM_OF: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.entries(SEVERITY_OPTIONS).map(([p, r]) => [r, p]),
+);
+
+const TABLES: Record<SpeciesKey, [Record<string, unknown>, Readonly<Record<string, unknown>>]> = {
+  "2": [DEFAULT_PARAMS2 as unknown as Record<string, unknown>, PROFILES2],
+  "3": [DEFAULT_PARAMS3 as unknown as Record<string, unknown>, PROFILES3],
+  "4": [DEFAULT_PARAMS4 as unknown as Record<string, unknown>, PROFILES4],
+  "5": [DEFAULT_PARAMS5 as unknown as Record<string, unknown>, PROFILES5],
+};
+
+const PARAMS_OF: Record<SpeciesKey, (id: string, extra?: Record<string, unknown>) => unknown> = {
+  "2": (id, x) => params2(id, x),
+  "3": (id, x) => params3(id, x),
+  "4": (id, x) => params4(id, x),
+  "5": (id, x) => params5(id, x),
+};
+
+/** The profiles students may start a rule set from: the modal ones (Kennan has no rival yet). */
+export function familyOf(profileId: string): readonly string[] {
+  const p = PROFILES[profileId];
+  if (!p || !p.appliesTo.frames.includes("mode")) return [];
+  return Object.values(PROFILES)
+    .filter((q) => q.appliesTo.frames.includes("mode") && Object.hasOwn(PROFILES2, q.id))
+    .map((q) => q.id);
+}
+
+const resolvedCache = new Map<string, ResolvedProfile>();
+function plain(id: string): ResolvedProfile {
+  let r = resolvedCache.get(id);
+  if (!r) {
+    const p = PROFILES[id];
+    if (!p) throw new Error(`Unknown profile ${id}`);
+    resolvedCache.set(id, (r = resolveProfile({ id, version: p.version })));
+  }
+  return r;
+}
+
+function ruleValue(s: RuleSetting | undefined): string {
+  if (!s?.enabled) return "off";
+  return s.severity ?? "off";
+}
+
+/** The value a target has in a resolved profile (with the score's species changes, if any). */
+function valueAt(p: ResolvedProfile, t: Target): Value {
+  if (t.scope === "1")
+    return t.kind === "rule"
+      ? ruleValue(p.rules[t.key])
+      : ((p.params as unknown as Record<string, Value>)[t.key] as Value);
+  const all = PARAMS_OF[t.scope](p.id, p.species[t.scope]) as Record<string, Value>;
+  return all[t.key] as Value;
+}
+
+/** A value as text, for comparing two values. */
+export const sameValue = (a: Value | undefined, b: Value | undefined): boolean =>
+  JSON.stringify(Array.isArray(a) ? [...a].map(String).sort() : a) ===
+  JSON.stringify(Array.isArray(b) ? [...b].map(String).sort() : b);
+
+/** Every target a parameter name has, species by species. */
+function targetsOf(name: string): Target[] {
+  const out: Target[] = [];
+  const base = plain("strict-fux-2v");
+  const rule = RULE_OF[name];
+  if (rule && base.rules[rule]) out.push({ scope: "1", kind: "rule", key: rule });
+  else if (Object.hasOwn(base.params, name)) out.push({ scope: "1", kind: "param", key: name });
+  for (const s of ["2", "3", "4", "5"] as const)
+    if (Object.hasOwn(TABLES[s][0], name)) out.push({ scope: s, kind: "param", key: name });
+  return out;
+}
+
+/** The parameters a species' engine never reads, so a change to them would do nothing. */
+const NOT_READ_2_TO_5 = [
+  "max_parallel_imperfect_run",
+  "spacing_suggest_semis",
+  "spacing_suggest_notes",
+  "opening_unison_leap",
+];
+const UNREAD: Record<Scope, readonly string[]> = {
+  "1": [],
+  "2": NOT_READ_2_TO_5,
+  "3": NOT_READ_2_TO_5,
+  "4": NOT_READ_2_TO_5,
+  // fifth species reads `repeat`, not the first-species repeat_triple, and no imperfect_run
+  "5": [...NOT_READ_2_TO_5, "repeat_triple", "imperfect_run"],
+};
+
+function controlOf(name: string, scope: Scope, sample: Value): Control {
+  const m = PARAM_META[name];
+  if (name === "dissonant_neighbour" && scope === "5")
+    return { kind: "choice", options: FIFTH_DISSONANT_NEIGHBOUR };
+  if (Array.isArray(sample)) return { kind: "set", options: m?.options ?? [] };
+  if (m?.options) return { kind: "choice", options: m.options };
+  if (typeof sample === "number")
+    return {
+      kind: "number",
+      unit: m?.unit ?? "",
+      min: m?.min ?? 0,
+      max: m?.max ?? 99,
+      step: m?.step ?? 1,
+    };
+  return { kind: "severity" };
+}
+
+/** The names a setting can have, in a stable order: first-species rules, then the parameters. */
+function allNames(): string[] {
+  const names = new Set<string>();
+  for (const r of Object.keys(plain("strict-fux-2v").rules))
+    if (PARAM_OF[r]) names.add(PARAM_OF[r]);
+  for (const k of Object.keys(plain("strict-fux-2v").params)) names.add(k);
+  for (const s of ["2", "3", "4", "5"] as const)
+    for (const k of Object.keys(TABLES[s][0])) names.add(k);
+  return [...names];
+}
+
+let catalogue: Setting[] | null = null;
+
+/**
+ * Every setting where the modal profiles disagree, in group order. A parameter the profiles set
+ * alike in some species and not in others is offered only in the species where they differ.
+ */
+export function disagreements(): readonly Setting[] {
+  if (catalogue) return catalogue;
+  const family = familyOf("strict-fux-2v");
+  const out: Setting[] = [];
+  for (const name of allNames()) {
+    const targets = targetsOf(name).filter((t) => !UNREAD[t.scope].includes(name));
+    const differs = targets.filter((t) => {
+      const vs = family.map((id) => valueAt(plain(id), t));
+      return vs.some((v) => !sameValue(v, vs[0]));
+    });
+    if (differs.length === 0) continue;
+    const m = PARAM_META[name];
+    if (!m) throw new Error(`settings/meta.ts has no entry for ${name}`);
+    if (m.hidden) continue;
+    // shared: it differs in every species it lives in, and each profile sets it alike in each
+    const shared =
+      differs.length === targets.length &&
+      targets.length >= 4 &&
+      family.every((id) => {
+        const vs = targets.map((t) => valueAt(plain(id), t));
+        return vs.every((v) => sameValue(v, vs[0]));
+      });
+    const make = (ts: Target[], id: string): Setting => ({
+      id,
+      name,
+      title: m.title,
+      what: m.what,
+      group: m.group,
+      basis: m.basis,
+      ...(m.rule ? { rule: m.rule } : {}),
+      control: controlOf(
+        name,
+        (ts[0] as Target).scope,
+        valueAt(plain("strict-fux-2v"), ts[0] as Target),
+      ),
+      shared,
+      targets: ts,
+    });
+    if (shared) out.push(make(targets, `all:${name}`));
+    else for (const t of differs) out.push(make([t], `${t.scope}:${name}`));
+  }
+  const g = (s: Setting) => GROUP_ORDER.indexOf(s.group);
+  catalogue = out.sort((a, b) => g(a) - g(b));
+  return catalogue;
+}
+
+export function settingById(id: string): Setting | undefined {
+  return disagreements().find((s) => s.id === id);
+}
+
+/** The settings offered on one species' page: its own and the shared ones. */
+export function settingsFor(scope: Scope | "all"): readonly Setting[] {
+  return disagreements().filter((s) =>
+    scope === "all" ? s.shared : !s.shared && (s.targets[0] as Target).scope === scope,
+  );
+}
+
+/** A setting's value under a profile, without the student's changes. */
+export function baseValue(profileId: string, s: Setting): Value {
+  return valueAt(plain(profileId), s.targets[0] as Target);
+}
+
+/** Each profile of the family with its value, for the chips beside a setting. */
+export function valuesByProfile(profileId: string, s: Setting): { id: string; value: Value }[] {
+  return familyOf(profileId).map((id) => ({ id, value: baseValue(id, s) }));
+}
+
+/** Whether a value is one this setting can take. */
+export function validValue(s: Setting, v: unknown): v is Value {
+  const c = s.control;
+  if (c.kind === "severity")
+    return typeof v === "string" && ["off", "info", "suggestion", "warning", "error"].includes(v);
+  if (c.kind === "number")
+    return typeof v === "number" && Number.isFinite(v) && v >= c.min && v <= c.max;
+  const keys = c.options.map(([k]) => k);
+  if (c.kind === "set") return Array.isArray(v) && v.every((x) => keys.includes(String(x)));
+  return keys.includes(String(v));
+}
+
+/** A choice's stored text back to the parameter's own type (true/false, numbers). */
+function typed(s: Setting, v: Value): Value {
+  const sample = baseValue("strict-fux-2v", s);
+  if (typeof sample === "boolean" && typeof v === "string") return v === "true";
+  if (typeof sample === "number" && typeof v === "string") return Number(v);
+  if (Array.isArray(sample) && Array.isArray(v) && typeof sample[0] === "number")
+    return (v as readonly (string | number)[]).map(Number).sort((a, b) => a - b);
+  if (s.name === "closing_classes" && Array.isArray(v)) return [...(v as readonly string[])].sort();
+  return v;
+}
+
+/** The student's changes, by setting id. Only values that differ from the profile are kept. */
+export type Changes = Readonly<Record<string, Value>>;
+
+/** Changes kept only where the setting exists, the value is valid and differs from the base. */
+export function cleanChanges(profileId: string, raw: unknown): Record<string, Value> {
+  const out: Record<string, Value> = {};
+  if (typeof raw !== "object" || raw === null || familyOf(profileId).length === 0) return out;
+  for (const [id, v] of Object.entries(raw)) {
+    const s = settingById(id);
+    if (!s || !validValue(s, v)) continue;
+    const t = typed(s, v);
+    if (!sameValue(t, baseValue(profileId, s))) out[id] = t;
+  }
+  return out;
+}
+
+/** The overrides a score's profile carries for these changes (profiles/index.ts). */
+export function compile(changes: Changes): ProfileOverrides | undefined {
+  const o: ProfileOverrides = {};
+  for (const [id, raw] of Object.entries(changes)) {
+    const s = settingById(id);
+    if (!s) continue;
+    const v = typed(s, raw);
+    for (const t of s.targets) {
+      if (t.scope === "1" && t.kind === "rule") {
+        o.rules ??= {};
+        o.rules[t.key] = v === "off" ? { enabled: false } : { enabled: true, severity: v as never };
+      } else if (t.scope === "1") {
+        o.params ??= {};
+        (o.params as Record<string, unknown>)[t.key] = v;
+      } else {
+        o.species ??= {};
+        (o.species[t.scope] ??= {})[t.key] = v;
+      }
+    }
+  }
+  return Object.keys(o).length ? o : undefined;
+}
+
+/** A setting's value under a score's profile, the student's changes included. */
+export function currentValue(p: ResolvedProfile, s: Setting): Value {
+  return valueAt(p, s.targets[0] as Target);
+}
+
+/** The settings whose rule is this one, for "Change this rule" beside a finding. */
+export function settingsForRule(ruleId: string, scope: Scope): readonly Setting[] {
+  return disagreements().filter(
+    (s) => s.rule === ruleId && s.targets.some((t) => t.scope === scope),
+  );
+}
+
+export type { Params };

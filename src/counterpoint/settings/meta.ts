@@ -280,11 +280,10 @@ export const PARAM_META: Readonly<Record<string, ParamMeta>> = {
   },
   repeat_triple: {
     title: "Note held for three bars",
-    what: "The same note three times in a row (first-species setting).",
+    what: "The same note three times in a row.",
     group: "Melody",
     rule: "MEL.REPEAT.TRIPLE",
     basis: "Fux Fig.15 (Q60)",
-    hidden: true,
   },
   leading_tone: {
     title: "Raised leading tone at the cadence",
@@ -294,12 +293,11 @@ export const PARAM_META: Readonly<Record<string, ParamMeta>> = {
     basis: "Fux p.28; customary but optional in Gran Part 3",
   },
   imperfect_run: {
-    title: "Thirds or sixths in a row",
-    what: "Severity of a long run of parallel thirds or sixths.",
+    title: "Too many thirds or sixths in a row",
+    what: "How serious a long run of parallel thirds or sixths is.",
     group: "Motion",
     rule: "CP1.IMPERFECT.RUN",
-    basis: "Mann n.2 p.21",
-    hidden: true,
+    basis: "Mann n.2 p.21; Gran Part 3",
   },
   minor_sixth_down: {
     title: "Falling minor sixth",
