@@ -3,6 +3,7 @@ import { analyse } from "../counterpoint/analysis";
 import { corrections, deadEnd } from "../counterpoint/corrections";
 import { otherSolutions, runSeed } from "../counterpoint/solutions";
 import { verifyElaboration } from "../counterpoint/linkSolve";
+import { isDivided } from "../counterpoint/tonal/dividedScore";
 import { errorDrill } from "../library/drills";
 import { generateExercise } from "../library/generator";
 import type { Score } from "../model/types";
@@ -20,6 +21,12 @@ function sameScore(score: Score): Score {
 }
 
 export function runJob(job: Job): JobResult {
+  // divided activity (stage V) rewrites both voices: the one-line solver does not apply
+  if ("score" in job && isDivided(job.score)) {
+    if (job.kind === "corrections") return { kind: "corrections", corrections: [] };
+    if (job.kind === "dead-end") return { kind: "dead-end", deadEnd: null };
+    if (job.kind === "solutions") return { kind: "solutions", solutions: [] };
+  }
   switch (job.kind) {
     case "corrections": {
       const f = analyse(job.score).findings.find((x) => x.id === job.findingId);

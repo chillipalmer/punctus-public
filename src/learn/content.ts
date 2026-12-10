@@ -18,6 +18,7 @@ import { lesson81, lesson82, lesson83 } from "./unit8";
 import { lesson91, lesson92 } from "./unit9";
 import { lesson101, lesson102, lesson103 } from "./unit10";
 import { lesson111, lesson112, lesson113 } from "./unit11";
+import { lesson121, lesson122, lesson123, lesson124 } from "./unit12";
 import { lesson21, lesson22, lesson23, lesson24, lesson31, lesson32 } from "./units23";
 
 export type LessonStatus = "draft" | "reviewed";
@@ -83,6 +84,13 @@ export interface Example {
     harmony?: string;
     /** Florid counterpoint: the counterpoint's notes per cantus beat (2, 3 or 4). */
     ratio?: 2 | 3 | 4;
+    /** Fourth species: the counterpoint's entering notes, each tied over the beat (Kennan p.65). */
+    sync?: boolean;
+    /**
+     * Divided activity (rulebook-tonal-divided.md): the voices are written one token per pulse
+     * ("-" holds, "r" an opening rest), on this 1:1 basis (one note per beat, bars by "|").
+     */
+    divided?: { pulse: 2 | 3 | 4; upper: string; lower: string };
   };
   /** The motion between each pair of bars (two voices). Checked by the tests. */
   motions?: Motion[];
@@ -530,6 +538,14 @@ export const UNITS: Unit[] = [
     blurb:
       "Kennan's second and third species: two, three and four notes against each beat, one chord per beat, and the non-harmonic tones between.",
     lessons: [lesson111, lesson112, lesson113],
+  },
+  {
+    id: 12,
+    course: "B",
+    title: "Syncopation in a key",
+    blurb:
+      "Kennan's fourth species: a note-against-note setting shifted by half a beat, its suspensions, anticipations and syncopated parallels; then the motion divided between the voices.",
+    lessons: [lesson121, lesson122, lesson123, lesson124],
   },
 ];
 

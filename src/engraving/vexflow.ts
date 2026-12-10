@@ -102,9 +102,10 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
   const noteheads = new Map<string, NoteheadPosition>();
   const beats = score.metre.beats;
   const num = (r: { n: number; d: number }) => r.n / r.d;
-  // tonal florid counterpoint is beamed by the beat; fifth species keeps the flags of a vocal part
-  const beamed =
-    score.frame.kind === "key" && (score.context?.species === 2 || score.context?.species === 3);
+  // tonal florid and syncopated counterpoint is beamed by the beat; fifth species keeps the flags
+  // of a vocal part
+  const sp = score.context?.species;
+  const beamed = score.frame.kind === "key" && (sp === 2 || sp === 3 || sp === 4 || sp === "mixed");
   const firstStaves: InstanceType<VF["Stave"]>[] = [];
 
   for (let i = 0; i < layout.bars; i++) {
@@ -155,7 +156,7 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
           const code =
             eighths === 0.5
               ? "16"
-              : eighths === 1
+              : eighths === 1 || eighths === 1.5
                 ? "8"
                 : eighths === 2 || eighths === 3
                   ? "q"
@@ -164,7 +165,7 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
                     : eighths === 16
                       ? "1/2"
                       : "w";
-          const dotted = eighths === 3 || eighths === 6 || eighths === 12;
+          const dotted = eighths === 1.5 || eighths === 3 || eighths === 6 || eighths === 12;
           if (e.kind === "rest") {
             const rest = new vf.StaveNote({
               keys: [restKey(voice)],

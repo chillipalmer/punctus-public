@@ -7,11 +7,13 @@
  * that is one per bar; in second species two per bar (one in a whole-note bar), and a rest is not
  * a position, so the solver never fills or removes the opening rest.
  */
+import { syncTiming } from "../model/syncTiming";
 import { midi, pitch, pitchName, STEPS, type Alter, type Pitch } from "../music/pitch";
 import type { MusicEvent, Score, Voice } from "../model/types";
 import { analyse } from "./analysis";
 import { isTonal, tonalPrefixDead } from "./tonal/score";
 import { floridParts, floridPrefixDead, isFlorid } from "./tonal/floridScore";
+import { isSync, syncPrefixDead } from "./tonal/fourthScore";
 import { resolveProfile, type ResolvedProfile } from "./profiles";
 import type { Finding, Severity } from "./types";
 
@@ -81,8 +83,8 @@ export function counterpointLine(score: Score): (Pitch | null)[] {
 export function lineBars(score: Score): number[] {
   // a tonal 1:1 exercise reports findings by beat (rulebook-tonal.md T.METRE): each beat counts
   if (isTonal(score)) return lineEvents(score).map((_, i) => i);
-  // tonal florid: by the cantus beat each note falls in
-  if (isFlorid(score)) {
+  // tonal florid and syncopation: by the cantus beat each note falls in
+  if (isFlorid(score) || isSync(score)) {
     const parts = floridParts(score);
     const beatOf = new Map<string, number>();
     parts?.events.forEach((b, i) => b.forEach((e) => beatOf.set(e.id, i)));
@@ -107,20 +109,21 @@ export function withLine(score: Score, line: readonly (Pitch | null)[]): Score {
   });
   // fourth species: a second half followed by the same pitch on the next downbeat is a tie,
   // since the species never strikes a note again (rulebook-fourth-species.md CP4.MEL.REPEAT)
-  if (score.context?.species === 4)
+  if (score.context?.species === 4) {
+    const { onBeat, tieTarget } = syncTiming(score);
     events.forEach((e, i) => {
       const next = events[i + 1];
       if (
         e.kind === "note" &&
         next?.kind === "note" &&
-        e.onset.n % e.onset.d !== 0 &&
-        next.onset.n % next.onset.d === 0 &&
-        next.duration.n * 2 === next.duration.d &&
+        !onBeat(e) &&
+        tieTarget(next) &&
         midi(next.pitch) === midi(e.pitch) &&
         next.pitch.step === e.pitch.step
       )
         events[i] = { ...e, tieToNext: true };
     });
+  }
   // fifth species: a half on the third quarter held over into the next downbeat (T5.TIE) is
   // tied when the pitch is the same; a tie the score already has stays while the pitch does
   if (score.context?.species === 5)
@@ -369,15 +372,10 @@ export function tiePositions(score: Score): Set<number> {
     return out;
   }
   if (score.context?.species !== 4) return out;
+  const { onBeat, tieTarget } = syncTiming(score);
   evs.forEach((e, i) => {
     const prev = evs[i - 1];
-    if (
-      prev &&
-      e.onset.n % e.onset.d === 0 &&
-      e.duration.n * 2 === e.duration.d &&
-      prev.onset.n % prev.onset.d !== 0
-    )
-      out.add(i);
+    if (prev && tieTarget(e) && !onBeat(prev)) out.add(i);
   });
   return out;
 }
@@ -488,7 +486,8 @@ export function solve(req: SolveRequest): SolveResult {
   // fourth species: the line positions on a downbeat half after a second half, where a tie goes
   const tieAt = tiePositions(score);
   let tiedDoms: Map<number, Pitch[]> | null = null;
-  if (tieAt.size > 0) {
+  // tonal syncopation is judged by its own prefix test (syncPrefixDead), not tied domains
+  if (tieAt.size > 0 && !isSync(score)) {
     const key = [free.join(","), profile.id, profile.version, JSON.stringify(profile.rules)].join(
       "|",
     );
@@ -528,6 +527,7 @@ export function solve(req: SolveRequest): SolveResult {
 
   const tonal = isTonal(score);
   const florid = isFlorid(score);
+  const sync = isSync(score);
   const prefixBad = (trial: (Pitch | null)[]): boolean => {
     let filled = 0;
     while (filled < n && trial[filled] !== null) filled++;
@@ -536,6 +536,11 @@ export function solve(req: SolveRequest): SolveResult {
     // tonal florid: the reference checker's prefix test (tools/tn2_reference.py search)
     if (florid && !req.ignore?.size) {
       const dead = floridPrefixDead(sc, profile, req.avoid ?? ["error"]);
+      if (dead || filled < n) return dead;
+    }
+    // tonal syncopation: the reference checker's prefix test (tools/tn4_reference.py search)
+    if (sync && !req.ignore?.size) {
+      const dead = syncPrefixDead(sc, profile, req.avoid ?? ["error"]);
       if (dead || filled < n) return dead;
     }
     // a tonal exercise: the harmony of the prefix may already rule every completion out
@@ -566,7 +571,7 @@ export function solve(req: SolveRequest): SolveResult {
           (prev ? Math.abs(midi(p) - midi(prev)) : 0) +
             (p.alter !== 0 ? 3 : 0) +
             // tonal florid lines move mostly by step: a smaller jitter keeps them so
-            rand() * (florid ? 4 : 7),
+            rand() * (florid || sync ? 4 : 7),
         ]),
       );
       const sorted = dom.sort((a, b) => (key.get(a) as number) - (key.get(b) as number));
@@ -618,7 +623,8 @@ export function solve(req: SolveRequest): SolveResult {
   let forceTie = tieAt.size > 0;
   if (!prefixBad(line)) {
     rec(0, line.slice());
-    if (forceTie && solutions.length === 0 && !stopped) {
+    // Kennan's syncopation is tied throughout (rulebook-tonal-fourth.md F4.SHAPE)
+    if (forceTie && !sync && solutions.length === 0 && !stopped) {
       forceTie = false;
       rec(0, line.slice());
     }

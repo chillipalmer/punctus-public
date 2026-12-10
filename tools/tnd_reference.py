@@ -68,13 +68,14 @@ def parse_voice(s, n, p):
     return notes, opening
 
 
-def basis_readings(key, metre, upper_bars, lower_bars, fragment=False):
+def basis_readings(key, metre, upper_bars, lower_bars, fragment=False, cantus="upper"):
     """The basis's chords, read as 1:1 reads them (tn_reference.analyse, most charitable)."""
     up = [P(x) for bar in upper_bars for x in bar]
     lo = [P(x) for bar in lower_bars for x in bar]
-    cf_bars = [[P(x) for x in bar] for bar in upper_bars]
-    cpt_bars = [[P(x) for x in bar] for bar in lower_bars]
-    F, labels = analyse_11(key, metre, cf_bars, cpt_bars, "upper", fragment)
+    ub = [[P(x) for x in bar] for bar in upper_bars]
+    lb = [[P(x) for x in bar] for bar in lower_bars]
+    cf_bars, cpt_bars = (ub, lb) if cantus == "upper" else (lb, ub)
+    F, labels = analyse_11(key, metre, cf_bars, cpt_bars, cantus, fragment)
     bad = [f for f in F if f.severity in ("error", "warning")]
     if bad:
         raise ValueError(f"the basis is not clean: {[f.rule for f in bad]}")
@@ -93,8 +94,8 @@ def perf(iv):
     return "5" if iv.simple == 5 else ("8" if iv.simple in (1, 8) else None)
 
 
-def analyse(key, metre, p, basis_upper, basis_lower, upper_s, lower_s, fragment=False):
-    up_b, lo_b, rd, labels = basis_readings(key, metre, basis_upper, basis_lower, fragment)
+def analyse(key, metre, p, basis_upper, basis_lower, upper_s, lower_s, fragment=False, cantus="upper"):
+    up_b, lo_b, rd, labels = basis_readings(key, metre, basis_upper, basis_lower, fragment, cantus)
     n = len(up_b)
     total = (n - 1) * p + 1
     voices = {}
@@ -304,7 +305,7 @@ def run_fixtures(path):
         key = parse_key(fx["key"])
         F, labels = analyse(key, fx["metre"], fx["pulse"], parse_bars(fx["basis"]["upper"]),
                             parse_bars(fx["basis"]["lower"]), fx["upper"], fx["lower"],
-                            fx.get("fragment", False))
+                            fx.get("fragment", False), fx.get("cantus", "upper"))
         got = sorted((f.rule, f.severity, f.bars[0]) for f in F)
         want = sorted((e["rule"], e["severity"], e["beat"]) for e in fx["expect"])
         if got != want:

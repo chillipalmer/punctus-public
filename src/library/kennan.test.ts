@@ -2,15 +2,22 @@
 // solution with no error or warning, found by the solver.
 import { describe, expect, it } from "vitest";
 import { analyse } from "../counterpoint/analysis";
+import { parsePitch } from "../music/pitch";
 import { solve, withLine } from "../counterpoint/solver";
 import { findCantus, KENNAN_OFFER, libraryFor, TONAL_LIBRARY } from "./cantus";
 import {
+  dividedAnswer,
+  dividedOffered,
+  KENNAN_BASES,
+  KENNAN_DIVIDED_ANSWERS,
   floridAnswer,
   floridRatios,
   KENNAN_FLORID_ANSWERS,
+  KENNAN_SYNC_ANSWERS,
   KENNAN_LIBRARY,
   KENNAN_SIDES,
   kennanExercise,
+  syncOffered,
 } from "./kennan";
 
 describe("tonal stage exercises", () => {
@@ -66,6 +73,65 @@ describe("tonal florid exercises (stages II and III)", () => {
       const line = floridAnswer(score);
       expect(line, score.id).not.toBeNull();
       const a = analyse(withLine(score, line ?? []));
+      const bad = a.findings.filter((f) => f.severity === "error" || f.severity === "warning");
+      expect(bad.map((f) => `${f.ruleId}@${f.bars[1]}`)).toEqual([]);
+      expect(a.harmony?.every((x) => x !== null && x !== "?")).toBe(true);
+    });
+});
+
+describe("tonal fourth-species exercises (stage IV)", () => {
+  const offered = KENNAN_LIBRARY.flatMap((e) =>
+    (e.kennan ?? []).filter((side) => syncOffered(e, side)).map((side) => [e, side] as const),
+  );
+  it("are offered on most of the metred cantus", () => {
+    expect(Object.keys(KENNAN_SYNC_ANSWERS).length).toBe(offered.length);
+    expect(offered.length).toBeGreaterThan(5);
+  });
+  for (const [e, side] of offered)
+    it(`${e.id} syncopated ${side}: the kept answer has no error or warning`, () => {
+      const score = kennanExercise(e, side, "sync");
+      expect(score.context?.species).toBe(4);
+      expect(analyse(score).unsupported).toBeUndefined();
+      const line = floridAnswer(score);
+      expect(line, score.id).not.toBeNull();
+      const a = analyse(withLine(score, line ?? []));
+      const bad = a.findings.filter((f) => f.severity === "error" || f.severity === "warning");
+      expect(bad.map((f) => `${f.ruleId}@${f.bars[1]}`)).toEqual([]);
+      expect(a.harmony?.every((x) => x !== null && x !== "?")).toBe(true);
+    });
+});
+
+describe("tonal divided activity (stage V)", () => {
+  const stages = ["div2", "div3", "div4"] as const;
+  const offered = KENNAN_LIBRARY.flatMap((e) =>
+    (e.kennan ?? []).flatMap((side) =>
+      stages.filter((st) => dividedOffered(e, side, st)).map((st) => [e, side, st] as const),
+    ),
+  );
+  it("every kept answer belongs to an offered exercise", () => {
+    expect(offered.length).toBe(Object.keys(KENNAN_DIVIDED_ANSWERS).length);
+  });
+  for (const [id, basis] of Object.entries(KENNAN_BASES))
+    it(`${id}: the given basis is a 1:1 setting with no error or warning`, () => {
+      const e = KENNAN_LIBRARY.find((x) => x.id === id);
+      const side = e?.kennan?.[0];
+      expect(e && side).toBeTruthy();
+      if (!e || !side) return;
+      const a = analyse(withLine(kennanExercise(e, side), basis.split(" ").map(parsePitch)));
+      const bad = a.findings.filter((f) => f.severity === "error" || f.severity === "warning");
+      expect(bad.map((f) => `${f.ruleId}@${f.bars[1]}`)).toEqual([]);
+      expect(a.harmony?.every((x) => x !== null && x !== "?")).toBe(true);
+      // the exercise starts from it, one note a beat in each voice
+      expect(analyse(kennanExercise(e, side, "div2")).unsupported).toBeUndefined();
+    });
+  for (const [e, side, st] of offered)
+    it(`${e.id} ${side} ${st}: the kept answer has no error or warning`, () => {
+      const score = kennanExercise(e, side, st);
+      expect(score.context?.species).toBe("mixed");
+      const answer = dividedAnswer(score);
+      expect(answer, score.id).not.toBeNull();
+      const a = analyse(answer as NonNullable<typeof answer>);
+      expect(a.unsupported).toBeUndefined();
       const bad = a.findings.filter((f) => f.severity === "error" || f.severity === "warning");
       expect(bad.map((f) => `${f.ruleId}@${f.bars[1]}`)).toEqual([]);
       expect(a.harmony?.every((x) => x !== null && x !== "?")).toBe(true);

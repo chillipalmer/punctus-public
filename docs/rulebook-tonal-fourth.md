@@ -93,3 +93,17 @@ The nine tonal fourth-species settings in `fixtures/fourth-species.json` that ke
 ## 9. Open questions
 
 Q87–Q94 in `open-questions.md`.
+
+## 10. In the app
+
+**Engine.** `src/counterpoint/tonal/fourth.ts` is the TypeScript twin of `tools/tn4_reference.py`; `fourth.test.ts` runs the 22 fixtures through both the engine and the score model, and compares the engine with the reference on 400 near-misses of the fixtures. `fourthScore.ts` reads a score (a key frame in fourth species, `context.ratio` [2, 1]) by cantus beat: the counterpoint's entering notes are the last note of each beat, and the numerals appear as beats fill. The Kennan profile (`kennan-tonal-1to1`, 0.5.0) now covers species 1–4 and holds the TN4 severities as named settings.
+
+**TN4.TIE.BROKEN.** In the app a student can strike a note afresh where the species ties it (the editor's Tie button). The syncopation is then broken (F4.SHAPE, Q90): an error, at the beat whose tie is missing. The reference checker cannot see it, since it reads entering notes only.
+
+**Editing.** As in modal fourth species, the student types the notes off the beat and the editor ties each one over into the next beat. "On the beat" is any cantus onset and a tie may land on any cantus onset but the last (`src/model/syncTiming.ts`), so the same editing serves 4/4, 3/4 and 2/2.
+
+**Exercises.** Stage IV in the picker's Stage row, on the metred cantus K1–K10 only, on the side each cantus has in 1:1, where the solver found an answer with no error or warning. That answer is kept with the exercise (`KENNAN_SYNC_ANSWERS` in `src/library/kennan.ts`, as the entering notes, checked by `kennan.test.ts`) and listed among the solutions. Nine cantus are offered; K7 is not (no clean answer found).
+
+**Lessons.** Course B Unit 12 (12.1 syncopation, 12.2 which suspensions, 12.3 anticipations and parallels), every example a fourth-species fixture.
+
+**Notation.** Half-beat notes (eighths in a quarter-note beat, quarters in 2/2), beamed by the beat, with the ties drawn across the beats and a half-beat rest at the start.

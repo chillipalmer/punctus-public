@@ -3,6 +3,7 @@
  * keyboard and (later) MIDI input become these commands; each edit becomes one model operation,
  * so undo, redo and autosave see the same thing whatever the device. Pure: no DOM here.
  */
+import { syncTiming } from "../model/syncTiming";
 import {
   apply,
   commit,
@@ -15,7 +16,8 @@ import {
 } from "../model/operations";
 import type { MusicEvent, NoteRef, ProfileRef, Score, Voice } from "../model/types";
 import { id5 } from "../model/fixtureLoader";
-import { rat } from "../music/rational";
+import { add, mul, rat } from "../music/rational";
+import { pulseGrid } from "../model/dividedLoader";
 import { isAlter, midi, pitch, stepBy, type Pitch, type Step } from "../music/pitch";
 import { keySignature } from "../music/scales";
 import { isThird } from "../model/ternary";
@@ -49,6 +51,10 @@ export type Command =
   | { type: "toggle-tie" }
   /** Fifth species: the selected note's value, in eighths of a bar (8, 6, 4, 2 or 1). */
   | { type: "set-duration"; eighths: number }
+  /** Divided activity: the selected note's value, in pulses of the exercise's grid. */
+  | { type: "set-pulses"; pulses: number }
+  /** Divided activity: select the other voice's note sounding at the same moment. */
+  | { type: "switch-voice" }
   /** A tonal exercise: pin a chord on a beat (the cantus note's ref), or unpin it with null. */
   | { type: "pin"; ref: NoteRef; label: string | null }
   | { type: "undo" }
@@ -125,10 +131,10 @@ function run(state: EditorState, op: Op): EditorState {
 
 const fourth = (score: Score) => score.context?.species === 4;
 const fifth = (score: Score) => score.context?.species === 5;
+/** Divided activity (rulebook-tonal-divided.md): both voices on a pulse grid. */
+const divided = (score: Score) => score.context?.basis !== undefined;
 /** Species whose pitch edits keep ties right (see edit4). */
-const tied = (score: Score) => fourth(score) || fifth(score);
-const onBeat = (e: MusicEvent) => e.onset.n % e.onset.d === 0;
-const isHalf = (e: MusicEvent) => e.duration.n * 2 === e.duration.d;
+const tied = (score: Score) => fourth(score) || fifth(score) || divided(score);
 const refOf = (voice: Voice, e: MusicEvent): NoteRef => ({ voiceId: voice.id, eventId: e.id });
 
 /**
@@ -140,6 +146,7 @@ const refOf = (voice: Voice, e: MusicEvent): NoteRef => ({ voiceId: voice.id, ev
 function edit4(score: Score, changes: readonly { ref: NoteRef; pitch: Pitch | null }[]): Op {
   // fifth species ties only where the student asks for one
   const autoCarry = fourth(score);
+  const { onBeat, tieTarget } = syncTiming(score);
   const pre: Op[] = [];
   const mid: Op[] = [];
   const post: Op[] = [];
@@ -162,7 +169,7 @@ function edit4(score: Score, changes: readonly { ref: NoteRef; pitch: Pitch | nu
       next &&
       !touched.has(next.id) &&
       ((event.kind === "note" && event.tieToNext) ||
-        (autoCarry && !onBeat(event) && next.kind === "slot" && isHalf(next) && !next.locked));
+        (autoCarry && !onBeat(event) && next.kind === "slot" && tieTarget(next) && !next.locked));
     if (event.kind === "note" && event.tieToNext) pre.push({ type: "toggleTie", ref: c.ref });
     if (carry && next) {
       mid.push({ type: "setPitch", ref: refOf(voice, next), pitch: c.pitch });
@@ -172,7 +179,7 @@ function edit4(score: Score, changes: readonly { ref: NoteRef; pitch: Pitch | nu
       next?.kind === "note" &&
       !touched.has(next.id) &&
       !onBeat(event) &&
-      isHalf(next) &&
+      tieTarget(next) &&
       !next.locked &&
       midi(next.pitch) === midi(c.pitch) &&
       next.pitch.step === c.pitch.step
@@ -216,6 +223,19 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
       if (cmd.ref === null) return { ...state, selection: null, notice: null };
       const why = canEdit(state, cmd.ref);
       return why ? { ...state, notice: why } : { ...state, selection: cmd.ref, notice: null };
+    }
+    case "switch-voice": {
+      const sel = state.selection && locate(state.score, state.selection);
+      const others = editableVoices(state.score).filter((v) => v.id !== sel?.voice.id);
+      const other = others[0];
+      if (!sel || !other) return { ...state, notice: "There is no other voice to edit." };
+      const t = sel.event.onset.n / sel.event.onset.d;
+      const e =
+        [...other.events].reverse().find((x) => x.onset.n / x.onset.d <= t + 1e-9) ??
+        other.events[0];
+      return e
+        ? { ...state, selection: { voiceId: other.id, eventId: e.id }, notice: null }
+        : state;
     }
     case "move-selection": {
       if (!state.selection) return { ...state, selection: firstEditable(state.score) };
@@ -312,7 +332,13 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
       const prev = voice.events[index - 1];
       const next = voice.events[index + 1];
       // on a downbeat: the tie into this note; on a second half: the tie out of it
+      const { onBeat } = syncTiming(state.score);
       const [from, to] = onBeat(event) ? [prev, event] : [event, next];
+      if (divided(state.score) && to && !onBeat(to))
+        return {
+          ...state,
+          notice: "Inside a beat, make the note longer instead: choose its value.",
+        };
       if (!from || !to || from.locked || to.locked || from.kind !== "note")
         return {
           ...state,
@@ -331,7 +357,40 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
     }
     case "set-duration":
       return setDuration(state, voice, index, cmd.eighths);
+    case "set-pulses":
+      return setPulses(state, voice, index, cmd.pulses);
     case "toggle-rest": {
+      if (divided(state.score)) {
+        const { onBeat } = syncTiming(state.score);
+        const firstBeat = voice.events.findIndex((e, k) => k > 0 && onBeat(e));
+        const opening =
+          index < (firstBeat < 0 ? voice.events.length : firstBeat) &&
+          voice.events.slice(0, index).every((e) => e.kind === "rest") &&
+          (event.kind !== "rest" || voice.events[index + 1]?.kind !== "rest");
+        if (!opening)
+          return {
+            ...state,
+            notice:
+              "Only the opening of the first beat can be a rest, starting from the first note.",
+          };
+        const { id, onset, duration, locked } = event;
+        return run(state, {
+          type: "group",
+          ops: [
+            ...(event.kind === "note" && event.tieToNext
+              ? [{ type: "toggleTie", ref } as const]
+              : []),
+            {
+              type: "restore",
+              ref,
+              event:
+                event.kind === "rest"
+                  ? { id, onset, duration, locked, kind: "slot" }
+                  : { id, onset, duration, locked, kind: "rest" },
+            },
+          ],
+        });
+      }
       if (fifth(state.score)) {
         const before = voice.events.slice(0, index);
         const after = voice.events[index + 1];
@@ -462,6 +521,69 @@ function setDuration(state: EditorState, voice: Voice, index: number, len: numbe
     ...event,
     duration: rat(len, 8),
     ...(event.kind === "note" ? { tieToNext: event.tieToNext && keepsTie } : {}),
+  } as MusicEvent;
+  const r = run(state, {
+    type: "splice",
+    voiceId: voice.id,
+    start: index,
+    deleteCount: end - index,
+    events: [resized, ...after],
+  });
+  return r.notice ? r : { ...r, notice: null };
+}
+
+/**
+ * Divided activity: gives the selected event a value of `len` pulses inside its beat. Events it
+ * now covers are dropped; a gap it leaves is filled with empty one-pulse slots. A tie out of the
+ * note stays only while the note still reaches the beat's end. One undoable step.
+ */
+function setPulses(state: EditorState, voice: Voice, index: number, len: number): EditorState {
+  if (!divided(state.score))
+    return { ...state, notice: "These note values belong to the divided-activity exercises." };
+  const score = state.score;
+  const { start, unit, pulse } = pulseGrid(score);
+  const n = score.context?.basis?.upper.length ?? 0;
+  const u = unit.n / unit.d;
+  const at = (r: { n: number; d: number }) => Math.round((r.n / r.d - start.n / start.d) / u);
+  const event = voice.events[index] as MusicEvent;
+  const t = at(event.onset);
+  const beat = Math.floor(t / pulse);
+  if (beat >= n - 1) return { ...state, notice: "The final keeps its value." };
+  const pos = t - beat * pulse;
+  if (len < 1 || pos + len > pulse)
+    return {
+      ...state,
+      notice: `That value does not fit here: it would cross the beat. Tie into the next beat instead.`,
+    };
+  if (Math.round(event.duration.n / event.duration.d / u) === len)
+    return { ...state, notice: null };
+  let end = index + 1;
+  while (
+    end < voice.events.length &&
+    Math.floor(at((voice.events[end] as MusicEvent).onset) / pulse) === beat
+  )
+    end++;
+  const rest = voice.events.slice(index + 1, end);
+  if (rest.some((e) => e.locked)) return { ...state, notice: REASONS.locked };
+  const kept = rest.filter((e) => at(e.onset) - beat * pulse >= pos + len);
+  const firstKept = kept[0] ? at(kept[0].onset) - beat * pulse : pulse;
+  const fill: MusicEvent[] = [];
+  for (let q = pos + len; q < firstKept; q++)
+    fill.push({
+      id: `${voice.id}${beat + 1}.${q}`,
+      onset: add(start, mul(unit, rat(beat * pulse + q))),
+      duration: unit,
+      locked: false,
+      kind: "slot",
+    });
+  const after = [...fill, ...kept];
+  const reachesEnd = pos + len === pulse;
+  const resized: MusicEvent = {
+    ...event,
+    duration: mul(unit, rat(len)),
+    ...(event.kind === "note"
+      ? { tieToNext: event.tieToNext && reachesEnd && after.length === 0 }
+      : {}),
   } as MusicEvent;
   const r = run(state, {
     type: "splice",

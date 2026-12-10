@@ -18,6 +18,7 @@ import { makeQuestions, makeSpotQuestions, type Question } from "../learn/drills
 import { exampleScore, scoreOfExample } from "../learn/examples";
 import { judgeTonal } from "../learn/lines";
 import { pinsOf } from "../counterpoint/tonal/score";
+import { eventsInBeat, isDivided } from "../counterpoint/tonal/dividedScore";
 import { makeFrameQuestions } from "../learn/frameDrill";
 import { glossOf, parseParagraph } from "../learn/margin";
 import { ScoreView } from "./ScoreView";
@@ -370,10 +371,21 @@ function MiniScore({
             labels: harmony,
             pins: (() => {
               const cantus = score.voices.find((v) => v.role === "cantus");
-              return cantus ? pinsOf(cantus) : harmony.map(() => null);
+              return cantus && !isDivided(score) ? pinsOf(cantus) : harmony.map(() => null);
             })(),
             options: () => [],
             onPin: noop,
+            ...(isDivided(score)
+              ? {
+                  fixed: true,
+                  beats: harmony
+                    .map((_, i) => {
+                      const cantus = score.voices.find((v) => v.role === "cantus");
+                      return cantus ? eventsInBeat(score, cantus, i)[0] : undefined;
+                    })
+                    .filter((e) => e !== undefined),
+                }
+              : {}),
           }
         : undefined,
     [harmony, score],
