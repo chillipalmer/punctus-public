@@ -21,6 +21,8 @@ jobs:
           python3 -I tools/fs_reference.py fixtures/first-species.json
           python3 -I tools/fs_reference.py fixtures/cantus.json
           python3 -I tools/ss_reference.py fixtures/second-species.json
+          python3 -I tools/tn_reference.py fixtures/tonal-first.json
+          python3 -I tools/tn2_reference.py fixtures/tonal-florid.json
 
   web:
     name: Lint, typecheck, unit tests, build

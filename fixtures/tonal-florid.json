@@ -1,0 +1,974 @@
+{
+ "version": "0.1.0",
+ "profile": "kennan-tonal-florid",
+ "notes": "Tonal florid counterpoint (Kennan 2:1, 3:1, 4:1), two voices. As tonal-first.json, plus 'ratio': the counterpoint has that many notes against each cantus note and one on the last; '|' in cpt is only for reading. 'beat' in expect is the 1-based cantus note. Original examples; checked by tools/tn2_reference.py.",
+ "fixtures": [
+  {
+   "id": "F2-K1-MODEL",
+   "description": "2:1 below K1: passing and neighbour tones, chord tones between; offbeat octaves are only 'possible' (Kennan p.48).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.44-48"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 G3 F3 D3 E3 C3 E3 G3 | F3 G3 A3 F3 E3 F3 G3 D3 | C3",
+   "expect": [
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TN2.LINE.ARPEGGIO",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 4
+    }
+   ],
+   "analysis": "I6 ii6 I6 I6 IV IV6 I6 V I"
+  },
+  {
+   "id": "F2-K2-MODEL",
+   "description": "2:1 above K2 in A minor: the raised sixth and seventh rising (melodic minor), V4/2 with the cantus as the seventh.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.44-48",
+    "Kennan p.14"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "ratio": 2,
+   "cfPosition": "lower",
+   "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+   "cpt": "A4 G4 F4 | E4 C5 F4 | E4 B4 A4 | E4 F#4 B4 | G#4 A4 E4 | F4 G4 E4 | C4",
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "TN2.LINE.ARPEGGIO",
+     "severity": "suggestion",
+     "beat": 6
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 6
+    }
+   ],
+   "analysis": "i i6 i64 V42 i6 ii i6 iv V i"
+  },
+  {
+   "id": "F3-K3-MODEL",
+   "description": "3:1 above K3 (2/2, upbeat): passing tones fill the fourths (Kennan p.61 Ex.2c).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.60-62"
+   ],
+   "key": "G major",
+   "metre": "2/2",
+   "ratio": 3,
+   "cfPosition": "lower",
+   "cf": "D3 | G2 B2 | C3 E3 | A2 D3 | G2",
+   "cpt": "F#3 A3 C4 | B3 A3 G3 A3 B3 D4 | E4 D4 C4 B3 C4 D4 | E4 D4 C4 B3 A3 F#3 | G3",
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 7
+    }
+   ],
+   "analysis": "V I iii IV IV6 ii V I"
+  },
+  {
+   "id": "F3-K2-MODEL",
+   "description": "3:1 above K2 in A minor; the leading tone rises at the end.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.60-62"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "ratio": 3,
+   "cfPosition": "lower",
+   "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+   "cpt": "C4 B3 A3 E4 D4 C4 B3 C4 E4 | F4 E4 D4 E4 D4 C4 D4 E4 F4 | E4 D4 C4 F4 E4 D4 C4 B3 G#3 | A3",
+   "expect": [
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 4
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 8
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 9
+    }
+   ],
+   "analysis": "i i6 i64 iv III ii° III iv V i"
+  },
+  {
+   "id": "F4-K5-MODEL",
+   "description": "4:1 above K5: one harmony per beat, chord tones mostly on notes 1 and 3 (Kennan p.64), the cadential six-four.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.63-65"
+   ],
+   "key": "G major",
+   "metre": "4/4",
+   "ratio": 4,
+   "cfPosition": "lower",
+   "cf": "G2 C3 B2 E3 | C3 A2 D3 D3 | G2",
+   "cpt": "B3 C4 D4 B3 C4 D4 E4 F#4 G4 F#4 E4 D4 C4 B3 E4 G4 | A4 G4 F#4 E4 D4 C4 A3 C4 B3 D4 G4 B4 A4 F#4 D4 F#4 | G4",
+   "expect": [
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 4
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 6
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 8
+    }
+   ],
+   "analysis": "I IV I6 vi IV ii I64 V I"
+  },
+  {
+   "id": "F2-01-PARALLEL-OPEN",
+   "description": "Octaves from the first note of one beat to the first of the next, a passing note between: 'open', bad (Kennan p.47 Ex.17a, p.48).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.47-48"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 G3 D3 F3 C3 D3 E3 G3 F3 G3 A3 F3 E3 F3 G3 D3 C3",
+   "expect": [
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TN2.PARALLEL",
+     "severity": "error",
+     "beat": 2
+    },
+    {
+     "rule": "TN2.PARALLEL",
+     "severity": "error",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 4
+    }
+   ],
+   "analysis": "I6 vii°6 I I6 IV IV6 I6 V I"
+  },
+  {
+   "id": "F2-02-PARALLEL-ADJACENT",
+   "description": "Octaves from the second note of a beat to the next beat (D3 under D5, then C3 under C5).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.48",
+    "Kennan p.62"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 G3 F3 D3 C3 D3 E3 G3 F3 G3 A3 F3 E3 F3 G3 D3 C3",
+   "expect": [
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TN2.PARALLEL",
+     "severity": "error",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 4
+    }
+   ],
+   "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+  },
+  {
+   "id": "F2-03-NHT",
+   "description": "F3 under B4 belongs to no V triad and leaps away: a non-harmonic tone must resolve by step (Kennan p.43).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.43",
+    "Kennan p.61 Ex.3e"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 G3 F3 D3 E3 C3 E3 G3 F3 G3 A3 F3 E3 F3 G3 F3 C3",
+   "expect": [
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TN2.LINE.ARPEGGIO",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 4
+    },
+    {
+     "rule": "TN2.NHT.UNRESOLVED",
+     "severity": "error",
+     "beat": 8
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "warning",
+     "beat": 9
+    }
+   ],
+   "analysis": "I6 ii6 I6 I6 IV IV6 I6 V I"
+  },
+  {
+   "id": "F2-04-ESCAPE",
+   "description": "G3 A3 then C3: A3 is an escape tone, a step up from a chord tone and a leap down (Kennan p.41).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.41"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 G3 F3 D3 E3 C3 E3 G3 F3 G3 A3 F3 E3 F3 G3 A3 C3",
+   "expect": [
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TN2.LINE.ARPEGGIO",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 4
+    }
+   ],
+   "analysis": "I6 ii6 I6 I6 IV IV6 I6 V I"
+  },
+  {
+   "id": "F2-05-ESSENTIAL",
+   "description": "B2 D3 under C5: no chord holds C and either note, so the beat has no essential interval (Kennan p.44).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.44-45"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 G3 F3 D3 B2 D3 E3 G3 F3 G3 A3 F3 E3 F3 G3 D3 C3",
+   "expect": [
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TN.SPACING.WIDE",
+     "severity": "warning",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.BEAT.ESSENTIAL",
+     "severity": "error",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 4
+    }
+   ],
+   "analysis": "I6 ii6 ? iii IV IV6 I6 V I"
+  },
+  {
+   "id": "F2-06-REPEAT",
+   "description": "A3 at the end of beat 5 repeated on beat 6: still no repeated notes, even with the beat between (Kennan p.38; p.61 Ex.3c).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.38",
+    "Kennan p.61"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 G3 F3 D3 E3 C3 E3 G3 F3 A3 A3 F3 E3 F3 G3 D3 C3",
+   "expect": [
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TN2.LINE.ARPEGGIO",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 4
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "TN.MEL.REPEAT",
+     "severity": "error",
+     "beat": 6
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 6
+    }
+   ],
+   "analysis": "I6 ii6 I6 I6 vi IV6 I6 V I"
+  },
+  {
+   "id": "F2-07-CROSSING",
+   "description": "The counterpoint below leaps above the cantus on beat 4 (and the leaps are too wide).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.38"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 G3 F3 D3 E3 C3 E3 A4 F3 G3 A3 F3 E3 F3 G3 D3 C3",
+   "expect": [
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TN2.LINE.ARPEGGIO",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN.CROSSING",
+     "severity": "error",
+     "beat": 4
+    },
+    {
+     "rule": "TN.MEL.INTERVAL",
+     "severity": "error",
+     "beat": 4
+    },
+    {
+     "rule": "TN2.NHT.UNRESOLVED",
+     "severity": "error",
+     "beat": 4
+    },
+    {
+     "rule": "TN.MEL.INTERVAL",
+     "severity": "error",
+     "beat": 5
+    }
+   ],
+   "analysis": "I6 ii6 I6 I6 IV IV6 I6 V I"
+  },
+  {
+   "id": "F2-08-PIN",
+   "description": "Beat 2 pinned as IV: F3 and D3 under D5 fit no IV.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.22-28"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 G3 F3 D3 E3 C3 E3 G3 | F3 G3 A3 F3 E3 F3 G3 D3 | C3",
+   "harmony": "_ IV _ _ | _ _ _ _ | _",
+   "expect": [
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.HARM.PIN",
+     "severity": "error",
+     "beat": 2
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TN2.LINE.ARPEGGIO",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 4
+    }
+   ],
+   "analysis": "I6 ii6 I6 I6 IV IV6 I6 V I"
+  },
+  {
+   "id": "F2-09-CADENCE",
+   "description": "D3 F3 under B4 before the final: vii°6, not a root-position V (Kennan p.28).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.28"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 G3 F3 D3 E3 C3 E3 G3 F3 G3 A3 F3 E3 F3 D3 F3 C3",
+   "expect": [
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TN2.LINE.ARPEGGIO",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 4
+    },
+    {
+     "rule": "TN.CAD.DOMINANT",
+     "severity": "error",
+     "beat": 8
+    }
+   ],
+   "analysis": "I6 ii6 I6 I6 IV IV6 I6 vii°6 I"
+  },
+  {
+   "id": "F2-10-AUG-SECOND",
+   "description": "F4 then G#4 across the bar: an augmented second (Kennan p.14).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.14"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "ratio": 2,
+   "cfPosition": "lower",
+   "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+   "cpt": "A4 G4 F4 E4 C5 F4 E4 B4 A4 E4 F#4 B4 G#4 A4 E4 F4 G#4 B4 A4",
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "TN2.LINE.ARPEGGIO",
+     "severity": "suggestion",
+     "beat": 6
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 6
+    },
+    {
+     "rule": "TN.MEL.INTERVAL",
+     "severity": "error",
+     "beat": 9
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 9
+    }
+   ],
+   "analysis": "i i6 i64 V42 i6 ii i6 iv V i"
+  },
+  {
+   "id": "F2-12-LT",
+   "description": "The leading tone G#4, last in its beat, falls to E4 instead of rising (Kennan p.37; the last of a series of active tones resolves, p.14); the final fifth is then reached by similar motion.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.37",
+    "Kennan p.14"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "ratio": 2,
+   "cfPosition": "lower",
+   "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+   "cpt": "A4 G4 F4 E4 C5 F4 E4 B4 A4 E4 F#4 B4 G#4 A4 E4 F4 E4 G#4 E4",
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "TN2.LINE.ARPEGGIO",
+     "severity": "suggestion",
+     "beat": 6
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 6
+    },
+    {
+     "rule": "TN.LT.RESOLUTION",
+     "severity": "error",
+     "beat": 9
+    },
+    {
+     "rule": "TN2.PERFECT.DIRECT",
+     "severity": "error",
+     "beat": 10
+    }
+   ],
+   "analysis": "i i6 i64 V42 i6 ii i6 iv V i"
+  },
+  {
+   "id": "F3-01-PARALLEL",
+   "description": "3:1: octaves from the last note of a beat to the first of the next (Kennan p.62 Ex.4).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.62"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "ratio": 3,
+   "cfPosition": "lower",
+   "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+   "cpt": "C4 B3 A3 E4 D4 C4 B3 C4 E4 F4 E4 D4 E4 D4 C4 D4 E4 F4 E4 D4 C4 F4 E4 D4 E4 G#4 B4 A4",
+   "expect": [
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 4
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 8
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 9
+    },
+    {
+     "rule": "TN2.PARALLEL",
+     "severity": "error",
+     "beat": 9
+    }
+   ],
+   "analysis": "i i6 i64 iv III ii° III iv V i"
+  },
+  {
+   "id": "F3-02-STEP-LEAP",
+   "description": "3:1: D4 C4 then a leap down to G3 on the next beat, a step and a leap the same way; on beat 7 the seventh C4 on the beat makes the offbeat fifths a warning (Kennan p.48 n.3) (Kennan p.61 Ex.3a; p.15 item 5).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.15",
+    "Kennan p.61"
+   ],
+   "key": "G major",
+   "metre": "2/2",
+   "ratio": 3,
+   "cfPosition": "lower",
+   "cf": "D3 | G2 B2 | C3 E3 | A2 D3 | G2",
+   "cpt": "F#3 A3 C4 B3 A3 G3 A3 B3 D4 E4 D4 C4 G3 A3 B3 C4 D4 E4 C4 B3 A3 G3",
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "warning",
+     "beat": 5
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 6
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "warning",
+     "beat": 7
+    }
+   ],
+   "analysis": "V I iii IV vi ii V7 I"
+  },
+  {
+   "id": "F3-03-SPACING",
+   "description": "3:1 an octave higher: the voices more than two octaves apart on the beat (Kennan p.38).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.38"
+   ],
+   "key": "G major",
+   "metre": "2/2",
+   "ratio": 3,
+   "cfPosition": "lower",
+   "cf": "D3 | G2 B2 | C3 E3 | A2 D3 | G2",
+   "cpt": "D4 F#4 A4 | B4 A4 G4 A4 B4 D5 | E5 D5 C5 B4 C5 D5 | E5 D5 C5 B4 A4 F#4 | G4",
+   "expect": [
+    {
+     "rule": "TN.SPACING.WIDE",
+     "severity": "warning",
+     "beat": 2
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN.SPACING.WIDE",
+     "severity": "warning",
+     "beat": 4
+    },
+    {
+     "rule": "TN.SPACING.WIDE",
+     "severity": "warning",
+     "beat": 6
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 7
+    }
+   ],
+   "analysis": "V I iii IV IV6 ii V I"
+  },
+  {
+   "id": "F4-01-ANTICIPATED",
+   "description": "4:1: the third note of beat 3 anticipates the first of beat 4 (Kennan p.64 Ex.8e).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.64-65"
+   ],
+   "key": "G major",
+   "metre": "4/4",
+   "ratio": 4,
+   "cfPosition": "lower",
+   "cf": "G2 C3 B2 E3 | C3 A2 D3 D3 | G2",
+   "cpt": "B3 C4 D4 B3 C4 D4 E4 F#4 G4 F#4 E4 D4 E4 F#4 G4 B4 A4 G4 F#4 E4 D4 C4 A3 C4 B3 D4 G4 B4 A4 F#4 D4 F#4 G4",
+   "expect": [
+    {
+     "rule": "TN2.MEL.ANTICIPATED",
+     "severity": "warning",
+     "beat": 4
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 4
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 6
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 8
+    }
+   ],
+   "analysis": "I IV I6 vi IV ii I64 V I"
+  },
+  {
+   "id": "F4-02-PARALLEL-SECOND",
+   "description": "4:1: fifths from the second note of a group to the next beat, 'the least objectionable' (Kennan p.65 Ex.9): a warning. The third note of beat 5 also anticipates beat 6.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.65"
+   ],
+   "key": "G major",
+   "metre": "4/4",
+   "ratio": 4,
+   "cfPosition": "lower",
+   "cf": "G2 C3 B2 E3 | C3 A2 D3 D3 | G2",
+   "cpt": "B3 C4 D4 B3 C4 D4 E4 F#4 G4 F#4 E4 D4 C4 B3 E4 G4 A4 G4 E4 C4 E4 D4 C4 E4 B3 D4 G4 B4 A4 F#4 D4 F#4 G4",
+   "expect": [
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 4
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "TN2.MEL.ANTICIPATED",
+     "severity": "warning",
+     "beat": 6
+    },
+    {
+     "rule": "TN2.PARALLEL",
+     "severity": "warning",
+     "beat": 6
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 8
+    }
+   ],
+   "analysis": "I IV I6 vi IV ii I64 V I"
+  },
+  {
+   "id": "F4-03-ARPEGGIO",
+   "description": "4:1 with chord tones alone for three beats running (Kennan p.64).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.64",
+    "Kennan p.46"
+   ],
+   "key": "G major",
+   "metre": "4/4",
+   "ratio": 4,
+   "cfPosition": "lower",
+   "cf": "G2 C3 B2 E3 | C3 A2 D3 D3 | G2",
+   "cpt": "B3 D4 G4 D4 C4 E4 G4 E4 D4 G4 B3 D4 C4 B3 E4 G4 A4 G4 F#4 E4 D4 C4 A3 C4 B3 D4 G4 B4 A4 F#4 D4 F#4 G4",
+   "expect": [
+    {
+     "rule": "TN2.LINE.ARPEGGIO",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 4
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 6
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 8
+    }
+   ],
+   "analysis": "I IV I6 vi IV ii I64 V I"
+  }
+ ]
+}
