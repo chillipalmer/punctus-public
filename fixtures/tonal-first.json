@@ -1,0 +1,1016 @@
+{
+ "version": "0.1.0",
+ "profile": "kennan-tonal-1to1",
+ "notes": "Tonal note-against-note (Kennan), two voices. Pitch spelling in scientific notation (C4 = middle C). 'key' is the key ('A minor'); 'metre' the time signature, one cantus note per beat; bars separated by '|', an incomplete first bar is an anacrusis. 'harmony' pins a Roman numeral on a beat ('_' = none). 'beat' in a finding is the 1-based note index. 'analysis', where given, is the expected implied-harmony reading, checked exactly. Checked by tools/tn_reference.py (docs/rulebook-tonal.md). All fixtures are original.",
+ "changelog": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-10",
+   "change": "First tonal fixture set: four original Kennan-style cantus (C major, A minor, G major with an anacrusis, F major) with model solutions and their readings, and original faults for every TN rule."
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "T1-K1-MODEL",
+   "description": "K1 (C major, cantus above): a model solution. Reads I6 ii6 I I6 IV IV6 I6 V I.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.36-38"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 5
+    }
+   ],
+   "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+  },
+  {
+   "id": "T1-K2-MODEL",
+   "description": "K2 (A minor, 3/4, cantus below): a model solution.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.36-38"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+   "cpt": "A3 A4 C4 | F4 A3 D4 | E4 F4 B3 | A3",
+   "expect": [
+    {
+     "rule": "CP1.MOTION.SIMILAR_SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 9
+    }
+   ],
+   "analysis": "i i6 i64 iv i6 ii° III iv V i"
+  },
+  {
+   "id": "T1-K3-MODEL",
+   "description": "K3 (G major, 2/2 with an anacrusis, cantus below): opens on V over the upbeat.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.36-38",
+    "Gauldin 18c p.43"
+   ],
+   "key": "G major",
+   "metre": "2/2",
+   "cfPosition": "lower",
+   "cf": "D3 | G2 B2 | C3 E3 | A2 D3 | G2",
+   "cpt": "A3 | B3 G3 | A3 G3 | C4 A3 | G3",
+   "expect": [
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 7
+    }
+   ],
+   "analysis": "V I I6 ii6 vi ii V I"
+  },
+  {
+   "id": "T1-K4-MODEL",
+   "description": "K4 (F major, 4/2, cantus above): a passing I6/4 between IV6 and ii6.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.25-26"
+   ],
+   "key": "F major",
+   "metre": "4/2",
+   "cfPosition": "upper",
+   "cf": "A4 C5 Bb4 A4 | G4 F4 D4 E4 | F4",
+   "cpt": "F3 C3 D3 C3 | Bb2 A2 Bb2 C3 | F2",
+   "expect": [],
+   "analysis": "I V IV6 I64 ii6 I6 IV V I"
+  },
+  {
+   "id": "T1-K5-MODEL",
+   "description": "K5 (G major, cantus below): the cadence ii I6/4 V I, the 6/4 on the strong third beat over a held bass.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.28",
+    "Kennan pp.25-26"
+   ],
+   "key": "G major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "cf": "G2 C3 B2 E3 | C3 A2 D3 D3 | G2",
+   "cpt": "D4 E4 G4 G3 | A3 C4 B3 A3 | B3",
+   "expect": [],
+   "analysis": "I IV I6 vi ii6 ii I64 V I"
+  },
+  {
+   "id": "T1-01-FOURTH",
+   "description": "A fourth (D5 over A3) is never an essential interval in 1:1: error, and it has no reading.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.32",
+    "Kennan p.37 Ex.3d"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 A3 C3 E3 | F3 A3 E3 G3 | C3",
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.DISSONANT",
+     "severity": "error",
+     "beat": 2
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 5
+    }
+   ]
+  },
+  {
+   "id": "T1-02-FIFTH",
+   "description": "A fifth after an octave: a fifth is best surrounded by thirds or sixths.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.37",
+    "Ex.3a"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 G3 C3 E3 | F3 A3 E3 G3 | C3",
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 5
+    }
+   ]
+  },
+  {
+   "id": "T1-03-OCTAVE",
+   "description": "An octave on the sixth degree on a strong beat, not between a tenth and a sixth.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.37"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 F3 C3 E3 | A3 D3 E3 G3 | C3",
+   "expect": [
+    {
+     "rule": "CP1.MOTION.SIMILAR_SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "beat": 5
+    },
+    {
+     "rule": "TN.VERT.OCTAVE",
+     "severity": "warning",
+     "beat": 5
+    }
+   ]
+  },
+  {
+   "id": "T1-04-DOUBLED-LT",
+   "description": "The leading tone doubled at the cadence: an error, and V is then not in root position.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.24",
+    "Kennan p.37 Ex.3e"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 F3 C3 E3 | F3 A3 E3 B3 | C4",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "beat": 7
+    },
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "beat": 7
+    },
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "beat": 8
+    },
+    {
+     "rule": "TN.CAD.DOMINANT",
+     "severity": "error",
+     "beat": 8
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_LT",
+     "severity": "error",
+     "beat": 8
+    }
+   ]
+  },
+  {
+   "id": "T1-05-CROSSING",
+   "description": "The counterpoint goes below the cantus at beat 5: for the time being the voices do not cross.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.38"
+   ],
+   "key": "G major",
+   "metre": "2/2",
+   "cfPosition": "lower",
+   "cf": "D3 | G2 B2 | C3 E3 | A2 D3 | G2",
+   "cpt": "A3 | B3 G3 | E3 C3 | C4 A3 | G3",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "beat": 2
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "beat": 2
+    },
+    {
+     "rule": "TN.CROSSING",
+     "severity": "error",
+     "beat": 5
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 7
+    }
+   ]
+  },
+  {
+   "id": "T1-06-DIM-TO-PERFECT",
+   "description": "A diminished fifth (B3-F4) to a perfect fifth (C4-G4): the d5 is not resolved.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.21 Ex.3c"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 F3 C3 E3 | F3 B3 C4 G3 | C3",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.MEL.INTERVAL",
+     "severity": "error",
+     "beat": 5
+    },
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "beat": 6
+    },
+    {
+     "rule": "TN.PERFECT.DIM_TO_PERFECT",
+     "severity": "error",
+     "beat": 6
+    },
+    {
+     "rule": "TN.SEVENTH.RESOLUTION",
+     "severity": "error",
+     "beat": 6
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 7
+    }
+   ]
+  },
+  {
+   "id": "T1-07-PARALLEL-FIFTHS",
+   "description": "Parallel fifths D5/G3 to C5/F3.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.20-21"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 G3 F3 E3 | F3 A3 E3 G3 | C3",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "beat": 2
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TN.HARM.RETROGRESSION",
+     "severity": "error",
+     "beat": 3
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 5
+    }
+   ]
+  },
+  {
+   "id": "T1-08-SIMILAR-FIFTH",
+   "description": "Similar motion into a fifth (A3-F4 to C4-G4).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.21 Ex.4a-c"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 F3 C3 E3 | F3 A3 C4 G3 | C3",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "beat": 6
+    }
+   ]
+  },
+  {
+   "id": "T1-09-CADENTIAL-OCTAVE",
+   "description": "Similar motion into the final octave with the upper voice moving by step and the lower voice leaping: good (Kennan's Ex.4d). Nothing reported.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.21 Ex.4d",
+    "Gauldin 18c p.46"
+   ],
+   "key": "F major",
+   "metre": "4/2",
+   "cfPosition": "upper",
+   "cf": "A4 C5 Bb4 A4 | G4 F4 D4 E4 | F4",
+   "cpt": "F3 C3 D3 C3 | Bb2 A2 Bb2 C3 | F3",
+   "expect": [
+    {
+     "rule": "CP1.MOTION.SIMILAR_SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "beat": 1
+    }
+   ]
+  },
+  {
+   "id": "T1-10-SIX-FOUR-PINNED",
+   "description": "Beat 5 pinned as IV6/4: the IV6 after it makes it a chord repetition, but its bass is reached by leap from another harmony. Read freely, the same notes are vi6, which raises the mediant rule instead (T1-11).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.25-27"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 F3 C3 E3 | C4 A3 E3 G3 | C3",
+   "harmony": "_ _ _ _ | IV64 _ _ _ | _",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+     "severity": "warning",
+     "beat": 3
+    },
+    {
+     "rule": "TN.HARM.SIX_FOUR_LEAP",
+     "severity": "error",
+     "beat": 5
+    }
+   ],
+   "analysis": "I6 ii6 I I6 IV64 IV6 I6 V I"
+  },
+  {
+   "id": "T1-11-MEDIANT-SIX",
+   "description": "The same notes read freely: C4 under A4 is vi6, reached and left by leap, not a passing chord.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.25 Ex.11c"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 F3 C3 E3 | C4 A3 E3 G3 | C3",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+     "severity": "warning",
+     "beat": 3
+    },
+    {
+     "rule": "TN.HARM.MEDIANT_SIX",
+     "severity": "error",
+     "beat": 5
+    }
+   ],
+   "analysis": "I6 ii6 I I6 vi6 IV6 I6 V I"
+  },
+  {
+   "id": "T1-12-RETROGRESSION",
+   "description": "The octave G3-G4 pinned as V and F3-A4 as IV: V-IV, both in root position. Read freely, the octave is I6/4 repeating the tonic harmony and F3-A4 is IV, and nothing is reported.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.25 Ex.11a"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 F3 E3 G3 | F3 A3 E3 G3 | C3",
+   "harmony": "_ _ _ V | IV _ _ _ | _",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "TN.HARM.RETROGRESSION",
+     "severity": "error",
+     "beat": 5
+    }
+   ],
+   "analysis": "I6 ii6 I6 V IV IV6 I6 V I"
+  },
+  {
+   "id": "T1-13-HELD",
+   "description": "V on the weak third beat held into the next downbeat as V4/2, bass changed: slightly static.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.27-28 Ex.15b"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+   "cpt": "A3 E4 B3 | G#3 A3 D4 | E4 F4 B3 | A3",
+   "expect": [
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "beat": 1
+    },
+    {
+     "rule": "CP1.MOTION.SIMILAR_SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "beat": 4
+    },
+    {
+     "rule": "TN.HARM.HELD",
+     "severity": "suggestion",
+     "beat": 4
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 9
+    }
+   ],
+   "analysis": "i i6 V V42 i6 ii° III iv V i"
+  },
+  {
+   "id": "T1-14-LT",
+   "description": "The leading tone F#3 over the dominant leaps to D4 instead of rising to G.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.37 Ex.3c",
+    "Gauldin 18c p.42"
+   ],
+   "key": "G major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "cf": "G2 C3 B2 E3 | C3 A2 D3 D3 | G2",
+   "cpt": "D4 E4 G4 G3 | A3 C4 B3 F#3 | D4",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.LT.RESOLUTION",
+     "severity": "error",
+     "beat": 8
+    }
+   ]
+  },
+  {
+   "id": "T1-15-PIN-MISMATCH",
+   "description": "A pinned numeral that does not fit the notes: reported, and the beat is read freely.",
+   "provenance": "original",
+   "sources": [],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3",
+   "harmony": "_ IV _ _ | _ _ _ _ | _",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.HARM.PIN",
+     "severity": "error",
+     "beat": 2
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 5
+    }
+   ],
+   "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+  },
+  {
+   "id": "T1-16-PIN-OK",
+   "description": "Pinning the reading Punctus already finds changes nothing.",
+   "provenance": "original",
+   "sources": [],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3",
+   "harmony": "I6 ii6 I I6 | IV IV6 I6 V | I",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 5
+    }
+   ],
+   "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+  },
+  {
+   "id": "T1-17-OPEN",
+   "description": "Opening on E5 over G3, read as I6/4: not the tonic in root position or first inversion, and a 6/4 with none of its four uses.",
+   "provenance": "original",
+   "sources": [
+    "Gauldin 18c p.43",
+    "Kennan p.13"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "G3 F3 C3 E3 | F3 A3 E3 G3 | C3",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.HARM.SIX_FOUR",
+     "severity": "error",
+     "beat": 1
+    },
+    {
+     "rule": "TN.OPEN.TONIC",
+     "severity": "warning",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 5
+    }
+   ]
+  },
+  {
+   "id": "T1-18-CADENCE-V6",
+   "description": "The strict clausula below the cantus (a sixth to the octave, D3 under B4) implies V6/4 or vii°6 before I: Kennan's dominant is always in root position.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.28"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 F3 C3 E3 | F3 A3 E3 D3 | C3",
+   "expect": [
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.CAD.DOMINANT",
+     "severity": "error",
+     "beat": 8
+    }
+   ]
+  },
+  {
+   "id": "T1-19-CADENCE-APPROACH",
+   "description": "Before the cadential V, V6 (B3 under G4): not one of Kennan's formulas.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.28"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 F3 C3 E3 | F3 A3 B3 G3 | C3",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "beat": 3
+    },
+    {
+     "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+     "severity": "warning",
+     "beat": 7
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "beat": 7
+    },
+    {
+     "rule": "TN.CAD.APPROACH",
+     "severity": "error",
+     "beat": 7
+    }
+   ]
+  },
+  {
+   "id": "T1-20-REPEAT",
+   "description": "A repeated note in the counterpoint changes the rhythmic ratio.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.38"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 F3 C3 C3 | F3 A3 E3 G3 | C3",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.MEL.REPEAT",
+     "severity": "error",
+     "beat": 3
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 4
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 4
+    }
+   ]
+  },
+  {
+   "id": "T1-21-AUG-SECOND",
+   "description": "G-sharp after F in the counterpoint: an augmented second.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.14"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+   "cpt": "A3 A4 C4 | F4 A3 D4 | E4 F4 G#4 | A4",
+   "expect": [
+    {
+     "rule": "CP1.MOTION.SIMILAR_SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.MEL.INTERVAL",
+     "severity": "error",
+     "beat": 8
+    }
+   ]
+  },
+  {
+   "id": "T1-22-CHROMATIC",
+   "description": "F-sharp in a diatonic C-major exercise.",
+   "provenance": "original",
+   "sources": [
+    "Workbook pp.3-8"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 F3 C3 E3 | F#3 A3 E3 G3 | C3",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "TN.KEY.CHROMATIC",
+     "severity": "error",
+     "beat": 5
+    }
+   ]
+  }
+ ]
+}

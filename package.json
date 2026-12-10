@@ -18,7 +18,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "oracle": "python3 -I tools/fs_reference.py fixtures/first-species.json && python3 -I tools/fs_reference.py fixtures/cantus.json && python3 -I tools/ss_reference.py fixtures/second-species.json && python3 -I tools/ts_reference.py fixtures/third-species.json && python3 -I tools/s4_reference.py fixtures/fourth-species.json && python3 -I tools/s5_reference.py fixtures/fifth-species.json",
+    "oracle": "python3 -I tools/fs_reference.py fixtures/first-species.json && python3 -I tools/fs_reference.py fixtures/cantus.json && python3 -I tools/ss_reference.py fixtures/second-species.json && python3 -I tools/ts_reference.py fixtures/third-species.json && python3 -I tools/s4_reference.py fixtures/fourth-species.json && python3 -I tools/s5_reference.py fixtures/fifth-species.json && python3 -I tools/tn_reference.py fixtures/tonal-first.json",
     "check": "npm run lint && npm run typecheck && npm test && npm run oracle"
   },
   "dependencies": {

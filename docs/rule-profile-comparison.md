@@ -25,13 +25,13 @@ Status: Phase 0 draft 2 (2026-12-03): Salzer & Schachter, Jeppesen and both Gaul
 | Unison inside the line | Forbidden (p.38) | Only parallel unisons are discussed (p.20). Not banned outright. | – | Strict: error. Tonal: warning (to be confirmed, Q7). |
 | Fifth as a vertical | Consonant. Prefer imperfect consonances overall (p.28). | Consonant but "infrequent", best surrounded by 3rds and 6ths (pp.31, 37) | – | Strict: proportion rule. Tonal: an extra suggestion when a fifth is not surrounded by 3rds or 6ths. |
 | Direct octave at a cadence (upper voice by step, bass leaps) | Imperfect → perfect only in contrary motion, no exception (pp.30, 32) | "Good", frequent at cadences (p.21 Ex.4d) | Direct 8ves in outer voices need softening (p.17) | Strict: error. Tonal: allowed only in that exact shape. |
-| P5 → d5 | d5 is dissonant, so it is excluded anyway (pp.20, 34) | "Possible" if properly resolved (p.21 Ex.3d) | – | Strict: dissonance error. Tonal: allowed when it resolves inward (Phase 7). |
-| Penultimate interval | M6 if the cantus is below, m3 if it is above (p.28) | Implied V–I or a cadential pattern (p.28) | – | Strict: Fux's rule. Tonal: harmonic cadence analysis (Phase 7). |
+| P5 → d5 | d5 is dissonant, so it is excluded anyway (pp.20, 34) | "Possible" if properly resolved (p.21 Ex.3d) | – | Strict: dissonance error. Tonal: allowed when it resolves (TN.SEVENTH.RESOLUTION, TN.LT.RESOLUTION); d5 → P5 is an error (TN.PERFECT.DIM_TO_PERFECT). See `rulebook-tonal.md`. |
+| Penultimate interval | M6 if the cantus is below, m3 if it is above (p.28) | Implied V–I or a cadential pattern (p.28) | – | Strict: Fux's rule. Tonal: Kennan's cadence formulas, V in root position (TN.CAD.*, `rulebook-tonal.md` §3.4). |
 | Leaps | Up to P5, plus P8 and m6 ascending. No M6 or 7th (Mann n.1; pp.37, 79). | Large leaps are allowed when compensated. Consecutive leaps must outline a harmony (pp.14–15). | Leaps are accents (p.8) | Strict: Fux's list. Tonal: Kennan's list. |
 | Parallel 5ths and 8ves | Forbidden (p.32) | Forbidden (pp.20–21) | Some are innocuous. Explain rather than ban once past the early stages (p.16). | Error in both strict and tonal profiles. The free-composition profile downgrades them to a warning, with Belkin's explanation. |
 | Same interval repeated | (Mann n.2 p.21) at most "three or four" parallel imperfects | At most "three or four" times in succession (p.37) | – | Agreement: a warning for 4 or more in a row. Configurable. |
 | Battuta octave | Left to discretion (pp.37–38). Mann n.14: Roth forbids it. | Allows the octave between a 10th and a 6th in contrary stepwise motion (p.37) | – | Strict: info only. |
-| Bottom voice heard as a bass | No; intervals are reckoned against the cantus (p.31) | Yes (p.38) | – | Tonal profile only: 6/4 and implied-harmony rules (Phase 7). |
+| Bottom voice heard as a bass | No; intervals are reckoned against the cantus (p.31) | Yes (p.38) | – | Tonal profile only: the harmony layer, 6/4 and implied-harmony rules (`rulebook-tonal.md` §2, §3.3). |
 | Range | Stay within the five lines of the clef (p.79) | Lines within a 12th, usually less (p.11). Voices at most two octaves apart (p.38). | Practical, not pedagogical (p.3) | A voice-range table plus an ambitus warning above M10 and an error above P12. |
 
 ## 2A. What the four later books add
@@ -63,7 +63,7 @@ Salzer & Schachter (S&S), Jeppesen, and Gauldin's two books were added on 2026-1
 |---|---|---|
 | `strict-fux-2v` | **The MVP profile.** Fux-inspired strict modal species in two voices. | Specified in `counterpoint-rulebook.md` and executable in the reference checker. |
 | `fux-literal` | Fux exactly as he states it, for comparison and research. It differs from the strict profile only where Punctus adds a convention, such as allowing any perfect final (`closing_classes` = {1,5,8}), and wherever Fux's own figures break a rule that later sources state (for example a note held for three bars, Fig.15, Q60). | A delta on `strict-fux-2v` |
-| `kennan-tonal-1to1` | Course B, two-voice 1:1 in major and minor. Sources: Kennan and Gauldin 18c. | The differences are listed in §2 and §2A. `consecutive_perfect_contrary` = error (Gauldin 18c pp.46–47). Needs the harmony layer (Phase 7). |
+| `kennan-tonal-1to1` | Course B, two-voice 1:1 in major and minor. Sources: Kennan and Gauldin 18c. | The differences are listed in §2 and §2A. `consecutive_perfect_contrary` = error (Gauldin 18c pp.46–47). Rules, the harmony layer and fixtures: `rulebook-tonal.md` (2026-12-10); in the app from part 2 of the tonal stage. |
 | `renaissance-vocal` | Repertoire style, not species pedagogy. Sources: Jeppesen (species checked against Palestrina) and Gauldin 16c (direct writing with text). | Later. Differs from `strict-fux-2v` mainly in rhythm, text setting and free dissonance, not in first-species rules, where the three agree. |
 | `gran-lectures` | Strict species as taught in Jacob Gran's "Species Counterpoint" video lectures (YouTube, 2019, Parts 1–7), which follow Fux. Added at the project owner's request after the comparison with the lectures. | A draft delta on `strict-fux-2v`, all five species; see §8 |
 | `salzer-schachter` | Two-part species as taught in Salzer and Schachter, *Counterpoint in Composition*. Their book is tonal, but they allow modal exercises (p.10), and much of `strict-fux-2v` already follows their species chapters. Added at the project owner's request. | A draft delta on `strict-fux-2v`, all five species; see §9 |
@@ -149,7 +149,7 @@ Added 2026-12-07 with `rulebook-second-species.md`. The maintainer's rule (2026-
 
 **What the floor check changed.** Fux's Fig.35 (counterpoint below) breaks three first-species leap rules and outlines a seventh into the cadence. In `fux-literal` the leap rules drop to suggestions, and in every profile a run that ends on the final is no longer judged for a dissonant outline [I]. Fig.37 spans an eleventh, so the ambitus warning moved up by a semitone [P].
 
-**Tonal 2:1.** Kennan and Gauldin 18c allow neighbour notes and some accented dissonance against an implied harmony. That is a different style and waits for Phase 7.
+**Tonal 2:1.** Kennan and Gauldin 18c allow neighbour notes and some accented dissonance against an implied harmony. That is a different style: part 3 of the tonal stage (`rulebook-tonal.md`).
 
 ## 6. Where the sources disagree on fourth species (syncopation)
 
@@ -170,7 +170,7 @@ Added 2026-12-08 with `rulebook-fourth-species.md`. Pages are given in the ruleb
 | Unisons | Used | Free | Free, not as a resolution | – | Free when tied or on the second half; struck interior unison an error |
 | Cadential suspension | 7-6 / 2-3 "should" | "The rule" | Most effective; 9-10 too | "Invariably" | `cad_suspension`: warning / warning / suggestion |
 
-**Tonal suspensions.** Kennan and Gauldin 18c judge suspensions against an implied harmony, with upward and ornamental resolutions. That waits for Phase 7.
+**Tonal suspensions.** Kennan and Gauldin 18c judge suspensions against an implied harmony, with upward and ornamental resolutions. That is part 4 of the tonal stage (`rulebook-tonal.md`).
 
 ## 7. Where the sources disagree on fifth species (florid counterpoint)
 
