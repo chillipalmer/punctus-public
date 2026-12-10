@@ -1,0 +1,2549 @@
+{
+ "version": "0.1.0",
+ "profile": "fux-literal, strict, kennan-tonal-1to1 (per fixture)",
+ "notes": "Three-voice note-against-note. 'voices' holds the upper, middle and lower written parts in scientific pitch (C4 = middle C); 'cf' names the given voice. Modal fixtures give 'final' and one whole note per bar; tonal fixtures give 'key' and 'metre', bars separated by '|'. In 'expect', 'at' is the 1-based bar (modal) or beat (tonal) and 'voices' the voice or pair the finding belongs to. 'harmony' pins Roman numerals ('_' = none); 'analysis' is the expected implied-harmony reading. 'params' overrides profile settings. Checked by tools/t3_reference.py (docs/rulebook-three-voice.md).",
+ "changelog": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-10",
+   "change": "First three-voice set: Fux's 16 first-species figures under fux-literal and strict, Joseph's criticised Fig.98, faults on Figs.101 and 105, and original Kennan-style settings and faults."
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "X-FUX3-FIG101",
+   "description": "Fux's own three-voice first species, mode on D, cantus in the upper voice (Fig.101). Fux-literal must raise no error or warning.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.78 Fig.101"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "upper",
+   "voices": {
+    "upper": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    "middle": "F3 A3 C4 A3 B3 D4 C4 E4 D4 C#4 D4",
+    "lower": "D3 D3 A3 F3 E3 D3 F3 C3 D3 A3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "T3.PERFECT.DIRECT",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower-upper"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG101-STRICT",
+   "description": "Fux's own three-voice first species, mode on D, cantus in the upper voice (Fig.101). The strict profile keeps warnings where Fux relaxes the two-voice rules.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.78 Fig.101"
+   ],
+   "profile": "strict",
+   "final": "D",
+   "cf": "upper",
+   "voices": {
+    "upper": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    "middle": "F3 A3 C4 A3 B3 D4 C4 E4 D4 C#4 D4",
+    "lower": "D3 D3 A3 F3 E3 D3 F3 C3 D3 A3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "T3.PERFECT.DIRECT",
+     "severity": "warning",
+     "at": 7,
+     "voices": "lower-upper"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG104",
+   "description": "Fux's own three-voice first species, mode on D, cantus in the middle voice (Fig.104). Fux-literal must raise no error or warning.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.79 Fig.104"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "middle",
+   "voices": {
+    "upper": "F4 A4 C5 B4 B4 D5 C5 E5 D5 C#5 D5",
+    "middle": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    "lower": "D3 D3 E3 G3 E3 D3 F3 C3 D3 A3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG104-STRICT",
+   "description": "Fux's own three-voice first species, mode on D, cantus in the middle voice (Fig.104). The strict profile keeps warnings where Fux relaxes the two-voice rules.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.79 Fig.104"
+   ],
+   "profile": "strict",
+   "final": "D",
+   "cf": "middle",
+   "voices": {
+    "upper": "F4 A4 C5 B4 B4 D5 C5 E5 D5 C#5 D5",
+    "middle": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    "lower": "D3 D3 E3 G3 E3 D3 F3 C3 D3 A3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG105",
+   "description": "Fux's own three-voice first species, mode on D, cantus in the lower voice (Fig.105). Fux-literal must raise no error or warning.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.80 Fig.105"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "lower",
+   "voices": {
+    "upper": "F4 A4 G4 F4 E4 F4 E4 G4 D4 C#4 D4",
+    "middle": "D4 C4 C4 D4 Bb3 A3 C4 Bb3 A3 G3 A3",
+    "lower": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG105-STRICT",
+   "description": "Fux's own three-voice first species, mode on D, cantus in the lower voice (Fig.105). The strict profile keeps warnings where Fux relaxes the two-voice rules.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.80 Fig.105"
+   ],
+   "profile": "strict",
+   "final": "D",
+   "cf": "lower",
+   "voices": {
+    "upper": "F4 A4 G4 F4 E4 F4 E4 G4 D4 C#4 D4",
+    "middle": "D4 C4 C4 D4 Bb3 A3 C4 Bb3 A3 G3 A3",
+    "lower": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "T3.VERT.UPPER_TRITONE",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "T3.VERT.UPPER_TRITONE",
+     "severity": "suggestion",
+     "at": 10,
+     "voices": "middle-upper"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG106",
+   "description": "Fux's own three-voice first species, mode on E, cantus in the upper voice (Fig.106). Fux-literal must raise no error or warning.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.81 Fig.106"
+   ],
+   "profile": "fux-literal",
+   "final": "E",
+   "cf": "upper",
+   "voices": {
+    "upper": "E4 C4 D4 C4 A3 A4 G4 E4 F4 E4",
+    "middle": "G3 A3 F3 E3 F3 C4 E4 C4 A3 G#3",
+    "lower": "E3 F3 D3 A2 F2 F2 C3 C3 D3 E3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "suggestion",
+     "at": 2,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 2,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "middle"
+    },
+    {
+     "rule": "T3.CLOSE.MAJOR_THIRD",
+     "severity": "info",
+     "at": 10,
+     "voices": "lower-middle"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG106-STRICT",
+   "description": "Fux's own three-voice first species, mode on E, cantus in the upper voice (Fig.106). The strict profile keeps warnings where Fux relaxes the two-voice rules.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.81 Fig.106"
+   ],
+   "profile": "strict",
+   "final": "E",
+   "cf": "upper",
+   "voices": {
+    "upper": "E4 C4 D4 C4 A3 A4 G4 E4 F4 E4",
+    "middle": "G3 A3 F3 E3 F3 C4 E4 C4 A3 G#3",
+    "lower": "E3 F3 D3 A2 F2 F2 C3 C3 D3 E3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "at": 2,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 2,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+     "severity": "warning",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "at": 5,
+     "voices": "lower"
+    },
+    {
+     "rule": "T3.OVERLAP",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "at": 6,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "at": 7,
+     "voices": "middle"
+    },
+    {
+     "rule": "T3.CLOSE.MAJOR_THIRD",
+     "severity": "info",
+     "at": 10,
+     "voices": "lower-middle"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG108",
+   "description": "Fux's own three-voice first species, mode on E, cantus in the middle voice (Fig.108). Fux-literal must raise no error or warning.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.82 Fig.108"
+   ],
+   "profile": "fux-literal",
+   "final": "E",
+   "cf": "middle",
+   "voices": {
+    "upper": "G4 E4 F4 A4 C5 C5 E5 C5 A4 G#4",
+    "middle": "E4 C4 D4 C4 A3 A4 G4 E4 F4 E4",
+    "lower": "E3 A3 D3 F3 F3 F3 C4 C4 D4 E4"
+   },
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "upper"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "upper"
+    },
+    {
+     "rule": "T3.CLOSE.MAJOR_THIRD",
+     "severity": "info",
+     "at": 10,
+     "voices": "lower-upper"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG108-STRICT",
+   "description": "Fux's own three-voice first species, mode on E, cantus in the middle voice (Fig.108). The strict profile keeps warnings where Fux relaxes the two-voice rules.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.82 Fig.108"
+   ],
+   "profile": "strict",
+   "final": "E",
+   "cf": "middle",
+   "voices": {
+    "upper": "G4 E4 F4 A4 C5 C5 E5 C5 A4 G#4",
+    "middle": "E4 C4 D4 C4 A3 A4 G4 E4 F4 E4",
+    "lower": "E3 A3 D3 F3 F3 F3 C4 C4 D4 E4"
+   },
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.REPEAT.COUNT",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "at": 3,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.REPEAT.TRIPLE",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "at": 6,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "upper"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "at": 7,
+     "voices": "upper"
+    },
+    {
+     "rule": "T3.CLOSE.MAJOR_THIRD",
+     "severity": "info",
+     "at": 10,
+     "voices": "lower-upper"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG109",
+   "description": "Fux's own three-voice first species, mode on E, cantus in the lower voice (Fig.109). Fux-literal must raise no error or warning.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.82 Fig.109"
+   ],
+   "profile": "fux-literal",
+   "final": "E",
+   "cf": "lower",
+   "voices": {
+    "upper": "G4 E4 F4 E4 E4 E4 G4 G4 D4 E4",
+    "middle": "B3 C4 A3 A3 C4 C4 B3 B3 A3 B3",
+    "lower": "E3 C3 D3 C3 A2 A3 G3 E3 F3 E3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG109-STRICT",
+   "description": "Fux's own three-voice first species, mode on E, cantus in the lower voice (Fig.109). The strict profile keeps warnings where Fux relaxes the two-voice rules.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.82 Fig.109"
+   ],
+   "profile": "strict",
+   "final": "E",
+   "cf": "lower",
+   "voices": {
+    "upper": "G4 E4 F4 E4 E4 E4 G4 G4 D4 E4",
+    "middle": "B3 C4 A3 A3 C4 C4 B3 B3 A3 B3",
+    "lower": "E3 C3 D3 C3 A2 A3 G3 E3 F3 E3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "MEL.REPEAT.COUNT",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.REPEAT.COUNT",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "MEL.REPEAT.TRIPLE",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "upper"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG110",
+   "description": "Fux's own three-voice first species, mode on F, cantus in the upper voice (Fig.110). Fux-literal must raise no error or warning. Bar 6 of the middle voice is read as B-flat (the flat of bar 5 carried over the repeated note; Mann prints no accidental; Q101).",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.82 Fig.110"
+   ],
+   "profile": "fux-literal",
+   "final": "F",
+   "cf": "upper",
+   "voices": {
+    "upper": "F4 G4 A4 F4 D4 E4 F4 C5 A4 F4 G4 F4",
+    "middle": "C4 C4 C4 D4 Bb3 Bb3 A3 A4 F4 D4 E4 F4",
+    "lower": "F3 E3 F3 D3 G3 G3 F3 A2 D3 D3 C3 F2"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "middle"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG110-STRICT",
+   "description": "Fux's own three-voice first species, mode on F, cantus in the upper voice (Fig.110). The strict profile keeps warnings where Fux relaxes the two-voice rules. Bar 6 of the middle voice is read as B-flat (the flat of bar 5 carried over the repeated note; Mann prints no accidental; Q101).",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.82 Fig.110"
+   ],
+   "profile": "strict",
+   "final": "F",
+   "cf": "upper",
+   "voices": {
+    "upper": "F4 G4 A4 F4 D4 E4 F4 C5 A4 F4 G4 F4",
+    "middle": "C4 C4 C4 D4 Bb3 Bb3 A3 A4 F4 D4 E4 F4",
+    "lower": "F3 E3 F3 D3 G3 G3 F3 A2 D3 D3 C3 F2"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.REPEAT.COUNT",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.REPEAT.TRIPLE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "at": 5,
+     "voices": "lower"
+    },
+    {
+     "rule": "T3.VERT.UPPER_TRITONE",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "warning",
+     "at": 7,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "middle"
+    },
+    {
+     "rule": "T3.OVERLAP",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "middle-upper"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG111",
+   "description": "Fux's own three-voice first species, mode on F, cantus in the middle voice (Fig.111). Fux-literal must raise no error or warning.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.83 Fig.111"
+   ],
+   "profile": "fux-literal",
+   "final": "F",
+   "cf": "middle",
+   "voices": {
+    "upper": "A4 C5 C5 D5 D5 Bb4 A4 G4 F4 F5 E5 F5",
+    "middle": "F4 G4 A4 F4 D4 E4 F4 C5 A4 F4 G4 F4",
+    "lower": "F4 E4 F4 D4 Bb3 G3 F3 E3 F3 D3 C3 F3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "MEL.RANGE.AMBITUS",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "lower"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG111-STRICT",
+   "description": "Fux's own three-voice first species, mode on F, cantus in the middle voice (Fig.111). The strict profile keeps warnings where Fux relaxes the two-voice rules.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.83 Fig.111"
+   ],
+   "profile": "strict",
+   "final": "F",
+   "cf": "middle",
+   "voices": {
+    "upper": "A4 C5 C5 D5 D5 Bb4 A4 G4 F4 F5 E5 F5",
+    "middle": "F4 G4 A4 F4 D4 E4 F4 C5 A4 F4 G4 F4",
+    "lower": "F4 E4 F4 D4 Bb3 G3 F3 E3 F3 D3 C3 F3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "MEL.RANGE.AMBITUS",
+     "severity": "warning",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "at": 3,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "at": 3,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "at": 4,
+     "voices": "lower"
+    },
+    {
+     "rule": "T3.VERT.UPPER_TRITONE",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "T3.CROSSING",
+     "severity": "suggestion",
+     "at": 8,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "T3.CROSSING",
+     "severity": "suggestion",
+     "at": 9,
+     "voices": "middle-upper"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG112",
+   "description": "Fux's own three-voice first species, mode on F, cantus in the lower voice (Fig.112). Fux-literal must raise no error or warning.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.83 Fig.112"
+   ],
+   "profile": "fux-literal",
+   "final": "F",
+   "cf": "lower",
+   "voices": {
+    "upper": "A4 Bb4 C5 A4 Bb4 C5 A4 G4 C5 A4 Bb4 A4",
+    "middle": "F4 D4 C4 C4 F4 G4 C4 E4 E4 F4 E4 F4",
+    "lower": "F3 G3 A3 F3 D3 E3 F3 C4 A3 F3 G3 F3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "T3.CLOSE.MAJOR_THIRD",
+     "severity": "info",
+     "at": 12,
+     "voices": "lower-upper"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG112-STRICT",
+   "description": "Fux's own three-voice first species, mode on F, cantus in the lower voice (Fig.112). The strict profile keeps warnings where Fux relaxes the two-voice rules.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.83 Fig.112"
+   ],
+   "profile": "strict",
+   "final": "F",
+   "cf": "lower",
+   "voices": {
+    "upper": "A4 Bb4 C5 A4 Bb4 C5 A4 G4 C5 A4 Bb4 A4",
+    "middle": "F4 D4 C4 C4 F4 G4 C4 E4 E4 F4 E4 F4",
+    "lower": "F3 G3 A3 F3 D3 E3 F3 C4 A3 F3 G3 F3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "T3.VERT.UPPER_TRITONE",
+     "severity": "suggestion",
+     "at": 11,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "T3.CLOSE.MAJOR_THIRD",
+     "severity": "info",
+     "at": 12,
+     "voices": "lower-upper"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG113",
+   "description": "Fux's own three-voice first species, mode on G, cantus in the upper voice (Fig.113). Fux-literal must raise no error or warning.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.83 Fig.113"
+   ],
+   "profile": "fux-literal",
+   "final": "G",
+   "cf": "upper",
+   "voices": {
+    "upper": "G3 C4 B3 G3 C4 E4 D4 G4 E4 C4 D4 B3 A3 G3",
+    "middle": "B3 G3 G3 B3 E4 C4 B3 G3 G3 A3 F#3 G3 F#3 G3",
+    "lower": "G3 E3 E3 E3 C3 C3 G3 E3 C3 A2 B2 G2 D3 G2"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 11,
+     "voices": "lower"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG113-STRICT",
+   "description": "Fux's own three-voice first species, mode on G, cantus in the upper voice (Fig.113). The strict profile keeps warnings where Fux relaxes the two-voice rules.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.83 Fig.113"
+   ],
+   "profile": "strict",
+   "final": "G",
+   "cf": "upper",
+   "voices": {
+    "upper": "G3 C4 B3 G3 C4 E4 D4 G4 E4 C4 D4 B3 A3 G3",
+    "middle": "B3 G3 G3 B3 E4 C4 B3 G3 G3 A3 F#3 G3 F#3 G3",
+    "lower": "G3 E3 E3 E3 C3 C3 G3 E3 C3 A2 B2 G2 D3 G2"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.REPEAT.COUNT",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "T3.CROSSING",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "MEL.REPEAT.TRIPLE",
+     "severity": "suggestion",
+     "at": 2,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "T3.CROSSING",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "T3.CROSSING",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "at": 7,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "at": 7,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 11,
+     "voices": "lower"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG114",
+   "description": "Fux's own three-voice first species, mode on G, cantus in the middle voice (Fig.114). Fux-literal must raise no error or warning.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.83 Fig.114"
+   ],
+   "profile": "fux-literal",
+   "final": "G",
+   "cf": "middle",
+   "voices": {
+    "upper": "B4 G4 G4 B4 G4 A4 B4 B4 C5 E4 F#4 G4 F#4 G4",
+    "middle": "G3 C4 B3 G3 C4 E4 D4 G4 E4 C4 D4 B3 A3 G3",
+    "lower": "G3 E3 E3 E3 E3 C3 G3 E3 C3 C3 B2 G2 D3 G2"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 11,
+     "voices": "lower"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG114-STRICT",
+   "description": "Fux's own three-voice first species, mode on G, cantus in the middle voice (Fig.114). The strict profile keeps warnings where Fux relaxes the two-voice rules.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.83 Fig.114"
+   ],
+   "profile": "strict",
+   "final": "G",
+   "cf": "middle",
+   "voices": {
+    "upper": "B4 G4 G4 B4 G4 A4 B4 B4 C5 E4 F#4 G4 F#4 G4",
+    "middle": "G3 C4 B3 G3 C4 E4 D4 G4 E4 C4 D4 B3 A3 G3",
+    "lower": "G3 E3 E3 E3 E3 C3 G3 E3 C3 C3 B2 G2 D3 G2"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.REPEAT.COUNT",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.REPEAT.TRIPLE",
+     "severity": "suggestion",
+     "at": 2,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.REPEAT.TRIPLE",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.INTERVAL.FORBIDDEN",
+     "severity": "warning",
+     "at": 9,
+     "voices": "upper"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 11,
+     "voices": "lower"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG115",
+   "description": "Fux's own three-voice first species, mode on A, cantus in the upper voice (Fig.115). Fux-literal must raise no error or warning.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.84 Fig.115"
+   ],
+   "profile": "fux-literal",
+   "final": "A",
+   "cf": "upper",
+   "voices": {
+    "upper": "A4 C5 B4 D5 C5 E5 F5 E5 D5 C5 B4 A4",
+    "middle": "C4 E4 G4 F4 E4 G4 A4 G4 F4 A4 G#4 A4",
+    "lower": "A3 A3 E4 D4 A3 G3 F3 C4 D4 A3 E4 A3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 9,
+     "voices": "lower"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG115-STRICT",
+   "description": "Fux's own three-voice first species, mode on A, cantus in the upper voice (Fig.115). The strict profile keeps warnings where Fux relaxes the two-voice rules.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.84 Fig.115"
+   ],
+   "profile": "strict",
+   "final": "A",
+   "cf": "upper",
+   "voices": {
+    "upper": "A4 C5 B4 D5 C5 E5 F5 E5 D5 C5 B4 A4",
+    "middle": "C4 E4 G4 F4 E4 G4 A4 G4 F4 A4 G#4 A4",
+    "lower": "A3 A3 E4 D4 A3 G3 F3 C4 D4 A3 E4 A3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "at": 3,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "at": 7,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 9,
+     "voices": "lower"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG116",
+   "description": "Fux's own three-voice first species, mode on A, cantus in the middle voice (Fig.116). Fux-literal must raise no error or warning.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.84 Fig.116"
+   ],
+   "profile": "fux-literal",
+   "final": "A",
+   "cf": "middle",
+   "voices": {
+    "upper": "E4 E4 G4 F4 E4 C5 A4 C5 B4 A4 G#4 A4",
+    "middle": "A3 C4 B3 D4 C4 E4 F4 E4 D4 C4 B3 A3",
+    "lower": "A2 A2 E3 D3 A3 A3 D3 C3 G3 A3 E3 A2"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "upper"
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "lower"
+    },
+    {
+     "rule": "T3.PERFECT.DIRECT",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "lower-upper"
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "suggestion",
+     "at": 8,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.OUTLINE.TRITONE",
+     "severity": "suggestion",
+     "at": 8,
+     "voices": "upper"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG116-STRICT",
+   "description": "Fux's own three-voice first species, mode on A, cantus in the middle voice (Fig.116). The strict profile keeps warnings where Fux relaxes the two-voice rules.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.84 Fig.116"
+   ],
+   "profile": "strict",
+   "final": "A",
+   "cf": "middle",
+   "voices": {
+    "upper": "E4 E4 G4 F4 E4 C5 A4 C5 B4 A4 G#4 A4",
+    "middle": "A3 C4 B3 D4 C4 E4 F4 E4 D4 C4 B3 A3",
+    "lower": "A2 A2 E3 D3 A3 A3 D3 C3 G3 A3 E3 A2"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "at": 4,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "upper"
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "at": 6,
+     "voices": "lower"
+    },
+    {
+     "rule": "T3.PERFECT.DIRECT",
+     "severity": "warning",
+     "at": 6,
+     "voices": "lower-upper"
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "at": 8,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.OUTLINE.TRITONE",
+     "severity": "warning",
+     "at": 8,
+     "voices": "upper"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG117",
+   "description": "Fux's own three-voice first species, mode on A, cantus in the lower voice (Fig.117). Fux-literal must raise no error or warning.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.84 Fig.117"
+   ],
+   "profile": "fux-literal",
+   "final": "A",
+   "cf": "lower",
+   "voices": {
+    "upper": "C4 E4 D4 F4 E4 C4 C4 C4 D4 A3 G#3 A3",
+    "middle": "A3 A3 B3 B3 C4 G3 A3 G3 F3 E3 D3 E3",
+    "lower": "A2 C3 B2 D3 C3 E3 F3 E3 D3 C3 B2 A2"
+   },
+   "expect": []
+  },
+  {
+   "id": "X-FUX3-FIG117-STRICT",
+   "description": "Fux's own three-voice first species, mode on A, cantus in the lower voice (Fig.117). The strict profile keeps warnings where Fux relaxes the two-voice rules.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.84 Fig.117"
+   ],
+   "profile": "strict",
+   "final": "A",
+   "cf": "lower",
+   "voices": {
+    "upper": "C4 E4 D4 F4 E4 C4 C4 C4 D4 A3 G#3 A3",
+    "middle": "A3 A3 B3 B3 C4 G3 A3 G3 F3 E3 D3 E3",
+    "lower": "A2 C3 B2 D3 C3 E3 F3 E3 D3 C3 B2 A2"
+   },
+   "expect": [
+    {
+     "rule": "T3.VERT.UPPER_TRITONE",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "MEL.REPEAT.TRIPLE",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "upper"
+    },
+    {
+     "rule": "T3.VERT.UPPER_TRITONE",
+     "severity": "suggestion",
+     "at": 11,
+     "voices": "middle-upper"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG118",
+   "description": "Fux's own three-voice first species, mode on C, cantus in the upper voice (Fig.118). Fux-literal must raise no error or warning.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.84 Fig.118"
+   ],
+   "profile": "fux-literal",
+   "final": "C",
+   "cf": "upper",
+   "voices": {
+    "upper": "C4 E4 F4 G4 E4 A4 G4 E4 F4 E4 D4 C4",
+    "middle": "G3 C4 A3 G3 C4 C4 E4 C4 B3 C4 B3 C4",
+    "lower": "C3 C3 D3 E3 C3 F3 E3 A3 D3 C3 G3 C3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "suggestion",
+     "at": 8,
+     "voices": "lower"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG118-STRICT",
+   "description": "Fux's own three-voice first species, mode on C, cantus in the upper voice (Fig.118). The strict profile keeps warnings where Fux relaxes the two-voice rules.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.84 Fig.118"
+   ],
+   "profile": "strict",
+   "final": "C",
+   "cf": "upper",
+   "voices": {
+    "upper": "C4 E4 F4 G4 E4 A4 G4 E4 F4 E4 D4 C4",
+    "middle": "G3 C4 A3 G3 C4 C4 E4 C4 B3 C4 B3 C4",
+    "lower": "C3 C3 D3 E3 C3 F3 E3 A3 D3 C3 G3 C3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "at": 8,
+     "voices": "lower"
+    },
+    {
+     "rule": "T3.VERT.UPPER_TRITONE",
+     "severity": "suggestion",
+     "at": 9,
+     "voices": "middle-upper"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG119",
+   "description": "Fux's own three-voice first species, mode on C, cantus in the middle voice (Fig.119). Fux-literal must raise no error or warning.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.85 Fig.119"
+   ],
+   "profile": "fux-literal",
+   "final": "C",
+   "cf": "middle",
+   "voices": {
+    "upper": "E4 G4 A4 B4 C5 C5 E5 C5 A4 C5 B4 C5",
+    "middle": "C4 E4 F4 G4 E4 A4 G4 E4 F4 E4 D4 C4",
+    "lower": "C4 C4 A3 G3 A3 F3 C4 C4 D4 C4 G3 C4"
+   },
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "upper"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG119-STRICT",
+   "description": "Fux's own three-voice first species, mode on C, cantus in the middle voice (Fig.119). The strict profile keeps warnings where Fux relaxes the two-voice rules.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.85 Fig.119"
+   ],
+   "profile": "strict",
+   "final": "C",
+   "cf": "middle",
+   "voices": {
+    "upper": "E4 G4 A4 B4 C5 C5 E5 C5 A4 C5 B4 C5",
+    "middle": "C4 E4 F4 G4 E4 A4 G4 E4 F4 E4 D4 C4",
+    "lower": "C4 C4 A3 G3 A3 F3 C4 C4 D4 C4 G3 C4"
+   },
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "at": 6,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "upper"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG98A",
+   "description": "Joseph's first example of Fig.98, criticised by Aloys: all voices rise into bar 2 and the two upper voices reach a diminished fifth by similar motion (Fig.99). No cantus: the stepwise bass is taken as the given voice.",
+   "provenance": "source exemplar (public-domain 1725 music, transcribed from Mann 1965 p.76; the second example of Fig.98 is not legible enough to encode)",
+   "sources": [
+    "Fux/Mann p.76 Figs.98-99"
+   ],
+   "profile": "fux-literal",
+   "final": "C",
+   "cf": "lower",
+   "voices": {
+    "upper": "E4 F4 E4 D4 D4 C4",
+    "middle": "G3 B3 C4 A3 B3 C4",
+    "lower": "C3 D3 E3 F3 G3 C3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "T3.PERFECT.DIRECT",
+     "severity": "warning",
+     "at": 1,
+     "voices": "middle-upper"
+    }
+   ]
+  },
+  {
+   "id": "T3-M-PARALLEL",
+   "description": "Fig.101 with the middle voice moved so that it doubles the bass in octaves, bars 5-6.",
+   "provenance": "original (a change to Fux's figure)",
+   "sources": [
+    "Fux/Mann p.76: rules reckoned from any part to any other"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "upper",
+   "voices": {
+    "upper": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    "middle": "F3 A3 C4 A3 E4 D4 C4 E4 D4 C#4 D4",
+    "lower": "D3 D3 A3 F3 E3 D3 F3 C3 D3 A3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "T3.PERFECT.PARALLEL",
+     "severity": "error",
+     "at": 5,
+     "voices": "lower-middle"
+    },
+    {
+     "rule": "T3.PERFECT.DIRECT",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower-upper"
+    }
+   ]
+  },
+  {
+   "id": "T3-M-DISSONANT",
+   "description": "Fig.101 with a second against the bass in bar 4 (the move into it also gives a hidden fifth between the upper voices).",
+   "provenance": "original (a change to Fux's figure)",
+   "sources": [
+    "Fux/Mann p.71: the upper two consonant with the lowest"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "upper",
+   "voices": {
+    "upper": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    "middle": "F3 A3 C4 G3 B3 D4 C4 E4 D4 C#4 D4",
+    "lower": "D3 D3 A3 F3 E3 D3 F3 C3 D3 A3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "T3.PERFECT.DIRECT",
+     "severity": "warning",
+     "at": 3,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "T3.VERT.DISSONANT",
+     "severity": "error",
+     "at": 4,
+     "voices": "lower-middle"
+    },
+    {
+     "rule": "T3.PERFECT.DIRECT",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower-upper"
+    }
+   ]
+  },
+  {
+   "id": "T3-M-FOURTH",
+   "description": "Fig.105 with a 6/4 in bar 5: the fourth above the bass is a dissonance.",
+   "provenance": "original (a change to Fux's figure)",
+   "sources": [
+    "Fux/Mann p.71"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "lower",
+   "voices": {
+    "upper": "F4 A4 G4 F4 E4 F4 E4 G4 D4 C#4 D4",
+    "middle": "D4 C4 C4 D4 C4 A3 C4 Bb3 A3 G3 A3",
+    "lower": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "T3.VERT.DISSONANT",
+     "severity": "error",
+     "at": 5,
+     "voices": "lower-middle"
+    }
+   ]
+  },
+  {
+   "id": "T3-M-UPPER_SECOND",
+   "description": "Fig.105 with a second between the upper voices in bar 5, both consonant with the bass.",
+   "provenance": "original (a change to Fux's figure)",
+   "sources": [
+    "Fux/Mann p.71; p.76"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "lower",
+   "voices": {
+    "upper": "F4 A4 G4 F4 E4 F4 E4 G4 D4 C#4 D4",
+    "middle": "D4 C4 C4 D4 D4 A3 C4 Bb3 A3 G3 A3",
+    "lower": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "T3.VERT.DISSONANT",
+     "severity": "error",
+     "at": 5,
+     "voices": "middle-upper"
+    }
+   ]
+  },
+  {
+   "id": "T3-M-NO_CLAUSULA",
+   "description": "Fig.105 with the upper voice's leading tone replaced: no pair of voices forms the cadence.",
+   "provenance": "original (a change to Fux's figure)",
+   "sources": [
+    "Fux/Mann Figs.101-119"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "lower",
+   "voices": {
+    "upper": "F4 A4 G4 F4 E4 F4 E4 G4 D4 G4 D4",
+    "middle": "D4 C4 C4 D4 Bb3 A3 C4 Bb3 A3 G3 A3",
+    "lower": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "upper"
+    },
+    {
+     "rule": "T3.CAD.CLAUSULA",
+     "severity": "error",
+     "at": 10
+    }
+   ]
+  },
+  {
+   "id": "T3-M-LEADING_TONE",
+   "description": "Fig.101 with the middle voice's C-sharp unraised at the cadence.",
+   "provenance": "original (a change to Fux's figure)",
+   "sources": [
+    "Fux/Mann Mann n.2 p.28"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "upper",
+   "voices": {
+    "upper": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    "middle": "F3 A3 C4 A3 B3 D4 C4 E4 D4 C4 D4",
+    "lower": "D3 D3 A3 F3 E3 D3 F3 C3 D3 A3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "T3.PERFECT.DIRECT",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower-upper"
+    },
+    {
+     "rule": "T3.CAD.LEADING_TONE",
+     "severity": "error",
+     "at": 10,
+     "voices": "middle"
+    }
+   ]
+  },
+  {
+   "id": "T3-M-OPEN_BASS",
+   "description": "Fig.101 opening with the third in the bass (and a sixth above it).",
+   "provenance": "original (a change to Fux's figure)",
+   "sources": [
+    "Fux/Mann Figs.101-119"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "upper",
+   "voices": {
+    "upper": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    "middle": "F3 A3 C4 A3 B3 D4 C4 E4 D4 C#4 D4",
+    "lower": "F3 D3 A3 F3 E3 D3 F3 C3 D3 A3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "T3.OPEN.BASS",
+     "severity": "error",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "T3.OPEN.INTERVAL",
+     "severity": "error",
+     "at": 1,
+     "voices": "lower-upper"
+    },
+    {
+     "rule": "T3.PERFECT.DIRECT",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower-upper"
+    }
+   ]
+  },
+  {
+   "id": "T3-M-MINOR_THIRD",
+   "description": "Fig.105 ending with a minor third.",
+   "provenance": "original (a change to Fux's figure)",
+   "sources": [
+    "Fux/Mann p.80"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "lower",
+   "voices": {
+    "upper": "F4 A4 G4 F4 E4 F4 E4 G4 D4 C#4 D4",
+    "middle": "D4 C4 C4 D4 Bb3 A3 C4 Bb3 A3 G3 F3",
+    "lower": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "T3.CLOSE.MINOR_THIRD",
+     "severity": "error",
+     "at": 11,
+     "voices": "lower-middle"
+    }
+   ]
+  },
+  {
+   "id": "T3-M-UNISON",
+   "description": "Fig.101 with an interior unison in bar 4.",
+   "provenance": "original (a change to Fux's figure)",
+   "sources": [
+    "Fux/Mann p.79"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "upper",
+   "voices": {
+    "upper": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    "middle": "F3 A3 C4 D4 B3 D4 C4 E4 D4 C#4 D4",
+    "lower": "D3 D3 A3 F3 E3 D3 F3 C3 D3 A3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "T3.VERT.UNISON",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "T3.PERFECT.DIRECT",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower-upper"
+    }
+   ]
+  },
+  {
+   "id": "T3-M-TRIAD_SHARE",
+   "description": "Fig.101 under a stricter triad share (95%): the setting has a full triad in fewer bars than that, so the suggestion appears. Fux's own setting passes the default (half).",
+   "provenance": "original (a setting change on Fux's figure)",
+   "sources": [
+    "Fux/Mann p.78"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "upper",
+   "voices": {
+    "upper": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    "middle": "F3 A3 C4 A3 B3 D4 C4 E4 D4 C#4 D4",
+    "lower": "D3 D3 A3 F3 E3 D3 F3 C3 D3 A3 D3"
+   },
+   "params": {
+    "triad_share": 0.95
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "T3.TRIAD.SHARE",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "T3.PERFECT.DIRECT",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower-upper"
+    }
+   ]
+  },
+  {
+   "id": "T3-K1-MODEL",
+   "description": "K1 (C major, cantus above): a model three-voice setting. The middle voice repeats one note, which Kennan allows there only (p.159).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.156-159"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "voices": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "T3-K2-MODEL",
+   "description": "K2 (A minor, 3/4, cantus below): a model setting found by the search and chosen by hand.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.156-159"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "A minor",
+   "metre": "3/4",
+   "cf": "lower",
+   "voices": {
+    "upper": "C4 A4 G#4 | F#4 A4 G#4 | A4 B4 G#4 | A4",
+    "middle": "A3 A3 B3 | D4 A3 B3 | E4 F4 E4 | C4",
+    "lower": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2"
+   },
+   "expect": [
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "i i6 V ii6 i6 vii°6 i6 ii°6 V i"
+  },
+  {
+   "id": "T3-K4-MODEL",
+   "description": "K4 (F major, 4/2, cantus above): a model setting with no findings.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.156-159"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "F major",
+   "metre": "4/2",
+   "cf": "upper",
+   "voices": {
+    "upper": "A4 C5 Bb4 A4 | G4 F4 D4 E4 | F4",
+    "middle": "C4 G4 E4 F4 | D4 C4 F3 G3 | A3",
+    "lower": "F2 E2 G2 A2 | Bb2 A2 D3 C3 | F3"
+   },
+   "expect": [],
+   "analysis": "I V6 vii°6 I6 ii6 I6 vi V I"
+  },
+  {
+   "id": "T3-K1-TRIPLED_ROOT",
+   "description": "K1 ending on a tripled root, allowed at the end (Ex.18).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.156 Ex.18"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "voices": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | C4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "T3-K1-NO_THIRD",
+   "description": "K1 with an open octave-fifth sonority on beat 3.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.156 Ex.18a"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "voices": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 G3 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "TN3.CHORD.NO_THIRD",
+     "severity": "error",
+     "at": 3
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "T3-K1-DOUBLED_FIFTH",
+   "description": "K1 with B-D-D on beat 2, pinned as V6: root omitted, fifth doubled, outer voices in similar motion. Unpinned, the charitable reading is vii° and nothing is reported.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.156 Ex.18c"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "voices": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 D4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "harmony": "_ V6 _ _ | _ _ _ _ | _",
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "TN3.CHORD.DOUBLED_FIFTH",
+     "severity": "warning",
+     "at": 2
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "T3-K1-V7",
+   "description": "K1 with V7 on beat 8, fifth omitted, the seventh resolving down in the middle voice: usable (Ex.19a).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.157 Ex.19a"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "voices": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 F4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V7 I"
+  },
+  {
+   "id": "T3-K1-FOURTH_BASS",
+   "description": "K1 with D in the bass on beat 4: a fourth above the bass, which no chord explains.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.157"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "voices": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 D3 | F3 D3 E3 G3 | C3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "TN.VERT.DISSONANT",
+     "severity": "error",
+     "at": 4,
+     "voices": "lower-middle"
+    },
+    {
+     "rule": "TN.VERT.DISSONANT",
+     "severity": "error",
+     "at": 4,
+     "voices": "lower-upper"
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "I V6 I ? IV ii I6 V I"
+  },
+  {
+   "id": "T3-K1-SPACING",
+   "description": "K1 with the middle voice low on beats 1-3: the upper voices stay more than an octave apart for three beats, and E3 is below the middle voice's range (Ex.22).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.159 Ex.22"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "voices": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G3 E3 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "T3.SPACING.UPPER",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "TN3.RANGE",
+     "severity": "warning",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "T3-K2-LT_INNER",
+   "description": "K2 rewritten so that the middle voice's leading tone falls to the fifth of the final tonic chord.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.37 (two voices)",
+    "open question Q108"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "A minor",
+   "metre": "3/4",
+   "cf": "lower",
+   "voices": {
+    "lower": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+    "middle": "A3 A3 B3 | D4 A3 B3 | E4 A4 G#4 | E4",
+    "upper": "C4 A4 G#4 | F#4 A4 G#4 | A4 F5 B4 | C5"
+   },
+   "expect": [
+    {
+     "rule": "MEL.RANGE.AMBITUS",
+     "severity": "warning",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+     "severity": "warning",
+     "at": 6,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "at": 6,
+     "voices": "upper"
+    },
+    {
+     "rule": "TN3.LT.INNER",
+     "severity": "suggestion",
+     "at": 9
+    }
+   ],
+   "analysis": "i i6 V ii6 i6 vii°6 i6 iv V i"
+  },
+  {
+   "id": "T3-F-SEVENTH_NO_THIRD",
+   "description": "Fragment: V7 with the third omitted, rare but usable (Ex.19b).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.157 Ex.19b"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "voices": {
+    "upper": "D5 | C5",
+    "middle": "F4 | E4",
+    "lower": "G2 | C3"
+   },
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN3.SEVENTH.NO_THIRD",
+     "severity": "suggestion",
+     "at": 1
+    }
+   ],
+   "analysis": "V7 I"
+  },
+  {
+   "id": "T3-F-SEVENTH_BARE",
+   "description": "Fragment: root and doubled seventh only (Ex.19c); the lower seventh also rises.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.157 Ex.19c"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "voices": {
+    "upper": "F4 | E4",
+    "middle": "F3 | C4",
+    "lower": "G2 | C3"
+   },
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN.SEVENTH.RESOLUTION",
+     "severity": "error",
+     "at": 1
+    },
+    {
+     "rule": "TN3.SEVENTH.BARE",
+     "severity": "error",
+     "at": 1
+    },
+    {
+     "rule": "TN3.SEVENTH.DOUBLED",
+     "severity": "error",
+     "at": 1
+    }
+   ],
+   "analysis": "V7 I"
+  },
+  {
+   "id": "T3-F-DIM_PERFECT_UPPER",
+   "description": "Fragment: diminished fifth to perfect fifth between the upper voices, outer voices in tenths (Ex.21a): good.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.158 Ex.21a"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "voices": {
+    "upper": "F4 | G4",
+    "middle": "B3 | C4",
+    "lower": "D3 | E3"
+   },
+   "fragment": true,
+   "expect": [],
+   "analysis": "vii°6 I6"
+  },
+  {
+   "id": "T3-F-DIM_PERFECT_OUTER",
+   "description": "Fragment: the same fifths in the outer voices (Ex.21b): bad.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.158 Ex.21b"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "voices": {
+    "upper": "F4 | G4",
+    "middle": "D4 | E4",
+    "lower": "B2 | C3"
+   },
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN.PERFECT.DIM_TO_PERFECT",
+     "severity": "error",
+     "at": 1,
+     "voices": "lower-upper"
+    }
+   ],
+   "analysis": "vii° I"
+  },
+  {
+   "id": "T3-F-HIDDEN_OCTAVE",
+   "description": "Fragment: the outer voices leap into an octave in similar motion.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.21 (two voices)"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "voices": {
+    "upper": "C5 | G5",
+    "middle": "G4 | B4",
+    "lower": "E3 | G3"
+   },
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "T3.PERFECT.DIRECT",
+     "severity": "error",
+     "at": 1,
+     "voices": "lower-upper"
+    }
+   ],
+   "analysis": "I6 V"
+  }
+ ]
+}
