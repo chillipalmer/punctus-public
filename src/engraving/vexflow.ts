@@ -102,6 +102,9 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
   const noteheads = new Map<string, NoteheadPosition>();
   const beats = score.metre.beats;
   const num = (r: { n: number; d: number }) => r.n / r.d;
+  // tonal florid counterpoint is beamed by the beat; fifth species keeps the flags of a vocal part
+  const beamed =
+    score.frame.kind === "key" && (score.context?.species === 2 || score.context?.species === 3);
   const firstStaves: InstanceType<VF["Stave"]>[] = [];
 
   for (let i = 0; i < layout.bars; i++) {
@@ -132,6 +135,7 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
       // shows its own accidental (or a natural) when it differs
       const shownAlter = new Map<string, number>();
       const triplets: { beat: number; x: number; y: number }[] = [];
+      const beamGroups = new Map<number, InstanceType<VF["StaveNote"]>[]>();
       voice.events
         .filter((x) => barOf(x) === i)
         .forEach((e: MusicEvent) => {
@@ -202,7 +206,14 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
           const group = svg.querySelector<SVGGElement>(`#vf-ev-${CSS.escape(e.id)}`);
           const head = group?.querySelector<SVGTextElement>(".vf-notehead text");
           const drawnX = head ? Number(head.getAttribute("x")) + note.getGlyphWidth() / 2 : target;
-          if (group && Math.abs(drawnX - target) > 0.01)
+          if (beamed && (code === "8" || code === "16")) {
+            // tonal florid: beamed by the beat, so the note is drawn again with its beam, put
+            // where the first drawing shows the head should go
+            group?.remove();
+            tc.setX(tc.getX() + (target - drawnX));
+            const beat = Math.floor(num(e.onset) * beats + 1e-9);
+            beamGroups.set(beat, [...(beamGroups.get(beat) ?? []), note]);
+          } else if (group && Math.abs(drawnX - target) > 0.01)
             group.setAttribute("transform", `translate(${(target - drawnX).toFixed(2)} 0)`);
           noteheads.set(e.id, { x: target, y: note.getYs()[0] ?? 0 });
           if (triplet)
@@ -212,6 +223,11 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
               y: note.getYs()[0] ?? 0,
             });
         });
+      for (const notes of beamGroups.values()) {
+        const beam = notes.length > 1 ? new vf.Beam(notes, true) : null;
+        for (const n of notes) n.setContext(ctx).draw();
+        beam?.setContext(ctx).draw();
+      }
       drawTriplets(svg, triplets, layout, vi === 0 && score.voices.length > 1);
     });
   }
