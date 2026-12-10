@@ -48,6 +48,8 @@ export interface Profile {
 
 /** The species whose engines read their own parameter tables (second/params.ts and on). */
 export type SpeciesKey = "2" | "3" | "4" | "5";
+/** A table key: a species, or "3v" for three voices note against note (three/params.ts). */
+export type TableKey = SpeciesKey | "3v";
 
 export interface ProfileOverrides {
   params?: Partial<Params>;
@@ -57,7 +59,7 @@ export interface ProfileOverrides {
    * rule set compiles to these (counterpoint/settings), and each species' engine applies them on
    * top of the profile's own table.
    */
-  species?: Partial<Record<SpeciesKey, Record<string, unknown>>>;
+  species?: Partial<Record<TableKey, Record<string, unknown>>>;
 }
 
 /** A profile with every parameter and rule setting filled in. */
@@ -68,7 +70,7 @@ export interface ResolvedProfile {
   rules: Record<string, RuleSetting>;
   quality: QualitySettings;
   /** The score's changes to the species 2-5 parameter tables (empty without a rule set). */
-  species: Partial<Record<SpeciesKey, Record<string, unknown>>>;
+  species: Partial<Record<TableKey, Record<string, unknown>>>;
 }
 
 export const PROFILES: Readonly<Record<string, Profile>> = Object.fromEntries(

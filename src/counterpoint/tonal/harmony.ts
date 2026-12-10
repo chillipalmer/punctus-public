@@ -77,13 +77,17 @@ export interface Reading {
   readonly bass: Role;
   readonly upper: Role;
   readonly pref: number;
+  /** Three voices: every note's role, lowest first (three/engine.ts). */
+  readonly roles?: readonly Role[];
 }
 
 export const label = (r: Reading): string => r.chord.name + figureOf(r.chord, r.bass);
 export const isSixFour = (r: Reading): boolean => r.bass === "5" && !r.chord.seventh;
 export const isRootPosition = (r: Reading): boolean => r.bass === "R";
 export const isRootless = (r: Reading): boolean =>
-  r.bass !== "R" && r.upper !== "R" && !r.chord.seventh && r.bass !== "5";
+  (r.roles ? !r.roles.includes("R") : r.bass !== "R" && r.upper !== "R") &&
+  !r.chord.seventh &&
+  r.bass !== "5";
 export const sameHarmony = (a: Reading | null, b: Reading | null): boolean =>
   a !== null && b !== null && a.chord.name === b.chord.name;
 
