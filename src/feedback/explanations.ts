@@ -18,6 +18,7 @@ import { EXPLANATIONS_TN } from "./tonal";
 import { EXPLANATIONS_TN2 } from "./tonalFlorid";
 import { EXPLANATIONS_TN4 } from "./tonalFourth";
 import { EXPLANATIONS_TND } from "./tonalDivided";
+import { EXPLANATIONS_3V } from "./three";
 
 /** Claim types (source-review.md §1). */
 export type Claim = "S" | "S-ed" | "S-ex" | "E" | "I" | "P";
@@ -569,6 +570,7 @@ const fixArticles = (text: string) => text.replace(/\b([aA]) (?=[aeio]|u(?!ni))/
 /** A rule's short name, from whichever table explains it. */
 export const ruleTitle = (id: string): string =>
   EXPLANATIONS[id]?.title ??
+  EXPLANATIONS_3V[id]?.title ??
   EXPLANATIONS_TN[id]?.title ??
   EXPLANATIONS_TN2[id]?.title ??
   EXPLANATIONS_TN4[id]?.title ??
@@ -581,6 +583,7 @@ export function explain(
 ): { title: string; text: string; ex: Explanation } {
   const link = EXPLANATIONS_LINK[f.ruleId];
   if (link) return { title: link.title, text: String(f.message.args.detail), ex: link };
+  if (score.voices.length === 3) return explain3(score, f);
   if (score.frame.kind === "key" && (score.context?.species ?? 1) === 1) {
     // a tonal exercise: one note per beat, so the shared rules' bars are beats
     const tn = EXPLANATIONS_TN[f.ruleId];
@@ -664,4 +667,85 @@ export function explain(
       ex: { title: f.ruleId, message: () => "", why: "", sources: [] },
     };
   return { title: ex.title, text: fixArticles(ex.message(viewOf(score, f))), ex };
+}
+
+const VOICE_WORD = ["upper", "middle", "lower"] as const;
+
+/** The view of a three-voice finding: "counterpoint" is the higher voice it names, "cantus" the lower. */
+export function viewOf3v(score: Score, f: Finding): View {
+  const named = score.voices.filter((v) => f.span.voices.includes(v.id));
+  const editable = score.voices.filter((v) => v.role !== "cantus");
+  const hi = (named.length ? named[0] : editable[0]) as Voice | undefined;
+  const lo =
+    named.length > 1
+      ? named[named.length - 1]
+      : (score.voices.filter((v) => v !== hi).at(-1) as Voice | undefined);
+  const base = viewOf(score, f);
+  const noteIn = (v: Voice | undefined, bar: number): Pitch | null => {
+    const e = v?.events[bar - 1];
+    return e?.kind === "note" ? e.pitch : null;
+  };
+  return {
+    ...base,
+    position:
+      score.voices.indexOf(hi as Voice) < score.voices.indexOf(lo as Voice) ? "above" : "below",
+    cpt: (b) => noteIn(hi, b),
+    cf: (b) => noteIn(lo, b),
+    vertical: (b) => {
+      const a = noteIn(hi, b);
+      const c = noteIn(lo, b);
+      return a && c ? spokenInterval(interval(a, c)) : "missing interval";
+    },
+    motionInto: (b) => {
+      const [a1, a2, c1, c2] = [noteIn(hi, b), noteIn(hi, b + 1), noteIn(lo, b), noteIn(lo, b + 1)];
+      return a1 && a2 && c1 && c2 ? motion(c1, a1, c2, a2) : "unknown";
+    },
+    move: (b) => {
+      const a = noteIn(hi, b);
+      const c = noteIn(hi, b + 1);
+      if (!a || !c) return "a missing note";
+      const m = melodic(a, c);
+      if (m.direction === 0) return "nowhere (a repeated note)";
+      return `${articled(spokenInterval(m))} ${m.direction > 0 ? "up" : "down"}`;
+    },
+  };
+}
+
+/** Three voices: the three-voice table, then the family's two-voice rules, naming the voices. */
+function explain3(score: Score, f: Finding): { title: string; text: string; ex: Explanation } {
+  const tonal = score.frame.kind === "key";
+  const ex =
+    EXPLANATIONS_3V[f.ruleId] ??
+    (tonal ? EXPLANATIONS_TN[f.ruleId] : undefined) ??
+    EXPLANATIONS[f.ruleId];
+  if (!ex)
+    return {
+      title: f.ruleId,
+      text: f.ruleId,
+      ex: { title: f.ruleId, message: () => "", why: "", sources: [] },
+    };
+  const idx = score.voices
+    .map((v, i) => (f.span.voices.includes(v.id) ? i : -1))
+    .filter((i) => i >= 0);
+  const words = idx.map((i) => VOICE_WORD[i] ?? "");
+  const who =
+    idx.length === 1
+      ? `${words[0]} voice`
+      : idx.length === 2 && f.ruleId !== "T3.PERFECT.DIRECT"
+        ? `${words[0]} and ${words[1]} voices`
+        : null;
+  let text = fixArticles(ex.message(viewOf3v(score, f)));
+  if (tonal)
+    text = text.replace(
+      /^(Last )?[Bb]ar(s?)\b/,
+      (_, last: string | undefined, s: string) => `${last ? "Last b" : "B"}eat${s}`,
+    );
+  if (who) {
+    text = text.replace(/^((?:Last )?(?:Bars?|Beats?) [\d–]+):/, `$1, ${who}:`);
+    if (idx.length === 1)
+      text = text
+        .replaceAll("the counterpoint", `the ${who}`)
+        .replaceAll("The counterpoint", `The ${who}`);
+  }
+  return { title: ex.title, text, ex };
 }

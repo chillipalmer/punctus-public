@@ -4,6 +4,8 @@ import { corrections, deadEnd } from "../counterpoint/corrections";
 import { otherSolutions, runSeed } from "../counterpoint/solutions";
 import { verifyElaboration } from "../counterpoint/linkSolve";
 import { isDivided } from "../counterpoint/tonal/dividedScore";
+import { isThree } from "../counterpoint/three/score";
+import { threeSolutions } from "../counterpoint/three/solve";
 import { errorDrill } from "../library/drills";
 import { generateExercise } from "../library/generator";
 import type { Score } from "../model/types";
@@ -26,6 +28,13 @@ export function runJob(job: Job): JobResult {
     if (job.kind === "corrections") return { kind: "corrections", corrections: [] };
     if (job.kind === "dead-end") return { kind: "dead-end", deadEnd: null };
     if (job.kind === "solutions") return { kind: "solutions", solutions: [] };
+  }
+  // three voices: the two added voices are written together (three/solve.ts); no repairs yet
+  if ("score" in job && isThree(job.score)) {
+    if (job.kind === "corrections") return { kind: "corrections", corrections: [] };
+    if (job.kind === "dead-end") return { kind: "dead-end", deadEnd: null };
+    if (job.kind === "solutions")
+      return { kind: "solutions", solutions: threeSolutions(job.score, job.count) };
   }
   switch (job.kind) {
     case "corrections": {

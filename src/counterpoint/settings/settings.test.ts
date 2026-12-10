@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { analyse } from "../analysis";
 import { thirdFixtureToScore } from "../../model/fixtureLoader";
+import { threeFixtureToScore } from "../../model/threeLoader";
 import { resolveProfile } from "../profiles";
 import {
   baseValue,
@@ -81,5 +82,39 @@ describe("the rule selector's settings", () => {
     expect(rules()).toContain("CP3.CAMBIATA.UP");
     const changes = cleanChanges("strict-fux-2v", { "3:cambiata_up": "off" });
     expect(rules(compile(changes))).not.toContain("CP3.CAMBIATA.UP");
+  });
+});
+
+describe("three-voice settings in the rule selector", () => {
+  it("offers the settings where fux-literal and strict differ in three voices", () => {
+    const names = settingsFor("3v").map((s) => s.name);
+    expect(names).toEqual(
+      expect.arrayContaining(["direct_outer", "crossing", "overlap", "repeat", "line_relax"]),
+    );
+  });
+
+  it("changes the findings: crossing allowed on the strict profile (Fux Fig.113)", () => {
+    const fx = (
+      JSON.parse(readFileSync("fixtures/three-voice-first.json", "utf8")) as {
+        fixtures: { id: string }[];
+      }
+    ).fixtures.find((f) => f.id === "X-FUX3-FIG113-STRICT");
+    const score = threeFixtureToScore(fx as never);
+    const rules = (overrides?: unknown) =>
+      analyse({
+        ...score,
+        profile: { id: "strict-fux-2v", version: "1.0.0", ...(overrides ? { overrides } : {}) },
+      } as never).findings.map((f) => f.ruleId);
+    expect(rules()).toContain("T3.CROSSING");
+    expect(rules()).toContain("MEL.REPEAT.TRIPLE");
+    const changes = cleanChanges("strict-fux-2v", {
+      "3v:crossing": "off",
+      "3v:repeat": "off",
+      "3v:line_relax": "relaxed",
+    });
+    expect(Object.keys(changes)).toHaveLength(3);
+    const after = rules(compile(changes));
+    expect(after).not.toContain("T3.CROSSING");
+    expect(after).not.toContain("MEL.REPEAT.TRIPLE");
   });
 });

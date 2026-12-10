@@ -35,6 +35,8 @@ export interface RankedSolution {
   preference: number;
   /** Warnings and suggestions it still raises (0 for a fully clean answer). */
   remarks: number;
+  /** What the answer is, where it is not a line of notes (three voices). */
+  note?: string;
 }
 
 /**

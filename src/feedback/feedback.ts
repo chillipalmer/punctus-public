@@ -36,8 +36,13 @@ export function summarise(score: Score, analysis: Analysis): Summary {
   // the line being written: the counterpoint, or the cantus in a compose-a-cantus exercise
   const line =
     score.voices.find((v) => v.role === "counterpoint") ?? score.voices.find((v) => v.editable);
-  // a rest is part of the line (the opening rest in second species), not a gap
-  const emptyBars = line ? line.events.filter((e) => e.kind === "slot").length : 0;
+  // a rest is part of the line (the opening rest in second species), not a gap; with three
+  // voices both added voices count
+  const lines = score.voices.length === 3 ? score.voices.filter((v) => v.editable) : [line];
+  const emptyBars = lines.reduce(
+    (n, v) => n + (v ? v.events.filter((e) => e.kind === "slot").length : 0),
+    0,
+  );
   const counts: Record<Severity, number> = { error: 0, warning: 0, suggestion: 0, info: 0 };
   for (const f of analysis.findings) counts[f.severity]++;
   const complete = emptyBars === 0;
@@ -92,6 +97,9 @@ const PENDING_WHAT: Record<string, string> = {
     "checks on the whole line (range, high point, balance of steps and skips, motion and consonances)",
   "the complete cantus": "checks on the whole cantus",
   "every beat": "the harmony (chords, six-fours, the leading tone, opening and cadence)",
+  "every note": "the harmony (chords, six-fours, the leading tone, opening and cadence)",
+  "all three voices":
+    "the close, the cadence, the share of full triads and checks on each whole line",
 };
 
 /** Deferred checks grouped by what they wait for (AC10). */
@@ -120,7 +128,7 @@ export function pending(analysis: Analysis): PendingGroup[] {
       what: PENDING_WHAT[needs] ?? titles.join(", "),
       when: needs.startsWith("the complete")
         ? `once ${needs.replace("the complete", "the whole")} is written`
-        : `once ${needs} ${needs.includes("bars") ? "are" : "is"} filled`,
+        : `once ${needs} ${/bars|voices/.test(needs) ? "are" : "is"} filled`,
       titles,
     }));
 }

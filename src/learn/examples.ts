@@ -15,6 +15,7 @@ import type { Example, ExampleVoice } from "./content";
 import { TERNARY_METRE, THIRD } from "../model/ternary";
 import { tonalFixtureToScore } from "../model/tonalLoader";
 import { dividedFixtureToScore } from "../model/dividedLoader";
+import { threeFixtureToScore } from "../model/threeLoader";
 
 const STAMP = "1970-01-01T00:00:00.000Z";
 const VALUE5: Record<string, number> = { "1": 8, "2.": 6, "2": 4, "4": 2, "8": 1 };
@@ -199,10 +200,41 @@ export function tonalExampleScore(ex: Example): Score {
   };
 }
 
+/** A three-voice example, every note locked. */
+export function threeExampleScore(ex: Example): Score {
+  const t = ex.three;
+  if (!t) throw new RangeError(`${ex.id} is not a three-voice example`);
+  const [upper = "", middle = "", lower = ""] = ex.voices.map((v) => v.notes);
+  const score = threeFixtureToScore({
+    id: ex.id,
+    description: ex.caption,
+    profile: t.profile,
+    ...(t.final ? { final: t.final } : {}),
+    ...(t.key ? { key: t.key, metre: t.metre ?? "4/4" } : {}),
+    cf: t.cantus,
+    voices: { upper, middle, lower },
+    ...(t.pins ? { harmony: t.pins } : {}),
+    ...(t.fragment ? { fragment: true } : {}),
+  });
+  return {
+    ...score,
+    id: `learn-${ex.id}`,
+    voices: score.voices.map((v, i) => ({
+      ...v,
+      name: ex.voices[i]?.name ?? v.name,
+      clef: ex.voices[i]?.clef ?? (i === 0 ? "treble" : i === 1 ? v.clef : "bass"),
+      editable: false,
+      events: v.events.map((e) => ({ ...e, locked: true })),
+    })),
+  };
+}
+
 export const scoreOfExample = (ex: Example): Score =>
-  ex.tonal
-    ? tonalExampleScore(ex)
-    : exampleScore(ex.id, ex.voices, ex.caption, ex.duo?.cantus, ex.duo?.species === 3);
+  ex.three
+    ? threeExampleScore(ex)
+    : ex.tonal
+      ? tonalExampleScore(ex)
+      : exampleScore(ex.id, ex.voices, ex.caption, ex.duo?.cantus, ex.duo?.species === 3);
 
 const notesOf = (v: ExampleVoice): Pitch[] => v.notes.trim().split(/\s+/).map(parsePitch);
 

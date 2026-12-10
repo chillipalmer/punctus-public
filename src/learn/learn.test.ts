@@ -42,9 +42,9 @@ describe("lesson content", () => {
     expect(findLesson("1.1")?.title).toBe("Counting intervals");
   });
 
-  it("lists units 1-9 of Course A, then Course B, in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
-    expect(UNITS.filter((u) => u.course === "B").map((u) => u.id)).toEqual([10, 11, 12]);
+  it("lists the units of Course A, then Course B, in order", () => {
+    expect(UNITS.map((u) => u.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 10, 11, 12, 14]);
+    expect(UNITS.filter((u) => u.course === "B").map((u) => u.id)).toEqual([10, 11, 12, 14]);
     expect(UNITS.every((u) => u.lessons.length > 0)).toBe(true);
   });
 
@@ -71,11 +71,12 @@ describe("lesson content", () => {
         });
         expect(got).toEqual(ex.motions);
       }
-      if (ex.tonal) {
+      if (ex.tonal || ex.three) {
         const t = judgeTonal(ex);
         const found = t.findings.map((f) => f.ruleId);
         expect([...new Set(found)].sort()).toEqual([...(ex.findings ?? [])].sort());
-        if (ex.tonal.harmony) expect(t.harmony.join(" ")).toBe(ex.tonal.harmony);
+        const harmony = ex.tonal?.harmony ?? ex.three?.harmony;
+        if (harmony) expect(t.harmony.join(" ")).toBe(harmony);
         if (ex.verdict)
           expect(ex.verdict).toBe(
             t.findings.some((f) => f.severity === "error" || f.severity === "warning")
