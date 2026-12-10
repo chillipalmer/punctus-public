@@ -1,0 +1,584 @@
+/**
+ * Kennan's florid two-voice counterpoint: 2:1, 3:1 and 4:1 (docs/rulebook-tonal-florid.md).
+ * Mirrors tools/tn2_reference.py exactly, ties included, because the differential test
+ * compares the two.
+ *
+ * The cantus has one note per beat; the counterpoint has `ratio` notes against each beat and
+ * one against the last. Each beat implies one chord (F.READING), read from its principal
+ * vertical: the cantus note against the first consonant chord tone of the beat. The other
+ * notes are chord tones or non-harmonic tones of Kennan's kinds (F.NHT), and the 1:1 harmony
+ * rules (rules.ts harmonyAt) judge the succession of chords.
+ */
+import { classify, interval, melodic, motion, type Interval } from "../../music/intervals";
+import { midi, pitchName, type Pitch } from "../../music/pitch";
+import type { Severity } from "../types";
+import {
+  label,
+  matchesPin,
+  roleOf,
+  TONIC,
+  transPref,
+  triad,
+  VOCAB,
+  type Chord,
+  type Reading,
+  type Role,
+} from "./harmony";
+import { degreeOf, inKey, isLeadingTone, isTonic, type Key } from "./key";
+import { harmonyAt, leapCase, type SeverityOf, type Strength } from "./rules";
+
+/** F.VOCAB: 1:1's chords plus the supertonic seventh (Kennan p.45 Ex.13). */
+export const FLORID_VOCAB: Readonly<Record<Key["mode"], readonly Chord[]>> = {
+  major: [...VOCAB.major, triad("ii", 1, [0, 0, 0], 2.0, 0)],
+  minor: [...VOCAB.minor, triad("ii°", 1, [0, 0, 0], 2.0, 0)],
+};
+
+const DOMINANTS = new Set(["V", "vii°"]);
+/** The 1:1 rules this checker replaces for the counterpoint line. */
+const RESOLVED_HERE = new Set(["TN.LT.RESOLUTION", "TN.SEVENTH.RESOLUTION"]);
+
+const step = (a: Pitch, b: Pitch): boolean => midi(a) !== midi(b) && interval(a, b).size === 2;
+const dir = (a: Pitch, b: Pitch): number => Math.sign(midi(b) - midi(a));
+const leap = (a: Pitch, b: Pitch): boolean => !step(a, b) && midi(a) !== midi(b);
+
+/** A beat's chord, with the roles of its principal vertical (for the 1:1 harmony rules). */
+export interface BeatReading {
+  readonly reading: Reading;
+  /** Index of the principal counterpoint note in the beat. */
+  readonly principal: number;
+  /** Per counterpoint note: its role in the chord, or null (a non-harmonic tone). */
+  readonly tones: readonly (Role | null)[];
+}
+
+/** F.READING: every chord that holds the cantus note and at least one consonant chord tone. */
+export function beatReadings(
+  key: Key,
+  cf: Pitch,
+  notes: readonly Pitch[],
+  cfPosition: "lower" | "upper",
+  last: boolean,
+): BeatReading[] {
+  const out: BeatReading[] = [];
+  for (const ch of FLORID_VOCAB[key.mode]) {
+    const rc = roleOf(ch, key, cf);
+    if (rc === null) continue;
+    const tones = notes.map((p) => roleOf(ch, key, p));
+    if (ch.seventh && !tones.includes("7") && rc !== "7") continue; // the triad covers it
+    let principal: number | null = null;
+    for (let j = 0; j < notes.length; j++) {
+      if (tones[j] === null) continue;
+      const iv = interval(cf, notes[j] as Pitch);
+      const tritone =
+        (iv.simple === 4 || iv.simple === 5) && (iv.quality === "A" || iv.quality === "d");
+      if (classify(iv) === "dissonant" && !(tritone && ch.seventh)) continue; // never essential
+      principal = j;
+      break;
+    }
+    if (principal === null) continue;
+    const rp = tones[principal] as Role;
+    const [rb, ru] = cfPosition === "lower" ? [rc, rp] : [rp, rc];
+    let pref = ch.pref + 0.6 * tones.filter((t) => t === null).length;
+    if (rb === "3") pref += 0.3;
+    if (rb === "5") pref += 1.0;
+    if (rb === "3" && ru === "3") pref += 1.0;
+    if (ch.seventh) pref += 1.0;
+    if (ch.name.startsWith("vii") && rb === "R") pref += 2.0;
+    if (last && tones[0] === null) continue;
+    out.push({ reading: { chord: ch, bass: rb, upper: ru, pref }, principal, tones });
+  }
+  return out;
+}
+
+/** The kind of non-harmonic tone (Kennan pp.39-43). */
+export type NhtKind = "P" | "N" | "Ch" | "App" | "E";
+
+/**
+ * F.NHT: the kind of the non-harmonic tone at position k of the line, or null when it is
+ * none. `seq` holds each note with whether it is a chord tone under the chosen readings.
+ */
+export function nhtKind(seq: readonly (readonly [Pitch, boolean])[], k: number): NhtKind | null {
+  const x = (seq[k] as readonly [Pitch, boolean])[0];
+  const [p, pCt] = seq[k - 1] ?? [null, false];
+  const [q, qCt] = seq[k + 1] ?? [null, false];
+  const [r, rCt] = seq[k + 2] ?? [null, false];
+  if (p === null || q === null) return null;
+  // passing: steps on one way from a chord tone (or a passing tone) to a chord tone (or a
+  // passing tone that then reaches one): "two in succession" (Ex.7)
+  if (step(p, x) && step(x, q) && dir(p, x) === dir(x, q)) {
+    const before = k > 1 ? seq[k - 2] : undefined;
+    const fromOk =
+      pCt ||
+      (before !== undefined && step(before[0], p) && dir(before[0], p) === dir(p, x) && before[1]);
+    const toOk = qCt || (r !== null && rCt && step(q, r) && dir(q, r) === dir(x, q));
+    if (fromOk && toOk) return "P";
+  }
+  // neighbour: a step away from a chord tone and back to it
+  if (pCt && step(p, x) && midi(q) === midi(p)) return "N";
+  // changing tones: two neighbours of one chord tone, on either side, then that tone
+  if (r !== null && rCt && !qCt && step(x, r) && step(q, r) && dir(x, r) !== dir(q, r)) return "Ch";
+  if (qCt && !pCt && step(p, q) && step(x, q) && dir(p, q) !== dir(x, q)) return "Ch";
+  // appoggiatura (or incomplete neighbour): leapt to, then resolved by step to a chord tone
+  if (!step(p, x) && midi(p) !== midi(x) && step(x, q) && qCt) return "App";
+  // escape tone: a step from a chord tone, then a leap the other way to a chord tone
+  if (pCt && step(p, x) && qCt && leap(x, q) && dir(p, x) !== dir(x, q)) return "E";
+  return null;
+}
+
+export interface FloridInput {
+  key: Key;
+  /** Per cantus beat (T.METRE). */
+  strength: readonly Strength[];
+  cf: readonly Pitch[];
+  /** The counterpoint, grouped by cantus beat: `ratio` notes, one on the last beat. */
+  beats: readonly (readonly Pitch[])[];
+  ratio: 2 | 3 | 4;
+  cfPosition: "lower" | "upper";
+  fragment: boolean;
+  pins: readonly (string | null)[];
+  /** The first beats of an exercise, every beat full (for the solver): no closing rules. */
+  prefix?: boolean;
+}
+
+export interface FloridFinding {
+  rule: string;
+  severity: Severity;
+  /** 1-based cantus note. */
+  beat: number;
+  case?: string;
+  detail: string;
+}
+
+export interface FloridResult {
+  findings: FloridFinding[];
+  /** The reading per beat (null: no chord), or null when some beat is not filled. */
+  reading: (BeatReading | null)[] | null;
+}
+
+type Perfect = "5" | "8" | null;
+const perf = (iv: Interval): Perfect =>
+  iv.quality !== "P"
+    ? null
+    : iv.simple === 5
+      ? "5"
+      : iv.simple === 1 || iv.simple === 8
+        ? "8"
+        : null;
+
+/** Kennan's florid rules, and the reading they were judged against. */
+export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
+  const { key, ratio, cfPosition, beats, pins } = inp;
+  const prefix = inp.prefix ?? false;
+  const cf = prefix ? inp.cf.slice(0, beats.length) : inp.cf;
+  const n = cf.length;
+  const F: FloridFinding[] = [];
+  const add = (rule: string, beat: number, detail = "", kase?: string) => {
+    const s = sev(rule, kase);
+    if (s) F.push({ rule, severity: s, beat, detail, ...(kase ? { case: kase } : {}) });
+  };
+  const C = (i: number) => cf[i] as Pitch;
+  const vertical = (i: number, p: Pitch) => interval(C(i), p);
+  const line: [number, number, Pitch][] = [];
+  beats.forEach((b, i) => b.forEach((p, j) => line.push([i, j, p])));
+
+  // ---- the counterpoint as a line (F.LINE) ------------------------------------------------
+  for (let k = 0; k + 1 < line.length; k++) {
+    const [i, , p] = line[k] as [number, number, Pitch];
+    const [i2, , q] = line[k + 1] as [number, number, Pitch];
+    if (midi(p) === midi(q)) {
+      add("TN.MEL.REPEAT", i2 + 1, pitchName(p)); // p.38; p.61 (c)
+      continue;
+    }
+    const iv = melodic(p, q);
+    const c = leapCase(p, q);
+    if (c)
+      add(
+        "TN.MEL.INTERVAL",
+        i2 + 1,
+        `${iv.quality}${iv.size} ${iv.direction > 0 ? "up" : "down"}`,
+        c,
+      );
+    if (key.mode === "minor") {
+      const [dg, diff] = degreeOf(key, p);
+      if (dg === 5 && diff === 1 && iv.direction < 0)
+        add("TN.MINOR.SIX_SEVEN", i + 1, `raised 6th ${pitchName(p)} falls`); // p.14
+      if (dg === 6 && diff === 0 && iv.direction > 0)
+        add("TN.MINOR.SIX_SEVEN", i + 1, `lowered 7th ${pitchName(p)} rises`);
+    }
+  }
+  for (const [i, , p] of line) if (!inKey(key, p)) add("TN.KEY.CHROMATIC", i + 1, pitchName(p));
+  for (let k = 0; k + 2 < line.length; k++) {
+    const [, , a] = line[k] as [number, number, Pitch];
+    const [, , b] = line[k + 1] as [number, number, Pitch];
+    const [i2, j2, c] = line[k + 2] as [number, number, Pitch];
+    const names = `${pitchName(a)} ${pitchName(b)} ${pitchName(c)}`;
+    // step then leap one way (p.15 item 5; p.61 Ex.3a; p.64 Ex.8a)
+    if (step(a, b) && leap(b, c) && dir(a, b) === dir(b, c))
+      add("TN2.MEL.STEP_LEAP", i2 + 1, names, j2 === 0 ? "into-beat" : "within-beat");
+    // consecutive leaps one way outline one chord; two large leaps are avoided (p.15)
+    if (leap(a, b) && leap(b, c) && dir(a, b) === dir(b, c)) {
+      if (Math.abs(midi(b) - midi(a)) >= 8 && Math.abs(midi(c) - midi(b)) >= 8)
+        add("TN2.MEL.LEAPS", i2 + 1, "two large leaps one way");
+      else if (
+        !FLORID_VOCAB[key.mode].some((ch) => [a, b, c].every((x) => roleOf(ch, key, x) !== null))
+      )
+        add("TN2.MEL.LEAPS", i2 + 1, `${names} outline no chord`);
+    }
+    // after a leap of a sixth or more, turn (p.15 item 4)
+    if (Math.abs(midi(b) - midi(a)) >= 8 && dir(b, c) === dir(a, b))
+      add("TN2.MEL.LEAP_TURN", i2 + 1, names);
+  }
+  // 4:1: the third note of a group anticipates the next beat's first note (p.64 Ex.8e)
+  if (ratio === 4)
+    for (let i = 0; i + 1 < n; i++) {
+      const b = beats[i] ?? [];
+      const nb = beats[i + 1] ?? [];
+      if (b.length === 4 && nb.length && midi(b[2] as Pitch) === midi(nb[0] as Pitch))
+        add("TN2.MEL.ANTICIPATED", i + 2, pitchName(nb[0] as Pitch));
+    }
+
+  // ---- verticals and motion (F.VERT, F.PARALLEL) -----------------------------------------
+  for (const [i, j, p] of line) {
+    const [lo, hi] = cfPosition === "lower" ? [C(i), p] : [p, C(i)];
+    if (midi(lo) > midi(hi)) add("TN.CROSSING", i + 1); // p.38 direction 2
+    const iv = vertical(i, p);
+    if (j === 0 && iv.semis > 24) add("TN.SPACING.WIDE", i + 1, `${iv.quality}${iv.size}`);
+  }
+  const pair = (i: number, p: Pitch): [Pitch, Pitch] =>
+    cfPosition === "lower" ? [C(i), p] : [p, C(i)];
+  const kind = (x: Perfect) => (x === "5" ? "fifths" : "octaves");
+  for (let i = 0; i + 1 < n; i++) {
+    if (midi(C(i)) === midi(C(i + 1))) continue;
+    const cur = beats[i] ?? [];
+    const following = beats[i + 1] ?? [];
+    const nxt = following[0];
+    if (nxt === undefined || cur.length === 0) continue;
+    const b = perf(vertical(i + 1, nxt));
+    cur.forEach((p, j) => {
+      const a = perf(vertical(i, p));
+      if (a && a === b && midi(p) !== midi(nxt)) {
+        const m = motion(...pair(i, p), ...pair(i + 1, nxt));
+        if (m === "parallel" || (m === "contrary" && j === cur.length - 1))
+          add(
+            "TN2.PARALLEL",
+            i + 2,
+            `${kind(a)} from note ${j + 1}`,
+            ratio === 4 && j === 1 ? "second-of-four" : "any",
+          ); // p.48, p.62, p.65 Ex.9
+      }
+    });
+    // similar motion into a perfect interval on the beat (p.21; Ex.4d: step above, leap below)
+    const last = cur[cur.length - 1] as Pitch;
+    const [lo1, hi1] = pair(i, last);
+    const [lo2, hi2] = pair(i + 1, nxt);
+    if (b && motion(lo1, hi1, lo2, hi2) === "similar") {
+      const ok = b === "8" && step(hi1, hi2) && !step(lo1, lo2);
+      if (!ok)
+        add("TN2.PERFECT.DIRECT", i + 2, `similar motion into a ${b === "5" ? "fifth" : "octave"}`);
+    }
+    // the diminished fifth to a perfect fifth (p.20)
+    const iv1 = vertical(i, last);
+    const iv2 = vertical(i + 1, nxt);
+    if (iv1.simple === 5 && iv1.quality === "d" && iv2.simple === 5 && iv2.quality === "P")
+      add("TN.PERFECT.DIM_TO_PERFECT", i + 2);
+    // symmetrical parallels between weak parts of the beat (p.48 item 2b and n.3)
+    for (let j = 1; j < Math.min(cur.length, following.length); j++) {
+      const a = perf(vertical(i, cur[j] as Pitch));
+      const c = perf(vertical(i + 1, following[j] as Pitch));
+      if (a && a === c && midi(cur[j] as Pitch) !== midi(following[j] as Pitch)) {
+        const dissonant = [i, i + 1].some(
+          (x) => classify(vertical(x, (beats[x] as Pitch[])[0] as Pitch)) === "dissonant",
+        );
+        add(
+          "TN2.PARALLEL.OFFBEAT",
+          i + 2,
+          `${kind(a)} on note ${j + 1}`,
+          dissonant ? "dissonant-beat" : "consonant",
+        );
+      }
+    }
+  }
+
+  // ---- the harmony layer (F.READING, F.NHT, then 1:1's harmony rules) --------------------
+  const have =
+    prefix || (beats.length === n && beats.every((b, i) => b.length === (i === n - 1 ? 1 : ratio)));
+  if (!have || n === 0) return { findings: F, reading: null };
+  const fragment = prefix || inp.fragment;
+  const cands = cf.map((c, i) => {
+    let rs = beatReadings(key, c, beats[i] as Pitch[], cfPosition, i === n - 1 && !prefix);
+    const pin = pins[i];
+    if (pin) {
+      const keep = rs.filter((r) => matchesPin(r.reading, pin));
+      if (keep.length) rs = keep;
+      else add("TN.HARM.PIN", i + 1, `${pin} does not fit`);
+    }
+    return rs.length ? rs : [null];
+  });
+  const ctx: Ctx = { inp, cf, n, fragment, sev };
+  const path = bestPath(ctx, cands);
+  for (let i = 0; i < (prefix ? n - 1 : n); i++)
+    for (const f of beatRules(ctx, path, i))
+      F.push({
+        rule: f.rule,
+        severity: f.severity,
+        beat: i + 1,
+        detail: f.detail,
+        ...(f.case ? { case: f.case } : {}),
+      });
+  return { findings: F, reading: path };
+}
+
+interface Ctx {
+  inp: FloridInput;
+  cf: readonly Pitch[];
+  n: number;
+  fragment: boolean;
+  sev: SeverityOf;
+}
+
+interface BeatFinding {
+  rule: string;
+  severity: Severity;
+  detail: string;
+  case?: string;
+}
+
+/** Harmony and non-harmonic-tone findings of beat i, given the readings in `path`. */
+function beatRules(ctx: Ctx, path: readonly (BeatReading | null)[], i: number): BeatFinding[] {
+  const { inp, cf, n, sev } = ctx;
+  const { key, beats, cfPosition } = inp;
+  const out: BeatFinding[] = [];
+  const push = (rule: string, detail: string) => {
+    const s = sev(rule);
+    if (s) out.push({ rule, severity: s, detail });
+  };
+  const at = (x: number) => (x >= 0 && x < n ? (path[x] ?? null) : null);
+  const cur = at(i);
+  const prev = at(i - 1);
+  const nxt = i < n - 1 ? at(i + 1) : null;
+  if (cur === null)
+    push("TN2.BEAT.ESSENTIAL", "no chord holds the cantus note and a consonant counterpoint note");
+  // the principal lines, under the readings in the path
+  const lower: Pitch[] = [];
+  const upper: Pitch[] = [];
+  for (let x = 0; x < n; x++) {
+    const r = path[x] ?? null;
+    const b = beats[x] as Pitch[];
+    const p = b[r !== null ? r.principal : 0] as Pitch;
+    const c = cf[x] as Pitch;
+    lower.push(cfPosition === "lower" ? c : p);
+    upper.push(cfPosition === "lower" ? p : c);
+  }
+  const hctx = {
+    key,
+    strength: inp.strength,
+    cf,
+    cpt: [],
+    cfPosition,
+    fragment: ctx.fragment,
+    pins: [],
+  };
+  for (const f of harmonyAt(
+    hctx,
+    lower,
+    upper,
+    sev,
+    i,
+    prev?.reading ?? null,
+    cur?.reading ?? null,
+    nxt?.reading ?? null,
+  ))
+    if (!RESOLVED_HERE.has(f.rule)) out.push(f);
+  if (cur === null) return out;
+  const notes = beats[i] as Pitch[];
+  const c = cf[i] as Pitch;
+  // the leading tone is never doubled (p.24, p.37), wherever in the beat
+  notes.forEach((p, j) => {
+    if (cur.tones[j] !== null && isLeadingTone(key, p) && isLeadingTone(key, c))
+      push("TN.VERT.DOUBLED_LT", pitchName(p));
+  });
+  // non-harmonic tones of this beat (they need the chord tones either side)
+  const seq: [Pitch, boolean][] = [];
+  const mine: number[] = [];
+  for (let x = Math.max(0, i - 1); x < Math.min(n, i + 2); x++) {
+    const r = path[x] ?? null;
+    (beats[x] as Pitch[]).forEach((p, j) => {
+      if (x === i) mine.push(seq.length);
+      seq.push([p, r !== null && r.tones[j] !== null]);
+    });
+  }
+  for (const k of mine) {
+    const [p, ct] = seq[k] as [Pitch, boolean];
+    if (!ct && nhtKind(seq, k) === null)
+      push(
+        "TN2.NHT.UNRESOLVED",
+        `${pitchName(p)} is not a chord tone and does not resolve by step`,
+      );
+  }
+  // the leading tone and the seventh: the last active tone of the beat resolves (pp.13-14, p.21)
+  if (nxt !== null) {
+    const tonic = TONIC[key.mode];
+    for (const voice of ["cf", "cp"] as const) {
+      let p: Pitch, q: Pitch, role: Role | null;
+      if (voice === "cf") {
+        p = c;
+        q = cf[i + 1] as Pitch;
+        role = roleOf(cur.reading.chord, key, c);
+      } else {
+        const j = notes.length - 1;
+        p = notes[j] as Pitch;
+        q = (beats[i + 1] as Pitch[])[0] as Pitch;
+        role = cur.tones[j] ?? null;
+      }
+      if (role === null) continue;
+      const rise = midi(q) - midi(p);
+      if (
+        DOMINANTS.has(cur.reading.chord.name) &&
+        [tonic, "vi", "VI"].includes(nxt.reading.chord.name) &&
+        isLeadingTone(key, p) &&
+        !(isTonic(key, q) && rise > 0 && rise <= 2)
+      )
+        push("TN.LT.RESOLUTION", `${pitchName(p)} to ${pitchName(q)}`);
+      if (cur.reading.chord.seventh && role === "7") {
+        const iv = melodic(p, q);
+        if (!(iv.direction < 0 && iv.size === 2))
+          push("TN.SEVENTH.RESOLUTION", `${pitchName(p)} to ${pitchName(q)}`);
+      }
+    }
+  }
+  // too many beats of chord tones alone (p.46; p.64)
+  const plain = (x: number) => {
+    const r = path[x] ?? null;
+    return r !== null && r.tones.every((t) => t !== null) && (beats[x] as Pitch[]).length > 1;
+  };
+  if (i >= 2 && plain(i - 2) && plain(i - 1) && plain(i) && !(i >= 3 && plain(i - 3)))
+    push("TN2.LINE.ARPEGGIO", "three beats of chord tones alone");
+  return out;
+}
+
+const WEIGHT: Readonly<Record<Severity, number>> = {
+  error: 1e6,
+  warning: 1e4,
+  suggestion: 1e2,
+  info: 1,
+};
+
+/** Viterbi over pairs of beat readings, as tools/tn2_reference.py best_path does. */
+function bestPath(
+  ctx: Ctx,
+  cands: readonly (readonly (BeatReading | null)[])[],
+): (BeatReading | null)[] {
+  const n = cands.length;
+  const score = (window: Map<number, BeatReading | null>, i: number) => {
+    const path: (BeatReading | null)[] = Array.from({ length: n }, () => null);
+    for (const [x, r] of window) path[x] = r;
+    return beatRules(ctx, path, i).reduce((s, f) => s + WEIGHT[f.severity], 0);
+  };
+  type State = {
+    a: BeatReading | null;
+    b: BeatReading | null;
+    cost: number;
+    path: (BeatReading | null)[];
+  };
+  let states = new Map<string, State>();
+  (cands[0] ?? []).forEach((c, k) => {
+    const key = `x,${k}`;
+    if (!states.has(key))
+      states.set(key, {
+        a: null,
+        b: c,
+        cost: c ? c.reading.pref + transPref(null, c.reading) : 0,
+        path: [c],
+      });
+  });
+  for (let i = 1; i <= n; i++) {
+    const next = new Map<string, State>();
+    const bIndex = new Map<BeatReading | null, number>();
+    (cands[i - 1] ?? []).forEach((c, k) => bIndex.set(c, k));
+    for (const s of states.values()) {
+      const row: readonly (BeatReading | null)[] = i < n ? (cands[i] ?? []) : [null];
+      row.forEach((c, k) => {
+        const window = new Map<number, BeatReading | null>();
+        window.set(i - 1, s.b);
+        if (i - 2 >= 0) window.set(i - 2, s.a);
+        if (i < n) window.set(i, c);
+        if (i - 3 >= 0) window.set(i - 3, s.path[i - 3] ?? null);
+        let total = s.cost + score(window, i - 1);
+        if (c !== null) total += c.reading.pref + transPref(s.b?.reading ?? null, c.reading);
+        const key = `${bIndex.get(s.b) ?? "x"},${i < n ? k : "end"}`;
+        const old = next.get(key);
+        if (!old || total < old.cost - 1e-9)
+          next.set(key, { a: s.b, b: c, cost: total, path: i < n ? [...s.path, c] : s.path });
+      });
+    }
+    states = next;
+  }
+  let best: State | null = null;
+  for (const s of states.values()) if (!best || s.cost < best.cost) best = s;
+  return best ? best.path : [];
+}
+
+/** The numerals of a florid reading ("?" where a beat has no chord). */
+export const floridNumerals = (reading: readonly (BeatReading | null)[]): string[] =>
+  reading.map((r) => (r ? label(r.reading) : "?"));
+
+/** Kennan's florid rules by id, with the cases a profile must give a severity. */
+export const FLORID_RULES: Readonly<Record<string, readonly string[] | null>> = {
+  "TN2.NHT.UNRESOLVED": null,
+  "TN2.BEAT.ESSENTIAL": null,
+  "TN2.PARALLEL": ["any", "second-of-four"],
+  "TN2.PARALLEL.OFFBEAT": ["consonant", "dissonant-beat"],
+  "TN2.PERFECT.DIRECT": null,
+  "TN2.MEL.STEP_LEAP": ["into-beat", "within-beat"],
+  "TN2.MEL.LEAPS": null,
+  "TN2.MEL.LEAP_TURN": null,
+  "TN2.MEL.ANTICIPATED": null,
+  "TN2.LINE.ARPEGGIO": null,
+  "TN.SPACING.WIDE": null,
+};
+
+type Default = Severity | Readonly<Record<string, Severity>>;
+
+/** The severities of docs/rulebook-tonal-florid.md (and tools/tn2_reference.py). */
+export const FLORID_SEVERITIES: Readonly<Record<string, Default>> = {
+  "TN2.NHT.UNRESOLVED": "error",
+  "TN2.BEAT.ESSENTIAL": "error",
+  "TN2.PARALLEL": { any: "error", "second-of-four": "warning" },
+  "TN2.PARALLEL.OFFBEAT": { consonant: "suggestion", "dissonant-beat": "warning" },
+  "TN2.PERFECT.DIRECT": "error",
+  "TN2.MEL.STEP_LEAP": { "into-beat": "warning", "within-beat": "suggestion" },
+  "TN2.MEL.LEAPS": "warning",
+  "TN2.MEL.LEAP_TURN": "suggestion",
+  "TN2.MEL.ANTICIPATED": "warning",
+  "TN2.LINE.ARPEGGIO": "suggestion",
+  "TN.SPACING.WIDE": "warning",
+  // carried over from 1:1 (rulebook-tonal.md §3)
+  "TN.VERT.DOUBLED_LT": "error",
+  "TN.VERT.DOUBLED_THIRD": "suggestion",
+  "TN.CROSSING": "error",
+  "TN.PERFECT.DIM_TO_PERFECT": "error",
+  "TN.HARM.SIX_FOUR": "error",
+  "TN.HARM.SIX_FOUR_LEAP": "error",
+  "TN.HARM.SIX_FOUR_DEGREE": "error",
+  "TN.HARM.MEDIANT_SIX": "error",
+  "TN.HARM.RETROGRESSION": "error",
+  "TN.HARM.HELD": { "same-bass": "warning", "bass-moves": "suggestion" },
+  "TN.HARM.PIN": "error",
+  "TN.LT.RESOLUTION": "error",
+  "TN.SEVENTH.RESOLUTION": "error",
+  "TN.OPEN.TONIC": "warning",
+  "TN.CAD.FINAL": "error",
+  "TN.CAD.DOMINANT": "error",
+  "TN.CAD.APPROACH": "error",
+  "TN.MEL.REPEAT": "error",
+  "TN.MEL.INTERVAL": { forbidden: "error", awkward: "warning" },
+  "TN.MINOR.SIX_SEVEN": "warning",
+  "TN.KEY.CHROMATIC": "error",
+};
+
+/** The default severities as a SeverityOf. */
+export const floridDefaults: SeverityOf = (rule, kase) => {
+  const d = FLORID_SEVERITIES[rule];
+  if (d === undefined) return null;
+  if (typeof d === "string") return d;
+  return kase !== undefined ? (d[kase] ?? null) : null;
+};
