@@ -85,9 +85,17 @@ Not carried over from 1:1: TN.VERT.DISSONANT (replaced by §3), TN.VERT.FIFTH an
 * **"Turning back over the same notes repeatedly"** (p.61 Ex.3d) and **economy of figures** (p.61): matters of shape, left to the quality analysis [P].
 * **Workbook sequences** ("where a sequence occurs in the given voice, use one in the added voice", Workbook p.11): an instruction, not a rule [P].
 
-## 8. Exercises (part 3 in the app)
+## 8. In the app
 
-The Kennan cantus K1–K10 (and the whole-note tonal cantus where a solution exists) with the counterpoint in 2, 3 or 4 notes per beat, on each side where the solver finds a solution with no error or warning. Models in the fixtures: F2-K1, F2-K2 (minor), F3-K3 (upbeat), F3-K2 (minor), F4-K5.
+**Engine.** `src/counterpoint/tonal/florid.ts` is the TypeScript twin of `tools/tn2_reference.py`; `florid.test.ts` runs the 22 fixtures through both the engine and the score model, and compares the engine with the reference on 400 near-misses of the fixtures. `floridScore.ts` reads a score (a key frame, second species for 2:1 and 3:1, third for 4:1, `context.ratio` the notes per beat) by cantus beat, and shows the numerals as beats fill, as in 1:1. Only Kennan's rules run; the shared species rules do not. The Kennan profile (`kennan-tonal-1to1`, 0.4.0) holds the florid rules' severities beside the 1:1 ones, so each stays a named setting.
+
+**Exercises.** Stage II (2:1, 3:1) and III (4:1) in the picker's Stage row, on the metred cantus K1–K10 only, on the side each cantus has in 1:1. A ratio is offered for a cantus only where the solver found an answer with no error or warning; that answer is kept with the exercise (`KENNAN_FLORID_ANSWERS` in `src/library/kennan.ts`, checked by `kennan.test.ts`) and listed among the solutions, because the search does not always reach one in the time it has, above all in 4:1. The whole-note tonal cantus are not offered in 2:1–4:1 (Q86). Models in the fixtures: F2-K1, F2-K2 (minor), F3-K3 (upbeat), F3-K2 (minor), F4-K5.
+
+**Lessons.** Course B Unit 11 (11.1 two notes against one, 11.2 three, 11.3 four), every example a florid fixture.
+
+**Notation.** 2:1 in a quarter-note beat is written in eighths, 4:1 in sixteenths, 3:1 in triplet eighths with a 3 over each beat (in half-note metres, quarters, eighths and triplet quarters). Notes carry flags rather than beams for now.
+
+**Solver.** The search judges a line as the reference checker's search does: line and vertical rules on every note, the harmony when a beat is complete (as a fragment, the last beat waiting for the next), and before that two cheap tests that are always sound: the penultimate beat must allow a root-position V and the last note a root-position I.
 
 ## 9. Open questions
 

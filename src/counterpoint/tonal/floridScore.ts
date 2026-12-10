@@ -9,7 +9,7 @@ import type { MusicEvent, NoteRef, Score, Voice } from "../../model/types";
 import type { Pitch } from "../../music/pitch";
 import type { ResolvedProfile } from "../profiles";
 import type { Finding, Severity } from "../types";
-import { isRootless, isSixFour, label, type Reading } from "./harmony";
+import { isRootless, isSixFour, label, matchesPin, type Reading } from "./harmony";
 import { keyOf } from "./key";
 import { analyseFlorid, beatReadings, type BeatReading, type FloridInput } from "./florid";
 import { pinsOf, severityOf, strengths, TONAL_RULE_VERSION, type PinOption } from "./score";
@@ -214,7 +214,22 @@ export function floridPrefixDead(
   const head = gap < 0 ? partial : partial.slice(0, gap);
   const sev = severityOf(profile);
   const bad = (s: Severity) => avoid.includes(s);
-  if (full === n) return false; // the whole analysis judges a finished line
+  if (full === n) {
+    // the whole analysis judges a finished line; first the cheap test that the last beat can
+    // read as the tonic in root position (TN.CAD.FINAL)
+    const line = analyseFlorid({ ...inp, lineOnly: true }, sev);
+    if (line.findings.some((f) => bad(f.severity))) return true;
+    const s = sev("TN.CAD.FINAL");
+    if (inp.fragment || s === null || !bad(s)) return false;
+    const tonic = inp.key.mode === "major" ? "I" : "i";
+    return !beatReadings(
+      inp.key,
+      inp.cf[n - 1] as Pitch,
+      inp.beats[n - 1] as Pitch[],
+      inp.cfPosition,
+      true,
+    ).some((r) => r.reading.chord.name === tonic && r.reading.bass === "R");
+  }
   const beats = [...inp.beats.slice(0, full), ...(head.length ? [head] : [])];
   // line and vertical rules: every finding among written notes is settled
   const lineOnly = analyseFlorid(
@@ -222,6 +237,46 @@ export function floridPrefixDead(
     sev,
   );
   if (lineOnly.findings.some((f) => bad(f.severity) && !HARMONY.test(f.rule))) return true;
+  // the harmony changes only when a beat is completed: inside a beat it was judged already
+  if (head.length > 0) return false;
+  // the opening and the cadence ask for certain chords on certain beats: when no reading of a
+  // finished beat offers one, no completion can (Kennan p.13, p.28)
+  if (!inp.fragment && full > 0) {
+    const tonic = inp.key.mode === "major" ? "I" : "i";
+    const options = (i: number) => {
+      const rs = beatReadings(
+        inp.key,
+        inp.cf[i] as Pitch,
+        inp.beats[i] as Pitch[],
+        inp.cfPosition,
+        false,
+      );
+      const pin = inp.pins[i];
+      const kept = pin ? rs.filter((r) => matchesPin(r.reading, pin)) : rs;
+      return (kept.length ? kept : rs).map((r) => r.reading);
+    };
+    const need = (i: number, rule: string, ok: (r: Reading) => boolean) => {
+      const s = sev(rule);
+      return s !== null && bad(s) && !options(i).some(ok);
+    };
+    if (
+      full === 1 &&
+      need(
+        0,
+        "TN.OPEN.TONIC",
+        (r) =>
+          (r.chord.name === tonic ||
+            (inp.strength[0] !== "S" && inp.strength[0] !== "s" && r.chord.name === "V")) &&
+          (r.bass === "R" || r.bass === "3"),
+      )
+    )
+      return true;
+    if (
+      full === n - 1 &&
+      need(n - 2, "TN.CAD.DOMINANT", (r) => r.chord.name === "V" && r.bass === "R")
+    )
+      return true;
+  }
   if (full < 2) return false;
   // the harmony of the full beats, as a fragment; the last one waits for the next beat
   const pre = analyseFlorid(

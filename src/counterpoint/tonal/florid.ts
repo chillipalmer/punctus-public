@@ -10,7 +10,7 @@
  * rules (rules.ts harmonyAt) judge the succession of chords.
  */
 import { classify, interval, melodic, motion, type Interval } from "../../music/intervals";
-import { midi, pitchName, type Pitch } from "../../music/pitch";
+import { dia, midi, pitchName, type Pitch } from "../../music/pitch";
 import type { Severity } from "../types";
 import {
   label,
@@ -37,7 +37,8 @@ const DOMINANTS = new Set(["V", "vii°"]);
 /** The 1:1 rules this checker replaces for the counterpoint line. */
 const RESOLVED_HERE = new Set(["TN.LT.RESOLUTION", "TN.SEVENTH.RESOLUTION"]);
 
-const step = (a: Pitch, b: Pitch): boolean => midi(a) !== midi(b) && interval(a, b).size === 2;
+const step = (a: Pitch, b: Pitch): boolean =>
+  Math.abs(dia(a) - dia(b)) === 1 && midi(a) !== midi(b);
 const dir = (a: Pitch, b: Pitch): number => Math.sign(midi(b) - midi(a));
 const leap = (a: Pitch, b: Pitch): boolean => !step(a, b) && midi(a) !== midi(b);
 
@@ -331,7 +332,7 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
     }
     return rs.length ? rs : [null];
   });
-  const ctx: Ctx = { inp, cf, n, fragment, sev };
+  const ctx: Ctx = { inp, cf, n, fragment, sev, lower: cf.slice(), upper: cf.slice() };
   const path = bestPath(ctx, cands);
   for (let i = 0; i < (prefix ? n - 1 : n); i++)
     for (const f of beatRules(ctx, path, i))
@@ -351,6 +352,9 @@ interface Ctx {
   n: number;
   fragment: boolean;
   sev: SeverityOf;
+  /** Scratch principal lines (beatRules sets the beats it reads). */
+  lower: Pitch[];
+  upper: Pitch[];
 }
 
 interface BeatFinding {
@@ -375,16 +379,16 @@ function beatRules(ctx: Ctx, path: readonly (BeatReading | null)[], i: number): 
   const nxt = i < n - 1 ? at(i + 1) : null;
   if (cur === null)
     push("TN2.BEAT.ESSENTIAL", "no chord holds the cantus note and a consonant counterpoint note");
-  // the principal lines, under the readings in the path
-  const lower: Pitch[] = [];
-  const upper: Pitch[] = [];
-  for (let x = 0; x < n; x++) {
+  // the principal lines, under the readings in the path: the harmony rules of beat i read
+  // only beats i-1 to i+1, so only those are set (the arrays are shared, for speed)
+  const { lower, upper } = ctx;
+  for (let x = Math.max(0, i - 1); x < Math.min(n, i + 2); x++) {
     const r = path[x] ?? null;
     const b = beats[x] as Pitch[];
     const p = b[r !== null ? r.principal : 0] as Pitch;
     const c = cf[x] as Pitch;
-    lower.push(cfPosition === "lower" ? c : p);
-    upper.push(cfPosition === "lower" ? p : c);
+    lower[x] = cfPosition === "lower" ? c : p;
+    upper[x] = cfPosition === "lower" ? p : c;
   }
   const hctx = {
     key,

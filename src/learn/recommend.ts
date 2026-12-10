@@ -142,6 +142,17 @@ export const RULE_LESSON: Readonly<Record<string, string>> = {
   "TN.MEL.INTERVAL": "10.3",
   "TN.MINOR.SIX_SEVEN": "10.3",
   "TN.KEY.CHROMATIC": "10.3",
+  "TN2.NHT.UNRESOLVED": "11.1",
+  "TN2.BEAT.ESSENTIAL": "11.1",
+  "TN2.PARALLEL": "11.1",
+  "TN2.PARALLEL.OFFBEAT": "11.1",
+  "TN2.PERFECT.DIRECT": "11.1",
+  "TN2.MEL.STEP_LEAP": "11.1",
+  "TN2.LINE.ARPEGGIO": "11.1",
+  "TN2.MEL.LEAPS": "11.2",
+  "TN2.MEL.LEAP_TURN": "11.2",
+  "TN.SPACING.WIDE": "11.2",
+  "TN2.MEL.ANTICIPATED": "11.3",
 };
 
 /** Rules no lesson teaches yet. Each needs a lesson before it can be recommended. */

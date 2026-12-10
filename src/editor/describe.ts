@@ -4,7 +4,7 @@
  */
 import { interval, type Interval } from "../music/intervals";
 import type { Pitch } from "../music/pitch";
-import type { NoteRef, Score, Voice } from "../model/types";
+import type { MusicEvent, NoteRef, Score, Voice } from "../model/types";
 import { placeOf, where5 } from "../model/place";
 import { locate } from "./editor";
 import { barCount, barOf, eventAt } from "../engraving/layout";
@@ -112,7 +112,9 @@ export function describeSelection(score: Score, ref: NoteRef | null): string {
   const parts = [
     score.frame.kind === "key" && (score.context?.species ?? 1) === 1
       ? `Beat ${index + 1} of ${voice.events.length} (${beatPlace(score, event)}), ${voice.name.toLowerCase()}: ${contentOf(voice, index)}.`
-      : `Bar ${bar + 1} of ${barCount(score)}${half}, ${voice.name.toLowerCase()}: ${contentOf(voice, index)}.`,
+      : score.frame.kind === "key"
+        ? `${floridPlace(score, event)}, ${voice.name.toLowerCase()}: ${contentOf(voice, index)}.`
+        : `Bar ${bar + 1} of ${barCount(score)}${half}, ${voice.name.toLowerCase()}: ${contentOf(voice, index)}.`,
   ];
   const before = voice.events[index - 1];
   if (event.kind === "note" && before?.kind === "note" && before.tieToNext)
@@ -148,4 +150,24 @@ export function describeScore(score: Score): string {
           .join(", ")}.`,
     )
     .join(" ");
+}
+
+/** Tonal florid: "Beat 3 of 9, note 2 of 4 (bar 1, third beat)", by the cantus's beats. */
+function floridPlace(score: Score, event: MusicEvent): string {
+  const cf = score.voices.find((v) => v.role === "cantus");
+  const cpt = score.voices.find((v) => v.role === "counterpoint");
+  const t = event.onset.n / event.onset.d + 1e-9;
+  const num = (r: { n: number; d: number }) => r.n / r.d;
+  const b = cf
+    ? cf.events.findIndex((c) => num(c.onset) <= t && t < num(c.onset) + num(c.duration))
+    : -1;
+  const c = cf?.events[b];
+  if (!cf || !cpt || !c) return `Bar ${Math.floor(t) + 1}`;
+  const group = cpt.events.filter(
+    (x) =>
+      num(x.onset) >= num(c.onset) - 1e-9 && num(x.onset) < num(c.onset) + num(c.duration) - 1e-9,
+  );
+  const k = group.findIndex((x) => x === event || x.id === event.id);
+  const note = group.length > 1 && k >= 0 ? `, note ${k + 1} of ${group.length}` : "";
+  return `Beat ${b + 1} of ${cf.events.length}${note} (${beatPlace(score, c)})`;
 }

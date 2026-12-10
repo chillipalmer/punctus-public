@@ -29,8 +29,12 @@ export function SelectionCard({ score, selection }: { score: Score; selection: N
     event.kind === "note" && against?.kind === "note" ? interval(event.pitch, against.pitch) : null;
   const cls = iv ? classify(iv) : null;
   // the tonal stage counts beats: one note on each
-  const tonal = score.frame.kind === "key" && (score.context?.species ?? 1) === 1;
-  const index = voice.events.indexOf(event);
+  const tonal = score.frame.kind === "key";
+  // in florid counterpoint a beat holds several notes: count the cantus's
+  const cantus = score.voices.find((v) => v.role === "cantus") ?? voice;
+  const index = tonal
+    ? Math.max(0, cantus.events.indexOf(eventAt(cantus.events, time) ?? event))
+    : voice.events.indexOf(event);
   return (
     <section className="selection-card" aria-label="Selected bar">
       <h2>Selected</h2>
@@ -39,7 +43,7 @@ export function SelectionCard({ score, selection }: { score: Score; selection: N
           <dt>{tonal ? "Beat" : "Bar"}</dt>
           <dd>
             {tonal ? index + 1 : barOf(event) + 1}
-            <span className="of"> of {tonal ? voice.events.length : barCount(score)}</span>
+            <span className="of"> of {tonal ? cantus.events.length : barCount(score)}</span>
           </dd>
         </div>
         <div>

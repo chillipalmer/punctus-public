@@ -49,3 +49,29 @@ test("Course B's lessons show the harmony under their examples", async ({ page }
   await expect(model.getByTestId("numeral")).toHaveCount(9);
   await expect(model.getByTestId("numeral").first()).toBeDisabled();
 });
+
+test("stage II: two notes a beat, judged by the chord each beat implies", async ({ page }) => {
+  await page.goto("/");
+  await ready(page);
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByTestId("settings").getByRole("radio", { name: /Tonal/ }).check();
+  await page.keyboard.press("Escape");
+  await ready(page);
+  await page.getByTestId("stage").locator('input[value="2:1"]').check();
+  await ready(page);
+  await expect(page.getByTestId("exercise-heading")).toContainText("Two notes against one");
+  // K1's 2:1 model below (fixtures/tonal-florid.json F2-K1-MODEL)
+  await enter(page, "E3 G3 F3 D3 E3 C3 E3 G3 F3 G3 A3 F3 E3 F3 G3 D3 C3");
+  await expect(page.getByTestId("numeral")).toHaveText([
+    "I6",
+    "ii6",
+    "I6",
+    "I6",
+    "IV",
+    "IV6",
+    "I6",
+    "V",
+    "I",
+  ]);
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
+});

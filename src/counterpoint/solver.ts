@@ -11,6 +11,7 @@ import { midi, pitch, pitchName, STEPS, type Alter, type Pitch } from "../music/
 import type { MusicEvent, Score, Voice } from "../model/types";
 import { analyse } from "./analysis";
 import { isTonal, tonalPrefixDead } from "./tonal/score";
+import { floridParts, floridPrefixDead, isFlorid } from "./tonal/floridScore";
 import { resolveProfile, type ResolvedProfile } from "./profiles";
 import type { Finding, Severity } from "./types";
 
@@ -80,6 +81,13 @@ export function counterpointLine(score: Score): (Pitch | null)[] {
 export function lineBars(score: Score): number[] {
   // a tonal 1:1 exercise reports findings by beat (rulebook-tonal.md T.METRE): each beat counts
   if (isTonal(score)) return lineEvents(score).map((_, i) => i);
+  // tonal florid: by the cantus beat each note falls in
+  if (isFlorid(score)) {
+    const parts = floridParts(score);
+    const beatOf = new Map<string, number>();
+    parts?.events.forEach((b, i) => b.forEach((e) => beatOf.set(e.id, i)));
+    return lineEvents(score).map((e) => beatOf.get(e.id) ?? 0);
+  }
   return lineEvents(score).map((e) => Math.floor(e.onset.n / e.onset.d));
 }
 
@@ -519,11 +527,17 @@ export function solve(req: SolveRequest): SolveResult {
   };
 
   const tonal = isTonal(score);
+  const florid = isFlorid(score);
   const prefixBad = (trial: (Pitch | null)[]): boolean => {
     let filled = 0;
     while (filled < n && trial[filled] !== null) filled++;
     if (flatsBad(trial, filled)) return true;
     const sc = withLine(score, trial);
+    // tonal florid: the reference checker's prefix test (tools/tn2_reference.py search)
+    if (florid && !req.ignore?.size) {
+      const dead = floridPrefixDead(sc, profile, req.avoid ?? ["error"]);
+      if (dead || filled < n) return dead;
+    }
     // a tonal exercise: the harmony of the prefix may already rule every completion out
     if (
       tonal &&
@@ -549,7 +563,10 @@ export function solve(req: SolveRequest): SolveResult {
       const key = new Map(
         dom.map((p) => [
           p,
-          (prev ? Math.abs(midi(p) - midi(prev)) : 0) + (p.alter !== 0 ? 3 : 0) + rand() * 7,
+          (prev ? Math.abs(midi(p) - midi(prev)) : 0) +
+            (p.alter !== 0 ? 3 : 0) +
+            // tonal florid lines move mostly by step: a smaller jitter keeps them so
+            rand() * (florid ? 4 : 7),
         ]),
       );
       const sorted = dom.sort((a, b) => (key.get(a) as number) - (key.get(b) as number));

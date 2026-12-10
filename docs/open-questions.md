@@ -125,7 +125,7 @@ Status: Phase 0 draft 3 (2026-12-03); second-species questions Q20–Q28 and thi
 | Q83 | Symmetrical parallels on weak notes (p.48: "possible"). | Kennan: possible, not if the strong beats are dissonant (n.3). | Suggestion; warning with a dissonance on either beat (TN2.PARALLEL.OFFBEAT). | Keep. |
 | Q84 | Which 1:1 vertical rules carry over to 2:1-4:1? | Kennan states the placement of fifths and octaves for 1:1 (p.37); his 2:1 examples put octaves on offbeats (Ex.17c). | Dropped: TN.VERT.FIFTH, TN.VERT.OCTAVE. Kept on the beat: similar motion into a perfect interval (with Ex.4d), d5 to P5, crossing, spacing on the principal vertical [I]. | Keep. |
 | Q85 | A bass that leaps to the chord's fifth within the beat: an implied 6/4? | Gauldin 18c Ex.5-2A: yes, unless two sonorities are involved. Kennan p.26: chord repetition is one of the 6/4's uses. | No: the position comes from the principal vertical (F.PRINCIPAL). | Keep, following Kennan. |
-| Q86 | Which exercises in 2:1-4:1? | The Workbook's cantus are in quarters (some eighths), its 3:1 in compound metre. | Punctus's metred cantus (one note per beat) and the whole-note tonal cantus, each ratio and side offered only where the solver finds a clean solution. | Keep. |
+| Q86 | Which exercises in 2:1-4:1? | The Workbook's cantus are in quarters (some eighths), its 3:1 in compound metre. | Punctus's metred cantus K1–K10 (one note per beat), on the side each has in 1:1, each ratio offered only where the solver found an answer with no error or warning, kept with the exercise. The whole-note tonal cantus are not offered in 2:1–4:1 yet: in Kennan's model the cantus moves on the beat, and a whole-note bar of one beat has no metre to judge. | Keep. |
 
 ## Source gaps to close
 

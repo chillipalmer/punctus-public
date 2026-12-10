@@ -59,6 +59,7 @@ import type { Position } from "../library/exercises";
 import { SettingsPanel } from "./SettingsPanel";
 import { isTernary } from "../model/ternary";
 import { isTonal, pinOptions } from "../counterpoint/tonal/score";
+import { floridPinOptions, floridRatio, isFlorid } from "../counterpoint/tonal/floridScore";
 import { pinOf } from "../model/operations";
 import { keyName, keyOf } from "../counterpoint/tonal/key";
 
@@ -113,8 +114,16 @@ export function commandForKey(
 const now = () => new Date().toISOString();
 
 /** Room per bar: two half notes need room for an accidental each, four quarters more. */
-function barWidthFor(species: unknown, space: number, ternary = false, beats = 0): number {
-  // the tonal stage: one note per beat, each with room for an accidental
+function barWidthFor(
+  species: unknown,
+  space: number,
+  ternary = false,
+  beats = 0,
+  ratio = 1,
+): number {
+  // the tonal stage: one note per beat, each with room for an accidental; in florid
+  // counterpoint `ratio` notes a beat, packed a little closer
+  if (beats > 0 && ratio > 1) return space * (4 + beats * ratio * (ratio === 4 ? 2.6 : 3));
   if (beats > 0) return space * (4 + 4 * beats);
   if (species === 2 && ternary) return space * 16; // 3:1: three half notes
   if (species === 2 || species === 4) return space * 12;
@@ -503,7 +512,8 @@ export function Workspace({
   const third = species === 3;
   const fourth = species === 4;
   const fifth = species === 5;
-  const tonal = isTonal(state.score);
+  const florid = isFlorid(state.score);
+  const tonal = isTonal(state.score) || florid;
   const hidden = answer !== null && !spotted; // spot the error: no feedback until found
   const visible = !hidden && (mode === "guided" || submitted === state.score) ? analysis : null;
   const summary = useMemo(
@@ -725,11 +735,12 @@ export function Workspace({
         space,
         isTernary(state.score),
         tonal ? state.score.metre.beats : 0,
+        florid ? floridRatio(state.score) : 1,
       ),
       footer: rowCount ? space * (MARKER_ROW * rowCount + 0.6) : 0,
       harmony: tonal && showNumerals,
     });
-  }, [state.score, rowCount, layoutSpecies, tonal, showNumerals]);
+  }, [state.score, rowCount, layoutSpecies, tonal, florid, showNumerals]);
   const referenceLayout = useMemo(
     () =>
       reference
@@ -762,7 +773,8 @@ export function Workspace({
     return {
       labels: a.harmony ?? [],
       pins: cantus.events.map(pinOf),
-      options: (beat: number) => pinOptions(displayed, beat),
+      options: (beat: number) =>
+        isFlorid(displayed) ? floridPinOptions(displayed, beat) : pinOptions(displayed, beat),
       onPin: (beat: number, label: string | null) => {
         const live = state.score.voices.find((v) => v.role === "cantus");
         const e = live?.events[beat];
@@ -860,10 +872,17 @@ export function Workspace({
     if (tonal && state.score.frame.kind === "key") {
       const k = keyOf(state.score.frame);
       const w = state.score.metre.written;
+      const r = florid ? floridRatio(state.score) : 1;
+      const [stage, title] =
+        r === 1
+          ? ["I", "Note against note"]
+          : r === 4
+            ? ["III", "Four notes against one"]
+            : ["II", r === 3 ? "Three notes against one" : "Two notes against one"];
       return {
-        eyebrow: "Tonal counterpoint (Kennan) · Stage I",
-        title: "Note against note",
-        sub: `${keyName(k)}${w ? `, ${w.top}/${w.bottom}` : ", whole notes"}, judged by the harmony the voices imply`,
+        eyebrow: `Tonal counterpoint (Kennan) · Stage ${stage}`,
+        title,
+        sub: `${keyName(k)}${w ? `, ${w.top}/${w.bottom}` : ", whole notes"}, judged by the harmony ${r === 1 ? "the voices imply" : "each beat implies"}`,
       };
     }
     const name = ["", "First", "Second", "Third", "Fourth", "Fifth"][sp] ?? "First";
@@ -968,7 +987,7 @@ export function Workspace({
                   : state.score.context?.species === 2
                     ? 2
                     : 1,
-          ternary: isTernary(state.score),
+          ternary: isTernary(state.score) || (florid && floridRatio(state.score) === 3),
         }}
         classExercises={cls?.exercises ?? []}
         ownFinished={ownFinished}

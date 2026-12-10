@@ -155,7 +155,7 @@ export function exampleScore(
   };
 }
 
-/** A Course B example: two voices in a key, one note per beat, every note locked. */
+/** A Course B example: two voices in a key, one note per beat (or `ratio`), every note locked. */
 export function tonalExampleScore(ex: Example): Score {
   const t = ex.tonal;
   if (!t) throw new RangeError(`${ex.id} is not a tonal example`);
@@ -170,6 +170,7 @@ export function tonalExampleScore(ex: Example): Score {
     cpt: t.cantus === "upper" ? lower : upper,
     ...(t.pins ? { harmony: t.pins } : {}),
     fragment: t.fragment ?? false,
+    ...(t.ratio ? { ratio: t.ratio } : {}),
   });
   return {
     ...score,

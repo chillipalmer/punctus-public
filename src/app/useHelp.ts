@@ -7,8 +7,11 @@ import { useEffect, useState } from "react";
 import type { Analysis } from "../counterpoint/analysis";
 import type { Place } from "../counterpoint/corrections";
 import type { RankedSolution } from "../counterpoint/solutions";
-import { counterpointLine } from "../counterpoint/solver";
+import { counterpointLine, withLine } from "../counterpoint/solver";
+import { analyse } from "../counterpoint/analysis";
 import type { Score } from "../model/types";
+import { floridAnswer } from "../library/kennan";
+import { pitchName, type Pitch } from "../music/pitch";
 import { Cancelled, run, runSolutions } from "../solver/client";
 import type { CorrectionResult } from "../solver/protocol";
 
@@ -82,7 +85,20 @@ export function useDeadEnd(score: Score, analysis: Analysis, enabled: boolean): 
   return r && r !== "idle" ? r : null;
 }
 
-/** Other solutions for the same cantus, once asked for. */
+/**
+ * Other solutions for the same cantus, once asked for. A tonal florid exercise also has the
+ * answer Punctus keeps for it (library/kennan.ts), which the search may not reach in time: it is
+ * listed after the answers found, or alone when the search finds none.
+ */
 export function useSolutions(score: Score, asked: boolean): Pending<RankedSolution[]> | "idle" {
-  return useJob(score, asked ? "solutions" : null, (s) => runSolutions(s, 5));
+  const r = useJob(score, asked ? "solutions" : null, (s) => runSolutions(s, 5));
+  const kept = floridAnswer(score);
+  if (r === "idle" || r === undefined || !kept) return r;
+  const same = (x: RankedSolution) =>
+    x.line.length === kept.length &&
+    x.line.every((p, i) => pitchName(p) === pitchName(kept[i] as Pitch));
+  const list = r ?? [];
+  if (list.some(same)) return list;
+  const remarks = analyse(withLine(score, kept)).findings.length;
+  return [...list, { line: kept, preference: 0, remarks }];
 }
