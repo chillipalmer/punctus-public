@@ -1,13 +1,13 @@
 import { useEffect, useState, type ChangeEvent } from "react";
 import { exportBackup, importBackup } from "../persistence/backup";
-import { EXPLANATIONS } from "../feedback/explanations";
+import { ruleTitle } from "../feedback/explanations";
 import { progress, type Progress } from "../persistence/progress";
 import type { Store } from "../persistence/store";
 
 const when = (iso: string) =>
   new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 
-const ruleName = (id: string) => EXPLANATIONS[id]?.title ?? id;
+const ruleName = ruleTitle;
 
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
 

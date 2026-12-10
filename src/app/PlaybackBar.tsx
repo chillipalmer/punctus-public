@@ -4,6 +4,8 @@ import type { Playback } from "./usePlayback";
 
 interface Props {
   player: Playback;
+  /** What the tempo counts: "half notes", or the written metre's beat ("quarter notes"). */
+  beatName?: string;
   voices: readonly Voice[];
   /** Whether a version B has been kept for comparison. */
   kept: boolean;
@@ -13,7 +15,15 @@ interface Props {
 }
 
 /** Play, stop, loop, tempo, the sound, the per-voice mixer and A/B comparison (Brief §18, AC6). */
-export function PlaybackBar({ player, voices, kept, hear, onKeep, onHear }: Props) {
+export function PlaybackBar({
+  player,
+  voices,
+  kept,
+  hear,
+  onKeep,
+  onHear,
+  beatName = "half notes",
+}: Props) {
   return (
     <section className="playback" aria-label="Playback">
       <div className="playback-main">
@@ -43,9 +53,11 @@ export function PlaybackBar({ player, voices, kept, hear, onKeep, onHear }: Prop
             step={4}
             value={player.bpm}
             onChange={(e) => player.setBpm(Number(e.target.value))}
-            aria-valuetext={`${player.bpm} half notes per minute`}
+            aria-valuetext={`${player.bpm} ${beatName} per minute`}
           />{" "}
-          <output>{player.bpm} half notes a minute</output>
+          <output>
+            {player.bpm} {beatName} a minute
+          </output>
         </label>
         <SoundPicker />
       </div>

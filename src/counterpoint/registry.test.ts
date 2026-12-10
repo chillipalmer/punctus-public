@@ -6,6 +6,7 @@ import { analyse } from "./analysis";
 import { PARAM_NAMES, SEVERITY_OPTIONS } from "./params";
 import { PROFILES, resolveProfile } from "./profiles";
 import { RULES, RULES_BY_ID } from "./rules";
+import { TONAL_RULES } from "./tonal/rules";
 
 const rulebook = readFileSync("docs/counterpoint-rulebook.md", "utf8");
 /** Rule ids the rulebook names (headings, the CF table and cross-references). */
@@ -52,10 +53,20 @@ describe("profiles", () => {
   it("names only real rules and parameters", () => {
     for (const p of Object.values(PROFILES)) {
       for (const id of Object.keys(p.rules))
-        expect(RULES_BY_ID.has(id), `${p.id}: ${id}`).toBe(true);
+        expect(RULES_BY_ID.has(id) || id in TONAL_RULES, `${p.id}: ${id}`).toBe(true);
       for (const k of Object.keys(p.params)) expect(PARAM_NAMES, `${p.id}: ${k}`).toContain(k);
     }
     for (const rule of Object.values(SEVERITY_OPTIONS)) expect(RULES_BY_ID.has(rule)).toBe(true);
+  });
+
+  it("kennan-tonal-1to1 gives every tonal rule and case a severity", () => {
+    const p = resolveProfile({ id: "kennan-tonal-1to1", version: "" });
+    for (const [id, cases] of Object.entries(TONAL_RULES)) {
+      const s = p.rules[id];
+      expect(s?.enabled, id).toBe(true);
+      if (cases) for (const c of cases) expect(s?.cases?.[c], `${id} ${c}`).toBeDefined();
+      else expect(s?.severity, id).toBeDefined();
+    }
   });
 
   it("fux-literal accepts a final fifth that strict-fux-2v rejects", () => {
@@ -74,10 +85,22 @@ describe("profiles", () => {
     const f = firstSpecies.find((x) => x.params?.consecutive_perfect_contrary === "error");
     expect(f).toBeDefined();
     const score = fixtureToScore(f!);
+    // the tonal profile judges key frames: the same notes in the major key on the final
+    const final = score.frame.kind === "mode" ? score.frame.final : "C";
+    const tonal = {
+      ...score,
+      frame: {
+        kind: "key" as const,
+        tonic: final,
+        tonicAlter: 0 as const,
+        quality: "major" as const,
+      },
+    };
     const hits = (id: string) =>
-      analyse({ ...score, profile: { id, version: "" } }).findings.filter(
-        (x) => x.ruleId === "CP1.PERFECT.CONSECUTIVE_CONTRARY",
-      );
+      analyse({
+        ...(id === "strict-fux-2v" ? score : tonal),
+        profile: { id, version: "" },
+      }).findings.filter((x) => x.ruleId === "CP1.PERFECT.CONSECUTIVE_CONTRARY");
     expect(hits("strict-fux-2v")).toHaveLength(0);
     expect(hits("kennan-tonal-1to1").map((x) => x.severity)).toEqual(["error"]);
   });

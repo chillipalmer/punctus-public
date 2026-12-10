@@ -49,6 +49,8 @@ export function FeedbackPanel({
   emptyText,
 }: Props) {
   const list = useRef<HTMLOListElement>(null);
+  // the tonal stage counts beats: one note on each
+  const unit = score.frame.kind === "key" && (score.context?.species ?? 1) === 1 ? "beat" : "bar";
 
   // a marker picked on the score brings its entry into view
   useEffect(() => {
@@ -79,7 +81,7 @@ export function FeedbackPanel({
       ? countsText(summary.counts)
       : [2, 3, 4, 5].includes(Number(score.context?.species))
         ? `${countsText(summary.counts)} so far. ${summary.emptyBars} ${summary.emptyBars === 1 ? "note" : "notes"} still to write.`
-        : `${countsText(summary.counts)} so far. ${summary.emptyBars} ${summary.emptyBars === 1 ? "bar is" : "bars are"} still empty.`;
+        : `${countsText(summary.counts)} so far. ${summary.emptyBars} ${summary.emptyBars === 1 ? `${unit} is` : `${unit}s are`} still empty.`;
 
   return (
     <section className="feedback" aria-labelledby="feedback-title" data-testid="feedback">
@@ -121,8 +123,8 @@ export function FeedbackPanel({
                   <span className="finding-title">{title}</span>
                   <span className="finding-bars">
                     {f.bars[0] === f.bars[1]
-                      ? `bar ${f.bars[0]}`
-                      : `bars ${f.bars[0]}–${f.bars[1]}`}
+                      ? `${unit} ${f.bars[0]}`
+                      : `${unit}s ${f.bars[0]}–${f.bars[1]}`}
                   </span>
                 </button>
                 <p className="finding-text">{text}</p>

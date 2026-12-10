@@ -63,10 +63,17 @@ export type TonalFrame =
   | { kind: "key"; tonic: Step; tonicAlter: -1 | 0 | 1; quality: "major" | "minor" }
   | { kind: "none" };
 
+/**
+ * Time is counted in bars: every bar lasts 1 (model/ternary.ts), and `beatUnit` is a beat's share
+ * of the bar. `written` is the time signature an engraving shows, where it is not implied (the
+ * tonal stage: 4/4, 3/4, 2/2, 4/2). `pickup` is the length of an incomplete first bar, in bars:
+ * its notes then start at 1 − pickup, so bar lines stay on whole numbers.
+ */
 export interface Metre {
   beats: number;
   beatUnit: Rational;
   pickup?: Rational;
+  written?: { top: number; bottom: number };
 }
 export interface Tempo {
   onset: Rational;

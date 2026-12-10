@@ -1,24 +1,253 @@
 {
   "id": "kennan-tonal-1to1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "draft",
   "basedOn": {
     "id": "strict-fux-2v",
     "version": "1.0.0"
   },
-  "label": "Tonal 1:1 (Kennan) \u2014 draft",
-  "description": "Course B, two-voice 1:1 in major and minor (Kennan; Gauldin 18c). Draft: it sets only the difference that rule-profile-comparison.md \u00a73 states outright (consecutive perfects by contrary motion are an error, Gauldin 18c pp.46\u201347). The rest of \u00a72 (crossing, repeated notes, leap list, cadences) needs the harmony layer and tonal frames, Phase 7.",
+  "label": "Tonal (Kennan)",
+  "description": "Course B: two-voice species in major and minor after Kennan's Counterpoint (4th ed.), with Gauldin 18c where Kennan is silent. Stage I, note against note, one note per beat in a metre, judged by the harmony the two voices imply (docs/rulebook-tonal.md). Shared rules keep only what rulebook-tonal.md §3.6 lists.",
   "sources": ["Kennan", "Gauldin 18c"],
   "appliesTo": {
     "voices": [2],
     "species": [1],
     "frames": ["key"]
   },
-  "params": {},
+  "params": {
+    "max_parallel_imperfect_run": 4,
+    "leap_recovery_min_semis": 8
+  },
   "rules": {
+    "CP1.VERT.DISSONANCE": {
+      "enabled": false
+    },
+    "CP1.SPACING.TWELFTH": {
+      "enabled": false
+    },
+    "CP1.SPACING.SUSTAINED": {
+      "enabled": false
+    },
+    "CP1.PERFECT.LEAP_INTO_OCTAVE": {
+      "enabled": false
+    },
+    "CP1.UNISON.LEFT_BY_SKIP": {
+      "enabled": false
+    },
+    "CP1.BATTUTA": {
+      "enabled": false
+    },
+    "CP1.CROSS_RELATION.CHROMATIC": {
+      "enabled": false
+    },
+    "CP1.CROSS_RELATION.TRITONE": {
+      "enabled": false
+    },
+    "CP1.OVERLAP": {
+      "enabled": false
+    },
+    "MEL.INTERVAL.FORBIDDEN": {
+      "enabled": false
+    },
+    "MEL.REPEAT.TRIPLE": {
+      "enabled": false
+    },
+    "MEL.REPEAT.COUNT": {
+      "enabled": false
+    },
+    "MEL.FLAT.MIXED": {
+      "enabled": false
+    },
+    "CP1.CLIMAX.COINCIDENT": {
+      "enabled": false
+    },
+    "CP1.CROSSING.EXTENDED": {
+      "enabled": false
+    },
+    "CP1.MODE.FICTA_NONCADENTIAL": {
+      "enabled": false
+    },
+    "CP1.MODE.CHROMATIC": {
+      "enabled": false
+    },
+    "CP1.OPEN.INTERVAL": {
+      "enabled": false
+    },
+    "CP1.CLOSE.INTERVAL": {
+      "enabled": false
+    },
+    "CP1.CAD.PENULT_INTERVAL": {
+      "enabled": false
+    },
+    "CP1.CAD.APPROACH": {
+      "enabled": false
+    },
+    "CP1.CAD.LEADING_TONE": {
+      "enabled": false
+    },
+    "MEL.LEADING_TONE.SKIP_UP": {
+      "enabled": false
+    },
+    "MEL.CLIMAX.LEADING_TONE": {
+      "enabled": false
+    },
+    "CF.ENDS.TONIC": {
+      "enabled": false
+    },
+    "CF.ENDS.SAME_OCTAVE": {
+      "enabled": false
+    },
+    "CF.END.STEP_DOWN": {
+      "enabled": false
+    },
+    "CF.END.LEAP_BEFORE": {
+      "enabled": false
+    },
+    "CF.RANGE": {
+      "enabled": false
+    },
+    "CF.CLIMAX.SINGLE": {
+      "enabled": false
+    },
+    "CF.REPEAT": {
+      "enabled": false
+    },
+    "CF.INTERVAL": {
+      "enabled": false
+    },
+    "CF.LEAP.TURN": {
+      "enabled": false
+    },
+    "CF.LEAP.COUNT": {
+      "enabled": false
+    },
+    "CF.PITCH.DOMINANT": {
+      "enabled": false
+    },
+    "CF.SEQUENCE": {
+      "enabled": false
+    },
+    "CF.CLIMAX.POSITION": {
+      "enabled": false
+    },
+    "CF.VARIETY": {
+      "enabled": false
+    },
+    "CF.CADENCE.CROSS": {
+      "enabled": false
+    },
+    "LESSON.NO_CROSSING": {
+      "enabled": false
+    },
     "CP1.PERFECT.CONSECUTIVE_CONTRARY": {
       "enabled": true,
       "severity": "error"
+    },
+    "CP1.VERT.UNISON_INTERIOR": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "TN.VERT.DISSONANT": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.VERT.FIFTH": {
+      "enabled": true,
+      "severity": "suggestion"
+    },
+    "TN.VERT.OCTAVE": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "TN.VERT.DOUBLED_LT": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.VERT.DOUBLED_THIRD": {
+      "enabled": true,
+      "severity": "suggestion"
+    },
+    "TN.CROSSING": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.PERFECT.DIM_TO_PERFECT": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.HARM.SIX_FOUR": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.HARM.SIX_FOUR_LEAP": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.HARM.SIX_FOUR_DEGREE": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.HARM.MEDIANT_SIX": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.HARM.RETROGRESSION": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.HARM.PIN": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.LT.RESOLUTION": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.SEVENTH.RESOLUTION": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.OPEN.TONIC": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "TN.CAD.FINAL": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.CAD.DOMINANT": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.CAD.APPROACH": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.MEL.REPEAT": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.MINOR.SIX_SEVEN": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "TN.KEY.CHROMATIC": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.HARM.HELD": {
+      "enabled": true,
+      "cases": {
+        "same-bass": "warning",
+        "bass-moves": "suggestion"
+      }
+    },
+    "TN.MEL.INTERVAL": {
+      "enabled": true,
+      "cases": {
+        "forbidden": "error",
+        "awkward": "warning"
+      }
     }
   }
 }

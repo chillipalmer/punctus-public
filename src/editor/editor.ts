@@ -49,6 +49,8 @@ export type Command =
   | { type: "toggle-tie" }
   /** Fifth species: the selected note's value, in eighths of a bar (8, 6, 4, 2 or 1). */
   | { type: "set-duration"; eighths: number }
+  /** A tonal exercise: pin a chord on a beat (the cantus note's ref), or unpin it with null. */
+  | { type: "pin"; ref: NoteRef; label: string | null }
   | { type: "undo" }
   | { type: "redo" };
 
@@ -208,6 +210,8 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
       return initialState(cmd.score);
     case "set-profile":
       return { ...state, score: { ...state.score, profile: cmd.profile } };
+    case "pin":
+      return run(state, { type: "pin", ref: cmd.ref, label: cmd.label });
     case "select": {
       if (cmd.ref === null) return { ...state, selection: null, notice: null };
       const why = canEdit(state, cmd.ref);

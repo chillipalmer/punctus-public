@@ -14,14 +14,16 @@ import {
 } from "react";
 import type { Layout } from "../engraving/layout";
 import { scrollBehavior } from "./motion";
-import { barSpanX } from "./ScoreView";
+import { spanX } from "./ScoreView";
+import type { Score } from "../model/types";
 
 interface Props {
   /** The scrolling box around the score. */
   scroller: RefObject<HTMLElement | null>;
   layout: Layout;
-  /** The bars the hint is about (1-based, inclusive). */
+  /** The bars the hint is about (1-based, inclusive; beats in a tonal exercise). */
   bars: readonly [number, number];
+  score: Score;
   onClose: () => void;
   children: ReactNode;
 }
@@ -29,12 +31,12 @@ interface Props {
 /** Keeps the pointer this far from the card's corners, in pixels. */
 const CARET_INSET = 18;
 
-export function HintPopover({ scroller, layout, bars, onClose, children }: Props) {
+export function HintPopover({ scroller, layout, bars, score, onClose, children }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ left: number; caret: number } | null>(null);
   const [b0, b1] = bars;
-  const { x0, x1 } = barSpanX(layout, b0, b1);
+  const { x0, x1 } = spanX(layout, score, b0, b1);
   const mid = (x0 + x1) / 2;
 
   // where the bars are on screen, relative to the card's own row

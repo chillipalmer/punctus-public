@@ -96,6 +96,8 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
   const signature = keySignature(score.frame);
   // 3:1 counts time in bars (model/ternary.ts): a third is a half note, the bar a dotted whole
   const ternary = isTernary(score);
+  // the tonal stage writes its metre: a bar lasts top/bottom whole notes
+  const written = score.metre.written;
   const fifths = signatureFifths(score.frame);
   const noteheads = new Map<string, NoteheadPosition>();
   const firstStaves: InstanceType<VF["Stave"]>[] = [];
@@ -113,6 +115,7 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
         );
         if (fifths !== 0) stave.addKeySignature(KEY_FOR_FIFTHS[fifths] ?? "C");
         if (ternary) stave.addTimeSignature("3/2");
+        else if (written) stave.addTimeSignature(`${written.top}/${written.bottom}`);
         firstStaves.push(stave);
       }
       if (i === layout.bars - 1) stave.setEndBarType(vf.BarlineType.END);
@@ -132,11 +135,22 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
           if (e.kind === "slot") return;
           const eighths = ternary
             ? (e.duration.n * 12) / e.duration.d
-            : (e.duration.n * 8) / e.duration.d;
-          // fifth species adds eighths (drawn with flags, as in a vocal part) and the dotted half
+            : written
+              ? (e.duration.n * 8 * written.top) / (e.duration.d * written.bottom)
+              : (e.duration.n * 8) / e.duration.d;
+          // fifth species adds eighths (drawn with flags, as in a vocal part) and the dotted half;
+          // the tonal stage a dotted quarter, and a breve for the last bar of 4/2
           const code =
-            eighths === 1 ? "8" : eighths === 2 ? "q" : eighths === 4 || eighths === 6 ? "h" : "w";
-          const dotted = eighths === 6 || eighths === 12;
+            eighths === 1
+              ? "8"
+              : eighths === 2 || eighths === 3
+                ? "q"
+                : eighths === 4 || eighths === 6
+                  ? "h"
+                  : eighths === 16
+                    ? "1/2"
+                    : "w";
+          const dotted = eighths === 3 || eighths === 6 || eighths === 12;
           if (e.kind === "rest") {
             const rest = new vf.StaveNote({
               keys: [restKey(voice)],

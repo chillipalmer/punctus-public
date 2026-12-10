@@ -8,6 +8,7 @@ import { dia, parsePitch, pitch, STEPS, type Pitch, type Step } from "../music/p
 import type { Clef, MusicEvent, Score, VoiceId } from "../model/types";
 import type { Rational } from "../music/rational";
 import { isTernary } from "../model/ternary";
+import { signatureFifths } from "../music/scales";
 
 /** The written pitch on each clef's top line. treble-8vb is written as treble, sounding an octave lower. */
 const TOP_LINE: Readonly<Record<Clef, Pitch>> = {
@@ -43,6 +44,8 @@ export interface Layout {
   splits: number[];
   /** y where the marker lane under the last stave starts (it runs to `height`). */
   footerY: number;
+  /** A tonal exercise: y of the row of Roman numerals under the staves, above the markers. */
+  harmonyY?: number;
   width: number;
   height: number;
 }
@@ -52,6 +55,8 @@ export interface LayoutOptions {
   barWidth?: number;
   /** Height of a lane under the staves for feedback markers. */
   footer?: number;
+  /** Leave a row under the staves for the implied harmony (rulebook-tonal.md §2). */
+  harmony?: boolean;
 }
 
 /** Stave boxes start four spaces above their top line (VexFlow's default `space_above_staff_ln`). */
@@ -84,7 +89,11 @@ export function layoutScore(score: Score, opts: LayoutOptions = {}): Layout {
   const barWidth = opts.barWidth ?? space * 8;
   const left = space;
   // a 3:1 score also shows its 3/2 time signature (model/ternary.ts)
-  const header = isTernary(score) ? space * 9 : space * 7;
+  // a written time signature (3:1, the tonal stage) and a long key signature need more room
+  const fifths = Math.abs(signatureFifths(score.frame));
+  const header =
+    (isTernary(score) || score.metre.written ? space * 9 : space * 7) +
+    Math.max(0, fifths - 1) * space;
   const bars = barCount(score);
   const staffHeight = space * 4;
   const margin = space * 2;
@@ -100,6 +109,11 @@ export function layoutScore(score: Score, opts: LayoutOptions = {}): Layout {
     staves.push({ voiceId: v.id, clef: v.clef, staveY: topLineY - LINES_ABOVE * space, topLineY });
     cursor = topLineY + staffHeight + Math.max(space * 3, (r.down * space) / 2 + space);
   });
+  let harmonyY: number | undefined;
+  if (opts.harmony) {
+    harmonyY = cursor + space * 1.2;
+    cursor += space * 2.8;
+  }
   return {
     space,
     left,
@@ -108,6 +122,7 @@ export function layoutScore(score: Score, opts: LayoutOptions = {}): Layout {
     bars,
     staves,
     splits,
+    ...(harmonyY === undefined ? {} : { harmonyY }),
     footerY: cursor,
     width: left + header + bars * barWidth + space,
     height: cursor + (opts.footer ?? 0),

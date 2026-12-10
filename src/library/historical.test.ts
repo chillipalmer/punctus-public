@@ -1,5 +1,6 @@
 // Tonal historical examples (docs/historical-examples.md): Cherubini's model lessons, the tonal
 // library cantus they sit on, and the rule that each profile offers only its own style.
+import { KENNAN_SIDES } from "./kennan";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { analyse } from "../counterpoint/analysis";
@@ -66,7 +67,12 @@ describe("styles and profiles", () => {
     expect(profileStyles("salzer-schachter")).toEqual(["modal", "tonal"]);
     expect(profileStyles("kennan-tonal-1to1")).toEqual(["tonal"]);
     expect(libraryFor("strict-fux-2v")).toEqual(LIBRARY);
-    expect(libraryFor("kennan-tonal-1to1")).toEqual(TONAL_LIBRARY);
+    // the tonal stage offers its own metred cantus and the tonal ones with a Kennan solution
+    expect(
+      libraryFor("kennan-tonal-1to1")
+        .filter((e) => !e.metre)
+        .map((e) => e.id),
+    ).toEqual(TONAL_LIBRARY.filter((e) => KENNAN_SIDES[e.id]).map((e) => e.id));
     expect(libraryFor("salzer-schachter")).toEqual(ALL_CANTUS);
     expect(LIBRARY.every((e) => e.style === "modal")).toBe(true);
     expect(TONAL_LIBRARY.every((e) => e.style === "tonal" && e.key)).toBe(true);

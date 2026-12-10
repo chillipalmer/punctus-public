@@ -77,7 +77,7 @@ test("settings: the profile, theme and text size are kept", async ({ page }) => 
   await page.getByRole("button", { name: "Settings" }).click();
   const settings = page.getByTestId("settings");
   await expect(settings).toContainText("Use this with Fux's Gradus, or if you are not sure.");
-  await expect(settings.getByRole("radio", { name: /Tonal 1:1/ })).toBeDisabled();
+  await expect(settings.getByRole("radio", { name: /Tonal/ })).toBeEnabled();
   await settings.getByRole("radio", { name: /Fux, literal/ }).check();
   await settings.getByLabel("Dark").check();
   await settings.getByLabel("Larger").check();

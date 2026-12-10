@@ -11,8 +11,11 @@ import { authorOf, modelCitation, type HistoricalModel } from "../library/models
 export function Fixes({
   fixes,
   onApply,
+  score,
 }: {
   fixes: Pending<CorrectionResult[]> | "idle";
+  /** The exercise, so a repair names its notes as the exercise counts them (bars or beats). */
+  score?: Score;
   onApply: (c: CorrectionResult) => void;
 }) {
   if (fixes === "idle") return null;
@@ -34,7 +37,7 @@ export function Fixes({
   return (
     <ul className="fixes" data-testid="fixes">
       {fixes.map((c) => {
-        const text = changeText(c.changes);
+        const text = changeText(c.changes, score);
         return (
           <li key={text} data-changes={c.changes.length}>
             <span>{text}</span>{" "}

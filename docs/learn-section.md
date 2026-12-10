@@ -1,6 +1,6 @@
 # Learn section
 
-Status: milestones L1–L4 (2026-12-07), Unit 5 Second species (stage 3) Unit 6 Third species (stage 4) Unit 7 Fourth species (stage 5), Unit 8 Fifth species (stage 6) and Unit 9 Linking the species (2026-12-08). Stage 2 of the post-MVP roadmap. Brief §4 (Learn) and §5 (Course A).
+Status: milestones L1–L4 (2026-12-07), Unit 5 Second species (stage 3) Unit 6 Third species (stage 4) Unit 7 Fourth species (stage 5), Unit 8 Fifth species (stage 6) and Unit 9 Linking the species (2026-12-08); Course B Unit X Note against note in a key (2026-12-10). Stage 2 of the post-MVP roadmap. Brief §4 (Learn) and §5 (Course A).
 
 ## What is built
 
@@ -62,3 +62,9 @@ Each lesson is `draft` until the maintainer has reviewed it (roadmap decision 2)
 * An example can carry `link`: the frame it keeps, or the florid passage it is the frame of. It is then judged as an elaborate or reduce exercise too, so its findings include the LINK.* checks, and learn.test.ts checks them like any other.
 * A new drill kind, `frame` ("Find the frame", `src/learn/frameDrill.ts`), asks which note of a bar from Fux's florid figures carries the frame; `DrillSpec.species` chooses the species. Its answers come from the frame reading in `counterpoint/link.ts`, and frameDrill.test.ts checks every question on several seeds.
 
+
+## Course B, Unit X Note against note in a key
+
+* **10.1 Two voices, one harmony**, **10.2 Choosing the chords**, **10.3 Opening and closing in a key** (`src/learn/unit10.ts`), drafts for review. They follow Kennan's 1:1 chapter (`rulebook-tonal.md`); the list of units shows a "Course B" heading before them.
+* An example can carry `tonal` (key, metre, which voice is the cantus, optional pins and the expected reading). Its voices use the tonal fixture notation (one note per beat, bars separated by `|`). It is judged by the Kennan profile (`judgeTonal` in `src/learn/lines.ts`), and learn.test.ts checks its findings and, where given, the numerals Punctus reads. The numerals are shown under the example, read-only; pinned ones are marked.
+* Every TN rule is mapped to the lesson that teaches it (`recommend.ts`), so a learner's tonal errors suggest these lessons too.

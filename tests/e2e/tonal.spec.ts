@@ -1,0 +1,51 @@
+// The tonal stage (Kennan, note against note): the Tonal profile offers its own exercises, the
+// workspace writes the implied harmony under the staves, a numeral can be pinned, and Course B's
+// lessons show their numerals read-only.
+import { expect, test } from "@playwright/test";
+import { enter, ready } from "./support";
+
+test("a Kennan exercise shows the implied harmony and takes a pinned chord", async ({ page }) => {
+  await page.goto("/");
+  await ready(page);
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByTestId("settings").getByRole("radio", { name: /Tonal/ }).check();
+  await page.keyboard.press("Escape");
+  await ready(page);
+  await expect(page.getByTestId("exercise-heading")).toContainText("Note against note");
+  await expect(page.getByTestId("exercise-heading")).toContainText("C major, 4/4");
+
+  // K1's model counterpoint below: the numerals Kennan's reading gives
+  await enter(page, "E3 F3 C3 E3 F3 A3 E3 G3 C3");
+  await expect(page.getByTestId("numeral")).toHaveText([
+    "I6",
+    "ii6",
+    "I",
+    "I6",
+    "IV",
+    "IV6",
+    "I6",
+    "V",
+    "I",
+  ]);
+
+  // hear beat 5 as ii6 without its root instead: the pinned chord is judged
+  await page.locator('[data-testid=numeral][data-beat="5"]').click();
+  const options = page.getByTestId("pin-option");
+  await expect(options.first()).toBeVisible();
+  await options.filter({ hasText: /^ii6/ }).first().click();
+  await expect(page.locator('[data-testid=numeral][data-beat="5"]')).toHaveClass(/pinned/);
+  await expect(page.locator('[data-testid=numeral][data-beat="5"]')).toHaveText("ii6");
+
+  // the harmony row can be hidden
+  await page.getByTestId("show-numerals").click();
+  await expect(page.getByTestId("numeral")).toHaveCount(0);
+});
+
+test("Course B's lessons show the harmony under their examples", async ({ page }) => {
+  await page.goto("/#learn");
+  await expect(page.getByTestId("course-b")).toContainText("Tonal counterpoint");
+  await page.getByRole("button", { name: "10.1 Two voices, one harmony" }).click();
+  const model = page.getByTestId("ex-10.1-model");
+  await expect(model.getByTestId("numeral")).toHaveCount(9);
+  await expect(model.getByTestId("numeral").first()).toBeDisabled();
+});

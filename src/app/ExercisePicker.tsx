@@ -2,6 +2,7 @@ import { useState } from "react";
 import { findCantus, libraryFor } from "../library/cantus";
 import { cantusExercise } from "../library/drills";
 import { counterpointExercise, speciesExercise } from "../library/exercises";
+import { isTonalProfile, kennanExercise } from "../library/kennan";
 import { BANDS, FINALS, type Band } from "../library/generator";
 import {
   fuxFrame,
@@ -51,6 +52,16 @@ const TASKS: readonly [Task, string][] = [
 ];
 
 const ROMAN = ["", "I", "II", "III", "IV", "V"] as const;
+
+/** The tonal stage's steps (Kennan pp.35-77): [ratio, stage, name, built yet]. */
+const STAGES: readonly [string, string, string, boolean][] = [
+  ["1:1", "I", "Stage I, note against note", true],
+  ["2:1", "II", "Stage II, two notes against one", false],
+  ["3:1", "II", "Stage II, three notes against one", false],
+  ["4:1", "III", "Stage III, four notes against one", false],
+  ["sync", "IV", "Stage IV, syncopation", false],
+  ["div", "V", "Divided activity between the voices", false],
+];
 const SPECIES_NAME: Record<Species, string> = {
   1: "First species, note against note",
   2: "Second species, two notes against one",
@@ -140,6 +151,8 @@ export function ExercisePicker({
 }) {
   // each profile offers only the cantus that fit its style, modal or major/minor
   const offered = libraryFor(profile?.id);
+  // the tonal stage (Kennan): note against note in a key, on the side each cantus allows
+  const tonal = isTonalProfile(profile?.id);
   const [kind, setKind] = useState<Kind>(initial?.kind ?? "above");
   const [species, setSpecies] = useState<Species>(
     initial?.kind === "reduce" && initial.source.includes("|")
@@ -347,6 +360,16 @@ export function ExercisePicker({
       return;
     }
     if (src === GENERATE) return; // waits for the Generate button
+    if (e && tonal) {
+      const sides = e.kennan ?? ["above", "below"];
+      const side: Position = sides.includes(k as Position)
+        ? (k as Position)
+        : (sides[0] ?? "above");
+      if (side !== k) setKind(side);
+      if (side !== position) setPosition(side);
+      onLoad({ score: kennanExercise(e, side), kind: side, source: src });
+      return;
+    }
     if (e)
       onLoad({
         score: speciesExercise(e, k, sp, tern),
@@ -408,6 +431,7 @@ export function ExercisePicker({
                   type="radio"
                   name="kind"
                   value={t}
+                  disabled={tonal && t !== "counterpoint"}
                   checked={t === "counterpoint" ? counterpoint : kind === t}
                   onChange={() => {
                     setKind(k);
@@ -500,10 +524,13 @@ export function ExercisePicker({
                 offered.filter((x) => x.origin === "historical" && x.style === "modal"),
               ],
               [
-                "Historical, major and minor",
+                tonal ? "Historical, whole notes" : "Historical, major and minor",
                 offered.filter((x) => x.origin === "historical" && x.style === "tonal"),
               ],
-              ["Punctus originals", offered.filter((x) => x.origin === "original")],
+              [
+                tonal ? "Punctus originals, in a metre" : "Punctus originals",
+                offered.filter((x) => x.origin === "original"),
+              ],
             ].map(([label, entries]) =>
               (entries as typeof offered).length === 0 ? null : (
                 <optgroup key={label as string} label={label as string}>
@@ -524,7 +551,33 @@ export function ExercisePicker({
           </select>
         </label>
       )}
-      {(counterpoint || elaborate || reduceLine) && (
+      {tonal && counterpoint && (
+        <fieldset className="field species" data-testid="stage">
+          <legend className="eyebrow">Stage</legend>
+          <div className="seg">
+            {STAGES.map(([id, numeral, label, ready]) => (
+              <label
+                key={id}
+                title={ready ? label : `${label}: in a later part of the tonal stage`}
+              >
+                <input
+                  type="radio"
+                  name="stage"
+                  value={id}
+                  checked={id === "1:1"}
+                  disabled={!ready}
+                  onChange={() => void load(kind, source, 1)}
+                />
+                <span aria-hidden="true">
+                  {numeral} <small>{id}</small>
+                </span>
+                <span className="visually-hidden">{label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      {!tonal && (counterpoint || elaborate || reduceLine) && (
         <fieldset className="field species" data-testid="species">
           <legend className="eyebrow">{elaborate ? "Into species" : "Species"}</legend>
           <div className="seg">
@@ -553,7 +606,7 @@ export function ExercisePicker({
           </div>
         </fieldset>
       )}
-      {counterpoint && species === 2 && (
+      {!tonal && counterpoint && species === 2 && (
         <fieldset className="field ratio" data-testid="ratio">
           <legend className="eyebrow">Notes per bar</legend>
           <div className="seg">
@@ -592,6 +645,7 @@ export function ExercisePicker({
                   type="radio"
                   name="side"
                   value={pos}
+                  disabled={tonal && entry?.kennan !== undefined && !entry.kennan.includes(pos)}
                   checked={(counterpoint ? kind : position) === pos}
                   onChange={() => {
                     setPosition(pos);

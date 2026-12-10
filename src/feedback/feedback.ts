@@ -91,6 +91,7 @@ const PENDING_WHAT: Record<string, string> = {
   "the complete counterpoint":
     "checks on the whole line (range, high point, balance of steps and skips, motion and consonances)",
   "the complete cantus": "checks on the whole cantus",
+  "every beat": "the harmony (chords, six-fours, the leading tone, opening and cadence)",
 };
 
 /** Deferred checks grouped by what they wait for (AC10). */

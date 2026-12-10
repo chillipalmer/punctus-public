@@ -14,6 +14,7 @@ import { EXPLANATIONS3, MESSAGES3, viewOf3 } from "./third";
 import { EXPLANATIONS4, MESSAGES4, viewOf4 } from "./fourth";
 import { EXPLANATIONS5, MESSAGES5, viewOf5 } from "./fifth";
 import { EXPLANATIONS_LINK } from "./link";
+import { EXPLANATIONS_TN } from "./tonal";
 
 /** Claim types (source-review.md §1). */
 export type Claim = "S" | "S-ed" | "S-ex" | "E" | "I" | "P";
@@ -562,12 +563,34 @@ const articled = (s: string) => (/^[aeiou]/.test(s) ? `an ${s}` : `a ${s}`);
 // "a augmented" → "an augmented"
 const fixArticles = (text: string) => text.replace(/\b([aA]) (?=[aeio]|u(?!ni))/g, "$1n ");
 
+/** A rule's short name, from whichever table explains it. */
+export const ruleTitle = (id: string): string =>
+  EXPLANATIONS[id]?.title ?? EXPLANATIONS_TN[id]?.title ?? id;
+
 export function explain(
   score: Score,
   f: Finding,
 ): { title: string; text: string; ex: Explanation } {
   const link = EXPLANATIONS_LINK[f.ruleId];
   if (link) return { title: link.title, text: String(f.message.args.detail), ex: link };
+  if (score.frame.kind === "key" && (score.context?.species ?? 1) === 1) {
+    // a tonal exercise: one note per beat, so the shared rules' bars are beats
+    const tn = EXPLANATIONS_TN[f.ruleId];
+    const ex = tn ?? EXPLANATIONS[f.ruleId];
+    if (ex) {
+      const text = fixArticles(ex.message(viewOf(score, f)));
+      return {
+        title: ex.title,
+        text: tn
+          ? text
+          : text.replace(
+              /^(Last )?[Bb]ar(s?)\b/,
+              (_, last: string | undefined, s: string) => `${last ? "Last b" : "B"}eat${s}`,
+            ),
+        ex,
+      };
+    }
+  }
   if (score.context?.species === 2) {
     const ex = EXPLANATIONS[f.ruleId] ?? EXPLANATIONS2[f.ruleId];
     const message = MESSAGES2[f.ruleId];

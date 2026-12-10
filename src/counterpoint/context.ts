@@ -46,14 +46,15 @@ const pitchesOf = (v: Voice): (Pitch | null)[] =>
 export function buildContext(score: Score): ContextResult {
   const ex = score.context;
   if (!ex) return { ok: false, problem: "free studio work is not analysed in first species" };
-  if (score.frame.kind !== "mode")
-    return { ok: false, problem: "first species needs a modal frame" };
+  if (score.frame.kind === "none")
+    return { ok: false, problem: "first species needs a modal frame or a key" };
   const cantusIdx = score.voices.findIndex(
     (v) => v.id === ex.cantusVoiceId || (!ex.cantusVoiceId && v.role === "cantus"),
   );
   const cantusVoice = score.voices[cantusIdx];
   if (!cantusVoice) return { ok: false, problem: "no cantus voice" };
-  const final = score.frame.final;
+  // a key frame is read on its tonic letter, as tools/tn_reference.py runs the shared rules
+  const final = score.frame.kind === "mode" ? score.frame.final : score.frame.tonic;
   const ltPc = (midi(parsePitch(`${final}4`)) - 1 + 12) % 12;
   const lessonConstraints = ex.instructions.lessonConstraints?.map((c) => c.id) ?? [];
 
