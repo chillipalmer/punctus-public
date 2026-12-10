@@ -1,0 +1,508 @@
+{
+  "version": "0.1.0",
+  "profile": "kennan-tonal-1to1",
+  "notes": "Divided activity (Kennan pp.77-78): the basis is T1-K1-MODEL (fixtures/tonal-first.json). Each voice one token per pulse: a pitch starts a note, '-' holds it, 'r' rests (opening only). Expectations from tools/tnd_reference.py.",
+  "fixtures": [
+    {
+      "id": "D-K1-2",
+      "description": "K1's 1:1 model (T1-K1-MODEL) in eighths, the motion shared: each voice keeps its basis note on the beat, and the other notes are chord tones, passing tones, escape tones and an appoggiatura.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.77 Ex.32",
+        "Workbook p.29"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "pulse": 2,
+      "basis": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+      },
+      "upper": "E5 F5 D5 B4 C5 - G4 E4 | A4 - F4 - G4 A4 B4 - | C5",
+      "lower": "E3 - F3 - C3 D3 E3 C3 | F3 G3 A3 F3 E3 - G3 D3 | C3",
+      "verdict": "good",
+      "expect": [],
+      "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+    },
+    {
+      "id": "D-K1-3",
+      "description": "The same basis in triplets. The upper D5 is held into beat 3 and resolves to C5 (a 9-8 over the bass); the step and leap D5 C5 A4 in quick values is a suggestion.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.77 Ex.32c",
+        "Kennan pp.67-68"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "pulse": 3,
+      "basis": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+      },
+      "upper": "E5 - - D5 - - - C5 A4 G4 - - | A4 G4 - F4 - - G4 E4 G4 B4 A4 B4 | C5",
+      "lower": "E3 F3 G3 F3 E3 D3 C3 - D3 E3 D3 C3 | F3 - G3 A3 G3 F3 E3 - F3 G3 - D3 | C3",
+      "verdict": "good",
+      "expect": [
+        {
+          "rule": "TN2.MEL.STEP_LEAP",
+          "severity": "suggestion",
+          "beat": 3
+        }
+      ],
+      "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+    },
+    {
+      "id": "D-K1-4",
+      "description": "The same basis in sixteenths, the motion passing between the voices beat by beat but not in a fixed order.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.77 Ex.32d",
+        "Workbook p.29"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "pulse": 4,
+      "basis": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+      },
+      "upper": "E5 - - - D5 C5 B4 A4 C5 - - - G4 F4 E4 G4 | A4 - - - F4 G4 A4 F4 G4 - A4 - B4 A4 G4 B4 | C5",
+      "lower": "E3 F3 G3 E3 F3 - - - C3 D3 E3 D3 E3 - C3 - | F3 G3 A3 G3 A3 - - - E3 F3 G3 F3 G3 - - - | C3",
+      "verdict": "good",
+      "expect": [],
+      "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+    },
+    {
+      "id": "D-01",
+      "description": "The bass begins beat 3 on E3: a chord tone of I, but not the basis C3, so the beat turns I6.",
+      "provenance": "original",
+      "sources": [
+        "Workbook p.29 (convert the given 1:1)"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "pulse": 2,
+      "basis": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+      },
+      "upper": "E5 F5 D5 B4 C5 - G4 E4 | A4 - F4 - G4 A4 B4 - | C5",
+      "lower": "E3 - F3 - E3 D3 E3 C3 F3 G3 A3 F3 E3 - G3 D3 C3",
+      "verdict": "faulty",
+      "expect": [
+        {
+          "rule": "TND.BASIS",
+          "severity": "error",
+          "beat": 3
+        }
+      ],
+      "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+    },
+    {
+      "id": "D-02",
+      "description": "The bass leaps to B2 under B4 off beat 8, then both voices move to the octave C3-C5: octaves on adjacent notes.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.48",
+        "Kennan p.73"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "pulse": 2,
+      "basis": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+      },
+      "upper": "E5 F5 D5 B4 C5 - G4 E4 | A4 - F4 - G4 A4 B4 - | C5",
+      "lower": "E3 - F3 - C3 D3 E3 C3 F3 G3 A3 F3 E3 - G3 B2 C3",
+      "verdict": "faulty",
+      "expect": [
+        {
+          "rule": "TND.PARALLEL",
+          "severity": "error",
+          "beat": 9
+        }
+      ],
+      "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+    },
+    {
+      "id": "D-03",
+      "description": "F3 off beat 8 is not in V and leaps to C3: a non-harmonic tone that does not resolve, and a step and a leap the same way onto the final.",
+      "provenance": "original",
+      "sources": [
+        "Kennan pp.39-43"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "pulse": 2,
+      "basis": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+      },
+      "upper": "E5 F5 D5 B4 C5 - G4 E4 | A4 - F4 - G4 A4 B4 - | C5",
+      "lower": "E3 - F3 - C3 D3 E3 C3 F3 G3 A3 F3 E3 - G3 F3 C3",
+      "verdict": "faulty",
+      "expect": [
+        {
+          "rule": "TN2.MEL.STEP_LEAP",
+          "severity": "warning",
+          "beat": 9
+        },
+        {
+          "rule": "TN2.NHT.UNRESOLVED",
+          "severity": "error",
+          "beat": 8
+        }
+      ],
+      "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+    },
+    {
+      "id": "D-04",
+      "description": "C5 enters off beat 7 and is held into beat 8 over G3, then falls to B4: a suspension (4-3), as in fourth species.",
+      "provenance": "original",
+      "sources": [
+        "Kennan pp.67-68",
+        "Kennan p.77 Ex.32c"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "pulse": 2,
+      "basis": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+      },
+      "upper": "E5 F5 D5 B4 C5 - G4 E4 A4 C5 F4 E4 G4 C5 B4 - C5",
+      "lower": "E3 - F3 - C3 D3 E3 C3 F3 - A3 F3 E3 - G3 D3 C3",
+      "verdict": "good",
+      "expect": [],
+      "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+    },
+    {
+      "id": "D-05",
+      "description": "G3 in the bass is held into beat 6 (IV6), where it is not a chord tone, and rises to A3: a retardation in the bottom voice.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.73 Ex.25c"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "pulse": 2,
+      "basis": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+      },
+      "upper": "E5 F5 D5 B4 C5 - G4 E4 | A4 - F4 - G4 A4 B4 - | C5",
+      "lower": "E3 - F3 - C3 D3 E3 C3 F3 G3 - A3 E3 - G3 D3 C3",
+      "verdict": "faulty",
+      "expect": [
+        {
+          "rule": "TN4.RETARDATION",
+          "severity": "warning",
+          "beat": 6
+        }
+      ],
+      "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+    },
+    {
+      "id": "D-06",
+      "description": "D5 enters off beat 3 and is held into beat 4, where it is not in I6, then leaps to G4: a tie that is no suspension, anticipation or chord tone.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.73 Ex.25a"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "pulse": 2,
+      "basis": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+      },
+      "upper": "E5 F5 D5 B4 C5 D5 - G4 A4 - F4 - G4 A4 B4 - C5",
+      "lower": "E3 - F3 - C3 - E3 C3 F3 G3 A3 F3 E3 - G3 D3 C3",
+      "verdict": "faulty",
+      "expect": [
+        {
+          "rule": "TND.TIE.UNUSABLE",
+          "severity": "error",
+          "beat": 4
+        }
+      ],
+      "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+    },
+    {
+      "id": "D-07",
+      "description": "A4 enters on the last sixteenth of beat 4 and is held for two sixteenths of beat 5: a tie into a longer value.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.78"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "pulse": 4,
+      "basis": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+      },
+      "upper": "E5 - - - D5 C5 B4 A4 C5 - - - G4 F4 E4 A4 - - G4 - F4 G4 A4 F4 G4 - A4 - B4 A4 G4 B4 C5",
+      "lower": "E3 F3 G3 E3 F3 - - - C3 D3 E3 D3 E3 - C3 - | F3 G3 A3 G3 A3 - - - E3 F3 G3 F3 G3 - - - | C3",
+      "verdict": "faulty",
+      "expect": [
+        {
+          "rule": "TND.TIE.LONGER",
+          "severity": "warning",
+          "beat": 5
+        }
+      ],
+      "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+    },
+    {
+      "id": "D-08",
+      "description": "A sixteenth on the beat and then a dotted eighth (E5 F5): the short-long rhythm Kennan calls uncharacteristic.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.77"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "pulse": 4,
+      "basis": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+      },
+      "upper": "E5 F5 - - D5 C5 B4 A4 C5 - - - G4 F4 E4 G4 A4 - - - F4 G4 A4 F4 G4 - A4 - B4 A4 G4 B4 C5",
+      "lower": "E3 - G3 E3 F3 - - - C3 D3 E3 D3 E3 - C3 - F3 G3 A3 G3 A3 - - - E3 F3 G3 F3 G3 - - - C3",
+      "verdict": "faulty",
+      "expect": [
+        {
+          "rule": "TND.RHYTHM.SNAP",
+          "severity": "warning",
+          "beat": 1
+        }
+      ],
+      "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+    },
+    {
+      "id": "D-09",
+      "description": "Both voices fall into the octave C3-C5 on beat 3, the upper one by a leap: similar motion into a perfect interval.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.21"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "pulse": 3,
+      "basis": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+      },
+      "upper": "E5 - - D5 - E5 C5 B4 A4 G4 - - A4 G4 - F4 - - G4 E4 G4 B4 A4 B4 C5",
+      "lower": "E3 F3 G3 F3 E3 D3 C3 - - E3 D3 C3 F3 - G3 A3 G3 F3 E3 - F3 G3 - D3 C3",
+      "verdict": "faulty",
+      "expect": [
+        {
+          "rule": "TN2.PERFECT.DIRECT",
+          "severity": "error",
+          "beat": 3
+        }
+      ],
+      "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+    },
+    {
+      "id": "D-10",
+      "description": "Off beat 6 both voices are neighbours at once, B3 against E4: a fourth between two non-harmonic tones. The step and leap B3 A3 F3 is a suggestion.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.45 [I]"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "pulse": 4,
+      "basis": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+      },
+      "upper": "E5 - - - D5 C5 B4 A4 C5 - - - G4 F4 E4 G4 A4 - - - F4 E4 F4 - G4 - A4 - B4 A4 G4 B4 C5",
+      "lower": "E3 F3 G3 E3 F3 - - - C3 D3 E3 D3 E3 - C3 - F3 G3 A3 G3 A3 B3 A3 F3 E3 F3 G3 F3 G3 - - - C3",
+      "verdict": "faulty",
+      "expect": [
+        {
+          "rule": "TN2.MEL.STEP_LEAP",
+          "severity": "suggestion",
+          "beat": 6
+        },
+        {
+          "rule": "TND.NHT.CLASH",
+          "severity": "warning",
+          "beat": 6
+        }
+      ],
+      "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+    },
+    {
+      "id": "D-11",
+      "description": "Both voices hold through the second half of beat 5: a brief slackening, acceptable now and then.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.77"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "pulse": 2,
+      "basis": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+      },
+      "upper": "E5 F5 D5 B4 C5 - G4 E4 | A4 - F4 - G4 A4 B4 - | C5",
+      "lower": "E3 - F3 - C3 D3 E3 C3 F3 - A3 F3 E3 - G3 D3 C3",
+      "verdict": "good",
+      "expect": [
+        {
+          "rule": "TND.PULSE.GAP",
+          "severity": "suggestion",
+          "beat": 5
+        }
+      ],
+      "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+    },
+    {
+      "id": "D-12",
+      "description": "Nothing moves for the last three sixteenths of beat 2: the motion stops in both voices at once.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.77"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "pulse": 4,
+      "basis": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+      },
+      "upper": "E5 - - - D5 - - - C5 - - - G4 F4 E4 G4 A4 - - - F4 G4 A4 F4 G4 - A4 - B4 A4 G4 B4 C5",
+      "lower": "E3 F3 G3 E3 F3 - - - C3 D3 E3 D3 E3 - C3 - F3 G3 A3 G3 A3 - - - E3 F3 G3 F3 G3 - - - C3",
+      "verdict": "faulty",
+      "expect": [
+        {
+          "rule": "TND.PULSE.GAP",
+          "severity": "warning",
+          "beat": 2
+        }
+      ],
+      "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+    },
+    {
+      "id": "D-13",
+      "description": "From beat 2 to beat 5 the upper and lower voices take turns, one beat each: alternation with mathematical regularity.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.77"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "pulse": 2,
+      "basis": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+      },
+      "upper": "E5 F5 D5 B4 C5 - G4 E4 | A4 - F4 - G4 A4 B4 - | C5",
+      "lower": "E3 - F3 - C3 D3 E3 - F3 G3 A3 F3 E3 - G3 D3 C3",
+      "verdict": "good",
+      "expect": [
+        {
+          "rule": "TND.ALTERNATION",
+          "severity": "suggestion",
+          "beat": 2
+        }
+      ],
+      "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+    },
+    {
+      "id": "D-14",
+      "description": "The lower voice keeps the basis and the upper carries all the motion: a 2:1 exercise, not a divided one.",
+      "provenance": "original",
+      "sources": [
+        "Workbook p.29"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "pulse": 2,
+      "basis": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+      },
+      "upper": "E5 F5 D5 B4 C5 A4 G4 E4 | A4 C5 F4 E4 G4 A4 B4 D5 | C5",
+      "lower": "E3 - F3 - C3 - E3 - | F3 - A3 - E3 - G3 - | C3",
+      "verdict": "good",
+      "expect": [
+        {
+          "rule": "TN2.MEL.STEP_LEAP",
+          "severity": "suggestion",
+          "beat": 4
+        },
+        {
+          "rule": "TN2.MEL.STEP_LEAP",
+          "severity": "suggestion",
+          "beat": 8
+        },
+        {
+          "rule": "TND.UNDIVIDED",
+          "severity": "suggestion",
+          "beat": 1
+        }
+      ],
+      "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+    },
+    {
+      "id": "D-15",
+      "description": "F3 struck again off beat 5: a repeated note.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.38"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "pulse": 2,
+      "basis": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+      },
+      "upper": "E5 F5 D5 B4 C5 - G4 E4 | A4 - F4 - G4 A4 B4 - | C5",
+      "lower": "E3 - F3 - C3 D3 E3 C3 F3 F3 A3 F3 E3 - G3 D3 C3",
+      "verdict": "faulty",
+      "expect": [
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "error",
+          "beat": 5
+        }
+      ],
+      "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+    },
+    {
+      "id": "D-16",
+      "description": "The upper voice enters after an eighth rest, on its basis note: a short rest at the opening is allowed.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.78"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "pulse": 2,
+      "basis": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+      },
+      "upper": "r E5 D5 B4 C5 - G4 E4 A4 - F4 - G4 A4 B4 - C5",
+      "lower": "E3 G3 F3 - C3 D3 E3 C3 | F3 G3 A3 F3 E3 - G3 D3 | C3",
+      "verdict": "good",
+      "expect": [
+        {
+          "rule": "TN2.MEL.STEP_LEAP",
+          "severity": "suggestion",
+          "beat": 2
+        }
+      ],
+      "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+    }
+  ]
+}

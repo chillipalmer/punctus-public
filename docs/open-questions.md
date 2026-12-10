@@ -140,6 +140,17 @@ Status: Phase 0 draft 3 (2026-12-03); second-species questions Q20–Q28 and thi
 | Q93 | How do Kennan's divided-activity exercises work (motion shared between the voices, p.77)? | Workbook pp.29-30: convert a 1:1 setting. | Asked the project owner (2026-12-10). | Convert a given clean 1:1 setting, both voices edited. |
 | Q94 | Similar motion into a perfect interval in syncopation? | Kennan is silent; one voice always holds, so the voices never move together. | Not judged (it cannot occur). | Keep. |
 
+### Divided activity (Kennan), added 2026-12-10 (`rulebook-tonal-divided.md`)
+
+| ID | Question | Evidence | Current default | Recommendation |
+|---|---|---|---|---|
+| Q95 | How much may the upper voice stray from its basis note? | Kennan converts a given 1:1 (p.77; Workbook p.29) but does not say how literally. | The bass keeps its basis note as the beat's first chord tone; the upper voice must sound its basis note somewhere in the beat (TND.BASIS). | Keep. |
+| Q96 | Two non-harmonic tones dissonant against each other? | Kennan is silent; Ex.32 moves both voices together only in consonances. | TND.NHT.CLASH, warning [I]. | Keep. |
+| Q97 | Fourth species's avoided suspensions in a divided exercise? | The other voice may move at the resolution, so the interval of resolution is not fixed. | Not judged; retardations follow TN4.RETARDATION. | Keep. |
+| Q98 | Motion into the last bar (Ex.32b)? | "carried through to the last strong beat as in version b, or simply stopped in both voices at the beginning of the last measure" (p.77). | The final beat holds the final; motion stops there. | Keep until the cantus have longer final bars. |
+| Q99 | When is alternation "mathematical"? | p.77, no measure given. | Four beats or more where exactly one voice moves and the mover changes every beat: TND.ALTERNATION, suggestion [I]. | Keep. |
+| Q100 | Which pulses and which bases? | Workbook p.29: eighths, then triplets, then sixteenths, on one given 1:1. | Pulse 2, 3 or 4 on each metred cantus whose 1:1 answer is clean; the basis is the kept 1:1 answer. | Keep. |
+
 ## Source gaps to close
 
 * ~~Fux pp. 22–23~~: covered from the Latin original (1725 p.42).
