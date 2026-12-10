@@ -151,10 +151,27 @@ Status: Phase 0 draft 3 (2026-12-03); second-species questions Q20–Q28 and thi
 | Q99 | When is alternation "mathematical"? | p.77, no measure given. | Four beats or more where exactly one voice moves and the mover changes every beat: TND.ALTERNATION, suggestion [I]. | Keep. |
 | Q100 | Which pulses and which bases? | Workbook p.29: eighths, then triplets, then sixteenths, on one given 1:1. | Pulse 2, 3 or 4 on each metred cantus whose 1:1 answer is clean; the basis is the kept 1:1 answer. | Keep. |
 
+### Three voices, note against note (Fux and Kennan), added 2026-12-10 (`rulebook-three-voice.md`)
+
+| ID | Question | Evidence | Current default | Recommendation |
+|---|---|---|---|---|
+| Q101 | Fig.110, middle voice, bar 6: B or B-flat? | Mann prints B with no accidental after B-flat in bar 5; B-flat to B is an augmented unison, foreign to Fux's lines, and in 1725 an accidental usually carries over a repeated note. Gotham's encoding follows Mann. | B-flat (repeated note); the figure then has a tritone between the upper voices over G, a 6/3 Fux uses elsewhere [I]. | Keep; check the 1725 Latin print if a copy turns up. |
+| Q102 | Which modal profiles offer three voices? | Only Fux's three-part chapter has been read. | `fux-literal` and `strict`. The Renaissance, S&S, Prout and lecture profiles wait for their own sources. | Keep. |
+| Q103 | A tritone between the upper voices over a consonant bass? | Fux counts consonance from the bass (p.71) and uses such 6/3s; he warns of "mi contra fa" against the bass. | Off in fux-literal, suggestion in strict (`T3.VERT.UPPER_TRITONE`). | Keep. |
+| Q104 | Do the two-voice line rules hold for three-voice lines? | Fux's lowest voice leaps like a harmonic bass: under the two-voice rules his 16 figures draw 23 leap and outline warnings, plus a range warning (Fig.111). | fux-literal lowers leap recovery, consecutive leaps, outlines and ambitus to suggestions; strict keeps the warnings. | Keep; alternatively relax them for the lowest voice only. |
+| Q105 | Hidden fifths and octaves: which pairs? | Fux tolerates them in the outer voices "if there is no other possibility" (pp.76–77, Fig.101 bars 7–8) and into the final chord (Fig.100); he criticises them between the upper voices (Fig.99, Fig.152); Mann n.7 p.103 permits them in general in three parts; Fux's own figures have them between bass and middle. Kennan restates nothing for three voices. | Modal: outer pair suggestion (fux-literal) or warning (strict), upper pair warning (a diminished fifth included), bass-middle off, into the final chord free. Kennan: outer pair error as in two voices (with the Ex.4d octave exception), other pairs off. | Keep. |
+| Q106 | How firm is Fux's "harmonic triad in every measure"? | p.71, p.78; his own figures have the full triad in 50% to 80% of interior bars; Joseph's Fig.92 with more triads is "not wrong" but Fux prefers his own for the line (p.73). | `T3.TRIAD.SHARE` suggestion when fewer than half of the interior bars have it. | Keep. |
+| Q107 | The third in the final chord? | Minor third "not capable of giving a sense of conclusion"; omit the third where possible; a major third where the fifth would make fifths in a row (pp.80–82, Figs.106, 108). | Minor third error; major third info (it also appears in F mode, Fig.112, where it is the mode's own third). | Keep. |
+| Q108 | May the middle voice's leading tone fall to the fifth at the final cadence? | Kennan is silent in three voices; in two voices the leading tone must rise (p.37). Common in chorale style. | `TN3.LT.INNER` suggestion; elsewhere the leading tone must rise in every voice. | Keep. |
+| Q109 | Doubled-fifth and doubled-third chords when another reading exists? | Kennan Ex.18c names the doubled fifth (root omitted); the same notes nearly always also read as another chord with a doubled third (B-D-D: V6 or vii°). | The charitable reading wins (no finding); a pinned numeral brings the rule in. | Keep, in line with Q72. |
+| Q110 | Crossing and unisons in Kennan's three voices? | p.38 (two voices): the voices should not cross; ranges overlap in Ex.22. | Crossing between adjacent voices error; interior unison warning (as Q7). | Keep. |
+| Q111 | Which voice holds the cantus? | Fux sets each cantus in all three voices in turn (p.77). Kennan: "one voice is given" (p.159; Ex.23 gives the bass); our metred cantus are written as sopranos or basses. | Fux: any voice. Kennan: top or bottom, as written; no middle-voice cantus. | Keep for now; a middle-voice exercise comes with Kennan's "supply a middle voice" (p.161). |
+
 ## Source gaps to close
 
 * ~~Fux pp. 22–23~~: covered from the Latin original (1725 p.42).
 * **Fux pp. 48–49:** the margin handwriting overlaps the text. These pages are outside first species and have not yet been checked visually.
+* **Three voices (2026-12-10):** read Fux/Mann pp.71–106 (Part II, species 1–5 in three parts; first species used) and Kennan pp.145–163 (ch.11). Fux's 16 first-species figures checked against the scan.
 * **Kennan (2026-12-10):** read pp.1–38 and 60–78 for the tonal stage; pp.38–49 (2:1) and ch.5 (chromaticism) are read but not yet used. Gauldin 18c chs.4–5 read.
 * **Kennan Workbook:** the second file's new pages are the chorale-prelude section only. The end of the workbook has not been cross-checked against its contents page.
 * **Fifth species (2026-12-08):** read Fux/Mann pp.64–67, Jeppesen pp.135–151 and pp.92–95, S&S pp.101–113 and Cherubini p.19. Gauldin 16c Appendix 1 (p.287) not yet read. Fux's Figs.82–88 transcribed 2026-12-08 (Q53).
