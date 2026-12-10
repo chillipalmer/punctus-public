@@ -1,17 +1,17 @@
 {
   "id": "kennan-tonal-1to1",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "status": "draft",
   "basedOn": {
     "id": "strict-fux-2v",
     "version": "1.0.0"
   },
   "label": "Tonal (Kennan)",
-  "description": "Course B: two-voice species in major and minor after Kennan's Counterpoint (4th ed.), with Gauldin 18c where Kennan is silent. Stage I, note against note, one note per beat in a metre, judged by the harmony the two voices imply (docs/rulebook-tonal.md); stages II and III, 2:1 and 3:1 (Kennan's second species) and 4:1 (his third), one chord per beat (docs/rulebook-tonal-florid.md), by Kennan's rules alone; stage IV, syncopation (his fourth species), the tied note a chord tone, a suspension or an anticipation (docs/rulebook-tonal-fourth.md). Shared rules keep only what rulebook-tonal.md §3.6 lists.",
+  "description": "Course B: two-voice species in major and minor after Kennan's Counterpoint (4th ed.), with Gauldin 18c where Kennan is silent. Stage I, note against note, one note per beat in a metre, judged by the harmony the two voices imply (docs/rulebook-tonal.md); stages II and III, 2:1 and 3:1 (Kennan's second species) and 4:1 (his third), one chord per beat (docs/rulebook-tonal-florid.md), by Kennan's rules alone; stage IV, syncopation (his fourth species), the tied note a chord tone, a suspension or an anticipation (docs/rulebook-tonal-fourth.md); stage V, the motion divided between the voices, a given 1:1 setting converted to a pulse of 2, 3 or 4 notes a beat (docs/rulebook-tonal-divided.md). Shared rules keep only what rulebook-tonal.md §3.6 lists.",
   "sources": ["Kennan", "Gauldin 18c"],
   "appliesTo": {
     "voices": [2],
-    "species": [1, 2, 3, 4],
+    "species": [1, 2, 3, 4, "mixed"],
     "frames": ["key"]
   },
   "params": {
@@ -344,6 +344,45 @@
         "bass": "warning",
         "upper": "suggestion"
       }
+    },
+    "TND.BASIS": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TND.TIE.UNUSABLE": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TND.NHT.CLASH": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "TND.PARALLEL": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TND.PULSE.GAP": {
+      "enabled": true,
+      "cases": {
+        "brief": "suggestion",
+        "long": "warning"
+      }
+    },
+    "TND.RHYTHM.SNAP": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "TND.TIE.LONGER": {
+      "enabled": true,
+      "severity": "warning"
+    },
+    "TND.ALTERNATION": {
+      "enabled": true,
+      "severity": "suggestion"
+    },
+    "TND.UNDIVIDED": {
+      "enabled": true,
+      "severity": "suggestion"
     }
   }
 }

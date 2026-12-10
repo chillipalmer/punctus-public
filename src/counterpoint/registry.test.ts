@@ -9,6 +9,7 @@ import { RULES, RULES_BY_ID } from "./rules";
 import { TONAL_RULES } from "./tonal/rules";
 import { FLORID_RULES } from "./tonal/florid";
 import { SYNC_RULES } from "./tonal/fourth";
+import { DIVIDED_RULES } from "./tonal/divided";
 
 const rulebook = readFileSync("docs/counterpoint-rulebook.md", "utf8");
 /** Rule ids the rulebook names (headings, the CF table and cross-references). */
@@ -56,7 +57,11 @@ describe("profiles", () => {
     for (const p of Object.values(PROFILES)) {
       for (const id of Object.keys(p.rules))
         expect(
-          RULES_BY_ID.has(id) || id in TONAL_RULES || id in FLORID_RULES || id in SYNC_RULES,
+          RULES_BY_ID.has(id) ||
+            id in TONAL_RULES ||
+            id in FLORID_RULES ||
+            id in SYNC_RULES ||
+            id in DIVIDED_RULES,
           `${p.id}: ${id}`,
         ).toBe(true);
       for (const k of Object.keys(p.params)) expect(PARAM_NAMES, `${p.id}: ${k}`).toContain(k);

@@ -10,7 +10,8 @@ import type { RankedSolution } from "../counterpoint/solutions";
 import { counterpointLine, withLine } from "../counterpoint/solver";
 import { analyse } from "../counterpoint/analysis";
 import type { Score } from "../model/types";
-import { floridAnswer } from "../library/kennan";
+import { dividedAnswer, floridAnswer } from "../library/kennan";
+import { isDivided } from "../counterpoint/tonal/dividedScore";
 import { pitchName, type Pitch } from "../music/pitch";
 import { Cancelled, run, runSolutions } from "../solver/client";
 import type { CorrectionResult } from "../solver/protocol";
@@ -73,6 +74,7 @@ export function useDeadEnd(score: Score, analysis: Analysis, enabled: boolean): 
   const line = counterpointLine(score);
   const applies =
     enabled &&
+    !isDivided(score) &&
     line.some((p) => p !== null) &&
     line.some((p) => p === null) &&
     !analysis.findings.some((f) => f.severity === "error");
@@ -91,7 +93,16 @@ export function useDeadEnd(score: Score, analysis: Analysis, enabled: boolean): 
  * listed after the answers found, or alone when the search finds none.
  */
 export function useSolutions(score: Score, asked: boolean): Pending<RankedSolution[]> | "idle" {
-  const r = useJob(score, asked ? "solutions" : null, (s) => runSolutions(s, 5));
+  const divided = isDivided(score);
+  const r = useJob(score, asked && !divided ? "solutions" : null, (s) => runSolutions(s, 5));
+  if (divided) {
+    // divided activity: the answer Punctus keeps, both voices rewritten (library/kennan.ts)
+    if (!asked) return "idle";
+    const answer = dividedAnswer(score);
+    if (!answer) return [];
+    const remarks = analyse(answer).findings.filter((f) => f.severity !== "info").length;
+    return [{ line: [], score: answer, preference: 0, remarks }];
+  }
   const kept = floridAnswer(score);
   if (r === "idle" || r === undefined || !kept) return r;
   const same = (x: RankedSolution) =>

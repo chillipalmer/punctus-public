@@ -162,6 +162,15 @@ export const RULE_LESSON: Readonly<Record<string, string>> = {
   "TN4.RETARDATION": "12.2",
   "TN4.ANTICIPATION.CHAIN": "12.3",
   "TN4.PARALLEL": "12.3",
+  "TND.BASIS": "12.4",
+  "TND.TIE.UNUSABLE": "12.4",
+  "TND.NHT.CLASH": "12.4",
+  "TND.PARALLEL": "12.4",
+  "TND.PULSE.GAP": "12.4",
+  "TND.RHYTHM.SNAP": "12.4",
+  "TND.TIE.LONGER": "12.4",
+  "TND.ALTERNATION": "12.4",
+  "TND.UNDIVIDED": "12.4",
 };
 
 /** Rules no lesson teaches yet. Each needs a lesson before it can be recommended. */

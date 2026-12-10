@@ -22,7 +22,7 @@ import {
 import { drawScore, loadVexFlow, type NoteheadPosition } from "../engraving/vexflow";
 import type { Finding, Severity } from "../counterpoint/types";
 import { noteMarks } from "../feedback/feedback";
-import type { NoteRef, Score } from "../model/types";
+import type { MusicEvent, NoteRef, Score } from "../model/types";
 import { interval, motion } from "../music/intervals";
 import { pitch as makePitch, type Pitch } from "../music/pitch";
 import { keySignature } from "../music/scales";
@@ -62,6 +62,10 @@ export interface HarmonyRow {
   pins: readonly (string | null)[];
   options: (beat: number) => PinOption[];
   onPin: (beat: number, label: string | null) => void;
+  /** The cantus event that carries each beat's numeral, where beats hold several (divided activity). */
+  beats?: readonly MusicEvent[];
+  /** The harmony is given (divided activity keeps the basis's chords): nothing to pin. */
+  fixed?: boolean;
 }
 
 /** The horizontal extent of bars b0 to b1 (1-based, inclusive), in layout units. */
@@ -506,7 +510,7 @@ export function ScoreView({
           aria-label="Implied harmony"
           data-testid="harmony-row"
         >
-          {cantus.events.map((e, i) => {
+          {(harmony.beats ?? cantus.events).map((e, i) => {
             const text = harmony.labels[i] ?? null;
             const pin = harmony.pins[i] ?? null;
             if (text === null && pin === null) return null;
@@ -522,8 +526,8 @@ export function ScoreView({
                   data-testid="numeral"
                   data-beat={i + 1}
                   aria-expanded={open}
-                  aria-label={`Beat ${i + 1}: ${text === "?" ? "no chord" : (text ?? pin)}${pin ? `, your pinned ${pin}` : ""}. Choose a chord`}
-                  disabled={readOnly}
+                  aria-label={`Beat ${i + 1}: ${text === "?" ? "no chord" : (text ?? pin)}${pin ? `, your pinned ${pin}` : ""}${harmony.fixed ? ", the setting's chord" : ". Choose a chord"}`}
+                  disabled={readOnly || harmony.fixed}
                   onClick={() => setPinMenu(open ? null : i)}
                 >
                   {numeralText(text ?? pin ?? "")}

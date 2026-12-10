@@ -14,6 +14,7 @@ import { analyseFifth } from "./fifth/score";
 import { analyseTonalScore, isTonal, numerals } from "./tonal/score";
 import { analyseFloridScore, isFlorid } from "./tonal/floridScore";
 import { analyseSyncScore, isSync } from "./tonal/fourthScore";
+import { analyseDividedScore, isDivided } from "./tonal/dividedScore";
 import {
   checkElaboration,
   checkReduction,
@@ -168,6 +169,17 @@ function analyseSpecies(score: Score, options: AnalyseOptions): Analysis {
     findings: [],
     deferred: [],
   };
+  if (isDivided(score)) {
+    const t = analyseDividedScore(score, profile);
+    if (t.unsupported) return { ...base, unsupported: t.unsupported };
+    sortAndName(t.findings);
+    return {
+      ...base,
+      findings: t.findings,
+      deferred: t.deferred,
+      harmony: numerals(t.reading, t.have),
+    };
+  }
   if (isFlorid(score) || isSync(score)) {
     const t = isSync(score) ? analyseSyncScore(score, profile) : analyseFloridScore(score, profile);
     if (t.unsupported) return { ...base, unsupported: t.unsupported };

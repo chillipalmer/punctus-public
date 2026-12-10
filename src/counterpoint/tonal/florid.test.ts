@@ -182,7 +182,7 @@ describe("tonal florid engine against tools/tn2_reference.py", () => {
 });
 
 describe("tonal florid exercises on the score model", () => {
-  const profile = resolveProfile({ id: "kennan-tonal-1to1", version: "0.5.0" });
+  const profile = resolveProfile({ id: "kennan-tonal-1to1", version: "0.6.0" });
   it("the profile gives every florid rule the fixtures' severity", () => {
     for (const [rule, cases] of Object.entries(FLORID_RULES)) {
       const s = profile.rules[rule];

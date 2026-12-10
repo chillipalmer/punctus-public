@@ -1,4 +1,12 @@
-import { useEffect, useMemo, useReducer, useRef, useState, type KeyboardEvent } from "react";
+import {
+  Fragment,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from "react";
 import { layoutScore } from "../engraving/layout";
 import { describeScore, describeSelection } from "../editor/describe";
 import { initialState, previewScore, reduce, type Command } from "../editor/editor";
@@ -61,6 +69,7 @@ import { isTernary } from "../model/ternary";
 import { isTonal, pinOptions } from "../counterpoint/tonal/score";
 import { floridPinOptions, floridRatio, isFlorid } from "../counterpoint/tonal/floridScore";
 import { isSync, syncPinOptions } from "../counterpoint/tonal/fourthScore";
+import { eventsInBeat, isDivided } from "../counterpoint/tonal/dividedScore";
 import { pinOf } from "../model/operations";
 import { keyName, keyOf } from "../counterpoint/tonal/key";
 
@@ -71,6 +80,8 @@ const LETTERS = new Set(["A", "B", "C", "D", "E", "F", "G"]);
 /** Maps a key press on the score to an editor command (architecture.md §6). */
 export function commandForKey(
   e: Pick<KeyboardEvent, "key" | "shiftKey" | "ctrlKey" | "metaKey" | "altKey">,
+  /** Divided activity: digits choose a note's length in pulses, V the other voice. */
+  divided = false,
 ): Command | null {
   const mod = e.ctrlKey || e.metaKey;
   const key = e.key.length === 1 ? e.key.toUpperCase() : e.key;
@@ -78,6 +89,8 @@ export function commandForKey(
   if (mod && key === "Y") return { type: "redo" };
   if (mod || e.altKey) return null;
   if (LETTERS.has(key)) return { type: "letter", step: key as Step };
+  if (divided && key === "V") return { type: "switch-voice" };
+  if (divided && /^[1-4]$/.test(key)) return { type: "set-pulses", pulses: Number(key) };
   switch (key) {
     case "ArrowUp":
       return e.shiftKey ? { type: "chromatic", delta: 1 } : { type: "step", delta: 1 };
@@ -515,7 +528,9 @@ export function Workspace({
   const fifth = species === 5;
   const florid = isFlorid(state.score);
   const sync = isSync(state.score);
-  const tonal = isTonal(state.score) || florid || sync;
+  const divided = isDivided(state.score);
+  const pulse = divided ? (state.score.context?.ratio?.[0] ?? 2) : 1;
+  const tonal = isTonal(state.score) || florid || sync || divided;
   const hidden = answer !== null && !spotted; // spot the error: no feedback until found
   const visible = !hidden && (mode === "guided" || submitted === state.score) ? analysis : null;
   const summary = useMemo(
@@ -737,12 +752,12 @@ export function Workspace({
         space,
         isTernary(state.score),
         tonal ? state.score.metre.beats : 0,
-        florid ? floridRatio(state.score) : sync ? 2 : 1,
+        divided ? pulse : florid ? floridRatio(state.score) : sync ? 2 : 1,
       ),
       footer: rowCount ? space * (MARKER_ROW * rowCount + 0.6) : 0,
       harmony: tonal && showNumerals,
     });
-  }, [state.score, rowCount, layoutSpecies, tonal, florid, sync, showNumerals]);
+  }, [state.score, rowCount, layoutSpecies, tonal, florid, sync, divided, pulse, showNumerals]);
   const referenceLayout = useMemo(
     () =>
       reference
@@ -772,6 +787,17 @@ export function Workspace({
     const a = displayed === state.score ? analysis : analyse(displayed);
     const cantus = displayed.voices.find((v) => v.role === "cantus");
     if (!cantus) return undefined;
+    if (isDivided(displayed))
+      return {
+        labels: a.harmony ?? [],
+        pins: [],
+        options: () => [],
+        onPin: () => {},
+        beats: (a.harmony ?? [])
+          .map((_, i) => eventsInBeat(displayed, cantus, i)[0])
+          .filter((e) => e !== undefined),
+        fixed: true,
+      };
     return {
       labels: a.harmony ?? [],
       pins: cantus.events.map(pinOf),
@@ -829,7 +855,7 @@ export function Workspace({
       return;
     }
     if (readOnly) return;
-    const cmd = commandForKey(e);
+    const cmd = commandForKey(e, divided);
     if (!cmd) return;
     e.preventDefault();
     dispatch(cmd);
@@ -879,17 +905,22 @@ export function Workspace({
       const k = keyOf(state.score.frame);
       const w = state.score.metre.written;
       const r = florid ? floridRatio(state.score) : 1;
-      const [stage, title] = sync
-        ? ["IV", "Syncopation"]
-        : r === 1
-          ? ["I", "Note against note"]
-          : r === 4
-            ? ["III", "Four notes against one"]
-            : ["II", r === 3 ? "Three notes against one" : "Two notes against one"];
+      const [stage, title] = divided
+        ? [
+            "V",
+            `Divided activity, ${["", "", "two", "three", "four"][pulse] ?? pulse} notes a beat`,
+          ]
+        : sync
+          ? ["IV", "Syncopation"]
+          : r === 1
+            ? ["I", "Note against note"]
+            : r === 4
+              ? ["III", "Four notes against one"]
+              : ["II", r === 3 ? "Three notes against one" : "Two notes against one"];
       return {
         eyebrow: `Tonal counterpoint (Kennan) · Stage ${stage}`,
         title,
-        sub: `${keyName(k)}${w ? `, ${w.top}/${w.bottom}` : ", whole notes"}, judged by the harmony ${r === 1 && !sync ? "the voices imply" : "each beat implies"}`,
+        sub: `${keyName(k)}${w ? `, ${w.top}/${w.bottom}` : ", whole notes"}, ${divided ? "on the chords of a given note-against-note setting" : `judged by the harmony ${r === 1 && !sync ? "the voices imply" : "each beat implies"}`}`,
       };
     }
     const name = ["", "First", "Second", "Third", "Fourth", "Fifth"][sp] ?? "First";
@@ -995,6 +1026,7 @@ export function Workspace({
                     ? 2
                     : 1,
           ternary: isTernary(state.score) || (florid && floridRatio(state.score) === 3),
+          pulse: pulse === 3 || pulse === 4 ? pulse : 2,
         }}
         classExercises={cls?.exercises ?? []}
         ownFinished={ownFinished}
@@ -1086,6 +1118,26 @@ export function Workspace({
               {fifth && button("Half", { type: "set-duration", eighths: 4 }, "Half note (2)")}
               {fifth && button("Quarter", { type: "set-duration", eighths: 2 }, "Quarter note (4)")}
               {fifth && button("Eighth", { type: "set-duration", eighths: 1 }, "Eighth note (8)")}
+              {divided &&
+                button("Rest", { type: "toggle-rest" }, "Rest or note at the start of bar 1 (R)")}
+              {divided &&
+                button(
+                  "Tie",
+                  { type: "toggle-tie" },
+                  "Hold the note over the beat, or strike again (T)",
+                )}
+              {divided &&
+                Array.from({ length: pulse }, (_, i) => i + 1).map((n) => (
+                  <Fragment key={n}>
+                    {button(
+                      `${n}/${pulse}`,
+                      { type: "set-pulses", pulses: n },
+                      `The note lasts ${n} of the ${pulse} notes a beat (${n})`,
+                    )}
+                  </Fragment>
+                ))}
+              {divided &&
+                button("Other voice", { type: "switch-voice" }, "Edit the other voice (V)")}
               {iconButton("undo", { type: "undo" }, "Undo")}
               {iconButton("redo", { type: "redo" }, "Redo")}
               <span className="toolbar-gap" aria-hidden="true" />

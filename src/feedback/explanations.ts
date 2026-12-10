@@ -17,6 +17,7 @@ import { EXPLANATIONS_LINK } from "./link";
 import { EXPLANATIONS_TN } from "./tonal";
 import { EXPLANATIONS_TN2 } from "./tonalFlorid";
 import { EXPLANATIONS_TN4 } from "./tonalFourth";
+import { EXPLANATIONS_TND } from "./tonalDivided";
 
 /** Claim types (source-review.md §1). */
 export type Claim = "S" | "S-ed" | "S-ex" | "E" | "I" | "P";
@@ -571,6 +572,7 @@ export const ruleTitle = (id: string): string =>
   EXPLANATIONS_TN[id]?.title ??
   EXPLANATIONS_TN2[id]?.title ??
   EXPLANATIONS_TN4[id]?.title ??
+  EXPLANATIONS_TND[id]?.title ??
   id;
 
 export function explain(
@@ -595,6 +597,27 @@ export function explain(
             ),
         ex,
       };
+    }
+  }
+  if (score.frame.kind === "key" && score.context?.species === "mixed") {
+    // divided activity: both voices move; name the voice a finding is about
+    const ex =
+      EXPLANATIONS_TND[f.ruleId] ??
+      EXPLANATIONS_TN4[f.ruleId] ??
+      EXPLANATIONS_TN2[f.ruleId] ??
+      EXPLANATIONS_TN[f.ruleId];
+    if (ex) {
+      const only = f.span.voices.length === 1 ? f.span.voices[0] : undefined;
+      const idx = score.voices.findIndex((v) => v.id === only);
+      const who = idx === 0 ? "upper voice" : idx === 1 ? "lower voice" : null;
+      let text = fixArticles(ex.message(viewOf(score, f)));
+      if (who)
+        text = text
+          .replace(/^(Beats? [\d–]+):/, `$1, ${who}:`)
+          .replaceAll("the counterpoint", `the ${who}`)
+          .replaceAll("the tied note in the bass", "the held note in the bass")
+          .replaceAll("the tied ", "the held ");
+      return { title: ex.title, text, ex };
     }
   }
   if (score.frame.kind === "key" && [2, 3, 4].includes(score.context?.species as number)) {

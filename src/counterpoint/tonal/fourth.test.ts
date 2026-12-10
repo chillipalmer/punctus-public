@@ -180,7 +180,7 @@ describe("tonal fourth-species engine against tools/tn4_reference.py", () => {
 });
 
 describe("tonal fourth species on the score model", () => {
-  const profile = resolveProfile({ id: "kennan-tonal-1to1", version: "0.5.0" });
+  const profile = resolveProfile({ id: "kennan-tonal-1to1", version: "0.6.0" });
   it("the profile gives every fourth-species rule the fixtures' severity", () => {
     for (const [rule, cases] of Object.entries(SYNC_RULES)) {
       const s = profile.rules[rule];

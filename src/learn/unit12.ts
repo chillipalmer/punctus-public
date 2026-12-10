@@ -255,3 +255,130 @@ export const lesson123: Lesson = {
     "Kennan p.38 (repeated notes)",
   ],
 };
+
+/**
+ * A divided-activity example (rulebook-tonal-divided.md) on the 1:1 setting of K1 that the
+ * fixtures convert (fixtures/tonal-divided.json, on T1-K1-MODEL): one token per pulse.
+ */
+const K1_BASIS = { upper: K1, lower: "E3 F3 C3 E3 | F3 A3 E3 G3 | C3" };
+const div = (
+  id: string,
+  caption: string,
+  pulse: 2 | 3 | 4,
+  upper: string,
+  lower: string,
+  findings: string[],
+  verdict: "good" | "faulty",
+): { example: Example } => ({
+  example: {
+    id,
+    caption,
+    voices: [
+      { notes: upper, name: "Upper voice" },
+      { notes: lower, name: "Lower voice" },
+    ],
+    tonal: { ...C_UP, divided: { pulse, ...K1_BASIS } },
+    findings,
+    verdict,
+  },
+});
+const UP2 = "E5 F5 D5 B4 C5 - G4 E4 | A4 - F4 - G4 A4 B4 - | C5";
+
+export const lesson124: Lesson = {
+  id: "12.4",
+  title: "Dividing the motion",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        'The last step of the two-voice work converts a note-against-note setting into quicker values "with the rhythmic activity distributed between the two voices as desired" (p.77). Punctus gives the setting, the **basis**, and a **pulse** of two, three or four notes a beat; you rewrite both voices on that grid.',
+        "Each beat keeps its basis chord, which Punctus shows under the staves. The bass begins each beat on its basis note, since that note decides the inversion; the upper voice sounds its basis note somewhere in the beat. The other notes are chord tones and the non-harmonic tones of Stage II.",
+        div(
+          "ex-12.4-eighths",
+          "K1's note-against-note setting in eighths: the motion passes between the voices, sometimes both together, never in a fixed order.",
+          2,
+          UP2,
+          "E3 - F3 - C3 D3 E3 C3 | F3 G3 A3 F3 E3 - G3 D3 | C3",
+          [],
+          "good",
+        ),
+        div(
+          "ex-12.4-sixteenths",
+          "The same setting in sixteenths.",
+          4,
+          "E5 - - - D5 C5 B4 A4 C5 - - - G4 F4 E4 G4 | A4 - - - F4 G4 A4 F4 G4 - A4 - B4 A4 G4 B4 | C5",
+          "E3 F3 G3 E3 F3 - - - C3 D3 E3 D3 E3 - C3 - | F3 G3 A3 G3 A3 - - - E3 F3 G3 F3 G3 - - - | C3",
+          [],
+          "good",
+        ),
+        div(
+          "ex-12.4-bass",
+          "The bass begins beat 3 on E3: a note of the chord, but not the basis C3, so the beat would turn into I6.",
+          2,
+          UP2,
+          "E3 - F3 - E3 D3 E3 C3 | F3 G3 A3 F3 E3 - G3 D3 | C3",
+          ["TND.BASIS"],
+          "faulty",
+        ),
+      ],
+    },
+    {
+      heading: "Held notes",
+      body: [
+        'A note may be held across the beat. Held into a chord it belongs to, it is a chord tone; otherwise it must be a **suspension**, resolved by step to a chord tone within the beat, as in Stage IV. A note struck off the beat is not held for longer than it sounded: "it is normally weak to tie a note to another note of longer value" (p.78).',
+        div(
+          "ex-12.4-suspension",
+          "C5 enters off beat 7 and is held into beat 8 over G3, then falls to B4: a 4-3 suspension.",
+          2,
+          "E5 F5 D5 B4 C5 - G4 E4 | A4 C5 F4 E4 G4 C5 B4 - | C5",
+          "E3 - F3 - C3 D3 E3 C3 | F3 - A3 F3 E3 - G3 D3 | C3",
+          [],
+          "good",
+        ),
+        div(
+          "ex-12.4-tie",
+          "D5 is held from beat 3 into beat 4, where it is not in I6, and then leaps away: a tie that is no suspension.",
+          2,
+          "E5 F5 D5 B4 C5 D5 - G4 | A4 - F4 - G4 A4 B4 - | C5",
+          "E3 - F3 - C3 - E3 C3 | F3 G3 A3 F3 E3 - G3 D3 | C3",
+          ["TND.TIE.UNUSABLE"],
+          "faulty",
+        ),
+      ],
+    },
+    {
+      heading: "Keeping the motion going",
+      body: [
+        '"A cessation of motion in both voices at the same time gives a static and undesirable effect ... but an occasional brief slackening of the motion is quite acceptable" (p.77). And the alternation between the voices "must not occur with mathematical regularity".',
+        div(
+          "ex-12.4-stop",
+          "Nothing moves for the last three sixteenths of beat 2.",
+          4,
+          "E5 - - - D5 - - - C5 - - - G4 F4 E4 G4 | A4 - - - F4 G4 A4 F4 G4 - A4 - B4 A4 G4 B4 | C5",
+          "E3 F3 G3 E3 F3 - - - C3 D3 E3 D3 E3 - C3 - | F3 G3 A3 G3 A3 - - - E3 F3 G3 F3 G3 - - - | C3",
+          ["TND.PULSE.GAP"],
+          "faulty",
+        ),
+        div(
+          "ex-12.4-alternation",
+          "From beat 2 to beat 5 the voices take turns, one beat each, like clockwork.",
+          2,
+          UP2,
+          "E3 - F3 - C3 D3 E3 - | F3 G3 A3 F3 E3 - G3 D3 | C3",
+          ["TND.ALTERNATION"],
+          "good",
+        ),
+      ],
+    },
+  ],
+  summary: [
+    "Keep each beat's basis chord: the bass on its basis note at the beat, the upper voice sounding its basis note in the beat.",
+    "Hold a note across the beat only as a chord tone or a suspension, and not for longer than it sounded.",
+    "Share the motion between the voices, without stopping both or taking turns like clockwork.",
+  ],
+  drills: [SUSPENSION],
+  sources: [
+    "Kennan p.77 (converting 1:1 with the activity divided, cessation of motion, alternation)",
+    "Kennan p.78 (ties into longer values, short rests)",
+  ],
+};

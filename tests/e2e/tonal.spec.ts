@@ -104,3 +104,52 @@ test("stage IV: syncopation, read from the 1:1 basis under the ties", async ({ p
   await expect(page.getByTestId("feedback-headline")).toHaveText(/^Correct/);
   if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
 });
+
+test("stage V: divided activity converts a given 1:1 setting", async ({ page }) => {
+  await page.goto("/");
+  await ready(page);
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByTestId("settings").getByRole("radio", { name: /Tonal/ }).check();
+  await page.keyboard.press("Escape");
+  await ready(page);
+  await page.getByTestId("stage").locator('input[value="div"]').check();
+  await ready(page);
+  await expect(page.getByTestId("pulse")).toBeVisible();
+  await expect(page.getByTestId("exercise-heading")).toContainText("Divided activity");
+  // K1 and its 1:1 model below (T1-K1-MODEL): the basis chords, given and not pinned
+  await expect(page.getByTestId("numeral")).toHaveText([
+    "I6",
+    "ii6",
+    "I",
+    "I6",
+    "IV",
+    "IV6",
+    "I6",
+    "V",
+    "I",
+  ]);
+  await expect(page.getByTestId("numeral").first()).toBeDisabled();
+
+  // halve the upper voice's first note and add a passing F5, then do the same in the bass
+  await page.getByTestId("score").focus();
+  await page.keyboard.press("1");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("F");
+  await expect(page.getByTestId("status")).toContainText(
+    "Beat 1 of 9, pulse 2 of 2 (bar 1, beat 1), upper voice: F 5",
+  );
+  await page.keyboard.press("v");
+  await page.keyboard.press("1");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("G");
+  await expect(page.getByTestId("status")).toContainText(
+    "pulse 2 of 2 (bar 1, beat 1), lower voice: G 3",
+  );
+  await expect(page.locator(".finding.error")).toHaveCount(0);
+
+  // Punctus's own answer, both voices rewritten
+  await page.getByTestId("ask-solutions").click();
+  await expect(page.getByTestId("view-solution")).toHaveCount(1);
+  await page.getByTestId("view-solution").click();
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
+});

@@ -70,3 +70,13 @@ Kennan's Ex.32 is under copyright and has not been encoded as a fixture. Its fou
 ## 9. Open questions
 
 Q95–Q100 in `open-questions.md`.
+
+## 10. In the app
+
+**Engine.** `src/counterpoint/tonal/divided.ts` is the TypeScript twin of `tools/tnd_reference.py`; `divided.test.ts` runs the 19 fixtures through both the engine and the score model, and compares the engine with the reference on 400 near-misses. Both read the basis with a `cantus` option (which basis voice is the cantus), so that the basis harmony is the one 1:1 shows for the same setting. `dividedScore.ts` reads a score: a key frame with `context.species` "mixed", `context.ratio` [pulse, 1] and the basis in `context.basis`. Each event lies within one beat, and a note held across a beat is two events tied. TND.PULSE.GAP is not reported on a beat that is not filled yet. The Kennan profile (`kennan-tonal-1to1`, 0.6.0) now covers species 1–4 and "mixed", with the TND severities as named settings.
+
+**Editing.** Both voices are editable. The score starts as the basis, one note a beat in each voice. The value buttons (and the digit keys) set a note's length in pulses, up to the end of its beat: a shorter note leaves empty pulses after it to fill, a longer one takes the pulses that follow. Tie holds a note that reaches the end of its beat into the next beat; inside a beat the editor asks for a longer note instead. Rest is the opening rest of beat 1. "Other voice" (key V) moves the selection to the other staff at the same moment. The harmony row shows the basis chords and offers no pins (D.HARMONY).
+
+**Exercises.** Stage V in the picker's Stage row, with a "Notes per beat" choice (2, 3 or 4), on the metred cantus K1–K10, on the side each cantus has in 1:1. The basis is the 1:1 model of the fixtures for K1, K3, K4 and K5, and an answer the solver found with no error or warning for the others (`KENNAN_BASES` in `src/library/kennan.ts`). Each of the 30 exercises keeps a worked answer with no error or warning (`KENNAN_DIVIDED_ANSWERS`, found by a search that prefers steps; `kennan.test.ts` checks each), which is the one entry under Other solutions: the one-line solver does not write two voices, so it gives no repairs and no "leads nowhere" check here.
+
+**Lessons.** Course B lesson 12.4 "Dividing the motion", every example a divided fixture on the K1 basis.

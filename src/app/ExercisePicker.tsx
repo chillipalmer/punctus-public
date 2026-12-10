@@ -3,11 +3,13 @@ import { findCantus, libraryFor, type CantusEntry } from "../library/cantus";
 import { cantusExercise } from "../library/drills";
 import { counterpointExercise, speciesExercise } from "../library/exercises";
 import {
+  dividedOffered,
   floridRatios,
   isTonalProfile,
   kennanExercise,
   syncOffered,
   type FloridRatio,
+  type KennanStage,
 } from "../library/kennan";
 import { BANDS, FINALS, type Band } from "../library/generator";
 import {
@@ -67,7 +69,7 @@ const STAGES: readonly [string, string, string, boolean][] = [
   ["3:1", "II", "Stage II, three notes against one", true],
   ["4:1", "III", "Stage III, four notes against one", true],
   ["sync", "IV", "Stage IV, syncopation", true],
-  ["div", "V", "Divided activity between the voices", false],
+  ["div", "V", "Stage V, divided activity between the voices", true],
 ];
 /** A tonal stage as the picker's species and 3:1 switch: 2:1 and 3:1 are second species. */
 const STAGE_SPECIES: Record<string, [Species, boolean]> = {
@@ -76,11 +78,29 @@ const STAGE_SPECIES: Record<string, [Species, boolean]> = {
   "3:1": [2, true],
   "4:1": [3, false],
   sync: [4, false],
+  div: [5, false],
+};
+/** Notes a beat in divided activity (stage V). */
+type Pulse = 2 | 3 | 4;
+const PULSE_NAME: Record<Pulse, string> = {
+  2: "Two notes a beat (eighths in 2/4, quarters in 2/2)",
+  3: "Three notes a beat (triplets)",
+  4: "Four notes a beat (sixteenths in 2/4, eighths in 2/2)",
 };
 const stageOf = (sp: Species, tern: boolean): string =>
-  sp === 4 ? "sync" : sp === 3 ? "4:1" : sp === 2 ? (tern ? "3:1" : "2:1") : "1:1";
-const ratioOf = (sp: Species, tern: boolean): 1 | 2 | 3 | 4 | "sync" =>
-  sp === 4 ? "sync" : sp === 3 ? 4 : sp === 2 ? (tern ? 3 : 2) : 1;
+  sp === 5
+    ? "div"
+    : sp === 4
+      ? "sync"
+      : sp === 3
+        ? "4:1"
+        : sp === 2
+          ? tern
+            ? "3:1"
+            : "2:1"
+          : "1:1";
+const ratioOf = (sp: Species, tern: boolean, pulse: Pulse = 2): KennanStage =>
+  sp === 5 ? `div${pulse}` : sp === 4 ? "sync" : sp === 3 ? 4 : sp === 2 ? (tern ? 3 : 2) : 1;
 
 const SPECIES_NAME: Record<Species, string> = {
   1: "First species, note against note",
@@ -161,7 +181,13 @@ export function ExercisePicker({
   profile,
 }: {
   onLoad: (l: Loaded) => void;
-  initial?: { kind: Kind; source: string; species?: Species; ternary?: boolean };
+  initial?: {
+    kind: Kind;
+    source: string;
+    species?: Species;
+    ternary?: boolean;
+    pulse?: Pulse;
+  };
   /** Library ids a teacher chose for the class, listed first. */
   classExercises?: readonly string[];
   /** The student's own finished work on an exercise (by its id), if there is one. */
@@ -179,16 +205,19 @@ export function ExercisePicker({
   );
   // second species as 3:1 (rulebook-second-species.md §8)
   const [ternary, setTernary] = useState<boolean>(initial?.ternary ?? false);
+  const [pulse, setPulse] = useState<Pulse>(initial?.pulse ?? 2);
   // each profile offers only the cantus that fit its style, modal or major/minor; the tonal
   // florid stages only the metred cantus
   const florid = tonal && species > 1;
-  const floridOffered = (e: CantusEntry, ratio: number | "sync") =>
+  const floridOffered = (e: CantusEntry, ratio: KennanStage) =>
     e.metre !== undefined &&
     (ratio === "sync"
       ? syncOffered(e, e.kennan?.[0] ?? "above")
-      : floridRatios(e, e.kennan?.[0] ?? "above").includes(ratio as FloridRatio));
+      : typeof ratio === "string"
+        ? dividedOffered(e, e.kennan?.[0] ?? "above", ratio)
+        : floridRatios(e, e.kennan?.[0] ?? "above").includes(ratio as FloridRatio));
   const offered = libraryFor(profile?.id).filter(
-    (e) => !florid || floridOffered(e, ratioOf(species, ternary)),
+    (e) => !florid || floridOffered(e, ratioOf(species, ternary, pulse)),
   );
   const elab = initial?.kind === "elaborate" ? parseElaborate(initial.source) : null;
   const red = initial?.kind === "reduce" ? parseReduce(initial.source) : null;
@@ -349,7 +378,13 @@ export function ExercisePicker({
           sp === 1 ? 2 : sp,
         );
 
-  const load = async (k: Kind, src: string, sp: Species = species, tern: boolean = ternary) => {
+  const load = async (
+    k: Kind,
+    src: string,
+    sp: Species = species,
+    tern: boolean = ternary,
+    pl: Pulse = pulse,
+  ) => {
     setMessage(null);
     if (k === "elaborate") {
       const s = src === GENERATE ? (offered[0]?.id ?? "") : src;
@@ -396,7 +431,7 @@ export function ExercisePicker({
         : (sides[0] ?? "above");
       if (side !== k) setKind(side);
       if (side !== position) setPosition(side);
-      const ratio = e.metre ? ratioOf(sp, tern) : 1;
+      const ratio = e.metre ? ratioOf(sp, tern, pl) : 1;
       onLoad({ score: kennanExercise(e, side, ratio), kind: side, source: src });
       return;
     }
@@ -601,7 +636,7 @@ export function ExercisePicker({
                     setSpecies(sp);
                     setTernary(tern);
                     // the florid stages are written on the metred cantus
-                    const ratio = ratioOf(sp, tern);
+                    const ratio = ratioOf(sp, tern, pulse);
                     const fits = libraryFor(profile?.id).filter((x) => floridOffered(x, ratio));
                     const here = findCantus(source);
                     const src =
@@ -616,6 +651,37 @@ export function ExercisePicker({
                   {numeral} <small>{id}</small>
                 </span>
                 <span className="visually-hidden">{label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      {tonal && counterpoint && species === 5 && (
+        <fieldset className="field ratio" data-testid="pulse">
+          <legend className="eyebrow">Notes per beat</legend>
+          <div className="seg">
+            {([2, 3, 4] as const).map((p) => (
+              <label key={p} title={PULSE_NAME[p]}>
+                <input
+                  type="radio"
+                  name="pulse"
+                  value={p}
+                  checked={pulse === p}
+                  onChange={() => {
+                    setPulse(p);
+                    const fits = libraryFor(profile?.id).filter((x) =>
+                      floridOffered(x, ratioOf(5, false, p)),
+                    );
+                    const here = findCantus(source);
+                    const src =
+                      here && floridOffered(here, ratioOf(5, false, p))
+                        ? source
+                        : (fits[0]?.id ?? source);
+                    if (src !== source) setSource(src);
+                    void load(kind, src, 5, false, p);
+                  }}
+                />
+                {p}
               </label>
             ))}
           </div>

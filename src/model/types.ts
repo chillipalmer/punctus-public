@@ -104,6 +104,11 @@ export interface ExerciseContext {
   type: string;
   species: 1 | 2 | 3 | 4 | 5 | "mixed" | "free";
   ratio?: [number, number];
+  /**
+   * Divided activity (rulebook-tonal-divided.md): the given 1:1 setting the student converts,
+   * one pitch name per beat for each voice, top voice first. With species "mixed".
+   */
+  basis?: { upper: string[]; lower: string[] };
   cantusVoiceId?: VoiceId;
   fragment: boolean;
   practiceMode: "guided" | "traditional" | "examination" | "exploration";

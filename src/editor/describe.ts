@@ -8,6 +8,8 @@ import type { MusicEvent, NoteRef, Score, Voice } from "../model/types";
 import { placeOf, where5 } from "../model/place";
 import { locate } from "./editor";
 import { barCount, barOf, eventAt } from "../engraving/layout";
+import { pulseGrid } from "../model/dividedLoader";
+import { add, mul, rat } from "../music/rational";
 
 const VALUE5: Record<number, string> = {
   8: "whole note",
@@ -123,7 +125,9 @@ export function describeSelection(score: Score, ref: NoteRef | null): string {
     parts.push(
       score.context?.species === 5
         ? "Tied over into the next note."
-        : "Tied over into the next bar.",
+        : score.context?.species === "mixed"
+          ? "Held over into the next beat."
+          : "Tied over into the next bar.",
     );
   const time = event.onset.n / event.onset.d + 1e-6;
   for (const other of score.voices) {
@@ -154,6 +158,7 @@ export function describeScore(score: Score): string {
 
 /** Tonal florid: "Beat 3 of 9, note 2 of 4 (bar 1, third beat)", by the cantus's beats. */
 function floridPlace(score: Score, event: MusicEvent): string {
+  if (score.context?.species === "mixed") return dividedPlace(score, event);
   const cf = score.voices.find((v) => v.role === "cantus");
   const cpt = score.voices.find((v) => v.role === "counterpoint");
   const t = event.onset.n / event.onset.d + 1e-9;
@@ -170,4 +175,16 @@ function floridPlace(score: Score, event: MusicEvent): string {
   const k = group.findIndex((x) => x === event || x.id === event.id);
   const note = group.length > 1 && k >= 0 ? `, note ${k + 1} of ${group.length}` : "";
   return `Beat ${b + 1} of ${cf.events.length}${note} (${beatPlace(score, c)})`;
+}
+
+/** Divided activity: "Beat 3 of 9, pulse 2 of 4 (bar 1, beat 3)", from the pulse grid. */
+function dividedPlace(score: Score, event: MusicEvent): string {
+  const { pulse, unit, start } = pulseGrid(score);
+  const n = score.context?.basis?.upper.length ?? 0;
+  const k = Math.round((event.onset.n / event.onset.d - start.n / start.d) / (unit.n / unit.d));
+  const beat = Math.min(Math.floor(k / pulse), Math.max(n - 1, 0));
+  const head = add(start, mul(unit, rat(beat * pulse)));
+  const within = k - beat * pulse;
+  const of = within > 0 || event.duration.n * unit.d < event.duration.d * unit.n * pulse;
+  return `Beat ${beat + 1} of ${n}${of && beat < n - 1 ? `, pulse ${within + 1} of ${pulse}` : ""} (${beatPlace(score, { onset: head })})`;
 }

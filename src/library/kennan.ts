@@ -5,6 +5,8 @@
  * solution exists. Kennan's own exercises are under copyright and are never shipped.
  */
 import { tonalFixtureToScore } from "../model/tonalLoader";
+import { dividedFixtureToScore, pulseEvents, pulseGrid } from "../model/dividedLoader";
+import { add, mul, rat } from "../music/rational";
 import { parseKey } from "../counterpoint/tonal/key";
 import { PROFILES } from "../counterpoint/profiles";
 import type { Score } from "../model/types";
@@ -126,8 +128,22 @@ const FLORID_TEXT: Record<FloridRatio, string> = {
 
 /** The counterpoint's notes per beat in the florid stages: 2:1 and 3:1 (II), 4:1 (III). */
 export type FloridRatio = 2 | 3 | 4;
-/** A stage of the tonal course: 1:1, florid, or syncopation (stage IV, Kennan's fourth species). */
-export type KennanStage = 1 | FloridRatio | "sync";
+/** Divided activity (stage V): the pulse, 2, 3 or 4 notes a beat between the two voices. */
+export type DividedStage = "div2" | "div3" | "div4";
+/**
+ * A stage of the tonal course: 1:1, florid, syncopation (stage IV, Kennan's fourth species) or
+ * divided activity (stage V).
+ */
+export type KennanStage = 1 | FloridRatio | "sync" | DividedStage;
+
+const isDividedStage = (s: KennanStage): s is DividedStage =>
+  s === "div2" || s === "div3" || s === "div4";
+
+const PULSE_TEXT: Record<DividedStage, string> = {
+  div2: "eighth notes",
+  div3: "triplet eighths",
+  div4: "sixteenth notes",
+};
 
 /**
  * A Kennan exercise on a cantus of the tonal stage, on the given side: 1:1 (stage I), or florid
@@ -137,11 +153,12 @@ export type KennanStage = 1 | FloridRatio | "sync";
 export function kennanExercise(e: CantusEntry, position: Position, ratio: KennanStage = 1): Score {
   const profile = PROFILES[KENNAN_PROFILE];
   const ref = { id: KENNAN_PROFILE, version: profile?.version ?? "" };
+  if (isDividedStage(ratio)) return dividedExercise(e, position, ratio, ref);
   const text =
     ratio === "sync"
       ? `Write a syncopated line ${position} the cantus, in ${keyText(e)}: each note enters half-way through a beat and is tied over into the next, and the last falls on the last beat. ` +
         "A tied note must be a chord tone of the new beat, or a suspension that steps down to a chord tone (or, rarely, an anticipation). Enter the notes off the beat; each is tied over for you."
-      : ratio === 1
+      : ratio === 1 || isDividedStage(ratio)
         ? `Write one note on each beat ${position} the cantus, in ${keyText(e)}. ` +
           "Every pair of notes implies a chord: aim for a good progression, open on the tonic and close with an authentic cadence (V in root position, then I)."
         : `Write ${FLORID_TEXT[ratio]} ${position} the cantus, and one note against the last, in ${keyText(e)}. ` +
@@ -298,3 +315,235 @@ export const syncOffered = (e: CantusEntry, side: Position): boolean =>
 /** The ratios a metred cantus is offered in (those with a kept answer). */
 export const floridRatios = (e: CantusEntry, side: Position): FloridRatio[] =>
   ([2, 3, 4] as const).filter((r) => `${e.id}-${side}-${r}to1` in KENNAN_FLORID_ANSWERS);
+/**
+ * The given 1:1 setting of each metred cantus for divided activity (stage V,
+ * rulebook-tonal-divided.md): the counterpoint, one note per beat. K1, K3, K4 and K5 are the
+ * models of fixtures/tonal-first.json; the rest were found by the solver, with no error or warning.
+ */
+export const KENNAN_BASES: Readonly<Record<string, string>> = {
+  "kennan-k1": "E3 F3 C3 E3 F3 A3 E3 G3 C3",
+  "kennan-k2": "E4 A4 C5 B4 A4 B4 A4 B4 G#4 A4",
+  "kennan-k3": "A3 B3 G3 A3 G3 C4 A3 G3",
+  "kennan-k4": "F3 C3 D3 C3 Bb2 A2 Bb2 C3 F2",
+  "kennan-k5": "D4 E4 G4 G3 A3 C4 B3 A3 B3",
+  "kennan-k6": "D4 C#4 B3 G3 A3 B3 D3 E3 A3 D3",
+  "kennan-k7": "D3 Eb3 G3 A3 Bb3 A3 D4 C4 F3 Bb3",
+  "kennan-k8": "E3 F3 G3 A3 G3 F3 Bb3 A3 Bb3 C4 D4 Bb3 C4 F3",
+  "kennan-k9": "G3 A3 G3 A3 Bb3 G3 C4 Bb3 A3 Bb3 C4 D4 G3",
+  "kennan-k10": "B4 E5 C#5 D#5 D#4 E4 F#4 D#4 E4",
+};
+
+/**
+ * A clean conversion of each basis to each pulse (2, 3 or 4 notes a beat), the upper and lower
+ * voices one token per pulse ("-" holds), found by a search with the divided-activity rules and a
+ * preference for steps, and checked by src/library/kennan.test.ts. Shown among the solutions.
+ */
+export const KENNAN_DIVIDED_ANSWERS: Readonly<Record<string, readonly [string, string]>> = {
+  "kennan-k1-below-div2": [
+    "E5 C5 | D5 - | C5 - | G4 - | A4 G4 | F4 - | G4 A4 | B4 - | C5",
+    "E3 - | F3 - | C3 D3 | E3 D3 | F3 G3 | A3 F3 | E3 F3 | G3 D3 | C3",
+  ],
+  "kennan-k1-below-div3": [
+    "E5 - - | D5 - - | C5 B4 C5 | G4 - - | A4 - G4 | F4 - - | G4 A4 - | B4 C5 B4 | C5",
+    "E3 F3 E3 | F3 D3 E3 | C3 D3 - | E3 D3 E3 | F3 G3 - | A3 G3 F3 | E3 - F3 | G3 - D3 | C3",
+  ],
+  "kennan-k1-below-div4": [
+    "E5 D5 C5 - | D5 - - - | C5 - - - | G4 A4 - G4 | A4 B4 A4 G4 | F4 - G4 A4 | G4 - A4 - | B4 - - - | C5",
+    "E3 - D3 E3 | F3 E3 D3 E3 | C3 D3 C3 D3 | E3 - F3 G3 | F3 - G3 - | A3 G3 - F3 | E3 D3 E3 F3 | G3 F3 G3 D3 | C3",
+  ],
+  "kennan-k2-above-div2": [
+    "E4 - | A4 B4 | C5 - | B4 C5 | A4 - | B4 - | A4 - | B4 A4 | G#4 - | A4",
+    "A2 B2 | C3 D3 | E3 F3 | D3 - | C3 D3 | B2 D3 | C3 E3 | D3 - | E3 B2 | A2",
+  ],
+  "kennan-k2-above-div3": [
+    "E4 F4 E4 | A4 B4 - | C5 D5 C5 | B4 A4 B4 | A4 B4 A4 | B4 - - | A4 - - | B4 - A4 | G#4 - - | A4",
+    "A2 - B2 | C3 - D3 | E3 - - | D3 C3 D3 | C3 - - | B2 C3 D3 | C3 B2 C3 | D3 C3 D3 | E3 - B2 | A2",
+  ],
+  "kennan-k2-above-div4": [
+    "E4 F4 E4 - | A4 - - B4 | C5 B4 - A4 | B4 A4 B4 - | A4 B4 - A4 | B4 - A4 B4 | A4 - B4 A4 | B4 - A4 - | G#4 - - - | A4",
+    "A2 - - B2 | C3 D3 E3 D3 | E3 D3 C3 - | D3 C3 - B2 | C3 B2 C3 - | B2 C3 D3 - | C3 D3 - E3 | D3 C3 - D3 | E3 D3 E3 B2 | A2",
+  ],
+  "kennan-k3-above-div2": [
+    "A3 - | B3 A3 | G3 F#3 | A3 - | G3 B3 | C4 - | A3 F#3 | G3",
+    "D3 A2 | G2 A2 | B2 - | C3 D3 | E3 B2 | A2 C3 | D3 A2 | G2",
+  ],
+  "kennan-k3-above-div3": [
+    "A3 G3 A3 | B3 A3 - | G3 F#3 G3 | A3 B3 A3 | G3 A3 B3 | C4 - B3 | A3 G3 F#3 | G3",
+    "D3 A2 - | G2 - A2 | B2 A2 B2 | C3 - D3 | E3 - B2 | A2 B2 C3 | D3 - A2 | G2",
+  ],
+  "kennan-k3-above-div4": [
+    "A3 B3 A3 - | B3 - A3 - | G3 A3 B3 - | A3 G3 A3 - | G3 - A3 B3 | C4 - - B3 | A3 G3 - F#3 | G3",
+    "D3 - - A2 | G2 A2 B2 A2 | B2 C3 - D3 | C3 - - D3 | E3 D3 E3 B2 | A2 B2 C3 - | D3 - A2 - | G2",
+  ],
+  "kennan-k4-below-div2": [
+    "A4 Bb4 | C5 - | Bb4 - | A4 - | G4 A4 | F4 E4 | D4 - | E4 - | F4",
+    "F3 - | C3 Bb2 | D3 Bb2 | C3 D3 | Bb2 - | A2 - | Bb2 A2 | C3 G2 | F2",
+  ],
+  "kennan-k4-below-div3": [
+    "A4 - Bb4 | C5 - - | Bb4 - - | A4 - - | G4 - - | F4 E4 - | D4 E4 F4 | E4 F4 E4 | F4",
+    "F3 E3 F3 | C3 D3 E3 | D3 C3 D3 | C3 Bb2 A2 | Bb2 C3 Bb2 | A2 G2 A2 | Bb2 - - | C3 G2 - | F2",
+  ],
+  "kennan-k4-below-div4": [
+    "A4 - - Bb4 | C5 - D5 C5 | Bb4 - C5 Bb4 | A4 Bb4 A4 - | G4 - F4 G4 | F4 E4 F4 E4 | D4 - E4 D4 | E4 - - - | F4",
+    "F3 E3 F3 - | C3 D3 - E3 | D3 C3 D3 - | C3 Bb2 - A2 | Bb2 A2 G2 - | A2 - - - | Bb2 A2 Bb2 - | C3 Bb2 C3 G2 | F2",
+  ],
+  "kennan-k5-above-div2": [
+    "D4 - | E4 F#4 | G4 D4 | G3 - | A3 B3 | C4 - | B3 - | A3 - | B3",
+    "G2 B2 | C3 - | B2 D3 | E3 D3 | C3 B2 | A2 C3 | D3 C3 | D3 A2 | G2",
+  ],
+  "kennan-k5-above-div3": [
+    "D4 - - | E4 F#4 - | G4 - D4 | G3 A3 G3 | A3 - B3 | C4 - - | B3 A3 B3 | A3 B3 A3 | B3",
+    "G2 A2 B2 | C3 B2 C3 | B2 C3 D3 | E3 - D3 | C3 B2 - | A2 B2 C3 | D3 C3 - | D3 - A2 | G2",
+  ],
+  "kennan-k5-above-div4": [
+    "D4 C4 - D4 | E4 - - F#4 | G4 - D4 - | G3 F#3 G3 - | A3 B3 A3 B3 | C4 - D4 C4 | B3 A3 B3 - | A3 G3 A3 - | B3",
+    "G2 - A2 B2 | C3 B2 C3 - | B2 C3 - D3 | E3 - - D3 | C3 - B2 - | A2 B2 - C3 | D3 - - C3 | D3 - - A2 | G2",
+  ],
+  "kennan-k6-below-div2": [
+    "F#4 G4 | A4 - | G4 A4 | B4 - | A4 B4 | G4 - | F#4 - | G4 - | E4 C#4 | D4",
+    "D4 - | C#4 D4 | B3 A3 | G3 F#3 | A3 - | B3 G3 | D3 F#3 | E3 G3 | A3 E3 | D3",
+  ],
+  "kennan-k6-below-div3": [
+    "F#4 G4 - | A4 B4 A4 | G4 - A4 | B4 A4 B4 | A4 G4 A4 | G4 F#4 G4 | F#4 E4 F#4 | G4 - F#4 | E4 D4 C#4 | D4",
+    "D4 E4 D4 | C#4 - - | B3 A3 - | G3 F#3 G3 | A3 - - | B3 - G3 | D3 - - | E3 F#3 G3 | A3 - E3 | D3",
+  ],
+  "kennan-k6-below-div4": [
+    "F#4 - G4 - | A4 G4 - A4 | G4 - A4 - | B4 - C#5 B4 | A4 G4 A4 - | G4 - - - | F#4 - G4 F#4 | G4 - F#4 - | E4 D4 - C#4 | D4",
+    "D4 E4 - D4 | C#4 - B3 C#4 | B3 A3 G3 A3 | G3 A3 - G3 | A3 - B3 C#4 | B3 A3 B3 G3 | D3 E3 - F#3 | E3 F#3 - G3 | A3 - E3 - | D3",
+  ],
+  "kennan-k7-below-div2": [
+    "D5 Bb4 | C5 - | Bb4 D5 | Eb5 F5 | D5 Bb4 | C5 A4 | F4 - | G4 F4 | A4 C5 | Bb4",
+    "D3 - | Eb3 F3 | G3 - | A3 - | Bb3 - | A3 C4 | D4 Eb4 | C4 G3 | F3 A3 | Bb3",
+  ],
+  "kennan-k7-below-div3": [
+    "D5 - - | C5 D5 C5 | Bb4 C5 D5 | Eb5 D5 C5 | D5 C5 Bb4 | C5 A4 - | F4 G4 F4 | G4 F4 G4 | A4 Bb4 C5 | Bb4",
+    "D3 C3 D3 | Eb3 F3 - | G3 - - | A3 - - | Bb3 - - | A3 Bb3 C4 | D4 - Eb4 | C4 - G3 | F3 G3 A3 | Bb3",
+  ],
+  "kennan-k7-below-div4": [
+    "D5 Eb5 D5 - | C5 Bb4 C5 - | Bb4 C5 - D5 | Eb5 D5 - C5 | D5 - C5 Bb4 | C5 - A4 - | F4 - - - | G4 A4 G4 - | A4 Bb4 C5 - | Bb4",
+    "D3 - C3 D3 | Eb3 - - F3 | G3 A3 G3 - | A3 - Bb3 C4 | Bb3 A3 - Bb3 | A3 Bb3 - C4 | D4 Eb4 D4 Eb4 | C4 - - G3 | F3 G3 - A3 | Bb3",
+  ],
+  "kennan-k8-below-div2": [
+    "C5 Bb4 | A4 - | G4 - | F4 A4 | Bb4 C5 | A4 C5 | D5 Bb4 | C5 - | Bb4 - | A4 - | Bb4 A4 | G4 F4 | E4 - | F4",
+    "E3 - | F3 E3 | G3 F3 | A3 - | G3 - | F3 A3 | Bb3 - | A3 G3 | Bb3 A3 | C4 Bb3 | D4 C4 | Bb3 - | C4 G3 | F3",
+  ],
+  "kennan-k8-below-div3": [
+    "C5 - Bb4 | A4 G4 A4 | G4 F4 G4 | F4 G4 A4 | Bb4 - - | A4 Bb4 C5 | D5 - - | C5 Bb4 C5 | Bb4 - - | A4 - - | Bb4 - A4 | G4 F4 - | E4 F4 E4 | F4",
+    "E3 D3 E3 | F3 - - | G3 - - | A3 - - | G3 A3 G3 | F3 G3 A3 | Bb3 A3 Bb3 | A3 Bb3 A3 | Bb3 A3 Bb3 | C4 D4 C4 | D4 C4 - | Bb3 A3 Bb3 | C4 G3 - | F3",
+  ],
+  "kennan-k8-below-div4": [
+    "C5 - - Bb4 | A4 Bb4 A4 - | G4 F4 G4 A4 | F4 - G4 A4 | Bb4 A4 - G4 | A4 Bb4 C5 - | D5 - C5 D5 | C5 D5 C5 - | Bb4 - A4 Bb4 | A4 Bb4 A4 - | Bb4 C5 Bb4 A4 | G4 F4 G4 F4 | E4 F4 - E4 | F4",
+    "E3 F3 G3 - | F3 - E3 F3 | G3 - - - | A3 G3 F3 - | G3 - F3 E3 | F3 G3 - A3 | Bb3 C4 - Bb3 | A3 - G3 A3 | Bb3 C4 - Bb3 | C4 - Bb3 C4 | D4 - C4 - | Bb3 - A3 Bb3 | C4 - G3 - | F3",
+  ],
+  "kennan-k9-below-div2": [
+    "D5 Bb4 | C5 D5 | Bb4 C5 | A4 - | G4 - | Bb4 D5 | Eb5 - | D5 - | C5 - | Bb4 C5 | A4 G4 | F#4 - | G4",
+    "G3 - | A3 - | G3 - | A3 G3 | Bb3 A3 | G3 Bb3 | C4 D4 | Bb3 C4 | A3 G3 | Bb3 - | C4 - | D4 A3 | G3",
+  ],
+  "kennan-k9-below-div3": [
+    "D5 - - | C5 - - | Bb4 C5 Bb4 | A4 - - | G4 - A4 | Bb4 C5 D5 | Eb5 - - | D5 C5 D5 | C5 Bb4 C5 | Bb4 - - | A4 - G4 | F#4 - - | G4",
+    "G3 A3 Bb3 | A3 Bb3 A3 | G3 - - | A3 Bb3 C4 | Bb3 A3 - | G3 A3 Bb3 | C4 Bb3 C4 | Bb3 - - | A3 - - | Bb3 C4 Bb3 | C4 Bb3 C4 | D4 - A3 | G3",
+  ],
+  "kennan-k9-below-div4": [
+    "D5 C5 - Bb4 | C5 - D5 C5 | Bb4 - C5 - | A4 - Bb4 A4 | G4 - A4 - | Bb4 C5 D5 - | Eb5 D5 C5 - | D5 C5 D5 - | C5 - Bb4 C5 | Bb4 A4 - Bb4 | A4 - - G4 | F#4 - - - | G4",
+    "G3 A3 Bb3 - | A3 G3 - A3 | G3 A3 - G3 | A3 G3 A3 - | Bb3 A3 Bb3 A3 | G3 - A3 Bb3 | C4 D4 - C4 | Bb3 - A3 Bb3 | A3 Bb3 A3 - | Bb3 C4 D4 - | C4 Bb3 C4 - | D4 C4 D4 A3 | G3",
+  ],
+  "kennan-k10-above-div2": [
+    "B4 - | E5 D#5 | C#5 - | D#5 - | D#4 - | E4 - | F#4 E4 | D#4 F#4 | E4",
+    "E3 F#3 | G#3 - | A3 G#3 | F#3 E3 | G#3 D#3 | C#3 B2 | A2 C#3 | B2 D#3 | E3",
+  ],
+  "kennan-k10-above-div3": [
+    "B4 C#5 B4 | E5 D#5 - | C#5 B4 C#5 | D#5 - - | D#4 E4 D#4 | E4 F#4 G#4 | F#4 E4 - | D#4 E4 F#4 | E4",
+    "E3 - F#3 | G#3 F#3 G#3 | A3 - G#3 | F#3 E3 F#3 | G#3 - D#3 | C#3 - B2 | A2 G#2 A2 | B2 C#3 D#3 | E3",
+  ],
+  "kennan-k10-above-div4": [
+    "B4 C#5 - B4 | E5 - - D#5 | C#5 B4 C#5 - | D#5 C#5 - D#5 | D#4 E4 D#4 - | E4 D#4 - E4 | F#4 G#4 F#4 E4 | D#4 E4 - F#4 | E4",
+    "E3 - F#3 - | G#3 F#3 G#3 - | A3 - - G#3 | F#3 - E3 F#3 | G#3 - - D#3 | C#3 - B2 - | A2 - G#2 A2 | B2 C#3 D#3 - | E3",
+  ],
+};
+
+/**
+ * A divided-activity exercise (stage V, rulebook-tonal-divided.md): the cantus and its kept 1:1
+ * basis, both voices to rewrite on a grid of 2, 3 or 4 notes a beat. The score starts as the
+ * basis, one note a beat in each voice.
+ */
+function dividedExercise(
+  e: CantusEntry,
+  position: Position,
+  stage: DividedStage,
+  ref: { id: string; version: string },
+): Score {
+  const basis = KENNAN_BASES[e.id];
+  if (!e.metre || !basis) throw new RangeError(`${e.id}: no basis for divided activity`);
+  const pulse = Number(stage.slice(3));
+  const cptBars = rebar(e.cf, basis);
+  const id = `${e.id}-${position}-${stage}`;
+  const score = dividedFixtureToScore({
+    id,
+    description: `Divided activity, ${e.name}`,
+    key: e.key ?? "C major",
+    metre: e.metre,
+    pulse,
+    basis: position === "above" ? { upper: cptBars, lower: e.cf } : { upper: e.cf, lower: cptBars },
+    cfPosition: position === "above" ? "lower" : "upper",
+  });
+  const text =
+    `Here is a note-against-note setting in ${keyText(e)}. Rewrite it in ${PULSE_TEXT[stage]}, with the motion shared between the voices as you like: ` +
+    "keep each beat's notes (the bass on the beat), decorate them with chord tones, passing and neighbour tones, and let neither voice stop while the other rests. Choose a note's value with the value buttons; switch voices with V.";
+  return {
+    ...score,
+    profile: ref,
+    context: {
+      ...(score.context as NonNullable<Score["context"]>),
+      instructions: { text },
+      provenance: { origin: "curated", sourceCitation: e.source },
+    },
+  };
+}
+
+/** A line of one note per beat, barred as the cantus is. */
+function rebar(cf: string, line: string): string {
+  const notes = line.split(" ");
+  let k = 0;
+  return cf
+    .split("|")
+    .map((bar) =>
+      bar
+        .trim()
+        .split(/\s+/)
+        .map(() => notes[k++] ?? "_")
+        .join(" "),
+    )
+    .join(" | ");
+}
+
+/** Is a metred cantus offered in stage V at this pulse on this side (it has a kept answer)? */
+export const dividedOffered = (e: CantusEntry, side: Position, stage: DividedStage): boolean =>
+  `${e.id}-${side}-${stage}` in KENNAN_DIVIDED_ANSWERS;
+
+/** The kept answer of a divided-activity exercise, as a score, if it has one. */
+export function dividedAnswer(score: Score): Score | null {
+  const id = score.context?.exerciseId;
+  const basis = score.context?.basis;
+  const answer = id ? KENNAN_DIVIDED_ANSWERS[id] : undefined;
+  if (!answer || !basis || score.frame.kind !== "key") return null;
+  const pulse = score.context?.ratio?.[0] ?? 2;
+  const [upper, lower] = score.voices;
+  if (!upper || !lower) return null;
+  const tokens = (s: string) => s.split(/\s+/).filter((t) => t !== "" && t !== "|");
+  // the beats' onsets and lengths, from the score's first events of each beat
+  const g = pulseGrid(score);
+  const n = basis.upper.length;
+  const beat = mul(g.unit, rat(pulse));
+  const last = upper.events[upper.events.length - 1];
+  const times = Array.from({ length: n }, (_, i) => ({
+    onset: add(g.start, mul(beat, rat(i))),
+    duration: i === n - 1 && last ? last.duration : beat,
+  }));
+  return {
+    ...score,
+    voices: [
+      { ...upper, events: pulseEvents(tokens(answer[0]), times, pulse, upper.id) },
+      { ...lower, events: pulseEvents(tokens(answer[1]), times, pulse, lower.id) },
+    ],
+  };
+}
