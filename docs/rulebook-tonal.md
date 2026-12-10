@@ -114,6 +114,8 @@ Otherwise error. Fixture: Ex.3c pinned.
 
 **TN.HARM.PIN** (§2, T.PIN). Error.
 
+**TN.HARM.NO_CHORD: a beat that implies no chord of the key** (Q79, decided by the project owner 2026-12-10). A consonant vertical whose two notes are in the key but belong to no chord of the vocabulary, such as G♮ over B in A minor (a minor v: Kennan takes harmony from the harmonic minor, p.14). Warning. A chromatic note is reported by TN.KEY.CHROMATIC instead. The beat reads `?`, and a `?` beat in the opening or cadence positions fails TN.OPEN.TONIC, TN.CAD.FINAL, TN.CAD.DOMINANT or TN.CAD.APPROACH, as any other wrong chord there would.
+
 ### 3.4 Opening and cadence
 
 **TN.OPEN.TONIC: the exercise opens on tonic harmony.** "The tonality is invariably established at or near the beginning" (p.13 [S]); "if the cantus melody begins on a strong beat, the harmonic implication is almost always the tonic"; after an upbeat the first chord may be V (Gauldin 18c p.43 [S]). Detection: the first reading is not I or I6 (or V, V6 on an upbeat). Warning.
@@ -208,7 +210,7 @@ Private (project folder only, `private-fixtures/kennan-first-species.json`): Ken
 
 ## 7. Open questions
 
-Q72–Q79 in `open-questions.md`. Q72 (which reading is shown), Q73 (which exercises) and Q76 (the cadential octave) were decided by the project owner on 2026-12-10: the defaults stand.
+Q72–Q79 in `open-questions.md`. Q72 (which reading is shown), Q73 (which exercises) and Q76 (the cadential octave) were decided by the project owner on 2026-12-10: the defaults stand. Q79 (a beat that implies no chord) was decided the same day: a warning.
 
 ---
 
@@ -216,7 +218,7 @@ Q72–Q79 in `open-questions.md`. Q72 (which reading is shown), Q73 (which exerc
 
 * **Engine.** `src/counterpoint/tonal/` (key.ts, harmony.ts, rules.ts, score.ts) is the TypeScript twin of `tn_reference.py`. `tonal.test.ts` runs the 27 fixtures and 1,000 generated exercises (600 random, 400 near misses) against the reference and requires the same findings and the same reading. `analysis.ts` sends a score with a key frame and species 1 to it; a modal exercise under the Kennan profile is reported as unsupported. Harmony findings wait until every beat is filled; until then each filled run is read as a fragment so the numerals still show.
 * **Scores.** `Metre.written` is the time signature to engrave; `pickup` the length of an anacrusis. Findings in a tonal exercise count beats, not bars. `model/tonalLoader.ts` turns the fixture format into a score; pins are `label` annotations with source `user` on the cantus, set by the `pin` operation (undoable, allowed on locked notes).
-* **Exercises.** `src/library/kennan.ts`: K1–K10, original metred cantus in C, G, D, F, B♭ and E major and A and G minor, in 4/4, 3/4, 2/2 and 4/2, two with an anacrusis, each offered on the side where the solver finds a Kennan solution; and 28 whole-note tonal cantus from the library on the sides where one exists (§5). Under the Kennan profile the picker offers only these; stage I (1:1) is enabled and the later stages are shown greyed.
+* **Exercises.** `src/library/kennan.ts`: K1–K10, original metred cantus in C, G, D, F, B♭ and E major and A and G minor, in 4/4, 3/4, 2/2 and 4/2, two with an anacrusis, each offered on the side where the solver finds a Kennan solution; and 27 whole-note tonal cantus from the library on the sides where one exists (§5). Under the Kennan profile the picker offers only these; stage I (1:1) is enabled and the later stages are shown greyed.
 * **Workspace.** The implied harmony is written under the staves, one numeral per beat (`?` for a beat no chord explains); a Harmony chip hides it. Tapping a numeral lists the chords that hold both notes, likeliest first, with notes such as "six-four" or "root left out"; choosing one pins it, and the rules judge that reading (TN.HARM.PIN when it does not fit). Feedback, hints, the status line and the selection card speak of beats. The solver prunes with the least harmony cost of a prefix (`harmonyPrefixCost`), so solutions and hints come in about a second on most cantus.
 * **Lessons.** Course B, Unit X "Note against note in a key" (`src/learn/unit10.ts`): 10.1 Two voices, one harmony; 10.2 Choosing the chords; 10.3 Opening and closing in a key. The 16 examples are original (K1–K5 and the fixtures); `learn.test.ts` checks each one's findings and the numerals shown.
-* **Not yet.** A consonant vertical that implies no chord in the vocabulary (for example a minor v with the lowered seventh) shows `?` and raises no finding, in the reference as in the app (Q79).
+* **Q79** (decided 2026-12-10): a beat that implies no chord of the key gets TN.HARM.NO_CHORD (a warning), and cannot stand in the opening or cadence. Before this, a `?` beat raised no harmony finding at all, which let the solver close a minor cantus ending 2–1 with G♮ over B; the minor whole-note cantus are now offered with the counterpoint below only, and lehmann-minor-2 not at all (27 cantus).

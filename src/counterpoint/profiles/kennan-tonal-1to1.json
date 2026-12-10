@@ -1,6 +1,6 @@
 {
   "id": "kennan-tonal-1to1",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "draft",
   "basedOn": {
     "id": "strict-fux-2v",
@@ -150,6 +150,10 @@
     "TN.VERT.DISSONANT": {
       "enabled": true,
       "severity": "error"
+    },
+    "TN.HARM.NO_CHORD": {
+      "enabled": true,
+      "severity": "warning"
     },
     "TN.VERT.FIFTH": {
       "enabled": true,

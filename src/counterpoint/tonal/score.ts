@@ -16,7 +16,7 @@ import { isRootless, isSixFour, label, readings, type Reading } from "./harmony"
 import { keyOf } from "./key";
 import { analyseTonal, harmonyPrefixCost, type SeverityOf, type Strength } from "./rules";
 
-export const TONAL_RULE_VERSION = "0.1.0";
+export const TONAL_RULE_VERSION = "0.2.0";
 
 /** Is this a tonal 1:1 exercise (a key frame, first species)? */
 export const isTonal = (score: Score): boolean =>

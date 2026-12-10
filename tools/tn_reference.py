@@ -254,6 +254,12 @@ def rules_at(ctx: Ctx, i, prev: Reading, cur: Reading, nxt: Reading):
     out = []
     key, n = ctx.key, ctx.n
     if cur is None:
+        # a beat no chord explains cannot open or close the exercise (Q79)
+        if not ctx.fragment:
+            for at, rule, sev in ((0, "TN.OPEN.TONIC", "warning"), (n - 1, "TN.CAD.FINAL", "error"),
+                                  (n - 2, "TN.CAD.DOMINANT", "error"), (n - 3, "TN.CAD.APPROACH", "error")):
+                if i == at and (rule != "TN.CAD.APPROACH" or n >= 3):
+                    out.append((rule, sev, "?"))
         return out
     tonic = TONIC[key.mode]
     # TN.HARM.SIX_FOUR / SIX_FOUR_LEAP / SIX_FOUR_DEGREE (Kennan pp.25-27, Ex.3c)
@@ -447,6 +453,9 @@ def analyse(key: Key, metre: str, cf_bars, cpt_bars, cf_position, fragment=False
             any(key.degree(p) == (3, 0) for p in (lo, hi))
         if classify(iv) == "dissonant" and not tritone_v7:
             add("TN.VERT.DISSONANT", "error", i + 1, iv.name)              # p.37, p.45
+        elif key.in_key(lo) and key.in_key(hi) and not readings(key, lo, hi):
+            # Q79 (project owner, 2026-12-10): consonant, diatonic, yet no chord of the key
+            add("TN.HARM.NO_CHORD", "warning", i + 1, f"{lo}-{hi}")
         if iv.simple == 8 or iv.size == 1:
             if key.is_lt(lo):
                 add("TN.VERT.DOUBLED_LT", "error", i + 1)                  # p.24, p.37, Ex.3e

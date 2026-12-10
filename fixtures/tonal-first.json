@@ -1011,6 +1011,80 @@
      "beat": 5
     }
    ]
+  },
+  {
+   "id": "T1-23-NO-CHORD",
+   "description": "G natural over B on beat 6 (a minor v without its root): consonant and diatonic, but no chord of the key, so the beat reads ? and gets a warning (Q79, decided by the project owner 2026-12-10).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.14",
+    "Kennan p.22"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+   "cpt": "A3 A4 C4 | F4 A4 G4 | E4 F4 B3 | A3",
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.HARM.NO_CHORD",
+     "severity": "warning",
+     "beat": 6
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 9
+    }
+   ],
+   "analysis": "i i6 i64 iv i6 ? III iv V i"
+  },
+  {
+   "id": "T1-24-CADENCE-NO-CHORD",
+   "description": "A cantus ending 2-1 in A minor with the counterpoint above: G natural over B before the final implies no chord, so the cadence has no root-position dominant (Q79). Before Q79 such a beat raised nothing.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.28",
+    "Kennan p.14"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "cf": "A3 | B3 C4 D4 | E4 C4 B3 | A3",
+   "cpt": "C4 | D4 E4 F4 | C5 A4 G4 | C4",
+   "expect": [
+    {
+     "rule": "CP1.MOTION.SIMILAR_SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.CAD.DOMINANT",
+     "severity": "error",
+     "beat": 7
+    },
+    {
+     "rule": "TN.HARM.NO_CHORD",
+     "severity": "warning",
+     "beat": 7
+    }
+   ],
+   "analysis": "i ii° III iv i64 i6 ? i"
   }
  ]
 }

@@ -85,13 +85,22 @@ export function harmonyAt(
   nxt: Reading | null,
 ): HarmonyFinding[] {
   const out: HarmonyFinding[] = [];
-  if (cur === null) return out;
   const { key, strength } = inp;
   const n = lower.length;
   const push = (rule: string, detail: string, kase?: string) => {
     const s = sev(rule, kase);
     if (s) out.push({ rule, severity: s, detail, ...(kase ? { case: kase } : {}) });
   };
+  if (cur === null) {
+    // a beat no chord explains cannot open or close the exercise (Q79)
+    if (!inp.fragment) {
+      if (i === 0) push("TN.OPEN.TONIC", "?");
+      if (i === n - 1) push("TN.CAD.FINAL", "?");
+      if (i === n - 2) push("TN.CAD.DOMINANT", "?");
+      if (i === n - 3 && n >= 3) push("TN.CAD.APPROACH", "?");
+    }
+    return out;
+  }
   const tonic = TONIC[key.mode];
   const m = (j: number) => midi(lower[j] as Pitch);
   const bassStep = (a: number, b: number) =>
@@ -256,6 +265,9 @@ export function analyseTonal(inp: TonalInput, sev: SeverityOf): TonalResult {
       });
     if (classify(iv) === "dissonant" && !tritone)
       add("TN.VERT.DISSONANT", i + 1, `${iv.quality}${iv.size}`); // p.37, p.45
+    // Q79 (the project owner, 2026-12-10): consonant and diatonic, yet no chord of the key
+    else if (inKey(key, l) && inKey(key, h) && readings(key, l, h).length === 0)
+      add("TN.HARM.NO_CHORD", i + 1, `${pitchName(l)}-${pitchName(h)}`);
     if (iv.simple === 8 || iv.size === 1) {
       if (isLeadingTone(key, l))
         add("TN.VERT.DOUBLED_LT", i + 1); // p.24, p.37, Ex.3e
@@ -356,6 +368,7 @@ export function analyseTonal(inp: TonalInput, sev: SeverityOf): TonalResult {
 /** Kennan's rules by id, with the cases a profile must give a severity (rulebook-tonal.md §3). */
 export const TONAL_RULES: Readonly<Record<string, readonly string[] | null>> = {
   "TN.VERT.DISSONANT": null,
+  "TN.HARM.NO_CHORD": null,
   "TN.VERT.FIFTH": null,
   "TN.VERT.OCTAVE": null,
   "TN.VERT.DOUBLED_LT": null,
