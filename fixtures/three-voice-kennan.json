@@ -1,0 +1,1241 @@
+{
+ "version": "0.1.0",
+ "profile": "kennan-tonal-1to1",
+ "notes": "Kennan's later three-voice exercises (ch.11 pp.152-162). Each voice one token per pulse: a pitch starts a note, '-' holds it, 'r' rests (opening only). Bases are the original 1:1 models of fixtures/three-voice-first.json (T3-K1-MODEL, T3-K2-MODEL, T3-K4-MODEL) or short original fragments. Expectations from tools/t3k_reference.py, reviewed by hand.",
+ "changelog": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-11",
+   "change": "First fixtures."
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "K3-S-01",
+   "description": "K1's 1:1 model with a 7-6 suspension created in the middle voice (beat 7): D held from beat 6 over the bass E, resolving to C. The middle voice's repeated C (beats 4-5) is the basis's own.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.160 Ex.24",
+    "Kennan pp.152-155"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "suspension",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - | A4 - F4 - G4 - B4 - | C5",
+    "middle": "C4 - G4 - E4 - C4 - | C4 - D4 - - C4 D4 - | E4",
+    "lower": "C3 - B2 - C3 - E3 - | F3 - D3 - E3 - G3 - | C3"
+   },
+   "edit": [
+    "middle"
+   ],
+   "expect": [
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-S-02",
+   "description": "A suspension in the bass (beat 2): C held over the upper voices' V6 and resolving down to B (Kennan names it by the outer voices).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.160 Ex.24",
+    "Kennan pp.152-155"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "suspension",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - | A4 - F4 - G4 - B4 - | C5",
+    "middle": "C4 - G4 - E4 - C4 - | C4 - D4 - C4 - D4 - | E4",
+    "lower": "C3 - - B2 C3 - E3 - | F3 - D3 - E3 - G3 - | C3"
+   },
+   "edit": [
+    "lower"
+   ],
+   "expect": [],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-S-03",
+   "description": "Nothing changed: the exercise asks for a suspension.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.160 Ex.24",
+    "Kennan pp.152-155"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "suspension",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - | A4 - F4 - G4 - B4 - | C5",
+    "middle": "C4 - G4 - E4 - C4 - | C4 - D4 - C4 - D4 - | E4",
+    "lower": "C3 - B2 - C3 - E3 - | F3 - D3 - E3 - G3 - | C3"
+   },
+   "edit": [
+    "lower"
+   ],
+   "expect": [
+    {
+     "rule": "T3K.SUSP.NONE",
+     "severity": "error",
+     "at": 1
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-S-04",
+   "description": "Prepared on the second half of the beat before (Ex.11g-h): the middle voice steps to F on beat 2's weak half and holds it over the tonic as a 4 resolving to 3.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.160 Ex.24",
+    "Kennan pp.152-155"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "suspension",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - | A4 - F4 - G4 - B4 - | C5",
+    "middle": "C4 - G4 F4 - E4 C4 - | C4 - D4 - C4 - D4 - | E4",
+    "lower": "C3 - B2 - C3 - E3 - | F3 - D3 - E3 - G3 - | C3"
+   },
+   "edit": [
+    "middle"
+   ],
+   "expect": [
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-S-05",
+   "description": "Ex.12a's arrangement: a 4-3 resolving by half step to the third of the tonic while the top voice already has that third. Best avoided.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.154 Ex.12a"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "A4 E5 D5",
+    "middle": "F4 E4 G4",
+    "lower": "F3 C3 B2"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "fragment": true,
+   "kind": "suspension",
+   "pulse": 2,
+   "voices": {
+    "upper": "A4 - E5 - D5",
+    "middle": "F4 - - E4 G4",
+    "lower": "F3 - C3 - B2"
+   },
+   "edit": [
+    "middle"
+   ],
+   "expect": [
+    {
+     "rule": "T3K.SUSP.DOUBLED_RESOLUTION",
+     "severity": "warning",
+     "at": 2,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "IV I V6"
+  },
+  {
+   "id": "K3-S-06",
+   "description": "Ex.12b's case: the suspension resolves by whole step to the third of vi, which the top voice doubles. Possible, so nothing is reported.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.154 Ex.12b"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "F4 C5 B4",
+    "middle": "D4 C4 D4",
+    "lower": "D3 A2 G2"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "fragment": true,
+   "kind": "suspension",
+   "pulse": 2,
+   "voices": {
+    "upper": "F4 - C5 - B4",
+    "middle": "D4 - - C4 D4",
+    "lower": "D3 - A2 - G2"
+   },
+   "edit": [
+    "middle"
+   ],
+   "expect": [],
+   "analysis": "ii vi V"
+  },
+  {
+   "id": "K3-S-07",
+   "description": "A 4-3 over the bass of V6 that resolves to the fifth of the chord (D): weaker than a resolution to the third or root (p.153).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.153 Ex.11f"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "C5 G4 C5",
+    "middle": "E4 D4 E4",
+    "lower": "C3 B2 A2"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "fragment": true,
+   "kind": "suspension",
+   "pulse": 2,
+   "voices": {
+    "upper": "C5 - G4 - C5",
+    "middle": "E4 - - D4 E4",
+    "lower": "C3 - B2 - A2"
+   },
+   "edit": [
+    "middle"
+   ],
+   "expect": [
+    {
+     "rule": "T3K.SUSP.TO_FIFTH",
+     "severity": "suggestion",
+     "at": 2,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "I V6 vi"
+  },
+  {
+   "id": "K3-S-08",
+   "description": "A retardation: the middle voice holds C from IV over ii and rises to D. Kennan's retardations (Ex.15) are possible above the bass; a suggestion.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.155 Ex.15",
+    "Kennan p.67"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "suspension",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - | A4 - F4 - G4 - B4 - | C5",
+    "middle": "C4 - G4 - E4 - C4 - | C4 - - D4 C4 - D4 - | E4",
+    "lower": "C3 - B2 - C3 - E3 - | F3 - D3 - E3 - G3 - | C3"
+   },
+   "edit": [
+    "middle"
+   ],
+   "expect": [
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "TN4.RETARDATION",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-S-09",
+   "description": "The bass holds E from I6 into IV and rises to F: a retardation in the bass, a warning (p.73).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.73 Ex.25c"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "suspension",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - | A4 - F4 - G4 - B4 - | C5",
+    "middle": "C4 - G4 - E4 - C4 - | C4 - D4 - C4 - D4 - | E4",
+    "lower": "C3 - B2 - C3 - E3 - | - F3 D3 - E3 - G3 - | C3"
+   },
+   "edit": [
+    "lower"
+   ],
+   "expect": [
+    {
+     "rule": "TN4.RETARDATION",
+     "severity": "warning",
+     "at": 5,
+     "voices": "lower"
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-C-01",
+   "description": "K1's 1:1 model converted to a 2:1 rhythm, the motion shared by all three voices: chord tones, passing tones and neighbours, and a basis note on every beat.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.160-161 Ex.25-27",
+    "Kennan p.77"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "convert",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 D5 G4 - | A4 - F4 - G4 A4 B4 - | C5",
+    "middle": "C4 E4 G4 F4 E4 - C4 D4 | C4 - D4 A3 C4 - D4 - | E4",
+    "lower": "C3 - B2 - C3 - E3 - | F3 E3 D3 - E3 - G3 G2 | C3"
+   },
+   "expect": [],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-C-02",
+   "description": "K2's 1:1 model (A minor, 3/4, cantus in the bass) converted to a 3:1 rhythm (triplet eighths), the motion passing from voice to voice.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.160-161 Ex.25-27",
+    "Kennan p.77"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "A minor",
+   "metre": "3/4",
+   "basis": {
+    "upper": "C4 A4 G#4 | F#4 A4 G#4 | A4 B4 G#4 | A4",
+    "middle": "A3 A3 B3 | D4 A3 B3 | E4 F4 E4 | C4",
+    "lower": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2"
+   },
+   "basis_cf": "lower",
+   "cf": "lower",
+   "kind": "convert",
+   "pulse": 3,
+   "voices": {
+    "upper": "C4 - - A4 - - G#4 - - | F#4 - - A4 - - G#4 - - | A4 - - B4 A4 B4 G#4 - - | A4",
+    "middle": "A3 C4 B3 A3 - - B3 C4 B3 | D4 C4 B3 A3 - - B3 C4 D4 | E4 D4 C4 F4 - - E4 - - | C4",
+    "lower": "A2 - - C3 B2 A2 E3 - - | D3 - - C3 D3 C3 B2 - - | C3 - - D3 - - E3 B2 E2 | A2"
+   },
+   "expect": [],
+   "analysis": "i i6 V ii6 i6 vii°6 i6 ii°6 V i"
+  },
+  {
+   "id": "K3-C-03",
+   "description": "K4's 1:1 model (F major, 4/2) converted to a 4:1 rhythm (sixteenths): runs of passing tones handed from voice to voice.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.160-161 Ex.25-27",
+    "Kennan p.77"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "F major",
+   "metre": "4/2",
+   "basis": {
+    "upper": "A4 C5 Bb4 A4 | G4 F4 D4 E4 | F4",
+    "middle": "C4 G4 E4 F4 | D4 C4 F3 G3 | A3",
+    "lower": "F2 E2 G2 A2 | Bb2 A2 D3 C3 | F3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "convert",
+   "pulse": 4,
+   "voices": {
+    "upper": "A4 - - - C5 - - - Bb4 - - - A4 Bb4 C5 A4 | G4 - - - F4 - - - D4 E4 F4 D4 E4 F4 G4 E4 | F4",
+    "middle": "C4 D4 E4 F4 G4 F4 E4 F4 E4 - - - F4 - - - | D4 - - - C4 Bb3 A3 G3 F3 - - - G3 - - - | A3",
+    "lower": "F2 - - - E2 - - - G2 A2 Bb2 G2 A2 - - - | Bb2 C3 D3 Bb2 A2 - - - D3 - - - C3 - - - | F3"
+   },
+   "expect": [],
+   "analysis": "I V6 vii°6 I6 ii6 I6 vi V I"
+  },
+  {
+   "id": "K3-C-04",
+   "description": "The bass begins beat 5 on A, not its basis F: the first chord tone of the bass decides the inversion, so IV becomes IV6.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.160",
+    "Workbook p.29"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "convert",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 D5 G4 - | A4 - F4 - G4 A4 B4 - | C5",
+    "middle": "C4 E4 G4 F4 E4 - C4 D4 | C4 - D4 A3 C4 - D4 - | E4",
+    "lower": "C3 - B2 - C3 - E3 - | A3 F3 D3 - E3 - G3 G2 | C3"
+   },
+   "expect": [
+    {
+     "rule": "TND.BASIS",
+     "severity": "error",
+     "at": 5,
+     "voices": "lower"
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-C-05",
+   "description": "The bass rises to D under the top voice's D on beat 2, then both fall to C: parallel octaves between adjacent notes.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.48",
+    "Kennan p.73"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "convert",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 D5 G4 - | A4 - F4 - G4 A4 B4 - | C5",
+    "middle": "C4 E4 G4 F4 E4 - C4 D4 | C4 - D4 A3 C4 - D4 - | E4",
+    "lower": "C3 - B2 D3 C3 - E3 - | F3 E3 D3 - E3 - G3 G2 | C3"
+   },
+   "expect": [
+    {
+     "rule": "TND.PARALLEL",
+     "severity": "error",
+     "at": 3,
+     "voices": "lower-upper"
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-C-06",
+   "description": "The middle voice leaps down to G on beat 6, no chord tone of ii, and leaps away to C: a non-harmonic tone with no resolution.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.43"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "convert",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 D5 G4 - | A4 - F4 - G4 A4 B4 - | C5",
+    "middle": "C4 E4 G4 F4 E4 - C4 D4 | C4 - D4 G3 C4 - D4 - | E4",
+    "lower": "C3 - B2 - C3 - E3 - | F3 E3 D3 - E3 - G3 G2 | C3"
+   },
+   "expect": [
+    {
+     "rule": "TN2.NHT.UNRESOLVED",
+     "severity": "error",
+     "at": 6,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-C-07",
+   "description": "Two non-harmonic tones at once on beat 4 (the middle voice's neighbour B, the top voice's escape tone F) form a diminished fifth: neither is heard against a chord tone.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.39-43"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "convert",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 D5 G4 F4 | A4 - F4 - G4 A4 B4 - | C5",
+    "middle": "C4 E4 G4 F4 E4 - C4 B3 | C4 - D4 A3 C4 - D4 - | E4",
+    "lower": "C3 - B2 - C3 - E3 G3 | F3 E3 D3 - E3 - G3 G2 | C3"
+   },
+   "expect": [
+    {
+     "rule": "TND.NHT.CLASH",
+     "severity": "warning",
+     "at": 4,
+     "voices": "middle-upper"
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-C-08",
+   "description": "On beat 1 nobody moves on the second eighth: a brief slackening (p.77), a suggestion.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.77"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "convert",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 D5 G4 - | A4 - F4 - G4 A4 B4 - | C5",
+    "middle": "C4 - G4 F4 E4 - C4 D4 | C4 - D4 A3 C4 - D4 - | E4",
+    "lower": "C3 - B2 - C3 - E3 - | F3 E3 D3 - E3 - G3 G2 | C3"
+   },
+   "expect": [
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-C-09",
+   "description": "Only the top voice moves; the lower voices stay in quarters. The exercise shares the motion among the voices.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.160",
+    "Workbook p.29"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "convert",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 C5 D5 E5 C5 A4 G4 B4 | A4 G4 F4 E4 G4 C5 B4 D5 | C5",
+    "middle": "C4 - G4 - E4 - C4 - | C4 - D4 - C4 - D4 - | E4",
+    "lower": "C3 - B2 - C3 - E3 - | F3 - D3 - E3 - G3 - | C3"
+   },
+   "expect": [
+    {
+     "rule": "TND.UNDIVIDED",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-C-10",
+   "description": "The middle and bottom voices take turns, beat by beat, for five beats: alternation with mathematical regularity (p.77).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.77"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "convert",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - | A4 - F4 - G4 A4 B4 - | C5",
+    "middle": "C4 E4 G4 F4 E4 - C4 D4 | C4 - D4 A3 C4 - D4 - | E4",
+    "lower": "C3 - B2 - C3 D3 E3 - | F3 E3 D3 - E3 - G3 G2 | C3"
+   },
+   "expect": [
+    {
+     "rule": "TND.ALTERNATION",
+     "severity": "suggestion",
+     "at": 2
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-C-11",
+   "description": "The middle voice holds A from beat 6 over I6, where it is no chord tone, and then leaps to C: a tie that makes no suspension, anticipation or retained chord tone.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.73 Ex.25a"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "convert",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 D5 G4 - | A4 - F4 - G4 A4 B4 - | C5",
+    "middle": "C4 E4 G4 F4 E4 - C4 D4 | C4 - D4 A3 - C4 D4 - | E4",
+    "lower": "C3 - B2 - C3 - E3 - | F3 E3 D3 - E3 - G3 G2 | C3"
+   },
+   "expect": [
+    {
+     "rule": "TND.TIE.UNUSABLE",
+     "severity": "error",
+     "at": 7,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-C-12",
+   "description": "Into the final octave by similar motion with the top voice leaping (A to C) and the bass stepping (B to C).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.21"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "convert",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 D5 G4 - | A4 - F4 - G4 A4 B4 A4 | C5",
+    "middle": "C4 E4 G4 F4 E4 - C4 D4 | C4 - D4 A3 C4 - D4 - | E4",
+    "lower": "C3 - B2 - C3 - E3 - | F3 E3 D3 - E3 - G3 B2 | C3"
+   },
+   "expect": [
+    {
+     "rule": "TN2.PERFECT.DIRECT",
+     "severity": "error",
+     "at": 9,
+     "voices": "lower-upper"
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-C-13",
+   "description": "On beat 4 the middle voice leaps up to G while the top voice falls to E: the voices cross.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.38"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "convert",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 E4 | A4 - F4 - G4 A4 B4 - | C5",
+    "middle": "C4 E4 G4 F4 E4 - C4 G4 | C4 - D4 A3 C4 - D4 - | E4",
+    "lower": "C3 - B2 - C3 D3 E3 - | F3 E3 D3 - E3 - G3 G2 | C3"
+   },
+   "expect": [
+    {
+     "rule": "T3.CROSSING",
+     "severity": "error",
+     "at": 4,
+     "voices": "middle-upper"
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-C-14",
+   "description": "K2 in triplets with nobody moving for two eighths of beat 1: the motion stops (p.77), a warning.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.77"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "A minor",
+   "metre": "3/4",
+   "basis": {
+    "upper": "C4 A4 G#4 | F#4 A4 G#4 | A4 B4 G#4 | A4",
+    "middle": "A3 A3 B3 | D4 A3 B3 | E4 F4 E4 | C4",
+    "lower": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2"
+   },
+   "basis_cf": "lower",
+   "cf": "lower",
+   "kind": "convert",
+   "pulse": 3,
+   "voices": {
+    "upper": "C4 - - A4 - - G#4 - - | F#4 - - A4 - - G#4 - - | A4 - - B4 A4 B4 G#4 - - | A4",
+    "middle": "A3 - - A3 - - B3 C4 B3 | D4 C4 B3 A3 - - B3 C4 D4 | E4 D4 C4 F4 - - E4 - - | C4",
+    "lower": "A2 - - C3 B2 A2 E3 - - | D3 - - C3 D3 C3 B2 - - | C3 - - D3 - - E3 B2 E2 | A2"
+   },
+   "expect": [
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "warning",
+     "at": 1
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 2,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "i i6 V ii6 i6 vii°6 i6 ii°6 V i"
+  },
+  {
+   "id": "K3-C-15",
+   "description": "K4 in sixteenths: on beat 4 the top voice has a sixteenth on the beat and then a dotted eighth, the short-long rhythm Kennan calls uncharacteristic.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.77"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "F major",
+   "metre": "4/2",
+   "basis": {
+    "upper": "A4 C5 Bb4 A4 | G4 F4 D4 E4 | F4",
+    "middle": "C4 G4 E4 F4 | D4 C4 F3 G3 | A3",
+    "lower": "F2 E2 G2 A2 | Bb2 A2 D3 C3 | F3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "convert",
+   "pulse": 4,
+   "voices": {
+    "upper": "A4 - - - C5 - - - Bb4 - - - A4 C5 - - | G4 - - - F4 - - - D4 E4 F4 D4 E4 F4 G4 E4 | F4",
+    "middle": "C4 D4 E4 F4 G4 F4 E4 F4 E4 - - - F4 - - E4 | D4 - - - C4 Bb3 A3 G3 F3 - - - G3 - - - | A3",
+    "lower": "F2 - - - E2 - - - G2 A2 Bb2 G2 A2 - G2 - | Bb2 C3 D3 Bb2 A2 - - - D3 - - - C3 - - - | F3"
+   },
+   "expect": [
+    {
+     "rule": "TND.RHYTHM.SNAP",
+     "severity": "warning",
+     "at": 4,
+     "voices": "upper"
+    }
+   ],
+   "analysis": "I V6 vii°6 I6 ii6 I6 vi V I"
+  },
+  {
+   "id": "K3-C-16",
+   "description": "K4 in sixteenths: the middle voice strikes G on the last sixteenth of beat 1 and holds it for half of beat 2, a tie into a longer value (p.78).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.78"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "F major",
+   "metre": "4/2",
+   "basis": {
+    "upper": "A4 C5 Bb4 A4 | G4 F4 D4 E4 | F4",
+    "middle": "C4 G4 E4 F4 | D4 C4 F3 G3 | A3",
+    "lower": "F2 E2 G2 A2 | Bb2 A2 D3 C3 | F3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "convert",
+   "pulse": 4,
+   "voices": {
+    "upper": "A4 - - - C5 Bb4 C5 - Bb4 - - - A4 Bb4 C5 A4 | G4 - - - F4 - - - D4 E4 F4 D4 E4 F4 G4 E4 | F4",
+    "middle": "C4 E4 F4 G4 - - F4 - E4 - - - F4 - - - | D4 - - - C4 Bb3 A3 G3 F3 - - - G3 - - - | A3",
+    "lower": "F2 - - - E2 - - F2 G2 A2 Bb2 G2 A2 - - - | Bb2 C3 D3 Bb2 A2 - - - D3 - - - C3 - - - | F3"
+   },
+   "expect": [
+    {
+     "rule": "TND.TIE.LONGER",
+     "severity": "warning",
+     "at": 2,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "I V6 vii°6 I6 ii6 I6 vi V I"
+  },
+  {
+   "id": "K3-C-17",
+   "description": "All three voices move in eighths for three beats running (beats 5-7): Kennan's three voices \"seldom move in shorter values at the same time\" (p.145).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.145"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "kind": "convert",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 D5 G4 - | A4 G4 F4 A4 G4 A4 B4 - | C5",
+    "middle": "C4 E4 G4 F4 E4 - C4 D4 | C4 F4 D4 A3 C4 E4 D4 - | E4",
+    "lower": "C3 - B2 - C3 - E3 - | F3 E3 D3 C3 E3 F3 G3 G2 | C3"
+   },
+   "expect": [
+    {
+     "rule": "T3K.ALL_MOVE",
+     "severity": "suggestion",
+     "at": 5
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-M-01",
+   "description": "K1's outer voices given in quarters with their numerals; the middle voice moves in eighths, so the composite rhythm is 2:1, and completes each chord.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.161",
+    "Workbook p.51"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "harmony": "I V6 I I6 | IV ii I6 V | I",
+   "kind": "middle",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - | A4 - F4 - G4 - B4 - | C5",
+    "lower": "C3 - B2 - C3 - E3 - | F3 - D3 - E3 - G3 - | C3",
+    "middle": "G4 E4 G4 F4 E4 D4 C4 D4 | C4 E4 D4 E4 C4 E4 D4 F4 | E4"
+   },
+   "expect": [],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-M-02",
+   "description": "The middle voice gives G on beat 3, so the tonic has no third: the chord is not defined.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.161",
+    "Kennan p.156 Ex.18a"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "harmony": "I V6 I I6 | IV ii I6 V | I",
+   "kind": "middle",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - | A4 - F4 - G4 - B4 - | C5",
+    "lower": "C3 - B2 - C3 - E3 - | F3 - D3 - E3 - G3 - | C3",
+    "middle": "G4 E4 G4 F4 G4 D4 C4 D4 | C4 E4 D4 E4 C4 E4 D4 F4 | E4"
+   },
+   "expect": [
+    {
+     "rule": "TN3.CHORD.NO_THIRD",
+     "severity": "error",
+     "at": 3
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-M-03",
+   "description": "On beat 6 the middle voice holds B under D and F: the beat reads as vii°6, not the given ii (and the middle voice stops for an eighth).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "harmony": "I V6 I I6 | IV ii I6 V | I",
+   "kind": "middle",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - | A4 - F4 - G4 - B4 - | C5",
+    "lower": "C3 - B2 - C3 - E3 - | F3 - D3 - E3 - G3 - | C3",
+    "middle": "G4 E4 G4 F4 E4 D4 C4 D4 | C4 D4 B3 - C4 E4 D4 F4 | E4"
+   },
+   "expect": [
+    {
+     "rule": "TN.HARM.PIN",
+     "severity": "error",
+     "at": 6
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 6
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "I V6 I I6 IV vii°6 I6 V I"
+  },
+  {
+   "id": "K3-M-04",
+   "description": "The middle voice stops in beats 5 and 6: the composite rhythm loses its eighths.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.161",
+    "Kennan p.77"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "harmony": "I V6 I I6 | IV ii I6 V | I",
+   "kind": "middle",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - | A4 - F4 - G4 - B4 - | C5",
+    "lower": "C3 - B2 - C3 - E3 - | F3 - D3 - E3 - G3 - | C3",
+    "middle": "G4 E4 G4 F4 E4 D4 C4 D4 | C4 - D4 - C4 E4 D4 F4 | E4"
+   },
+   "expect": [
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 5
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 6
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-M-05",
+   "description": "The middle voice sounds B on beat 8 with the top voice's B: the leading tone doubled.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.24"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "harmony": "I V6 I I6 | IV ii I6 V | I",
+   "kind": "middle",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - | A4 - F4 - G4 - B4 - | C5",
+    "lower": "C3 - B2 - C3 - E3 - | F3 - D3 - E3 - G3 - | C3",
+    "middle": "G4 E4 G4 F4 E4 D4 C4 D4 | C4 E4 D4 E4 C4 E4 B3 G3 | E4"
+   },
+   "expect": [
+    {
+     "rule": "TN.LT.RESOLUTION",
+     "severity": "error",
+     "at": 8
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_LT",
+     "severity": "error",
+     "at": 8
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-M-06",
+   "description": "The middle voice's lower neighbour B on beat 4 makes a fifth with the bass E, followed by C over F: parallel fifths between adjacent notes.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.48"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "harmony": "I V6 I I6 | IV ii I6 V | I",
+   "kind": "middle",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - | A4 - F4 - G4 - B4 - | C5",
+    "lower": "C3 - B2 - C3 - E3 - | F3 - D3 - E3 - G3 - | C3",
+    "middle": "G4 E4 G4 F4 E4 D4 C4 B3 | C4 E4 D4 E4 C4 E4 D4 F4 | E4"
+   },
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "TND.PARALLEL",
+     "severity": "error",
+     "at": 5,
+     "voices": "lower-middle"
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-B-01",
+   "description": "K1's cantus as the given top voice in quarters; the two lower voices share a 2:1 motion. The harmony is read from the voices, as in 1:1.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.162"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "below",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - | A4 - F4 - G4 - B4 - | C5",
+    "middle": "C4 E4 G4 F4 E4 - C4 D4 | C4 - D4 A3 C4 E4 D4 - | E4",
+    "lower": "C3 - B2 - C3 D3 E3 C3 | F3 E3 D3 - E3 - G3 G2 | C3"
+   },
+   "expect": [],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-B-02",
+   "description": "The middle voice holds D from beat 6 into beat 7 and resolves to C (7-6 over E): the beat is read through its resolution as I6.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.162",
+    "Kennan pp.152-153"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "below",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - | A4 - F4 - G4 - B4 - | C5",
+    "middle": "C4 E4 G4 F4 E4 - C4 D4 | C4 - D4 - - C4 D4 - | E4",
+    "lower": "C3 - B2 - C3 D3 E3 C3 | F3 E3 D3 F3 E3 - G3 G2 | C3"
+   },
+   "expect": [],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-B-03",
+   "description": "Only the middle voice moves; the bass stays in quarters. The motion \"will normally be distributed between the two lower voices\" (p.162).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.162"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "below",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - | A4 - F4 - G4 - B4 - | C5",
+    "middle": "C4 E4 G4 F4 E4 D4 C4 D4 | C4 E4 D4 E4 C4 E4 D4 F4 | E4",
+    "lower": "C3 - B2 - C3 - E3 - | F3 - D3 - E3 - G3 - | C3"
+   },
+   "expect": [
+    {
+     "rule": "TND.UNDIVIDED",
+     "severity": "suggestion",
+     "at": 1
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-B-04",
+   "description": "On beat 3 the lower voices give C and G under the top voice's C: a tonic without its third.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.162",
+    "Kennan p.156"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "below",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - | A4 - F4 - G4 - B4 - | C5",
+    "middle": "C4 E4 G4 F4 G4 - C4 D4 | C4 - D4 A3 C4 E4 D4 - | E4",
+    "lower": "C3 - B2 - C3 D3 E3 C3 | F3 E3 D3 - E3 - G3 G2 | C3"
+   },
+   "expect": [
+    {
+     "rule": "TN3.CHORD.NO_THIRD",
+     "severity": "error",
+     "at": 3
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 V I"
+  },
+  {
+   "id": "K3-B-05",
+   "description": "The bass leaps back to E on beat 8 under G and B: iii, so the close has no dominant.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.162",
+    "Kennan p.28"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "below",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - | A4 - F4 - G4 - B4 - | C5",
+    "middle": "C4 E4 G4 F4 E4 - C4 D4 | C4 - D4 A3 C4 E4 G4 D4 | E4",
+    "lower": "C3 - B2 - C3 D3 E3 C3 | F3 E3 D3 - E3 G3 E3 - | C3"
+   },
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower"
+    },
+    {
+     "rule": "TN.CAD.DOMINANT",
+     "severity": "error",
+     "at": 8
+    }
+   ],
+   "analysis": "I V6 I I6 IV ii I6 iii I"
+  }
+ ]
+}
