@@ -52,6 +52,20 @@ const original = (
   },
 });
 
+/** A chromatic cantus (Kennan ch.5): applied chords and the Neapolitan in one key. */
+const chromaticOriginal = (
+  id: string,
+  key: string,
+  metre: string,
+  cf: string,
+  side: Position,
+): CantusEntry => ({
+  ...original(id, key, metre, cf, side),
+  name: `Punctus ${id.replace("kennan-", "").toUpperCase()} (chromatic), ${key}, ${metre}`,
+  source: "Original (Punctus), after Kennan's chromatic exercises (Counterpoint ch.5)",
+  chromatic: true,
+});
+
 /**
  * The metred cantus. K1-K5 are the cantus of fixtures/tonal-first.json (each with a model
  * solution there); the rest were checked with the solver (src/library/kennan.test.ts). `kennan`
@@ -81,6 +95,30 @@ export const KENNAN_LIBRARY: readonly CantusEntry[] = [
     "below",
   ),
   original("kennan-k10", "E major", "2/2", "E3 G#3 | A3 F#3 | G#3 C#3 | A2 B2 | E3", "above"),
+  // chromatic (rulebook-tonal-chromatic.md §8): the cantus of fixtures/tonal-chromatic.json and
+  // tonal-chromatic-florid.json, each with its model there as the kept answer
+  chromaticOriginal("kennan-kc1", "C major", "4/4", "G4 A4 Bb4 A4 | B4 C#5 D5 B4 | C5", "below"),
+  chromaticOriginal(
+    "kennan-kc2",
+    "A minor",
+    "3/4",
+    "A3 B3 C4 | D4 D#4 E4 | C4 D4 E4 | A3",
+    "above",
+  ),
+  chromaticOriginal(
+    "kennan-kc3",
+    "G major",
+    "4/4",
+    "B4 C5 D5 E5 | F5 E5 D5 C#5 | D5 C5 B4 A4 | G4",
+    "below",
+  ),
+  chromaticOriginal(
+    "kennan-kc4",
+    "D minor",
+    "3/4",
+    "D3 C#3 D3 | F3 G3 G#3 | A3 G3 A3 | D3",
+    "above",
+  ),
 ];
 
 /**
@@ -190,6 +228,7 @@ export function kennanExercise(e: CantusEntry, position: Position, ratio: Kennan
       cf: e.cf,
       cpt: blanks,
       ...(ratio === "sync" ? { sync: true } : ratio > 1 ? { ratio } : {}),
+      ...(e.chromatic ? { chromatic: true } : {}),
     });
     const r = RANGES[position];
     score = {
@@ -215,12 +254,15 @@ export function kennanExercise(e: CantusEntry, position: Position, ratio: Kennan
       frame: parseKey(e.key ?? "C major"),
     };
   }
+  const chromaticText = e.chromatic
+    ? " Chromatic notes are allowed as members of applied chords (V/V, V7/IV, vii°7/V…) or the Neapolitan: raise a note going up, lower it going down, let a raised note rise a half step to the root of the chord it leads to, and keep a note and its alteration in the same voice."
+    : "";
   return {
     ...score,
     profile: ref,
     context: {
       ...(score.context as NonNullable<Score["context"]>),
-      instructions: { text },
+      instructions: { text: text + chromaticText },
       provenance: { origin: "curated", sourceCitation: e.source },
     },
   };
@@ -279,9 +321,26 @@ export const KENNAN_FLORID_ANSWERS: Readonly<Record<string, string>> = {
   "kennan-k10-above-2to1": "B4 A4 B4 A4 G#4 F#4 E4 A4 B4 A4 C#5 E5 G#4 A4 G#4 F#4 E4",
   "kennan-k10-above-3to1":
     "E4 F#4 E4 D#4 E4 D#4 F#4 E4 F#4 E4 D#4 E4 F#4 G#4 A4 E4 F#4 E4 D#4 E4 D#4 E4 C#4 D#4 E4",
+  // chromatic (fixtures/tonal-chromatic-florid.json: C2-KC1-MODEL, C2-KC4-MODEL)
+  "kennan-kc1-below-2to1": "C3 E3 F3 D3 E3 G3 F3 A3 G3 G#3 A3 G3 F3 F#3 G3 D3 C3",
+  "kennan-kc4-above-2to1": "F4 A4 G4 E4 F4 D4 A4 C5 Bb4 G4 B4 D5 C#5 E5 Eb5 D5 C#5 E5 D5",
   "kennan-k10-above-4to1":
     "E5 B4 A4 B4 E4 A4 B4 A4 G#4 F#4 A4 B4 C#5 B4 A4 B4 E4 F#4 E4 D#4 F#4 E4 D#4 E4 C#4 E4 D#4 E4 C#4 E4 D#4 C#4 G#4",
 };
+
+/**
+ * The kept 1:1 answer of each chromatic cantus (fixtures/tonal-chromatic.json, C1-KC1/2/3-MODEL):
+ * the search writes diatonic lines only, so these are the answers "Show solutions" can give.
+ */
+export const KENNAN_CHROMATIC_ANSWERS: Readonly<Record<string, string>> = {
+  "kennan-kc1-below": "E3 F3 E3 F3 G3 A3 F3 G3 C3",
+  "kennan-kc2-above": "C5 D5 E5 B4 A4 G#4 A4 B4 G#4 A4",
+  "kennan-kc3-below": "G3 A3 B3 C4 B3 C4 B3 A3 F#3 A3 G3 D4 G3",
+};
+
+/** Is a cantus offered in stage I on this side? A chromatic one only with a kept answer. */
+export const oneToOneOffered = (e: CantusEntry, side: Position): boolean =>
+  !e.chromatic || `${e.id}-${side}` in KENNAN_CHROMATIC_ANSWERS;
 
 /**
  * A clean syncopated line for each fourth-species exercise offered, as the notes enter (one per
@@ -312,7 +371,7 @@ export function floridAnswer(score: Score): Pitch[] | null {
     const n = notes.length;
     return notes.flatMap((p, i) => (i === 0 || i === n - 1 ? [p] : [notes[i - 1] as Pitch, p]));
   }
-  const line = KENNAN_FLORID_ANSWERS[id];
+  const line = KENNAN_FLORID_ANSWERS[id] ?? KENNAN_CHROMATIC_ANSWERS[id];
   return line ? line.split(" ").map(parsePitch) : null;
 }
 

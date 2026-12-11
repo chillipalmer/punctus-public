@@ -17,6 +17,7 @@ import {
   KENNAN_LIBRARY,
   KENNAN_SIDES,
   kennanExercise,
+  oneToOneOffered,
   syncOffered,
 } from "./kennan";
 
@@ -44,7 +45,7 @@ describe("tonal stage exercises", () => {
     expect(ids.size).toBe(KENNAN_OFFER.reduce((n, e) => n + (e.kennan?.length ?? 0), 0));
   });
 
-  for (const e of KENNAN_OFFER)
+  for (const e of KENNAN_OFFER.filter((x) => !x.chromatic))
     for (const side of e.kennan ?? [])
       it(`${e.id} has a clean solution ${side}`, () => {
         const r = solve({
@@ -55,6 +56,42 @@ describe("tonal stage exercises", () => {
         });
         expect(r.outcome).toBe("solved");
       });
+});
+
+describe("chromatic exercises (rulebook-tonal-chromatic.md §8)", () => {
+  const chromatic = KENNAN_LIBRARY.filter((e) => e.chromatic);
+  it("are the four chromatic cantus, KC1-KC3 in stage I and KC1, KC4 in 2:1", () => {
+    expect(chromatic.map((e) => e.id)).toEqual([
+      "kennan-kc1",
+      "kennan-kc2",
+      "kennan-kc3",
+      "kennan-kc4",
+    ]);
+    const side = (e: (typeof chromatic)[number]) => e.kennan?.[0] ?? "above";
+    expect(chromatic.filter((e) => oneToOneOffered(e, side(e))).map((e) => e.id)).toEqual([
+      "kennan-kc1",
+      "kennan-kc2",
+      "kennan-kc3",
+    ]);
+    expect(chromatic.filter((e) => floridRatios(e, side(e)).length).map((e) => e.id)).toEqual([
+      "kennan-kc1",
+      "kennan-kc4",
+    ]);
+    for (const e of chromatic) expect(floridRatios(e, side(e))).not.toContain(3);
+  });
+  for (const e of chromatic)
+    for (const side of e.kennan ?? [])
+      if (oneToOneOffered(e, side))
+        it(`${e.id} ${side}: chromatic, and the kept 1:1 answer has no error or warning`, () => {
+          const score = kennanExercise(e, side);
+          expect(score.context?.chromatic).toBe(true);
+          const line = floridAnswer(score);
+          expect(line, score.id).not.toBeNull();
+          const a = analyse(withLine(score, line ?? []));
+          const bad = a.findings.filter((f) => f.severity === "error" || f.severity === "warning");
+          expect(bad.map((f) => `${f.ruleId}@${f.bars[1]}`)).toEqual([]);
+          expect(a.harmony?.some((x) => x?.includes("/"))).toBe(true);
+        });
 });
 
 describe("tonal florid exercises (stages II and III)", () => {

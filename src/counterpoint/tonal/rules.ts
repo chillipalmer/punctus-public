@@ -9,10 +9,23 @@
  */
 import { classify, interval, melodic, motion } from "../../music/intervals";
 import { practiceCases } from "./practice";
-import { midi, pitchName, type Pitch } from "../../music/pitch";
+import {
+  midi,
+  pitch,
+  pitchName,
+  stepIndex,
+  type Alter,
+  type Pitch,
+  type Step,
+} from "../../music/pitch";
+
+const STEPS = ["C", "D", "E", "F", "G", "A", "B"] as const;
 import type { Severity } from "../types";
 import {
   bestReading,
+  leadingRole,
+  VOCAB,
+  type Chord,
   isRootPosition,
   isSixFour,
   label,
@@ -42,6 +55,8 @@ export interface TonalInput {
   fragment: boolean;
   /** The student's pinned numerals, per beat. */
   pins: readonly (string | null)[];
+  /** A chromatic exercise (Kennan ch.5; rulebook-tonal-chromatic.md). */
+  chromatic?: boolean;
 }
 
 export interface TonalFinding {
@@ -62,10 +77,11 @@ export interface TonalResult {
 const D_DOWN = new Set(["d"]);
 
 /** TN.MEL.INTERVAL (Kennan pp.14-15; Gauldin 18c p.42): the case, or null when allowed. */
-export function leapCase(p: Pitch, q: Pitch): "forbidden" | "awkward" | null {
+export function leapCase(p: Pitch, q: Pitch, chromatic = false): "forbidden" | "awkward" | null {
   const iv = melodic(p, q);
   const s = iv.simple;
   const qual = iv.quality;
+  if (chromatic && iv.size === 1 && qual === "A") return null; // C to C♯ (p.55 Ex.7, Ex.9a)
   if (iv.size > 8) return "forbidden";
   if (qual === "A" || qual === "AA") return "forbidden";
   if ((s === 5 || s === 7) && D_DOWN.has(qual)) return iv.direction < 0 ? null : "awkward";
@@ -195,6 +211,20 @@ export function harmonyAt(
       }
     }
   }
+  // applied chords (rulebook-tonal-chromatic.md C.APPLIED; Kennan pp.52, 56-58)
+  if (cur.chord.target !== undefined) {
+    for (const f of appliedRules(key, cur, nxt, [
+      [lower[i] as Pitch, i < n - 1 ? (lower[i + 1] as Pitch) : null],
+      [upper[i] as Pitch, i < n - 1 ? (upper[i + 1] as Pitch) : null],
+    ]))
+      push(f.rule, f.detail);
+    const lt = leadingRole(cur.chord);
+    if (
+      roleOf(cur.chord, key, lower[i] as Pitch) === lt &&
+      roleOf(cur.chord, key, upper[i] as Pitch) === lt
+    )
+      push("TN.VERT.DOUBLED_LT", `leading tone of ${label(cur)}`);
+  }
   // TN.VERT.DOUBLED_THIRD (p.24 Ex.9-10)
   if (cur.bass === "3" && cur.upper === "3" && !isLeadingTone(key, lower[i] as Pitch)) {
     const contrarySteps =
@@ -228,11 +258,99 @@ export function harmonyAt(
       key.mode === "major"
         ? new Set(["I", "I6", "vi", "IV", "ii", "ii6"])
         : new Set(["i", "i6", "VI", "iv", "ii°", "ii°6", "ii", "ii6"]);
-    if (isSixFour(cur) && cur.chord.name === tonic) {
+    if (
+      inp.chromatic &&
+      (cur.chord.target === "V" ||
+        cur.chord.name === "N" ||
+        (cur.chord.name === "V" && nxt !== null && nxt.chord.name === "V"))
+    ) {
+      // V/V, vii°7/V, N6, or V held over two beats (Ex.15a)
+    } else if (isSixFour(cur) && cur.chord.name === tonic) {
       const before = new Set([...pre].filter((x) => !["IV", "iv", "vi", "VI"].includes(x)));
-      if (prev !== null && !before.has(label(prev)))
+      const chromOk =
+        !!inp.chromatic && prev !== null && (prev.chord.name === "N" || prev.chord.target === "V");
+      if (prev !== null && !before.has(label(prev)) && !chromOk)
         push("TN.CAD.APPROACH", `${label(prev)} before the cadential 6/4`);
     } else if (!pre.has(label(cur))) push("TN.CAD.APPROACH", label(cur));
+  }
+  return out;
+}
+
+/**
+ * C.APPLIED: an applied chord goes to its target, and its leading tone rises a semitone when the
+ * harmony changes. `moves`: [note on this beat, next note] per voice. Severities come later.
+ */
+export function appliedRules(
+  key: Key,
+  cur: Reading,
+  nxt: Reading | null,
+  moves: readonly (readonly [Pitch | null, Pitch | null])[],
+): { rule: string; detail: string }[] {
+  const out: { rule: string; detail: string }[] = [];
+  // resolved later, when the harmony changes (Ex.15b V6/iii V7/iii)
+  if (nxt === null || nxt.chord.name === cur.chord.name) return out;
+  const toTarget =
+    nxt.chord.name === cur.chord.target ||
+    nxt.chord.target === cur.chord.target ||
+    (cur.chord.target === "V" && isSixFour(nxt) && nxt.chord.name === TONIC[key.mode]);
+  if (!toTarget) out.push({ rule: "TN.CHROM.TARGET", detail: `${label(cur)} to ${label(nxt)}` });
+  // V/V to vii°7/V: the same function, resolved later
+  if (nxt.chord.target !== undefined && nxt.chord.target === cur.chord.target) return out;
+  const lt = leadingRole(cur.chord);
+  for (const [p, q] of moves) {
+    if (p === null || q === null || roleOf(cur.chord, key, p) !== lt) continue;
+    const iv = melodic(p, q);
+    if (!(iv.direction > 0 && iv.simple === 2 && iv.quality === "m"))
+      out.push({ rule: "TN.CHROM.RESOLUTION", detail: `${pitchName(p)} to ${pitchName(q)}` });
+  }
+  return out;
+}
+
+/** C to C♯: the same letter, a semitone apart (an augmented unison). */
+export const chromaticSemitone = (p: Pitch, q: Pitch): boolean =>
+  p.step === q.step && Math.abs(midi(p) - midi(q)) === 1;
+
+/**
+ * C.CROSS (Kennan p.55 Ex.9, p.56 Ex.10): a note's chromatic alteration in another voice.
+ * `voices`: per voice, time-ordered [onset, beat, pitch]. Returns [beat, detail], one per beat.
+ */
+export function crossRelations(
+  key: Key,
+  voices: readonly (readonly (readonly [number, number, Pitch])[])[],
+): [number, string][] {
+  const out: [number, string][] = [];
+  const pc = (p: Pitch) => ((midi(p) % 12) + 12) % 12;
+  voices.forEach((B, vb) =>
+    B.forEach(([tb, ib, b], kb) => {
+      const prevB = kb > 0 ? (B[kb - 1] as readonly [number, number, Pitch])[2] : null;
+      voices.forEach((A, va) => {
+        if (va === vb) return;
+        for (const [ta, ia, a] of A) {
+          if (ta >= tb || ia < ib - 1 || a.step !== b.step || pc(a) === pc(b)) continue;
+          // ascending and descending melodic minor (Ex.10)
+          if (key.mode === "minor" && inKey(key, a) && inKey(key, b)) continue;
+          // the voice that has just had the tone alters it (Ex.9a, e)
+          if (prevB !== null && pc(prevB) === pc(a)) continue;
+          // the other voice made the change itself first
+          if (A.some(([tx, , x]) => ta < tx && tx <= tb && pc(x) === pc(b))) continue;
+          out.push([ib, `${pitchName(a)} / ${pitchName(b)}`]);
+        }
+      });
+    }),
+  );
+  const seen = new Set<number>();
+  return out.filter(([ib]) => (seen.has(ib) ? false : (seen.add(ib), true)));
+}
+
+/** The enharmonic spellings of p a letter away (C♯ → D♭), for TN.CHROM.SPELLING. */
+export function respellings(p: Pitch): Pitch[] {
+  const out: Pitch[] = [];
+  for (const d of [-1, 1]) {
+    const k = stepIndex(p.step) + d;
+    const octave = p.octave + Math.floor(k / 7);
+    const step = STEPS[((k % 7) + 7) % 7] as Step;
+    const alter = midi(p) - midi(pitch(step, 0, octave));
+    if (alter >= -2 && alter <= 2) out.push(pitch(step, alter as Alter, octave));
   }
   return out;
 }
@@ -247,6 +365,7 @@ export function analyseTonal(inp: TonalInput, sev: SeverityOf): TonalResult {
       return !!p && pitchName(p) === name;
     });
   const { key, strength, cf, cpt, cfPosition } = inp;
+  const chromatic = inp.chromatic ?? false;
   const n = cf.length;
   const [lower, upper] = cfPosition === "lower" ? [cf, cpt] : [cpt, cf];
   const F: TonalFinding[] = [];
@@ -271,10 +390,26 @@ export function analyseTonal(inp: TonalInput, sev: SeverityOf): TonalResult {
         const [d, diff] = degreeOf(key, p);
         return d === 3 && diff === 0;
       });
-    if (classify(iv) === "dissonant" && !tritone)
+    const diatonic = inKey(key, l) && inKey(key, h);
+    const triTone =
+      (iv.simple === 4 || iv.simple === 5) && (iv.quality === "A" || iv.quality === "d");
+    // the tritone as 3-7 of an applied V7 (p.57)
+    const tritoneV7 = tritone || (chromatic && triTone && readings(key, l, h, true).length > 0);
+    const fixes: Pitch[] = [];
+    if (chromatic && !diatonic && readings(key, l, h, true).length === 0)
+      for (const p0 of [l, h]) {
+        if (inKey(key, p0)) continue;
+        for (const x of respellings(p0))
+          if (readings(key, p0 === l ? x : l, p0 === l ? h : x, true).length) fixes.push(x);
+      }
+    if (fixes.length)
+      add("TN.CHROM.SPELLING", i + 1, `spell as ${pitchName(fixes[0] as Pitch)}`); // p.55
+    else if (classify(iv) === "dissonant" && !tritoneV7)
       add("TN.VERT.DISSONANT", i + 1, `${iv.quality}${iv.size}`); // p.37, p.45
+    else if (chromatic && !diatonic && readings(key, l, h, true).length === 0)
+      add("TN.CHROM.UNEXPLAINED", i + 1, `${pitchName(l)}-${pitchName(h)}`); // p.56
     // Q79 (the project owner, 2026-12-10): consonant and diatonic, yet no chord of the key
-    else if (inKey(key, l) && inKey(key, h) && readings(key, l, h).length === 0)
+    else if (diatonic && readings(key, l, h, chromatic).length === 0)
       add("TN.HARM.NO_CHORD", i + 1, `${pitchName(l)}-${pitchName(h)}`);
     if (iv.simple === 8 || iv.size === 1) {
       if (isLeadingTone(key, l))
@@ -320,7 +455,7 @@ export function analyseTonal(inp: TonalInput, sev: SeverityOf): TonalResult {
       continue;
     }
     const iv = melodic(p, q);
-    const c = leapCase(p, q);
+    const c = leapCase(p, q, chromatic);
     if (c)
       add(
         "TN.MEL.INTERVAL",
@@ -328,7 +463,7 @@ export function analyseTonal(inp: TonalInput, sev: SeverityOf): TonalResult {
         `${iv.quality}${iv.size} ${iv.direction > 0 ? "up" : "down"}`,
         c,
       );
-    if (key.mode === "minor") {
+    if (key.mode === "minor" && !(chromatic && chromaticSemitone(p, q))) {
       const [dg, diff] = degreeOf(key, p);
       if (dg === 5 && diff === 1 && iv.direction < 0)
         add("TN.MINOR.SIX_SEVEN", i + 1, `raised 6th ${pitchName(p)} falls`); // p.14
@@ -336,14 +471,22 @@ export function analyseTonal(inp: TonalInput, sev: SeverityOf): TonalResult {
         add("TN.MINOR.SIX_SEVEN", i + 1, `lowered 7th ${pitchName(p)} rises`);
     }
   }
-  for (const [i, p] of notes) if (!inKey(key, p)) add("TN.KEY.CHROMATIC", i + 1, pitchName(p));
+  if (!chromatic) {
+    for (const [i, p] of notes) if (!inKey(key, p)) add("TN.KEY.CHROMATIC", i + 1, pitchName(p));
+  } else {
+    const voices = [lower, upper].map((line) =>
+      line.flatMap((p, i) => (p ? [[i, i, p] as const] : [])),
+    );
+    for (const [beat, detail] of crossRelations(key, voices))
+      add("TN.CROSS_RELATION", beat + 1, detail); // p.55 Ex.9
+  }
 
   // the harmony layer: judged once every beat is filled
   if (!have.every(Boolean) || n === 0) return { findings: practice(F), reading: null };
   const L = lower as readonly Pitch[];
   const U = upper as readonly Pitch[];
   const cands = L.map((l, i) => {
-    let rs = readings(key, l, U[i] as Pitch);
+    let rs = readings(key, l, U[i] as Pitch, chromatic);
     const pin = inp.pins[i];
     if (pin) {
       const keep = rs.filter((r) => matchesPin(r, pin));
@@ -360,6 +503,15 @@ export function analyseTonal(inp: TonalInput, sev: SeverityOf): TonalResult {
   const at = (i: number, a: Reading | null, b: Reading | null, c: Reading | null) =>
     harmonyAt(inp, L, U, sev, i, a, b, c);
   const path = bestReading(cands, at);
+  if (chromatic) {
+    // the raised or natural sixth or seventh as a member of an altered chord follows that chord
+    const diatonic = new Set<Chord>(VOCAB[key.mode]);
+    for (let x = F.length - 1; x >= 0; x--) {
+      const f = F[x] as TonalFinding;
+      const r = path[f.beat - 1];
+      if (f.rule === "TN.MINOR.SIX_SEVEN" && r && !diatonic.has(r.chord)) F.splice(x, 1);
+    }
+  }
   for (let i = 0; i < n; i++) {
     for (const f of at(i, path[i - 1] ?? null, path[i] ?? null, path[i + 1] ?? null))
       F.push({
@@ -400,6 +552,11 @@ export const TONAL_RULES: Readonly<Record<string, readonly string[] | null>> = {
   "TN.MEL.INTERVAL": ["forbidden", "awkward"],
   "TN.MINOR.SIX_SEVEN": null,
   "TN.KEY.CHROMATIC": null,
+  "TN.CHROM.SPELLING": null,
+  "TN.CHROM.UNEXPLAINED": null,
+  "TN.CHROM.RESOLUTION": null,
+  "TN.CHROM.TARGET": null,
+  "TN.CROSS_RELATION": null,
 };
 
 const WEIGHTS: Readonly<Record<Severity, number>> = {
@@ -422,7 +579,7 @@ export function harmonyPrefixCost(inp: TonalInput, sev: SeverityOf, k: number): 
   const U = upper as readonly Pitch[];
   const cands: (Reading | null)[][] = [];
   for (let i = 0; i < k; i++) {
-    let rs = readings(inp.key, L[i] as Pitch, U[i] as Pitch);
+    let rs = readings(inp.key, L[i] as Pitch, U[i] as Pitch, inp.chromatic ?? false);
     const pin = inp.pins[i];
     if (pin) {
       const keep = rs.filter((r) => matchesPin(r, pin));

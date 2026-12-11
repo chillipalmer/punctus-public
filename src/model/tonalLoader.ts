@@ -30,6 +30,8 @@ export interface TonalFixture {
    * one per cantus note, each tied over into the next beat but the last two.
    */
   sync?: boolean;
+  /** A chromatic exercise (rulebook-tonal-chromatic.md). */
+  chromatic?: boolean;
 }
 
 /** "4/4", "3/4", "2/2", "4/2", "C" as a metre counted in bars (model/types.ts Metre). */
@@ -141,6 +143,7 @@ export function tonalFixtureToScore(f: TonalFixture, profileVersion = "0.6.0"): 
       ratio: f.sync ? [2, 1] : [ratio, 1],
       cantusVoiceId: "cf",
       fragment: f.fragment ?? false,
+      ...(f.chromatic ? { chromatic: true } : {}),
       practiceMode: "guided",
       instructions: { text: "" },
       provenance: { origin: "curated" },

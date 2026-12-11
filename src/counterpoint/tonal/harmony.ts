@@ -6,7 +6,7 @@
  */
 import { classify, interval } from "../../music/intervals";
 import type { Pitch } from "../../music/pitch";
-import { degreeOf, type Key } from "./key";
+import { degreeOf, inKey, type Key } from "./key";
 
 export type Role = "R" | "3" | "5" | "7";
 
@@ -17,6 +17,8 @@ export interface Chord {
   readonly members: readonly (readonly [Role, number, number])[];
   readonly pref: number;
   readonly seventh: boolean;
+  /** Applied chords (chromatic exercises): the chord it leads to, "V" in V/V. */
+  readonly target?: string;
 }
 
 export function triad(
@@ -61,6 +63,122 @@ export const VOCAB: Readonly<Record<Key["mode"], readonly Chord[]>> = {
   ],
 };
 
+// ---------------------------------------------------------------------------------------------
+// C.READING: altered chords for the chromatic exercises (Kennan ch.5, pp.50-59;
+// docs/rulebook-tonal-chromatic.md). Used only when an exercise is marked chromatic.
+// ---------------------------------------------------------------------------------------------
+const MAJOR_SCALE = [0, 2, 4, 5, 7, 9, 11];
+const MINOR_SCALE = [0, 2, 3, 5, 7, 8, 10];
+
+function scaleDiff(mode: Key["mode"], degree: number, pc: number): number {
+  const scale = mode === "major" ? MAJOR_SCALE : MINOR_SCALE;
+  let d = (((pc - (scale[degree % 7] as number)) % 12) + 12) % 12;
+  if (d > 6) d -= 12;
+  return d;
+}
+
+/** A chord from (role, degree, pitch class above the tonic) triples, root first. */
+function built(
+  mode: Key["mode"],
+  name: string,
+  members: readonly (readonly [Role, number, number])[],
+  pref: number,
+  target?: string,
+): Chord {
+  const mem = members.map(
+    ([r, d, pc]) => [r, d % 7, scaleDiff(mode, d, ((pc % 12) + 12) % 12)] as const,
+  );
+  return {
+    name,
+    root: (members[0] as readonly [Role, number, number])[1] % 7,
+    members: mem,
+    pref,
+    seventh: mem.some(([r]) => r === "7"),
+    ...(target !== undefined ? { target } : {}),
+  };
+}
+
+/** The targets of applied chords: [name, root degree, root pitch class above the tonic]. */
+const APPLIED_TARGETS: Readonly<
+  Record<Key["mode"], readonly (readonly [string, number, number])[]>
+> = {
+  major: [
+    ["ii", 1, 2],
+    ["iii", 2, 4],
+    ["IV", 3, 5],
+    ["V", 4, 7],
+    ["vi", 5, 9],
+  ],
+  minor: [
+    ["III", 2, 3],
+    ["iv", 3, 5],
+    ["V", 4, 7],
+    ["VI", 5, 8],
+    ["VII", 6, 10],
+  ],
+};
+
+function chromaticChords(mode: Key["mode"]): Chord[] {
+  const out: Chord[] = [];
+  for (const [tname, t, tpc] of APPLIED_TARGETS[mode]) {
+    const dom: [Role, number, number][] = [
+      ["R", t + 4, tpc + 7],
+      ["3", t + 6, tpc + 11],
+      ["5", t + 1, tpc + 2],
+    ];
+    out.push(built(mode, `V/${tname}`, dom, 0.6, tname)); // p.52
+    out.push(built(mode, `V/${tname}`, [...dom, ["7", t + 3, tpc + 5]], 0.8, tname)); // p.52 Ex.4
+    const lt: [Role, number, number][] = [
+      ["R", t + 6, tpc + 11],
+      ["3", t + 1, tpc + 2],
+      ["5", t + 3, tpc + 5],
+    ];
+    out.push(built(mode, `vii°/${tname}`, lt, 1.5, tname));
+    const minorTarget = tname[0] === (tname[0] as string).toLowerCase();
+    out.push(
+      built(mode, `vii°/${tname}`, [...lt, ["7", t + 5, tpc + 8]], minorTarget ? 1.5 : 1.8, tname),
+    );
+    if (!minorTarget)
+      out.push(built(mode, `viiø/${tname}`, [...lt, ["7", t + 5, tpc + 9]], 1.5, tname)); // p.52 Ex.5
+  }
+  // the Neapolitan (p.53, Ex.5; p.58), mostly in first inversion
+  out.push(
+    built(
+      mode,
+      "N",
+      [
+        ["R", 1, 1],
+        ["3", 3, 5],
+        ["5", 5, 8],
+      ],
+      1.0,
+    ),
+  );
+  if (mode === "minor")
+    // the subtonic triad of the natural minor, the dominant of III (Kennan's VII, Ex.13)
+    out.push(
+      built(
+        mode,
+        "VII",
+        [
+          ["R", 6, 10],
+          ["3", 1, 2],
+          ["5", 3, 5],
+        ],
+        1.5,
+      ),
+    );
+  return out;
+}
+
+export const CHROMATIC_VOCAB: Readonly<Record<Key["mode"], readonly Chord[]>> = {
+  major: chromaticChords("major"),
+  minor: chromaticChords("minor"),
+};
+
+/** The role of an applied chord's leading tone (a semitone below the target's root). */
+export const leadingRole = (ch: Chord): Role => (ch.name.startsWith("vii") ? "R" : "3");
+
 export const TONIC: Readonly<Record<Key["mode"], string>> = { major: "I", minor: "i" };
 
 const FIG: Readonly<Record<"triad" | "seventh", Partial<Record<Role, string>>>> = {
@@ -81,7 +199,15 @@ export interface Reading {
   readonly roles?: readonly Role[];
 }
 
-export const label = (r: Reading): string => r.chord.name + figureOf(r.chord, r.bass);
+/** "V6", "ii65"; an applied chord puts its figure before the slash: "V65/IV". */
+export const label = (r: Reading): string => {
+  const fig = figureOf(r.chord, r.bass);
+  if (r.chord.target !== undefined) {
+    const [base, tgt] = r.chord.name.split("/");
+    return `${base}${fig}/${tgt}`;
+  }
+  return r.chord.name + fig;
+};
 export const isSixFour = (r: Reading): boolean => r.bass === "5" && !r.chord.seventh;
 export const isRootPosition = (r: Reading): boolean => r.bass === "R";
 export const isRootless = (r: Reading): boolean =>
@@ -108,21 +234,34 @@ export function transPref(prev: Reading | null, cur: Reading | null): number {
   return isRootless(cur) && !sameHarmony(prev, cur) ? 1.5 : 0;
 }
 
-/** Every chord this vertical can imply (rulebook-tonal.md T.READING). */
-export function readings(key: Key, lo: Pitch, hi: Pitch): Reading[] {
+/**
+ * Every chord this vertical can imply (rulebook-tonal.md T.READING). `chromatic`: also the
+ * altered chords (rulebook-tonal-chromatic.md C.READING), tried only when a note is outside the
+ * key or no diatonic chord holds the two notes, since an altered chord of diatonic notes "would
+ * merely have sounded like" the diatonic one (Kennan p.52).
+ */
+export function readings(key: Key, lo: Pitch, hi: Pitch, chromatic = false): Reading[] {
+  const out = readingsFrom(key, lo, hi, VOCAB[key.mode]);
+  if (chromatic && (out.length === 0 || !(inKey(key, lo) && inKey(key, hi))))
+    out.push(...readingsFrom(key, lo, hi, CHROMATIC_VOCAB[key.mode]));
+  return out;
+}
+
+function readingsFrom(key: Key, lo: Pitch, hi: Pitch, vocab: readonly Chord[]): Reading[] {
   const out: Reading[] = [];
   const iv = interval(lo, hi);
   const tritone =
     (iv.simple === 4 || iv.simple === 5) && (iv.quality === "A" || iv.quality === "d");
   if (classify(iv) === "dissonant" && !tritone) return out;
   const altered = iv.quality === "A" || iv.quality === "d";
-  for (const ch of VOCAB[key.mode]) {
+  for (const ch of vocab) {
     const rb = roleOf(ch, key, lo);
     const ru = roleOf(ch, key, hi);
     if (rb === null || ru === null) continue;
     if (ch.seventh && rb !== "7" && ru !== "7") continue; // the triad reading covers it
     if (!ch.seventh && altered) continue; // the tritone is read as part of V7 (Kennan p.31)
     if (rb === "5" && ru === "R") continue; // a fourth above the bass: never essential (p.32)
+    if (ch.name === "N" && rb === "5") continue; // the Neapolitan: first inversion or root (p.53)
     let pref = ch.pref;
     if (rb === "3") pref += 0.3;
     if (rb === "5") pref += 1.0; // 6/4: only in Kennan's four uses (pp.25-26)
@@ -134,12 +273,21 @@ export function readings(key: Key, lo: Pitch, hi: Pitch): Reading[] {
   return out;
 }
 
-const NAMES_LONGEST_FIRST = [...new Set([...VOCAB.major, ...VOCAB.minor].map((c) => c.name))].sort(
-  (a, b) => b.length - a.length,
-);
+const NAMES_LONGEST_FIRST = [
+  ...new Set(
+    [...VOCAB.major, ...VOCAB.minor, ...CHROMATIC_VOCAB.major, ...CHROMATIC_VOCAB.minor]
+      .map((c) => c.name)
+      .filter((n) => !n.includes("/")),
+  ),
+].sort((a, b) => b.length - a.length);
 
-/** A pinned numeral: "V6" → ["V", "6"]; "ii" → ["ii", null], any position. */
+/** A pinned numeral: "V6" → ["V", "6"]; "ii" → ["ii", null], any position; "V65/V" → ["V/V", "65"]. */
 export function parseLabel(s: string): readonly [string, string | null] | null {
+  const slash = s.indexOf("/");
+  if (slash >= 0) {
+    const head = parseLabel(s.slice(0, slash));
+    return head ? [`${head[0]}/${s.slice(slash + 1)}`, head[1]] : null;
+  }
   for (const name of NAMES_LONGEST_FIRST)
     if (s.startsWith(name)) {
       const rest = s.slice(name.length);

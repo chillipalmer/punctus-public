@@ -285,3 +285,95 @@ export const lesson113: Lesson = {
   drills: [DISSONANCE],
   sources: ["Kennan pp.63–65 (four notes against one)", "Kennan p.46 (outlining chords)"],
 };
+
+const KC1 = "G4 A4 Bb4 A4 | B4 C#5 D5 B4 | C5";
+const KC1_2 = "C3 E3 F3 D3 E3 G3 F3 A3 | G3 G#3 A3 G3 F3 F#3 G3 D3 | C3";
+const CHROM_2 = {
+  key: "C major",
+  metre: "4/4",
+  cantus: "upper" as const,
+  ratio: 2 as const,
+  chromatic: true,
+};
+
+export const lesson114: Lesson = {
+  id: "11.4",
+  title: "Chromatic passing tones",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "With two notes a beat, a chromatic note can also be a **non-harmonic tone**: a **chromatic passing tone** fills a whole step with two half steps, G–G♯–A (Kennan p.55, p.58). It is spelled the way it goes, raised going up, lowered going down, and the half step counts as a step. Where a chord can hold the chromatic note, Punctus hears it as part of the harmony rather than as a passing tone.",
+        florid(
+          "ex-11.4-model",
+          "Two notes a beat below KC1: G♯ passes from G to A under V, F♯ from F to G under ii6.",
+          KC1,
+          KC1_2,
+          { ...CHROM_2, harmony: "I IV V65/IV IV V V/ii ii6 V I" },
+          ["TN2.MEL.STEP_LEAP"],
+          "good",
+        ),
+        florid(
+          "ex-11.4-spelling",
+          "The same line spelled A♭ and G♭: each leads up, so each is misspelled, and A♭ clashes with the cantus's A.",
+          KC1,
+          "C3 E3 F3 D3 E3 G3 F3 A3 | G3 Ab3 A3 G3 F3 Gb3 G3 D3 | C3",
+          CHROM_2,
+          ["TN2.MEL.STEP_LEAP", "TN.CHROM.SPELLING", "TN.CROSS_RELATION"],
+          "faulty",
+        ),
+      ],
+    },
+    {
+      heading: "Applied chords and the Neapolitan",
+      body: [
+        "The applied chords of 1:1 return, one a beat; the last note of the beat carries the leading tone on to its target. In minor the **Neapolitan**, a major chord on the lowered second degree, mostly in first inversion (N6), leads to V (Kennan p.53).",
+        florid(
+          "ex-11.4-neapolitan",
+          "Above KC4 in D minor: V6/V, its seventh D falling to C♯ over V, then N6 (E♭ over G) to V.",
+          "F4 A4 G4 E4 F4 D4 | A4 C5 Bb4 G4 B4 D5 | C#5 E5 Eb5 D5 C#5 E5 | D5",
+          "D3 C#3 D3 | F3 G3 G#3 | A3 G3 A3 | D3",
+          {
+            key: "D minor",
+            metre: "3/4",
+            cantus: "lower",
+            ratio: 2,
+            chromatic: true,
+            harmony: "i V65 i i6 iv V6/V V N6 V i",
+          },
+          ["TN2.MEL.STEP_LEAP", "TN2.LINE.ARPEGGIO", "TN.HARM.HELD", "TN2.PARALLEL.OFFBEAT"],
+          "good",
+        ),
+        florid(
+          "ex-11.4-resolution",
+          "F♯, the leading tone of V/V, ends the beat and falls to D.",
+          "E4 C5 A4 F#4 D4 B3 C4",
+          "C3 D3 G2 C3",
+          {
+            key: "C major",
+            metre: "4/4",
+            cantus: "lower",
+            ratio: 2,
+            chromatic: true,
+            fragment: true,
+          },
+          [
+            "TN.CHROM.RESOLUTION",
+            "TN2.LINE.ARPEGGIO",
+            "TN2.MEL.LEAPS",
+            "TN2.PARALLEL",
+            "TN2.PERFECT.DIRECT",
+          ],
+          "faulty",
+        ),
+      ],
+    },
+  ],
+  summary: [
+    "A chromatic passing tone fills a whole step with two half steps, spelled the way it goes.",
+    "A chromatic note is heard as a chord tone where a chord can hold it.",
+    "The applied leading tone at the end of a beat rises to its target; the Neapolitan leads to V.",
+  ],
+  drills: [DISSONANCE],
+  sources: ["Kennan p.53 (the Neapolitan)", "Kennan pp.55–58 (chromatic lines and passing tones)"],
+};

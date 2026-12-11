@@ -188,6 +188,7 @@ export function tonalExampleScore(ex: Example): Score {
         fragment: t.fragment ?? false,
         ...(t.ratio ? { ratio: t.ratio } : {}),
         ...(t.sync ? { sync: true } : {}),
+        ...(t.chromatic ? { chromatic: true } : {}),
       });
   return {
     ...score,
