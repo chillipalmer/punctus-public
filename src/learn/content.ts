@@ -19,7 +19,18 @@ import { lesson91, lesson92 } from "./unit9";
 import { lesson101, lesson102, lesson103 } from "./unit10";
 import { lesson111, lesson112, lesson113 } from "./unit11";
 import { lesson121, lesson122, lesson123, lesson124 } from "./unit12";
-import { lesson131, lesson132, lesson133, lesson134, lesson135, lesson141 } from "./unit13";
+import {
+  lesson131,
+  lesson132,
+  lesson133,
+  lesson134,
+  lesson135,
+  lesson141,
+  lesson142,
+  lesson143,
+  lesson144,
+  lesson145,
+} from "./unit13";
 import { lesson21, lesson22, lesson23, lesson24, lesson31, lesson32 } from "./units23";
 
 export type LessonStatus = "draft" | "reviewed";
@@ -109,6 +120,18 @@ export interface Example {
     harmony?: string;
     /** Species 2-5: one voice moves, written "x/d" by bar (fixtures/three-voice-species.json). */
     species?: 2 | 3 | 4 | 5;
+    /**
+     * Kennan's later exercises (rulebook-three-voice-kennan.md): the voices one token per pulse
+     * ("-" holds), as in fixtures/three-voice-kennan.json; `basis` the given 1:1 setting
+     * (suspension, convert), `numerals` the given chords (middle).
+     */
+    kennan?: {
+      kind: "suspension" | "convert" | "middle" | "below";
+      pulse: 2 | 3 | 4;
+      basis?: { upper: string; middle: string; lower: string };
+      numerals?: string;
+      edit?: ("upper" | "middle" | "lower")[];
+    };
   };
   /** The motion between each pair of bars (two voices). Checked by the tests. */
   motions?: Motion[];
@@ -577,8 +600,8 @@ export const UNITS: Unit[] = [
     course: "B",
     title: "Three voices in a key",
     blurb:
-      "Kennan's three-voice note against note: complete chords, doubling, and the dissonances a chord explains.",
-    lessons: [lesson141],
+      "Kennan's three voices: note against note (complete chords, doubling, the dissonances a chord explains), then suspensions, quicker notes shared among the voices, a middle voice between given outer voices, and two voices below a melody.",
+    lessons: [lesson141, lesson142, lesson143, lesson144, lesson145],
   },
 ];
 

@@ -108,7 +108,16 @@ export interface ExerciseContext {
    * Divided activity (rulebook-tonal-divided.md): the given 1:1 setting the student converts,
    * one pitch name per beat for each voice, top voice first. With species "mixed".
    */
-  basis?: { upper: string[]; lower: string[] };
+  basis?: { upper: string[]; lower: string[]; middle?: string[] };
+  /** Kennan's later three-voice exercises (rulebook-three-voice-kennan.md), with species "mixed":
+   * the kind, the voices the student writes, and the given numerals of the middle-voice kind.
+   * `basis` then holds the given 1:1 setting (suspension, convert), the given voices' notes on
+   * each beat (middle) or the given top voice (below). */
+  kennan3?: {
+    kind: "suspension" | "convert" | "middle" | "below";
+    edit: ("upper" | "middle" | "lower")[];
+    harmony?: string[];
+  };
   cantusVoiceId?: VoiceId;
   /** Three voices, species 2-5 (rulebook-three-voice-species.md): the voice that moves; the
    * others are in whole notes. */

@@ -1,5 +1,5 @@
 {
- "version": "0.1.0",
+ "version": "0.1.1",
  "profile": "fux-literal, strict, kennan-tonal-1to1 (per fixture)",
  "notes": "Three-voice note-against-note. 'voices' holds the upper, middle and lower written parts in scientific pitch (C4 = middle C); 'cf' names the given voice. Modal fixtures give 'final' and one whole note per bar; tonal fixtures give 'key' and 'metre', bars separated by '|'. In 'expect', 'at' is the 1-based bar (modal) or beat (tonal) and 'voices' the voice or pair the finding belongs to. 'harmony' pins Roman numerals ('_' = none); 'analysis' is the expected implied-harmony reading. 'params' overrides profile settings. Checked by tools/t3_reference.py (docs/rulebook-three-voice.md).",
  "changelog": [
@@ -7,6 +7,11 @@
    "version": "0.1.0",
    "date": "2026-12-10",
    "change": "First three-voice set: Fux's 16 first-species figures under fux-literal and strict, Joseph's criticised Fig.98, faults on Figs.101 and 105, and original Kennan-style settings and faults."
+  },
+  {
+   "version": "0.1.1",
+   "date": "2026-12-11",
+   "change": "Harmonic bass (Kennan profile): T3-K1-HARMONIC_BASS, -OFF, T3-F-BASS_D4, T3-F-BASS_E4."
   }
  ],
  "fixtures": [
@@ -2541,6 +2546,132 @@
      "severity": "error",
      "at": 1,
      "voices": "lower-upper"
+    }
+   ],
+   "analysis": "I6 V"
+  },
+  {
+   "id": "T3-K1-HARMONIC_BASS",
+   "description": "K1 over a harmonic bass that leaps on 7 of 8 moves (two sixths, a fifth), as the bass of Kennan's own Ex.25 does. With the harmonic bass on, the bass's leap run, stepwise share and range are not judged.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.160 Ex.25",
+    "Kennan p.36 Ex.2"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "voices": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 B3 C4 E4 | C4 D4 C4 D4 | E4",
+    "lower": "E2 G2 E2 C3 | A2 D3 E3 G2 | C3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "TN3.CHORD.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "at": 1
+    }
+   ],
+   "analysis": "I6 V I6 I vi ii I6 V I"
+  },
+  {
+   "id": "T3-K1-HARMONIC_BASS-OFF",
+   "description": "T3-K1-HARMONIC_BASS with the harmonic bass switched off: the bass's three skips in a row and its share of skips come back as suggestions.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.160 Ex.25"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "params": {
+    "harmonic_bass": false
+   },
+   "voices": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 B3 C4 E4 | C4 D4 C4 D4 | E4",
+    "lower": "E2 G2 E2 C3 | A2 D3 E3 G2 | C3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "lower"
+    },
+    {
+     "rule": "TN3.CHORD.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "at": 1
+    }
+   ],
+   "analysis": "I6 V I6 I vi ii I6 V I"
+  },
+  {
+   "id": "T3-F-BASS_D4",
+   "description": "Fragment: the bass on D4, one step above Ex.22's C4, as in Kennan's own Ex.25 (beat 3). No range finding with the harmonic bass.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.159 Ex.22",
+    "Kennan p.160 Ex.25"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "voices": {
+    "upper": "A4 | B4",
+    "middle": "F4 | D4",
+    "lower": "D4 | G3"
+   },
+   "fragment": true,
+   "expect": [],
+   "analysis": "ii V"
+  },
+  {
+   "id": "T3-F-BASS_E4",
+   "description": "Fragment: the bass on E4 is still outside the range, harmonic bass or not.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.159 Ex.22"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "voices": {
+    "upper": "C5 | B4",
+    "middle": "G4 | D4",
+    "lower": "E4 | G3"
+   },
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN3.RANGE",
+     "severity": "warning",
+     "at": 1,
+     "voices": "lower"
     }
    ],
    "analysis": "I6 V"

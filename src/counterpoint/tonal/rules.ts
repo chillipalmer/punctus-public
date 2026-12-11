@@ -8,6 +8,7 @@
  * off does not steer the harmony either.
  */
 import { classify, interval, melodic, motion } from "../../music/intervals";
+import { practiceCases } from "./practice";
 import { midi, pitchName, type Pitch } from "../../music/pitch";
 import type { Severity } from "../types";
 import {
@@ -238,6 +239,13 @@ export function harmonyAt(
 
 /** Kennan's rules on a 1:1 exercise, and the reading they were judged against. */
 export function analyseTonal(inp: TonalInput, sev: SeverityOf): TonalResult {
+  const practice = <X extends { rule: string; severity: Severity; beat: number; detail: string }>(
+    fs: X[],
+  ): X[] =>
+    practiceCases(fs, sev, inp.cf.length, (b, name) => {
+      const p = (inp.cfPosition === "lower" ? inp.cf : inp.cpt)[b - 1];
+      return !!p && pitchName(p) === name;
+    });
   const { key, strength, cf, cpt, cfPosition } = inp;
   const n = cf.length;
   const [lower, upper] = cfPosition === "lower" ? [cf, cpt] : [cpt, cf];
@@ -331,7 +339,7 @@ export function analyseTonal(inp: TonalInput, sev: SeverityOf): TonalResult {
   for (const [i, p] of notes) if (!inKey(key, p)) add("TN.KEY.CHROMATIC", i + 1, pitchName(p));
 
   // the harmony layer: judged once every beat is filled
-  if (!have.every(Boolean) || n === 0) return { findings: F, reading: null };
+  if (!have.every(Boolean) || n === 0) return { findings: practice(F), reading: null };
   const L = lower as readonly Pitch[];
   const U = upper as readonly Pitch[];
   const cands = L.map((l, i) => {
@@ -362,7 +370,7 @@ export function analyseTonal(inp: TonalInput, sev: SeverityOf): TonalResult {
         ...(f.case ? { case: f.case } : {}),
       });
   }
-  return { findings: F, reading: path };
+  return { findings: practice(F), reading: path };
 }
 
 /** Kennan's rules by id, with the cases a profile must give a severity (rulebook-tonal.md §3). */

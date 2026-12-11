@@ -37,6 +37,13 @@ import type { Kind } from "../persistence/records";
 import { judgesThree, type Voice3 } from "../counterpoint/three/params";
 import { CANTUS_AT, threeOffered, threeVoiceExercise } from "../library/three";
 import { threeSpeciesExercise, threeSpeciesOffered } from "../library/threeSpecies";
+import {
+  K3_STAGE_LABEL,
+  K3_STAGES,
+  kennan3Exercise,
+  kennan3Stages,
+  type K3Stage,
+} from "../library/threeKennan";
 
 export type { Kind };
 const GENERATE = "generate";
@@ -195,6 +202,8 @@ export function ExercisePicker({
     part?: Voice3;
     /** Three voices in species 2-5: the voice that moves. */
     moving?: Voice3;
+    /** Three voices under Kennan: one of his exercises after note against note. */
+    k3?: K3Stage;
   };
   /** Library ids a teacher chose for the class, listed first. */
   classExercises?: readonly string[];
@@ -220,6 +229,8 @@ export function ExercisePicker({
   const [part, setPart] = useState<Voice3>(initial?.part ?? "upper");
   const [moving, setMoving] = useState<Voice3>(initial?.moving ?? "middle");
   const three = threeOk && voices === 3;
+  // Kennan's exercises after note against note (rulebook-three-voice-kennan.md): "1:1" or a kind
+  const [k3, setK3] = useState<K3Stage | "1:1">(initial?.k3 ?? "1:1");
   // each profile offers only the cantus that fit its style, modal or major/minor; the tonal
   // florid stages only the metred cantus
   const florid = tonal && species > 1;
@@ -232,7 +243,9 @@ export function ExercisePicker({
         : floridRatios(e, e.kennan?.[0] ?? "above").includes(ratio as FloridRatio));
   const offered = libraryFor(profile?.id).filter((e) =>
     three
-      ? threeOffered(e, profile?.id).length > 0
+      ? tonal && k3 !== "1:1"
+        ? kennan3Stages(e.id).includes(k3)
+        : threeOffered(e, profile?.id).length > 0
       : !florid || floridOffered(e, ratioOf(species, ternary, pulse)),
   );
   const elab = initial?.kind === "elaborate" ? parseElaborate(initial.source) : null;
@@ -403,10 +416,19 @@ export function ExercisePicker({
     pt: Voice3 = part,
     sp: Species = species,
     mv: Voice3 = moving,
+    kk: K3Stage | "1:1" = k3,
   ) => {
     setMessage(null);
     const e = findCantus(src);
     if (!e || !profile) return;
+    if (tonal && kk !== "1:1") {
+      const score = kennan3Stages(e.id).includes(kk) ? kennan3Exercise(e.id, kk) : null;
+      if (score) {
+        onLoad({ score, kind: "above", source: e.id });
+        return;
+      }
+      setK3("1:1");
+    }
     const parts = threeOffered(e, profile.id);
     const p = parts.includes(pt) ? pt : parts[0];
     if (!p) return;
@@ -734,6 +756,37 @@ export function ExercisePicker({
             ))}
           </div>
         </fieldset>
+      )}
+      {three && counterpoint && tonal && (
+        <label className="field" data-testid="kennan3-kind">
+          <span className="eyebrow">Exercise</span>
+          <select
+            value={k3}
+            onChange={(ev) => {
+              const kk = ev.target.value as K3Stage | "1:1";
+              setK3(kk);
+              const fits = libraryFor(profile?.id).filter((x) =>
+                kk === "1:1"
+                  ? threeOffered(x, profile?.id).length > 0
+                  : kennan3Stages(x.id).includes(kk),
+              );
+              const src = fits.some((x) => x.id === source) ? source : (fits[0]?.id ?? "");
+              if (src !== source) setSource(src);
+              loadThree(src, part, species, moving, kk);
+            }}
+          >
+            <option value="1:1">Note against note</option>
+            {K3_STAGES.map((st) => (
+              <option
+                key={st}
+                value={st}
+                disabled={!libraryFor(profile?.id).some((x) => kennan3Stages(x.id).includes(st))}
+              >
+                {K3_STAGE_LABEL[st]}
+              </option>
+            ))}
+          </select>
+        </label>
       )}
       {three && counterpoint && !tonal && (
         <fieldset className="field species" data-testid="three-species">

@@ -7,6 +7,7 @@ import type { Params } from "../params";
 import type { Severity } from "../types";
 import fuxLiteral from "./fux-literal.json";
 import gran from "./gran-lectures.json";
+import bach from "./bach-practice.json";
 import kennan from "./kennan-tonal-1to1.json";
 import prout from "./prout.json";
 import renaissance from "./renaissance-vocal.json";
@@ -74,7 +75,7 @@ export interface ResolvedProfile {
 }
 
 export const PROFILES: Readonly<Record<string, Profile>> = Object.fromEntries(
-  ([strict, fuxLiteral, kennan, renaissance, gran, salzerSchachter, prout] as Profile[]).map(
+  ([strict, fuxLiteral, kennan, bach, renaissance, gran, salzerSchachter, prout] as Profile[]).map(
     (p) => [p.id, p],
   ),
 );

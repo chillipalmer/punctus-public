@@ -39,6 +39,8 @@ export interface Params3 {
   line_relax: Readonly<Record<string, Sev>>;
   /** T3.CROSSING (Fux Fig.113 crosses; Kennan p.38 "should not cross"). */
   crossing: Sev;
+  /** Bach practice: T3.CROSSING on one beat only (by the same pair); unset, as `crossing`. */
+  crossing_brief?: Sev;
   /** T3.OVERLAP: a voice moves past where its neighbour just was. */
   overlap: Sev;
   /** T3.SPACING.UPPER: upper voices more than an octave apart for long (Kennan p.159). */
@@ -47,6 +49,10 @@ export interface Params3 {
   /** TN3.RANGE (Kennan p.159 Ex.22). */
   ranges: readonly { voice: Voice3; low: string; high: string }[];
   range_sev: Sev;
+  /** Harmonic bass (Kennan's own models, Ex.2 p.36 and Ex.25 p.160): the bottom voice may leap
+   * more than the upper voices. On: MEL.LEAP.RUN, MEL.STEPWISE.SHARE and MEL.RANGE.AMBITUS are
+   * not judged in the lower voice, and its TN3.RANGE top is D4 instead of C4. Leap sizes stay. */
+  harmonic_bass: boolean;
   /** TN3.MEL.REPEAT_MIDDLE: a repeated note in the middle voice (Kennan p.159). */
   repeat_middle: Sev;
   /** TN3.CHORD.* and TN3.SEVENTH.* (Kennan Ex.18-19, pp.156-157). */
@@ -90,6 +96,19 @@ export interface Params3 {
   clausula_bass_step: Sev;
   /** Changes to the two-voice species settings in three voices: species → settings. */
   species_extra: Readonly<Record<number, Readonly<Record<string, unknown>>>>;
+
+  // ---- Kennan's later exercises (rulebook-three-voice-kennan.md §9) ----
+  /** T3K.SUSP.DOUBLED_RESOLUTION: a half-step resolution to the third, the third doubled (p.154 Ex.12a). */
+  kennan_doubled_resolution: Sev;
+  /** ... by whole step (Ex.12b "possible"). */
+  kennan_doubled_resolution_whole: Sev;
+  /** T3K.SUSP.TO_FIFTH: a resolution to the fifth of the chord (p.153). */
+  kennan_to_fifth: Sev;
+  /** T3K.SUSP.NONE: the suspension exercise creates no suspension (p.160). */
+  kennan_none: Sev;
+  /** T3K.ALL_MOVE: all three voices in short values for this many beats or more (p.145). */
+  kennan_all_move: Sev;
+  kennan_all_move_beats: number;
 }
 
 /** The line rules fux-literal relaxes in three voices (rulebook-three-voice.md §4.2). */
@@ -101,6 +120,22 @@ export const FUX_RELAX: Readonly<Record<string, Sev>> = {
   "MEL.OUTLINE.TRITONE": "suggestion",
   "MEL.RANGE.AMBITUS": "suggestion",
 };
+
+/** The lower voice's line rules the harmonic bass does not judge (rulebook-three-voice.md §4.3). */
+export const HARMONIC_BASS_OFF: readonly string[] = [
+  "MEL.LEAP.RUN",
+  "MEL.STEPWISE.SHARE",
+  "MEL.RANGE.AMBITUS",
+];
+/** The harmonic bass's highest note (Kennan Ex.25 p.160, beat 3). */
+export const HARMONIC_BASS_HIGH = "D4";
+
+/** The TN3.RANGE limits in force: with the harmonic bass the lower voice reaches D4. */
+export function rangesOf(p: Params3): Params3["ranges"] {
+  return p.ranges.map((r) =>
+    r.voice === "lower" && p.harmonic_bass ? { ...r, high: HARMONIC_BASS_HIGH } : r,
+  );
+}
 
 /** The reference checker's defaults. */
 export const DEFAULT_PARAMS_3V: Params3 = {
@@ -123,6 +158,7 @@ export const DEFAULT_PARAMS_3V: Params3 = {
   upper_spacing_beats: 2,
   ranges: [],
   range_sev: "off",
+  harmonic_bass: false,
   repeat_middle: "suggestion",
   no_third: "error",
   doubled_fifth: "warning",
@@ -145,6 +181,12 @@ export const DEFAULT_PARAMS_3V: Params3 = {
   species_triad_share: { 2: 0.4, 3: 0.5, 4: 0.3, 5: 0.5 },
   clausula_bass_step: "suggestion",
   species_extra: {},
+  kennan_doubled_resolution: "warning",
+  kennan_doubled_resolution_whole: "off",
+  kennan_to_fifth: "suggestion",
+  kennan_none: "error",
+  kennan_all_move: "suggestion",
+  kennan_all_move_beats: 3,
 };
 
 /** Fux's licences in three voices: a skipped third saves the fifths (Fig.120); the lower
@@ -159,6 +201,42 @@ const FUX_LITERAL: Params3 = {
   line_relax: FUX_RELAX,
   line: { minor_sixth_down: "off", major_sixth_down: "error" },
   species_extra: FUX_SPECIES_EXTRA,
+};
+
+/** Kennan (rulebook-three-voice.md §5). */
+const KENNAN_3V: Params3 = {
+  ...DEFAULT_PARAMS_3V,
+  family: "tonal",
+  direct_outer: "error",
+  direct_upper: "off",
+  direct_inner: "off",
+  perfect_contrary: "error",
+  unison: "warning",
+  triad_share_sev: "off",
+  crossing: "error",
+  overlap: "off",
+  upper_spacing: "suggestion",
+  ranges: [
+    { voice: "upper", low: "C4", high: "A5" },
+    { voice: "middle", low: "F3", high: "E5" },
+    { voice: "lower", low: "E2", high: "C4" },
+  ],
+  range_sev: "warning",
+  harmonic_bass: true,
+  close_major_third: "off",
+};
+
+/** Bach practice (docs/rulebook-bach-practice.md §3): Kennan's settings, relaxed where Bach is. */
+const BACH_PRACTICE_3V: Params3 = {
+  ...KENNAN_3V,
+  unison: "suggestion",
+  crossing_brief: "suggestion",
+  line_relax: {
+    "MEL.LEAP.RUN": "suggestion",
+    "MEL.LEAP.RECOVERY": "suggestion",
+    "MEL.STEPWISE.SHARE": "suggestion",
+    "MEL.RANGE.AMBITUS": "suggestion",
+  },
 };
 
 /** The profiles that judge three voices, by profile id (rulebook-three-voice.md §5). */
@@ -179,26 +257,8 @@ export const PROFILES_3V: Readonly<Record<string, Params3>> = {
     clausula_bass_step: "warning",
     whole_fourth: "suggestion",
   },
-  "kennan-tonal-1to1": {
-    ...DEFAULT_PARAMS_3V,
-    family: "tonal",
-    direct_outer: "error",
-    direct_upper: "off",
-    direct_inner: "off",
-    perfect_contrary: "error",
-    unison: "warning",
-    triad_share_sev: "off",
-    crossing: "error",
-    overlap: "off",
-    upper_spacing: "suggestion",
-    ranges: [
-      { voice: "upper", low: "C4", high: "A5" },
-      { voice: "middle", low: "F3", high: "E5" },
-      { voice: "lower", low: "E2", high: "C4" },
-    ],
-    range_sev: "warning",
-    close_major_third: "off",
-  },
+  "kennan-tonal-1to1": KENNAN_3V,
+  "bach-practice": BACH_PRACTICE_3V,
 };
 
 /** Does this profile judge three voices? */

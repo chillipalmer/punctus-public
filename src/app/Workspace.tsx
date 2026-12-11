@@ -73,6 +73,8 @@ import { floridPinOptions, floridRatio, isFlorid } from "../counterpoint/tonal/f
 import { isSync, syncPinOptions } from "../counterpoint/tonal/fourthScore";
 import { eventsInBeat, isDivided } from "../counterpoint/tonal/dividedScore";
 import { isThree, movingPart, partOf } from "../counterpoint/three/score";
+import { eventsInBeat3, isKennan3 } from "../counterpoint/three/kennanScore";
+import type { K3Stage } from "../library/threeKennan";
 import { pinOptions3 } from "../counterpoint/three/pins";
 import { threeModelFor } from "../library/models";
 import { threeSpeciesModelFor } from "../library/threeSpecies";
@@ -578,7 +580,9 @@ export function Workspace({
   const fifth = species === 5;
   const florid = isFlorid(state.score);
   const sync = isSync(state.score);
-  const divided = isDivided(state.score);
+  // Kennan's later three-voice exercises are on the same pulse grid as divided activity
+  const kennan3 = state.score.context?.kennan3;
+  const divided = isDivided(state.score) || isKennan3(state.score);
   const pulse = divided ? (state.score.context?.ratio?.[0] ?? 2) : 1;
   const three = isThree(state.score);
   const tonal =
@@ -845,14 +849,18 @@ export function Workspace({
     const a = displayed === state.score ? analysis : analyse(displayed);
     const cantus = displayed.voices.find((v) => v.role === "cantus");
     if (!cantus) return undefined;
-    if (isDivided(displayed))
+    if (isDivided(displayed) || isKennan3(displayed))
       return {
         labels: a.harmony ?? [],
         pins: [],
         options: () => [],
         onPin: () => {},
         beats: (a.harmony ?? [])
-          .map((_, i) => eventsInBeat(displayed, cantus, i)[0])
+          .map((_, i) =>
+            isKennan3(displayed)
+              ? eventsInBeat3(displayed, cantus, i)[0]
+              : eventsInBeat(displayed, cantus, i)[0],
+          )
           .filter((e) => e !== undefined),
         fixed: true,
       };
@@ -964,6 +972,33 @@ export function Workspace({
         title: "Compose a cantus",
         sub: "A single line for counterpoint to be written against",
       };
+    if (three && kennan3 && state.score.frame.kind === "key") {
+      const k = keyOf(state.score.frame);
+      const w = state.score.metre.written;
+      const where = `${keyName(k)}${w ? `, ${w.top}/${w.bottom}` : ""}`;
+      const notes = ["", "", "two", "three", "four"][pulse] ?? String(pulse);
+      const [title, sub] =
+        kennan3.kind === "suspension"
+          ? [
+              "Add a suspension",
+              `${where}, a given note-against-note setting: tie a note over in the ${kennan3.edit[0] === "lower" ? "bass" : "middle voice"} and resolve it`,
+            ]
+          : kennan3.kind === "convert"
+            ? [
+                `${notes[0]?.toUpperCase()}${notes.slice(1)} notes a beat in three voices`,
+                `${where}, on the chords of a given note-against-note setting, the motion shared among the voices`,
+              ]
+            : kennan3.kind === "middle"
+              ? [
+                  "Write the middle voice",
+                  `${where}, between given outer voices, spelling the given chords, ${notes} notes a beat between the voices`,
+                ]
+              : [
+                  "Two voices below a melody",
+                  `${where}, ${notes} notes a beat between the voices, judged by the chord each beat implies`,
+                ];
+      return { eyebrow: "Tonal counterpoint (Kennan) · Three voices", title, sub };
+    }
     if (three) {
       const at =
         threeCantus === "upper"
@@ -1125,6 +1160,12 @@ export function Workspace({
           voices: three ? 3 : 2,
           ...(threeCantus ? { part: threeCantus } : {}),
           ...(threeMoving ? { moving: threeMoving } : {}),
+          ...(kennan3
+            ? {
+                k3: (/-k3-(\w+)$/.exec(state.score.context?.exerciseId ?? "")?.[1] ??
+                  "conv2") as K3Stage,
+              }
+            : {}),
         }}
         classExercises={cls?.exercises ?? []}
         ownFinished={ownFinished}

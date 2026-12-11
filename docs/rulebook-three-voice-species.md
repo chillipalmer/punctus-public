@@ -147,4 +147,4 @@ Q112–Q121 in `open-questions.md`, each with a default the checker already uses
 ## 9. Later milestones (not in this scope)
 
 * Fig.134's mixed values (Q113).
-* Kennan's three-voice exercises (pp.160–162): suspensions, conversion of 1:1 to 2:1, 3:1 and 4:1, a middle voice between given outer voices, two voices under a given melody.
+* Kennan's three-voice exercises (pp.160–162): suspensions, conversion of 1:1 to 2:1, 3:1 and 4:1, a middle voice between given outer voices, two voices under a given melody: researched in `rulebook-three-voice-kennan.md` (2026-12-11).
