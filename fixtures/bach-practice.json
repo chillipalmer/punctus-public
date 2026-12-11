@@ -1,0 +1,1312 @@
+{
+  "version": "0.1.0",
+  "profile": "bach-practice",
+  "notes": "Bach practice = Kennan's tonal profile with the settings Bach's own two- and three-voice writing does not bear out moved to what Bach does (docs/rulebook-bach-practice.md). Each fixture states Kennan's findings (expectKennan) and Bach practice's (expect). Fixtures taken from other files by id ('from') keep their notes there. BP-* reductions of Bach are fragments: one chord tone per voice per beat, ornaments and passing notes removed.",
+  "changelog": [
+    "0.1.0 (2026-12-11): first version"
+  ],
+  "fixtures": [
+    {
+      "from": "tonal-first.json",
+      "fixture": "T1-03-OCTAVE",
+      "tool": "tn",
+      "bachNote": "Bach practice drops CP1.LEAP.SIMULTANEOUS (both voices leap together in 18 of 20 two-voice movements, 33 times per 100 bars).",
+      "expectKennan": [
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.LEAP.SIMULTANEOUS",
+          "severity": "warning",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 5
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "from": "tonal-first.json",
+      "fixture": "T1-04-DOUBLED-LT",
+      "tool": "tn",
+      "bachNote": "Simultaneous leaps off; the doubled leading tone stays an error (Bach: 0 cases in 48 movements).",
+      "expectKennan": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "CP1.LEAP.SIMULTANEOUS",
+          "severity": "warning",
+          "beat": 7
+        },
+        {
+          "rule": "CP1.PERFECT.SIMILAR",
+          "severity": "error",
+          "beat": 7
+        },
+        {
+          "rule": "CP1.PERFECT.SIMILAR",
+          "severity": "error",
+          "beat": 8
+        },
+        {
+          "rule": "TN.CAD.DOMINANT",
+          "severity": "error",
+          "beat": 8
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_LT",
+          "severity": "error",
+          "beat": 8
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.PERFECT.SIMILAR",
+          "severity": "error",
+          "beat": 7
+        },
+        {
+          "rule": "CP1.PERFECT.SIMILAR",
+          "severity": "error",
+          "beat": 8
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_LT",
+          "severity": "error",
+          "beat": 8
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.CAD.DOMINANT",
+          "severity": "error",
+          "beat": 8
+        }
+      ]
+    },
+    {
+      "from": "tonal-first.json",
+      "fixture": "T1-13-HELD",
+      "tool": "tn",
+      "bachNote": "Simultaneous leaps off; everything else as Kennan.",
+      "expectKennan": [
+        {
+          "rule": "CP1.LEAP.SIMULTANEOUS",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "TN.HARM.HELD",
+          "severity": "suggestion",
+          "beat": 4
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 9
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 9
+        },
+        {
+          "rule": "TN.HARM.HELD",
+          "severity": "suggestion",
+          "beat": 4
+        }
+      ]
+    },
+    {
+      "from": "tonal-first.json",
+      "fixture": "T1-05-CROSSING",
+      "tool": "tn",
+      "bachNote": "A crossing that lasts one beat is a suggestion (Bach crosses briefly in 22 of 28 three-voice movements).",
+      "expectKennan": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "TN.CROSSING",
+          "severity": "error",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "TN.CROSSING",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        }
+      ]
+    },
+    {
+      "from": "tonal-first.json",
+      "fixture": "T1-20-REPEAT",
+      "tool": "tn",
+      "bachNote": "A repeated note is a suggestion (Bach repeats in every voice, 2 to 5 times per 100 moves).",
+      "expectKennan": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "error",
+          "beat": 3
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 4
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 4
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 4
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 4
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "from": "tonal-first.json",
+      "fixture": "T1-14-LT",
+      "tool": "tn",
+      "bachNote": "The leading tone at the final cadence must still rise: unchanged from Kennan.",
+      "expectKennan": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.LT.RESOLUTION",
+          "severity": "error",
+          "beat": 8
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.LT.RESOLUTION",
+          "severity": "error",
+          "beat": 8
+        }
+      ]
+    },
+    {
+      "from": "tonal-florid.json",
+      "fixture": "F2-06-REPEAT",
+      "tool": "tn2",
+      "bachNote": "Repeat becomes a suggestion in florid writing too.",
+      "expectKennan": [
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN2.MEL.STEP_LEAP",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "TN2.LINE.ARPEGGIO",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN2.PARALLEL.OFFBEAT",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN2.PARALLEL.OFFBEAT",
+          "severity": "suggestion",
+          "beat": 4
+        },
+        {
+          "rule": "TN2.PARALLEL.OFFBEAT",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "error",
+          "beat": 6
+        },
+        {
+          "rule": "TN2.PARALLEL.OFFBEAT",
+          "severity": "suggestion",
+          "beat": 6
+        }
+      ],
+      "expect": [
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "suggestion",
+          "beat": 6
+        },
+        {
+          "rule": "TN2.MEL.STEP_LEAP",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "TN2.PARALLEL.OFFBEAT",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN2.PARALLEL.OFFBEAT",
+          "severity": "suggestion",
+          "beat": 4
+        },
+        {
+          "rule": "TN2.PARALLEL.OFFBEAT",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "TN2.PARALLEL.OFFBEAT",
+          "severity": "suggestion",
+          "beat": 6
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN2.LINE.ARPEGGIO",
+          "severity": "suggestion",
+          "beat": 3
+        }
+      ]
+    },
+    {
+      "from": "tonal-florid.json",
+      "fixture": "F2-07-CROSSING",
+      "tool": "tn2",
+      "bachNote": "A one-beat crossing is a suggestion in florid writing too.",
+      "expectKennan": [
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN2.MEL.STEP_LEAP",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "TN2.LINE.ARPEGGIO",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN2.PARALLEL.OFFBEAT",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN.CROSSING",
+          "severity": "error",
+          "beat": 4
+        },
+        {
+          "rule": "TN.MEL.INTERVAL",
+          "severity": "error",
+          "beat": 4
+        },
+        {
+          "rule": "TN2.NHT.UNRESOLVED",
+          "severity": "error",
+          "beat": 4
+        },
+        {
+          "rule": "TN.MEL.INTERVAL",
+          "severity": "error",
+          "beat": 5
+        }
+      ],
+      "expect": [
+        {
+          "rule": "TN.MEL.INTERVAL",
+          "severity": "error",
+          "beat": 4
+        },
+        {
+          "rule": "TN.MEL.INTERVAL",
+          "severity": "error",
+          "beat": 5
+        },
+        {
+          "rule": "TN2.MEL.STEP_LEAP",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "TN.CROSSING",
+          "severity": "suggestion",
+          "beat": 4
+        },
+        {
+          "rule": "TN2.PARALLEL.OFFBEAT",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN2.LINE.ARPEGGIO",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN2.NHT.UNRESOLVED",
+          "severity": "error",
+          "beat": 4
+        }
+      ]
+    },
+    {
+      "from": "tonal-fourth.json",
+      "fixture": "F4-19",
+      "tool": "tn4",
+      "bachNote": "Repeat becomes a suggestion in the fourth-species stage.",
+      "expectKennan": [
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "error",
+          "beat": 4
+        }
+      ],
+      "expect": [
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "suggestion",
+          "beat": 4
+        }
+      ]
+    },
+    {
+      "from": "tonal-divided.json",
+      "fixture": "D-15",
+      "tool": "tnd",
+      "bachNote": "Repeat becomes a suggestion in divided activity.",
+      "expectKennan": [
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "error",
+          "beat": 5
+        }
+      ],
+      "expect": [
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "suggestion",
+          "beat": 5
+        }
+      ]
+    },
+    {
+      "from": "three-voice-first.json",
+      "fixture": "T3-K2-LT_INNER",
+      "tool": "t3",
+      "bachNote": "Three voices: the added voices' ambitus is a suggestion (median bass range in Bach: 31 semitones).",
+      "expectKennan": [
+        {
+          "rule": "MEL.RANGE.AMBITUS",
+          "severity": "warning",
+          "at": 1,
+          "voices": "upper"
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "at": 1,
+          "voices": "middle"
+        },
+        {
+          "rule": "TN3.MEL.REPEAT_MIDDLE",
+          "severity": "suggestion",
+          "at": 1,
+          "voices": "middle"
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+          "severity": "warning",
+          "at": 6,
+          "voices": "middle"
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "at": 6,
+          "voices": "upper"
+        },
+        {
+          "rule": "TN3.LT.INNER",
+          "severity": "suggestion",
+          "at": 9
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "at": 6,
+          "voices": "upper"
+        },
+        {
+          "rule": "MEL.RANGE.AMBITUS",
+          "severity": "suggestion",
+          "at": 1,
+          "voices": "upper"
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+          "severity": "warning",
+          "at": 6,
+          "voices": "middle"
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "at": 1,
+          "voices": "middle"
+        },
+        {
+          "rule": "TN3.MEL.REPEAT_MIDDLE",
+          "severity": "suggestion",
+          "at": 1,
+          "voices": "middle"
+        },
+        {
+          "rule": "TN3.LT.INNER",
+          "severity": "suggestion",
+          "at": 9,
+          "voices": ""
+        }
+      ]
+    },
+    {
+      "id": "BP-W2-4-30",
+      "tool": "t3",
+      "description": "Bach repeats the bass note three times under a moving middle and top voice.",
+      "provenance": "Bach, WTC II Fugue 4 in C# minor (BWV 873), bb.30-31, principal-vertical reduction (each voice's first chord tone per beat) of the three voices",
+      "sources": [
+        "rulebook-bach-practice.md §1"
+      ],
+      "profile": "kennan-tonal-1to1",
+      "key": "C# minor",
+      "metre": "4/4",
+      "fragment": true,
+      "cf": "upper",
+      "voices": {
+        "upper": "A#4 F#5 C#5 G#4 | A#4 B#4 C#5",
+        "middle": "C#4 D#4 A#3 C#4 | F#4 D#4 E4",
+        "lower": "F#3 F#3 F#3 E3 | D#3 G#3 C#3"
+      },
+      "expectKennan": [
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "at": 2,
+          "voices": "middle"
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "error",
+          "at": 1,
+          "voices": "lower"
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "error",
+          "at": 2,
+          "voices": "lower"
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "at": 2,
+          "voices": "middle"
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "suggestion",
+          "at": 1,
+          "voices": "lower"
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "suggestion",
+          "at": 2,
+          "voices": "lower"
+        }
+      ]
+    },
+    {
+      "id": "BP-W2-4-33",
+      "tool": "t3",
+      "description": "Bach lets the middle voice meet the top voice on a unison.",
+      "provenance": "Bach, WTC II Fugue 4 in C# minor (BWV 873), bb.33-34, principal-vertical reduction (each voice's first chord tone per beat) of the three voices",
+      "sources": [
+        "rulebook-bach-practice.md §1"
+      ],
+      "profile": "kennan-tonal-1to1",
+      "key": "C# minor",
+      "metre": "4/4",
+      "fragment": true,
+      "cf": "upper",
+      "voices": {
+        "upper": "G#4 F#4 D#4 G#4 | E4",
+        "middle": "B#3 C#4 D#4 B#3 | C#4",
+        "lower": "G#2 A#2 B#2 G#2 | C#3"
+      },
+      "expectKennan": [
+        {
+          "rule": "T3.VERT.UNISON",
+          "severity": "warning",
+          "at": 3,
+          "voices": "middle-upper"
+        }
+      ],
+      "expect": [
+        {
+          "rule": "T3.VERT.UNISON",
+          "severity": "suggestion",
+          "at": 3,
+          "voices": "middle-upper"
+        }
+      ]
+    },
+    {
+      "id": "BP-W2-11-42",
+      "tool": "t3",
+      "description": "Repeated notes in all three voices across the barline.",
+      "provenance": "Bach, WTC II Fugue 11 in F major (BWV 880), bb.42-44, principal-vertical reduction (each voice's first chord tone per beat) of the three voices (local key C major)",
+      "sources": [
+        "rulebook-bach-practice.md §1"
+      ],
+      "profile": "kennan-tonal-1to1",
+      "key": "C major",
+      "metre": "2/2",
+      "fragment": true,
+      "cf": "upper",
+      "voices": {
+        "upper": "C5 C5 | F5 D5 | E5",
+        "middle": "E4 A4 | A4 G4 | G4",
+        "lower": "A3 A3 | D4 B3 | C4"
+      },
+      "expectKennan": [
+        {
+          "rule": "TN3.MEL.REPEAT_MIDDLE",
+          "severity": "suggestion",
+          "at": 2,
+          "voices": "middle"
+        },
+        {
+          "rule": "TN3.MEL.REPEAT_MIDDLE",
+          "severity": "suggestion",
+          "at": 4,
+          "voices": "middle"
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "error",
+          "at": 1,
+          "voices": "lower"
+        }
+      ],
+      "expect": [
+        {
+          "rule": "TN3.MEL.REPEAT_MIDDLE",
+          "severity": "suggestion",
+          "at": 2,
+          "voices": "middle"
+        },
+        {
+          "rule": "TN3.MEL.REPEAT_MIDDLE",
+          "severity": "suggestion",
+          "at": 4,
+          "voices": "middle"
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "suggestion",
+          "at": 1,
+          "voices": "lower"
+        }
+      ]
+    },
+    {
+      "id": "BP-I13-20",
+      "tool": "tn",
+      "description": "Both voices leap at once into the cadence.",
+      "provenance": "Bach, Invention 13 in A minor (BWV 784), bb.20-21, principal-vertical reduction (each voice's first chord tone per beat) of the two voices",
+      "sources": [
+        "rulebook-bach-practice.md §1"
+      ],
+      "key": "A minor",
+      "metre": "4/4",
+      "fragment": true,
+      "cfPosition": "upper",
+      "cf": "G#4 B3 | C4 C4 C4",
+      "cpt": "E3 G#2 | A2 E3 A2",
+      "expectKennan": [
+        {
+          "rule": "CP1.LEAP.SIMULTANEOUS",
+          "severity": "warning",
+          "beat": 1
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "BP-AF-OCT-48",
+      "tool": "tn",
+      "description": "Repeats in both voices of a canon.",
+      "provenance": "Bach, Art of Fugue, Canon alla Ottava (BWV 1080/15), bb.48-50, principal-vertical reduction (each voice's first chord tone per beat) of the two voices, beats regrouped as 3/4",
+      "sources": [
+        "rulebook-bach-practice.md §1"
+      ],
+      "key": "A minor",
+      "metre": "3/4",
+      "fragment": true,
+      "cfPosition": "upper",
+      "cf": "E5 A4 A4 | C5 E5 E5 | C5",
+      "cpt": "C4 C4 C4 | A3 C4 E4 | A3",
+      "expectKennan": [
+        {
+          "rule": "CP1.LEAP.SIMULTANEOUS",
+          "severity": "warning",
+          "beat": 6
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "error",
+          "beat": 1
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "error",
+          "beat": 2
+        },
+        {
+          "rule": "TN.HARM.HELD",
+          "severity": "suggestion",
+          "beat": 4
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "TN.HARM.HELD",
+          "severity": "suggestion",
+          "beat": 4
+        }
+      ]
+    },
+    {
+      "id": "BP-I5-26",
+      "tool": "tn",
+      "description": "Bach leaps in both voices and repeats the bass.",
+      "provenance": "Bach, Invention 5 in Eb major (BWV 776), bb.26-27, principal-vertical reduction (each voice's first chord tone per beat) of the two voices",
+      "sources": [
+        "rulebook-bach-practice.md §1"
+      ],
+      "key": "Eb major",
+      "metre": "4/4",
+      "fragment": true,
+      "cfPosition": "upper",
+      "cf": "F4 D5 | Eb5 Eb4 G4",
+      "cpt": "Ab3 Bb3 | G3 G3 Eb3",
+      "expectKennan": [
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "error",
+          "beat": 3
+        }
+      ],
+      "expect": [
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "suggestion",
+          "beat": 3
+        }
+      ]
+    },
+    {
+      "id": "BP-LT-INNER",
+      "tool": "tn",
+      "description": "Original. The leading tone over a mid-phrase V falls a third; at the final cadence it rises. Kennan: error at beat 2; Bach practice: suggestion.",
+      "provenance": "original",
+      "sources": [
+        "rulebook-bach-practice.md §1"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "lower",
+      "cf": "C4 G3 C4 F4 | D4 G3 C4 G3 | C4",
+      "cpt": "G4 B4 G4 A4 | F4 G4 E4 B4 | C5",
+      "expectKennan": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.LT.RESOLUTION",
+          "severity": "error",
+          "beat": 2
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.LT.RESOLUTION",
+          "severity": "suggestion",
+          "beat": 2
+        }
+      ]
+    },
+    {
+      "id": "BP-RUN-6",
+      "tool": "tn",
+      "description": "Original. Six parallel thirds (beats 2-7): Kennan warns after four, Bach practice after six. The mediant 6 at beat 8 is an unrelated error.",
+      "provenance": "original",
+      "sources": [
+        "rulebook-bach-practice.md §1"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "fragment": true,
+      "cfPosition": "lower",
+      "cf": "C4 D4 E4 F4 | G4 A4 B4 G4 | A4",
+      "cpt": "G4 F4 G4 A4 | B4 C5 D5 E5 | C5",
+      "expectKennan": [
+        {
+          "rule": "CP1.IMPERFECT.RUN",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "TN.HARM.MEDIANT_SIX",
+          "severity": "error",
+          "beat": 8
+        }
+      ],
+      "expect": [
+        {
+          "rule": "TN.HARM.MEDIANT_SIX",
+          "severity": "error",
+          "beat": 8
+        }
+      ]
+    },
+    {
+      "id": "BP-RUN-7",
+      "tool": "tn",
+      "description": "Original. Seven parallel thirds (beats 2-8): both profiles warn.",
+      "provenance": "original",
+      "sources": [
+        "rulebook-bach-practice.md §1"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "fragment": true,
+      "cfPosition": "lower",
+      "cf": "C4 D4 E4 F4 | G4 A4 B4 A4 | G4",
+      "cpt": "G4 F4 G4 A4 | B4 C5 D5 C5 | D5",
+      "expectKennan": [
+        {
+          "rule": "CP1.IMPERFECT.RUN",
+          "severity": "warning",
+          "beat": 2
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.IMPERFECT.RUN",
+          "severity": "warning",
+          "beat": 2
+        }
+      ]
+    },
+    {
+      "id": "BP-3V-BRIEF-CROSS",
+      "tool": "t3",
+      "description": "Original. The middle voice crosses above the top for one beat and meets it on a unison: both suggestions under Bach practice, error and warning under Kennan. The missing third at beat 3 stays an error.",
+      "provenance": "original",
+      "sources": [
+        "rulebook-bach-practice.md §1"
+      ],
+      "profile": "kennan-tonal-1to1",
+      "key": "C major",
+      "metre": "4/4",
+      "cf": "upper",
+      "voices": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "middle": "C4 G4 G4 C5 | A4 D4 C4 D4 | E4",
+        "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+      },
+      "expectKennan": [
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+          "severity": "warning",
+          "at": 4,
+          "voices": "middle"
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "at": 3,
+          "voices": "middle"
+        },
+        {
+          "rule": "TN3.MEL.REPEAT_MIDDLE",
+          "severity": "suggestion",
+          "at": 2,
+          "voices": "middle"
+        },
+        {
+          "rule": "T3.VERT.UNISON",
+          "severity": "warning",
+          "at": 5,
+          "voices": "middle-upper"
+        },
+        {
+          "rule": "T3.CROSSING",
+          "severity": "error",
+          "at": 4,
+          "voices": "middle-upper"
+        },
+        {
+          "rule": "TN3.CHORD.NO_THIRD",
+          "severity": "error",
+          "at": 3,
+          "voices": ""
+        },
+        {
+          "rule": "TN3.CHORD.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "at": 5,
+          "voices": ""
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+          "severity": "warning",
+          "at": 4,
+          "voices": "middle"
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "at": 3,
+          "voices": "middle"
+        },
+        {
+          "rule": "TN3.MEL.REPEAT_MIDDLE",
+          "severity": "suggestion",
+          "at": 2,
+          "voices": "middle"
+        },
+        {
+          "rule": "T3.VERT.UNISON",
+          "severity": "suggestion",
+          "at": 5,
+          "voices": "middle-upper"
+        },
+        {
+          "rule": "T3.CROSSING",
+          "severity": "suggestion",
+          "at": 4,
+          "voices": "middle-upper"
+        },
+        {
+          "rule": "TN3.CHORD.NO_THIRD",
+          "severity": "error",
+          "at": 3,
+          "voices": ""
+        },
+        {
+          "rule": "TN3.CHORD.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "at": 5,
+          "voices": ""
+        }
+      ]
+    },
+    {
+      "id": "BP-3V-LONG-CROSS",
+      "tool": "t3",
+      "description": "Original. The middle voice stays above the top for three beats: still an error under Bach practice.",
+      "provenance": "original",
+      "sources": [
+        "rulebook-bach-practice.md §1"
+      ],
+      "profile": "kennan-tonal-1to1",
+      "key": "C major",
+      "metre": "4/4",
+      "cf": "upper",
+      "voices": {
+        "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+        "middle": "C4 G4 G4 C5 | C5 A4 C4 D4 | E4",
+        "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+      },
+      "expectKennan": [
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+          "severity": "warning",
+          "at": 5,
+          "voices": "middle"
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "at": 1,
+          "voices": "middle"
+        },
+        {
+          "rule": "TN3.MEL.REPEAT_MIDDLE",
+          "severity": "suggestion",
+          "at": 2,
+          "voices": "middle"
+        },
+        {
+          "rule": "TN3.MEL.REPEAT_MIDDLE",
+          "severity": "suggestion",
+          "at": 4,
+          "voices": "middle"
+        },
+        {
+          "rule": "T3.PERFECT.PARALLEL",
+          "severity": "error",
+          "at": 5,
+          "voices": "lower-middle"
+        },
+        {
+          "rule": "T3.CROSSING",
+          "severity": "error",
+          "at": 4,
+          "voices": "middle-upper"
+        },
+        {
+          "rule": "T3.CROSSING",
+          "severity": "error",
+          "at": 5,
+          "voices": "middle-upper"
+        },
+        {
+          "rule": "T3.CROSSING",
+          "severity": "error",
+          "at": 6,
+          "voices": "middle-upper"
+        },
+        {
+          "rule": "TN3.CHORD.NO_THIRD",
+          "severity": "error",
+          "at": 3,
+          "voices": ""
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+          "severity": "warning",
+          "at": 5,
+          "voices": "middle"
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "at": 1,
+          "voices": "middle"
+        },
+        {
+          "rule": "TN3.MEL.REPEAT_MIDDLE",
+          "severity": "suggestion",
+          "at": 2,
+          "voices": "middle"
+        },
+        {
+          "rule": "TN3.MEL.REPEAT_MIDDLE",
+          "severity": "suggestion",
+          "at": 4,
+          "voices": "middle"
+        },
+        {
+          "rule": "T3.PERFECT.PARALLEL",
+          "severity": "error",
+          "at": 5,
+          "voices": "lower-middle"
+        },
+        {
+          "rule": "T3.CROSSING",
+          "severity": "error",
+          "at": 4,
+          "voices": "middle-upper"
+        },
+        {
+          "rule": "T3.CROSSING",
+          "severity": "error",
+          "at": 5,
+          "voices": "middle-upper"
+        },
+        {
+          "rule": "T3.CROSSING",
+          "severity": "error",
+          "at": 6,
+          "voices": "middle-upper"
+        },
+        {
+          "rule": "TN3.CHORD.NO_THIRD",
+          "severity": "error",
+          "at": 3,
+          "voices": ""
+        }
+      ]
+    }
+  ]
+}
