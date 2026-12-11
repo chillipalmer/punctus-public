@@ -81,6 +81,7 @@ class Chord:
     root: int                 # degree
     members: tuple            # ((role, degree, diff), ...) role in R 3 5 7
     pref: float               # preference cost of the chord itself
+    target: str = None        # applied chords (chromatic exercises): the chord it leads to, e.g. "V" in V/V
 
     def role(self, key: Key, p: Pitch):
         dd = key.degree(p)
@@ -120,6 +121,56 @@ VOCAB = {
     ],
 }
 
+# --------------------------------------------------------------------------
+# T.CHROMATIC  altered chords for the chromatic exercises (Kennan ch.5, pp.50-59;
+# docs/rulebook-tonal-chromatic.md). Used only when an exercise is marked chromatic.
+# --------------------------------------------------------------------------
+def _diff(mode, degree, pc):
+    scale = MAJOR if mode == "major" else MINOR
+    d = (pc - scale[degree % 7]) % 12
+    return d - 12 if d > 6 else d
+
+
+def _built(mode, name, members, pref, target=None):
+    """members: ((role, degree, pc above the tonic), ...)"""
+    mem = tuple((r, d % 7, _diff(mode, d, pc % 12)) for r, d, pc in members)
+    return Chord(name, members[0][1] % 7, mem, pref, target)
+
+
+# targets of applied chords: (name, root degree, root pc above the tonic); only major and minor triads
+APPLIED_TARGETS = {
+    "major": [("ii", 1, 2), ("iii", 2, 4), ("IV", 3, 5), ("V", 4, 7), ("vi", 5, 9)],
+    "minor": [("III", 2, 3), ("iv", 3, 5), ("V", 4, 7), ("VI", 5, 8), ("VII", 6, 10)],
+}
+
+
+def chromatic_chords(mode):
+    out = []
+    for tname, t, tpc in APPLIED_TARGETS[mode]:
+        dom = [("R", t + 4, tpc + 7), ("3", t + 6, tpc + 11), ("5", t + 1, tpc + 2)]
+        out.append(_built(mode, f"V/{tname}", dom, 0.6, tname))                         # p.52
+        out.append(_built(mode, f"V/{tname}", dom + [("7", t + 3, tpc + 5)], 0.8, tname))   # p.52 Ex.4
+        lt = [("R", t + 6, tpc + 11), ("3", t + 1, tpc + 2), ("5", t + 3, tpc + 5)]
+        out.append(_built(mode, f"vii°/{tname}", lt, 1.5, tname))
+        minor_target = tname[0].islower()
+        out.append(_built(mode, f"vii°/{tname}", lt + [("7", t + 5, tpc + 8)], 1.5 if minor_target else 1.8, tname))
+        if not minor_target:                                                            # p.52 Ex.5
+            out.append(_built(mode, f"viiø/{tname}", lt + [("7", t + 5, tpc + 9)], 1.5, tname))
+    # the Neapolitan (p.53, Ex.5; p.58), mostly in first inversion
+    out.append(_built(mode, "N", [("R", 1, 1), ("3", 3, 5), ("5", 5, 8)], 1.0))
+    if mode == "minor":
+        # the subtonic triad of the natural minor, the dominant of III (Kennan's VII, Ex.13)
+        out.append(_built(mode, "VII", [("R", 6, 10), ("3", 1, 2), ("5", 3, 5)], 1.5))
+    return out
+
+
+CHROMATIC_VOCAB = {m: chromatic_chords(m) for m in ("major", "minor")}
+
+
+def is_applied(ch):
+    return ch.target is not None
+
+
 TONIC = {"major": "I", "minor": "i"}
 DOMINANTS = {"V", "vii°"}
 FIG = {
@@ -138,7 +189,11 @@ class Reading:
 
     @property
     def label(self):
-        return self.chord.name + FIG[self.chord.seventh][self.bass]
+        fig = FIG[self.chord.seventh][self.bass]
+        if self.chord.target:
+            base, tgt = self.chord.name.split("/")
+            return f"{base}{fig}/{tgt}"
+        return self.chord.name + fig
 
     @property
     def six_four(self):
@@ -164,13 +219,24 @@ def trans_pref(prev, cur):
     return 0.0
 
 
-def readings(key: Key, lo: Pitch, hi: Pitch, prev_family=None):
-    """All implied chords for one vertical (rulebook-tonal.md T.READING)."""
+def readings(key: Key, lo: Pitch, hi: Pitch, prev_family=None, chromatic=False):
+    """All implied chords for one vertical (rulebook-tonal.md T.READING).
+
+    chromatic: also the altered chords (rulebook-tonal-chromatic.md C.READING); they are tried
+    only when a note is outside the key or no diatonic chord holds the two notes, since an altered
+    chord made of diatonic notes "would merely have sounded like" the diatonic one (Kennan p.52)."""
+    out = _readings(key, lo, hi, VOCAB[key.mode])
+    if chromatic and (not out or not (key.in_key(lo) and key.in_key(hi))):
+        out += _readings(key, lo, hi, CHROMATIC_VOCAB[key.mode])
+    return out
+
+
+def _readings(key, lo, hi, vocab):
     out = []
     iv = interval(lo, hi)
     if classify(iv) == "dissonant" and not (iv.simple in (4, 5) and iv.quality in ("A", "d")):
         return out                     # no essential reading: TN.VERT.DISSONANT reports it
-    for ch in VOCAB[key.mode]:
+    for ch in vocab:
         rb, ru = ch.role(key, lo), ch.role(key, hi)
         if rb is None or ru is None:
             continue
@@ -181,6 +247,8 @@ def readings(key: Key, lo: Pitch, hi: Pitch, prev_family=None):
             continue                   # the tritone is read as part of V7 (Kennan p.31)
         if rb == "5" and ru == "R":
             continue                   # a fourth above the bass: never essential (p.32)
+        if ch.name == "N" and rb == "5":
+            continue                   # the Neapolitan in first inversion or root position only (p.53, p.59)
         pref = ch.pref
         if rb == "3":
             pref += 0.3
@@ -197,8 +265,14 @@ def readings(key: Key, lo: Pitch, hi: Pitch, prev_family=None):
 
 
 def parse_label(s: str):
-    """A pinned numeral: 'V6' -> ('V', '6'); 'ii' -> ('ii', None) matches any position."""
-    for name in sorted({c.name for m in VOCAB.values() for c in m}, key=len, reverse=True):
+    """A pinned numeral: 'V6' -> ('V', '6'); 'ii' -> ('ii', None) matches any position;
+    'V65/V' -> ('V/V', '65')."""
+    if "/" in s:
+        head, tgt = s.split("/", 1)
+        name, fig = parse_label(head)
+        return (f"{name}/{tgt}" if name else None), fig
+    for name in sorted({c.name for m in list(VOCAB.values()) + list(CHROMATIC_VOCAB.values()) for c in m
+                        if "/" not in c.name}, key=len, reverse=True):
         if s.startswith(name):
             rest = s[len(name):]
             return name, (rest if rest else None)
@@ -233,8 +307,9 @@ def strong(x):
 # Harmony rules (evaluated inside the search)
 # --------------------------------------------------------------------------
 class Ctx:
-    def __init__(self, key, lower, upper, strength, n, fragment):
+    def __init__(self, key, lower, upper, strength, n, fragment, chromatic=False):
         self.key, self.lower, self.upper, self.strength, self.n, self.fragment = key, lower, upper, strength, n, fragment
+        self.chromatic = chromatic
 
     def bass_step(self, i, j):
         a, b = self.lower[i], self.lower[j]
@@ -319,6 +394,12 @@ def rules_at(ctx: Ctx, i, prev: Reading, cur: Reading, nxt: Reading):
                 iv, d = melodic(p, q)
                 if not (d < 0 and iv.size == 2):
                     out.append(("TN.SEVENTH.RESOLUTION", "error", f"{p} to {q}"))
+    # applied chords (rulebook-tonal-chromatic.md C.APPLIED; Kennan pp.52, 56-58)
+    if cur.chord.target is not None:
+        out += applied_rules(key, cur, nxt, [(ctx.lower[i], ctx.lower[i + 1] if i < n - 1 else None),
+                                              (ctx.upper[i], ctx.upper[i + 1] if i < n - 1 else None)])
+        if cur.chord.role(key, ctx.lower[i]) == cur.chord.role(key, ctx.upper[i]) == leading_role(cur.chord):
+            out.append(("TN.VERT.DOUBLED_LT", "error", f"leading tone of {cur.label}"))
     # TN.VERT.DOUBLED_THIRD (p.24 Ex.9-10)
     if cur.bass == "3" and cur.upper == "3" and not key.is_lt(ctx.lower[i]):
         contrary_steps = (0 < i < n - 1 and not strong(ctx.strength[i])
@@ -343,11 +424,92 @@ def rules_at(ctx: Ctx, i, prev: Reading, cur: Reading, nxt: Reading):
         out.append(("TN.CAD.DOMINANT", "error", cur.label))
     if i == n - 3 and n >= 3:
         pre_ok = {"major": {"I", "I6", "vi", "IV", "ii", "ii6"}, "minor": {"i", "i6", "VI", "iv", "ii°", "ii°6", "ii", "ii6"}}
-        if cur.six_four and cur.chord.name == tonic:
-            if prev is not None and prev.label not in pre_ok[key.mode] - {"IV", "iv", "vi", "VI"}:
+        if ctx.chromatic and (cur.chord.target == "V" or cur.chord.name == "N" or
+                              (cur.chord.name == "V" and nxt is not None and nxt.chord.name == "V")):
+            pass                       # V/V, vii°7/V, N6, or V held over two beats (Ex.15a)
+        elif cur.six_four and cur.chord.name == tonic:
+            chrom_ok = ctx.chromatic and prev is not None and (prev.chord.name == "N" or prev.chord.target == "V")
+            if prev is not None and prev.label not in pre_ok[key.mode] - {"IV", "iv", "vi", "VI"} and not chrom_ok:
                 out.append(("TN.CAD.APPROACH", "error", f"{prev.label} before the cadential 6/4"))
         elif cur.label not in pre_ok[key.mode]:
             out.append(("TN.CAD.APPROACH", "error", cur.label))
+    return out
+
+
+def leading_role(ch):
+    """The role of the applied chord's leading tone (the note a semitone below the target's root)."""
+    return "R" if ch.name.startswith("vii") else "3"
+
+
+def applied_rules(key, cur, nxt, moves):
+    """C.APPLIED: an applied chord goes to its target; its leading tone rises a semitone.
+
+    moves: (note on this beat, next note) per voice that sounds a chord tone of cur."""
+    out = []
+    if nxt is None or nxt.chord.name == cur.chord.name:
+        return out                     # resolved later, when the harmony changes (Ex.15b V6/iii V7/iii)
+    to_target = nxt.chord.name == cur.chord.target or (
+        nxt.chord.target == cur.chord.target) or (
+        cur.chord.target == "V" and nxt.six_four and nxt.chord.name == TONIC[key.mode])
+    if not to_target:
+        out.append(("TN.CHROM.TARGET", "warning", f"{cur.label} to {nxt.label}"))
+    if nxt.chord.target == cur.chord.target and nxt.chord.target is not None:
+        return out                     # V/V to vii°7/V: the same function, resolved later
+    lt = leading_role(cur.chord)
+    for p, q in moves:
+        if p is None or q is None or cur.chord.role(key, p) != lt:
+            continue
+        iv, d = melodic(p, q)
+        if not (d > 0 and iv.simple == 2 and iv.quality == "m"):
+            out.append(("TN.CHROM.RESOLUTION", "error", f"{p} to {q}"))
+    return out
+
+
+def chromatic_semitone(p: Pitch, q: Pitch) -> bool:
+    """C to C#: the same letter, a semitone apart (an augmented unison)."""
+    return p.step == q.step and abs(p.midi - q.midi) == 1
+
+
+def cross_relations(key, voices):
+    """C.CROSS (Kennan p.55 Ex.9, p.56 Ex.10): a note's chromatic alteration in another voice.
+
+    voices: per voice, a time-ordered list of (onset, beat, pitch). Returns [(beat, detail)]."""
+    out = []
+    for vb, B in enumerate(voices):
+        for kb, (tb, ib, b) in enumerate(B):
+            prev_b = B[kb - 1][2] if kb > 0 else None
+            for va, A in enumerate(voices):
+                if va == vb:
+                    continue
+                for ta, ia, a in A:
+                    if ta >= tb or ia < ib - 1 or a.step != b.step or a.midi % 12 == b.midi % 12:
+                        continue
+                    if key.mode == "minor" and key.in_key(a) and key.in_key(b):
+                        continue       # ascending and descending melodic minor (Ex.10)
+                    if prev_b is not None and prev_b.midi % 12 == a.midi % 12:
+                        continue       # the voice that has just had the tone alters it (Ex.9a, e)
+                    if any(ta < tx <= tb and x.midi % 12 == b.midi % 12 for tx, _, x in A):
+                        continue       # the other voice made the change itself first
+                    out.append((ib, f"{a} / {b}"))
+    seen, res = set(), []
+    for ib, d in out:
+        if ib not in seen:
+            seen.add(ib)
+            res.append((ib, d))
+    return res
+
+
+def respellings(p: Pitch):
+    """The enharmonic spellings of p a letter away (C# -> Db), for TN.CHROM.SPELLING."""
+    from fs_reference import STEP_SEMITONES
+    out = []
+    for dstep in (-1, 1):
+        k = STEPS.index(p.step) + dstep
+        octave = p.octave + (k // 7)
+        step = STEPS[k % 7]
+        alter = p.midi - (12 * (octave + 1) + STEP_SEMITONES[k % 7])
+        if -2 <= alter <= 2:
+            out.append(Pitch(step, alter, octave))
     return out
 
 
@@ -397,9 +559,11 @@ KENNAN = Params(
 )
 
 
-def melodic_interval_rule(iv, d):
+def melodic_interval_rule(iv, d, chromatic=False):
     """TN.MEL.INTERVAL (Kennan pp.14-15; Gauldin 18c p.42 item 4). Returns severity or None."""
     s, q = iv.simple, iv.quality
+    if chromatic and iv.size == 1 and q == "A":
+        return None                    # the chromatic semitone, C to C# (p.55 Ex.7, Ex.9a)
     if iv.size > 8:
         return "error"
     if q in ("A", "AA"):
@@ -415,7 +579,9 @@ def melodic_interval_rule(iv, d):
     return None
 
 
-def analyse(key: Key, metre: str, cf_bars, cpt_bars, cf_position, fragment=False, pins=None, params=None):
+def analyse(key: Key, metre: str, cf_bars, cpt_bars, cf_position, fragment=False, pins=None, params=None,
+            chromatic=False):
+    """chromatic: a chromatic exercise (Kennan ch.5; rulebook-tonal-chromatic.md)."""
     params = params or KENNAN
     cf = [p for bar in cf_bars for p in bar]
     cpt = [p for bar in cpt_bars for p in bar]
@@ -451,9 +617,19 @@ def analyse(key: Key, metre: str, cf_bars, cpt_bars, cf_position, fragment=False
         iv = interval(lo, hi)
         tritone_v7 = iv.simple in (4, 5) and iv.quality in ("A", "d") and (key.is_lt(lo) or key.is_lt(hi)) and \
             any(key.degree(p) == (3, 0) for p in (lo, hi))
-        if classify(iv) == "dissonant" and not tritone_v7:
+        if chromatic and not tritone_v7 and iv.simple in (4, 5) and iv.quality in ("A", "d"):
+            tritone_v7 = bool(readings(key, lo, hi, chromatic=True))   # 3-7 of an applied V7 (p.57)
+        fixes = []
+        if chromatic and not (key.in_key(lo) and key.in_key(hi)) and not readings(key, lo, hi, chromatic=True):
+            fixes = [f"{x}" for p0 in (lo, hi) if not key.in_key(p0) for x in respellings(p0)
+                     if readings(key, *((x, hi) if p0 is lo else (lo, x)), chromatic=True)]
+        if fixes:
+            add("TN.CHROM.SPELLING", "error", i + 1, f"spell as {fixes[0]}")          # p.55
+        elif classify(iv) == "dissonant" and not tritone_v7:
             add("TN.VERT.DISSONANT", "error", i + 1, iv.name)              # p.37, p.45
-        elif key.in_key(lo) and key.in_key(hi) and not readings(key, lo, hi):
+        elif chromatic and not (key.in_key(lo) and key.in_key(hi)) and not readings(key, lo, hi, chromatic=True):
+            add("TN.CHROM.UNEXPLAINED", "error", i + 1, f"{lo}-{hi}")              # p.56
+        elif key.in_key(lo) and key.in_key(hi) and not readings(key, lo, hi, chromatic=chromatic):
             # Q79 (project owner, 2026-12-10): consonant, diatonic, yet no chord of the key
             add("TN.HARM.NO_CHORD", "warning", i + 1, f"{lo}-{hi}")
         if iv.simple == 8 or iv.size == 1:
@@ -488,26 +664,30 @@ def analyse(key: Key, metre: str, cf_bars, cpt_bars, cf_position, fragment=False
             add("TN.MEL.REPEAT", "error", i + 1)                           # p.38 direction 1
             continue
         iv, d = melodic(p, q)
-        sev = melodic_interval_rule(iv, d)
+        sev = melodic_interval_rule(iv, d, chromatic)
         if sev:
             add("TN.MEL.INTERVAL", sev, i + 1, f"{iv.name} {'up' if d > 0 else 'down'}")
-        if key.mode == "minor":
+        if key.mode == "minor" and not (chromatic and chromatic_semitone(p, q)):
             dg, diff = key.degree(p)
             if dg == 5 and diff == 1 and d < 0:
                 add("TN.MINOR.SIX_SEVEN", "warning", i + 1, f"raised 6th {p} falls")      # p.14
             if dg == 6 and diff == 0 and d > 0:
                 add("TN.MINOR.SIX_SEVEN", "warning", i + 1, f"lowered 7th {p} rises")
     for i, p in notes:
-        if not key.in_key(p):
+        if not key.in_key(p) and not chromatic:
             add("TN.KEY.CHROMATIC", "error", i + 1, str(p))               # Workbook: diatonic
+    if chromatic:
+        voices = [[(i, i, p) for i, p in enumerate(line) if p is not None] for line in (lower, upper)]
+        for beat, detail in cross_relations(key, voices):
+            add("TN.CROSS_RELATION", "error", beat + 1, detail)             # p.55 Ex.9
 
     # the harmony layer
     analysis = [None] * n
     if all(have):
-        ctx = Ctx(key, lower, upper, strength, n, fragment)
+        ctx = Ctx(key, lower, upper, strength, n, fragment, chromatic)
         cands = []
         for i in range(n):
-            rs = readings(key, lower[i], upper[i])
+            rs = readings(key, lower[i], upper[i], chromatic=chromatic)
             pin = pins[i] if pins else None
             if pin:
                 name, fig = parse_label(pin)
@@ -519,6 +699,10 @@ def analyse(key: Key, metre: str, cf_bars, cpt_bars, cf_position, fragment=False
             cands.append(rs or [None])
         path = best_reading(ctx, cands)
         analysis = path
+        if chromatic:
+            # the raised or natural sixth or seventh as a member of an altered chord follows that chord
+            F[:] = [f for f in F if not (f.rule == "TN.MINOR.SIX_SEVEN" and path[f.bars[0] - 1] is not None
+                                         and path[f.bars[0] - 1].chord not in VOCAB[key.mode])]
         for i in range(n):
             prev = path[i - 1] if i > 0 else None
             nxt = path[i + 1] if i < n - 1 else None
@@ -550,7 +734,8 @@ def run_fixtures(path):
     failures = 0
     for fx in data["fixtures"]:
         found, analysis = analyse(parse_key(fx["key"]), fx["metre"], parse_bars(fx["cf"]), parse_bars(fx["cpt"]),
-                                  fx["cfPosition"], fx.get("fragment", False), parse_pins(fx.get("harmony")), params_for(fx))
+                                  fx["cfPosition"], fx.get("fragment", False), parse_pins(fx.get("harmony")), params_for(fx),
+                                  fx.get("chromatic", False))
         got = {(f.rule, f.severity, f.bars[0]) for f in found}
         exp = {(e["rule"], e["severity"], e["beat"]) for e in fx.get("expect", [])}
         ok = got == exp
@@ -570,7 +755,7 @@ def run_fixtures(path):
     return failures
 
 
-def search(key, metre, cf_bars, cf_position, lo, hi, limit=200):
+def search(key, metre, cf_bars, cf_position, lo, hi, limit=200, chromatic=False):
     """Enumerate counterpoints with no error or warning (for writing fixtures)."""
     cf = [p for bar in cf_bars for p in bar]
     n = len(cf)
@@ -580,7 +765,7 @@ def search(key, metre, cf_bars, cf_position, lo, hi, limit=200):
         for step in STEPS:
             for acc in ("", "#", "b"):
                 p = P(f"{step}{acc}{octave}")
-                if lo_m <= p.midi <= hi_m and key.in_key(p):
+                if lo_m <= p.midi <= hi_m and (key.in_key(p) or chromatic):
                     pool.append(p)
     found = []
     sizes = [len(b) for b in cf_bars]
@@ -596,13 +781,13 @@ def search(key, metre, cf_bars, cf_position, lo, hi, limit=200):
         if len(found) >= limit:
             return
         if len(line) == n:
-            F, an = analyse(key, metre, cf_bars, regroup(line), cf_position)
+            F, an = analyse(key, metre, cf_bars, regroup(line), cf_position, chromatic=chromatic)
             if not any(f.severity in ("error", "warning") for f in F):
                 found.append((line[:], an))
             return
         for p in pool:
             trial = line + [p] + [None] * (n - len(line) - 1)
-            F, _ = analyse(key, metre, cf_bars, regroup(trial), cf_position, fragment=True)
+            F, _ = analyse(key, metre, cf_bars, regroup(trial), cf_position, fragment=True, chromatic=chromatic)
             if any(f.severity == "error" and f.bars[0] <= len(line) + 1 for f in F):
                 continue
             rec(line + [p])
@@ -613,16 +798,18 @@ def search(key, metre, cf_bars, cf_position, lo, hi, limit=200):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    chrom = "--chromatic" in a
+    a = [x for x in a if x != "--chromatic"]
     if a and a[0] == "--analyse":
         k, metre, pos, cf, cpt = a[1:6]
-        F, an = analyse(parse_key(k), metre, parse_bars(cf), parse_bars(cpt), pos)
+        F, an = analyse(parse_key(k), metre, parse_bars(cf), parse_bars(cpt), pos, chromatic=chrom)
         for f in sorted(F, key=lambda f: f.bars):
             print(f.bars[0], f.rule, f.severity, f.detail)
         print("analysis:", " ".join(an or []))
     elif a and a[0] == "--search":
         k, metre, pos, cf, lo, hi = a[1:7]
         limit = int(a[7]) if len(a) > 7 else 20
-        for line, an in search(parse_key(k), metre, parse_bars(cf), pos, lo, hi, limit):
+        for line, an in search(parse_key(k), metre, parse_bars(cf), pos, lo, hi, limit, chrom):
             print(" ".join(str(p) for p in line), "|", " ".join(an))
     else:
         sys.exit(1 if run_fixtures(a[0] if a else "fixtures/tonal-first.json") else 0)

@@ -146,7 +146,7 @@ This is the sharpest difference from the strict profile: the strict clausula (a 
 
 **TN.MINOR.SIX_SEVEN: raised sixth and seventh rise, lowered ones fall** ("the normal tendency of the raised sixth and seventh degrees is upward, that of the lowered sixth and seventh downward", p.14 [S]). Warning, since harmony sometimes reverses it (Ex.17).
 
-**TN.KEY.CHROMATIC: diatonic exercises.** A counterpoint note outside the key (minor: raised 6 and 7 allowed) is an error in the diatonic exercises (Workbook pp.3–8 headings). Chromatic exercises (Kennan ch.5) come later.
+**TN.KEY.CHROMATIC: diatonic exercises.** A counterpoint note outside the key (minor: raised 6 and 7 allowed) is an error in the diatonic exercises (Workbook pp.3–8 headings). In chromatic exercises (Kennan ch.5) the rule is off and every chromatic note must be explained instead: `rulebook-tonal-chromatic.md`.
 
 ### 3.6 Shared rules, as the tonal profile sets them
 

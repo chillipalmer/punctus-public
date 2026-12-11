@@ -1,0 +1,437 @@
+{
+ "version": "0.1.0",
+ "profile": "kennan-tonal-1to1",
+ "notes": "Chromatic tonal note-against-note (Kennan ch.5), two voices. Format as tonal-first.json, plus 'chromatic': true (a chromatic exercise: altered chords are read, TN.KEY.CHROMATIC is off). Checked by tools/tn_reference.py (docs/rulebook-tonal-chromatic.md). All fixtures are original; Kennan's own Ex.15a is a private fixture.",
+ "changelog": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-11",
+   "change": "First chromatic set: three original chromatic cantus (KC1-KC3) with model solutions, one fault per new rule."
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "C1-KC1-MODEL",
+   "description": "KC1 (C major, cantus above, Kennan-style original): Bb4 as the seventh of V7/IV (E in the bass, the tritone), C#5 as the third of V/ii, each resolving to its target (Kennan pp.56-57, Ex.11-12).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.56-57"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "G4 A4 Bb4 A4 | B4 C#5 D5 B4 | C5",
+   "cpt": "E3 F3 E3 F3 | G3 A3 F3 G3 | C3",
+   "expect": [],
+   "analysis": "I6 IV V65/IV IV V V/ii ii6 V I"
+  },
+  {
+   "id": "C1-KC2-MODEL",
+   "description": "KC2 (A minor, cantus below): the cantus's D#4 implies V6/V; the counterpoint's A4 is its seventh and falls to G#4 over V.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.56-57"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "chromatic": true,
+   "cf": "A3 B3 C4 | D4 D#4 E4 | C4 D4 E4 | A3",
+   "cpt": "C5 D5 E5 | B4 A4 G#4 | A4 B4 G#4 | A4",
+   "expect": [],
+   "analysis": "i ii° III ii°6 V65/V V i6 ii°6 V i"
+  },
+  {
+   "id": "C1-KC3-MODEL",
+   "description": "KC3 (G major, cantus above): F natural over B (V65/IV) to IV; C#5 over A (V/V) to V6.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.56-57"
+   ],
+   "key": "G major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "B4 C5 D5 E5 | F5 E5 D5 C#5 | D5 C5 B4 A4 | G4",
+   "cpt": "G3 A3 B3 C4 | B3 C4 B3 A3 | F#3 A3 G3 D4 | G3",
+   "expect": [
+    {
+     "rule": "CP1.MOTION.SIMILAR_SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 12
+    }
+   ],
+   "analysis": "I ii iii IV V65/IV IV iii V/V V6 V43 I V I"
+  },
+  {
+   "id": "C1-01-SEMITONE",
+   "description": "A chromatic semitone in the counterpoint, G4 G#4 A4 over B3 D4 C4: G#4 is the third of V42/ii and rises to A (Kennan p.55 Ex.9a, transposed).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.55 Ex.9a"
+   ],
+   "key": "G major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "chromatic": true,
+   "cf": "B3 D4 C4",
+   "cpt": "G4 G#4 A4",
+   "fragment": true,
+   "expect": [],
+   "analysis": "I6 V42/ii ii6"
+  },
+  {
+   "id": "C1-02-CROSS",
+   "description": "Cross relation: C5 in the cantus, then C#4 in the counterpoint on the next beat (Kennan p.55 Ex.9b).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.55 Ex.9b"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "C5 G4 F4",
+   "cpt": "E3 C#4 D4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "warning",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "beat": 1
+    },
+    {
+     "rule": "TN.CROSS_RELATION",
+     "severity": "error",
+     "beat": 2
+    }
+   ],
+   "analysis": "I6 V65/ii ii"
+  },
+  {
+   "id": "C1-03-CROSS-SAME-VOICE",
+   "description": "No cross relation: the counterpoint has just had C (an octave below the cantus) and alters it itself (Kennan p.55 Ex.9a, e).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.55 Ex.9e"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "C5 G4 F4",
+   "cpt": "C4 C#4 D4",
+   "fragment": true,
+   "expect": [],
+   "analysis": "I V65/ii ii"
+  },
+  {
+   "id": "C1-04-CROSS-MINOR",
+   "description": "No cross relation: F natural and F# in A minor are the descending and ascending melodic minor (Kennan p.56 Ex.10).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.56 Ex.10"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "F5 D5 C5",
+   "cpt": "D4 F#4 A4",
+   "fragment": true,
+   "expect": [],
+   "analysis": "iv IV6 i"
+  },
+  {
+   "id": "C1-05-SPELLING",
+   "description": "A#4 over E3 where the harmony, V7/IV, needs Bb4, its seventh: misspelled (Kennan p.55; p.57 Ex.12).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.55, p.57"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "chromatic": true,
+   "cf": "C3 E3 F3",
+   "cpt": "G4 A#4 A4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN.MEL.INTERVAL",
+     "severity": "error",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.CHROM.SPELLING",
+     "severity": "error",
+     "beat": 2
+    }
+   ],
+   "analysis": "I ? IV"
+  },
+  {
+   "id": "C1-05B-LOWERED-RISES",
+   "description": "Db4 rising to D4: Db reads as the seventh of vii°7/IV, which should fall; a raised note rising is spelled C#, the third of V7/ii (Kennan p.56).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.56"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "E5 G5 F5",
+   "cpt": "C4 Db4 D4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN.CHROM.TARGET",
+     "severity": "warning",
+     "beat": 2
+    },
+    {
+     "rule": "TN.SEVENTH.RESOLUTION",
+     "severity": "error",
+     "beat": 2
+    }
+   ],
+   "analysis": "I vii°42/IV ii"
+  },
+  {
+   "id": "C1-06-UNEXPLAINED",
+   "description": "Ab3 under F5 implies F minor, a chord of mode change that Punctus does not read (Kennan p.54: 'occasionally seen'; Q148).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.54"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "A4 F5 E5",
+   "cpt": "F3 Ab3 G3",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "beat": 1
+    },
+    {
+     "rule": "TN.CHROM.UNEXPLAINED",
+     "severity": "error",
+     "beat": 2
+    },
+    {
+     "rule": "TN.CROSS_RELATION",
+     "severity": "error",
+     "beat": 2
+    },
+    {
+     "rule": "TN.HARM.SIX_FOUR",
+     "severity": "error",
+     "beat": 3
+    }
+   ],
+   "analysis": "IV ? I64"
+  },
+  {
+   "id": "C1-07-RESOLUTION",
+   "description": "The counterpoint's F#4, the leading tone of V/V, leaps down to D4 instead of rising to G (Kennan p.56: the raised note as the third of a secondary dominant).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.56"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "chromatic": true,
+   "cf": "C3 D3 G2",
+   "cpt": "E4 F#4 D4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "beat": 2
+    },
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "beat": 2
+    },
+    {
+     "rule": "TN.CHROM.RESOLUTION",
+     "severity": "error",
+     "beat": 2
+    }
+   ],
+   "analysis": "I V/V V"
+  },
+  {
+   "id": "C1-08-RESOLUTION-MODEL",
+   "description": "The same with F#4 rising to G4.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.56"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "chromatic": true,
+   "cf": "C3 D3 G2",
+   "cpt": "E4 F#4 G4",
+   "fragment": true,
+   "expect": [],
+   "analysis": "I V/V V"
+  },
+  {
+   "id": "C1-09-TARGET",
+   "description": "V/ii (C#5 over A3) goes to V6 instead of ii; the cantus's C# still rises (Kennan p.52: an applied dominant stands to its target as V to I). C4 in the counterpoint just before the cantus's C#5 is also a cross relation.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.52, 56"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "E5 C#5 D5 E5",
+   "cpt": "C4 A3 B3 C4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN.CHROM.TARGET",
+     "severity": "warning",
+     "beat": 2
+    },
+    {
+     "rule": "TN.CROSS_RELATION",
+     "severity": "error",
+     "beat": 2
+    }
+   ],
+   "analysis": "I V/ii V6 I"
+  },
+  {
+   "id": "C1-10-DOUBLED-LT",
+   "description": "C# doubled at the octave over V/ii; the counterpoint's C#4 cannot rise to D without parallel octaves and leaps instead.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.24, p.56"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "A4 C#5 D5",
+   "cpt": "D4 C#4 F4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.CHROM.RESOLUTION",
+     "severity": "error",
+     "beat": 2
+    },
+    {
+     "rule": "TN.MEL.INTERVAL",
+     "severity": "warning",
+     "beat": 2
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_LT",
+     "severity": "error",
+     "beat": 2
+    }
+   ],
+   "analysis": "ii vii°/ii ii6"
+  },
+  {
+   "id": "C1-KC2-SEVENTH",
+   "description": "KC2 with the seventh of V65/V rising: A4 to B4 over E (a diminished fifth to a perfect fifth as well).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.21, p.56"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "chromatic": true,
+   "cf": "A3 B3 C4 | D4 D#4 E4 | C4 D4 E4 | A3",
+   "cpt": "C5 D5 E5 | B4 A4 B4 | A4 B4 G#4 | A4",
+   "expect": [
+    {
+     "rule": "CP1.MOTION.SIMILAR_SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "beat": 5
+    },
+    {
+     "rule": "TN.PERFECT.DIM_TO_PERFECT",
+     "severity": "error",
+     "beat": 5
+    },
+    {
+     "rule": "TN.SEVENTH.RESOLUTION",
+     "severity": "error",
+     "beat": 5
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 6
+    }
+   ],
+   "analysis": "i ii° III ii°6 V65/V V i6 ii°6 V i"
+  },
+  {
+   "id": "C1-11-DIATONIC",
+   "description": "The same counterpoint as C1-08 in a diatonic exercise: F#4 is TN.KEY.CHROMATIC, as before.",
+   "provenance": "original",
+   "sources": [
+    "Workbook pp.3-8"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "chromatic": false,
+   "cf": "C3 D3 G2",
+   "cpt": "E4 F#4 G4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN.KEY.CHROMATIC",
+     "severity": "error",
+     "beat": 2
+    }
+   ],
+   "analysis": "I ? V"
+  }
+ ]
+}
