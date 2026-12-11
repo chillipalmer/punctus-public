@@ -230,8 +230,10 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
     }
     case "switch-voice": {
       const sel = state.selection && locate(state.score, state.selection);
-      const others = editableVoices(state.score).filter((v) => v.id !== sel?.voice.id);
-      const other = others[0];
+      // the next voice being written, round in order (three voices: upper, middle, lower)
+      const ed = editableVoices(state.score);
+      const at = ed.findIndex((v) => v.id === sel?.voice.id);
+      const other = ed.length > 1 ? ed[(at + 1) % ed.length] : undefined;
       if (!sel || !other) return { ...state, notice: "There is no other voice to edit." };
       const t = sel.event.onset.n / sel.event.onset.d;
       const e =

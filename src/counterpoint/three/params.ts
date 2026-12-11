@@ -94,6 +94,19 @@ export interface Params3 {
   clausula_bass_step: Sev;
   /** Changes to the two-voice species settings in three voices: species → settings. */
   species_extra: Readonly<Record<number, Readonly<Record<string, unknown>>>>;
+
+  // ---- Kennan's later exercises (rulebook-three-voice-kennan.md §9) ----
+  /** T3K.SUSP.DOUBLED_RESOLUTION: a half-step resolution to the third, the third doubled (p.154 Ex.12a). */
+  kennan_doubled_resolution: Sev;
+  /** ... by whole step (Ex.12b "possible"). */
+  kennan_doubled_resolution_whole: Sev;
+  /** T3K.SUSP.TO_FIFTH: a resolution to the fifth of the chord (p.153). */
+  kennan_to_fifth: Sev;
+  /** T3K.SUSP.NONE: the suspension exercise creates no suspension (p.160). */
+  kennan_none: Sev;
+  /** T3K.ALL_MOVE: all three voices in short values for this many beats or more (p.145). */
+  kennan_all_move: Sev;
+  kennan_all_move_beats: number;
 }
 
 /** The line rules fux-literal relaxes in three voices (rulebook-three-voice.md §4.2). */
@@ -166,6 +179,12 @@ export const DEFAULT_PARAMS_3V: Params3 = {
   species_triad_share: { 2: 0.4, 3: 0.5, 4: 0.3, 5: 0.5 },
   clausula_bass_step: "suggestion",
   species_extra: {},
+  kennan_doubled_resolution: "warning",
+  kennan_doubled_resolution_whole: "off",
+  kennan_to_fifth: "suggestion",
+  kennan_none: "error",
+  kennan_all_move: "suggestion",
+  kennan_all_move_beats: 3,
 };
 
 /** Fux's licences in three voices: a skipped third saves the fifths (Fig.120); the lower

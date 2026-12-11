@@ -15,6 +15,7 @@ import type { Example, ExampleVoice } from "./content";
 import { TERNARY_METRE, THIRD } from "../model/ternary";
 import { tonalFixtureToScore } from "../model/tonalLoader";
 import { dividedFixtureToScore } from "../model/dividedLoader";
+import { kennan3FixtureToScore } from "../model/kennan3Loader";
 import { threeFixtureToScore } from "../model/threeLoader";
 
 const STAMP = "1970-01-01T00:00:00.000Z";
@@ -205,18 +206,34 @@ export function threeExampleScore(ex: Example): Score {
   const t = ex.three;
   if (!t) throw new RangeError(`${ex.id} is not a three-voice example`);
   const [upper = "", middle = "", lower = ""] = ex.voices.map((v) => v.notes);
-  const score = threeFixtureToScore({
-    id: ex.id,
-    description: ex.caption,
-    profile: t.profile,
-    ...(t.final ? { final: t.final } : {}),
-    ...(t.key ? { key: t.key, metre: t.metre ?? "4/4" } : {}),
-    cf: t.cantus,
-    voices: { upper, middle, lower },
-    ...(t.pins ? { harmony: t.pins } : {}),
-    ...(t.fragment ? { fragment: true } : {}),
-    ...(t.species ? { species: t.species } : {}),
-  });
+  const k = t.kennan;
+  const score = k
+    ? kennan3FixtureToScore({
+        id: ex.id,
+        description: ex.caption,
+        key: t.key ?? "C major",
+        metre: t.metre ?? "4/4",
+        kind: k.kind,
+        pulse: k.pulse,
+        cf: t.cantus,
+        ...(k.basis ? { basis: k.basis, basis_cf: t.cantus } : {}),
+        ...(k.numerals ? { harmony: k.numerals } : {}),
+        ...(k.edit ? { edit: k.edit } : {}),
+        voices: { upper, middle, lower },
+        ...(t.fragment ? { fragment: true } : {}),
+      })
+    : threeFixtureToScore({
+        id: ex.id,
+        description: ex.caption,
+        profile: t.profile,
+        ...(t.final ? { final: t.final } : {}),
+        ...(t.key ? { key: t.key, metre: t.metre ?? "4/4" } : {}),
+        cf: t.cantus,
+        voices: { upper, middle, lower },
+        ...(t.pins ? { harmony: t.pins } : {}),
+        ...(t.fragment ? { fragment: true } : {}),
+        ...(t.species ? { species: t.species } : {}),
+      });
   return {
     ...score,
     id: `learn-${ex.id}`,

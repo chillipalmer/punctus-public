@@ -18,6 +18,7 @@ import type { Strength } from "./rules";
 
 /** Is this a divided-activity exercise (a key frame, species "mixed", a basis)? */
 export const isDivided = (score: Score): boolean =>
+  score.voices.length === 2 &&
   score.frame.kind === "key" &&
   score.context?.species === "mixed" &&
   score.context.basis !== undefined;

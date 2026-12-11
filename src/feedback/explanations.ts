@@ -18,6 +18,7 @@ import { EXPLANATIONS_TN } from "./tonal";
 import { EXPLANATIONS_TN2 } from "./tonalFlorid";
 import { EXPLANATIONS_TN4 } from "./tonalFourth";
 import { EXPLANATIONS_TND } from "./tonalDivided";
+import { EXPLANATIONS_T3K } from "./threeKennan";
 import { EXPLANATIONS_3V } from "./three";
 
 /** Claim types (source-review.md §1). */
@@ -575,6 +576,7 @@ export const ruleTitle = (id: string): string =>
   EXPLANATIONS_TN2[id]?.title ??
   EXPLANATIONS_TN4[id]?.title ??
   EXPLANATIONS_TND[id]?.title ??
+  EXPLANATIONS_T3K[id]?.title ??
   id;
 
 export function explain(
@@ -763,8 +765,13 @@ function explain3(score: Score, f: Finding): { title: string; text: string; ex: 
       return { ...r, text };
     }
   }
+  const kennan = !!score.context?.kennan3;
   const ex =
+    (kennan ? EXPLANATIONS_T3K[f.ruleId] : undefined) ??
     EXPLANATIONS_3V[f.ruleId] ??
+    (kennan
+      ? (EXPLANATIONS_TND[f.ruleId] ?? EXPLANATIONS_TN4[f.ruleId] ?? EXPLANATIONS_TN2[f.ruleId])
+      : undefined) ??
     (tonal ? EXPLANATIONS_TN[f.ruleId] : undefined) ??
     EXPLANATIONS[f.ruleId];
   if (!ex)
@@ -784,6 +791,11 @@ function explain3(score: Score, f: Finding): { title: string; text: string; ex: 
         ? `${words[0]} and ${words[1]} voices`
         : null;
   let text = fixArticles(ex.message(viewOf3v(score, f)));
+  if (kennan)
+    text = text
+      .replaceAll("the tied note in the bass", "the held note in the bass")
+      .replaceAll("the tied ", "the held ")
+      .replaceAll("both voices", idx.length === 2 ? "both voices" : "two voices");
   if (tonal)
     text = text.replace(
       /^(Last )?[Bb]ar(s?)\b/,
