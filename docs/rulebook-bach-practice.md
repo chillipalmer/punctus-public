@@ -78,13 +78,17 @@ The implied harmony is read under Kennan's costs, so both profiles see the same 
 
 `npm run oracle` now runs it.
 
-## 7. App plan (after review)
+## 7. In the app
 
-1. `src/counterpoint/profiles/bach-practice.json`: a copy of `kennan-tonal-1to1` with the severities of §3, and `PROFILES_3V["bach-practice"]` in `three/params.ts` (Kennan's Params3 with the line rules at suggestion).
-2. Two new named toggles for the rule selector, so the rows read clearly: `brief_crossing` (a one-beat crossing is a suggestion) and `free_inner_lt` (a mid-phrase leading tone in an upper voice may leave freely). The imperfect-run limit and the severities are existing settings.
-3. The tonal and three-voice loaders (`library/kennan.ts`, `tonalLoader`, `dividedLoader`, `threeLoader`) take the student's profile rather than the hard-coded Kennan one, and `isTonalProfile` admits `bach-practice`, so both offer the same major/minor exercises.
-4. The rule selector then has Kennan and Bach practice as rival tonal profiles, and shows the rows of §3.
-5. Parity tests: the TS engine against `bach-practice.json`.
+Built 2026-12-11 after the project owner's review:
+
+1. `src/counterpoint/profiles/bach-practice.json` (0.1.0): a delta on `kennan-tonal-1to1` with the severities of §3. The two placed cases are cases of their rules: `TN.CROSSING` case `brief` and `TN.LT.RESOLUTION` case `inner`. Every tonal engine reports these at Kennan's severity and `tonal/practice.ts` judges them again after the reading, as §5 does, so a profile without the cases keeps Kennan's severity.
+2. Three voices: `PROFILES_3V["bach-practice"]` in `three/params.ts` is Kennan's with `unison` and the added voices' line rules (`line_relax`, now read on the tonal path too) at suggestion, and a new `crossing_brief` setting.
+3. `isTonalProfile` follows `basedOn`, so Bach practice offers every tonal exercise, two- and three-voice; Workspace puts the chosen profile on the exercise as for every profile.
+4. Settings lists "Bach practice" after Kennan's profile, marked experimental, and shows how it differs from Kennan's profile.
+5. Tests: `src/counterpoint/tonal/bach.test.ts` runs the 22 fixtures through the app's engines under both profiles (44 checks); `tests/e2e/bach.spec.ts` checks a repeat under each.
+
+Not done yet: rows in the student's rule selector. The selector compares the modal species profiles only; a tonal family (Kennan and Bach practice) would need its own scope there.
 
 ## 8. Open questions
 

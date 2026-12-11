@@ -16,9 +16,17 @@ import { parsePitch, type Pitch } from "../music/pitch";
 
 export const KENNAN_PROFILE = "kennan-tonal-1to1";
 
-/** Is this the tonal stage's profile (it judges key frames by Kennan's rules)? */
-export const isTonalProfile = (id: string | undefined): boolean =>
-  id !== undefined && PROFILES[id]?.rules["TN.VERT.DISSONANT"] !== undefined;
+/**
+ * Is this a tonal stage's profile (it judges key frames by Kennan's rules)? Kennan's own, or a
+ * profile based on it (Bach practice).
+ */
+export function isTonalProfile(id: string | undefined): boolean {
+  for (let p = id === undefined ? undefined : PROFILES[id], hops = 0; p && hops < 8; hops++) {
+    if (p.rules["TN.VERT.DISSONANT"] !== undefined) return true;
+    p = p.basedOn ? PROFILES[p.basedOn.id] : undefined;
+  }
+  return false;
+}
 
 const original = (
   id: string,

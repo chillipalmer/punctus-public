@@ -35,6 +35,7 @@ import {
   type Role,
 } from "../tonal/harmony";
 import { degreeOf, inKey, isLeadingTone, isTonic, type Key } from "../tonal/key";
+import { freeLeadingTone } from "../tonal/practice";
 import { harmonyAt, leapCase, type SeverityOf, type Strength } from "../tonal/rules";
 import { HARMONIC_BASS_OFF, rangesOf, type Params3, type Sev, type Voice3 } from "./params";
 
@@ -713,7 +714,9 @@ export function analyseTonal3(
     )) {
       // the harmonic bass (Kennan Ex.2 p.36, Ex.25 p.160) leaps more than the upper voices
       if (v === "lower" && p.harmonic_bass && HARMONIC_BASS_OFF.includes(f.rule)) continue;
-      add(f.rule, f.severity, f.bar, v, f.detail, f.case, f.end);
+      const relax = p.line_relax[f.rule];
+      if (relax === "off") continue;
+      add(f.rule, relax ?? f.severity, f.bar, v, f.detail, f.case, f.end);
     }
     const notes = line.flatMap((x, i) => (x ? [[i, x] as const] : []));
     for (let k = 0; k + 1 < notes.length; k++) {
@@ -833,7 +836,8 @@ export function analyseTonal3(
   // harmony: on the filled beats from the start
   let upto = n;
   while (upto > 0 && !have[upto - 1]) upto--;
-  if (upto === 0 || !have.slice(0, upto).every(Boolean)) return { findings: F, reading: null };
+  if (upto === 0 || !have.slice(0, upto).every(Boolean))
+    return { findings: practice3(F, p, sev, lines, n), reading: null };
   const ctx: Ctx3 = {
     key,
     strength: inp.strength.slice(0, upto),
@@ -849,5 +853,37 @@ export function analyseTonal3(
   for (let i = 0; i < upto; i++)
     for (const f of at(i, path[i - 1] ?? null, path[i] ?? null, path[i + 1] ?? null))
       add(f.rule, f.severity, i + 1, "", f.detail, f.case);
-  return { findings: F, reading: upto === n ? path : null };
+  return { findings: practice3(F, p, sev, lines, n), reading: upto === n ? path : null };
+}
+
+/**
+ * Bach practice's two placed cases (docs/rulebook-bach-practice.md §5): a crossing on one beat
+ * only (by the same pair) takes `crossing_brief`; the leading tone of a mid-phrase dominant in an
+ * upper voice takes `TN.LT.RESOLUTION` case "inner". Judged after the reading, which is Kennan's.
+ */
+function practice3(
+  F: Finding3[],
+  p: Params3,
+  sev: SeverityOf,
+  lines: Lines,
+  n: number,
+): Finding3[] {
+  const inner = sev("TN.LT.RESOLUTION", "inner");
+  const brief = p.crossing_brief;
+  if (!brief && !inner) return F;
+  const crossed = new Set(
+    F.filter((f) => f.rule === "T3.CROSSING").map((f) => `${f.voices}@${f.at}`),
+  );
+  return F.flatMap((f): Finding3[] => {
+    if (f.rule === "T3.CROSSING" && brief) {
+      const long = crossed.has(`${f.voices}@${f.at - 1}`) || crossed.has(`${f.voices}@${f.at + 1}`);
+      if (!long) return brief === "off" ? [] : [{ ...f, severity: brief }];
+    }
+    if (f.rule === "TN.LT.RESOLUTION" && inner) {
+      const low = lines.lower[f.at - 1];
+      if (freeLeadingTone(f.at, f.detail, n, (_, name) => !!low && pitchName(low) === name))
+        return [{ ...f, severity: inner }];
+    }
+    return [f];
+  });
 }
