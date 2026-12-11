@@ -9,8 +9,10 @@ import type { Place } from "../counterpoint/corrections";
 import type { RankedSolution } from "../counterpoint/solutions";
 import { counterpointLine, withLine } from "../counterpoint/solver";
 import { analyse } from "../counterpoint/analysis";
+import { storedAnswer } from "../counterpoint/storedAnswer";
 import type { Score } from "../model/types";
 import { dividedAnswer, floridAnswer } from "../library/kennan";
+import { libraryAnswer, loadLibraryAnswers } from "../library/libraryAnswers";
 import { threeAnswer } from "../library/three";
 import { threeSpeciesAnswer } from "../library/threeSpecies";
 import { isThree } from "../counterpoint/three/score";
@@ -97,7 +99,10 @@ export function useDeadEnd(score: Score, analysis: Analysis, enabled: boolean): 
  */
 export function useSolutions(score: Score, asked: boolean): Pending<RankedSolution[]> | "idle" {
   const divided = isDivided(score);
-  const r = useJob(score, asked && !divided ? "solutions" : null, (s) => runSolutions(s, 5));
+  // the library's kept answers load alongside the search, so they are there when it ends
+  const r = useJob(score, asked && !divided ? "solutions" : null, (s) =>
+    Promise.all([runSolutions(s, 5), loadLibraryAnswers().catch(() => {})]).then(([x]) => x),
+  );
   // The list must keep its identity between renders: the workspace plays the solution being
   // viewed, and a new list each render (the playhead re-renders every frame) would hand the
   // player a new score every frame, restarting the notes each time.
@@ -122,6 +127,15 @@ export function useSolutions(score: Score, asked: boolean): Pending<RankedSoluti
         { line: [], score: answer, preference: 0, remarks, note: "Punctus's answer, both voices" },
         ...found,
       ];
+    }
+    // the answer kept when the exercise was made (a generated cantus) or kept for a library
+    // exercise, first while it still passes the rules in force, so the list is never empty
+    const stored = storedAnswer(score) ?? storedAnswer(score, libraryAnswer(score));
+    if (stored && r !== "idle" && r !== undefined) {
+      const key = (x: RankedSolution) =>
+        JSON.stringify((x.score ?? withLine(score, x.line)).voices);
+      const found = (r ?? []).filter((x) => key(x) !== key(stored));
+      return [stored, ...found].slice(0, 5);
     }
     const kept = floridAnswer(score);
     if (r === "idle" || r === undefined || !kept) return r;

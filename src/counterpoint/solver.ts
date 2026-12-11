@@ -230,6 +230,12 @@ export function seeded(seed: number): () => number {
 
 /** Rules whose finding can change or vanish when the line goes on: they judge a whole run. */
 const GROWABLE = new Set(["MEL.OUTLINE.TRITONE", "MEL.OUTLINE.DISSONANT"]);
+/**
+ * Rules that count something over the whole line which later notes can only add to (repeated
+ * notes): once a prefix has too many, every completion has too many. Without this a search that
+ * must avoid them (a fully clean answer) only finds out at the last note (2026-12-11).
+ */
+const MONOTONE = new Set(["MEL.REPEAT.COUNT"]);
 
 const hard = (f: Finding, ignore?: ReadonlySet<string>, avoid?: readonly Severity[]) =>
   (avoid ? avoid.includes(f.severity) : f.severity === "error") && !ignore?.has(f.id);
@@ -333,11 +339,17 @@ function cachedDomains(
  * first `filled` line positions) cannot be removed by later notes, unless it judges a run that
  * can grow (an outline). The 4:1 analysis defers every other rule until the notes it needs are
  * written (rulebook-third-species.md), so the search may prune on it inside a bar, which four
- * quarters per bar need. The other species keep the bar-line test.
+ * quarters per bar need. Second species (2:1 and 3:1) the same once the note after the finding's
+ * last note is written too: a weak-beat dissonance is judged with the note that leaves it.
+ * Checked 2026-12-11 on every library cantus, both sides, under every modal and major/minor
+ * profile: on 160,000 prefixes of answers and random lines, no finding so settled was missing
+ * from the finished line. Without it 3:1 searches only prune at bar lines and run out of budget.
+ * Fourth species keeps the bar-line test.
  */
 export function settled(score: Score, f: Finding, filled: number): boolean {
   const sp = score.context?.species;
-  if ((sp !== 3 && sp !== 5) || GROWABLE.has(f.ruleId)) return false;
+  if ((sp !== 2 && sp !== 3 && sp !== 5) || GROWABLE.has(f.ruleId)) return false;
+  const reach = sp === 2 ? filled - 1 : filled;
   const evs = lineEvents(score);
   if (sp === 5) {
     // the cadential sharp is judged with the whole second-last bar
@@ -355,7 +367,7 @@ export function settled(score: Score, f: Finding, filled: number): boolean {
   const id = score.voices[ci]?.id;
   const index = new Map(evs.map((e, k) => [e.id, k]));
   const mine = f.span.notes.filter((r) => r.voiceId === id);
-  return mine.length > 0 && mine.every((r) => (index.get(r.eventId) ?? Infinity) < filled);
+  return mine.length > 0 && mine.every((r) => (index.get(r.eventId) ?? Infinity) < reach);
 }
 
 /**
@@ -560,7 +572,9 @@ export function solve(req: SolveRequest): SolveResult {
     if (filled === n) return a.findings.some((f) => hard(f, req.ignore, req.avoid));
     const lastBar = filled === 0 ? 0 : (barOf[filled - 1] as number) + 1;
     return a.findings.some(
-      (f) => hard(f, req.ignore, req.avoid) && (f.bars[1] < lastBar || settled(score, f, filled)),
+      (f) =>
+        hard(f, req.ignore, req.avoid) &&
+        (f.bars[1] < lastBar || MONOTONE.has(f.ruleId) || settled(score, f, filled)),
     );
   };
 

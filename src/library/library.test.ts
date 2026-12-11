@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import { analyse } from "../counterpoint/analysis";
 import { corrections } from "../counterpoint/corrections";
 import { counterpointLine, solve } from "../counterpoint/solver";
-import { otherSolutions } from "../counterpoint/solutions";
+import { PROFILES } from "../counterpoint/profiles";
+import { storedAnswer } from "../counterpoint/storedAnswer";
+import type { Score } from "../model/types";
 import { pitchName, type Step } from "../music/pitch";
 import { COUNT_LIMIT, COUNT_NODES, LIBRARY } from "./cantus";
 import { cantusExercise, DRILL_RULES, errorDrill } from "./drills";
@@ -130,11 +132,32 @@ describe("the generator", () => {
   );
 
   it(
-    "generates species 2-5 exercises on a generated cantus, each with an answer the app can show",
+    "generates species 2-5 exercises on a generated cantus, each with a clean answer kept for the app to show",
     { timeout: 300_000 },
     () => {
       const configs: (GeneratorConfig & { species: GeneratedSpecies })[] = [
-        { final: "D", length: 10, position: "above", band: "introductory", seed: 5, species: 2 },
+        // 1.2.0 needs a clean answer: the introductory D cantus of 10 notes above (seed 5) found
+        // none within 40 tries, so this checks the standard band
+        { final: "D", length: 10, position: "above", band: "standard", seed: 5, species: 2 },
+        {
+          final: "D",
+          length: 10,
+          position: "above",
+          band: "standard",
+          seed: 13,
+          species: 2,
+          ternary: true,
+          profile: { id: "gran-lectures", version: PROFILES["gran-lectures"]?.version ?? "" },
+        },
+        {
+          final: "E",
+          length: 10,
+          position: "below",
+          band: "standard",
+          seed: 14,
+          species: 4,
+          profile: { id: "fux-literal", version: PROFILES["fux-literal"]?.version ?? "" },
+        },
         { final: "F", length: 9, position: "below", band: "standard", seed: 6, species: 2 },
         { final: "G", length: 11, position: "above", band: "standard", seed: 7, species: 3 },
         { final: "E", length: 9, position: "below", band: "introductory", seed: 8, species: 3 },
@@ -154,16 +177,24 @@ describe("the generator", () => {
         expect(g.score.title, label).toContain("generated cantus");
         expect(ctx?.provenance, label).toMatchObject({
           origin: "generated",
-          generator: { version: "1.1.0", seed: String(config.seed) },
+          generator: { version: "1.2.0", seed: String(config.seed) },
         });
+        // checked under the student's rules, and recorded on the score
+        expect(g.score.profile.id, label).toBe(config.profile?.id ?? "strict-fux-2v");
         // the cantus is the generated one, unchanged
         const cantus = g.score.voices.find((v) => v.role === "cantus");
         expect(cantus?.events.map((e) => (e.kind === "note" ? pitchName(e.pitch) : "?"))).toEqual(
           g.cantus.map(pitchName),
         );
-        // "Show other solutions" finds an answer with no error (the guarantee quickAnswer gives)
-        const sols = otherSolutions(g.score, { count: 1 });
-        expect(sols.length, label).toBeGreaterThan(0);
+        // the answer kept with the exercise breaks no rule (no error, no warning) and is shown
+        expect(ctx?.answer, label).toBeDefined();
+        const kept = storedAnswer(g.score);
+        expect(kept, label).not.toBeNull();
+        const found = analyse(kept?.score as Score).findings;
+        expect(
+          found.filter((f) => f.severity === "error" || f.severity === "warning"),
+          label,
+        ).toEqual([]);
         // same seed and versions, same exercise
         expect(generateExercise(config)?.cantus.map(pitchName)).toEqual(g.cantus.map(pitchName));
       }

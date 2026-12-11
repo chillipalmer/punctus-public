@@ -341,7 +341,7 @@ export function* solutionSearch(
     const [found] = yield [{ pass: "fallback", seed: 1 }];
     add(1, found ?? []);
   }
-  const own = counterpointLine(score);
+  const mine = counterpointLine(score);
   const ranked = [...pool.entries()]
     .map(([key, x]) => {
       const q = qualities(fifth ? x.score : score, x.line, profile);
@@ -349,24 +349,31 @@ export function* solutionSearch(
     })
     .sort((a, b) => b.preference - a.preference || a.key.localeCompare(b.key));
   const picked: RankedSolution[] = [];
-  for (const r of ranked) {
-    if (picked.length >= count) break;
-    if (fifth) {
-      if (differ5(r.score, score) < minDiff) continue;
-      if (picked.some((p) => differ5(r.score, p.score as Score) < minDiff)) continue;
-      picked.push({
-        line: r.line,
-        score: r.score,
-        bars: lineBars(r.score),
-        preference: r.preference,
-        remarks: r.remarks,
-      });
-    } else {
-      if (differ(r.line, own) < minDiff) continue;
-      if (picked.some((p) => differ(r.line, p.line) < minDiff)) continue;
-      picked.push({ line: r.line, preference: r.preference, remarks: r.remarks });
+  // Answers close to the student's own line are left out, so that the list shows other ways.
+  // When every answer found is that close (a cantus with few answers, and the student has
+  // written one), they are shown anyway rather than none (2026-12-11).
+  const pick = (ownCheck: boolean) => {
+    for (const r of ranked) {
+      if (picked.length >= count) break;
+      if (fifth) {
+        if (ownCheck && differ5(r.score, score) < minDiff) continue;
+        if (picked.some((p) => differ5(r.score, p.score as Score) < minDiff)) continue;
+        picked.push({
+          line: r.line,
+          score: r.score,
+          bars: lineBars(r.score),
+          preference: r.preference,
+          remarks: r.remarks,
+        });
+      } else {
+        if (ownCheck && differ(r.line, mine) < minDiff) continue;
+        if (picked.some((p) => differ(r.line, p.line) < minDiff)) continue;
+        picked.push({ line: r.line, preference: r.preference, remarks: r.remarks });
+      }
     }
-  }
+  };
+  pick(true);
+  if (picked.length === 0) pick(false);
   return picked;
 }
 
