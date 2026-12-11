@@ -97,6 +97,22 @@ export interface Params3 {
   /** Changes to the two-voice species settings in three voices: species → settings. */
   species_extra: Readonly<Record<number, Readonly<Record<string, unknown>>>>;
 
+  /** Mixed values (rulebook-three-voice-mixed.md §5, Fux Fig.134): bars of the half-note voice
+   * that may hold one whole note (Mann n.4 p.93). */
+  mixed_halves_whole_bars: readonly ("penultimate" | "antepenultimate")[];
+  /** T3M.VERT.STRUCK: the quarters and the half notes struck together on a dissonance. */
+  mixed_struck_dissonance: Sev;
+  /** T3M.VERT.HELD: a quarter dissonant against a held half note, not a licensed figure. */
+  mixed_held_dissonance: Sev;
+  /** T3M.PERFECT.STRUCK: one perfect consonance on successive shared attacks by similar motion,
+   * saved by a skip of `mixed_struck_save_leap` or more in the quarters (Fig.120). */
+  mixed_struck_perfects: Sev;
+  mixed_struck_save_leap: number;
+  /** T3.TRIAD.SHARE for mixed values. */
+  mixed_triad_share: number;
+  /** MEL.FLAT.MIXED in the moving voices lowered to this; "" = unchanged (Fig.134 bars 3-5). */
+  mixed_flat_mixed: Sev | "";
+
   // ---- Kennan's later exercises (rulebook-three-voice-kennan.md §9) ----
   /** T3K.SUSP.DOUBLED_RESOLUTION: a half-step resolution to the third, the third doubled (p.154 Ex.12a). */
   kennan_doubled_resolution: Sev;
@@ -181,6 +197,13 @@ export const DEFAULT_PARAMS_3V: Params3 = {
   species_triad_share: { 2: 0.4, 3: 0.5, 4: 0.3, 5: 0.5 },
   clausula_bass_step: "suggestion",
   species_extra: {},
+  mixed_halves_whole_bars: ["penultimate"],
+  mixed_struck_dissonance: "error",
+  mixed_held_dissonance: "error",
+  mixed_struck_perfects: "error",
+  mixed_struck_save_leap: 3,
+  mixed_triad_share: 0.5,
+  mixed_flat_mixed: "",
   kennan_doubled_resolution: "warning",
   kennan_doubled_resolution_whole: "off",
   kennan_to_fifth: "suggestion",
@@ -201,6 +224,7 @@ const FUX_LITERAL: Params3 = {
   line_relax: FUX_RELAX,
   line: { minor_sixth_down: "off", major_sixth_down: "error" },
   species_extra: FUX_SPECIES_EXTRA,
+  mixed_flat_mixed: "suggestion",
 };
 
 /** Kennan (rulebook-three-voice.md §5). */
@@ -259,6 +283,7 @@ export const PROFILES_3V: Readonly<Record<string, Params3>> = {
     ficta_step_up: "",
     clausula_bass_step: "warning",
     whole_fourth: "suggestion",
+    mixed_flat_mixed: "",
   },
   "kennan-tonal-1to1": KENNAN_3V,
   "bach-practice": BACH_PRACTICE_3V,

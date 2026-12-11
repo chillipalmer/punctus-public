@@ -61,9 +61,13 @@ export function threeFixtureToScore(f: ThreeFixture): Score {
         .flat()
         .map((x) => (x === "_" || x === "?" ? null : x))
     : [];
-  const moving = PARTS.find((v) => f.voices[v].includes("/"));
+  const movingParts = PARTS.filter((v) => f.voices[v].includes("/"));
+  // mixed values (Fig.134): the quarters are the moving voice, the half notes the second one
+  const halves =
+    movingParts.length === 2 ? movingParts.find((v) => !/\/(4|8)\b/.test(f.voices[v])) : undefined;
+  const moving = movingParts.find((v) => v !== halves);
   const voices = PARTS.map((part): Voice => {
-    if (part === moving) {
+    if (part === moving || part === halves) {
       const events = movingEvents(f.voices[part]);
       if (
         !events ||
@@ -129,7 +133,11 @@ export function threeFixtureToScore(f: ThreeFixture): Score {
       exerciseId: f.id,
       type: "compose-counterpoint",
       ...(moving
-        ? { species: f.species ?? 2, movingVoiceId: moving }
+        ? {
+            species: halves ? 3 : (f.species ?? 2),
+            movingVoiceId: moving,
+            ...(halves ? { halvesVoiceId: halves } : {}),
+          }
         : { species: 1 as const, ratio: [1, 1] as [number, number] }),
       cantusVoiceId: f.cf,
       fragment: f.fragment ?? false,

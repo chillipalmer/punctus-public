@@ -25,6 +25,7 @@ import {
   lesson133,
   lesson134,
   lesson135,
+  lesson136,
   lesson141,
   lesson142,
   lesson143,
@@ -569,7 +570,7 @@ export const UNITS: Unit[] = [
     title: "Three voices",
     blurb:
       "Fux's species in three voices: the full triad, parallels between every pair, hidden fifths by pair, the close, and one voice moving in each later species.",
-    lessons: [lesson131, lesson132, lesson133, lesson134, lesson135],
+    lessons: [lesson131, lesson132, lesson133, lesson134, lesson135, lesson136],
   },
   {
     id: 10,

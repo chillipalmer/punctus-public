@@ -8,6 +8,7 @@
 import {
   classify,
   classifyOver,
+  floorAt,
   type Floor,
   interval,
   intervalName,
@@ -198,9 +199,15 @@ export function analyse2(
   };
 
   /** classify(), reckoned from the third voice where there is one (three voices). */
-  const vclass = (e: { bar: number; pitch: Pitch | null }, iv: Interval) =>
+  const vclass = (e: { bar: number; beat: number; pitch: Pitch | null }, iv: Interval) =>
     floor
-      ? classifyOver(iv, cf[e.bar] as Pitch, e.pitch as Pitch, floor.pitches[e.bar], floor.tritone)
+      ? classifyOver(
+          iv,
+          cf[e.bar] as Pitch,
+          e.pitch as Pitch,
+          floorAt(floor, e.bar, e.beat * 4),
+          floor.tritone,
+        )
       : classify(iv);
 
   const complete = !fragment && evs.every((e) => e.pitch !== null || e.rest) && bars.length === n;

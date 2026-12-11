@@ -1,6 +1,6 @@
 # Counterpoint rulebook: three voices, mixed values (Fux, Fig.134)
 
-Status: draft 1 (2026-12-11), research only. Executable twin: `tools/t3m_reference.py`. Shared contract: `fixtures/three-voice-mixed.json` (15 fixtures). Profiles: `fux-literal` and `strict` (modal, after Fux). Each profile follows its own source (the project owner's rule, 2026-12-09). Builds on `rulebook-three-voice-species.md` (one moving voice against two in whole notes) and on the two-voice rulebooks for the second and third species.
+Status: draft 1 (2026-12-11); in the app since the same day (§8). Executable twin: `tools/t3m_reference.py`. Shared contract: `fixtures/three-voice-mixed.json` (15 fixtures). Profiles: `fux-literal` and `strict` (modal, after Fux). Each profile follows its own source (the project owner's rule, 2026-12-09). Builds on `rulebook-three-voice-species.md` (one moving voice against two in whole notes) and on the two-voice rulebooks for the second and third species.
 
 Citation and claim-type tags (S, S-ed, S-ex, E, I, P, U): see `source-review.md` §1. "Fux" is the *Gradus ad Parnassum* (1725) in Alfred Mann's translation, *The Study of Counterpoint* (1965), Part II ch.3.
 
@@ -108,12 +108,13 @@ Under fux-literal Fig.134 raises suggestions only; under strict it raises no err
 
 Q141–Q146 in `open-questions.md`, each with a default the checker already uses.
 
-## 8. In the app (plan)
+## 8. In the app
 
-1. **Exercises** (`src/library/threeMixed.ts`): every modal cantus, in the six arrangements of §3, under the Fux profiles. Picked in the three-voice "Species" list as "Mixed (Fig.134)", with a choice of which added voice takes the quarters. The quarters start as the third species does (a quarter rest offered), the half notes as the second species (a half rest offered). Offered where Punctus keeps an answer.
-2. **Editing**: two moving voices, each with its own species' commands; the score marks them (`context.mixed = { quarters, halves }`).
-3. **Engine** (`src/counterpoint/three/mixed.ts`): a port of `t3m_reference.py`, calling the existing two-voice second- and third-species engines with a floor function (`analyse2`, `analyse3` accept a function as well as one note a bar). Parity with the reference on the 15 fixtures and on generated near-misses.
-4. **Solver**: the half notes first against the cantus (second-species answers of `solveSpecies.ts` with the whole-note voice taken as the floor's first guess), then the quarters against both, depth first, dropping a branch on any error or warning; kept answers in `src/library/threeMixedAnswers.ts`, clean under both profiles.
-5. **Model**: Fig.134 shown beside its exercise (D mode cantus in the bass, quarters on top).
-6. **Rule selector**: the `T3M.*` severities and `flat_mixed` on the "Three voices" page.
-7. **Lesson**: Unit 13 lesson 13.6 on Fig.134: the shared attacks, the cambiata against a held half note, one changed bar.
+1. **Exercises** (`src/library/threeMixed.ts`): every modal cantus with the cantus in each part and either added voice in quarters, under the Fux profiles. Picked in the three-voice "Species" list as "Mix", beside I–V, with "Quarters in" choosing the part; the other added voice takes the half notes. Ids `<cantus>-3v-<cantus part>-mixed-q<quarters part>`. The quarters start after a quarter rest, the half notes after a half rest, each with one whole note at the end, as in the one-moving-voice species. Offered where Punctus keeps an answer, or Fux wrote the setting.
+2. **Score**: `context.species` 3 with `movingVoiceId` the quarters and `halvesVoiceId` the half notes; editing is that of the species (`T3S.LIGATURE.*` judges a tie in the half notes).
+3. **Engine** (`src/counterpoint/three/mixed.ts`): a port of `t3m_reference.py`. The two-voice engines take the floor as a function of the note (`Floor.at` in `music/intervals.ts`). It agrees with the reference on the 15 fixtures and on 400 generated near-misses (`mixed.test.ts`), and through the score model.
+4. **Solver** (`src/counterpoint/three/solveMixed.ts`): the half notes from second-species answers of the same exercise (`solveSpecies.ts`, with the quarters' part in whole notes, which then guides the quarters' downbeats), then the quarters bar by bar: each bar's figures that keep the local rules (consonant where struck with another voice, a dissonance only between steps the same way), cheapest first, a branch dropped as soon as the engine finds an error or a warning in the bars written. Each offered exercise keeps one answer, clean under fux-literal and strict (`src/library/threeMixedAnswers.ts`): 84 of the 90 arrangements have one. The search found none for six with the cantus in the middle or the quarters in the bass (fux-f middle with quarters on top; fux-a, fux-c, cf1 and punctus-a1 middle, and albrechtsberger-c upper, with quarters in the bass); those are not offered. The generator is kept in the project folder (`tools/three-voice/gen_mixed_answers.test.ts`; put it in `src/library` to run; env SHARD/SHARDS/ONLY/BUDGET/SEEDS/TRIES). Answers whose half notes need B♭ and B♮ close together (as Fux's do) are not clean under strict, so Fux's own half notes are never kept.
+5. **Model**: Fig.134 (`THREE_MIXED_MODELS`) beside its exercise (fux-d, cantus at the bottom, quarters on top).
+6. **Rule selector**: `mixed_flat_mixed` on the "Three voices" page, the one setting where fux-literal and strict differ; the `T3M.*` severities are named settings (`mixed_*` in `three/params.ts`) but the two profiles agree on them.
+7. **Explanations** (`src/feedback/three.ts`) for `T3M.*`; a two-voice rule of the half notes is explained as the second species, naming the voices.
+8. **Lesson**: Unit 13 lesson 13.6 on Fig.134 and one changed bar.

@@ -15,6 +15,7 @@ import { keyOf } from "../tonal/key";
 import { pinsOf, severityOf, strengths } from "../tonal/score";
 import { analyseModal3, analyseTonal3, type Finding3, type Lines, type Reading3 } from "./engine";
 import { analyseSpecies3, type EvS, type MovingSpecies } from "./species";
+import { analyseMixed3 } from "./mixed";
 import { evsOfVoice } from "../../model/threeSpecies";
 import { judgesThree, params3v, type Params3, type Voice3 } from "./params";
 
@@ -148,6 +149,7 @@ export function analyseThreeScore(score: Score, profile: ResolvedProfile): Three
         ...none,
         unsupported: "three voices in the later species are judged by Fux's rules",
       };
+    if (score.context?.halvesVoiceId) return analyseMixedScore(score, profile, p);
     return analyseSpeciesScore(score, profile, p, sp);
   }
   const got = linesOf(score);
@@ -325,6 +327,47 @@ function analyseSpeciesScore(
   const fragment = ex.fragment ?? false;
   const F = analyseSpecies3(
     { final: score.frame.final, species, voices, moving: mv, cf, fragment },
+    p,
+    profile,
+  );
+  const findings = F.map((f) => toFindingByBar(score, f, n));
+  const have = Array.from({ length: n }, (_, i) =>
+    VOICE_ORDER.every((v) =>
+      voices[v].filter((e) => e.bar === i).every((e) => e.pitch !== null || e.rest),
+    ),
+  );
+  const complete = have.every(Boolean);
+  const deferred =
+    !complete && !fragment ? [{ ruleId: "T3.CLOSE", needs: "all three voices" }] : [];
+  return { findings, deferred, reading: [], have };
+}
+
+/** Fux's mixed values (mixed.ts) on a score: quarters, half notes and the cantus. */
+function analyseMixedScore(score: Score, profile: ResolvedProfile, p: Params3): ThreeAnalysis {
+  const none = { findings: [], deferred: [], reading: [], have: [] };
+  const ex = score.context;
+  if (!ex || score.frame.kind !== "mode") return { ...none, unsupported: "no mode" };
+  const cfIdx = score.voices.findIndex(
+    (v) => v.id === ex.cantusVoiceId || (!ex.cantusVoiceId && v.role === "cantus"),
+  );
+  const cf = VOICE_ORDER[cfIdx];
+  const q = ex.movingVoiceId ? partOf(score, ex.movingVoiceId) : null;
+  const h = ex.halvesVoiceId ? partOf(score, ex.halvesVoiceId) : null;
+  if (!cf || !q || !h || new Set([cf, q, h]).size !== 3)
+    return { ...none, unsupported: "no moving voices" };
+  const n = (score.voices[cfIdx] as Voice).events.length;
+  const voices = {} as Record<Voice3, EvS[]>;
+  for (const [k, v] of score.voices.entries()) {
+    const part = VOICE_ORDER[k] as Voice3;
+    const evs = evsOfVoice(v, n);
+    if (typeof evs === "string") return { ...none, unsupported: evs };
+    if (part === cf && (evs.length !== n || evs.some((e) => e.dur !== 8)))
+      return { ...none, unsupported: "the cantus has one whole note a bar" };
+    voices[part] = evs;
+  }
+  const fragment = ex.fragment ?? false;
+  const F = analyseMixed3(
+    { final: score.frame.final, voices, quarters: q, halves: h, cf, fragment },
     p,
     profile,
   );

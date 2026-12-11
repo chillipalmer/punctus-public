@@ -37,6 +37,7 @@ import type { Kind } from "../persistence/records";
 import { judgesThree, type Voice3 } from "../counterpoint/three/params";
 import { CANTUS_AT, threeOffered, threeVoiceExercise } from "../library/three";
 import { threeSpeciesExercise, threeSpeciesOffered } from "../library/threeSpecies";
+import { threeMixedExercise, threeMixedOffered } from "../library/threeMixed";
 import {
   K3_STAGE_LABEL,
   K3_STAGES,
@@ -200,8 +201,10 @@ export function ExercisePicker({
     /** Three voices (rulebook-three-voice.md), and the part the cantus is in. */
     voices?: 2 | 3;
     part?: Voice3;
-    /** Three voices in species 2-5: the voice that moves. */
+    /** Three voices in species 2-5: the voice that moves (with mixed values, the quarters). */
     moving?: Voice3;
+    /** Three voices with mixed values (Fux Fig.134): quarters, half notes and the cantus. */
+    mixed?: boolean;
     /** Three voices under Kennan: one of his exercises after note against note. */
     k3?: K3Stage;
   };
@@ -228,6 +231,7 @@ export function ExercisePicker({
   const [voices, setVoices] = useState<2 | 3>(threeOk ? (initial?.voices ?? 2) : 2);
   const [part, setPart] = useState<Voice3>(initial?.part ?? "upper");
   const [moving, setMoving] = useState<Voice3>(initial?.moving ?? "middle");
+  const [mixed, setMixed] = useState<boolean>(initial?.mixed ?? false);
   const three = threeOk && voices === 3;
   // Kennan's exercises after note against note (rulebook-three-voice-kennan.md): "1:1" or a kind
   const [k3, setK3] = useState<K3Stage | "1:1">(initial?.k3 ?? "1:1");
@@ -417,6 +421,7 @@ export function ExercisePicker({
     sp: Species = species,
     mv: Voice3 = moving,
     kk: K3Stage | "1:1" = k3,
+    mx: boolean = mixed,
   ) => {
     setMessage(null);
     const e = findCantus(src);
@@ -433,6 +438,16 @@ export function ExercisePicker({
     const p = parts.includes(pt) ? pt : parts[0];
     if (!p) return;
     if (p !== part) setPart(p);
+    if (mx && !tonal) {
+      const qs = threeMixedOffered(e, p, profile.id);
+      const qv = qs.includes(mv) ? mv : qs[0];
+      if (qv) {
+        if (qv !== moving) setMoving(qv);
+        onLoad({ score: threeMixedExercise(e, p, qv, profile.id), kind: "above", source: e.id });
+        return;
+      }
+      setMixed(false);
+    }
     if (sp > 1 && !tonal) {
       const combos = threeSpeciesOffered(e, p, profile.id).filter((c) => c.species === sp);
       const c = combos.find((x) => x.moving === mv) ?? combos[0];
@@ -798,7 +813,7 @@ export function ExercisePicker({
                   type="radio"
                   name="three-species"
                   value={sp}
-                  checked={species === sp}
+                  checked={species === sp && !mixed}
                   disabled={
                     sp > 1 &&
                     !(
@@ -808,22 +823,45 @@ export function ExercisePicker({
                   }
                   onChange={() => {
                     setSpecies(sp);
-                    loadThree(source, part, sp);
+                    setMixed(false);
+                    loadThree(source, part, sp, moving, k3, false);
                   }}
                 />
                 <span aria-hidden="true">{ROMAN[sp]}</span>
                 <span className="visually-hidden">{SPECIES_NAME[sp]}</span>
               </label>
             ))}
+            <label title="Mixed values: quarters, half notes and whole notes (Fux, Fig.134)">
+              <input
+                type="radio"
+                name="three-species"
+                value="mixed"
+                data-testid="three-mixed"
+                checked={mixed}
+                disabled={!(entry && threeMixedOffered(entry, part, profile?.id).length)}
+                onChange={() => {
+                  setMixed(true);
+                  setSpecies(3);
+                  loadThree(source, part, 3, moving, k3, true);
+                }}
+              />
+              <span aria-hidden="true">Mix</span>
+              <span className="visually-hidden">
+                Mixed values: quarters, half notes and whole notes
+              </span>
+            </label>
           </div>
         </fieldset>
       )}
-      {three && counterpoint && !tonal && species > 1 && (
+      {three && counterpoint && !tonal && (species > 1 || mixed) && (
         <fieldset className="field side" data-testid="moving-part">
-          <legend className="eyebrow">Moving voice</legend>
+          <legend className="eyebrow">{mixed ? "Quarters in" : "Moving voice"}</legend>
           <div className="seg">
             {(["upper", "middle", "lower"] as const).map((mv) => (
-              <label key={mv} title={`The ${mv} voice moves`}>
+              <label
+                key={mv}
+                title={mixed ? `Quarters in the ${mv} voice` : `The ${mv} voice moves`}
+              >
                 <input
                   type="radio"
                   name="moving-part"
@@ -833,9 +871,11 @@ export function ExercisePicker({
                     mv === part ||
                     !(
                       entry &&
-                      threeSpeciesOffered(entry, part, profile?.id).some(
-                        (c) => c.species === species && c.moving === mv,
-                      )
+                      (mixed
+                        ? threeMixedOffered(entry, part, profile?.id).includes(mv)
+                        : threeSpeciesOffered(entry, part, profile?.id).some(
+                            (c) => c.species === species && c.moving === mv,
+                          ))
                     )
                   }
                   onChange={() => {

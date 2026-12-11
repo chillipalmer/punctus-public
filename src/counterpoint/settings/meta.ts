@@ -1006,6 +1006,17 @@ export const THREE_META: Readonly<Record<string, ParamMeta>> = {
     ],
     basis: "Fux Figs.130, 133, 154, 155, 158 (Q118)",
   },
+  mixed_flat_mixed: {
+    title: "B-flat and B-natural close together (mixed values)",
+    what: "Quarters, half notes and whole notes together: B-flat and B-natural within a few notes of each other in one moving voice, as in Fux's half notes rising B, C-sharp, D and falling D, B-flat, G.",
+    group: "Melody",
+    rule: "MEL.FLAT.MIXED",
+    options: [
+      ["suggestion", "Only a suggestion, as Fux writes"],
+      ["", "As anywhere else"],
+    ],
+    basis: "Fux Fig.134 bars 3-5 (Q144)",
+  },
   clausula_bass_step: {
     title: "Close without a clausula, the bass stepping down",
     what: "No pair of voices closes by contrary steps, but the bass steps down to the final (Fig.125, the cantus in the bass on E).",

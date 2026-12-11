@@ -29,6 +29,37 @@ const SHORT: Record<string, string> = {
 };
 /** "P8" → "octave"; other names are kept. */
 const said = (name: string) => SHORT[name] ?? name;
+const QUALITY: Record<string, string> = {
+  m: "minor",
+  M: "major",
+  P: "perfect",
+  A: "augmented",
+  d: "diminished",
+};
+const ORDINAL = [
+  "",
+  "unison",
+  "second",
+  "third",
+  "fourth",
+  "fifth",
+  "sixth",
+  "seventh",
+  "octave",
+  "ninth",
+  "tenth",
+  "eleventh",
+  "twelfth",
+  "thirteenth",
+  "fourteenth",
+  "double octave",
+];
+/** "m9" → "minor ninth". */
+const spelled = (name: string) => {
+  const m = /^([mMPAd])(\d+)$/.exec(name);
+  const ord = m ? ORDINAL[Number(m[2])] : undefined;
+  return SHORT[name] ?? (m && ord ? `${QUALITY[m[1] as string] as string} ${ord}` : name);
+};
 /** "P5->P5" → "fifths". */
 const kinds = (detail: string) => {
   const [a] = detail.replace(/^\S+ (?=\S+->)/, "").split("->");
@@ -37,6 +68,27 @@ const kinds = (detail: string) => {
 };
 
 export const EXPLANATIONS_3V: Record<string, Explanation> = {
+  "T3M.VERT.STRUCK": {
+    title: "Quarters and half notes clash together",
+    message: (v) =>
+      `${at(v)}: the quarters and the half notes strike a ${spelled(v.detail)} together. Where the two moving voices strike at the same moment they must agree, as on a downbeat.`,
+    why: "In Fux's exercise with quarters, half notes and whole notes (Fig.134), every note struck by both moving voices is consonant; only a quarter passing against a held half note may clash.",
+    sources: [Sex(`${FUX} p.93 Fig.134`), I("rulebook-three-voice-mixed.md §4.2")],
+  },
+  "T3M.VERT.HELD": {
+    title: "Quarter clashes with a held half note",
+    message: (v) =>
+      `${at(v)}: this quarter makes a ${spelled(v.detail)} against the half note still sounding, and it is not a passing note, a lower neighbour or the cambiata.`,
+    why: "A held half note is treated like a cantus note: a quarter may clash with it only by step, passing on in the same direction, or in the third species' cambiata, as Fux's quarters do in Fig.134 bars 8-9.",
+    sources: [Sex(`${FUX} p.93 Fig.134`), S(`${FUX} pp.50-53`)],
+  },
+  "T3M.PERFECT.STRUCK": {
+    title: "Perfects on successive shared beats",
+    message: (v) =>
+      `${at(v)}: the quarters and the half notes make ${kinds(v.detail.replace(" -> ", "->"))} on two shared beats in a row, by similar motion, with only steps between.`,
+    why: "As fifths or octaves on successive downbeats of the second species, the two beats where both voices strike are heard together; a skip of a third or more in the quarters between them saves them, as in Fux's Fig.120.",
+    sources: [I("rulebook-three-voice-mixed.md §4.2"), Sex(`${FUX} p.86 Fig.120`)],
+  },
   "T3S.LIGATURE.PLACE": {
     title: "Tie away from the cadence",
     message: (v) =>

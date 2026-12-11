@@ -122,6 +122,9 @@ export interface ExerciseContext {
   /** Three voices, species 2-5 (rulebook-three-voice-species.md): the voice that moves; the
    * others are in whole notes. */
   movingVoiceId?: VoiceId;
+  /** Mixed values (rulebook-three-voice-mixed.md, Fux Fig.134), with species 3: the voice in half
+   * notes; `movingVoiceId` is then the voice in quarters and the third is the cantus. */
+  halvesVoiceId?: VoiceId;
   fragment: boolean;
   practiceMode: "guided" | "traditional" | "examination" | "exploration";
   instructions: { text: string; lessonConstraints?: LessonConstraint[] };
