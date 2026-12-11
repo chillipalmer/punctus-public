@@ -35,7 +35,6 @@ import type { CorrectionResult } from "../solver/protocol";
 import { Fixes, HintCard, ModelSolution, Solutions } from "./HelpPanel";
 import { HintPopover } from "./HintPopover";
 import { authorOf, modelScore, modelsFor } from "../library/models";
-import { bachModelFor } from "../library/bachChorales";
 import { useDeadEnd, useFixes, useSolutions } from "./useHelp";
 import type { Boot } from "./boot";
 import { PROFILES } from "../counterpoint/profiles";
@@ -342,9 +341,7 @@ export function Workspace({
   const threeMoving = threeCantus ? movingPart(state.score) : null;
   const model =
     state.score.frame.kind === "key"
-      ? exerciseKind === "below" && Number(state.score.context?.species ?? 1) === 1
-        ? bachModelFor(work.current.source)
-        : null
+      ? null
       : threeCantus
         ? threeMoving &&
           typeof state.score.context?.species === "number" &&

@@ -1,6 +1,6 @@
 # Bach chorale phrases as exercises, with Bach's own answer
 
-Status: draft 2 (2026-12-11); in the app (§4). Shared contract: `fixtures/bach-chorales.json` (40 fixtures), checked by `tools/bach_reference.py`. Profiles: Bach practice (`rulebook-bach-practice.md`) and Kennan's tonal profile.
+Status: draft 3 (2026-12-11); **withdrawn from the app** (§6); kept as research. Shared contract: `fixtures/bach-chorales.json` (40 fixtures), checked by `tools/bach_reference.py`. Profiles: Bach practice (`rulebook-bach-practice.md`) and Kennan's tonal profile.
 
 The project owner asked for "Bach's answers wherever possible" (2026-12-11). Bach never set Punctus's cantus, so the exercise has to come from him too. His chorale phrases fit Kennan's note-against-note stage closely: one melody note a beat, two to four bars, a cadence at the fermata. The student is given the melody and writes the bass; Bach's own bass is the kept answer, shown the way Fux's figures are.
 
@@ -36,3 +36,9 @@ Built 2026-12-11 after the project owner's review:
 ## 5. Open questions
 
 Q138–Q140 in `open-questions.md`.
+
+## 6. Withdrawn (2026-12-11)
+
+The project owner decided that Bach's music is used only in the number of voices he wrote it in. A chorale is in four voices, so neither the two-voice exercise above (outer voices only) nor a three-voice version (Bach's alto or tenor between his soprano and bass, researched in the closed PR 59) is offered. The app exercises of §4 were removed; the fixtures and `tools/bach_reference.py` checks stay as a record of how Bach's outer voices fare under Kennan's rules. A three-voice version would also have been thin: only about 33 of 2,200 alto and tenor lines pass Kennan's three-voice rules once the fourth voice is gone, most of them 4 to 8 beats long, because the left-out voice usually holds the chord's third.
+
+Bach's answers in the voice count he wrote would come from his two-voice Inventions and three-voice Sinfonias and fugues instead (florid, so later species stages).

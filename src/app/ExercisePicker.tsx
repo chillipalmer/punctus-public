@@ -672,11 +672,7 @@ export function ExercisePicker({
               ],
               [
                 tonal ? "Historical, whole notes" : "Historical, major and minor",
-                offered.filter((x) => x.origin === "historical" && x.style === "tonal" && !x.metre),
-              ],
-              [
-                "Bach chorales, with Bach's own answer",
-                offered.filter((x) => x.origin === "historical" && x.metre !== undefined),
+                offered.filter((x) => x.origin === "historical" && x.style === "tonal"),
               ],
               [
                 tonal ? "Punctus originals, in a metre" : "Punctus originals",
