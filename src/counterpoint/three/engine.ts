@@ -494,7 +494,7 @@ export interface Reading3 extends Reading {
 
 /** Against the lowest note every interval but a third, fifth, sixth or octave is dissonant;
  * between the upper notes the fourth is consonant (Kennan p.157). */
-function isDissonantPair(x: Pitch, y: Pitch, lowest: boolean): boolean {
+export function isDissonantPair(x: Pitch, y: Pitch, lowest: boolean): boolean {
   const iv = interval(x, y);
   if (lowest) return classify(iv) === "dissonant";
   return classify(iv) === "dissonant" && !(iv.simple === 4 && iv.quality === "P");

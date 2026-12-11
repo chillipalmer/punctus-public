@@ -465,3 +465,229 @@ export const lesson141: Lesson = {
     "Kennan p.38 (the directions for the 1:1 exercise)",
   ],
 };
+
+// Kennan's later three-voice exercises (rulebook-three-voice-kennan.md), on the 1:1 setting of
+// K1 above (fixtures/three-voice-kennan.json), one token per pulse
+const K1_BASIS = { upper: K1, middle: K1_MIDDLE, lower: K1_BASS };
+const K1_TOP_2 = "E5 - D5 - C5 - G4 - | A4 - F4 - G4 - B4 - | C5";
+const K1_BASS_2 = "C3 - B2 - C3 - E3 - | F3 - D3 - E3 - G3 - | C3";
+const K1_HARMONY = "I V6 I I6 IV ii I6 V I";
+
+export const lesson142: Lesson = {
+  id: "14.2",
+  title: "Suspensions in three voices",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "A voice held over the beat while the others move makes the three voices sound independent; if all three always move together the effect is stiff (Kennan p.152). The first exercise after note against note takes a finished 1:1 setting and asks for a **suspension** in one of the two lower voices (p.160).",
+        "A suspension is a note held into a beat whose chord does not contain it, resolved down by step to a chord tone within the beat. Name it by its intervals with the bass, as in two voices: 4–3, 7–6, 9–8.",
+        three(
+          "ex-14.2-seven-six",
+          "K1's setting with a 7–6 in the middle voice on beat 7: D is held from beat 6 over the bass E and resolves to C.",
+          [K1_TOP_2, "C4 - G4 - E4 - C4 - | C4 - D4 - - C4 D4 - | E4", K1_BASS_2],
+          {
+            ...KENNAN,
+            harmony: K1_HARMONY,
+            kennan: { kind: "suspension", pulse: 2, basis: K1_BASIS, edit: ["middle"] },
+          },
+          ["TN3.MEL.REPEAT_MIDDLE"],
+          "good",
+        ),
+      ],
+    },
+    {
+      heading: "Where it resolves",
+      body: [
+        "Suspensions that resolve to the third or the root of the chord are stronger than those that resolve to the fifth (p.153). And when a suspension resolves by half step to the third, no other voice should already have that note: the resolution then sounds doubled (p.154, Ex.12).",
+        three(
+          "ex-14.2-doubled",
+          "A 4–3 over C that resolves by half step to E while the top voice already has E.",
+          ["A4 - E5 - D5", "F4 - - E4 G4", "F3 - C3 - B2"],
+          {
+            cantus: "upper",
+            profile: "kennan-tonal-1to1",
+            key: "C major",
+            metre: "3/4",
+            fragment: true,
+            harmony: "IV I V6",
+            kennan: {
+              kind: "suspension",
+              pulse: 2,
+              basis: { upper: "A4 E5 D5", middle: "F4 E4 G4", lower: "F3 C3 B2" },
+              edit: ["middle"],
+            },
+          },
+          ["T3K.SUSP.DOUBLED_RESOLUTION"],
+          "faulty",
+        ),
+      ],
+    },
+  ],
+  summary: [
+    "Hold a note of a lower voice over the beat where the chord lacks it, and resolve it down by step within the beat.",
+    "Resolve into the third or the root rather than the fifth.",
+    "Do not double the note of a half-step resolution to the third.",
+  ],
+  drills: [MOTION],
+  sources: ["Kennan pp.152–155 (ties and suspensions in three voices, Ex.11–12)", "Kennan p.160"],
+};
+
+export const lesson143: Lesson = {
+  id: "14.3",
+  title: "Quicker notes in three voices",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "The next exercise converts a 1:1 setting to two, three or four notes a beat, the motion shared among the voices, by adding chord tones, passing and neighbour tones and suspensions (pp.160–161). As in two-voice divided activity, every beat keeps its notes: the bass sounds its note on the beat, and each upper voice sounds its note somewhere in the beat.",
+        three(
+          "ex-14.3-two",
+          "K1's setting in eighths, the motion passing among the three voices.",
+          [
+            "E5 - D5 - C5 D5 G4 - | A4 - F4 - G4 A4 B4 - | C5",
+            "C4 E4 G4 F4 E4 - C4 D4 | C4 - D4 A3 C4 - D4 - | E4",
+            "C3 - B2 - C3 - E3 - | F3 E3 D3 - E3 - G3 G2 | C3",
+          ],
+          {
+            ...KENNAN,
+            harmony: K1_HARMONY,
+            kennan: { kind: "convert", pulse: 2, basis: K1_BASIS },
+          },
+          [],
+          "good",
+        ),
+        "Kennan calls the result figurated harmony rather than real counterpoint, a stepping stone to freer writing. Quick notes do not hide parallel fifths or octaves between adjacent notes, and the outer voices still avoid similar motion into a perfect interval on the beat.",
+        three(
+          "ex-14.3-parallels",
+          "The bass rises to D under the top voice's D on beat 2, then both fall to C: octaves on two notes in a row.",
+          [
+            "E5 - D5 - C5 D5 G4 - | A4 - F4 - G4 A4 B4 - | C5",
+            "C4 E4 G4 F4 E4 - C4 D4 | C4 - D4 A3 C4 - D4 - | E4",
+            "C3 - B2 D3 C3 - E3 - | F3 E3 D3 - E3 - G3 G2 | C3",
+          ],
+          {
+            ...KENNAN,
+            harmony: K1_HARMONY,
+            kennan: { kind: "convert", pulse: 2, basis: K1_BASIS },
+          },
+          ["TND.PARALLEL"],
+          "faulty",
+        ),
+      ],
+    },
+    {
+      heading: "Not all at once",
+      body: [
+        "Three voices seldom move in quick notes at the same time, though they may for a beat or two as relief (p.145). Punctus suggests a change when all three run together for three beats.",
+        three(
+          "ex-14.3-all-move",
+          "All three voices move in eighths on beats 5 to 7.",
+          [
+            "E5 - D5 - C5 D5 G4 - | A4 G4 F4 A4 G4 A4 B4 - | C5",
+            "C4 E4 G4 F4 E4 - C4 D4 | C4 F4 D4 A3 C4 E4 D4 - | E4",
+            "C3 - B2 - C3 - E3 - | F3 E3 D3 C3 E3 F3 G3 G2 | C3",
+          ],
+          {
+            ...KENNAN,
+            harmony: K1_HARMONY,
+            kennan: { kind: "convert", pulse: 2, basis: K1_BASIS },
+          },
+          ["T3K.ALL_MOVE"],
+          "good",
+        ),
+      ],
+    },
+  ],
+  summary: [
+    "Keep every beat's notes, the bass on the beat; decorate them with chord tones, passing and neighbour tones.",
+    "Share the motion among the voices; let all three run together only briefly.",
+    "Quick notes do not excuse parallels between adjacent notes.",
+  ],
+  drills: [MOTION],
+  sources: ["Kennan pp.160–161 (converting 1:1 in three voices, Ex.25–27)", "Kennan p.145"],
+};
+
+export const lesson144: Lesson = {
+  id: "14.4",
+  title: "A middle voice between given outer voices",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "Now the outer voices and the chords are given, and you supply the middle voice. Its notes should define the intended harmony clearly, sing well as a line, and keep the rhythm flowing with the other two (p.161). Here the outer voices move in quarters and the middle voice in eighths, so the three together make a steady 2:1 rhythm.",
+        three(
+          "ex-14.4-model",
+          "K1's outer voices with a middle voice in eighths that completes each chord.",
+          [K1_TOP_2, "G4 E4 G4 F4 E4 D4 C4 D4 | C4 E4 D4 E4 C4 E4 D4 F4 | E4", K1_BASS_2],
+          {
+            ...KENNAN,
+            harmony: K1_HARMONY,
+            kennan: { kind: "middle", pulse: 2, numerals: K1_HARMONY },
+          },
+          [],
+          "good",
+        ),
+        "If the middle voice's notes do not make the given chord, Punctus says so. On beat 6 below the middle voice holds B under D and F: the beat sounds vii°6, not the given ii, and the motion stops for an eighth.",
+        three(
+          "ex-14.4-wrong-chord",
+          "B instead of A or F on beat 6.",
+          [K1_TOP_2, "G4 E4 G4 F4 E4 D4 C4 D4 | C4 D4 B3 - C4 E4 D4 F4 | E4", K1_BASS_2],
+          {
+            ...KENNAN,
+            harmony: "I V6 I I6 IV vii°6 I6 V I",
+            kennan: { kind: "middle", pulse: 2, numerals: K1_HARMONY },
+          },
+          ["TN.HARM.PIN", "TND.PULSE.GAP", "TN2.MEL.STEP_LEAP"],
+          "faulty",
+        ),
+      ],
+    },
+  ],
+  summary: [
+    "Spell the given chord on each beat; let the middle voice's other notes pass between chord tones.",
+    "Keep the composite rhythm steady with the outer voices.",
+  ],
+  drills: [MOTION],
+  sources: ["Kennan p.161 (supplying a middle voice)", "Kennan p.162 (Workbook p.51 assignment)"],
+};
+
+export const lesson145: Lesson = {
+  id: "14.5",
+  title: "Two voices below a melody",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "The last of Kennan's freer exercises gives only the top voice: you write the middle voice and the bass. The motion is normally shared between the two lower voices, now and then among all three (p.162). No chords are given: Punctus reads each beat from the notes, taking the chord that leaves the fewest notes outside it.",
+        three(
+          "ex-14.5-model",
+          "K1 as the top voice; the middle voice and the bass take turns with the eighths.",
+          [
+            K1_TOP_2,
+            "C4 E4 G4 F4 E4 - C4 D4 | C4 - D4 A3 C4 E4 D4 - | E4",
+            "C3 - B2 - C3 D3 E3 C3 | F3 E3 D3 - E3 - G3 G2 | C3",
+          ],
+          { ...KENNAN, harmony: K1_HARMONY, kennan: { kind: "below", pulse: 2 } },
+          [],
+          "good",
+        ),
+        "If only one of the two voices ever moves, the motion is not shared.",
+        three(
+          "ex-14.5-undivided",
+          "Only the middle voice moves; the bass stays in quarters.",
+          [K1_TOP_2, "C4 E4 G4 F4 E4 D4 C4 D4 | C4 E4 D4 E4 C4 E4 D4 F4 | E4", K1_BASS_2],
+          { ...KENNAN, harmony: K1_HARMONY, kennan: { kind: "below", pulse: 2 } },
+          ["TND.UNDIVIDED"],
+          "good",
+        ),
+      ],
+    },
+  ],
+  summary: [
+    "Start each beat on chord tones of one chord; the bass's note on the beat decides the inversion.",
+    "Share the motion between the two lower voices, and close with V–I.",
+  ],
+  drills: [MOTION],
+  sources: ["Kennan p.162 (supplying two voices below a given top voice)"],
+};

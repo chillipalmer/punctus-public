@@ -19,6 +19,7 @@ import { exampleScore, scoreOfExample } from "../learn/examples";
 import { judgeTonal } from "../learn/lines";
 import { pinsOf } from "../counterpoint/tonal/score";
 import { eventsInBeat, isDivided } from "../counterpoint/tonal/dividedScore";
+import { eventsInBeat3, isKennan3 } from "../counterpoint/three/kennanScore";
 import { makeFrameQuestions } from "../learn/frameDrill";
 import { glossOf, parseParagraph } from "../learn/margin";
 import { ScoreView } from "./ScoreView";
@@ -371,17 +372,22 @@ function MiniScore({
             labels: harmony,
             pins: (() => {
               const cantus = score.voices.find((v) => v.role === "cantus");
-              return cantus && !isDivided(score) ? pinsOf(cantus) : harmony.map(() => null);
+              return cantus && !isDivided(score) && !isKennan3(score)
+                ? pinsOf(cantus)
+                : harmony.map(() => null);
             })(),
             options: () => [],
             onPin: noop,
-            ...(isDivided(score)
+            ...(isDivided(score) || isKennan3(score)
               ? {
                   fixed: true,
                   beats: harmony
                     .map((_, i) => {
                       const cantus = score.voices.find((v) => v.role === "cantus");
-                      return cantus ? eventsInBeat(score, cantus, i)[0] : undefined;
+                      if (!cantus) return undefined;
+                      return isKennan3(score)
+                        ? eventsInBeat3(score, cantus, i)[0]
+                        : eventsInBeat(score, cantus, i)[0];
                     })
                     .filter((e) => e !== undefined),
                 }

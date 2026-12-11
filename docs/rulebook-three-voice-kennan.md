@@ -115,10 +115,13 @@ The voices the student writes follow the two-voice divided rules on the notes th
 
 Q122–Q129 in `open-questions.md`, each with a default the checker already uses.
 
-## 12. In the app (plan)
+## 12. In the app
 
-1. **Exercises.** `suspension` on the Kennan three-voice 1:1 answers (`THREE_ANSWERS`) with the voice to change named (middle or bass, wherever that voice can step down into the next beat); `convert` on the same answers at 2, 3 or 4 notes a beat; `middle` on their outer voices with their numerals; `below` on the metred cantus K1–K10 as the top voice, at 2 notes a beat (Q128). Offered under the Kennan profile only, as "Stage" choices beside three-voice 1:1.
-2. **Editing.** The stage V editor (values in pulses, ties across the beat, "Other voice") extended to three staves; the given voices are locked.
-3. **Engine.** A TypeScript twin of `t3k_reference.py` built on the three-voice 1:1 engine (`src/counterpoint/three/`) and the divided engine (`src/counterpoint/tonal/divided.ts`), matched with the reference on the 37 fixtures and on generated near-misses.
-4. **Solutions.** Each offered exercise keeps one clean answer found offline; the solver is not run live for these kinds (too many notes a beat), as for stage V.
-5. **Lessons.** Unit 14 lessons 14.2–14.5, one per kind, each on an original setting.
+Built as planned, with these details:
+
+1. **Exercises** (`src/library/threeKennan.ts`). Each is built on a three-voice 1:1 answer Punctus keeps for a metred cantus (`THREE_ANSWERS`, nine settings): `suspension` (the middle voice, at 2 notes a beat), `convert` at 2, 3 and 4 notes a beat (all three voices), `middle` (the outer voices held a beat each, the setting's own numerals given) and `below` (the cantus on top only, the two lower voices at 2 notes a beat). Offered under the Kennan profile, three voices, from the picker's "Exercise" list beside "Note against note". An exercise is offered only where Punctus keeps an answer: 48 of 51 (no answer found for K7 `middle`, K9 `middle`, K9 `convert` at 4).
+2. **Editing.** The stage V editor on three staves: values in pulses, ties across the beat, the opening rest; "Other voice" (V) goes round the voices being written; the given voices are locked. The chords are shown under the staves and cannot be pinned, in `below` too for now (Q125).
+3. **Engine** (`src/counterpoint/three/kennan.ts`, `kennanScore.ts`). Matches the reference on the 37 fixtures and on 600 generated near-misses. While the student is still writing, the app runs it on the beats written so far (a fragment): in `middle` and `below` the principal verticals stop at the first beat that is not yet written. The reference is only run on complete exercises, so it has no such case.
+4. **Solutions.** Each offered exercise keeps one answer, free of errors and warnings, in `src/library/threeKennanAnswers.ts`. The answers were found offline by decorating the kept 1:1 setting beat by beat under the app's own analysis; the generator is kept in the project files, not the repository. The solver is not run live for these kinds.
+5. **Lessons.** Unit 14 lessons 14.2 (suspensions), 14.3 (quicker notes), 14.4 (a middle voice) and 14.5 (two voices below a melody), all drafts, on K1's setting from the fixtures.
+6. **Explanations** (`src/feedback/threeKennan.ts`) for the `T3K.*` rules, with three-voice wording for `TND.BASIS`, `TND.PULSE.GAP`, `TND.UNDIVIDED`, `TND.ALTERNATION` and the given chord (`TN.HARM.PIN`).

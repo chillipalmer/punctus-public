@@ -4,6 +4,7 @@ import { corrections, deadEnd } from "../counterpoint/corrections";
 import { otherSolutions, runSeed } from "../counterpoint/solutions";
 import { verifyElaboration } from "../counterpoint/linkSolve";
 import { isDivided } from "../counterpoint/tonal/dividedScore";
+import { isKennan3 } from "../counterpoint/three/kennanScore";
 import { isThree } from "../counterpoint/three/score";
 import { threeSolutions } from "../counterpoint/three/solve";
 import { threeSpeciesSolutions } from "../counterpoint/three/solveSpecies";
@@ -25,7 +26,7 @@ function sameScore(score: Score): Score {
 
 export function runJob(job: Job): JobResult {
   // divided activity (stage V) rewrites both voices: the one-line solver does not apply
-  if ("score" in job && isDivided(job.score)) {
+  if ("score" in job && (isDivided(job.score) || isKennan3(job.score))) {
     if (job.kind === "corrections") return { kind: "corrections", corrections: [] };
     if (job.kind === "dead-end") return { kind: "dead-end", deadEnd: null };
     if (job.kind === "solutions") return { kind: "solutions", solutions: [] };
