@@ -8,7 +8,6 @@ import { PROFILES } from "../counterpoint/profiles";
 import type { Step } from "../music/pitch";
 import type { Starter } from "./exercises";
 import { isTonalProfile, KENNAN_LIBRARY, KENNAN_SIDES } from "./kennan";
-import { BACH_CHORALES } from "./bachChorales";
 
 export interface CleanCount {
   count: number;
@@ -33,8 +32,6 @@ export interface CantusEntry extends Starter {
   metre?: string;
   /** The sides on which a Kennan 1:1 solution exists: the tonal stage offers only those. */
   kennan?: readonly ("above" | "below")[];
-  /** Only these profiles offer it (Bach's chorale phrases, Q140). Absent: every profile of its style. */
-  profiles?: readonly string[];
   origin: "historical" | "original";
   /** Originals are checked by the rules and the solver, and still need a teacher's review. */
   teacherReviewed: boolean;
@@ -625,7 +622,6 @@ export const ALL_CANTUS: readonly CantusEntry[] = [...LIBRARY, ...TONAL_LIBRARY]
  */
 export const KENNAN_OFFER: readonly CantusEntry[] = [
   ...KENNAN_LIBRARY,
-  ...BACH_CHORALES,
   ...TONAL_LIBRARY.flatMap((e) => {
     const sides = KENNAN_SIDES[e.id];
     return sides?.length ? [{ ...e, kennan: sides }] : [];
@@ -652,8 +648,7 @@ export function profileStyles(profileId: string | undefined): readonly CantusSty
 
 /** The library cantus a profile offers (docs/historical-examples.md §2). */
 export function libraryFor(profileId: string | undefined): readonly CantusEntry[] {
-  if (isTonalProfile(profileId))
-    return KENNAN_OFFER.filter((e) => !e.profiles || e.profiles.includes(profileId as string));
+  if (isTonalProfile(profileId)) return KENNAN_OFFER;
   const styles = profileStyles(profileId);
   return ALL_CANTUS.filter((e) => styles.includes(e.style));
 }
