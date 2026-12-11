@@ -199,7 +199,7 @@ Status: Phase 0 draft 3 (2026-12-03); second-species questions Q20–Q28 and thi
 | Q137 | What does the student see the profile called? | "Bach" alone suggests the whole style; the profile is Kennan with eight settings moved. | "Bach practice". | Decided by the project owner (2026-12-11). |
 | Q138 | How is a Bach chorale phrase reduced to one note a beat? | Bach's bass moves in eighths; Kennan reads Bach's textures by their beats. | The note sounding on each beat, in soprano and bass; notes between beats are left out. | Keep. |
 | Q139 | Bach's bass lies more than two octaves below the melody: change it? | 51 spacing warnings in the 40 answers. Moving the bass up an octave would no longer be Bach's line. | Keep Bach's register; the warnings stand. | Keep, or raise the bass an octave in the exercise. |
-| Q140 | Which profiles offer the chorale exercises? | 6 of the 40 answers repeat a bass note, an error under Kennan (p.38). | Bach practice: all 40. Kennan: the 34 without an error. | Keep. |
+| Q140 | Which profiles offer the chorale exercises? | 5 of the 40 answers repeat a bass note, an error under Kennan (p.38). | Bach practice: all 40. Kennan: the 35 without an error. | Keep. |
 
 ## Source gaps to close
 

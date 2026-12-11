@@ -17,6 +17,7 @@ import type { Score } from "../model/types";
 import { clefFor, type Position } from "./exercises";
 import type { Voice3 } from "../counterpoint/three/params";
 import { threeFixtureToScore } from "../model/threeLoader";
+import { tonalFixtureToScore } from "../model/tonalLoader";
 
 export interface HistoricalModel {
   /** The fixture id of the same music. */
@@ -30,7 +31,8 @@ export interface HistoricalModel {
     | "Schenker"
     | "Kitson"
     | "Albrechtsberger"
-    | "Bellermann";
+    | "Bellermann"
+    | "Bach";
   /** The library cantus it is written on. */
   cantusId: string;
   species: 1 | 2 | 3 | 4 | 5;
@@ -51,6 +53,8 @@ export interface HistoricalModel {
   cfAltered?: number[];
   /** [3, 1]: a ternary 3:1 setting, shown beside 3:1 exercises only (rulebook-second-species.md §8). */
   ratio?: [3, 1];
+  /** A tonal-stage setting (Bach's chorales): its key and metre; cf and cpt in bars by "|". */
+  tonal?: { key: string; metre: string };
   /** A three-voice setting (Gradus Part II): its three parts and which holds the cantus. */
   three?: { cf: Voice3; upper: string; middle: string; lower: string };
 }
@@ -2092,6 +2096,8 @@ export function modelsFor(
 
 /** Where the model comes from, for the caption under the score. */
 export function modelCitation(m: HistoricalModel): string {
+  if (m.author === "Bach")
+    return `Bach, four-part ${m.figure}: soprano and bass as they sound on each beat. Craig Stuart Sapp's edition of the 371 chorales, checked against the DCML encoding.`;
   if (m.author === "Cherubini")
     return `Cherubini, A Treatise on Counterpoint and Fugue (1835), ${m.figure}; Clarke's translation (1854), p.${m.page}.`;
   if (m.author === "Prout")
@@ -2110,6 +2116,26 @@ export function modelCitation(m: HistoricalModel): string {
 
 /** The model as a read-only score. */
 export function modelScore(m: HistoricalModel): Score {
+  if (m.tonal) {
+    const score = tonalFixtureToScore({
+      id: m.id,
+      description: `${authorOf(m)}, ${m.figure}`,
+      key: m.tonal.key,
+      metre: m.tonal.metre,
+      cfPosition: m.position === "above" ? "lower" : "upper",
+      cf: m.cf,
+      cpt: m.cpt,
+    });
+    return {
+      ...score,
+      id: `model-${m.id}`,
+      title: `${authorOf(m)}, ${m.figure}`,
+      context: {
+        ...(score.context as NonNullable<Score["context"]>),
+        provenance: { origin: "curated", sourceCitation: modelCitation(m) },
+      },
+    };
+  }
   if (m.three) {
     const score = threeFixtureToScore({
       id: m.id,

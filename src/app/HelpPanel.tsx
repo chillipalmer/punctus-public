@@ -226,7 +226,13 @@ export function ModelSolution({
   return (
     <section className="solutions" aria-labelledby="model-title" data-testid="model-solution">
       <h2 id="model-title">{authorOf(model)}&rsquo;s own solution</h2>
-      {model.author === "Cherubini" ? (
+      {model.author === "Bach" ? (
+        <p className="hint">
+          This phrase is from Bach&rsquo;s four-part {model.figure}; his bass is shown note for note
+          on each beat (his passing eighths left out). Compare it with yours. Kennan&rsquo;s rules
+          may mark a spot in it, such as the distance between the voices.
+        </p>
+      ) : model.author === "Cherubini" ? (
         <p className="hint">
           Cherubini works this same exercise as a model lesson in his Treatise, on the same subject
           ({model.figure}). Compare it with yours. It is in C major, so it is judged by the major
