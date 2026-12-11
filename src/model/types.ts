@@ -126,6 +126,12 @@ export interface ExerciseContext {
   practiceMode: "guided" | "traditional" | "examination" | "exploration";
   instructions: { text: string; lessonConstraints?: LessonConstraint[] };
   provenance: Provenance;
+  /**
+   * An answer Punctus checked when it made the exercise: the counterpoint voice, filled in with
+   * no error or warning under the rules the exercise was made for. "Show solutions" lists it
+   * first while it still passes the rules in force (app/useHelp.ts).
+   */
+  answer?: Voice;
 }
 
 export interface Score {

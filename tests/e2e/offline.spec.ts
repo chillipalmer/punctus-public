@@ -48,7 +48,7 @@ test("AC8: everything works offline once the app has been opened", async ({
   await page.selectOption("select", "generate");
   await page.getByTestId("generator").getByLabel("Level").selectOption("introductory");
   await page.getByTestId("generate").click();
-  await expect(page.getByTestId("generated-note")).toContainText("Checked solvable", {
+  await expect(page.getByTestId("generated-note")).toContainText("breaks none of your rules", {
     timeout: 90_000,
   });
   await context.setOffline(false);

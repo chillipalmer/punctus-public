@@ -35,7 +35,7 @@ test("AC5: a generated cantus is checked solvable before it is shown", async ({ 
     { timeout: 90_000 },
   );
   await ready(page);
-  await expect(page.getByTestId("generated-note")).toContainText("Checked solvable");
+  await expect(page.getByTestId("generated-note")).toContainText("breaks none of your rules");
 });
 
 test("a generated cantus works in the later species too", async ({ page }) => {
@@ -49,7 +49,7 @@ test("a generated cantus works in the later species too", async ({ page }) => {
   await gen.getByLabel("Level").selectOption("standard");
   await page.getByTestId("generate").click();
   await expect(page.getByTestId("generated-note")).toContainText(
-    "Checked solvable in this species",
+    "an answer in this species that breaks none",
     { timeout: 120_000 },
   );
   await ready(page);

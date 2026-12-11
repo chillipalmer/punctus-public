@@ -524,7 +524,16 @@ export function ExercisePicker({
     try {
       const r = await run({
         kind: "generate",
-        config: { final, length, position: kind, band, seed, species, ternary },
+        config: {
+          final,
+          length,
+          position: kind,
+          band,
+          seed,
+          species,
+          ternary,
+          ...(profile ? { profile } : {}),
+        },
       });
       if (r.generated) {
         const g = r.generated;
@@ -534,8 +543,8 @@ export function ExercisePicker({
           source: GENERATE,
           note:
             species === 1
-              ? `Generated cantus in ${final}, ${length} notes, ${BAND_LABEL[g.difficulty.band].toLowerCase()} (seed ${seed}). Checked solvable before it was shown.`
-              : `Generated cantus in ${final}, ${length} notes, ${BAND_LABEL[g.difficulty.band].toLowerCase()} (seed ${seed}; level judged on first species). Checked solvable in this species before it was shown.`,
+              ? `Generated cantus in ${final}, ${length} notes, ${BAND_LABEL[g.difficulty.band].toLowerCase()} (seed ${seed}). Checked before it was shown: it has an answer that breaks none of your rules.`
+              : `Generated cantus in ${final}, ${length} notes, ${BAND_LABEL[g.difficulty.band].toLowerCase()} (seed ${seed}; level judged on first species). Checked before it was shown: it has an answer in this species that breaks none of your rules.`,
         });
       } else {
         setMessage(
