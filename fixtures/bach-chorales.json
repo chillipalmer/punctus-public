@@ -1,0 +1,3230 @@
+{
+  "version": "0.1.0",
+  "profile": "bach-practice",
+  "notes": "Bach chorale phrases as Kennan 1:1 exercises (docs/bach-chorales.md): the melody is the cantus and Bach's own bass is the kept answer. Each phrase runs to its fermata; soprano and bass are taken as they sound on each beat, so passing eighths are left out. Every one has no error under Bach practice; expectKennan gives Kennan's findings for comparison.",
+  "changelog": [
+    "0.1.0 (2026-12-11): 40 phrases from 40 chorales"
+  ],
+  "fixtures": [
+    {
+      "id": "BC-16.6-2",
+      "tool": "tn",
+      "description": "Chorale BWV 16.6, phrase 2 (A minor, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 16.6, phrase 2 (to its fermata), bars 2-4 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000261), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "A minor",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 | C5 A4 B4 B4 | A4",
+      "cpt": "G#3 | A3 C4 D3 E3 | A2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "TN.MEL.INTERVAL",
+          "severity": "warning",
+          "beat": 3
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "TN.MEL.INTERVAL",
+          "severity": "warning",
+          "beat": 3
+        }
+      ]
+    },
+    {
+      "id": "BC-18.5-6",
+      "tool": "tn",
+      "description": "Chorale BWV 18.5, phrase 6 (G minor, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 18.5, phrase 6 (to its fermata), bars 11-14 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000262), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "G minor",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "C5 | D5 C5 G4 Bb4 | A4 G4 A4 A4 | G4",
+      "cpt": "F3 | Bb2 C3 Eb3 Bb2 | D3 Eb3 C3 D3 | G2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.NO_CHORD",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 6
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 9
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.NO_CHORD",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 6
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 9
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "id": "BC-30.6-2",
+      "tool": "tn",
+      "description": "Chorale BWV 30.6, phrase 2 (G major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 30.6, phrase 2 (to its fermata), bars 3-5 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000238), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "G major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "G4 A4 | B4 C5 B4 A4 | G4",
+      "cpt": "E2 F#2 | G2 A2 B2 D3 | G2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 6
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 5
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 6
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 5
+        }
+      ]
+    },
+    {
+      "id": "BC-32.6-2",
+      "tool": "tn",
+      "description": "Chorale BWV 32.6, phrase 2 (G major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 32.6, phrase 2 (to its fermata), bars 3-4 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000195), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "G major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "G4 A4 B4 C5 | B4 A4 G4",
+      "cpt": "E3 F#3 G3 A2 | B2 D3 G2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 6
+        },
+        {
+          "rule": "TN.MEL.INTERVAL",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 5
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 6
+        },
+        {
+          "rule": "TN.MEL.INTERVAL",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 5
+        }
+      ]
+    },
+    {
+      "id": "BC-39.7-5",
+      "tool": "tn",
+      "description": "Chorale BWV 39.7, phrase 5 (E minor, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 39.7, phrase 5 (to its fermata), bars 9-11 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000230), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "E minor",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "B4 D5 C5 B4 | G4 A4 B4 B4 | G4",
+      "cpt": "G3 G2 A2 B2 | C3 A2 G2 B2 | E2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 7
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 9
+        },
+        {
+          "rule": "CP1.LEAP.SIMULTANEOUS",
+          "severity": "warning",
+          "beat": 8
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 6
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 7
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 9
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 6
+        }
+      ]
+    },
+    {
+      "id": "BC-41.6-4",
+      "tool": "tn",
+      "description": "Chorale BWV 41.6, phrase 4 (C major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 41.6, phrase 4 (to its fermata), bars 6-8 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000179), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "C5 | B4 C5 D5 D5 | C5",
+      "cpt": "E3 | G3 A3 F3 G3 | C3",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        }
+      ]
+    },
+    {
+      "id": "BC-55.5-2",
+      "tool": "tn",
+      "description": "Chorale BWV 55.5, phrase 2 (Bb major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 55.5, phrase 2 (to its fermata), bars 3-4 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000257), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "Bb major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "D5 Eb5 F5 Eb5 | C5 C5 Bb4",
+      "cpt": "Bb2 C3 D3 G3 | Eb3 F3 Bb2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 6
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 6
+        }
+      ]
+    },
+    {
+      "id": "BC-80.8-3",
+      "tool": "tn",
+      "description": "Chorale BWV 80.8, phrase 3 (A major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 80.8, phrase 3 (to its fermata), bars 5-7 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000427), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "A major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "D4 | A4 B4 A4 G#4 | A4",
+      "cpt": "D3 | F#3 G#3 A3 E3 | A2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.LEAP.SIMULTANEOUS",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "id": "BC-84.5-3",
+      "tool": "tn",
+      "description": "Chorale BWV 84.5, phrase 3 (D major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 84.5, phrase 3 (to its fermata), bars 6-8 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000273), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "D major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "C#5 | D5 E5 F#5 F#5 | E5 E5 D5",
+      "cpt": "F#3 | B3 C#4 D4 B3 | G3 A3 D3",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "id": "BC-85.6-3",
+      "tool": "tn",
+      "description": "Chorale BWV 85.6, phrase 3 (Eb major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 85.6, phrase 3 (to its fermata), bars 4-6 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000282), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "Eb major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "Eb5 | D5 Bb4 G4 Ab4 | F4 F4 Eb4",
+      "cpt": "C4 | F3 D3 Eb3 C3 | Ab2 Bb2 Eb3",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "id": "BC-102.7-4",
+      "tool": "tn",
+      "description": "Chorale BWV 102.7, phrase 4 (G minor, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 102.7, phrase 4 (to its fermata), bars 6-8 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000271), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "G minor",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "C5 | D5 C5 Bb4 A4 | G4 A4 G4",
+      "cpt": "F3 | Bb3 A3 G3 C3 | Eb3 D3 G2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.NO_CHORD",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        },
+        {
+          "rule": "TN.MINOR.SIX_SEVEN",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.NO_CHORD",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        },
+        {
+          "rule": "TN.MINOR.SIX_SEVEN",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "id": "BC-133.6-3",
+      "tool": "tn",
+      "description": "Chorale BWV 133.6, phrase 3 (A major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 133.6, phrase 3 (to its fermata), bars 5-7 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000223), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "A major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 | C#5 D5 B4 B4 | A4",
+      "cpt": "G#3 | A3 F#3 D3 E3 | A2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        }
+      ]
+    },
+    {
+      "id": "BC-153.5-5",
+      "tool": "tn",
+      "description": "Chorale BWV 153.5, phrase 5 (G major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 153.5, phrase 5 (to its fermata), bars 9-11 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000001), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "G major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "C5 | B4 D5 C5 B4 | A4 A4 B4",
+      "cpt": "F#3 | G3 G2 A2 B2 | C3 D3 G2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 8
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 8
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "id": "BC-164.6-2",
+      "tool": "tn",
+      "description": "Chorale BWV 164.6, phrase 2 (Bb major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 164.6, phrase 2 (to its fermata), bars 2-4 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000025), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "Bb major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "D5 | Eb5 C5 D5 C5 | Bb4",
+      "cpt": "G3 | C3 F3 D3 F3 | Bb2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 4
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 4
+        }
+      ]
+    },
+    {
+      "id": "BC-168.6-5",
+      "tool": "tn",
+      "description": "Chorale BWV 168.6, phrase 5 (B minor, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 168.6, phrase 5 (to its fermata), bars 9-12 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000254), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "B minor",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "C#5 | D5 E5 F#5 F#5 | D5 E5 C#5 C#5 | B4",
+      "cpt": "A3 | B3 C#4 D4 B3 | B3 G3 E3 F#3 | B2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.NO_CHORD",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 9
+        },
+        {
+          "rule": "TN.MINOR.SIX_SEVEN",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "error",
+          "beat": 5
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.HELD",
+          "severity": "warning",
+          "beat": 6
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.NO_CHORD",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 9
+        },
+        {
+          "rule": "TN.MINOR.SIX_SEVEN",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.HELD",
+          "severity": "warning",
+          "beat": 6
+        }
+      ]
+    },
+    {
+      "id": "BC-176.6-6",
+      "tool": "tn",
+      "description": "Chorale BWV 176.6, phrase 6 (C minor, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 176.6, phrase 6 (to its fermata), bars 10-12 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000029), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "C minor",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "C5 | F5 F5 G5 Eb5 | F5 D5 C5",
+      "cpt": "C4 | A3 Bb3 Eb3 Ab3 | F3 G3 C3",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.NO_CHORD",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 6
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.NO_CHORD",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 6
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        }
+      ]
+    },
+    {
+      "id": "BC-185.5-5",
+      "tool": "tn",
+      "description": "Chorale BWV 185.5, phrase 5 (D major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 185.5, phrase 5 (to its fermata), bars 8-10 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000182), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "D major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E4 | A4 A4 F#4 G4 | E4 E4 D4",
+      "cpt": "E3 | C#3 A2 D3 B2 | G2 A2 D3",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "id": "BC-244.15-5",
+      "tool": "tn",
+      "description": "Chorale BWV 244.15, phrase 5 (A major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 244.15, phrase 5 (to its fermata), bars 9-11 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000260), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "A major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "D5 | C#5 E5 D5 C#5 | B4 B4 C#5",
+      "cpt": "G#3 | A3 C#3 F#3 A3 | D3 E3 A2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 8
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "beat": 1
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 8
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "id": "BC-244.25-2",
+      "tool": "tn",
+      "description": "Chorale BWV 244.25, phrase 2 (B minor, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 244.25, phrase 2 (to its fermata), bars 2-4 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000276), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "B minor",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "D5 | C#5 B4 E5 D5 | C#5 C#5 B4",
+      "cpt": "B2 | A2 E3 G3 B3 | E3 F#3 B2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.NO_CHORD",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        },
+        {
+          "rule": "TN.MINOR.SIX_SEVEN",
+          "severity": "warning",
+          "beat": 2
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.NO_CHORD",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        },
+        {
+          "rule": "TN.MINOR.SIX_SEVEN",
+          "severity": "warning",
+          "beat": 2
+        }
+      ]
+    },
+    {
+      "id": "BC-244.54-1",
+      "tool": "tn",
+      "description": "Chorale BWV 244.54, phrase 1 (F major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 244.54, phrase 1 (to its fermata), bars 0-2 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000236), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "F major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "A4 | D5 C5 Bb4 A4 | G4 G4 A4",
+      "cpt": "D4 | Bb3 A3 G3 F3 | Bb2 C3 F3",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "id": "BC-245.28-6",
+      "tool": "tn",
+      "description": "Chorale BWV 245.28, phrase 6 (E major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 245.28, phrase 6 (to its fermata), bars 11-12 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000267), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "E major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "B4 B4 C#5 E5 | E5 D#5 E5",
+      "cpt": "E3 G#3 F#3 E3 | A3 B3 E3",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "TN.HARM.HELD",
+          "severity": "suggestion",
+          "beat": 5
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "TN.HARM.HELD",
+          "severity": "suggestion",
+          "beat": 5
+        }
+      ]
+    },
+    {
+      "id": "BC-248.5-2",
+      "tool": "tn",
+      "description": "Chorale BWV 248.5, phrase 2 (A minor, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 248.5, phrase 2 (to its fermata), bars 2-4 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000493), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "A minor",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "B4 | C5 C5 B4 B4 | A4",
+      "cpt": "E3 | A3 F3 D3 E3 | A2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        }
+      ]
+    },
+    {
+      "id": "BC-255-3",
+      "tool": "tn",
+      "description": "Chorale BWV 255, phrase 3 (G major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 255, phrase 3 (to its fermata), bars 2-4 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000017), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "G major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "D5 | C5 B4 A4 B4 | A4 A4 G4",
+      "cpt": "G2 | A2 B2 D3 G3 | C3 D3 G2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 4
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 4
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        }
+      ]
+    },
+    {
+      "id": "BC-256-1",
+      "tool": "tn",
+      "description": "Chorale BWV 256, phrase 1 (C major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 256, phrase 1 (to its fermata), bars 0-2 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000197), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "C5 | C5 A4 C5 E5 | D5 D5 C5",
+      "cpt": "A3 | E3 F3 E3 C3 | F3 G3 C3",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 5
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 5
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "id": "BC-259-3",
+      "tool": "tn",
+      "description": "Chorale BWV 259, phrase 3 (E minor, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 259, phrase 3 (to its fermata), bars 5-6 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000203), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "E minor",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "A4 A4 B4 G4 | F#4 F#4 E4",
+      "cpt": "F#3 D3 B2 E3 | A2 B2 E2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.NO_CHORD",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 6
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.NO_CHORD",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 6
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "id": "BC-269-2",
+      "tool": "tn",
+      "description": "Chorale BWV 269, phrase 2 (G major, 3/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 269, phrase 2 (to its fermata), bars 4-7 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000169), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "G major",
+      "metre": "3/4",
+      "cfPosition": "upper",
+      "cf": "B4 | D5 D5 C5 | B4 A4 A4 | G4",
+      "cpt": "G2 | F#2 G2 A2 | B2 C3 D3 | G2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        }
+      ]
+    },
+    {
+      "id": "BC-275-5",
+      "tool": "tn",
+      "description": "Chorale BWV 275, phrase 5 (A minor, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 275, phrase 5 (to its fermata), bars 9-11 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000367), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "A minor",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "A4 B4 | C5 D5 B4 B4 | A4",
+      "cpt": "C3 D3 | E3 F3 D3 E3 | A2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.IMPERFECT.RUN",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 6
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 6
+        }
+      ]
+    },
+    {
+      "id": "BC-280-6",
+      "tool": "tn",
+      "description": "Chorale BWV 280, phrase 6 (D minor, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 280, phrase 6 (to its fermata), bars 11-13 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000229), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "D minor",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "D4 | F4 G4 A4 F4 | G4 E4 D4",
+      "cpt": "D3 | Bb2 G2 F2 Bb2 | G2 A2 D2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 6
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 6
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        }
+      ]
+    },
+    {
+      "id": "BC-285-5",
+      "tool": "tn",
+      "description": "Chorale BWV 285, phrase 5 (Eb major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 285, phrase 5 (to its fermata), bars 8-10 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000353), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "Eb major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "Eb4 | Bb4 Bb4 C5 D5 | Eb5 D5 Eb5",
+      "cpt": "C3 | G2 Eb2 Ab2 F2 | Eb2 Bb2 Eb3",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 5
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 6
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 7
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 5
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 6
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 7
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "id": "BC-290-4",
+      "tool": "tn",
+      "description": "Chorale BWV 290, phrase 4 (F major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 290, phrase 4 (to its fermata), bars 6-8 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000380), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "F major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "C5 | A4 C5 Bb4 A4 | F4 G4 F4",
+      "cpt": "E3 | F3 A2 Bb2 C3 | D3 C3 F3",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        }
+      ]
+    },
+    {
+      "id": "BC-298-1",
+      "tool": "tn",
+      "description": "Chorale BWV 298, phrase 1 (C major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 298, phrase 1 (to its fermata), bars 0-2 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000286), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "G4 | G4 G4 G4 G4 | G4 B4 C5",
+      "cpt": "G3 | E3 C3 C3 E3 | G3 G2 C3",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 7
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 4
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 4
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "error",
+          "beat": 3
+        },
+        {
+          "rule": "TN.HARM.HELD",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "TN.HARM.HELD",
+          "severity": "suggestion",
+          "beat": 6
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 7
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 4
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 4
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN.HARM.HELD",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "TN.HARM.HELD",
+          "severity": "suggestion",
+          "beat": 6
+        }
+      ]
+    },
+    {
+      "id": "BC-309-1",
+      "tool": "tn",
+      "description": "Chorale BWV 309, phrase 1 (G minor, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 309, phrase 1 (to its fermata), bars 0-2 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000324), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "G minor",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "G4 | Bb4 G4 F#4 G4 | A4 A4 Bb4",
+      "cpt": "G2 | G2 Bb2 D3 Eb3 | C3 D3 G2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 8
+        },
+        {
+          "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "error",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.HELD",
+          "severity": "warning",
+          "beat": 2
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 8
+        },
+        {
+          "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.HELD",
+          "severity": "warning",
+          "beat": 2
+        }
+      ]
+    },
+    {
+      "id": "BC-320-2",
+      "tool": "tn",
+      "description": "Chorale BWV 320, phrase 2 (F major, 3/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 320, phrase 2 (to its fermata), bars 3-6 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000389), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "F major",
+      "metre": "3/4",
+      "cfPosition": "upper",
+      "cf": "C5 Bb4 C5 | D5 C5 D5 | E5 D5 E5 | F5",
+      "cpt": "A3 G3 A3 | Bb3 A3 Bb3 | G3 G3 C3 | F3",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 9
+        },
+        {
+          "rule": "CP1.IMPERFECT.RUN",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 6
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "error",
+          "beat": 7
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 9
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 6
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "suggestion",
+          "beat": 7
+        }
+      ]
+    },
+    {
+      "id": "BC-336-2",
+      "tool": "tn",
+      "description": "Chorale BWV 336, phrase 2 (E major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 336, phrase 2 (to its fermata), bars 2-4 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000347), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "E major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "C#5 | C#5 C#5 F#5 E5 | E5 D#5 E5",
+      "cpt": "A3 | A3 F#3 D#3 E3 | G#3 B3 E3",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "error",
+          "beat": 1
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.HELD",
+          "severity": "suggestion",
+          "beat": 6
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.HELD",
+          "severity": "suggestion",
+          "beat": 6
+        }
+      ]
+    },
+    {
+      "id": "BC-354-4",
+      "tool": "tn",
+      "description": "Chorale BWV 354, phrase 4 (Db major, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 354, phrase 4 (to its fermata), bars 7-8 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000077), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "Db major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "Db5 Eb5 F5 Db5 | Gb5 F5 Eb5 Db5",
+      "cpt": "Bb2 C3 Db3 Gb3 | Eb3 F3 Ab3 Db3",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 5
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 6
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 6
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 5
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 6
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 6
+        }
+      ]
+    },
+    {
+      "id": "BC-356-1",
+      "tool": "tn",
+      "description": "Chorale BWV 356, phrase 1 (G minor, 3/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 356, phrase 1 (to its fermata), bars 1-4 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000398), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "G minor",
+      "metre": "3/4",
+      "cfPosition": "upper",
+      "cf": "G4 G4 A4 | Bb4 C5 D5 | C5 C5 Bb4 | A4 A4 G4",
+      "cpt": "G2 G3 F#3 | G3 A3 Bb3 | E3 F#3 G3 | C3 D3 G2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "MEL.OUTLINE.TRITONE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 11
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.OUTLINE.TRITONE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "CP1.MOTION.SIMILAR_SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 11
+        }
+      ]
+    },
+    {
+      "id": "BC-358-1",
+      "tool": "tn",
+      "description": "Chorale BWV 358, phrase 1 (D minor, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 358, phrase 1 (to its fermata), bars 1-2 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000504), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "D minor",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "A4 A4 G4 F4 | E4 E4 D4",
+      "cpt": "D3 F3 C#3 D3 | G2 A2 D2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 6
+        },
+        {
+          "rule": "TN.MEL.INTERVAL",
+          "severity": "warning",
+          "beat": 2
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 6
+        },
+        {
+          "rule": "TN.MEL.INTERVAL",
+          "severity": "warning",
+          "beat": 2
+        }
+      ]
+    },
+    {
+      "id": "BC-368-4",
+      "tool": "tn",
+      "description": "Chorale BWV 368, phrase 4 (F major, 3/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 368, phrase 4 (to its fermata), bars 12-16 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000302), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "F major",
+      "metre": "3/4",
+      "cfPosition": "upper",
+      "cf": "F4 | G4 G4 G4 | A4 A4 G4 | F4 F4 G4 | A4",
+      "cpt": "A2 | Bb2 G2 C3 | F2 A2 C3 | A2 F2 C2 | F2",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 5
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 10
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 11
+        },
+        {
+          "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+          "severity": "warning",
+          "beat": 7
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 4
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 6
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 10
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 5
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 10
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 11
+        },
+        {
+          "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+          "severity": "warning",
+          "beat": 7
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "CP1.PROPORTION.PERFECT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 4
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 6
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 7
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 10
+        }
+      ]
+    },
+    {
+      "id": "BC-391-2",
+      "tool": "tn",
+      "description": "Chorale BWV 391, phrase 2 (C major, 3/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 391, phrase 2 (to its fermata), bars 3-5 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000378), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "C major",
+      "metre": "3/4",
+      "cfPosition": "upper",
+      "cf": "A4 A4 B4 | C5 C5 B4 | C5",
+      "cpt": "F3 F3 D3 | C3 E3 G3 | C3",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 4
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "error",
+          "beat": 1
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 4
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.MEL.REPEAT",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "id": "BC-410-4",
+      "tool": "tn",
+      "description": "Chorale BWV 410, phrase 4 (C minor, 4/4): Bach's melody as the cantus, his bass as the answer.",
+      "provenance": "Bach, chorale BWV 410, phrase 4 (to its fermata), bars 7-9 counted from the first bar of the encoding; soprano and bass as they sound on each beat. Encoding: Sapp, Bach 370 chorales (T000330), checked against the DCML chorale encoding",
+      "sources": [
+        "docs/bach-chorales.md"
+      ],
+      "key": "C minor",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "C5 D5 | Eb5 Eb5 D5 C5 | D5 D5 C5",
+      "cpt": "F3 B2 | C3 Eb3 G3 Ab3 | F3 G3 C3",
+      "fragment": false,
+      "expectKennan": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 8
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ],
+      "expect": [
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "CP1.SPACING.WIDE",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "TN.VERT.OCTAVE",
+          "severity": "warning",
+          "beat": 4
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 5
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 8
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        }
+      ]
+    }
+  ]
+}
