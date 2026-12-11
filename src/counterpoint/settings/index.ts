@@ -13,6 +13,12 @@
  * parameter (params.ts SEVERITY_OPTIONS). A setting that means the same in every species, and
  * that every profile sets the same way in each, is one shared setting: a change to it changes it
  * in every species at once.
+ *
+ * The tonal profiles (Kennan's and Bach practice, which is based on it) are a family of their
+ * own, compared only with each other: one page for the rules every tonal stage reads from the
+ * profile ("t", rules, their cases and parameters) and one for the three-voice table ("t3").
+ * Their list is computed the same way, plus a few of Kennan's own named options
+ * (TONAL_META's `always`) that both profiles happen to set alike.
  */
 import { SEVERITY_OPTIONS, type Params } from "../params";
 import {
@@ -27,20 +33,24 @@ import { DEFAULT_PARAMS2, PROFILES2, params2 } from "../second/params";
 import { DEFAULT_PARAMS3, PROFILES3, params3 } from "../third/params";
 import { DEFAULT_PARAMS4, PROFILES4, params4 } from "../fourth/params";
 import { DEFAULT_PARAMS5, PROFILES5, params5 } from "../fifth/params";
-import { FUX_RELAX, judgesThree, params3v } from "../three/params";
+import { BACH_RELAX, FUX_RELAX, judgesThree, params3v, PROFILES_3V } from "../three/params";
 import {
   FIFTH_DISSONANT_NEIGHBOUR,
   GROUP_ORDER,
   PARAM_META,
   THREE_META,
+  TONAL_META,
   type Group,
   type Options,
 } from "./meta";
 
 export { GROUP_ORDER, PARAM_META, type Group } from "./meta";
 
-export type Scope = "1" | SpeciesKey | "3v";
+export type Scope = "1" | SpeciesKey | "3v" | "t" | "t3";
+/** The modal family's pages. */
 export const SCOPES: readonly Scope[] = ["1", "2", "3", "4", "5", "3v"];
+/** The tonal family's pages. */
+export const TONAL_SCOPES: readonly Scope[] = ["t", "t3"];
 export const SCOPE_LABEL: Record<Scope, string> = {
   "1": "First",
   "2": "Second and 3:1",
@@ -48,14 +58,26 @@ export const SCOPE_LABEL: Record<Scope, string> = {
   "4": "Fourth",
   "5": "Fifth",
   "3v": "Three voices",
+  t: "Every stage",
+  t3: "Three voices",
 };
+
+/** The pages a profile's family has: the species for the modal family, two for the tonal one. */
+export function scopesOf(profileId: string): readonly Scope[] {
+  if (familyOf(profileId).length === 0) return [];
+  return isTonal(profileId) ? TONAL_SCOPES : SCOPES;
+}
 
 /** Where a setting lives in one species: a first-species rule or parameter, or a table entry. */
 export interface Target {
   scope: Scope;
-  /** "rule": profile.rules[key] (first species); "param": profile.params[key] or the table's key. */
-  kind: "rule" | "param";
+  /**
+   * "rule": profile.rules[key] (first species, or any tonal stage); "case": one case of that
+   * rule, `kase`, (tonal); "param": profile.params[key] or the table's key.
+   */
+  kind: "rule" | "case" | "param";
   key: string;
+  kase?: string;
 }
 
 export type Control =
@@ -105,10 +127,30 @@ const PARAMS_OF: Record<SpeciesKey, (id: string, extra?: Record<string, unknown>
 };
 
 /**
+ * A tonal stage's profile: Kennan's, or one based on it (Bach practice). The same test as
+ * library/kennan.ts isTonalProfile, which this module cannot import.
+ */
+function isTonal(id: string): boolean {
+  for (let p = PROFILES[id], hops = 0; p && hops < 8; hops++) {
+    if (p.rules["TN.VERT.DISSONANT"] !== undefined) return true;
+    p = p.basedOn ? (PROFILES[p.basedOn.id] as typeof p) : (undefined as unknown as typeof p);
+  }
+  return false;
+}
+
+/** The first profile of each family: where a setting's value type is read from. */
+const TONAL_BASE = "kennan-tonal-1to1";
+
+/**
  * The profiles whose settings are compared: the species profiles, modal and major/minor (Prout),
- * which share one set of engines. Kennan's tonal profile has its own engines and no rival yet.
+ * which share one set of engines; or the tonal profiles (Kennan and Bach practice), which share
+ * theirs.
  */
 export function familyOf(profileId: string): readonly string[] {
+  if (PROFILES[profileId] && isTonal(profileId))
+    return Object.values(PROFILES)
+      .filter((q) => isTonal(q.id))
+      .map((q) => q.id);
   if (!PROFILES[profileId] || !Object.hasOwn(PROFILES2, profileId)) return [];
   return Object.values(PROFILES)
     .filter((q) => Object.hasOwn(PROFILES2, q.id))
@@ -131,9 +173,20 @@ function ruleValue(s: RuleSetting | undefined): string {
   return s.severity ?? "off";
 }
 
+/** A case's severity: its own, else the rule's; "off" when the rule is. */
+function caseValue(s: RuleSetting | undefined, kase: string): string {
+  if (!s?.enabled) return "off";
+  return s.cases?.[kase] ?? s.severity ?? "off";
+}
+
 /** The value a target has in a resolved profile (with the score's species changes, if any). */
 function valueAt(p: ResolvedProfile, t: Target): Value {
-  if (t.scope === "3v") return value3v(p, t.key);
+  if (t.scope === "3v" || t.scope === "t3") return value3v(p, t.key);
+  if (t.scope === "t") {
+    if (t.kind === "rule") return ruleValue(p.rules[t.key]);
+    if (t.kind === "case") return caseValue(p.rules[t.key], t.kase as string);
+    return (p.params as unknown as Record<string, Value>)[t.key] as Value;
+  }
   if (t.scope === "1")
     return t.kind === "rule"
       ? ruleValue(p.rules[t.key])
@@ -150,6 +203,8 @@ function value3v(p: ResolvedProfile, key: string): Value {
     line_relax: Record<string, string>;
   };
   if (key === "line_relax") return Object.keys(all.line_relax).length ? "relaxed" : "kept";
+  // unset, a crossing of one beat is judged as any other (three/engine.ts practice3)
+  if (key === "crossing_brief") return (all.crossing_brief ?? all.crossing) as Value;
   if (key.startsWith("line.")) return all.line[key.slice(5)] ?? "error";
   return all[key] as Value;
 }
@@ -175,6 +230,67 @@ function threeSettings(): Setting[] {
       targets: [t],
     });
   }
+  return out;
+}
+
+/** A tonal setting from its id and target (TONAL_META says what it is called). */
+function tonalSetting(id: string, t: Target): Setting {
+  const m = TONAL_META[id];
+  if (!m) throw new Error(`settings/meta.ts TONAL_META has no entry for ${id}`);
+  const sample = valueAt(plain(TONAL_BASE), t);
+  const control: Control = m.options
+    ? { kind: "choice", options: m.options }
+    : typeof sample === "number"
+      ? { kind: "number", unit: m.unit ?? "", min: m.min ?? 0, max: m.max ?? 99, step: m.step ?? 1 }
+      : { kind: "severity" };
+  return {
+    id,
+    name: id.slice(id.indexOf(":") + 1),
+    title: m.title,
+    what: m.what,
+    group: m.group,
+    basis: m.basis,
+    ...(m.rule ? { rule: m.rule } : {}),
+    control,
+    shared: false,
+    targets: [t],
+  };
+}
+
+/**
+ * The settings where the tonal profiles disagree: rules (or one case of a rule), parameters and
+ * the three-voice table; then Kennan's own named options that are offered anyway.
+ */
+function tonalSettings(): Setting[] {
+  const family = familyOf(TONAL_BASE);
+  const resolved = family.map(plain);
+  const differs = (t: Target) => {
+    const vs = resolved.map((p) => valueAt(p, t));
+    return vs.some((v) => !sameValue(v, vs[0]));
+  };
+  const targets: [string, Target][] = [];
+  const ruleIds = new Set(resolved.flatMap((p) => Object.keys(p.rules)));
+  for (const rule of ruleIds) {
+    targets.push([`t:${rule}`, { scope: "t", kind: "rule", key: rule }]);
+    const cases = new Set(resolved.flatMap((p) => Object.keys(p.rules[rule]?.cases ?? {})));
+    for (const kase of cases)
+      targets.push([`t:${rule}#${kase}`, { scope: "t", kind: "case", key: rule, kase }]);
+  }
+  for (const k of Object.keys(resolved[0]?.params ?? {}))
+    targets.push([`t:${k}`, { scope: "t", kind: "param", key: k }]);
+  const three = family.filter(judgesThree);
+  const keys3 = new Set(three.flatMap((id) => Object.keys(PROFILES_3V[id] ?? {})));
+  for (const k of keys3) {
+    if (k === "family" || k === "line" || k === "ranges" || k === "species_extra") continue;
+    targets.push([`t3:${k}`, { scope: "t3", kind: "param", key: k }]);
+  }
+  const out: Setting[] = [];
+  for (const [id, t] of targets) if (differs(t)) out.push(tonalSetting(id, t));
+  for (const [id, m] of Object.entries(TONAL_META))
+    if (m.always && !out.some((s) => s.id === id)) {
+      const [scope, key] = id.split(":") as [Scope, string];
+      out.push(tonalSetting(id, { scope, kind: "param", key }));
+    }
   return out;
 }
 
@@ -210,6 +326,8 @@ const UNREAD: Record<Scope, readonly string[]> = {
   // fifth species reads `repeat`, not the first-species repeat_triple, and no imperfect_run
   "5": [...NOT_READ_2_TO_5, "repeat_triple", "imperfect_run"],
   "3v": [],
+  t: [],
+  t3: [],
 };
 
 function controlOf(name: string, scope: Scope, sample: Value): Control {
@@ -288,6 +406,7 @@ export function disagreements(): readonly Setting[] {
     else for (const t of differs) out.push(make([t], `${t.scope}:${name}`));
   }
   out.push(...threeSettings());
+  out.push(...tonalSettings());
   const g = (s: Setting) => GROUP_ORDER.indexOf(s.group);
   catalogue = out.sort((a, b) => g(a) - g(b));
   return catalogue;
@@ -311,7 +430,7 @@ export function baseValue(profileId: string, s: Setting): Value {
 
 /** Each profile of the family with its value, for the chips beside a setting. */
 export function valuesByProfile(profileId: string, s: Setting): { id: string; value: Value }[] {
-  const three = s.targets.some((t) => t.scope === "3v");
+  const three = s.targets.some((t) => t.scope === "3v" || t.scope === "t3");
   return familyOf(profileId)
     .filter((id) => !three || judgesThree(id))
     .map((id) => ({ id, value: baseValue(id, s) }));
@@ -331,7 +450,8 @@ export function validValue(s: Setting, v: unknown): v is Value {
 
 /** A choice's stored text back to the parameter's own type (true/false, numbers). */
 function typed(s: Setting, v: Value): Value {
-  const sample = baseValue("strict-fux-2v", s);
+  const tonal = s.targets.some((t) => TONAL_SCOPES.includes(t.scope));
+  const sample = baseValue(tonal ? TONAL_BASE : "strict-fux-2v", s);
   if (typeof sample === "boolean" && typeof v === "string") return v === "true";
   if (typeof sample === "number" && typeof v === "string") return Number(v);
   if (Array.isArray(sample) && Array.isArray(v) && typeof sample[0] === "number")
@@ -346,10 +466,11 @@ export type Changes = Readonly<Record<string, Value>>;
 /** Changes kept only where the setting exists, the value is valid and differs from the base. */
 export function cleanChanges(profileId: string, raw: unknown): Record<string, Value> {
   const out: Record<string, Value> = {};
-  if (typeof raw !== "object" || raw === null || familyOf(profileId).length === 0) return out;
+  const scopes = scopesOf(profileId);
+  if (typeof raw !== "object" || raw === null || scopes.length === 0) return out;
   for (const [id, v] of Object.entries(raw)) {
     const s = settingById(id);
-    if (!s || !validValue(s, v)) continue;
+    if (!s || !s.targets.every((t) => scopes.includes(t.scope)) || !validValue(s, v)) continue;
     const t = typed(s, v);
     if (!sameValue(t, baseValue(profileId, s))) out[id] = t;
   }
@@ -364,7 +485,26 @@ export function compile(changes: Changes): ProfileOverrides | undefined {
     if (!s) continue;
     const v = typed(s, raw);
     for (const t of s.targets) {
-      if (t.scope === "1" && t.kind === "rule") {
+      if (t.scope === "t" && t.kind !== "param") {
+        o.rules ??= {};
+        const old = o.rules[t.key] ?? {};
+        if (t.kind === "case")
+          // a case keeps the rule on; "off" silences that case alone
+          o.rules[t.key] = { ...old, cases: { ...old.cases, [t.kase as string]: v as never } };
+        else
+          o.rules[t.key] = {
+            ...old,
+            ...(v === "off" ? { enabled: false } : { enabled: true, severity: v as never }),
+          };
+      } else if (t.scope === "t") {
+        o.params ??= {};
+        (o.params as Record<string, unknown>)[t.key] = v;
+      } else if (t.scope === "t3") {
+        o.species ??= {};
+        const three = (o.species["3v"] ??= {}) as Record<string, unknown>;
+        if (t.key === "line_relax") three.line_relax = v === "relaxed" ? BACH_RELAX : {};
+        else three[t.key] = v;
+      } else if (t.scope === "1" && t.kind === "rule") {
         o.rules ??= {};
         o.rules[t.key] = v === "off" ? { enabled: false } : { enabled: true, severity: v as never };
       } else if (t.scope === "1") {

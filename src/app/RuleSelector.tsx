@@ -7,7 +7,7 @@ import {
   GROUP_ORDER,
   sameValue,
   SCOPE_LABEL,
-  SCOPES,
+  scopesOf,
   settingById,
   settingsFor,
   valuesByProfile,
@@ -50,6 +50,7 @@ export function valueText(s: Setting, v: Value): string {
 
 /** Where a shared setting applies, when it is not every species. */
 function reach(s: Setting): string | null {
+  if (s.targets.some((t) => t.scope === "t")) return "Every tonal stage, two voices and three";
   if (!s.shared) return null;
   const scopes = s.targets.map((t) => t.scope);
   return scopes.includes("1") ? "Every species" : "Second to fifth species";
@@ -212,9 +213,12 @@ export function RuleSelector({
   onBack: () => void;
 }) {
   const family = familyOf(profileId);
+  const scopes = scopesOf(profileId);
+  // the tonal family has no settings shared across species: it opens on its first page
+  const tonal = scopes.includes("t");
   const first = focus.length ? settingById(focus[0] as string) : undefined;
   const [page, setPage] = useState<Page>(
-    first ? (first.shared ? "all" : (first.targets[0]?.scope ?? "all")) : "all",
+    first ? (first.shared ? "all" : (first.targets[0]?.scope ?? "all")) : tonal ? "t" : "all",
   );
   const [onlyMine, setOnlyMine] = useState(false);
   const count = Object.keys(changes).length;
@@ -226,8 +230,8 @@ export function RuleSelector({
   };
 
   const pages: { page: Page; label: string }[] = [
-    { page: "all", label: "Every species" },
-    ...SCOPES.map((s) => ({ page: s as Page, label: SCOPE_LABEL[s] })),
+    ...(tonal ? [] : [{ page: "all" as Page, label: "Every species" }]),
+    ...scopes.map((s) => ({ page: s as Page, label: SCOPE_LABEL[s] })),
   ];
   const shown = useMemo(
     () => settingsFor(page).filter((s) => !onlyMine || s.id in changes),
@@ -242,8 +246,8 @@ export function RuleSelector({
         </button>
         <h2 id="rules-title">Your rules</h2>
         <p>
-          {shortName(profileId)} is the only profile for tonal counterpoint so far, so there are no
-          settings where the books disagree to choose between yet.
+          {shortName(profileId)} has no other profile to compare it with yet, so there are no
+          settings where the books disagree to choose between.
         </p>
       </section>
     );
@@ -283,7 +287,15 @@ export function RuleSelector({
           Reset all to {shortName(profileId)}
         </button>
       </div>
-      <nav className="rules-pages" aria-label="Species">
+      {tonal && (
+        <p className="hint" data-testid="rules-tonal-note">
+          The tonal profiles are compared with each other: Kennan&apos;s book and Bach practice,
+          which is measured in Bach&apos;s own two- and three-voice writing. Harmonic bass and
+          repeated notes in the middle voice are Kennan&apos;s own options, offered although both
+          profiles set them alike.
+        </p>
+      )}
+      <nav className="rules-pages" aria-label={tonal ? "Stages" : "Species"}>
         {pages.map(({ page: p, label }) => {
           const n = settingsFor(p).length;
           const k = settingsFor(p).filter((s) => s.id in changes).length;

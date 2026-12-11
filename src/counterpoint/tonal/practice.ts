@@ -26,15 +26,22 @@ export function practiceCases<T extends Raw>(
   n: number,
   inLower: (beat: number, name: string) => boolean,
 ): T[] {
+  // a case set to "off" (a student's rule change) reads as null while its rule is on
   const brief = sev("TN.CROSSING", "brief");
+  const briefOff = brief === null && sev("TN.CROSSING") !== null;
   const inner = sev("TN.LT.RESOLUTION", "inner");
+  const innerOff = inner === null && sev("TN.LT.RESOLUTION") !== null;
   const crossed = new Set(findings.filter((f) => f.rule === "TN.CROSSING").map((f) => f.beat));
-  return findings.map((f) => {
-    if (f.rule === "TN.CROSSING" && brief && !crossed.has(f.beat - 1) && !crossed.has(f.beat + 1))
-      return { ...f, severity: brief };
-    if (f.rule === "TN.LT.RESOLUTION" && inner && freeLeadingTone(f.beat, f.detail, n, inLower))
-      return { ...f, severity: inner };
-    return f;
+  return findings.flatMap((f): T[] => {
+    if (f.rule === "TN.CROSSING" && !crossed.has(f.beat - 1) && !crossed.has(f.beat + 1)) {
+      if (briefOff) return [];
+      if (brief) return [{ ...f, severity: brief }];
+    }
+    if (f.rule === "TN.LT.RESOLUTION" && freeLeadingTone(f.beat, f.detail, n, inLower)) {
+      if (innerOff) return [];
+      if (inner) return [{ ...f, severity: inner }];
+    }
+    return [f];
   });
 }
 

@@ -226,17 +226,20 @@ const KENNAN_3V: Params3 = {
   close_major_third: "off",
 };
 
+/** The line rules Bach practice relaxes in the added voices (rulebook-bach-practice.md §3). */
+export const BACH_RELAX: Readonly<Record<string, Sev>> = {
+  "MEL.LEAP.RUN": "suggestion",
+  "MEL.LEAP.RECOVERY": "suggestion",
+  "MEL.STEPWISE.SHARE": "suggestion",
+  "MEL.RANGE.AMBITUS": "suggestion",
+};
+
 /** Bach practice (docs/rulebook-bach-practice.md §3): Kennan's settings, relaxed where Bach is. */
 const BACH_PRACTICE_3V: Params3 = {
   ...KENNAN_3V,
   unison: "suggestion",
   crossing_brief: "suggestion",
-  line_relax: {
-    "MEL.LEAP.RUN": "suggestion",
-    "MEL.LEAP.RECOVERY": "suggestion",
-    "MEL.STEPWISE.SHARE": "suggestion",
-    "MEL.RANGE.AMBITUS": "suggestion",
-  },
+  line_relax: BACH_RELAX,
 };
 
 /** The profiles that judge three voices, by profile id (rulebook-three-voice.md §5). */

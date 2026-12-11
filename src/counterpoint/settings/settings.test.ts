@@ -14,30 +14,39 @@ import {
   settingById,
   settingsFor,
   SCOPES,
+  TONAL_SCOPES,
 } from ".";
+
+/** The modal family's settings (the tonal family's are in tonal.test.ts). */
+const modal = () =>
+  disagreements().filter((s) => !s.targets.some((t) => TONAL_SCOPES.includes(t.scope)));
 
 describe("the rule selector's settings", () => {
   it("lists only settings where the modal profiles disagree", () => {
-    const all = disagreements();
+    const all = modal();
     for (const s of all) {
       const vs = familyOf("strict-fux-2v").map((id) => JSON.stringify(baseValue(id, s)));
       expect(new Set(vs).size, s.id).toBeGreaterThan(1);
     }
   });
 
-  it("offers nothing for the tonal profile, which has no rival yet", () => {
-    expect(familyOf("kennan-tonal-1to1")).toEqual([]);
+  it("keeps the modal and tonal families apart", () => {
+    expect(familyOf("strict-fux-2v")).not.toContain("kennan-tonal-1to1");
+    expect(familyOf("kennan-tonal-1to1")).toEqual(["kennan-tonal-1to1", "bach-practice"]);
+    expect(cleanChanges("kennan-tonal-1to1", { "all:major_sixth_up": "off" })).toEqual({});
+    expect(cleanChanges("strict-fux-2v", { "t:TN.MEL.REPEAT": "off" })).toEqual({});
   });
 
   it("has every species page filled and ids unique", () => {
     const ids = disagreements().map((s) => s.id);
+    for (const s of TONAL_SCOPES) expect(settingsFor(s).length, s).toBeGreaterThan(0);
     expect(new Set(ids).size).toBe(ids.length);
     for (const s of SCOPES) expect(settingsFor(s).length, s).toBeGreaterThan(0);
     expect(settingsFor("all").length).toBeGreaterThan(0);
   });
 
   it("compiles each change so the resolved profile reads it back", () => {
-    for (const s of disagreements()) {
+    for (const s of modal()) {
       const other = familyOf("strict-fux-2v")
         .map((id) => baseValue(id, s))
         .find((v) => JSON.stringify(v) !== JSON.stringify(baseValue("strict-fux-2v", s)));
