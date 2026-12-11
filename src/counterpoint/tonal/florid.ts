@@ -10,6 +10,7 @@
  * rules (rules.ts harmonyAt) judge the succession of chords.
  */
 import { classify, interval, melodic, motion, type Interval } from "../../music/intervals";
+import { practiceCases } from "./practice";
 import { dia, midi, pitchName, type Pitch } from "../../music/pitch";
 import type { Severity } from "../types";
 import {
@@ -172,6 +173,14 @@ const perf = (iv: Interval): Perfect =>
 
 /** Kennan's florid rules, and the reading they were judged against. */
 export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
+  const practice = <X extends { rule: string; severity: Severity; beat: number; detail: string }>(
+    fs: X[],
+  ): X[] =>
+    practiceCases(fs, sev, inp.cf.length, (b, name) => {
+      const c = inp.cf[b - 1];
+      const same = !!c && pitchName(c) === name;
+      return inp.cfPosition === "lower" ? same : !same;
+    });
   const { key, ratio, cfPosition, beats, pins } = inp;
   const prefix = inp.prefix ?? false;
   const cf = prefix ? inp.cf.slice(0, beats.length) : inp.cf;
@@ -320,7 +329,7 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
     filled.length === line.length &&
     (prefix ||
       (beats.length === n && beats.every((b, i) => b.length === (i === n - 1 ? 1 : ratio))));
-  if (!have || n === 0 || inp.lineOnly) return { findings: F, reading: null };
+  if (!have || n === 0 || inp.lineOnly) return { findings: practice(F), reading: null };
   const fragment = prefix || inp.fragment;
   const cands = cf.map((c, i) => {
     let rs = beatReadings(key, c, beats[i] as Pitch[], cfPosition, i === n - 1 && !prefix);
@@ -343,7 +352,7 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
         detail: f.detail,
         ...(f.case ? { case: f.case } : {}),
       });
-  return { findings: F, reading: path };
+  return { findings: practice(F), reading: path };
 }
 
 interface Ctx {

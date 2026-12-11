@@ -1,0 +1,40 @@
+{
+  "id": "bach-practice",
+  "version": "0.1.0",
+  "status": "draft",
+  "basedOn": {
+    "id": "kennan-tonal-1to1",
+    "version": "0.6.0"
+  },
+  "label": "Bach practice",
+  "description": "Experimental (Q131): Kennan's tonal profile with the settings that Bach's own two- and three-voice writing does not bear out moved to what Bach does, measured in 48 movements (docs/rulebook-bach-practice.md). Both voices may leap together; a repeated note, a unison between voices and a wide range are only suggestions; a crossing that lasts one beat is a suggestion; the leading tone of a dominant away from the final cadence may leave freely in an upper voice; up to six parallel thirds or sixths in a row; in three voices the added voices' line rules are suggestions. Every other rule is Kennan's.",
+  "sources": ["Bach corpus study", "Kennan", "Gauldin 18c"],
+  "appliesTo": {
+    "voices": [2, 3],
+    "species": [1, 2, 3, 4, "mixed"],
+    "frames": ["key"]
+  },
+  "params": {
+    "max_parallel_imperfect_run": 6
+  },
+  "rules": {
+    "CP1.LEAP.SIMULTANEOUS": {
+      "enabled": false
+    },
+    "CP1.VERT.UNISON_INTERIOR": {
+      "severity": "suggestion"
+    },
+    "MEL.RANGE.AMBITUS": {
+      "cases": { "wide": "suggestion", "extreme": "suggestion" }
+    },
+    "TN.MEL.REPEAT": {
+      "severity": "suggestion"
+    },
+    "TN.CROSSING": {
+      "cases": { "brief": "suggestion" }
+    },
+    "TN.LT.RESOLUTION": {
+      "cases": { "inner": "suggestion" }
+    }
+  }
+}

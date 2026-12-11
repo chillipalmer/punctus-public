@@ -8,6 +8,7 @@
  * tones, and the rhythm keeps the pulse going between the voices.
  */
 import { classify, interval, melodic, motion } from "../../music/intervals";
+import { practiceCases } from "./practice";
 import { dia, midi, pitchName, type Pitch } from "../../music/pitch";
 import type { Severity } from "../types";
 import { roleOf, type Reading } from "./harmony";
@@ -96,6 +97,13 @@ const perf = (lo: Pitch, hi: Pitch): Perfect => {
 };
 
 export function analyseDivided(inp: DividedInput, sev: SeverityOf): DividedResult {
+  const practice = <X extends { rule: string; severity: Severity; beat: number; detail: string }>(
+    fs: X[],
+  ): X[] =>
+    practiceCases(fs, sev, inp.basisUpper.length, (b, name) => {
+      const p = inp.basisLower[b - 1];
+      return !!p && pitchName(p) === name;
+    });
   const { key, pulse: p, basisUpper, basisLower } = inp;
   const n = basisUpper.length;
   const total = (n - 1) * p + 1;
@@ -366,7 +374,7 @@ export function analyseDivided(inp: DividedInput, sev: SeverityOf): DividedResul
       i = j;
     } else i++;
   }
-  return { findings: F, reading: rd };
+  return { findings: practice(F), reading: rd };
 }
 
 /** Kennan's divided-activity rules by id, with the cases a profile must give a severity. */

@@ -39,6 +39,8 @@ export interface Params3 {
   line_relax: Readonly<Record<string, Sev>>;
   /** T3.CROSSING (Fux Fig.113 crosses; Kennan p.38 "should not cross"). */
   crossing: Sev;
+  /** Bach practice: T3.CROSSING on one beat only (by the same pair); unset, as `crossing`. */
+  crossing_brief?: Sev;
   /** T3.OVERLAP: a voice moves past where its neighbour just was. */
   overlap: Sev;
   /** T3.SPACING.UPPER: upper voices more than an octave apart for long (Kennan p.159). */
@@ -201,6 +203,42 @@ const FUX_LITERAL: Params3 = {
   species_extra: FUX_SPECIES_EXTRA,
 };
 
+/** Kennan (rulebook-three-voice.md §5). */
+const KENNAN_3V: Params3 = {
+  ...DEFAULT_PARAMS_3V,
+  family: "tonal",
+  direct_outer: "error",
+  direct_upper: "off",
+  direct_inner: "off",
+  perfect_contrary: "error",
+  unison: "warning",
+  triad_share_sev: "off",
+  crossing: "error",
+  overlap: "off",
+  upper_spacing: "suggestion",
+  ranges: [
+    { voice: "upper", low: "C4", high: "A5" },
+    { voice: "middle", low: "F3", high: "E5" },
+    { voice: "lower", low: "E2", high: "C4" },
+  ],
+  range_sev: "warning",
+  harmonic_bass: true,
+  close_major_third: "off",
+};
+
+/** Bach practice (docs/rulebook-bach-practice.md §3): Kennan's settings, relaxed where Bach is. */
+const BACH_PRACTICE_3V: Params3 = {
+  ...KENNAN_3V,
+  unison: "suggestion",
+  crossing_brief: "suggestion",
+  line_relax: {
+    "MEL.LEAP.RUN": "suggestion",
+    "MEL.LEAP.RECOVERY": "suggestion",
+    "MEL.STEPWISE.SHARE": "suggestion",
+    "MEL.RANGE.AMBITUS": "suggestion",
+  },
+};
+
 /** The profiles that judge three voices, by profile id (rulebook-three-voice.md §5). */
 export const PROFILES_3V: Readonly<Record<string, Params3>> = {
   "fux-literal": FUX_LITERAL,
@@ -219,27 +257,8 @@ export const PROFILES_3V: Readonly<Record<string, Params3>> = {
     clausula_bass_step: "warning",
     whole_fourth: "suggestion",
   },
-  "kennan-tonal-1to1": {
-    ...DEFAULT_PARAMS_3V,
-    family: "tonal",
-    direct_outer: "error",
-    direct_upper: "off",
-    direct_inner: "off",
-    perfect_contrary: "error",
-    unison: "warning",
-    triad_share_sev: "off",
-    crossing: "error",
-    overlap: "off",
-    upper_spacing: "suggestion",
-    ranges: [
-      { voice: "upper", low: "C4", high: "A5" },
-      { voice: "middle", low: "F3", high: "E5" },
-      { voice: "lower", low: "E2", high: "C4" },
-    ],
-    range_sev: "warning",
-    harmonic_bass: true,
-    close_major_third: "off",
-  },
+  "kennan-tonal-1to1": KENNAN_3V,
+  "bach-practice": BACH_PRACTICE_3V,
 };
 
 /** Does this profile judge three voices? */

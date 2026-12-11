@@ -10,6 +10,7 @@
  * 1:1 basis (F4.BASIS): the offbeat note when it is a consonant chord tone, else the tied note.
  */
 import { classify, interval, melodic, motion, type Interval } from "../../music/intervals";
+import { practiceCases } from "./practice";
 import { dia, midi, pitchName, type Pitch } from "../../music/pitch";
 import type { Severity } from "../types";
 import { matchesPin, roleOf, TONIC, transPref, type Role } from "./harmony";
@@ -117,6 +118,14 @@ const perf = (iv: Interval): Perfect =>
 
 /** Kennan's fourth-species rules, and the reading they were judged against. */
 export function analyseSync(inp: SyncInput, sev: SeverityOf): SyncResult {
+  const practice = <X extends { rule: string; severity: Severity; beat: number; detail: string }>(
+    fs: X[],
+  ): X[] =>
+    practiceCases(fs, sev, inp.cf.length, (b, name) => {
+      const c = inp.cf[b - 1];
+      const same = !!c && pitchName(c) === name;
+      return inp.cfPosition === "lower" ? same : !same;
+    });
   const { key, cfPosition, pins, cpt } = inp;
   const prefix = inp.prefix ?? false;
   const cf = prefix ? inp.cf.slice(0, cpt.length) : inp.cf;
@@ -196,7 +205,7 @@ export function analyseSync(inp: SyncInput, sev: SeverityOf): SyncResult {
 
   // ---- the harmony layer -----------------------------------------------------------------
   const have = cpt.length === (prefix ? cpt.length : n) && cpt.every((p) => p !== null);
-  if (!have || n === 0 || inp.lineOnly) return { findings: F, reading: null };
+  if (!have || n === 0 || inp.lineOnly) return { findings: practice(F), reading: null };
   const full = beats as Pitch[][];
   const cands = cf.map((c, i) => {
     let rs = syncReadings(key, c, full[i] as Pitch[], cfPosition, i === n - 1 && !prefix);
@@ -229,7 +238,7 @@ export function analyseSync(inp: SyncInput, sev: SeverityOf): SyncResult {
         detail: f.detail,
         ...(f.case ? { case: f.case } : {}),
       });
-  return { findings: F, reading: path };
+  return { findings: practice(F), reading: path };
 }
 
 interface Ctx {
