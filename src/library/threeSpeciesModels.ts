@@ -2,7 +2,7 @@
  * Fux's three-voice settings with one voice in the second to fifth species (Gradus Part II
  * chs.2-5, Figs.121-159; Mann 1965 pp.86-106), from Mark Gotham's CC0 encoding, each checked note
  * by note against Mann's pages (fixtures/three-voice-species.json, the same ids; two corrections
- * there: Fig.125 bar 4, Fig.126's last note). Fig.134 (mixed values) is not shown (Q113).
+ * there: Fig.125 bar 4, Fig.126's last note). Fig.134 (mixed values) is in threeMixed.ts.
  */
 import type { HistoricalModel } from "./models";
 

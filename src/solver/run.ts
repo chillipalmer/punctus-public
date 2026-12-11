@@ -8,6 +8,7 @@ import { isKennan3 } from "../counterpoint/three/kennanScore";
 import { isThree } from "../counterpoint/three/score";
 import { threeSolutions } from "../counterpoint/three/solve";
 import { threeSpeciesSolutions } from "../counterpoint/three/solveSpecies";
+import { threeMixedSolutions } from "../counterpoint/three/solveMixed";
 import { errorDrill } from "../library/drills";
 import { generateExercise } from "../library/generator";
 import type { Score } from "../model/types";
@@ -39,8 +40,9 @@ export function runJob(job: Job): JobResult {
       const sp = job.score.context?.species;
       return {
         kind: "solutions",
-        solutions:
-          sp === 2 || sp === 3 || sp === 4 || sp === 5
+        solutions: job.score.context?.halvesVoiceId
+          ? threeMixedSolutions(job.score, job.count)
+          : sp === 2 || sp === 3 || sp === 4 || sp === 5
             ? threeSpeciesSolutions(job.score, job.count)
             : threeSolutions(job.score, job.count),
       };

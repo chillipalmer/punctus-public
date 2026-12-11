@@ -386,6 +386,60 @@ export const lesson135: Lesson = {
   sources: ["Fux, trans. Mann pp.104–106, Figs.154–159 (fifth species in three voices)"],
 };
 
+const FIG134_UPPER =
+  "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 A4/4 F4/4 E4/4 | D4/4 Bb3/4 D4/4 E4/4 | F4/4 A4/4 G4/4 F4/4 | E4/4 C4/4 E4/4 F4/4 | G4/4 F4/4 D4/4 E4/4 | F4/4 E4/4 C4/4 D4/4 | E4/4 D4/4 B3/4 C#4/4 | D4/1";
+const FIG134_MIDDLE =
+  "A3/2 D4/2 | C4/2 A3/2 | B3/2 C#4/2 | D4/2 A3/2 | Bb3/2 G3/2 | A3/2 B3/2 | C4/2 A3/2 | E4/2 B3/2 | D4/2 A3/2 | G3/1 | A3/1";
+const FUX_D_BASS = "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3";
+const FIG134_RULES = [
+  "CP1.MODE.FICTA_NONCADENTIAL",
+  "CP2.UNISON.WEAK_EXIT",
+  "MEL.CLIMAX.REPEATED",
+  "MEL.FLAT.MIXED",
+  "MEL.LEAP.RUN",
+];
+
+export const lesson136: Lesson = {
+  id: "13.6",
+  title: "Quarters, half notes and whole notes together",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        'After the third species Fux asks for one more exercise: quarters in one voice, half notes in another and the cantus in whole notes, "as in the following example" (p.93). He can "hardly describe how great the beauty and grace are that are given the composition by this threefold variety of note values". Each moving voice keeps its own species against the cantus: the quarters the third, the half notes the second, a whole note allowed in the half notes\' next-to-last bar (Mann\'s note, p.93).',
+        "Between the two moving voices, Fig.134 shows the practice: where they strike together they agree, and a quarter against a half note already sounding may clash only as it may against the cantus, passing by step or in the cambiata (bars 8 and 9).",
+        three(
+          "ex-13.6-fig134",
+          "Fux's Fig.134: quarters on top, half notes in the middle, the cantus in the bass.",
+          [FIG134_UPPER, FIG134_MIDDLE, FUX_D_BASS],
+          { cantus: "lower", profile: "fux-literal", final: "D", species: 3 },
+          FIG134_RULES,
+          "good",
+        ),
+        three(
+          "ex-13.6-struck",
+          "Fig.134 changed in bar 6: the third quarter is A4, struck together with the half note B3 on a seventh.",
+          [
+            FIG134_UPPER.replace("F4/4 A4/4 G4/4 F4/4", "F4/4 A4/4 A4/4 F4/4"),
+            FIG134_MIDDLE,
+            FUX_D_BASS,
+          ],
+          { cantus: "lower", profile: "fux-literal", final: "D", species: 3 },
+          [...FIG134_RULES.filter((r) => r !== "MEL.LEAP.RUN"), "MEL.LEAP.RUN", "T3M.VERT.STRUCK"],
+          "faulty",
+        ),
+      ],
+    },
+  ],
+  summary: [
+    "Each moving voice keeps its own species against the cantus.",
+    "Where the quarters and the half notes strike together, they agree.",
+    "A quarter may clash with a held half note only by passing step, or in the cambiata.",
+  ],
+  drills: [CLASSES, MOTION],
+  sources: ["Fux, trans. Mann p.93, Fig.134 and n.4 (mixed values in three voices)"],
+};
+
 const K1 = "E5 D5 C5 G4 | A4 F4 G4 B4 | C5";
 const K1_BASS = "C3 B2 C3 E3 | F3 D3 E3 G3 | C3";
 const K1_MIDDLE = "C4 G4 E4 C4 | C4 D4 C4 D4 | E4";

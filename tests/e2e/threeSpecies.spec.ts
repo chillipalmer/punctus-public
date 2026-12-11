@@ -78,3 +78,28 @@ test("lesson 13.2 shows half notes in three voices", async ({ page }) => {
   await page.getByRole("button", { name: "13.2 Half notes in three voices" }).click();
   await expect(page.getByTestId("ex-13.2-fig121")).toBeVisible();
 });
+
+test("three voices, mixed values: quarters and half notes together (Fux Fig.134)", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await ready(page);
+  await page.getByTestId("voices").locator('input[value="3"]').check();
+  await ready(page);
+  await page.getByTestId("three-species").getByTestId("three-mixed").check();
+  await ready(page);
+  await expect(page.getByTestId("exercise-heading")).toContainText("Mixed values in three voices");
+  await expect(page.getByTestId("moving-part")).toContainText("Quarters in");
+
+  // Punctus's answer for both moving voices
+  await page.getByRole("button", { name: "Show other solutions" }).click();
+  await expect(page.getByText("Punctus's answer, both voices")).toBeVisible();
+});
+
+test("lesson 13.6 shows quarters, half notes and whole notes together", async ({ page }) => {
+  await page.goto("/#learn");
+  await page
+    .getByRole("button", { name: "13.6 Quarters, half notes and whole notes together" })
+    .click();
+  await expect(page.getByTestId("ex-13.6-fig134")).toBeVisible();
+});
