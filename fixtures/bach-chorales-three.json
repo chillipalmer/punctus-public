@@ -1,0 +1,1485 @@
+{
+ "version": "0.1.0",
+ "profile": "kennan-tonal-1to1",
+ "notes": "Bach chorale phrases as Kennan's middle-voice exercise (p.161): Bach's soprano and bass given, his alto or tenor the kept answer. Format as fixtures/three-voice-kennan.json (kind middle, pulse 2: one token per eighth). Expectations from tools/t3k_reference.py, reviewed by hand; every fixture is Bach's own line, so none has an error.",
+ "changelog": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-11",
+   "change": "First fixtures."
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "BC3-32.6-3-A",
+   "description": "Chorale BWV 32.6, phrase 3 (G major, 4/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 32.6, phrase 3 (to its fermata), bars 5-6 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000195), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "G major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": false,
+   "voices": {
+    "upper": "B4 - C5 - D5 - C5 - | B4 - A4 - | B4",
+    "middle": "G4 - G4 - F#4 - G4 - | G4 - - F#4 | G4",
+    "lower": "G3 F#3 E3 - D3 - E3 F#3 | G3 - D3 - | G2"
+   },
+   "answerVoice": "alto",
+   "expect": [
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 2,
+     "voices": "middle"
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 2
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 3
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 5
+    }
+   ],
+   "analysis": "I IV6 V IV6 I V I"
+  },
+  {
+   "id": "BC3-33.6-6-A",
+   "description": "Chorale BWV 33.6, phrase 6 (C major, 4/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 33.6, phrase 6 (to its fermata), bars 13-15 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000181), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": false,
+   "voices": {
+    "upper": "A4 - | G4 - C5 - - - B4 - | C5",
+    "middle": "C4 - | D4 - G4 F4 E4 - D4 - | E4",
+    "lower": "F3 - | - - E3 D3 E3 F3 G3 - | C3"
+   },
+   "answerVoice": "alto",
+   "expect": [
+    {
+     "rule": "TN.OPEN.TONIC",
+     "severity": "warning",
+     "at": 1
+    },
+    {
+     "rule": "TN3.SEVENTH.NO_THIRD",
+     "severity": "suggestion",
+     "at": 2
+    },
+    {
+     "rule": "TN3.CHORD.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "at": 4
+    },
+    {
+     "rule": "TN.HARM.HELD",
+     "severity": "warning",
+     "at": 4
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 2
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 5
+    }
+   ],
+   "analysis": "IV V42 I6 I6 V I"
+  },
+  {
+   "id": "BC3-40.3-6-A",
+   "description": "Chorale BWV 40.3, phrase 6 (F major, 4/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 40.3, phrase 6 (to its fermata), bars 7-8 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000471), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "F major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "D5 - | C5 - Bb4 - | A4",
+    "middle": "F4 - | G4 - F4 E4 | F4",
+    "lower": "Bb3 - | E3 - C3 - | F3"
+   },
+   "answerVoice": "alto",
+   "expect": [
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 2
+    }
+   ],
+   "analysis": "IV V6 V7 I"
+  },
+  {
+   "id": "BC3-85.6-4-A",
+   "description": "Chorale BWV 85.6, phrase 4 (Eb major, 4/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 85.6, phrase 4 (to its fermata), bars 6-8 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000282), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "Eb major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "Eb5 - | D5 - C5 Bb4 Bb4 - C5 - | Bb4 - Ab4 G4 | G4",
+    "middle": "G4 - | F4 - Eb4 F4 G4 - Ab4 G4 | F4 Eb4 F4 D4 | Eb4",
+    "lower": "Eb3 - | F3 G3 Ab3 - G3 - F3 Eb3 | D3 C3 Bb2 - | Eb3"
+   },
+   "answerVoice": "alto",
+   "expect": [
+    {
+     "rule": "TN3.SEVENTH.NO_THIRD",
+     "severity": "suggestion",
+     "at": 7
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 4
+    }
+   ],
+   "analysis": "I vii°6 IV iii ii V6 V7 I"
+  },
+  {
+   "id": "BC3-194.6-3-A",
+   "description": "Chorale BWV 194.6, phrase 3 (G major, 4/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 194.6, phrase 3 (to its fermata), bars 5-6 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000227), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "G major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": false,
+   "voices": {
+    "upper": "B4 - C5 - D5 - C5 - | B4 - A4 - | B4",
+    "middle": "G4 - G4 - F#4 - E4 F#4 | G4 - F#4 - | G4",
+    "lower": "G3 F#3 E3 - D3 - A2 - | B2 C3 D3 - | G2"
+   },
+   "answerVoice": "alto",
+   "expect": [
+    {
+     "rule": "TN3.CHORD.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "at": 5
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 2,
+     "voices": "middle"
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 2
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 3
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 6
+    }
+   ],
+   "analysis": "I IV6 V ii I6 V I"
+  },
+  {
+   "id": "BC3-244.15-5-T",
+   "description": "Chorale BWV 244.15, phrase 5 (A major, 4/4): Bach's melody and bass given; write the middle voice. Bach's tenor is the answer.",
+   "provenance": "Bach, chorale BWV 244.15, phrase 5 (to its fermata), bars 9-11 counted from the first bar of the encoding; soprano, tenor and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000260), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "A major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": false,
+   "voices": {
+    "upper": "D5 - | C#5 D5 E5 - D5 - C#5 - | B4 - - - | C#5",
+    "middle": "B3 - | A3 - A3 G#3 A3 B3 C#4 A3 | F#3 B3 G#3 - | A3",
+    "lower": "G#3 - | A3 - C#3 - F#3 G#3 A3 - | D3 - E3 - | A2"
+   },
+   "answerVoice": "tenor",
+   "expect": [
+    {
+     "rule": "T3.SPACING.UPPER",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "T3.SPACING.UPPER",
+     "severity": "suggestion",
+     "at": 6
+    },
+    {
+     "rule": "TN3.CHORD.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "at": 5
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 7
+    }
+   ],
+   "analysis": "V65 I I6 IV6 I ii6 V I"
+  },
+  {
+   "id": "BC3-245.28-1-A",
+   "description": "Chorale BWV 245.28, phrase 1 (E major, 4/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 245.28, phrase 1 (to its fermata), bars 1-2 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000267), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "E major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": false,
+   "voices": {
+    "upper": "C#5 - B4 - A4 - B4 - | C#5 - D#5 - | E5",
+    "middle": "A4 - G#4 - A4 - G#4 - | A4 G#4 F#4 - | G#4",
+    "lower": "A3 - E3 - C#3 - E3 - | A2 - B2 - | E3"
+   },
+   "answerVoice": "alto",
+   "expect": [
+    {
+     "rule": "TN.OPEN.TONIC",
+     "severity": "warning",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 2
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 3
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 4
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 6
+    }
+   ],
+   "analysis": "IV I IV6 I IV V I"
+  },
+  {
+   "id": "BC3-248.5-3-A",
+   "description": "Chorale BWV 248.5, phrase 3 (C major, 4/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 248.5, phrase 3 (to its fermata), bars 5-7 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000493), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "C5 - | B4 A4 G4 - A4 - B4 - | C5 - - - | C5",
+    "middle": "A4 G4 | F4 - E4 D4 C4 - F4 - | F4 - E4 D4 | E4",
+    "lower": "A3 - | D3 - E3 - F3 E3 D3 - | A2 B2 C3 - | C2"
+   },
+   "answerVoice": "alto",
+   "expect": [
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "middle"
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 5
+    }
+   ],
+   "analysis": "vi ii iii IV vii°6 IV6 I I"
+  },
+  {
+   "id": "BC3-253-1-A",
+   "description": "Chorale BWV 253, phrase 1 (D major, 4/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 253, phrase 1 (to its fermata), bars 0-2 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000335), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "D major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": false,
+   "voices": {
+    "upper": "C#5 - | C#5 D5 E5 - C#5 - A4 - | B4 - C#5 - | D5",
+    "middle": "A4 - | A4 - B4 - A4 - A4 - | G4 F#4 E4 - | F#4",
+    "lower": "A2 - | A3 - G#3 - A3 - F#3 - | G3 - A3 - | D3"
+   },
+   "answerVoice": "alto",
+   "expect": [
+    {
+     "rule": "TN.HARM.HELD",
+     "severity": "suggestion",
+     "at": 2
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 2,
+     "voices": "middle"
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 3
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 4
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 5
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 7
+    }
+   ],
+   "analysis": "V V ? V iii IV V I"
+  },
+  {
+   "id": "BC3-255-2-A",
+   "description": "Chorale BWV 255, phrase 2 (C major, 4/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 255, phrase 2 (to its fermata), bars 1-2 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000017), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "G4 - | A4 - B4 - | C5",
+    "middle": "E4 D4 | C4 - D4 - | E4",
+    "lower": "C3 - | F3 E3 D3 - | C3"
+   },
+   "answerVoice": "alto",
+   "expect": [
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 3
+    }
+   ],
+   "analysis": "I IV vii°6 I"
+  },
+  {
+   "id": "BC3-255-4-T",
+   "description": "Chorale BWV 255, phrase 4 (G major, 4/4): Bach's melody and bass given; write the middle voice. Bach's tenor is the answer.",
+   "provenance": "Bach, chorale BWV 255, phrase 4 (to its fermata), bars 4-5 counted from the first bar of the encoding; soprano, tenor and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000017), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "G major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "C5 - | B4 - C5 - | D5",
+    "middle": "C4 - | D4 - E4 - | B3",
+    "lower": "E3 - | D3 - C3 - | G3"
+   },
+   "answerVoice": "tenor",
+   "expect": [
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 2
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 3
+    }
+   ],
+   "analysis": "IV6 iii6 IV I"
+  },
+  {
+   "id": "BC3-255-5-T",
+   "description": "Chorale BWV 255, phrase 5 (G major, 4/4): Bach's melody and bass given; write the middle voice. Bach's tenor is the answer.",
+   "provenance": "Bach, chorale BWV 255, phrase 5 (to its fermata), bars 5-6 counted from the first bar of the encoding; soprano, tenor and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000017), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "G major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "D5 - | E5 - D5 C5 | D5",
+    "middle": "B3 - | C4 - C4 - | B3",
+    "lower": "G3 - | C4 B3 A3 - | G3"
+   },
+   "answerVoice": "tenor",
+   "expect": [
+    {
+     "rule": "TN3.CHORD.DOUBLED_FIFTH",
+     "severity": "warning",
+     "at": 3
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    }
+   ],
+   "analysis": "I IV vii°6 I"
+  },
+  {
+   "id": "BC3-266-4-T",
+   "description": "Chorale BWV 266, phrase 4 (E minor, 3/4): Bach's melody and bass given; write the middle voice. Bach's tenor is the answer.",
+   "provenance": "Bach, chorale BWV 266, phrase 4 (to its fermata), bars 14-15 counted from the first bar of the encoding; soprano, tenor and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000365), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "E minor",
+   "metre": "3/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": false,
+   "voices": {
+    "upper": "E4 - F#4 - D#4 - | E4",
+    "middle": "G3 - A3 - F#3 - | G3",
+    "lower": "C3 - A2 - B2 - | E3"
+   },
+   "answerVoice": "tenor",
+   "expect": [
+    {
+     "rule": "TN.OPEN.TONIC",
+     "severity": "warning",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 2
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 3
+    }
+   ],
+   "analysis": "VI ii°6 V i"
+  },
+  {
+   "id": "BC3-268-1-A",
+   "description": "Chorale BWV 268, phrase 1 (E minor, 4/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 268, phrase 1 (to its fermata), bars 0-1 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000033), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "E minor",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "B4 - | B4 - B4 - | B4",
+    "middle": "G4 - | G4 E4 B4 A4 | G4",
+    "lower": "G3 F#3 | G3 - D#3 - | E3"
+   },
+   "answerVoice": "alto",
+   "expect": [
+    {
+     "rule": "TN3.CHORD.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "at": 2
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 2,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "III i6 V6 i"
+  },
+  {
+   "id": "BC3-268-4-A",
+   "description": "Chorale BWV 268, phrase 4 (D major, 4/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 268, phrase 4 (to its fermata), bars 5-6 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000033), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "D major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "A4 - | A4 - A4 - | A4",
+    "middle": "E4 - | F#4 G4 F#4 E4 | F#4",
+    "lower": "G3 - | F#3 E3 D3 C#3 | D3"
+   },
+   "answerVoice": "alto",
+   "expect": [
+    {
+     "rule": "TN3.SEVENTH.NO_THIRD",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    }
+   ],
+   "analysis": "V42 iii I I"
+  },
+  {
+   "id": "BC3-285-1-A",
+   "description": "Chorale BWV 285, phrase 1 (C minor, 4/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 285, phrase 1 (to its fermata), bars 0-2 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000353), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C minor",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "G4 - | G4 - G4 - Bb4 - G4 - | Bb4 - B4 - | C5",
+    "middle": "Eb4 F4 | G4 F4 Eb4 - F4 - - Eb4 | G4 - F4 - | Eb4",
+    "lower": "C3 - | B2 - C3 - D3 - Eb3 - | - - D3 - | C3"
+   },
+   "answerVoice": "alto",
+   "expect": [
+    {
+     "rule": "TN.HARM.NO_CHORD",
+     "severity": "warning",
+     "at": 4
+    },
+    {
+     "rule": "TN3.CHORD.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "at": 5
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 3
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 4
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 6
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 7
+    }
+   ],
+   "analysis": "i V6 i ? i6 III V43 i"
+  },
+  {
+   "id": "BC3-285-5-A",
+   "description": "Chorale BWV 285, phrase 5 (Eb major, 4/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 285, phrase 5 (to its fermata), bars 8-10 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000353), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "Eb major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": false,
+   "voices": {
+    "upper": "Eb4 - | Bb4 - Bb4 - C5 - D5 - | Eb5 - D5 - | Eb5",
+    "middle": "C4 - | Eb4 F4 G4 - Eb4 - F4 - | G4 - F4 - | G4",
+    "lower": "C3 - | G2 F2 Eb2 - Ab2 G2 F2 - | Eb2 G2 Bb2 - | Eb3"
+   },
+   "answerVoice": "alto",
+   "expect": [
+    {
+     "rule": "TN.OPEN.TONIC",
+     "severity": "warning",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 3
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 5
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 7
+    }
+   ],
+   "analysis": "vi I6 I IV vii°6 I V I"
+  },
+  {
+   "id": "BC3-287-3-A",
+   "description": "Chorale BWV 287, phrase 3 (C major, 4/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 287, phrase 3 (to its fermata), bars 5-7 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000061), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "G4 - | G4 - A4 - Bb4 - C5 Bb4 | A4 - - - | G4",
+    "middle": "C4 D4 | E4 - C4 - D4 - C4 - | C4 - - D4 | E4",
+    "lower": "E3 D3 | C3 C4 Bb3 A3 G3 F3 E3 - | F3 - A2 Bb2 | C3"
+   },
+   "answerVoice": "alto",
+   "expect": [
+    {
+     "rule": "TN.HARM.HELD",
+     "severity": "suggestion",
+     "at": 2
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "middle"
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 6
+    }
+   ],
+   "analysis": "I6 I vi ? I6 IV vi I"
+  },
+  {
+   "id": "BC3-300-1-A",
+   "description": "Chorale BWV 300, phrase 1 (G major, 4/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 300, phrase 1 (to its fermata), bars 0-2 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000325), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "G major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "G4 - | G4 - G4 - G4 - A4 - | B4",
+    "middle": "E4 - | D4 - E4 - D4 - E4 F#4 | G4",
+    "lower": "E3 - | B2 - C3 - B2 - A2 - | G2"
+   },
+   "answerVoice": "alto",
+   "expect": [
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 2
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 3
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 4
+    }
+   ],
+   "analysis": "vi I6 IV I6 vii°6 I"
+  },
+  {
+   "id": "BC3-303-3-A",
+   "description": "Chorale BWV 303, phrase 3 (A major, 4/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 303, phrase 3 (to its fermata), bars 5-7 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000405), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "A major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": false,
+   "voices": {
+    "upper": "D4 - | A4 - B4 - A4 - G#4 - | A4",
+    "middle": "D4 - | C#4 F#4 E4 D4 C#4 D4 B3 - | A3",
+    "lower": "D3 E3 | F#3 - G#3 - A3 D3 E3 - | A2"
+   },
+   "answerVoice": "alto",
+   "expect": [
+    {
+     "rule": "TN.OPEN.TONIC",
+     "severity": "warning",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 5
+    }
+   ],
+   "analysis": "ii6 vi V6 I V I"
+  },
+  {
+   "id": "BC3-303-4-A",
+   "description": "Chorale BWV 303, phrase 4 (D major, 4/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 303, phrase 4 (to its fermata), bars 7-8 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000405), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "D major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "D4 - A4 - B4 C#5 | D5",
+    "middle": "D4 - D4 - G4 G4 | F#4",
+    "lower": "B2 - F#3 - E3 A2 | D3"
+   },
+   "answerVoice": "alto",
+   "expect": [
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 2,
+     "voices": "middle"
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 2
+    }
+   ],
+   "analysis": "vi I6 V43 I"
+  },
+  {
+   "id": "BC3-318-5-T",
+   "description": "Chorale BWV 318, phrase 5 (G major, 4/4): Bach's melody and bass given; write the middle voice. Bach's tenor is the answer.",
+   "provenance": "Bach, chorale BWV 318, phrase 5 (to its fermata), bars 10-11 counted from the first bar of the encoding; soprano, tenor and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000186), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "G major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "G4 - G4 A4 B4 - C5 - | D5 - E5 - | D5",
+    "middle": "G3 - C4 - D4 - C4 - | - B3 C4 - | B3",
+    "lower": "B2 - C3 - G3 - E3 - | D3 - C3 - | G3"
+   },
+   "answerVoice": "tenor",
+   "expect": [
+    {
+     "rule": "T3.SPACING.UPPER",
+     "severity": "suggestion",
+     "at": 5
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 3
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 4
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 6
+    }
+   ],
+   "analysis": "I6 ii6 I IV6 iii6 IV I"
+  },
+  {
+   "id": "BC3-320-1-T",
+   "description": "Chorale BWV 320, phrase 1 (C major, 3/4): Bach's melody and bass given; write the middle voice. Bach's tenor is the answer.",
+   "provenance": "Bach, chorale BWV 320, phrase 1 (to its fermata), bars 1-2 counted from the first bar of the encoding; soprano, tenor and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000389), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "3/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "F4 - A4 - B4 - | C5",
+    "middle": "A3 - C4 - D4 - | E4",
+    "lower": "F2 - F3 - D3 - | C3"
+   },
+   "answerVoice": "tenor",
+   "expect": [
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 2
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 3
+    }
+   ],
+   "analysis": "IV IV vii°6 I"
+  },
+  {
+   "id": "BC3-320-2-A",
+   "description": "Chorale BWV 320, phrase 2 (F major, 3/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 320, phrase 2 (to its fermata), bars 3-6 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000389), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "F major",
+   "metre": "3/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": false,
+   "voices": {
+    "upper": "C5 - Bb4 - C5 - | D5 - C5 - D5 - | E5 - D5 - E5 - | F5",
+    "middle": "F4 - G4 - F4 - | F4 - - - F4 - | G4 A4 Bb4 - - - | A4",
+    "lower": "A3 - G3 - A3 - | Bb3 - A3 - Bb3 - | G3 - - - C3 - | F3"
+   },
+   "answerVoice": "alto",
+   "expect": [
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "middle"
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "middle"
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 2
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 3
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 4
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 5
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 6
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 8
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 9
+    }
+   ],
+   "analysis": "I6 ii I6 IV I6 IV vii°6 ii V7 I"
+  },
+  {
+   "id": "BC3-337-4-A",
+   "description": "Chorale BWV 337, phrase 4 (C major, 4/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 337, phrase 4 (to its fermata), bars 7-8 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000348), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "A4 - A4 - G4 - G4 - | F4 - - - | E4",
+    "middle": "C4 - F4 E4 D4 C4 D4 E4 | D4 - - - | C4",
+    "lower": "F3 E3 D3 C3 B2 A2 B2 C#3 | D3 C3 B2 G2 | C3"
+   },
+   "answerVoice": "alto",
+   "expect": [],
+   "analysis": "IV ii V6 V6 ii V65 I"
+  },
+  {
+   "id": "BC3-341-4-A",
+   "description": "Chorale BWV 341, phrase 4 (Bb major, 4/4): Bach's melody and bass given; write the middle voice. Bach's alto is the answer.",
+   "provenance": "Bach, chorale BWV 341, phrase 4 (to its fermata), bars 6-7 counted from the first bar of the encoding; soprano, alto and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000326), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "Bb major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "A4 - | Bb4 - C5 - | D5",
+    "middle": "C4 - | D4 F4 G4 A4 | Bb4",
+    "lower": "F3 Eb3 | D3 - C3 - | Bb2"
+   },
+   "answerVoice": "alto",
+   "expect": [
+    {
+     "rule": "TN3.CHORD.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "at": 2
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "at": 2,
+     "voices": "middle"
+    }
+   ],
+   "analysis": "V I6 vii°6 I"
+  },
+  {
+   "id": "BC3-341-4-T",
+   "description": "Chorale BWV 341, phrase 4 (Bb major, 4/4): Bach's melody and bass given; write the middle voice. Bach's tenor is the answer.",
+   "provenance": "Bach, chorale BWV 341, phrase 4 (to its fermata), bars 6-7 counted from the first bar of the encoding; soprano, tenor and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000326), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "Bb major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "A4 - | Bb4 - C5 - | D5",
+    "middle": "F3 - | F4 - Eb4 - | F4",
+    "lower": "F3 Eb3 | D3 - C3 - | Bb2"
+   },
+   "answerVoice": "tenor",
+   "expect": [
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 2
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 3
+    }
+   ],
+   "analysis": "V I6 vii°6 I"
+  },
+  {
+   "id": "BC3-347-4-T",
+   "description": "Chorale BWV 347, phrase 4 (B minor, 4/4): Bach's melody and bass given; write the middle voice. Bach's tenor is the answer.",
+   "provenance": "Bach, chorale BWV 347, phrase 4 (to its fermata), bars 7-9 counted from the first bar of the encoding; soprano, tenor and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000170), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "B minor",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": false,
+   "voices": {
+    "upper": "C#5 - | D5 - C#5 - B4 - A#4 - | B4",
+    "middle": "E4 - | F#4 B3 - A#3 B3 - C#4 - | D4",
+    "lower": "C#3 - | B2 - C#3 - D3 G3 F#3 - | B2"
+   },
+   "answerVoice": "tenor",
+   "expect": [
+    {
+     "rule": "TN.OPEN.TONIC",
+     "severity": "warning",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 5
+    }
+   ],
+   "analysis": "vii°6 i vii°6 i6 V i"
+  },
+  {
+   "id": "BC3-378-1-T",
+   "description": "Chorale BWV 378, phrase 1 (G major, 4/4): Bach's melody and bass given; write the middle voice. Bach's tenor is the answer.",
+   "provenance": "Bach, chorale BWV 378, phrase 1 (to its fermata), bars 0-2 counted from the first bar of the encoding; soprano, tenor and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000413), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "G major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "G4 - | G4 - D4 - G4 - A4 - | B4",
+    "middle": "B3 A3 | G3 - F#3 - G3 - C4 - | D4",
+    "lower": "G2 A2 | B2 C3 D3 C3 B2 - A2 - | G2"
+   },
+   "answerVoice": "tenor",
+   "expect": [
+    {
+     "rule": "TN.HARM.HELD",
+     "severity": "suggestion",
+     "at": 2
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 4
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 5
+    }
+   ],
+   "analysis": "I I6 V I6 vii°6 I"
+  },
+  {
+   "id": "BC3-391-2-T",
+   "description": "Chorale BWV 391, phrase 2 (C major, 3/4): Bach's melody and bass given; write the middle voice. Bach's tenor is the answer.",
+   "provenance": "Bach, chorale BWV 391, phrase 2 (to its fermata), bars 3-5 counted from the first bar of the encoding; soprano, tenor and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000378), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "3/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": false,
+   "voices": {
+    "upper": "A4 - A4 - B4 - | C5 - - - B4 - | C5",
+    "middle": "C4 - - - D4 - | E4 - - - D4 F4 | E4",
+    "lower": "F3 - - E3 D3 - | C3 - E3 - G3 - | C3"
+   },
+   "answerVoice": "tenor",
+   "expect": [
+    {
+     "rule": "TN.OPEN.TONIC",
+     "severity": "warning",
+     "at": 1
+    },
+    {
+     "rule": "TN3.CHORD.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "at": 5
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 3
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 4
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 5
+    }
+   ],
+   "analysis": "IV IV vii°6 I I6 V I"
+  },
+  {
+   "id": "BC3-408-3-T",
+   "description": "Chorale BWV 408, phrase 3 (Bb major, 4/4): Bach's melody and bass given; write the middle voice. Bach's tenor is the answer.",
+   "provenance": "Bach, chorale BWV 408, phrase 3 (to its fermata), bars 4-4 counted from the first bar of the encoding; soprano, tenor and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000329), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "Bb major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "Bb4 - C5 - D5 - | Bb4",
+    "middle": "D4 - C4 - Bb3 - | D4",
+    "lower": "D3 Bb2 - A2 Bb2 - | Bb3"
+   },
+   "answerVoice": "tenor",
+   "expect": [
+    {
+     "rule": "TN3.CHORD.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 3
+    }
+   ],
+   "analysis": "I6 vii° I I"
+  },
+  {
+   "id": "BC3-408-5-T",
+   "description": "Chorale BWV 408, phrase 5 (G minor, 4/4): Bach's melody and bass given; write the middle voice. Bach's tenor is the answer.",
+   "provenance": "Bach, chorale BWV 408, phrase 5 (to its fermata), bars 7-7 counted from the first bar of the encoding; soprano, tenor and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000329), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "G minor",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "D5 - C5 - Bb4 - | G4",
+    "middle": "Bb3 - C4 - D4 - | Bb3",
+    "lower": "Bb2 Bb3 - A3 G3 - | G2"
+   },
+   "answerVoice": "tenor",
+   "expect": [
+    {
+     "rule": "TN3.CHORD.DOUBLED_FIFTH",
+     "severity": "warning",
+     "at": 2
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 3
+    }
+   ],
+   "analysis": "III vii°6 i i"
+  },
+  {
+   "id": "BC3-418-6-T",
+   "description": "Chorale BWV 418, phrase 6 (G major, 4/4): Bach's melody and bass given; write the middle voice. Bach's tenor is the answer.",
+   "provenance": "Bach, chorale BWV 418, phrase 6 (to its fermata), bars 10-12 counted from the first bar of the encoding; soprano, tenor and bass as written, on an eighth-note grid. Encoding: Sapp, Bach 370 chorales (T000481), checked note for note against the DCML chorale encoding",
+   "sources": [
+    "docs/bach-chorales.md",
+    "Kennan p.161"
+   ],
+   "profile": "kennan-tonal-1to1",
+   "key": "G major",
+   "metre": "4/4",
+   "cf": "upper",
+   "kind": "middle",
+   "pulse": 2,
+   "fragment": true,
+   "voices": {
+    "upper": "B4 - | C5 - D5 - E5 - E5 - | D5 - - C5 | B4",
+    "middle": "D4 - | C4 - G4 - G4 - C4 B3 | A3 - D4 - | D4",
+    "lower": "G3 - | A3 - B3 - C4 B3 A3 G3 | F#3 E3 F#3 D3 | G3"
+   },
+   "answerVoice": "tenor",
+   "expect": [
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "middle"
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "at": 8,
+     "voices": "middle"
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 2
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "at": 3
+    }
+   ],
+   "analysis": "I ii I6 IV ii V6 V6 I"
+  }
+ ]
+}
