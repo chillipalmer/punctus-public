@@ -9,6 +9,12 @@ export interface Params {
   leap_recovery_min_semis: number;
   ambitus_warn_semis: number;
   ambitus_error_semis: number;
+  /**
+   * MEL.RANGE.AMBITUS for a counterpoint below the cantus: the span above which it is an error,
+   * when wider than `ambitus_error_semis` (0: the same). Kennan's own bass lines span more
+   * (Ex.15a p.59: 21 semitones; Q153, decided by the project owner 2026-12-11).
+   */
+  lower_ambitus_error_semis?: number;
   spacing_warn_semis: number;
   spacing_suggest_semis: number;
   spacing_suggest_notes: number;
@@ -78,6 +84,7 @@ export const PARAM_NAMES: readonly (keyof Params)[] = [
   "leap_recovery_min_semis",
   "ambitus_warn_semis",
   "ambitus_error_semis",
+  "lower_ambitus_error_semis",
   "spacing_warn_semis",
   "spacing_suggest_semis",
   "spacing_suggest_notes",

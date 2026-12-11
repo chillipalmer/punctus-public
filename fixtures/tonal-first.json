@@ -1085,6 +1085,162 @@
     }
    ],
    "analysis": "i ii° III iv i64 i6 ? i"
+  },
+  {
+   "id": "T1-Q153-LOWER-21",
+   "description": "K1 with the bass ending on C2: the lower voice spans 21 semitones, Kennan's own bass range (Ex.15a p.59), so MEL.RANGE.AMBITUS is a warning, not an error (Q153). The leap down a twelfth is still an error.",
+   "provenance": "original",
+   "sources": [
+    "Kennan Ex.15a p.59",
+    "Punctus Q153"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 F3 C3 E3 | F3 A3 E3 G3 | C2",
+   "expect": [
+    {
+     "rule": "CP1.SPACING.WIDE",
+     "severity": "warning",
+     "beat": 9
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "MEL.RANGE.AMBITUS",
+     "severity": "warning",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.MEL.INTERVAL",
+     "severity": "error",
+     "beat": 8
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    }
+   ],
+   "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+  },
+  {
+   "id": "T1-Q153-LOWER-24",
+   "description": "The same with C4 on beat 3: the bass spans 24 semitones, more than 21, an error (Q153).",
+   "provenance": "original",
+   "sources": [
+    "Kennan Ex.15a p.59",
+    "Punctus Q153"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 F3 C4 E3 | F3 A3 E3 G3 | C2",
+   "expect": [
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "beat": 3
+    },
+    {
+     "rule": "CP1.SPACING.WIDE",
+     "severity": "warning",
+     "beat": 9
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "MEL.RANGE.AMBITUS",
+     "severity": "error",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.MEL.INTERVAL",
+     "severity": "error",
+     "beat": 8
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    }
+   ],
+   "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+  },
+  {
+   "id": "T1-Q153-UPPER-20",
+   "description": "An upper voice above K2 from F5 down to A3, 20 semitones: the wider limit is for a lower voice only, so the range is an error (Q153).",
+   "provenance": "original",
+   "sources": [
+    "Kennan Ex.15a p.59",
+    "Punctus Q153"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+   "cpt": "F5 A4 C4 | F4 A3 D4 | E4 F4 B3 | A3",
+   "expect": [
+    {
+     "rule": "CP1.SPACING.WIDE",
+     "severity": "warning",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+     "severity": "warning",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.RANGE.AMBITUS",
+     "severity": "error",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.HARM.MEDIANT_SIX",
+     "severity": "error",
+     "beat": 1
+    },
+    {
+     "rule": "TN.OPEN.TONIC",
+     "severity": "warning",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 9
+    }
+   ],
+   "analysis": "VI6 i6 i64 iv i6 ii° III iv V i"
   }
  ]
 }

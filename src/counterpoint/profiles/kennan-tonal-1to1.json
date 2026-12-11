@@ -16,7 +16,8 @@
   },
   "params": {
     "max_parallel_imperfect_run": 4,
-    "leap_recovery_min_semis": 8
+    "leap_recovery_min_semis": 8,
+    "lower_ambitus_error_semis": 21
   },
   "rules": {
     "CP1.VERT.DISSONANCE": {

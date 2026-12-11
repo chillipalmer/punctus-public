@@ -91,6 +91,7 @@ export const DEFAULT_PARAMS5: Params5 = {
   leap_recovery_min_semis: 6,
   ambitus_warn_semis: 17,
   ambitus_error_semis: 19,
+  lower_ambitus_error_semis: 0,
   spacing_warn_semis: 24,
   spacing_suggest_semis: 16,
   spacing_suggest_notes: 2,

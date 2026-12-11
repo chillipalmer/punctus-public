@@ -432,6 +432,173 @@
     }
    ],
    "analysis": "I ? V"
+  },
+  {
+   "id": "C1-KC5-ANSWER",
+   "description": "Note against note below KC5 (F major, original): the answer Punctus keeps, found by the solver (I6 IV6 V6 V42/V V6 I ii V6 V I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "F major",
+   "metre": "3/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "A4 Bb4 C5 | B4 C5 A4 | Bb4 G4 E4 | F4",
+   "cpt": "A2 D3 E3 | F3 E3 F3 | G3 E3 C3 | F3",
+   "expect": [
+    {
+     "rule": "CP1.MOTION.SIMILAR_SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 7
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    }
+   ],
+   "analysis": "I6 IV6 V6 V42/V V6 I ii V6 V I"
+  },
+  {
+   "id": "C1-KC6-ANSWER",
+   "description": "Note against note above KC6 (D major, original): the answer Punctus keeps, found by the solver (I V65/IV IV V65/V V vi V6/vi vi vii°6 ii6 V V I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "D major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "chromatic": true,
+   "cf": "D3 F#3 G3 G#3 | A3 B3 A#3 B3 | E3 G3 A3 A2 | D3",
+   "cpt": "D5 C5 B4 D5 | C#5 B4 C#5 D5 | C#5 E5 E4 A4 | F#4",
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 9
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 11
+    }
+   ],
+   "analysis": "I V65/IV IV V65/V V vi V6/vi vi vii°6 ii6 V V I"
+  },
+  {
+   "id": "C1-KC7-ANSWER",
+   "description": "Note against note below KC7 (E minor, original): the answer Punctus keeps, found by the solver (i V65/III III V/V V6 V65/VII VII VI V i).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "E minor",
+   "metre": "3/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "B4 C5 B4 | A#4 B4 G4 | F#4 E4 D#4 | E4",
+   "cpt": "E3 F#3 G3 | F#3 D#3 C#3 | D3 C3 B2 | E3",
+   "expect": [
+    {
+     "rule": "CP1.MOTION.SIMILAR_SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 1
+    }
+   ],
+   "analysis": "i V65/III III V/V V6 V65/VII VII VI V i"
+  },
+  {
+   "id": "C1-KC8-ANSWER",
+   "description": "Note against note above KC8 (Bb major, original): the answer Punctus keeps, found by the solver (I V65/IV IV V65/V V vi V6/vi vi vii°6 ii6 I64 V I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "Bb major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "chromatic": true,
+   "cf": "Bb2 D3 Eb3 E3 | F3 G3 F#3 G3 | C3 Eb3 F3 F2 | Bb2",
+   "cpt": "F4 Ab4 G4 Bb4 | A4 G4 A4 Bb4 | A4 G4 D4 F4 | D4",
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 10
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 1
+    }
+   ],
+   "analysis": "I V65/IV IV V65/V V vi V6/vi vi vii°6 ii6 I64 V I"
+  },
+  {
+   "id": "C1-KC9-ANSWER",
+   "description": "Note against note below KC9 (G minor, original): the answer Punctus keeps, found by the solver (i6 V43 i V42/iv iv6 III N V/V V6 vii°65/V V6 V i).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "G minor",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "D5 C5 Bb4 B4 | C5 D5 Eb5 C#5 | D5 Bb4 A4 F#4 | G4",
+   "cpt": "Bb3 A3 G3 F3 | Eb3 Bb3 Ab3 A3 | F#3 E3 F#3 D3 | G3",
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "beat": 1
+    }
+   ],
+   "analysis": "i6 V43 i V42/iv iv6 III N V/V V6 vii°65/V V6 V i"
+  },
+  {
+   "id": "C1-KC10-ANSWER",
+   "description": "Note against note below KC10 (A major, original): the answer Punctus keeps, found by the solver (I ii V6/iii iii ii V V/ii ii6 V I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "A major",
+   "metre": "3/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "C#5 D5 D#5 | E5 F#5 E5 | A#4 B4 G#4 | A4",
+   "cpt": "A3 B3 B#3 | C#4 B3 E3 | F#3 D3 E3 | A3",
+   "expect": [
+    {
+     "rule": "CP1.MOTION.SIMILAR_SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 5
+    }
+   ],
+   "analysis": "I ii V6/iii iii ii V V/ii ii6 V I"
   }
  ]
 }

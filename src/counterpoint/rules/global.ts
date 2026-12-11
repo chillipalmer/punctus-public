@@ -35,7 +35,9 @@ export const globalRules: Rule[] = [
     (ctx, params) => {
       const m = cptMidis(ctx);
       const amb = Math.max(...m) - Math.min(...m);
-      if (amb > params.ambitus_error_semis) return [bars(1, ctx.n, `${amb} semitones`, "extreme")];
+      const lowerLimit = ctx.cfPosition === "upper" ? (params.lower_ambitus_error_semis ?? 0) : 0;
+      if (amb > Math.max(params.ambitus_error_semis, lowerLimit))
+        return [bars(1, ctx.n, `${amb} semitones`, "extreme")];
       if (amb > params.ambitus_warn_semis) return [bars(1, ctx.n, `${amb} semitones`, "wide")];
       return [];
     },

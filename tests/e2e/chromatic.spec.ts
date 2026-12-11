@@ -12,7 +12,7 @@ async function openKC1(page: Page) {
   await page.keyboard.press("Escape");
   await ready(page);
   const cantus = page.locator("select").filter({ has: page.locator('option[value="kennan-kc1"]') });
-  await expect(cantus.locator('optgroup[label="Chromatic (Kennan ch. 5)"] option')).toHaveCount(3);
+  await expect(cantus.locator('optgroup[label="Chromatic (Kennan ch. 5)"] option')).toHaveCount(9);
   await cantus.selectOption("kennan-kc1");
   await ready(page);
 }

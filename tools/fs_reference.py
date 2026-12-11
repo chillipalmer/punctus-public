@@ -164,6 +164,7 @@ class Params:
     leap_recovery_min_semis: int = 6           # MEL.LEAP.RECOVERY warns for leaps larger than P4
     ambitus_warn_semis: int = 16               # MEL.RANGE.AMBITUS > M10 -> warning
     ambitus_error_semis: int = 19              # > P12 -> error
+    lower_ambitus_error_semis: int = 0         # a counterpoint below: error above this, if wider (Q153)
     spacing_warn_semis: int = 24               # CP1.SPACING.WIDE beyond two octaves (Kennan p.38)
     spacing_suggest_semis: int = 16            # CP1.SPACING.SUSTAINED: beyond a M10 (Jeppesen p.112; S&S p.19)
     spacing_suggest_notes: int = 2             # ...for more than this many notes in a row (the maintainer 2026-12-03; non-textbook: Open Music Theory)
@@ -540,7 +541,10 @@ def analyse(final: str, cf, cpt, cf_position: str, fragment: bool = False, param
     if complete:
         mids = [p.midi for _, p in notes]
         amb = max(mids) - min(mids)
-        if amb > params.ambitus_error_semis:
+        err = params.ambitus_error_semis
+        if cf_position == "upper" and params.lower_ambitus_error_semis:
+            err = max(err, params.lower_ambitus_error_semis)
+        if amb > err:
             add("MEL.RANGE.AMBITUS", "error", [1, n], f"{amb} semitones")
         elif amb > params.ambitus_warn_semis:
             add("MEL.RANGE.AMBITUS", "warning", [1, n], f"{amb} semitones")
