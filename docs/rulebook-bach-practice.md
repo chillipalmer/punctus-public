@@ -1,6 +1,6 @@
 # Counterpoint rulebook: Bach practice
 
-Status: draft 1 (2026-12-11), research only. Executable twin: `tools/bach_reference.py`. Shared contract: `fixtures/bach-practice.json` (22 fixtures). Proposed profile id: `bach-practice`, a delta on `kennan-tonal-1to1`. Nothing in the app changes until the project owner has reviewed this.
+Status: draft 1 (2026-12-11), research only. Executable twin: `tools/bach_reference.py`. Shared contract: `fixtures/bach-practice.json` (22 fixtures). Profile id: `bach-practice`, shown to the student as "Bach practice" (Q137), a delta on `kennan-tonal-1to1`. Nothing in the app changes until the project owner has reviewed this.
 
 Kennan's tonal method is built on the counterpoint of the late Baroque, above all Bach's. Some of its rules are exercise devices that keep a beginner's lines simple; others describe the style. This profile keeps every rule Bach's own two- and three-voice writing bears out and relaxes the ones he breaks as a matter of course, so a student can choose "write like Bach" in the rule selector and see the difference from Kennan's classroom rules setting by setting.
 

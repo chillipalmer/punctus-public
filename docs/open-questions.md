@@ -196,7 +196,7 @@ Status: Phase 0 draft 3 (2026-12-03); second-species questions Q20–Q28 and thi
 | Q134 | Where must the leading tone still rise? | Bach's upper voices rise at V→I in 66 of 104 cases (three voices), 7 of 16 (two voices); final cadences rise or close over a tonic pedal. | At the final cadence (the penultimate beat) and in the lowest voice: error as Kennan. Elsewhere in an upper voice: suggestion. | Keep. |
 | Q135 | Melodic intervals, sevenths and ranges under Bach practice? | Bach: 177 interval errors and 519 warnings, 81 sevenths not resolved by step in the same voice, 10% of bass notes outside Ex.22. Many cross a rest or a phrase break, transfer the resolution, or reflect keyboard ranges. | Unchanged from Kennan. A fair count needs phrase detection. | Revisit with phrase detection. |
 | Q136 | Parallels in sequences and direct octaves by a bass octave leap? | 46 beat-to-beat parallels, clustered in descending sequences; several of the 18 direct perfects are a bass octave leap inside one chord. | Unchanged (error). | Revisit if a sequence detector exists. |
-| Q137 | What does the student see the profile called? | "Bach" alone suggests the whole style; the profile is Kennan with eight settings moved. | "Bach practice (Kennan relaxed)". | Project owner to choose. |
+| Q137 | What does the student see the profile called? | "Bach" alone suggests the whole style; the profile is Kennan with eight settings moved. | "Bach practice". | Decided by the project owner (2026-12-11). |
 
 ## Source gaps to close
 
