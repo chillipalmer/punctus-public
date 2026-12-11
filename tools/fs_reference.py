@@ -116,6 +116,11 @@ def classify_over(iv: Interval, a: Pitch, b: Pitch, floor: Pitch = None, floor_t
             return "imperfect"
         if floor_tritone and iv.simple in (4, 5) and iv.quality in ("A", "d") and iv.semis % 12 == 6:
             return "imperfect"
+        # four voices (rulebook-four-voice.md section 4.1): "the nature of the intervals ... is to be
+        # determined by reckoning from the bass regardless of what may occur between the inner voices"
+        # (Fux p.112), so every fourth above the floor counts, the diminished one included (Fig.183 bar 1)
+        if floor_tritone == "any-fourth" and iv.simple == 4:
+            return "imperfect"
     return classify(iv)
 
 
