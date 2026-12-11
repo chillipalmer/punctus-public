@@ -167,6 +167,6 @@ Built after the research PR, as planned here:
 
 ## 9. Later milestones (not in this scope)
 
-* Fux's species 2–5 in three voices (Figs.120–159): researched in `rulebook-three-voice-species.md` (2026-12-10); Fig.134's mixed values later.
+* Fux's species 2–5 in three voices (Figs.120–159): researched in `rulebook-three-voice-species.md` (2026-12-10); Fig.134's mixed values in `rulebook-three-voice-mixed.md` (2026-12-11).
 * Kennan's suspension exercise (p.160), conversion of 1:1 to 2:1, 3:1 and 4:1 with the motion shared (pp.160–161, like stage V), a middle voice between given outer voices, and two voices under a given melody (pp.161–162): researched in `rulebook-three-voice-kennan.md` (2026-12-11).
 * Other books' three-part chapters (Salzer and Schachter, Prout, Cherubini, Jeppesen) for their profiles, and Mozart's three-voice first species in the Ployer studies (`cantus-sources.md` §3D).
