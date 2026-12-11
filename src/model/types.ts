@@ -110,6 +110,9 @@ export interface ExerciseContext {
    */
   basis?: { upper: string[]; lower: string[] };
   cantusVoiceId?: VoiceId;
+  /** Three voices, species 2-5 (rulebook-three-voice-species.md): the voice that moves; the
+   * others are in whole notes. */
+  movingVoiceId?: VoiceId;
   fragment: boolean;
   practiceMode: "guided" | "traditional" | "examination" | "exploration";
   instructions: { text: string; lessonConstraints?: LessonConstraint[] };

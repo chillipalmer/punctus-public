@@ -72,6 +72,40 @@ export function classify(iv: Interval): ConsonanceClass {
   return "dissonant";
 }
 
+/**
+ * A third voice under two others (rulebook-three-voice-species.md §3): the pitch per bar, and
+ * whether the tritone between the two voices above it counts as consonant.
+ */
+export interface Floor {
+  readonly pitches: readonly (Pitch | null)[];
+  readonly tritone: boolean;
+}
+
+/**
+ * classify() for two voices of three: when a third voice sounds below both, their fourth is
+ * consonant (Fux p.71 reckons from the bass), and so is their tritone where `tritone` allows it.
+ * fs_reference.classify_over.
+ */
+export function classifyOver(
+  iv: Interval,
+  a: Pitch,
+  b: Pitch,
+  floor: Pitch | null | undefined,
+  tritone: boolean,
+): ConsonanceClass {
+  if (floor && midi(floor) < Math.min(midi(a), midi(b))) {
+    if (iv.simple === 4 && iv.quality === "P") return "imperfect";
+    if (
+      tritone &&
+      (iv.simple === 4 || iv.simple === 5) &&
+      (iv.quality === "A" || iv.quality === "d") &&
+      iv.semis % 12 === 6
+    )
+      return "imperfect";
+  }
+  return classify(iv);
+}
+
 /** "1" for a true unison, "8" for octaves and compound octaves, "5" for fifths and compounds. */
 export function perfectClass(iv: Interval): "1" | "5" | "8" | null {
   if (classify(iv) !== "perfect") return null;

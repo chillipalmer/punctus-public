@@ -981,6 +981,45 @@ export const FIFTH_DISSONANT_NEIGHBOUR: Options = [
  * three-voice lines do not keep; `line.minor_sixth_down` for the falling minor sixth.
  */
 export const THREE_META: Readonly<Record<string, ParamMeta>> = {
+  sync_rest: {
+    title: "Rest in a chain of ties (three voices)",
+    what: "Fourth species in three voices: a rest that breaks the chain of tied notes. Fux uses one where a tie is not possible.",
+    group: "Suspensions",
+    rule: "T3S.SYNC.REST",
+    basis: "Fux p.103, Figs.151, 153 (Q116)",
+  },
+  cadence_dim_fifth: {
+    title: "Leading tone in the bass under a diminished fifth",
+    what: "Fourth and fifth species in three voices: the moving bass resolves onto the leading tone at the cadence, a diminished fifth below another voice.",
+    group: "Opening and close",
+    rule: "T3S.CAD.DIM_FIFTH",
+    basis: "Fux Figs.123, 144, 151, 156 (Q117)",
+  },
+  ficta_step_up: {
+    title: "Raised note rising a semitone (three voices)",
+    what: "A sharp outside the cadence that rises a half step, as in Fux's quarters and florid lines in three voices.",
+    group: "Melody",
+    rule: "CP1.MODE.FICTA_NONCADENTIAL",
+    options: [
+      ["suggestion", "Only a suggestion, as Fux writes"],
+      ["", "As anywhere else"],
+    ],
+    basis: "Fux Figs.130, 133, 154, 155, 158 (Q118)",
+  },
+  clausula_bass_step: {
+    title: "Close without a clausula, the bass stepping down",
+    what: "No pair of voices closes by contrary steps, but the bass steps down to the final (Fig.125, the cantus in the bass on E).",
+    group: "Opening and close",
+    rule: "T3.CAD.CLAUSULA",
+    basis: "Fux Fig.125 (Q114)",
+  },
+  whole_fourth: {
+    title: "Whole-note voices a fourth apart",
+    what: "The two whole-note voices a fourth apart, consonant only while the moving voice is below them.",
+    group: "Intervals between the voices",
+    rule: "T3S.WHOLE.FOURTH",
+    basis: "Mann n.4 p.92 (Q121)",
+  },
   direct_outer: {
     title: "Hidden fifths and octaves in the outer voices",
     what: "Similar motion into a perfect interval between the lowest and highest voice. Fux tolerates it there when nothing else is possible.",

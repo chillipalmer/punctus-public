@@ -14,7 +14,8 @@ const I = (cite: string): Source => ({ cite, claim: "I" });
 const P = (cite: string): Source => ({ cite, claim: "P" });
 
 const at = (v: View) => `Bar ${v.bars[0]}`;
-const into = (v: View) => `Bars ${v.bars[0]}–${v.bars[0] + 1}`;
+const into = (v: View) =>
+  v.bars[1] === v.bars[0] ? `Bar ${v.bars[0]}` : `Bars ${v.bars[0]}–${v.bars[1] ?? v.bars[0] + 1}`;
 
 const SHORT: Record<string, string> = {
   P1: "unison",
@@ -36,6 +37,48 @@ const kinds = (detail: string) => {
 };
 
 export const EXPLANATIONS_3V: Record<string, Explanation> = {
+  "T3S.LIGATURE.PLACE": {
+    title: "Tie away from the cadence",
+    message: (v) =>
+      `${at(v)}: the half notes are tied into this bar. In the second species a tie belongs only to the bar before the last, at the cadence.`,
+    why: "Fux allows a ligature in the half notes of three voices only near the end, to avoid a bad unison or an empty octave at the cadence.",
+    sources: [S(`${FUX} pp.87-88`), Sex(`${FUX} Figs.121-123, 126-128`)],
+  },
+  "T3S.LIGATURE.RESOLUTION": {
+    title: "Tied dissonance does not resolve down",
+    message: (v) =>
+      `${at(v)}: the tied note is dissonant on the downbeat and must then step down to a consonance.`,
+    why: "A ligature that clashes on the downbeat is a suspension, and a suspension resolves down by step, as in the fourth species.",
+    sources: [S(`${FUX} p.94`)],
+  },
+  "T3S.SYNC.REST": {
+    title: "Rest in the chain of ties",
+    message: (v) =>
+      `${at(v)}: a rest breaks the chain of tied notes. Fux allows it where a tie is not possible; try to keep the syncopation going.`,
+    why: "Fux keeps a ligature in every bar only where it is possible, and sometimes breaks the chain with a rest.",
+    sources: [S(`${FUX} p.103`), Sex(`${FUX} Figs.151, 153`)],
+  },
+  "T3S.SYNC.OPEN_BAR_REST": {
+    title: "A whole bar of rest at the start",
+    message: () =>
+      "Bar 1: the moving voice rests for a whole bar. Fux accepts it, but shows a better way: let another voice take the bass for that bar.",
+    why: "When the syncopated voice is the bass, a whole bar of rest leaves the opening without its foundation.",
+    sources: [S(`${FUX} p.100`), Sex(`${FUX} Figs.144-145`)],
+  },
+  "T3S.CAD.DIM_FIFTH": {
+    title: "Leading tone in the bass under a diminished fifth",
+    message: (v) =>
+      `${at(v)}: the moving bass resolves onto the leading tone, a diminished fifth below the voice above. Fux writes this at the cadence; your rules mark it.`,
+    why: "At the cadence Fux lets the syncopated bass resolve onto the raised leading tone, even though it stands a diminished fifth below another voice.",
+    sources: [Sex(`${FUX} Figs.123, 144, 151, 156`)],
+  },
+  "T3S.WHOLE.FOURTH": {
+    title: "Whole notes a fourth apart",
+    message: (v) =>
+      `${at(v)}: the two whole-note voices are a fourth apart. That fourth is consonant only while the moving voice is below them both.`,
+    why: "Mann notes that the whole-note part should, if possible, contain only notes consonant with the cantus, since the moving voice cannot always stay below.",
+    sources: [Sed("Mann n.4 p.92")],
+  },
   "T3.PERFECT.PARALLEL": {
     title: "Parallel fifths or octaves",
     message: (v) =>

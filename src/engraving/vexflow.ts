@@ -72,6 +72,13 @@ const MIDDLE_LINE: Record<Voice["clef"], string> = {
   bass: "d/3",
 };
 const restKey = (v: Voice) => MIDDLE_LINE[v.clef];
+/** A whole rest hangs from the fourth line, a third above the middle line. */
+const LETTERS = "cdefgab";
+function wholeRestKey(v: Voice): string {
+  const [l = "b", o = "4"] = restKey(v).split("/");
+  const i = LETTERS.indexOf(l) + 2;
+  return `${LETTERS[i % 7]}/${Number(o) + Math.floor(i / 7)}`;
+}
 
 const keyOf = (p: Pitch, v: Voice) =>
   `${p.step.toLowerCase()}/${p.octave + writtenOctaveShift(v.clef)}`;
@@ -168,7 +175,7 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
           const dotted = eighths === 1.5 || eighths === 3 || eighths === 6 || eighths === 12;
           if (e.kind === "rest") {
             const rest = new vf.StaveNote({
-              keys: [restKey(voice)],
+              keys: [code === "w" ? wholeRestKey(voice) : restKey(voice)],
               duration: `${code}${dotted ? "d" : ""}r`,
               clef: VF_CLEF[voice.clef],
             });

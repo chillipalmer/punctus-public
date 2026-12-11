@@ -4,7 +4,7 @@
  * docs/counterpoint-rulebook.md; the "why" text paraphrases the sources rather than quoting the
  * modern editions. A test fails if a rule has no entry here.
  */
-import { interval, melodic, motion } from "../music/intervals";
+import { interval, melodic, motion, type Interval } from "../music/intervals";
 import type { Pitch } from "../music/pitch";
 import type { Finding } from "../counterpoint/types";
 import type { Score, Voice } from "../model/types";
@@ -681,10 +681,13 @@ export function viewOf3v(score: Score, f: Finding): View {
       ? named[named.length - 1]
       : (score.voices.filter((v) => v !== hi).at(-1) as Voice | undefined);
   const base = viewOf(score, f);
+  // the note sounding at the bar's downbeat (one voice may move in species 2-5)
   const noteIn = (v: Voice | undefined, bar: number): Pitch | null => {
-    const e = v?.events[bar - 1];
+    const e = v?.events.find((x) => x.onset.n === (bar - 1) * x.onset.d);
     return e?.kind === "note" ? e.pitch : null;
   };
+  // an interval the engine names in the finding's detail ("A4"), heard where it was found
+  const said = /^(P|M|m|A|d)(\d+)$/.exec(String(f.message.args.detail ?? ""));
   return {
     ...base,
     position:
@@ -692,6 +695,11 @@ export function viewOf3v(score: Score, f: Finding): View {
     cpt: (b) => noteIn(hi, b),
     cf: (b) => noteIn(lo, b),
     vertical: (b) => {
+      if (said && b === f.bars[0]) {
+        const size = Number(said[2]);
+        const simple = size === 1 ? 1 : ((size - 2) % 7) + 2;
+        return spokenInterval({ quality: said[1] as Interval["quality"], size, simple, semis: 0 });
+      }
       const a = noteIn(hi, b);
       const c = noteIn(lo, b);
       return a && c ? spokenInterval(interval(a, c)) : "missing interval";
@@ -714,6 +722,47 @@ export function viewOf3v(score: Score, f: Finding): View {
 /** Three voices: the three-voice table, then the family's two-voice rules, naming the voices. */
 function explain3(score: Score, f: Finding): { title: string; text: string; ex: Explanation } {
   const tonal = score.frame.kind === "key";
+  const mvId = score.context?.movingVoiceId;
+  if (mvId && !EXPLANATIONS_3V[f.ruleId] && f.span.voices.includes(mvId)) {
+    // species 2-5: a two-voice rule between the moving voice and one whole-note voice (or the
+    // moving line itself, judged against the cantus): explained as in two voices
+    const cfId = score.context?.cantusVoiceId;
+    const otherId = f.span.voices.find((v) => v !== mvId) ?? cfId;
+    const two = score.voices.filter((v) => v.id === mvId || v.id === otherId);
+    if (two.length === 2) {
+      const sub: Score = {
+        ...score,
+        voices: two.map((v) => ({ ...v, role: v.id === mvId ? "counterpoint" : "cantus" })),
+        context: {
+          ...(score.context as NonNullable<Score["context"]>),
+          cantusVoiceId: otherId as string,
+        },
+      };
+      delete sub.context?.movingVoiceId;
+      const r = explain(sub, f);
+      const idx = score.voices
+        .map((v, i) => (f.span.voices.includes(v.id) ? i : -1))
+        .filter((i) => i >= 0);
+      const words = idx.map((i) => VOICE_WORD[i] ?? "");
+      const who =
+        idx.length === 1
+          ? `${words[0]} voice`
+          : idx.length === 2
+            ? `${words[0]} and ${words[1]} voices`
+            : null;
+      const mvWord = `${VOICE_WORD[score.voices.findIndex((v) => v.id === mvId)] ?? "moving"} voice`;
+      const otherWord = `${VOICE_WORD[score.voices.findIndex((v) => v.id === otherId)] ?? "other"} voice`;
+      let text = r.text
+        .replaceAll("the counterpoint", `the ${mvWord}`)
+        .replaceAll("The counterpoint", `The ${mvWord}`);
+      if (otherId !== cfId)
+        text = text
+          .replaceAll("the cantus", `the ${otherWord}`)
+          .replaceAll("The cantus", `The ${otherWord}`);
+      if (who) text = text.replace(/^((?:Last )?Bars? [\d–]+):/, `$1, ${who}:`);
+      return { ...r, text };
+    }
+  }
   const ex =
     EXPLANATIONS_3V[f.ruleId] ??
     (tonal ? EXPLANATIONS_TN[f.ruleId] : undefined) ??

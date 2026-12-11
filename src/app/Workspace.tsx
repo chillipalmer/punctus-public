@@ -72,9 +72,11 @@ import { isTonal, pinOptions } from "../counterpoint/tonal/score";
 import { floridPinOptions, floridRatio, isFlorid } from "../counterpoint/tonal/floridScore";
 import { isSync, syncPinOptions } from "../counterpoint/tonal/fourthScore";
 import { eventsInBeat, isDivided } from "../counterpoint/tonal/dividedScore";
-import { isThree, partOf } from "../counterpoint/three/score";
+import { isThree, movingPart, partOf } from "../counterpoint/three/score";
 import { pinOptions3 } from "../counterpoint/three/pins";
 import { threeModelFor } from "../library/models";
+import { threeSpeciesModelFor } from "../library/threeSpecies";
+import type { MovingSpecies } from "../counterpoint/three/species";
 import { pinOf } from "../model/operations";
 import { keyName, keyOf } from "../counterpoint/tonal/key";
 
@@ -334,11 +336,21 @@ export function Workspace({
   const threeCantus = isThree(state.score)
     ? partOf(state.score, state.score.context?.cantusVoiceId ?? "")
     : null;
+  const threeMoving = threeCantus ? movingPart(state.score) : null;
   const model =
     state.score.frame.kind === "key"
       ? null
       : threeCantus
-        ? threeModelFor(work.current.source, threeCantus)
+        ? threeMoving &&
+          typeof state.score.context?.species === "number" &&
+          state.score.context.species > 1
+          ? threeSpeciesModelFor(
+              work.current.source,
+              threeCantus,
+              state.score.context.species as MovingSpecies,
+              threeMoving,
+            )
+          : threeModelFor(work.current.source, threeCantus)
         : exerciseKind === "above" || exerciseKind === "below"
           ? (modelsFor(
               work.current.source,
@@ -968,6 +980,16 @@ export function Workspace({
           sub: `${keyName(k)}${w ? `, ${w.top}/${w.bottom}` : ""}, the cantus ${at}, judged by the chord the three voices make`,
         };
       }
+      const sp = state.score.context?.species;
+      if (threeMoving && (sp === 2 || sp === 3 || sp === 4 || sp === 5)) {
+        const name = ["", "", "Second", "Third", "Fourth", "Fifth"][sp];
+        const what = ["", "", "half notes", "quarters", "ligatures", "a florid line"][sp];
+        return {
+          eyebrow: "Species counterpoint · Three voices",
+          title: `${name} species in three voices`,
+          sub: `The cantus ${at}, ${what} in the ${threeMoving} voice, whole notes in the other`,
+        };
+      }
       return {
         eyebrow: "Species counterpoint · Three voices",
         title: "First species in three voices",
@@ -1102,6 +1124,7 @@ export function Workspace({
           pulse: pulse === 3 || pulse === 4 ? pulse : 2,
           voices: three ? 3 : 2,
           ...(threeCantus ? { part: threeCantus } : {}),
+          ...(threeMoving ? { moving: threeMoving } : {}),
         }}
         classExercises={cls?.exercises ?? []}
         ownFinished={ownFinished}

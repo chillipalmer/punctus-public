@@ -7,6 +7,8 @@
  */
 import {
   classify,
+  classifyOver,
+  type Floor,
   interval,
   intervalName,
   melodic,
@@ -164,6 +166,7 @@ export function analyse2(
   fragment = false,
   params: Params2 = DEFAULT_PARAMS2,
   beats: 2 | 3 = 2,
+  floor: Floor | null = null,
 ): Analysis2 {
   const F: Finding2[] = [];
   const deferred = new Set<string>();
@@ -193,6 +196,12 @@ export function analyse2(
     const [lo, up] = lowUp(e);
     return interval(lo, up);
   };
+
+  /** classify(), reckoned from the third voice where there is one (three voices). */
+  const vclass = (e: { bar: number; pitch: Pitch | null }, iv: Interval) =>
+    floor
+      ? classifyOver(iv, cf[e.bar] as Pitch, e.pitch as Pitch, floor.pitches[e.bar], floor.tritone)
+      : classify(iv);
 
   const complete = !fragment && evs.every((e) => e.pitch !== null || e.rest) && bars.length === n;
 
@@ -225,7 +234,7 @@ export function analyse2(
     const iv = ivOf(e);
     if (!iv) return;
     const p = e.pitch as Pitch;
-    const diss = classify(iv) === "dissonant";
+    const diss = vclass(e, iv) === "dissonant";
     if (diss && e.beat === 0)
       add("CP2.VERT.DOWNBEAT_DISSONANCE", "error", [e.bar], ivName(iv), [e]);
     if (diss && e.beat >= 1 && ternary && !params.ternary_dissonant_beats.includes(e.beat + 1))

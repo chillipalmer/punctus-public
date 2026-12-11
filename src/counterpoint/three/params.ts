@@ -63,6 +63,33 @@ export interface Params3 {
   leading_tone: Sev;
   /** The two-voice parameters the line rules read in three voices. */
   line: Partial<Params>;
+
+  // ---- one voice moving in species 2-5 (rulebook-three-voice-species.md §5) ----
+  /** The tritone between two voices above the bass counts as consonant (Fux Fig.110). */
+  floor_tritone: boolean;
+  /** T3S.LIGATURE.PLACE: second species: a ligature only into these bars, counted from the end
+   * (2 = the next-to-last bar; Fux pp.87-88, Figs.121-123, 126-128). */
+  ligature_bars: readonly number[];
+  /** T3S.SYNC.REST: fourth species: a rest that breaks the chain of ligatures (Fux p.103). */
+  sync_rest: Sev;
+  /** T3S.SYNC.OPEN_BAR_REST: fourth species: a whole bar of rest at the beginning (Fig.144). */
+  open_bar_rest: Sev;
+  /** Fourth species: a dissonant ligature over a held bass (Fux pp.98-99, Figs.141-142). */
+  pedal_ligature: boolean;
+  /** T3S.CAD.DIM_FIFTH: the moving bass resolves onto the leading tone under a diminished fifth
+   * (Figs.123, 144, 151, 156). */
+  cadence_dim_fifth: Sev;
+  /** CP1.MODE.FICTA_NONCADENTIAL lowered to this where the raised note rises a semitone
+   * (Figs.130, 133, 154, 155, 158). "" = unchanged. */
+  ficta_step_up: Sev | "";
+  /** T3S.WHOLE.FOURTH: the whole-note voices a fourth apart (Mann n.4 p.92). */
+  whole_fourth: Sev;
+  /** T3.TRIAD.SHARE for each moving species (rulebook-three-voice-species.md §4.4). */
+  species_triad_share: Readonly<Record<number, number>>;
+  /** T3.CAD.CLAUSULA where no pair has the clausula but the bass steps down to the final (Fig.125). */
+  clausula_bass_step: Sev;
+  /** Changes to the two-voice species settings in three voices: species → settings. */
+  species_extra: Readonly<Record<number, Readonly<Record<string, unknown>>>>;
 }
 
 /** The line rules fux-literal relaxes in three voices (rulebook-three-voice.md §4.2). */
@@ -107,12 +134,31 @@ export const DEFAULT_PARAMS_3V: Params3 = {
   lt_inner_falls: "suggestion",
   leading_tone: "error",
   line: {},
+  floor_tritone: true,
+  ligature_bars: [2],
+  sync_rest: "off",
+  open_bar_rest: "suggestion",
+  pedal_ligature: true,
+  cadence_dim_fifth: "off",
+  ficta_step_up: "suggestion",
+  whole_fourth: "off",
+  species_triad_share: { 2: 0.4, 3: 0.5, 4: 0.3, 5: 0.5 },
+  clausula_bass_step: "suggestion",
+  species_extra: {},
+};
+
+/** Fux's licences in three voices: a skipped third saves the fifths (Fig.120); the lower
+ * dissonant neighbour (Fig.132 bar 10, Mann n.2 p.92). */
+const FUX_SPECIES_EXTRA = {
+  2: { accented_save_leap: 3 },
+  3: { dissonant_neighbour: "lower" },
 };
 
 const FUX_LITERAL: Params3 = {
   ...DEFAULT_PARAMS_3V,
   line_relax: FUX_RELAX,
   line: { minor_sixth_down: "off", major_sixth_down: "error" },
+  species_extra: FUX_SPECIES_EXTRA,
 };
 
 /** The profiles that judge three voices, by profile id (rulebook-three-voice.md §5). */
@@ -127,6 +173,11 @@ export const PROFILES_3V: Readonly<Record<string, Params3>> = {
     upper_tritone: "suggestion",
     line_relax: {},
     line: { minor_sixth_down: "warning" },
+    sync_rest: "suggestion",
+    cadence_dim_fifth: "warning",
+    ficta_step_up: "",
+    clausula_bass_step: "warning",
+    whole_fourth: "suggestion",
   },
   "kennan-tonal-1to1": {
     ...DEFAULT_PARAMS_3V,

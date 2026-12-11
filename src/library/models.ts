@@ -39,6 +39,8 @@ export interface HistoricalModel {
   figure: string;
   /** The page of Mann 1965 that prints it (Clarke 1854 for Cherubini, the 1890 edition for Prout). */
   page: number;
+  /** The pages of the chapter, where the setting and Fux's comments on it span several. */
+  pages?: string;
   final: string;
   cf: string;
   /** The counterpoint, in the fixture notation of its species. */
@@ -2103,7 +2105,7 @@ export function modelCitation(m: HistoricalModel): string {
     return `Bellermann, Der Contrapunct, p.${m.page}, as reprinted in Schenker, Kontrapunkt I (1910).`;
   if (m.author === "Dubois")
     return `Dubois, Traité de contrepoint et de fugue (1901), ${m.figure}, p.${m.page}; transposed to ${m.final === "A" ? "A minor" : "C major"}.`;
-  return `Fux, Gradus ad Parnassum (1725), ${m.figure}; Mann's translation (1965), p.${m.page}.`;
+  return `Fux, Gradus ad Parnassum (1725), ${m.figure}; Mann's translation (1965), ${m.pages ? `pp.${m.pages}` : `p.${m.page}`}.`;
 }
 
 /** The model as a read-only score. */
@@ -2116,6 +2118,7 @@ export function modelScore(m: HistoricalModel): Score {
       final: m.final,
       cf: m.three.cf,
       voices: { upper: m.three.upper, middle: m.three.middle, lower: m.three.lower },
+      ...(m.species > 1 ? { species: m.species as 2 | 3 | 4 | 5 } : {}),
     });
     // the staves of the exercise it sits beside (src/library/three.ts)
     const voices = score.voices.map((v) =>

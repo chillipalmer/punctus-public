@@ -9,6 +9,8 @@
  */
 import {
   classify,
+  classifyOver,
+  type Floor,
   interval,
   intervalName,
   melodic,
@@ -137,6 +139,7 @@ export function analyse4(
   cfPosition: "lower" | "upper",
   fragment = false,
   params: Params4 = DEFAULT_PARAMS4,
+  floor: Floor | null = null,
 ): Analysis4 {
   const F: Finding4[] = [];
   const deferred = new Set<string>();
@@ -164,9 +167,14 @@ export function analyse4(
     const [lo, up] = lowUp(e);
     return interval(lo, up);
   };
+  /** classify(), reckoned from the third voice where there is one (three voices). */
+  const vclass = (e: { bar: number; pitch: Pitch | null }, iv: Interval) =>
+    floor
+      ? classifyOver(iv, cf[e.bar] as Pitch, e.pitch as Pitch, floor.pitches[e.bar], floor.tritone)
+      : classify(iv);
   const diss = (e: Ev4 | null | undefined) => {
     const iv = ivOf(e);
-    return iv !== null && classify(iv) === "dissonant";
+    return iv !== null && !!e && vclass(e, iv) === "dissonant";
   };
   const direct = (m: string) => m === "similar" || m === "parallel";
 

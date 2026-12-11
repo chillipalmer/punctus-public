@@ -40,7 +40,7 @@ import type { Params3, Sev, Voice3 } from "./params";
 
 export const VOICES: readonly Voice3[] = ["upper", "middle", "lower"];
 /** Every pair of voices, lower-indexed voice first as the reference checker lists them. */
-const PAIRS: readonly (readonly [Voice3, Voice3])[] = [
+export const PAIRS: readonly (readonly [Voice3, Voice3])[] = [
   ["middle", "upper"],
   ["lower", "upper"],
   ["lower", "middle"],
@@ -60,6 +60,10 @@ export interface Finding3 {
   case?: string;
   /** A line rule's last bar, where it spans more than one. */
   end?: number;
+  /** Species 2-5: a motion's first bar (1-based); `at` is the bar it arrives in. */
+  from?: number;
+  /** Species 2-5: the moving voice's notes the finding is about, as (bar, eighth in the bar). */
+  marks?: readonly { bar: number; pos: number }[];
 }
 
 /** Voices sorted low to high by pitch; ties keep the written order lower, middle, upper. */
@@ -252,7 +256,7 @@ interface LineFinding {
  * The two-voice rules of the ordinary table whose id starts with one of `prefixes`, on one added
  * voice and the cantus (fs_reference.analyse), with the profile's settings and `line` on top.
  */
-function lineFindings(
+export function lineFindings(
   final: Step,
   cf: readonly (Pitch | null)[],
   line: readonly (Pitch | null)[],
@@ -318,7 +322,7 @@ function lineFindings(
 const dissonantUpper = (iv: Interval) => (iv.simple === 2 || iv.simple === 7) && iv.size !== 1;
 
 /** Fux's harmonic triad (p.71), the sixth counted as equal to the fifth (Mann n.3 p.72). */
-function hasFullTriad(bass: Pitch, mid: Pitch, top: Pitch): boolean {
+export function hasFullTriad(bass: Pitch, mid: Pitch, top: Pitch): boolean {
   const pcs = new Set([bass, mid, top].map((x) => ((midi(x) % 12) + 12) % 12));
   if (pcs.size < 3) return false;
   const sims = new Set([mid, top].map((x) => interval(bass, x).simple));
@@ -336,7 +340,7 @@ export function clausula(a1: Pitch, b1: Pitch, a2: Pitch, b2: Pitch, finalPc: nu
   return (iv1.simple === 3 || iv1.simple === 6) && classify(iv1) === "imperfect";
 }
 
-const LINE_KEEP_MODAL = ["MEL.", "CP1.MODE."];
+export const LINE_KEEP_MODAL = ["MEL.", "CP1.MODE."];
 
 /** Fux's three-voice first species. `profile` gives the two-voice line rules their settings. */
 export function analyseModal3(
