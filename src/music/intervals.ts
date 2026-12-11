@@ -77,8 +77,17 @@ export function classify(iv: Interval): ConsonanceClass {
  * whether the tritone between the two voices above it counts as consonant.
  */
 export interface Floor {
+  /** The third voice, one note a bar (a voice in whole notes). */
   readonly pitches: readonly (Pitch | null)[];
   readonly tritone: boolean;
+  /** Where the third voice moves too (rulebook-three-voice-mixed.md section 3): the note it
+   * sounds at (bar, eighth in the bar), used instead of `pitches`. */
+  readonly at?: (bar: number, eighth: number) => Pitch | null;
+}
+
+/** The floor under a note struck at (bar, eighth). */
+export function floorAt(floor: Floor, bar: number, eighth: number): Pitch | null {
+  return floor.at ? floor.at(bar, eighth) : (floor.pitches[bar] ?? null);
 }
 
 /**

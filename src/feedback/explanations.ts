@@ -724,7 +724,13 @@ export function viewOf3v(score: Score, f: Finding): View {
 /** Three voices: the three-voice table, then the family's two-voice rules, naming the voices. */
 function explain3(score: Score, f: Finding): { title: string; text: string; ex: Explanation } {
   const tonal = score.frame.kind === "key";
-  const mvId = score.context?.movingVoiceId;
+  // mixed values (Fig.134): a two-voice rule of the half notes is explained as the second species
+  const halvesId = score.context?.halvesVoiceId;
+  const onHalves =
+    !!halvesId &&
+    f.span.voices.includes(halvesId) &&
+    !f.span.voices.includes(score.context?.movingVoiceId ?? "");
+  const mvId = onHalves ? halvesId : score.context?.movingVoiceId;
   if (mvId && !EXPLANATIONS_3V[f.ruleId] && f.span.voices.includes(mvId)) {
     // species 2-5: a two-voice rule between the moving voice and one whole-note voice (or the
     // moving line itself, judged against the cantus): explained as in two voices
@@ -738,9 +744,11 @@ function explain3(score: Score, f: Finding): { title: string; text: string; ex: 
         context: {
           ...(score.context as NonNullable<Score["context"]>),
           cantusVoiceId: otherId as string,
+          ...(onHalves ? { species: 2 as const } : {}),
         },
       };
       delete sub.context?.movingVoiceId;
+      delete sub.context?.halvesVoiceId;
       const r = explain(sub, f);
       const idx = score.voices
         .map((v, i) => (f.span.voices.includes(v.id) ? i : -1))

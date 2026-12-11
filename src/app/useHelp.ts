@@ -15,6 +15,7 @@ import { dividedAnswer, floridAnswer } from "../library/kennan";
 import { libraryAnswer, loadLibraryAnswers } from "../library/libraryAnswers";
 import { threeAnswer } from "../library/three";
 import { threeSpeciesAnswer } from "../library/threeSpecies";
+import { threeMixedAnswer } from "../library/threeMixed";
 import { isThree } from "../counterpoint/three/score";
 import { isDivided } from "../counterpoint/tonal/dividedScore";
 import { isKennan3 } from "../counterpoint/three/kennanScore";
@@ -124,7 +125,7 @@ export function useSolutions(score: Score, asked: boolean): Pending<RankedSoluti
     }
     if (isThree(score)) {
       // three voices: the answer Punctus keeps comes first, then the ones the solver writes now
-      const answer = threeAnswer(score) ?? threeSpeciesAnswer(score);
+      const answer = threeAnswer(score) ?? threeMixedAnswer(score) ?? threeSpeciesAnswer(score);
       if (r === "idle" || r === undefined || !answer) return r;
       const remarks = analyse(answer).findings.filter((f) => f.severity !== "info").length;
       const same = (x: RankedSolution) =>

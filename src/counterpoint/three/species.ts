@@ -167,7 +167,7 @@ export function eventAt(evs: readonly EvS[], bar: number, pos: number): EvS | nu
 }
 
 // Two-voice findings judged by layer 3 instead, or not used in three voices.
-const DROP = [
+export const DROP = [
   "CP1.CLOSE.",
   "CP1.CAD.",
   "CP2.CAD.",
@@ -192,7 +192,7 @@ const DROP = [
   "CP5.VERT.UNISON",
 ];
 // Findings about the moving line itself: taken once, from its pair with the cantus.
-const LINE = [
+export const LINE = [
   "MEL.",
   "CP1.MODE.",
   "CP2.MEL.",
@@ -208,20 +208,21 @@ const LINE = [
   "CP4.SYNC.SHARE",
   "CP4.SYNC.BROKEN_RUN",
 ];
-const starts = (rule: string, list: readonly string[]) => list.some((x) => rule.startsWith(x));
+export const starts = (rule: string, list: readonly string[]) =>
+  list.some((x) => rule.startsWith(x));
 const pcOf = (x: Pitch) => ((midi(x) % 12) + 12) % 12;
 const samePitch = (a: Pitch | null, b: Pitch | null) =>
   !!a && !!b && a.step === b.step && a.alter === b.alter && a.octave === b.octave;
 
-type Snd = Record<Voice3, Pitch | null>;
-interface Moment {
+export type Snd = Record<Voice3, Pitch | null>;
+export interface Moment {
   bar: number;
   pos: number;
   snd: Snd;
 }
 
 /** The sounding voices low to high; ties keep the written order lower, middle, upper. */
-function soundingOf(snd: Snd): [Voice3, Pitch][] {
+export function soundingOf(snd: Snd): [Voice3, Pitch][] {
   const order: Record<Voice3, number> = { lower: 0, middle: 1, upper: 2 };
   return VOICES.flatMap((v) => (snd[v] ? [[v, snd[v]] as [Voice3, Pitch]] : [])).sort(
     (a, b) => midi(a[1]) - midi(b[1]) || order[a[0]] - order[b[0]],
@@ -257,7 +258,7 @@ export function speciesParams(
   return params5(profile.id, extra as Partial<Params5>);
 }
 
-function twoVoice(
+export function twoVoice(
   species: MovingSpecies,
   final: Step,
   cf: readonly (Pitch | null)[],
@@ -662,7 +663,7 @@ export function analyseSpecies3(
 
 /** CP2.PERFECT.ACCENTED where the second downbeat is also reached by similar motion from the
  * weak beat (t3s_reference.accented_similar), saved by a leap of `accented_save_leap` (Fig.120). */
-function accentedSimilar(
+export function accentedSimilar(
   mevs: readonly EvS[],
   wl: readonly (Pitch | null)[],
   n: number,
@@ -707,7 +708,7 @@ function accentedSimilar(
   }
 }
 
-function lastNote(evs: readonly EvS[], bar: number): Pitch | null {
+export function lastNote(evs: readonly EvS[], bar: number): Pitch | null {
   const notes = evs.filter((e) => e.bar === bar && e.pitch);
   return notes.length ? ((notes[notes.length - 1] as EvS).pitch as Pitch) : null;
 }
@@ -722,7 +723,7 @@ export function essential(species: MovingSpecies, pos: number, bar: number, mevs
 }
 
 /** Is voice v dissonant against another sounding voice (reckoned from the bass)? */
-function verticalDissonant(v: Voice3, snd: Snd, p: Params3): boolean {
+export function verticalDissonant(v: Voice3, snd: Snd, p: Params3): boolean {
   const x = snd[v] as Pitch;
   const rest = VOICES.filter((o) => o !== v && snd[o]).map((o) => snd[o] as Pitch);
   for (let k = 0; k < rest.length; k++) {
@@ -756,7 +757,7 @@ function cadenceDimFifth(
 /** The exceptions to CP1.MODE.FICTA_NONCADENTIAL: a raised note that avoids a tritone against
  * another voice; the raised third of the final chord; a raised note rising a semitone
  * (ficta_step_up). Returns the severity to report, or null. */
-function fictaJudged(
+export function fictaJudged(
   at: number,
   severity: Severity,
   evs: Readonly<Record<Voice3, readonly EvS[]>>,
@@ -795,7 +796,7 @@ function fictaJudged(
   return severity;
 }
 
-type AddS = (
+export type AddS = (
   rule: string,
   sev: Sev | "",
   at: number,
@@ -807,7 +808,7 @@ type AddS = (
 ) => void;
 
 /** The progression rules between successive attacks (t3s_reference.progression). */
-function progression(moments: readonly Moment[], n: number, p: Params3, add: AddS) {
+export function progression(moments: readonly Moment[], n: number, p: Params3, add: AddS) {
   for (let k = 0; k + 1 < moments.length; k++) {
     const { bar: b1, pos: p1, snd: cur } = moments[k] as Moment;
     const { bar: b2, pos: p2, snd: nxt } = moments[k + 1] as Moment;
@@ -869,7 +870,7 @@ function progression(moments: readonly Moment[], n: number, p: Params3, add: Add
   }
 }
 
-function crossing(moments: readonly Moment[], p: Params3, add: AddS) {
+export function crossing(moments: readonly Moment[], p: Params3, add: AddS) {
   if (p.crossing === "off") return;
   const seen = new Set<string>();
   for (const { bar, snd } of moments)

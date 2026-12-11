@@ -127,6 +127,9 @@ export interface ExerciseContext {
    * are read, chromatic notes are allowed and judged by Kennan's ch.5 rules.
    */
   chromatic?: boolean;
+  /** Mixed values (rulebook-three-voice-mixed.md, Fux Fig.134), with species 3: the voice in half
+   * notes; `movingVoiceId` is then the voice in quarters and the third is the cantus. */
+  halvesVoiceId?: VoiceId;
   fragment: boolean;
   practiceMode: "guided" | "traditional" | "examination" | "exploration";
   instructions: { text: string; lessonConstraints?: LessonConstraint[] };

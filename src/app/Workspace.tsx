@@ -78,6 +78,7 @@ import type { K3Stage } from "../library/threeKennan";
 import { pinOptions3 } from "../counterpoint/three/pins";
 import { threeModelFor } from "../library/models";
 import { threeSpeciesModelFor } from "../library/threeSpecies";
+import { threeMixedModelFor } from "../library/threeMixed";
 import type { MovingSpecies } from "../counterpoint/three/species";
 import { pinOf } from "../model/operations";
 import { keyName, keyOf } from "../counterpoint/tonal/key";
@@ -343,16 +344,18 @@ export function Workspace({
     state.score.frame.kind === "key"
       ? null
       : threeCantus
-        ? threeMoving &&
-          typeof state.score.context?.species === "number" &&
-          state.score.context.species > 1
-          ? threeSpeciesModelFor(
-              work.current.source,
-              threeCantus,
-              state.score.context.species as MovingSpecies,
-              threeMoving,
-            )
-          : threeModelFor(work.current.source, threeCantus)
+        ? state.score.context?.halvesVoiceId && threeMoving
+          ? threeMixedModelFor(work.current.source, threeCantus, threeMoving)
+          : threeMoving &&
+              typeof state.score.context?.species === "number" &&
+              state.score.context.species > 1
+            ? threeSpeciesModelFor(
+                work.current.source,
+                threeCantus,
+                state.score.context.species as MovingSpecies,
+                threeMoving,
+              )
+            : threeModelFor(work.current.source, threeCantus)
         : exerciseKind === "above" || exerciseKind === "below"
           ? (modelsFor(
               work.current.source,
@@ -1016,6 +1019,13 @@ export function Workspace({
         };
       }
       const sp = state.score.context?.species;
+      const halves = state.score.context?.halvesVoiceId;
+      if (threeMoving && halves)
+        return {
+          eyebrow: "Species counterpoint · Three voices",
+          title: "Mixed values in three voices",
+          sub: `The cantus ${at}, quarters in the ${threeMoving} voice, half notes in the ${partOf(state.score, halves) ?? "other"} voice (Fux, Fig.134)`,
+        };
       if (threeMoving && (sp === 2 || sp === 3 || sp === 4 || sp === 5)) {
         const name = ["", "", "Second", "Third", "Fourth", "Fifth"][sp];
         const what = ["", "", "half notes", "quarters", "ligatures", "a florid line"][sp];
@@ -1071,7 +1081,8 @@ export function Workspace({
   // the footer's one line about where the exercise stands (no findings before they are shown)
   const stageState = (() => {
     const left = summarise(state.score, analysis).emptyBars;
-    const unit = tonal ? (left === 1 ? "note" : "notes") : left === 1 ? "bar" : "bars";
+    // empty notes are counted: in three voices and the tonal stages a bar holds several
+    const unit = tonal || three ? (left === 1 ? "note" : "notes") : left === 1 ? "bar" : "bars";
     const toWrite = left === 0 ? "" : `${left} ${unit} still to write`;
     if (summary?.correct) return "Complete, with no errors.";
     if (summary && summary.counts.error > 0) {
@@ -1160,6 +1171,7 @@ export function Workspace({
           voices: three ? 3 : 2,
           ...(threeCantus ? { part: threeCantus } : {}),
           ...(threeMoving ? { moving: threeMoving } : {}),
+          ...(state.score.context?.halvesVoiceId ? { mixed: true } : {}),
           ...(kennan3
             ? {
                 k3: (/-k3-(\w+)$/.exec(state.score.context?.exerciseId ?? "")?.[1] ??
