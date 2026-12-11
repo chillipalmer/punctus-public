@@ -1,5 +1,6 @@
 // The tonal stage's exercises (docs/rulebook-tonal.md §5): each side offered has a Kennan 1:1
 // solution with no error or warning, found by the solver.
+import { BACH_CHORALES } from "./bachChorales";
 import { describe, expect, it } from "vitest";
 import { analyse } from "../counterpoint/analysis";
 import { parsePitch } from "../music/pitch";
@@ -22,8 +23,12 @@ import {
 
 describe("tonal stage exercises", () => {
   it("are what the Kennan profile offers", () => {
-    expect(libraryFor("kennan-tonal-1to1")).toEqual(KENNAN_OFFER);
-    expect(KENNAN_OFFER.length).toBe(KENNAN_LIBRARY.length + Object.keys(KENNAN_SIDES).length);
+    expect(libraryFor("kennan-tonal-1to1")).toEqual(
+      KENNAN_OFFER.filter((e) => !e.profiles || e.profiles.includes("kennan-tonal-1to1")),
+    );
+    expect(KENNAN_OFFER.length).toBe(
+      KENNAN_LIBRARY.length + BACH_CHORALES.length + Object.keys(KENNAN_SIDES).length,
+    );
     for (const id of Object.keys(KENNAN_SIDES))
       expect(
         TONAL_LIBRARY.some((e) => e.id === id),

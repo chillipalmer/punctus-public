@@ -1,6 +1,6 @@
 # Bach chorale phrases as exercises, with Bach's own answer
 
-Status: draft 1 (2026-12-11), research only. Shared contract: `fixtures/bach-chorales.json` (40 fixtures), checked by `tools/bach_reference.py`. Profiles: Bach practice (`rulebook-bach-practice.md`) and Kennan's tonal profile.
+Status: draft 2 (2026-12-11); in the app (§4). Shared contract: `fixtures/bach-chorales.json` (40 fixtures), checked by `tools/bach_reference.py`. Profiles: Bach practice (`rulebook-bach-practice.md`) and Kennan's tonal profile.
 
 The project owner asked for "Bach's answers wherever possible" (2026-12-11). Bach never set Punctus's cantus, so the exercise has to come from him too. His chorale phrases fit Kennan's note-against-note stage closely: one melody note a beat, two to four bars, a cadence at the fermata. The student is given the melody and writes the bass; Bach's own bass is the kept answer, shown the way Fux's figures are.
 
@@ -17,21 +17,21 @@ The project owner asked for "Bach's answers wherever possible" (2026-12-11). Bac
 3. The phrase is read in the key of its last bass note, major or minor, whichever gives fewer errors.
 4. It is judged as a full exercise: opening and cadence rules apply.
 
-Of the 1,599 phrases in 257 chorales, 196 have no error under Bach practice and 159 under Kennan. Most of the others have a passing note in the bass on the beat, or modulate. Of the 137 clean phrases that the DCML encoding confirms, with 6 to 12 beats, 40 were chosen, one per chorale, for variety: 15 keys (25 major, 15 minor), 35 in 4/4 and 5 in 3/4. Duplicate settings (the same melody and bass in two chorales) were dropped.
+Of the 1,599 phrases in 257 chorales, 196 have no error under Bach practice and 159 under Kennan. Most of the others have a passing note in the bass on the beat, or modulate. Of the 137 clean phrases that the DCML encoding confirms, 129 have 6 to 12 beats, and 90 of those can be answered with no error or warning under Kennan's rules (the solver finds such a bass; the app offers only exercises that can). From these 40 were chosen, one per chorale, for variety: 15 keys (24 major, 16 minor), 36 in 4/4 and 4 in 3/4. Duplicate settings (the same melody and bass in two chorales) were dropped.
 
 ## 3. What the rules find in Bach's answers
 
-* Under Bach practice no answer has an error. The warnings are mostly the distance between soprano and bass (`CP1.SPACING.WIDE`, 51: Bach's bass often lies more than two octaves below), an opening on a chord other than the tonic (`TN.OPEN.TONIC`, 18: most phrases are inner phrases), octaves on a strong beat (`TN.VERT.OCTAVE`, 16) and the share of perfect intervals (14).
-* Under Kennan 6 of the 40 have an error, each a repeated note in the bass (`TN.MEL.REPEAT`): BC-168.6-5, BC-298-1, BC-309-1, BC-320-2, BC-336-2 and BC-391-2.
+* Under Bach practice no answer has an error. The warnings are mostly the distance between soprano and bass (`CP1.SPACING.WIDE`, 45: Bach's bass often lies more than two octaves below), octaves on a strong beat (`TN.VERT.OCTAVE`, 14), the share of perfect intervals (13) and an opening on a chord other than the tonic (`TN.OPEN.TONIC`, 13: most phrases are inner phrases).
+* Under Kennan 5 of the 40 have an error, each a repeated note in the bass (`TN.MEL.REPEAT`): BC-168.6-5, BC-298-1, BC-309-1, BC-320-2 and BC-333-2.
 
-## 4. App plan (after review)
+## 4. In the app
 
-1. A library group "Bach chorales" in the tonal stage: the 40 phrases as metred cantus, the melody above, `kennan: ["above"]`, tagged with their BWV and phrase.
-2. Offered under Bach practice (all 40) and Kennan (the 34 without an error under his rules).
-3. Bach's bass is the exercise's model answer, labelled "Bach's answer", in the solution panel and the model view, like Fux's figures.
-4. Tests: the fixtures through the TS engine under both profiles; one e2e test that loads a chorale and shows Bach's answer.
+Built 2026-12-11 after the project owner's review:
 
-Later: Kennan's three-voice exercise "a middle voice for a chorale melody and bass" (p.161, Workbook p.51), with Bach's alto or tenor as the answer, after the same measurement.
+1. `src/library/bachChorales.ts`: the 40 phrases as metred cantus of the tonal stage (ids `bach-bwv<BWV>-p<phrase>`), the melody above and the bass to write, in a picker group "Bach chorales, with Bach's own answer". Stage I only: the later stages offer only cantus with kept answers.
+2. Offered under Bach practice (all 40) and Kennan's profile (the 35 his rules pass), by the entry's `profiles` (Q140).
+3. Bach's bass is the exercise's model solution ("Bach's own solution"), read-only beside the exercise like Fux's figures (`library/models.ts`, `tonal` models).
+4. Tests: `src/library/bachChorales.test.ts` (the library and the fixtures agree; Bach's answer has no error under Bach practice; what each profile offers), `src/library/kennan.test.ts` (each exercise has a solution free of errors and warnings), `tests/e2e/bachChorales.spec.ts`.
 
 ## 5. Open questions
 
