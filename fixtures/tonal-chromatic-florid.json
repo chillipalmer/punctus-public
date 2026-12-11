@@ -1,0 +1,215 @@
+{
+ "version": "0.1.0",
+ "profile": "kennan-tonal-1to1",
+ "notes": "Chromatic tonal 2:1 (Kennan ch.5), two voices. Format as tonal-florid.json, plus 'chromatic': true. Checked by tools/tn2_reference.py (docs/rulebook-tonal-chromatic.md). All fixtures are original.",
+ "changelog": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-11",
+   "change": "First chromatic 2:1 set: KC1 and KC4 (D minor, Neapolitan) models, spelling, cross relation, resolution."
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "C2-KC1-MODEL",
+   "description": "2:1 below KC1: chromatic passing tones G#3 (to A, under V) and F#3 (to G, under ii6), spelled the way they go (Kennan p.55, p.58 Ex.15b).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.55-59"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "G4 A4 Bb4 A4 | B4 C#5 D5 B4 | C5",
+   "cpt": "C3 E3 F3 D3 E3 G3 F3 A3 G3 G#3 A3 G3 F3 F#3 G3 D3 C3",
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 3
+    }
+   ],
+   "analysis": "I IV V65/IV IV V V/ii ii6 V I"
+  },
+  {
+   "id": "C2-KC4-MODEL",
+   "description": "2:1 above KC4 (D minor, cantus below, original): V6/V with its seventh D5 falling to C#5; N6 (Eb5 over G3) to V (Kennan p.53, p.58).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.53, pp.58-59"
+   ],
+   "key": "D minor",
+   "metre": "3/4",
+   "ratio": 2,
+   "cfPosition": "lower",
+   "chromatic": true,
+   "cf": "D3 C#3 D3 | F3 G3 G#3 | A3 G3 A3 | D3",
+   "cpt": "F4 A4 G4 E4 F4 D4 A4 C5 Bb4 G4 B4 D5 C#5 E5 Eb5 D5 C#5 E5 D5",
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TN2.LINE.ARPEGGIO",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN.HARM.HELD",
+     "severity": "suggestion",
+     "beat": 4
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 8
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 9
+    }
+   ],
+   "analysis": "i V65 i i6 iv V6/V V N6 V i"
+  },
+  {
+   "id": "C2-01-SPELLING",
+   "description": "C2-KC1 with the passing tones spelled Ab3 and Gb3: each must be spelled as the note it leads to (Kennan p.55 Ex.7-8); Ab3 also makes a cross relation with the cantus's A4.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.55"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "G4 A4 Bb4 A4 | B4 C#5 D5 B4 | C5",
+   "cpt": "C3 E3 F3 D3 E3 G3 F3 A3 G3 Ab3 A3 G3 F3 Gb3 G3 D3 C3",
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN.CHROM.SPELLING",
+     "severity": "error",
+     "beat": 5
+    },
+    {
+     "rule": "TN.CROSS_RELATION",
+     "severity": "error",
+     "beat": 5
+    },
+    {
+     "rule": "TN.CHROM.SPELLING",
+     "severity": "error",
+     "beat": 7
+    }
+   ],
+   "analysis": "I IV V65/IV IV V V/ii ii6 V I"
+  },
+  {
+   "id": "C2-02-CROSS-BETWEEN",
+   "description": "Cross relation with a note between: C5 then B4 in the counterpoint, C#4 in the cantus on the next beat (Kennan p.55 Ex.9c).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.55 Ex.9c"
+   ],
+   "key": "G major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "lower",
+   "chromatic": true,
+   "cf": "A3 C#4 D4",
+   "cpt": "C5 B4 A4 G4 F#4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN.CROSS_RELATION",
+     "severity": "error",
+     "beat": 2
+    }
+   ],
+   "analysis": "ii V6/V V"
+  },
+  {
+   "id": "C2-03-RESOLUTION",
+   "description": "2:1: the last note of the beat, F#4 (leading tone of V/V), falls to D4.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.56"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "lower",
+   "chromatic": true,
+   "cf": "C3 D3 G2 C3",
+   "cpt": "E4 C5 A4 F#4 D4 B3 C4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN.CHROM.RESOLUTION",
+     "severity": "error",
+     "beat": 2
+    },
+    {
+     "rule": "TN2.LINE.ARPEGGIO",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.MEL.LEAPS",
+     "severity": "warning",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PARALLEL",
+     "severity": "error",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.PERFECT.DIRECT",
+     "severity": "error",
+     "beat": 3
+    }
+   ],
+   "analysis": "I V/V V I"
+  },
+  {
+   "id": "C2-04-RESOLUTION-MODEL",
+   "description": "The same with F#4 rising to G4.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.56"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "lower",
+   "chromatic": true,
+   "cf": "C3 D3 G2 C3",
+   "cpt": "E4 C5 A4 F#4 G4 B3 C4",
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "TN2.LINE.ARPEGGIO",
+     "severity": "suggestion",
+     "beat": 3
+    }
+   ],
+   "analysis": "I V/V V I"
+  }
+ ]
+}

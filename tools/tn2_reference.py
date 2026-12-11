@@ -28,6 +28,7 @@ from fs_reference import P, Pitch, Finding, interval, melodic, motion, classify 
 from tn_reference import (  # noqa: E402
     Key, parse_key, triad, VOCAB, Reading, TONIC, DOMINANTS, beat_strength, strong, Ctx, rules_at,
     same_harmony, trans_pref, parse_label, melodic_interval_rule, SEV_WEIGHT, FIG,
+    CHROMATIC_VOCAB, applied_rules, leading_role, chromatic_semitone, cross_relations,
 )
 
 # --------------------------------------------------------------------------
@@ -39,11 +40,16 @@ FLORID_VOCAB = {
 }
 
 # The rules that rules_at (1:1) applies and this checker replaces for the counterpoint line
-RESOLVED_HERE = {"TN.LT.RESOLUTION", "TN.SEVENTH.RESOLUTION"}
+RESOLVED_HERE = {"TN.LT.RESOLUTION", "TN.SEVENTH.RESOLUTION", "TN.CHROM.RESOLUTION", "TN.VERT.DOUBLED_LT"}
 
 
 def step(a: Pitch, b: Pitch) -> bool:
     return a.midi != b.midi and interval(a, b).size == 2
+
+
+def cstep(a: Pitch, b: Pitch) -> bool:
+    """A step in a chromatic exercise: a second or a chromatic semitone (C to C#, Kennan p.55)."""
+    return step(a, b) or chromatic_semitone(a, b)
 
 
 def direction(a: Pitch, b: Pitch) -> int:
@@ -66,10 +72,20 @@ class BeatReading:
         return self.reading.label
 
 
-def beat_readings(key: Key, cf: Pitch, notes, cf_position: str, last: bool):
-    """F.READING: every chord that holds the cantus note and at least one consonant chord tone."""
+def beat_readings(key: Key, cf: Pitch, notes, cf_position: str, last: bool, chromatic=False):
+    """F.READING: every chord that holds the cantus note and at least one consonant chord tone.
+
+    chromatic: the altered chords too, when a note of the beat is outside the key or no diatonic
+    chord reads the beat (rulebook-tonal-chromatic.md C.READING)."""
+    out = _beat_readings(key, cf, notes, cf_position, last, FLORID_VOCAB[key.mode])
+    if chromatic and (not out or not all(key.in_key(p) for p in [cf] + list(notes))):
+        out += _beat_readings(key, cf, notes, cf_position, last, CHROMATIC_VOCAB[key.mode])
+    return out
+
+
+def _beat_readings(key, cf, notes, cf_position, last, vocab):
     out = []
-    for ch in FLORID_VOCAB[key.mode]:
+    for ch in vocab:
         rc = ch.role(key, cf)
         if rc is None:
             continue
@@ -91,7 +107,12 @@ def beat_readings(key: Key, cf: Pitch, notes, cf_position: str, last: bool):
             continue
         rp = tones[principal]
         rb, ru = (rc, rp) if cf_position == "lower" else (rp, rc)
+        if ch.name == "N" and rb == "5":
+            continue                         # the Neapolitan in first inversion or root position only
         pref = ch.pref + 0.6 * sum(1 for t in tones if t is None)
+        # a chromatic note is heard as part of the harmony where a chord can hold it (Kennan p.56):
+        # it is read as a non-harmonic tone only where that avoids a warning or an error
+        pref += 5 * SEV_WEIGHT["suggestion"] * sum(1 for p, t in zip(notes, tones) if t is None and not key.in_key(p))
         if rb == "3":
             pref += 0.3
         if rb == "5":
@@ -111,10 +132,12 @@ def beat_readings(key: Key, cf: Pitch, notes, cf_position: str, last: bool):
 # --------------------------------------------------------------------------
 # F.NHT  non-harmonic tones (Kennan pp.39-43)
 # --------------------------------------------------------------------------
-def nht_kind(seq, k):
+def nht_kind(seq, k, chromatic=False):
     """The kind of the non-harmonic tone at position k of the counterpoint line, or None.
 
-    seq: list of (pitch, is_chord_tone) for the whole line (the reading of each beat decided)."""
+    seq: list of (pitch, is_chord_tone) for the whole line (the reading of each beat decided).
+    chromatic: a chromatic semitone counts as a step (chromatic passing and neighbour tones)."""
+    step = cstep if chromatic else globals()["step"]
     x, _ = seq[k]
     p, p_ct = seq[k - 1] if k > 0 else (None, False)
     q, q_ct = seq[k + 1] if k + 1 < len(seq) else (None, False)
@@ -163,8 +186,9 @@ def group(cpt_tokens, n, ratio, prefix=False):
 
 
 def analyse(key: Key, metre: str, ratio: int, cf_bars, cpt_tokens, cf_position, fragment=False, pins=None,
-            prefix=False):
-    """prefix: the first beats of an exercise, every beat full (for the search); no harmony."""
+            prefix=False, chromatic=False):
+    """prefix: the first beats of an exercise, every beat full (for the search); no harmony.
+    chromatic: a chromatic exercise (Kennan ch.5; rulebook-tonal-chromatic.md)."""
     cf = [p for bar in cf_bars for p in bar]
     if prefix:
         cf = cf[:len(cpt_tokens) // ratio]
@@ -186,18 +210,24 @@ def analyse(key: Key, metre: str, ratio: int, cf_bars, cpt_tokens, cf_position, 
             add("TN.MEL.REPEAT", "error", i2 + 1, f"{p}")                   # p.38; p.61 (c)
             continue
         iv, d = melodic(p, q)
-        sev = melodic_interval_rule(iv, d)
+        sev = melodic_interval_rule(iv, d, chromatic)
         if sev:
             add("TN.MEL.INTERVAL", sev, i2 + 1, f"{iv.name} {'up' if d > 0 else 'down'}")
-        if key.mode == "minor":
+        if key.mode == "minor" and not (chromatic and chromatic_semitone(p, q)):
             dg, diff = key.degree(p)
             if dg == 5 and diff == 1 and d < 0:
                 add("TN.MINOR.SIX_SEVEN", "warning", i + 1, f"raised 6th {p} falls")      # p.14
             if dg == 6 and diff == 0 and d > 0:
                 add("TN.MINOR.SIX_SEVEN", "warning", i + 1, f"lowered 7th {p} rises")
     for i, j, p in line:
-        if not key.in_key(p):
+        if not key.in_key(p) and not chromatic:
             add("TN.KEY.CHROMATIC", "error", i + 1, str(p))
+    if chromatic:
+        cpv = [(i * 12 + j * 12 // len(beats[i]), i, p) for i, j, p in line]
+        cfv = [(i * 12, i, p) for i, p in enumerate(cf) if i < len(beats)]
+        for beat, detail in cross_relations(key, [cfv, cpv]):
+            add("TN.CROSS_RELATION", "error", beat + 1, detail)             # p.55 Ex.9
+    step = cstep if chromatic else globals()["step"]       # a chromatic semitone is not a leap
     # step then leap in one direction (p.15 item 5; p.61 Ex.3a; p.64 Ex.8a)
     for k in range(len(line) - 2):
         (i0, _, a), (i1, _, b), (i2, j2, c) = line[k:k + 3]
@@ -211,7 +241,8 @@ def analyse(key: Key, metre: str, ratio: int, cf_bars, cpt_tokens, cf_position, 
         if l1 and l2 and direction(a, b) == direction(b, c):
             if abs(b.midi - a.midi) >= 8 and abs(c.midi - b.midi) >= 8:
                 add("TN2.MEL.LEAPS", "warning", i2 + 1, "two large leaps one way")
-            elif not any(all(ch.role(key, x) for x in (a, b, c)) for ch in FLORID_VOCAB[key.mode]):
+            elif not any(all(ch.role(key, x) for x in (a, b, c))
+                         for ch in FLORID_VOCAB[key.mode] + (CHROMATIC_VOCAB[key.mode] if chromatic else [])):
                 add("TN2.MEL.LEAPS", "warning", i2 + 1, f"{a} {b} {c} outline no chord")
     # after a leap of a sixth or more, turn (p.15 item 4)
     for k in range(len(line) - 2):
@@ -279,7 +310,7 @@ def analyse(key: Key, metre: str, ratio: int, cf_bars, cpt_tokens, cf_position, 
     if have:
         cands = []
         for i in range(n):
-            rs = beat_readings(key, cf[i], beats[i], cf_position, i == n - 1 and not prefix)
+            rs = beat_readings(key, cf[i], beats[i], cf_position, i == n - 1 and not prefix, chromatic)
             pin = pins[i] if pins else None
             if pin:
                 name, fig = parse_label(pin)
@@ -289,9 +320,9 @@ def analyse(key: Key, metre: str, ratio: int, cf_bars, cpt_tokens, cf_position, 
                 else:
                     add("TN.HARM.PIN", "error", i + 1, f"{pin} does not fit")
             cands.append(rs or [None])
-        path = best_path(key, cf, beats, strength, cf_position, fragment, cands)
+        path = best_path(key, cf, beats, strength, cf_position, fragment, cands, chromatic)
         for i in range(n - 1 if prefix else n):
-            for rule, sev, detail in beat_rules(key, cf, beats, strength, cf_position, fragment, path, i):
+            for rule, sev, detail in beat_rules(key, cf, beats, strength, cf_position, fragment, path, i, chromatic):
                 add(rule, sev, i + 1, detail)
         analysis = [r.label if r else "?" for r in path]
     return F, analysis
@@ -308,7 +339,7 @@ def principal_lines(cf, beats, cf_position, path):
     return lower, upper
 
 
-def beat_rules(key, cf, beats, strength, cf_position, fragment, path, i):
+def beat_rules(key, cf, beats, strength, cf_position, fragment, path, i, chromatic=False):
     """Harmony and non-harmonic-tone findings of beat i, given the readings of its neighbours."""
     n = len(cf)
     out = []
@@ -318,9 +349,9 @@ def beat_rules(key, cf, beats, strength, cf_position, fragment, path, i):
     if cur is None:
         out.append(("TN2.BEAT.ESSENTIAL", "error", "no chord holds the cantus note and a consonant counterpoint note"))
     lower, upper = principal_lines(cf, beats, cf_position, path)
-    ctx = Ctx(key, lower, upper, strength, n, fragment)
+    ctx = Ctx(key, lower, upper, strength, n, fragment, chromatic)
     for rule, sev, detail in rules_at(ctx, i, prev and prev.reading, cur and cur.reading, nxt and nxt.reading):
-        if rule not in RESOLVED_HERE:
+        if rule not in RESOLVED_HERE or (rule == "TN.VERT.DOUBLED_LT" and "leading tone of" not in detail):
             out.append((rule, sev, detail))
     if cur is None:
         return out
@@ -328,6 +359,9 @@ def beat_rules(key, cf, beats, strength, cf_position, fragment, path, i):
     for j, p in enumerate(beats[i]):
         if cur.tones[j] is not None and key.is_lt(p) and key.is_lt(cf[i]):
             out.append(("TN.VERT.DOUBLED_LT", "error", str(p)))
+        elif (cur.chord.target is not None and cur.tones[j] == leading_role(cur.chord)
+              and cur.chord.role(key, cf[i]) == leading_role(cur.chord)):
+            out.append(("TN.VERT.DOUBLED_LT", "error", f"leading tone of {cur.label}"))
     # non-harmonic tones of this beat (needs the chord-tone status of the notes either side)
     seq, mine = [], []
     for x in range(max(0, i - 1), min(n, i + 2)):
@@ -341,9 +375,15 @@ def beat_rules(key, cf, beats, strength, cf_position, fragment, path, i):
         p, ct = seq[k]
         if ct:
             continue
-        kind = nht_kind(seq, k)
+        kind = nht_kind(seq, k, chromatic)
         if kind is None:
             out.append(("TN2.NHT.UNRESOLVED", "error", f"{p} is not a chord tone and does not resolve by step"))
+        elif chromatic and not key.in_key(p) and k + 1 < len(seq):
+            q = seq[k + 1][0]
+            iv = interval(p, q)
+            if not (iv.size == 2 and iv.quality == "m"):
+                # spelled by where it goes: raised going up, lowered going down (p.55 Ex.7-8)
+                out.append(("TN.CHROM.SPELLING", "error", f"{p} moves to {q}: spell it as the note it leads to"))
     # the leading tone and the seventh: the last active tone of the beat resolves (pp.13-14, p.21)
     if nxt is not None:
         tonic = TONIC[key.mode]
@@ -362,6 +402,12 @@ def beat_rules(key, cf, beats, strength, cf_position, fragment, path, i):
                 iv, d = melodic(p, q)
                 if not (d < 0 and iv.size == 2):
                     out.append(("TN.SEVENTH.RESOLUTION", "error", f"{p} to {q}"))
+        if cur.chord.target is not None:
+            j = len(beats[i]) - 1
+            moves = [(cf[i], cf[i + 1])]
+            if cur.tones[j] is not None:
+                moves.append((beats[i][j], beats[i + 1][0]))
+            out += [f for f in applied_rules(key, cur.reading, nxt.reading, moves) if f[0] == "TN.CHROM.RESOLUTION"]
     # too many beats of chord tones alone (p.46; p.64)
     if i >= 2 and all(path[x] is not None and all(t is not None for t in path[x].tones) and len(beats[x]) > 1
                       for x in (i - 2, i - 1, i)):
@@ -371,7 +417,7 @@ def beat_rules(key, cf, beats, strength, cf_position, fragment, path, i):
     return out
 
 
-def best_path(key, cf, beats, strength, cf_position, fragment, cands):
+def best_path(key, cf, beats, strength, cf_position, fragment, cands, chromatic=False):
     """Viterbi over pairs of beat readings, as in tn_reference.best_reading."""
     n = len(cf)
 
@@ -380,7 +426,8 @@ def best_path(key, cf, beats, strength, cf_position, fragment, cands):
         path = [None] * n
         for x, r in path_window.items():
             path[x] = r
-        return sum(SEV_WEIGHT[s] for _, s, _ in beat_rules(key, cf, beats, strength, cf_position, fragment, path, i))
+        return sum(SEV_WEIGHT[s] for _, s, _ in beat_rules(key, cf, beats, strength, cf_position, fragment, path, i,
+                                                            chromatic))
 
     # findings of beat i are scored when the reading of beat i+1 is chosen; they look back two
     # beats only through TN2.LINE.ARPEGGIO, which is scored on the readings in the window
@@ -412,7 +459,7 @@ def best_path(key, cf, beats, strength, cf_position, fragment, cands):
 TRIES = int(os.environ.get("TN2_TRIES", "3"))
 
 
-def search(key, metre, ratio, cf_bars, cf_position, lo, hi, limit=5, seed=1):
+def search(key, metre, ratio, cf_bars, cf_position, lo, hi, limit=5, seed=1, chromatic=False):
     """Counterpoints with no error or warning (for writing fixtures), in random order."""
     import random
     rng = random.Random(seed)
@@ -420,13 +467,13 @@ def search(key, metre, ratio, cf_bars, cf_position, lo, hi, limit=5, seed=1):
     n = len(cf)
     lo_m, hi_m = P(lo).midi, P(hi).midi
     from fs_reference import STEPS
-    pool = [p for o in range(1, 7) for st in STEPS for acc in ("", "#")
-            for p in [P(f"{st}{acc}{o}")] if lo_m <= p.midi <= hi_m and key.in_key(p)]
+    pool = [p for o in range(1, 7) for st in STEPS for acc in ("", "#", "b")
+            for p in [P(f"{st}{acc}{o}")] if lo_m <= p.midi <= hi_m and (key.in_key(p) or chromatic)]
     found = []
     bad = ("error", "warning")
 
     def ok_prefix(tokens):
-        F, _ = analyse(key, metre, ratio, cf_bars, tokens, cf_position, prefix=True)
+        F, _ = analyse(key, metre, ratio, cf_bars, tokens, cf_position, prefix=True, chromatic=chromatic)
         last = len(tokens) // ratio
         return not any(f.severity in bad and f.bars[0] < last for f in F) and \
             not any(f.severity in bad and f.bars[0] == last and not f.rule.startswith(("TN2.NHT", "TN.HARM", "TN2.BEAT", "TN.LT", "TN.SEVENTH"))
@@ -442,7 +489,7 @@ def search(key, metre, ratio, cf_bars, cf_position, lo, hi, limit=5, seed=1):
         if beat == n - 1:
             for p in rng.sample(pool, len(pool)):
                 t = tokens + [p]
-                F, an = analyse(key, metre, ratio, cf_bars, t, cf_position)
+                F, an = analyse(key, metre, ratio, cf_bars, t, cf_position, chromatic=chromatic)
                 if not any(f.severity in bad for f in F):
                     found.append((t, an, [f for f in F]))
                     return
@@ -490,7 +537,7 @@ def run_fixtures(path):
     for fx in data["fixtures"]:
         found, analysis = analyse(parse_key(fx["key"]), fx["metre"], fx["ratio"], parse_bars(fx["cf"]),
                                   parse_tokens(fx["cpt"]), fx["cfPosition"], fx.get("fragment", False),
-                                  parse_pins(fx.get("harmony")))
+                                  parse_pins(fx.get("harmony")), chromatic=fx.get("chromatic", False))
         got = {(f.rule, f.severity, f.bars[0]) for f in found}
         exp = {(e["rule"], e["severity"], e["beat"]) for e in fx.get("expect", [])}
         ok = got == exp
@@ -512,16 +559,18 @@ def run_fixtures(path):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    chrom = "--chromatic" in a
+    a = [x for x in a if x != "--chromatic"]
     if a and a[0] == "--analyse":
         k, metre, ratio, pos, cf, cpt = a[1:7]
-        F, an = analyse(parse_key(k), metre, int(ratio), parse_bars(cf), parse_tokens(cpt), pos)
+        F, an = analyse(parse_key(k), metre, int(ratio), parse_bars(cf), parse_tokens(cpt), pos, chromatic=chrom)
         for f in sorted(F, key=lambda f: f.bars):
             print(f.bars[0], f.rule, f.severity, f.detail)
         print("analysis:", " ".join(an or []))
     elif a and a[0] == "--search":
         k, metre, ratio, pos, cf, lo, hi = a[1:8]
         limit = int(a[8]) if len(a) > 8 else 3
-        for t, an, F in search(parse_key(k), metre, int(ratio), parse_bars(cf), pos, lo, hi, limit):
+        for t, an, F in search(parse_key(k), metre, int(ratio), parse_bars(cf), pos, lo, hi, limit, chromatic=chrom):
             print(" ".join(str(p) for p in t), "|", " ".join(an), "|", ", ".join(f"{f.rule}@{f.bars[0]}" for f in F))
     else:
         sys.exit(1 if run_fixtures(a[0] if a else "fixtures/tonal-florid.json") else 0)
