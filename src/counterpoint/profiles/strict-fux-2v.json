@@ -34,7 +34,8 @@
     "open_tonic_chord": false,
     "key_raised_degrees": false,
     "cantus_lt_close": false,
-    "cadence_bass_dominant": false
+    "cadence_bass_dominant": false,
+    "lower_ambitus_error_semis": 0
   },
   "rules": {
     "CP1.VERT.DISSONANCE": {

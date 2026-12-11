@@ -60,24 +60,18 @@ describe("tonal stage exercises", () => {
 
 describe("chromatic exercises (rulebook-tonal-chromatic.md §8)", () => {
   const chromatic = KENNAN_LIBRARY.filter((e) => e.chromatic);
-  it("are the four chromatic cantus, KC1-KC3 in stage I and KC1, KC4 in 2:1", () => {
-    expect(chromatic.map((e) => e.id)).toEqual([
-      "kennan-kc1",
-      "kennan-kc2",
-      "kennan-kc3",
-      "kennan-kc4",
-    ]);
+  it("are the ten chromatic cantus, with 3:1 and 4:1 only where an answer is kept", () => {
+    const ids = Array.from({ length: 10 }, (_, i) => `kennan-kc${i + 1}`);
+    expect(chromatic.map((e) => e.id)).toEqual(ids);
     const side = (e: (typeof chromatic)[number]) => e.kennan?.[0] ?? "above";
-    expect(chromatic.filter((e) => oneToOneOffered(e, side(e))).map((e) => e.id)).toEqual([
-      "kennan-kc1",
-      "kennan-kc2",
-      "kennan-kc3",
-    ]);
-    expect(chromatic.filter((e) => floridRatios(e, side(e)).length).map((e) => e.id)).toEqual([
-      "kennan-kc1",
-      "kennan-kc4",
-    ]);
-    for (const e of chromatic) expect(floridRatios(e, side(e))).not.toContain(3);
+    expect(chromatic.filter((e) => oneToOneOffered(e, side(e))).map((e) => e.id)).toEqual(
+      ids.filter((id) => id !== "kennan-kc4"),
+    );
+    const with_ = (r: 2 | 3 | 4) =>
+      chromatic.filter((e) => floridRatios(e, side(e)).includes(r)).map((e) => e.id);
+    expect(with_(2)).toEqual(ids);
+    expect(with_(3)).toEqual(["kennan-kc1", "kennan-kc2", "kennan-kc4", "kennan-kc5"]);
+    expect(with_(4)).toEqual(["kennan-kc1"]);
   });
   for (const e of chromatic)
     for (const side of e.kennan ?? [])

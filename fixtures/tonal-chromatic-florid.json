@@ -210,6 +210,289 @@
     }
    ],
    "analysis": "I V/V V I"
+  },
+  {
+   "id": "C2-KC5-2TO1-ANSWER",
+   "description": "2:1 below KC5 (F major, original): the answer Punctus keeps, found by the solver (I ii7 iii V42/V V vi IV6 ii V I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "F major",
+   "metre": "3/4",
+   "cfPosition": "upper",
+   "ratio": 2,
+   "chromatic": true,
+   "cf": "A4 Bb4 C5 | B4 C5 A4 | Bb4 G4 E4 | F4",
+   "cpt": "F3 E3 F3 G3 A3 G3 F3 E3 D3 C3 D3 C3 D3 E3 F3 G3 F3 C4 F3",
+   "expect": [],
+   "analysis": "I ii7 iii V42/V V vi IV6 ii V I"
+  },
+  {
+   "id": "C2-KC6-2TO1-ANSWER",
+   "description": "2:1 above KC6 (D major, original): the answer Punctus keeps, found by the solver (I V65/IV IV V6/V V IV6 V65/vi vi ii ii6 V V I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "D major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "ratio": 2,
+   "chromatic": true,
+   "cf": "D3 F#3 G3 G#3 | A3 B3 A#3 B3 | E3 G3 A3 A2 | D3",
+   "cpt": "A4 B4 C5 B4 A4 G4 A4 B4 A4 B4 G4 F4 E4 G4 E4 F#4 E4 F4 E4 F4 E4 D4 E4 D4 F#4",
+   "expect": [],
+   "analysis": "I V65/IV IV V6/V V IV6 V65/vi vi ii ii6 V V I"
+  },
+  {
+   "id": "C2-KC7-2TO1-ANSWER",
+   "description": "2:1 below KC7 (E minor, original): the answer Punctus keeps, found by the solver (i N III V42/V V VI V6 i V i).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "E minor",
+   "metre": "3/4",
+   "cfPosition": "upper",
+   "ratio": 2,
+   "chromatic": true,
+   "cf": "B4 C5 B4 | A#4 B4 G4 | F#4 E4 D#4 | E4",
+   "cpt": "E3 G3 E3 F3 G3 F3 E3 D3 C3 B2 D3 C3 D3 D#3 E3 D3 C3 B2 E3",
+   "expect": [],
+   "analysis": "i N III V42/V V VI V6 i V i"
+  },
+  {
+   "id": "C2-KC8-2TO1-ANSWER",
+   "description": "2:1 above KC8 (Bb major, original): the answer Punctus keeps, found by the solver (I iii IV V65/V V vi V65/vi vi ii7 ii6 V V I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "Bb major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "ratio": 2,
+   "chromatic": true,
+   "cf": "Bb2 D3 Eb3 E3 | F3 G3 F#3 G3 | C3 Eb3 F3 F2 | Bb2",
+   "cpt": "F4 Fb4 Eb4 D4 G4 A4 Bb4 A4 G4 F4 A4 Bb4 B4 C5 Bb4 C5 Bb4 C5 D5 C5 B4 C5 E4 F4 D4",
+   "expect": [],
+   "analysis": "I iii IV V65/V V vi V65/vi vi ii7 ii6 V V I"
+  },
+  {
+   "id": "C2-KC9-2TO1-ANSWER",
+   "description": "2:1 below KC9 (G minor, original): the answer Punctus keeps, found by the solver (i IV6 VI V42/iv iv V6 ii°42 vii°6/V V i64 V V i).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "G minor",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "ratio": 2,
+   "chromatic": true,
+   "cf": "D5 C5 Bb4 B4 | C5 D5 Eb5 C#5 | D5 Bb4 A4 F#4 | G4",
+   "cpt": "G3 F3 E3 F3 D3 Eb3 F3 D3 C3 D3 E3 F#3 G3 F3 E3 G3 A3 D4 C4 D4 C4 D4 C4 D4 G3",
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 9
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 3
+    }
+   ],
+   "analysis": "i IV6 VI V42/iv iv V6 ii°42 vii°6/V V i64 V V i"
+  },
+  {
+   "id": "C2-KC10-2TO1-ANSWER",
+   "description": "2:1 below KC10 (A major, original): the answer Punctus keeps, found by the solver (I ii7 V/V V6 V/ii vii°42/ii V42/ii ii V I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "A major",
+   "metre": "3/4",
+   "cfPosition": "upper",
+   "ratio": 2,
+   "chromatic": true,
+   "cf": "C#5 D5 D#5 | E5 F#5 E5 | A#4 B4 G#4 | A4",
+   "cpt": "A3 B3 A3 B3 C4 B3 A3 G#3 G3 F#3 G3 D3 E3 C3 B2 D3 E3 D3 A3",
+   "expect": [],
+   "analysis": "I ii7 V/V V6 V/ii vii°42/ii V42/ii ii V I"
+  },
+  {
+   "id": "C3-KC1-3TO1-ANSWER",
+   "description": "3:1 below KC1 (C major, original): the answer Punctus keeps, found by the solver (I ii42 V43/IV IV6 V vii°6/ii ii6 V I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "ratio": 3,
+   "chromatic": true,
+   "cf": "G4 A4 Bb4 A4 | B4 C#5 D5 B4 | C5",
+   "cpt": "C4 B3 C4 Db4 C4 A3 G3 E3 F3 G3 A3 C4 A3 G3 Gb3 F3 E3 F3 G3 A3 F3 G3 A3 G3 C4",
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 4
+    }
+   ],
+   "analysis": "I ii42 V43/IV IV6 V vii°6/ii ii6 V I"
+  },
+  {
+   "id": "C4-KC1-4TO1-ANSWER",
+   "description": "4:1 below KC1 (C major, original): the answer Punctus keeps, found by the solver (I6 IV V65/IV IV V7 V7/ii ii6 V I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "ratio": 4,
+   "chromatic": true,
+   "cf": "G4 A4 Bb4 A4 | B4 C#5 D5 B4 | C5",
+   "cpt": "E3 F3 E3 G3 F3 E3 F3 G3 E3 F3 G3 Gb3 F3 E3 D3 C3 G3 E3 F3 E3 A3 G3 E3 G3 F3 E3 D3 F3 G3 Ab3 G3 A3 C3",
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 6
+    }
+   ],
+   "analysis": "I6 IV V65/IV IV V7 V7/ii ii6 V I"
+  },
+  {
+   "id": "C2-KC2-2TO1-ANSWER",
+   "description": "2:1 above KC2 (A minor, original): the answer Punctus keeps, found by the solver (i V43 III iv V6/V V III iv V i).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "ratio": 2,
+   "chromatic": true,
+   "cf": "A3 B3 C4 | D4 D#4 E4 | C4 D4 E4 | A3",
+   "cpt": "A4 C5 D5 E5 F5 E5 F5 E5 G5 F#5 F5 E5 F5 E5 F5 D5 C5 B4 C5",
+   "expect": [],
+   "analysis": "i V43 III iv V6/V V III iv V i"
+  },
+  {
+   "id": "C3-KC2-3TO1-ANSWER",
+   "description": "3:1 above KC2 (A minor, original): the answer Punctus keeps, found by the solver (i ii° III ii°6 V65/V V i6 ii°6 V i).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "ratio": 3,
+   "chromatic": true,
+   "cf": "A3 B3 C4 | D4 D#4 E4 | C4 D4 E4 | A3",
+   "cpt": "C5 B4 C5 D5 E5 F5 E5 F5 G5 B4 C5 B4 A4 Bb4 A4 G#4 A4 B4 A4 B4 C5 B4 C5 D5 G#4 A4 B4 A4",
+   "expect": [
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 8
+    }
+   ],
+   "analysis": "i ii° III ii°6 V65/V V i6 ii°6 V i"
+  },
+  {
+   "id": "C2-KC3-2TO1-ANSWER",
+   "description": "2:1 below KC3 (G major, original): the answer Punctus keeps, found by the solver (I ii iii IV V65/IV IV iii V/V V6 V43 I V I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "G major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "ratio": 2,
+   "chromatic": true,
+   "cf": "B4 C5 D5 E5 | F5 E5 D5 C#5 | D5 C5 B4 A4 | G4",
+   "cpt": "G3 F#3 A3 G3 B3 D4 C4 D4 B3 D4 C4 A3 B3 D4 A3 B3 F#3 G3 A3 B3 G3 B3 D4 F#3 G3",
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 6
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 7
+    }
+   ],
+   "analysis": "I ii iii IV V65/IV IV iii V/V V6 V43 I V I"
+  },
+  {
+   "id": "C3-KC4-3TO1-ANSWER",
+   "description": "3:1 above KC4 (D minor, original): the answer Punctus keeps, found by the solver (i V65 i i6 iv V6/V V ii°6 V i).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "D minor",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "ratio": 3,
+   "chromatic": true,
+   "cf": "D3 C#3 D3 | F3 G3 G#3 | A3 G3 A3 | D3",
+   "cpt": "F4 E4 F4 G4 F4 E4 F4 E4 F4 D4 E4 D4 E4 F4 G4 D4 E4 D4 C#4 D4 C#4 E4 F4 G4 C#4 C4 C#4 D4",
+   "expect": [
+    {
+     "rule": "TN.HARM.HELD",
+     "severity": "suggestion",
+     "beat": 4
+    }
+   ],
+   "analysis": "i V65 i i6 iv V6/V V ii°6 V i"
+  },
+  {
+   "id": "C3-KC5-3TO1-ANSWER",
+   "description": "3:1 below KC5 (F major, original): the answer Punctus keeps, found by the solver (I6 IV6 V6 V42/V V6 vi6 ii7 V6 V I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "F major",
+   "metre": "3/4",
+   "cfPosition": "upper",
+   "ratio": 3,
+   "chromatic": true,
+   "cf": "A4 Bb4 C5 | B4 C5 A4 | Bb4 G4 E4 | F4",
+   "cpt": "A2 F2 A2 D3 E3 D3 E3 F3 E3 F3 D3 F3 E3 D3 C3 F3 E3 D3 G3 A3 F3 E3 D3 E3 C3 D3 C3 F3",
+   "expect": [
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    }
+   ],
+   "analysis": "I6 IV6 V6 V42/V V6 vi6 ii7 V6 V I"
   }
  ]
 }

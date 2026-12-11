@@ -82,7 +82,7 @@ Kennan's chromatic exercises (Workbook pp.15–18) ask for applied chords within
 
 ## 7. Calibration
 
-* Kennan's Ex.15a (private fixture P-KEN-CH-EX15A): his numerals, beat for beat. His bass trips MEL.RANGE.AMBITUS (Ab2–F4, 21 semitones, an error over a twelfth) and CP1.SPACING.WIDE (a seventeenth on beat 14, a warning, as Kennan's "in most cases" within two octaves, p.38). Under the project owner's rule that a master's own practice is allowed in his profile, the ambitus finding is a candidate to relax (Q153).
+* Kennan's Ex.15a (private fixture P-KEN-CH-EX15A): his numerals, beat for beat. His bass trips MEL.RANGE.AMBITUS (Ab2–F4, 21 semitones, an error over a twelfth) and CP1.SPACING.WIDE (a seventeenth on beat 14, a warning, as Kennan's "in most cases" within two octaves, p.38). Under the project owner's rule that a master's own practice is allowed in his profile, a lower voice may now span 21 semitones before the range is an error (Q153, decided 2026-12-11), so Ex.15a's ambitus is a warning.
 * All earlier fixtures pass unchanged: tonal-first 29, tonal-florid 22, tonal-fourth 22, tonal-divided 19, three-voice-kennan 37, three-voice-first 62, three-voice-species 80, bach-practice 22. Chromatic reading is off unless an exercise is flagged.
 * Ex.15b (2:1) is not encoded yet: some of its numerals (V⁻⁷/iii over B) need a closer reading of the scan.
 
@@ -92,9 +92,9 @@ Items 1–3 are built (app PR after this research): `chromatic` on `ExerciseCont
 
 
 1. **Engine.** Port the altered-chord vocabulary, the rules of §§3–4 and the `chromatic` flag to `src/counterpoint/tonal/` (`harmony.ts`, `rules.ts`, `florid.ts`), with parity on both fixture files and near-misses, as for 1:1 and 2:1. Labels with a slash in the numerals row; pins accept them (V65/V).
-2. **Exercises.** A chromatic flag on cantus entries in `src/library/kennan.ts`; the original chromatic cantus KC1–KC4 of the fixtures, offered in Stage I (KC1–KC3) and Stage II 2:1 (KC1, KC4), each with a kept clean answer. In the picker, a "Chromatic" group under the Kennan stages.
+2. **Exercises.** A chromatic flag on cantus entries in `src/library/kennan.ts`; the original chromatic cantus KC1–KC10 (KC1–KC4 from the fixtures, KC5–KC10 added after the owner asked for more), each with a kept clean answer for what it offers: Stage I on all but KC4, Stage II 2:1 on all ten, 3:1 on KC1, KC2, KC4 and KC5, 4:1 on KC1. 3:1 and 4:1 are offered only where the solution search, seeded from the 2:1 answer, found a clean line; it is slow there, so the rest wait for more search time. Every kept answer is also a model fixture (`C1-KC*-ANSWER`, `C2-KC*-ANSWER`, `C3-KC*-3TO1-ANSWER`, `C4-KC1-4TO1-ANSWER`) that the Python checker passes. In the picker, a "Chromatic" group under the Kennan stages.
 3. **Lessons.** Course B lesson 10.4 (applied dominants, spelling, cross relations) and 11.4 (chromatic passing tones), every example a fixture.
-4. **Later.** 3:1 and 4:1, fourth species and divided activity in chromatic exercises (the same reading applies; their non-harmonic tones need the chromatic step); three voices (Kennan pp.149–151, where vii°7 and augmented sixths become possible); modulation (Q147).
+4. **Later.** 3:1 and 4:1 on the remaining cantus, fourth species and divided activity in chromatic exercises (the same reading applies; their non-harmonic tones need the chromatic step); three voices (Kennan pp.149–151, where vii°7 and augmented sixths become possible); modulation (Q147: decided by the project owner as a committed later build, not dropped).
 
 ## 9. Open questions
 

@@ -98,6 +98,16 @@ export const PARAM_META: Readonly<Record<string, ParamMeta>> = {
     max: 28,
     basis: "Kennan p.11; Fux p.79",
   },
+  lower_ambitus_error_semis: {
+    title: "Range of a lower line: error from",
+    what: "For a counterpoint below the cantus, the span in semitones at which the range becomes an error, where it is wider than for an upper line (0: the same).",
+    group: "Melody",
+    rule: "MEL.RANGE.AMBITUS",
+    unit: "semitones",
+    min: 0,
+    max: 28,
+    basis: "Kennan Ex.15a p.59 (Q153)",
+  },
   spacing_warn_semis: {
     title: "Widest spacing",
     what: "How far apart, in semitones, the voices may be before it is a warning.",

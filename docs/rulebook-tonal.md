@@ -163,7 +163,7 @@ Run from the first-species checker with Kennan's values:
 | CP1.MOTION.SIMILAR_SHARE, CP1.PROPORTION.PERFECT | suggestion, warning | pp.20, 31 |
 | MEL.LEAP.RECOVERY | warning after a sixth or more (`leap_recovery_min_semis` 8) | p.15 "after a large leap"; "say of a 6th or more" |
 | MEL.LEAP.CONSECUTIVE_SAME_DIR, MEL.OUTLINE.*, MEL.LEAP.OUTLINE_NO_TURN, MEL.LEAP.RUN | unchanged | pp.14–15 |
-| MEL.RANGE.AMBITUS, MEL.CLIMAX.REPEATED, MEL.STEPWISE.SHARE | unchanged | pp.7, 11, 20 |
+| MEL.RANGE.AMBITUS, MEL.CLIMAX.REPEATED, MEL.STEPWISE.SHARE | unchanged, except that a counterpoint below the cantus is an error only above 21 semitones (`lower_ambitus_error_semis`, Q153; Kennan Ex.15a p.59) | pp.7, 11, 20 |
 
 Switched off, because they belong to the modal frame or to Fux and Kennan does not state them: the mode and cadence rules (CP1.MODE.*, CP1.OPEN.INTERVAL, CP1.CLOSE.INTERVAL, CP1.CAD.*, MEL.LEADING_TONE.SKIP_UP, MEL.CLIMAX.LEADING_TONE), CP1.VERT.DISSONANCE (replaced), CP1.PERFECT.LEAP_INTO_OCTAVE, CP1.UNISON.LEFT_BY_SKIP, CP1.BATTUTA (Kennan allows it, p.37), the cross-relation rules (chromaticism, part 2 onwards), CP1.SPACING.SUSTAINED and .TWELFTH, CP1.OVERLAP, CP1.CROSSING.EXTENDED (replaced), CP1.CLIMAX.COINCIDENT, MEL.FLAT.MIXED, the strict repetition and leap rules (replaced).
 

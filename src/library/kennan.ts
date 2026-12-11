@@ -119,6 +119,48 @@ export const KENNAN_LIBRARY: readonly CantusEntry[] = [
     "D3 C#3 D3 | F3 G3 G#3 | A3 G3 A3 | D3",
     "above",
   ),
+  chromaticOriginal(
+    "kennan-kc5",
+    "F major",
+    "3/4",
+    "A4 Bb4 C5 | B4 C5 A4 | Bb4 G4 E4 | F4",
+    "below",
+  ),
+  chromaticOriginal(
+    "kennan-kc6",
+    "D major",
+    "4/4",
+    "D3 F#3 G3 G#3 | A3 B3 A#3 B3 | E3 G3 A3 A2 | D3",
+    "above",
+  ),
+  chromaticOriginal(
+    "kennan-kc7",
+    "E minor",
+    "3/4",
+    "B4 C5 B4 | A#4 B4 G4 | F#4 E4 D#4 | E4",
+    "below",
+  ),
+  chromaticOriginal(
+    "kennan-kc8",
+    "Bb major",
+    "4/4",
+    "Bb2 D3 Eb3 E3 | F3 G3 F#3 G3 | C3 Eb3 F3 F2 | Bb2",
+    "above",
+  ),
+  chromaticOriginal(
+    "kennan-kc9",
+    "G minor",
+    "4/4",
+    "D5 C5 Bb4 B4 | C5 D5 Eb5 C#5 | D5 Bb4 A4 F#4 | G4",
+    "below",
+  ),
+  chromaticOriginal(
+    "kennan-kc10",
+    "A major",
+    "3/4",
+    "C#5 D5 D#5 | E5 F#5 E5 | A#4 B4 G#4 | A4",
+    "below",
+  ),
 ];
 
 /**
@@ -321,21 +363,50 @@ export const KENNAN_FLORID_ANSWERS: Readonly<Record<string, string>> = {
   "kennan-k10-above-2to1": "B4 A4 B4 A4 G#4 F#4 E4 A4 B4 A4 C#5 E5 G#4 A4 G#4 F#4 E4",
   "kennan-k10-above-3to1":
     "E4 F#4 E4 D#4 E4 D#4 F#4 E4 F#4 E4 D#4 E4 F#4 G#4 A4 E4 F#4 E4 D#4 E4 D#4 E4 C#4 D#4 E4",
-  // chromatic (fixtures/tonal-chromatic-florid.json: C2-KC1-MODEL, C2-KC4-MODEL)
+  // chromatic (fixtures/tonal-chromatic-florid.json: the models C2-KC1/KC4, the rest found by
+  // the solver and kept there as C2/C3/C4-KC*-ANSWER)
   "kennan-kc1-below-2to1": "C3 E3 F3 D3 E3 G3 F3 A3 G3 G#3 A3 G3 F3 F#3 G3 D3 C3",
   "kennan-kc4-above-2to1": "F4 A4 G4 E4 F4 D4 A4 C5 Bb4 G4 B4 D5 C#5 E5 Eb5 D5 C#5 E5 D5",
+  "kennan-kc2-above-2to1": "A4 C5 D5 E5 F5 E5 F5 E5 G5 F#5 F5 E5 F5 E5 F5 D5 C5 B4 C5",
+  "kennan-kc3-below-2to1":
+    "G3 F#3 A3 G3 B3 D4 C4 D4 B3 D4 C4 A3 B3 D4 A3 B3 F#3 G3 A3 B3 G3 B3 D4 F#3 G3",
+  "kennan-kc5-below-2to1": "F3 E3 F3 G3 A3 G3 F3 E3 D3 C3 D3 C3 D3 E3 F3 G3 F3 C4 F3",
+  "kennan-kc6-above-2to1":
+    "A4 B4 C5 B4 A4 G4 A4 B4 A4 B4 G4 F4 E4 G4 E4 F#4 E4 F4 E4 F4 E4 D4 E4 D4 F#4",
+  "kennan-kc7-below-2to1": "E3 G3 E3 F3 G3 F3 E3 D3 C3 B2 D3 C3 D3 D#3 E3 D3 C3 B2 E3",
+  "kennan-kc8-above-2to1":
+    "F4 Fb4 Eb4 D4 G4 A4 Bb4 A4 G4 F4 A4 Bb4 B4 C5 Bb4 C5 Bb4 C5 D5 C5 B4 C5 E4 F4 D4",
+  "kennan-kc9-below-2to1":
+    "G3 F3 E3 F3 D3 Eb3 F3 D3 C3 D3 E3 F#3 G3 F3 E3 G3 A3 D4 C4 D4 C4 D4 C4 D4 G3",
+  "kennan-kc10-below-2to1": "A3 B3 A3 B3 C4 B3 A3 G#3 G3 F#3 G3 D3 E3 C3 B2 D3 E3 D3 A3",
+  "kennan-kc1-below-3to1":
+    "C4 B3 C4 Db4 C4 A3 G3 E3 F3 G3 A3 C4 A3 G3 Gb3 F3 E3 F3 G3 A3 F3 G3 A3 G3 C4",
+  "kennan-kc2-above-3to1":
+    "C5 B4 C5 D5 E5 F5 E5 F5 G5 B4 C5 B4 A4 Bb4 A4 G#4 A4 B4 A4 B4 C5 B4 C5 D5 G#4 A4 B4 A4",
+  "kennan-kc4-above-3to1":
+    "F4 E4 F4 G4 F4 E4 F4 E4 F4 D4 E4 D4 E4 F4 G4 D4 E4 D4 C#4 D4 C#4 E4 F4 G4 C#4 C4 C#4 D4",
+  "kennan-kc5-below-3to1":
+    "A2 F2 A2 D3 E3 D3 E3 F3 E3 F3 D3 F3 E3 D3 C3 F3 E3 D3 G3 A3 F3 E3 D3 E3 C3 D3 C3 F3",
+  "kennan-kc1-below-4to1":
+    "E3 F3 E3 G3 F3 E3 F3 G3 E3 F3 G3 Gb3 F3 E3 D3 C3 G3 E3 F3 E3 A3 G3 E3 G3 F3 E3 D3 F3 G3 Ab3 G3 A3 C3",
   "kennan-k10-above-4to1":
     "E5 B4 A4 B4 E4 A4 B4 A4 G#4 F#4 A4 B4 C#5 B4 A4 B4 E4 F#4 E4 D#4 F#4 E4 D#4 E4 C#4 E4 D#4 E4 C#4 E4 D#4 C#4 G#4",
 };
 
 /**
- * The kept 1:1 answer of each chromatic cantus (fixtures/tonal-chromatic.json, C1-KC1/2/3-MODEL):
- * the search writes diatonic lines only, so these are the answers "Show solutions" can give.
+ * The kept 1:1 answer of each chromatic cantus: KC1-KC3 the models of fixtures/tonal-chromatic.json,
+ * the rest found by the solver and kept there as C1-KC*-ANSWER (checked by the reference too).
  */
 export const KENNAN_CHROMATIC_ANSWERS: Readonly<Record<string, string>> = {
   "kennan-kc1-below": "E3 F3 E3 F3 G3 A3 F3 G3 C3",
   "kennan-kc2-above": "C5 D5 E5 B4 A4 G#4 A4 B4 G#4 A4",
   "kennan-kc3-below": "G3 A3 B3 C4 B3 C4 B3 A3 F#3 A3 G3 D4 G3",
+  "kennan-kc5-below": "A2 D3 E3 F3 E3 F3 G3 E3 C3 F3",
+  "kennan-kc6-above": "D5 C5 B4 D5 C#5 B4 C#5 D5 C#5 E5 E4 A4 F#4",
+  "kennan-kc7-below": "E3 F#3 G3 F#3 D#3 C#3 D3 C3 B2 E3",
+  "kennan-kc8-above": "F4 Ab4 G4 Bb4 A4 G4 A4 Bb4 A4 G4 D4 F4 D4",
+  "kennan-kc9-below": "Bb3 A3 G3 F3 Eb3 Bb3 Ab3 A3 F#3 E3 F#3 D3 G3",
+  "kennan-kc10-below": "A3 B3 B#3 C#4 B3 E3 F#3 D3 E3 A3",
 };
 
 /** Is a cantus offered in stage I on this side? A chromatic one only with a kept answer. */

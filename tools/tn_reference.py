@@ -556,6 +556,7 @@ KENNAN = Params(
     max_parallel_imperfect_run=4,      # "three or four times in succession" (p.37)
     leap_recovery_min_semis=8,         # "after a large leap", "say of a 6th or more" (p.15)
     consecutive_perfect_contrary="error",   # Gauldin 18c pp.46-47 (Q2); Kennan is silent
+    lower_ambitus_error_semis=21,      # his bass spans more: Ex.15a p.59 (Q153, project owner 2026-12-11)
 )
 
 
