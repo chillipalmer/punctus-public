@@ -359,7 +359,7 @@ def analyse(fx, params=PARAMS):
             if a.start % p == 0 and a.end - a.start == 1 and b.start == a.end and b.end - b.start >= 3 \
                     and beat_of(b.start) < n - 1:
                 add("TND.RHYTHM.SNAP", params.snap, beat_of(a.start) + 1, v, f"{a.pitch} {b.pitch}")  # p.77
-        for vv, lo, hi in T3P.ranges:
+        for vv, lo, hi in t3.ranges_of(T3P):
             if vv == v:
                 out = [nt for nt in line if not (P(lo).midi <= nt.pitch.midi <= P(hi).midi)]
                 if out:

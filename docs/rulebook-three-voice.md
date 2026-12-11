@@ -95,12 +95,14 @@ Kennan's progression, 6/4, leading-tone, seventh and cadence rules (`TN.HARM.*`,
 | `TN3.SEVENTH.DOUBLED` | `seventh_doubled` (error) | The seventh doubled | Ex.19c [S] |
 | `TN.PERFECT.DIM_TO_PERFECT` | error | d5→P5 involving the bass; between the upper voices it is acceptable | Ex.21 [S] |
 | `TN.MEL.REPEAT` / `TN3.MEL.REPEAT_MIDDLE` | error / `repeat_middle` (suggestion) | A repeated note: outer voices as in two voices; the middle voice "only where a change of note is awkward or impossible" | p.38, p.159 [S] |
-| `TN3.RANGE` | `range_sev` (warning) | Top C4–A5, middle F3–E5, bottom E2–C4 | Ex.22 [S-ex] |
+| `TN3.RANGE` | `range_sev` (warning) | Top C4–A5, middle F3–E5, bottom E2–C4 (E2–D4 with the harmonic bass) | Ex.22 [S-ex]; Ex.25 |
 | `TN3.LT.INNER` | `lt_inner_falls` (suggestion) | At the final cadence the middle voice's leading tone falls to the fifth of the tonic | [I] (Q108) |
 | `T3.CROSSING` | error | p.38 "should not cross", carried over [I] (Q110) | |
 | `T3.VERT.UNISON` | warning | As two voices (Q7) | |
 
 The doubling rules depend on the reading: B-D-D in C major reads charitably as vii° with a doubled third (no finding) rather than V6 without its root (a warning). The student who means V6 pins it and sees `TN3.CHORD.DOUBLED_FIFTH` (fixture `T3-K1-DOUBLED_FIFTH`, **Q109**).
+
+**Harmonic bass** (`harmonic_bass`, on for `kennan-tonal-1to1`). Kennan's text gives the bass no more freedom than the other voices, but his own models do. In Ex.2 (p.36, two voices) the bass leaps on 4 of 8 moves and the cantus on 2. In Ex.25 (p.160, the basis of his 2:1, 3:1 and 4:1 conversions) the bass leaps on 5 of 8 moves (two sixths, a fifth, a rising arpeggio) and reaches D4, while the top voice leaps twice (thirds) and the middle three times. Ex.24 (p.160) notes that its bass "does not move stepwise". With the setting on, the lower voice is not judged by `MEL.LEAP.RUN`, `MEL.STEPWISE.SHARE` or `MEL.RANGE.AMBITUS`, and its `TN3.RANGE` top is D4. Leap sizes, leap recovery, consecutive leaps one way and outlines are judged as before: none of his models breaks them. Under the old settings Ex.25's bass drew two suggestions and two warnings; with the harmonic bass it is clean (checked against a private encoding; the example itself is copyrighted and not in the repo). The upper voices keep every rule (fixtures `T3-K1-HARMONIC_BASS`, `-OFF`, `T3-F-BASS_D4`, `T3-F-BASS_E4`; **Q130**).
 
 The two-voice interval rules that existed only to make two notes imply a chord (`TN.VERT.OCTAVE`, `TN.VERT.FIFTH`, `CP1.PROPORTION.PERFECT`, `CP1.MOTION.SIMILAR_SHARE`) are not used in three voices: the third note supplies the harmony.
 
@@ -126,6 +128,7 @@ The two-voice interval rules that existed only to make two notes imply a chord (
 | `overlap` | off | suggestion | off |
 | `upper_spacing` | off | off | suggestion |
 | `range_sev` | off | off | warning |
+| `harmonic_bass` | – | – | yes |
 | `repeat_middle` | – | – | suggestion |
 | `no_third`, `doubled_fifth`, `doubled_fifth_contrary`, `doubled_third` | – | – | error, warning, suggestion, suggestion |
 | `seventh_no_third`, `seventh_bare`, `seventh_doubled` | – | – | suggestion, error, error |

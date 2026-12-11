@@ -189,6 +189,7 @@ Status: Phase 0 draft 3 (2026-12-03); second-species questions Q20–Q28 and thi
 | Q127 | A leading tone held in one voice while another passes through it? | Kennan's doubling rules (p.24, pp.156–157) speak of chords; a passing note does not have to resolve to the tonic. | `TN.VERT.DOUBLED_LT` only where two voices strike the leading tone together. | Keep. |
 | Q128 | Where do the given voices come from? | Kennan's Workbook exercises (pp.45–56) are copyrighted; its middle-voice exercise uses a chorale melody and bass (p.51). | Punctus's own three-voice 1:1 answers and metred cantus. Public-domain chorale melodies and basses (Bach's four-part chorales) could follow. | Keep for the app; add chorales later. |
 | Q129 | The three-voice version of a four-part chorale (p.162 item 3)? | Needs four-voice input. | Not offered. | Add with four voices. |
+| Q130 | Does Kennan's bass leap more freely than the upper voices? | His text has no such rule; his ranges (Ex.22) treat all voices alike. His own models leap more in the bass (Ex.2 p.36: 4 of 8 moves against 2; Ex.25 p.160: 5 of 8 with two sixths, reaching D4), and Ex.24 says the bass "does not move stepwise". Ex.15 p.46 leaps more in the top voice. | `harmonic_bass` on: no leap-run, stepwise-share or ambitus finding in the lower voice, bottom range to D4; leap sizes unchanged. Three voices only; Ex.2's two-voice bass already passes. | Decided by the project owner (2026-12-11). |
 
 ## Source gaps to close
 
