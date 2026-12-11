@@ -128,7 +128,7 @@ Strict keeps the two-voice line warnings of its species (Fux's three-voice lines
 
 `npm run oracle` and CI run `python3 -I tools/t3s_reference.py fixtures/three-voice-species.json`.
 
-Fig.134 (quarters, halves and whole notes together) is not in this set (Q113).
+Fig.134 (quarters, halves and whole notes together) is not in this set: see `rulebook-three-voice-mixed.md` and `fixtures/three-voice-mixed.json` (Q113).
 
 ## 7. Open questions
 
@@ -146,5 +146,5 @@ Q112–Q121 in `open-questions.md`, each with a default the checker already uses
 
 ## 9. Later milestones (not in this scope)
 
-* Fig.134's mixed values (Q113).
+* Fig.134's mixed values (Q113): researched in `rulebook-three-voice-mixed.md` (2026-12-11).
 * Kennan's three-voice exercises (pp.160–162): suspensions, conversion of 1:1 to 2:1, 3:1 and 4:1, a middle voice between given outer voices, two voices under a given melody: researched in `rulebook-three-voice-kennan.md` (2026-12-11).

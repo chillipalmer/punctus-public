@@ -261,9 +261,12 @@ def analyse2(final: str, cf, bars, cf_position: str, fragment: bool = False, par
 
 
     def vclass(e, iv):
-        if floor is None or e.bar >= len(floor):
+        if floor is None or (not callable(floor) and e.bar >= len(floor)):
             return classify(iv)
-        return classify_over(iv, cf[e.bar], e.pitch, floor[e.bar], floor_tritone)
+        # floor: one note a bar (a whole-note voice), or a function of the event for a third voice
+        # that moves too (rulebook-three-voice-mixed.md section 3)
+        under = floor(e) if callable(floor) else floor[e.bar]
+        return classify_over(iv, cf[e.bar], e.pitch, under, floor_tritone)
 
     complete = not fragment and all(e.pitch is not None or e.rest for e in evs) and len(bars) == n
 

@@ -1,0 +1,797 @@
+{
+ "version": "0.1.0",
+ "profile": "fux-literal, strict (per fixture)",
+ "notes": "Three voices with mixed values (Fux, Gradus Part II ch.3, p.93, Fig.134): one voice in quarters, one in half notes, the cantus in whole notes. 'voices' holds the upper, middle and lower written parts in scientific pitch (C4 = middle C); 'cf' names the cantus. The moving voices are written with values ('x/d': 1 whole, 2 half, 4 quarter; 'r' rest; '~' the previous note tied over), bars separated by '|'; the cantus one note per bar. In 'expect', 'at' is the 1-based bar and 'voices' the voice or pair the finding belongs to. 'params' overrides profile settings. Checked by tools/t3m_reference.py (docs/rulebook-three-voice-mixed.md).",
+ "changelog": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-11",
+   "change": "First set: Fux's Fig.134 under fux-literal and strict, and one case for each new rule and setting."
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "X-FUX3-FIG134",
+   "description": "Fux's Fig.134: quarters in the upper voice, half notes in the middle, the cantus in the bass, mode on D. Fux-literal must raise no error or warning. The half notes hold a whole note in the next-to-last bar (Mann n.4). The quarters against the held half notes use the cambiata twice (bars 8-9: G-F-D-E, F-E-C-D).",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.93 Fig.134"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "lower",
+   "voices": {
+    "upper": "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 A4/4 F4/4 E4/4 | D4/4 Bb3/4 D4/4 E4/4 | F4/4 A4/4 G4/4 F4/4 | E4/4 C4/4 E4/4 F4/4 | G4/4 F4/4 D4/4 E4/4 | F4/4 E4/4 C4/4 D4/4 | E4/4 D4/4 B3/4 C#4/4 | D4/1",
+    "middle": "A3/2 D4/2 | C4/2 A3/2 | B3/2 C#4/2 | D4/2 A3/2 | Bb3/2 G3/2 | A3/2 B3/2 | C4/2 A3/2 | E4/2 B3/2 | D4/2 A3/2 | G3/1 | A3/1",
+    "lower": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "CP2.UNISON.WEAK_EXIT",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower-middle"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "middle"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX3-FIG134-STRICT",
+   "description": "Fig.134 under strict: no error; the warnings are strict's own two-voice settings (dissonant outlines, three octaves on downbeats, the unison left by a skip, B-natural and B-flat close together, the raised note inside the line).",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.93 Fig.134"
+   ],
+   "profile": "strict",
+   "final": "D",
+   "cf": "lower",
+   "voices": {
+    "upper": "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 A4/4 F4/4 E4/4 | D4/4 Bb3/4 D4/4 E4/4 | F4/4 A4/4 G4/4 F4/4 | E4/4 C4/4 E4/4 F4/4 | G4/4 F4/4 D4/4 E4/4 | F4/4 E4/4 C4/4 D4/4 | E4/4 D4/4 B3/4 C#4/4 | D4/1",
+    "middle": "A3/2 D4/2 | C4/2 A3/2 | B3/2 C#4/2 | D4/2 A3/2 | Bb3/2 G3/2 | A3/2 B3/2 | C4/2 A3/2 | E4/2 B3/2 | D4/2 A3/2 | G3/1 | A3/1",
+    "lower": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+     "severity": "suggestion",
+     "at": 2,
+     "voices": "upper"
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "warning",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "upper"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "warning",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "T3.VERT.UPPER_TRITONE",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "CP3.MEL.LOWER_THIRD_RECOVERY",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "upper"
+    },
+    {
+     "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "upper"
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "at": 4,
+     "voices": "upper"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "warning",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "at": 5,
+     "voices": "upper"
+    },
+    {
+     "rule": "CP3.MEL.LEAP_AFTER_RUN",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "upper"
+    },
+    {
+     "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "upper"
+    },
+    {
+     "rule": "CP2.UNISON.WEAK_EXIT",
+     "severity": "warning",
+     "at": 7,
+     "voices": "lower-middle"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "middle"
+    },
+    {
+     "rule": "CP3.PERFECT.DOWNBEAT_RUN",
+     "severity": "warning",
+     "at": 8,
+     "voices": "lower-upper"
+    },
+    {
+     "rule": "T3.OVERLAP",
+     "severity": "suggestion",
+     "at": 8,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "T3.OVERLAP",
+     "severity": "suggestion",
+     "at": 9,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "T3.VERT.UPPER_TRITONE",
+     "severity": "suggestion",
+     "at": 10,
+     "voices": "middle-upper"
+    }
+   ]
+  },
+  {
+   "id": "T3M-HELD-LEAP",
+   "description": "Bar 1: the second quarter B-flat 4 is consonant with the cantus (a minor sixth over two octaves) but a minor ninth against the held half note A3, and it is reached by a skip: T3M.VERT.HELD.",
+   "provenance": "original (Fig.134 with one note changed)",
+   "sources": [
+    "Fux/Mann p.93 Fig.134"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "lower",
+   "voices": {
+    "upper": "D4/4 Bb4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 A4/4 F4/4 E4/4 | D4/4 Bb3/4 D4/4 E4/4 | F4/4 A4/4 G4/4 F4/4 | E4/4 C4/4 E4/4 F4/4 | G4/4 F4/4 D4/4 E4/4 | F4/4 E4/4 C4/4 D4/4 | E4/4 D4/4 B3/4 C#4/4 | D4/1",
+    "middle": "A3/2 D4/2 | C4/2 A3/2 | B3/2 C#4/2 | D4/2 A3/2 | Bb3/2 G3/2 | A3/2 B3/2 | C4/2 A3/2 | E4/2 B3/2 | D4/2 A3/2 | G3/1 | A3/1",
+    "lower": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "T3M.VERT.HELD",
+     "severity": "error",
+     "at": 1,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "CP2.UNISON.WEAK_EXIT",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower-middle"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "middle"
+    }
+   ]
+  },
+  {
+   "id": "T3M-STRUCK",
+   "description": "Bar 6: the third quarter A4 strikes with the half note B3 on a minor seventh: T3M.VERT.STRUCK. Where the two moving voices strike together they must agree, as on a downbeat.",
+   "provenance": "original (Fig.134 with one note changed)",
+   "sources": [
+    "Fux/Mann p.93 Fig.134"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "lower",
+   "voices": {
+    "upper": "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 A4/4 F4/4 E4/4 | D4/4 Bb3/4 D4/4 E4/4 | F4/4 A4/4 A4/4 F4/4 | E4/4 C4/4 E4/4 F4/4 | G4/4 F4/4 D4/4 E4/4 | F4/4 E4/4 C4/4 D4/4 | E4/4 D4/4 B3/4 C#4/4 | D4/1",
+    "middle": "A3/2 D4/2 | C4/2 A3/2 | B3/2 C#4/2 | D4/2 A3/2 | Bb3/2 G3/2 | A3/2 B3/2 | C4/2 A3/2 | E4/2 B3/2 | D4/2 A3/2 | G3/1 | A3/1",
+    "lower": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "T3M.VERT.STRUCK",
+     "severity": "error",
+     "at": 6,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "CP2.UNISON.WEAK_EXIT",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower-middle"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "middle"
+    }
+   ]
+  },
+  {
+   "id": "T3M-LOWER-NEIGHBOUR",
+   "description": "Bar 4: F-E-F in the quarters, the E a lower neighbour dissonant against both the cantus D3 and the held half note D4. The third species allows the lower neighbour in three voices (Fig.132 bar 10, Q119), so it passes against the half note too. No new finding.",
+   "provenance": "original (Fig.134 with one note changed)",
+   "sources": [
+    "Fux/Mann p.93 Fig.134",
+    "Fux/Mann p.92 Fig.132, n.2"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "lower",
+   "voices": {
+    "upper": "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 E4/4 F4/4 E4/4 | D4/4 Bb3/4 D4/4 E4/4 | F4/4 A4/4 G4/4 F4/4 | E4/4 C4/4 E4/4 F4/4 | G4/4 F4/4 D4/4 E4/4 | F4/4 E4/4 C4/4 D4/4 | E4/4 D4/4 B3/4 C#4/4 | D4/1",
+    "middle": "A3/2 D4/2 | C4/2 A3/2 | B3/2 C#4/2 | D4/2 A3/2 | Bb3/2 G3/2 | A3/2 B3/2 | C4/2 A3/2 | E4/2 B3/2 | D4/2 A3/2 | G3/1 | A3/1",
+    "lower": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "CP2.UNISON.WEAK_EXIT",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower-middle"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "middle"
+    }
+   ]
+  },
+  {
+   "id": "T3M-UPPER-NEIGHBOUR",
+   "description": "An upper neighbour F4 consonant with the cantus A2 (a minor sixth) but a minor ninth against the held half note E3: T3M.VERT.HELD.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.93 Fig.134"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "lower",
+   "voices": {
+    "upper": "E4/4 F4/4 E4/4 C4/4",
+    "middle": "E3/2 C4/2",
+    "lower": "A2"
+   },
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "T3M.VERT.HELD",
+     "severity": "error",
+     "at": 1,
+     "voices": "middle-upper"
+    }
+   ]
+  },
+  {
+   "id": "T3M-PERFECT-STRUCK",
+   "description": "Fifths between the quarters and the half notes on two successive shared attacks (F3-C4, then A3-E4), by similar motion, with only steps between: T3M.PERFECT.STRUCK, as accented fifths in the second species.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.93 Fig.134",
+    "Fux/Mann p.86 Fig.120"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "lower",
+   "voices": {
+    "upper": "C4/4 D4/4 E4/4 F4/4 | D4/4 C4/4 B3/4 C4/4",
+    "middle": "F3/2 A3/2 | B3/2 G3/2",
+    "lower": "A2 G2"
+   },
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "T3.PERFECT.DIRECT",
+     "severity": "warning",
+     "at": 1,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "T3M.PERFECT.STRUCK",
+     "severity": "error",
+     "at": 1,
+     "voices": "middle-upper"
+    }
+   ]
+  },
+  {
+   "id": "T3M-PERFECT-STRUCK-SAVED",
+   "description": "The same fifths with a skip of a third in the quarters between them (C4-A3), the saving skip of Fig.120: no T3M.PERFECT.STRUCK.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.93 Fig.134",
+    "Fux/Mann p.86 Fig.120"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "lower",
+   "voices": {
+    "upper": "C4/4 A3/4 E4/4 F4/4 | D4/4 C4/4 B3/4 C4/4",
+    "middle": "F3/2 A3/2 | B3/2 G3/2",
+    "lower": "A2 G2"
+   },
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RECOVERY",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "T3.PERFECT.DIRECT",
+     "severity": "warning",
+     "at": 1,
+     "voices": "middle-upper"
+    }
+   ]
+  },
+  {
+   "id": "T3M-FLOOR-BELOW",
+   "description": "Cantus in the upper voice, quarters in the bass. On the first downbeat the half note A3 is a fourth below the cantus D4; the quarter D3 sounds below both, so the fourth is consonant (reckoned from the bass, Fux p.71). No finding.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.71",
+    "Fux/Mann p.93 Fig.134"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "upper",
+   "voices": {
+    "upper": "D4 E4",
+    "middle": "A3/2 F3/2 | G3/2 C4/2",
+    "lower": "D3/4 E3/4 F3/4 D3/4 | C3/4 D3/4 E3/4 D3/4"
+   },
+   "fragment": true,
+   "expect": []
+  },
+  {
+   "id": "T3M-FLOOR-REST",
+   "description": "The same with the quarters entering after a quarter rest: when the half note strikes, nothing sounds below it, so its fourth with the cantus is a dissonance on the downbeat (CP2.VERT.DOWNBEAT_DISSONANCE). The floor is taken at the moment the note is struck.",
+   "provenance": "original",
+   "sources": [
+    "Fux/Mann p.71"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "upper",
+   "voices": {
+    "upper": "D4 E4",
+    "middle": "A3/2 F3/2 | G3/2 C4/2",
+    "lower": "r/4 E3/4 F3/4 D3/4 | C3/4 D3/4 E3/4 D3/4"
+   },
+   "fragment": true,
+   "expect": [
+    {
+     "rule": "CP2.VERT.DOWNBEAT_DISSONANCE",
+     "severity": "error",
+     "at": 1,
+     "voices": "middle-upper"
+    }
+   ]
+  },
+  {
+   "id": "T3M-PARALLEL",
+   "description": "Bar 4: the second quarter A4 makes a fifth with the half note D4, and the next attack moves both voices down to another fifth (F4 over B-flat 3): T3.PERFECT.PARALLEL between adjacent attacks.",
+   "provenance": "original (Fig.134 with one note changed)",
+   "sources": [
+    "Fux/Mann p.93 Fig.134"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "lower",
+   "voices": {
+    "upper": "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 A4/4 F4/4 E4/4 | D4/4 Bb3/4 D4/4 E4/4 | F4/4 A4/4 G4/4 F4/4 | E4/4 C4/4 E4/4 F4/4 | G4/4 F4/4 D4/4 E4/4 | F4/4 E4/4 C4/4 D4/4 | E4/4 D4/4 B3/4 C#4/4 | D4/1",
+    "middle": "A3/2 D4/2 | C4/2 A3/2 | B3/2 C#4/2 | D4/2 Bb3/2 | Bb3/2 G3/2 | A3/2 B3/2 | C4/2 A3/2 | E4/2 B3/2 | D4/2 A3/2 | G3/1 | A3/1",
+    "lower": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "T3.PERFECT.PARALLEL",
+     "severity": "error",
+     "at": 4,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "CP2.UNISON.WEAK_EXIT",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower-middle"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "middle"
+    }
+   ]
+  },
+  {
+   "id": "T3M-WHOLE-ELSEWHERE",
+   "description": "A whole note in the half-note voice in bar 8, not the next-to-last bar: CP2.RHYTHM.WHOLE_NOTE. The quarter D4 on the third beat, reached by a skip, is now a second against the held E4: T3M.VERT.HELD as well.",
+   "provenance": "original (Fig.134 with one bar changed)",
+   "sources": [
+    "Fux/Mann p.93 Fig.134",
+    "Mann p.93 n.4"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "lower",
+   "voices": {
+    "upper": "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 A4/4 F4/4 E4/4 | D4/4 Bb3/4 D4/4 E4/4 | F4/4 A4/4 G4/4 F4/4 | E4/4 C4/4 E4/4 F4/4 | G4/4 F4/4 D4/4 E4/4 | F4/4 E4/4 C4/4 D4/4 | E4/4 D4/4 B3/4 C#4/4 | D4/1",
+    "middle": "A3/2 D4/2 | C4/2 A3/2 | B3/2 C#4/2 | D4/2 A3/2 | Bb3/2 G3/2 | A3/2 B3/2 | C4/2 A3/2 | E4/1 | D4/2 A3/2 | G3/1 | A3/1",
+    "lower": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "CP2.UNISON.WEAK_EXIT",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower-middle"
+    },
+    {
+     "rule": "CP2.RHYTHM.WHOLE_NOTE",
+     "severity": "error",
+     "at": 8,
+     "voices": "middle"
+    },
+    {
+     "rule": "T3M.VERT.HELD",
+     "severity": "error",
+     "at": 8,
+     "voices": "middle-upper"
+    }
+   ]
+  },
+  {
+   "id": "T3M-NO-PENULT-WHOLE",
+   "description": "Fig.134 with the next-to-last whole note not allowed (halves_whole_bars empty, as two-voice fux-literal): CP2.RHYTHM.WHOLE_NOTE in bar 10.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked note by note against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.93 Fig.134",
+    "Mann p.93 n.4"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "lower",
+   "voices": {
+    "upper": "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 A4/4 F4/4 E4/4 | D4/4 Bb3/4 D4/4 E4/4 | F4/4 A4/4 G4/4 F4/4 | E4/4 C4/4 E4/4 F4/4 | G4/4 F4/4 D4/4 E4/4 | F4/4 E4/4 C4/4 D4/4 | E4/4 D4/4 B3/4 C#4/4 | D4/1",
+    "middle": "A3/2 D4/2 | C4/2 A3/2 | B3/2 C#4/2 | D4/2 A3/2 | Bb3/2 G3/2 | A3/2 B3/2 | C4/2 A3/2 | E4/2 B3/2 | D4/2 A3/2 | G3/1 | A3/1",
+    "lower": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "params": {
+    "halves_whole_bars": []
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "CP2.UNISON.WEAK_EXIT",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower-middle"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "middle"
+    },
+    {
+     "rule": "CP2.RHYTHM.WHOLE_NOTE",
+     "severity": "error",
+     "at": 10,
+     "voices": "middle"
+    }
+   ]
+  },
+  {
+   "id": "T3M-LIGATURE-CADENCE",
+   "description": "The half notes tie A3 into the next-to-last bar, a fourth above the bass E3, resolving down to G3 (as Figs.121-123): no new finding.",
+   "provenance": "original (Fig.134 with the cadence changed)",
+   "sources": [
+    "Fux/Mann p.93 Fig.134",
+    "Fux/Mann pp.87-88 Figs.121-123"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "lower",
+   "voices": {
+    "upper": "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 A4/4 F4/4 E4/4 | D4/4 Bb3/4 D4/4 E4/4 | F4/4 A4/4 G4/4 F4/4 | E4/4 C4/4 E4/4 F4/4 | G4/4 F4/4 D4/4 E4/4 | F4/4 E4/4 C4/4 D4/4 | E4/4 D4/4 B3/4 C#4/4 | D4/1",
+    "middle": "A3/2 D4/2 | C4/2 A3/2 | B3/2 C#4/2 | D4/2 A3/2 | Bb3/2 G3/2 | A3/2 B3/2 | C4/2 A3/2 | E4/2 B3/2 | D4/2 A3/2 | ~/2 G3/2 | A3/1",
+    "lower": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "CP2.UNISON.WEAK_EXIT",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower-middle"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "middle"
+    }
+   ]
+  },
+  {
+   "id": "T3M-LIGATURE-PLACE",
+   "description": "A tie in the half notes into bar 5, away from the cadence: T3S.LIGATURE.PLACE. The held A3 also makes the skipped-to quarter B-flat 3 a dissonance against a held note: T3M.VERT.HELD.",
+   "provenance": "original (Fig.134 with one bar changed)",
+   "sources": [
+    "Fux/Mann p.93 Fig.134",
+    "Fux/Mann pp.87-88"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "lower",
+   "voices": {
+    "upper": "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 A4/4 F4/4 E4/4 | D4/4 Bb3/4 D4/4 E4/4 | F4/4 A4/4 G4/4 F4/4 | E4/4 C4/4 E4/4 F4/4 | G4/4 F4/4 D4/4 E4/4 | F4/4 E4/4 C4/4 D4/4 | E4/4 D4/4 B3/4 C#4/4 | D4/1",
+    "middle": "A3/2 D4/2 | C4/2 A3/2 | B3/2 C#4/2 | D4/2 A3/2 | ~/2 G3/2 | A3/2 B3/2 | C4/2 A3/2 | E4/2 B3/2 | D4/2 A3/2 | G3/1 | A3/1",
+    "lower": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "upper"
+    },
+    {
+     "rule": "CP1.MODE.FICTA_NONCADENTIAL",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "middle"
+    },
+    {
+     "rule": "T3M.VERT.HELD",
+     "severity": "error",
+     "at": 5,
+     "voices": "middle-upper"
+    },
+    {
+     "rule": "T3S.LIGATURE.PLACE",
+     "severity": "error",
+     "at": 5,
+     "voices": "middle"
+    },
+    {
+     "rule": "CP2.UNISON.WEAK_EXIT",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "lower-middle"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "middle"
+    }
+   ]
+  }
+ ]
+}
