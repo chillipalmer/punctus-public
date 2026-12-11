@@ -86,6 +86,7 @@ function inputOf(score: Score, parts: FloridParts): FloridInput | null {
     cfPosition: parts.cfPosition,
     fragment: score.context?.fragment ?? false,
     pins: pinsOf(parts.cantus),
+    chromatic: score.context?.chromatic ?? false,
   };
 }
 
@@ -235,6 +236,7 @@ export function floridPrefixDead(
       inp.beats[n - 1] as Pitch[],
       inp.cfPosition,
       true,
+      inp.chromatic ?? false,
     ).some((r) => r.reading.chord.name === tonic && r.reading.bass === "R");
   }
   const beats = [...inp.beats.slice(0, full), ...(head.length ? [head] : [])];
@@ -257,6 +259,7 @@ export function floridPrefixDead(
         inp.beats[i] as Pitch[],
         inp.cfPosition,
         false,
+        inp.chromatic ?? false,
       );
       const pin = inp.pins[i];
       const kept = pin ? rs.filter((r) => matchesPin(r.reading, pin)) : rs;

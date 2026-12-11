@@ -32,6 +32,11 @@ export interface CantusEntry extends Starter {
   metre?: string;
   /** The sides on which a Kennan 1:1 solution exists: the tonal stage offers only those. */
   kennan?: readonly ("above" | "below")[];
+  /**
+   * A chromatic cantus of the tonal stage (rulebook-tonal-chromatic.md): its exercises read
+   * applied chords and the Neapolitan, and allow chromatic notes.
+   */
+  chromatic?: boolean;
   origin: "historical" | "original";
   /** Originals are checked by the rules and the solver, and still need a teacher's review. */
   teacherReviewed: boolean;

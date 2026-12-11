@@ -342,7 +342,7 @@ export const lesson103: Lesson = {
           ],
           "faulty",
         ),
-        "For now the exercises stay **diatonic**: a note outside the key, other than the raised sixth and seventh in minor, is an error. Chromatic notes come in a later stage (Kennan ch.5).",
+        "For now the exercises stay **diatonic**: a note outside the key, other than the raised sixth and seventh in minor, is an error. Chromatic notes come in lesson 10.4 (Kennan ch.5).",
       ],
     },
   ],
@@ -357,5 +357,124 @@ export const lesson103: Lesson = {
     "Kennan p.14 (the minor scales); pp.14–15 (the augmented second)",
     "Kennan p.24 (the leading tone); p.28 (cadence formulas)",
     "Kennan p.37 (the opening)",
+  ],
+};
+
+const CHROM_C = { key: "C major", metre: "4/4", chromatic: true };
+
+export const lesson104: Lesson = {
+  id: "10.4",
+  title: "Chromatic notes: applied chords",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "So far a note outside the key was an error. Kennan's next step lets chromatic notes in, as members of **altered chords**: above all the **applied** (secondary) dominants, a V or V7 of a degree other than the tonic, written V/V, V7/IV, V/ii, and the leading-tone chords vii°/x and vii°7/x (Kennan pp.51–53). The raised note is the applied chord's **leading tone**: it rises a half step to the root of the chord it leads to, its **target** (p.56). Punctus reads these chords only in the chromatic exercises, and writes them with the figure before the slash: V65/IV.",
+        tonal(
+          "ex-10.4-model",
+          "Below KC1 in C major: B♭ in the cantus is the seventh of V65/IV, over E with the tritone, and falls to A over IV; C♯ is the third of V/ii and rises to D over ii6.",
+          "G4 A4 Bb4 A4 | B4 C#5 D5 B4 | C5",
+          "E3 F3 E3 F3 | G3 A3 F3 G3 | C3",
+          { ...CHROM_C, cantus: "upper", harmony: "I6 IV V65/IV IV V V/ii ii6 V I" },
+          [],
+          "good",
+        ),
+        tonal(
+          "ex-10.4-v-of-v",
+          "F♯ over D: V/V, its leading tone rising to G over V.",
+          "E4 F#4 G4",
+          "C3 D3 G2",
+          { ...CHROM_C, cantus: "lower", fragment: true, harmony: "I V/V V" },
+          [],
+          "good",
+        ),
+        tonal(
+          "ex-10.4-resolution",
+          "The same F♯ leaps down to D: the applied leading tone does not rise.",
+          "E4 F#4 D4",
+          "C3 D3 G2",
+          { ...CHROM_C, cantus: "lower", fragment: true },
+          ["CP1.LEAP.SIMULTANEOUS", "CP1.PERFECT.SIMILAR", "TN.CHROM.RESOLUTION"],
+          "faulty",
+        ),
+      ],
+    },
+    {
+      heading: "Spelling and cross relations",
+      body: [
+        "A chromatic note is **spelled by where it goes**: raised (♯ or ♮ for a flat) when it rises, lowered when it falls (Kennan p.55). Each then moves by a half step, a minor second. Spelled the other way, the chord it belongs to is no longer a chord of the key.",
+        tonal(
+          "ex-10.4-semitone",
+          "G, G♯, A in one voice: a chromatic half step, G♯ the third of V42/ii rising to A.",
+          "G4 G#4 A4",
+          "B3 D4 C4",
+          { key: "G major", metre: "4/4", cantus: "lower", fragment: true, chromatic: true },
+          [],
+          "good",
+        ),
+        tonal(
+          "ex-10.4-spelling",
+          "A♯ over E falls to A: the chord, V7/IV, needs B♭, its seventh.",
+          "G4 A#4 A4",
+          "C3 E3 F3",
+          { ...CHROM_C, cantus: "lower", fragment: true },
+          ["TN.MEL.INTERVAL", "TN.VERT.FIFTH", "TN.CHROM.SPELLING"],
+          "faulty",
+        ),
+        "A note and its chromatic alteration belong in the **same voice**. When one voice has C and the other C♯ just after, the clash is a **cross relation**, to be avoided whether or not notes come between (p.55). In minor, the raised and lowered sixth and seventh of the melodic minor are exempt (p.56).",
+        tonal(
+          "ex-10.4-cross",
+          "C in the cantus, then C♯ in the counterpoint on the next beat.",
+          "C5 G4 F4",
+          "E3 C#4 D4",
+          { ...CHROM_C, cantus: "upper", fragment: true },
+          ["MEL.LEAP.RECOVERY", "MEL.OUTLINE.DISSONANT", "TN.CROSS_RELATION"],
+          "faulty",
+        ),
+        tonal(
+          "ex-10.4-same-voice",
+          "The counterpoint has just had C and makes the change itself: no cross relation.",
+          "C5 G4 F4",
+          "C4 C#4 D4",
+          { ...CHROM_C, cantus: "upper", fragment: true },
+          [],
+          "good",
+        ),
+      ],
+    },
+    {
+      heading: "In minor",
+      body: [
+        "In minor the same chords lead to III, iv, V, VI and VII. Over KC2 the cantus's D♯ makes V65/V; the counterpoint's A is its seventh and falls, as every seventh does.",
+        tonal(
+          "ex-10.4-minor",
+          "Above KC2 in A minor: i ii° III ii°6 V65/V V i6 ii°6 V i.",
+          "C5 D5 E5 | B4 A4 G#4 | A4 B4 G#4 | A4",
+          "A3 B3 C4 | D4 D#4 E4 | C4 D4 E4 | A3",
+          {
+            key: "A minor",
+            metre: "3/4",
+            cantus: "lower",
+            chromatic: true,
+            harmony: "i ii° III ii°6 V65/V V i6 ii°6 V i",
+          },
+          [],
+          "good",
+        ),
+        "For now the chromatic exercises stay in one key: applied chords **tonicize** a degree for a moment, but nothing modulates (Kennan pp.53–54).",
+      ],
+    },
+  ],
+  summary: [
+    "A chromatic note belongs to an altered chord: an applied dominant or leading-tone chord, or the Neapolitan.",
+    "The applied leading tone rises a half step to its target; the seventh falls.",
+    "Spell a chromatic note by where it goes: raised going up, lowered going down.",
+    "Keep a note and its alteration in the same voice: avoid cross relations.",
+  ],
+  drills: [ESSENTIAL],
+  sources: [
+    "Kennan pp.51–53 (altered chords)",
+    "Kennan p.55 (spelling; cross relations)",
+    "Kennan pp.56–58 (chromatic notes in two voices)",
   ],
 };

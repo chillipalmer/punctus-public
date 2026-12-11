@@ -122,6 +122,11 @@ export interface ExerciseContext {
   /** Three voices, species 2-5 (rulebook-three-voice-species.md): the voice that moves; the
    * others are in whole notes. */
   movingVoiceId?: VoiceId;
+  /**
+   * A chromatic tonal exercise (rulebook-tonal-chromatic.md): applied chords and the Neapolitan
+   * are read, chromatic notes are allowed and judged by Kennan's ch.5 rules.
+   */
+  chromatic?: boolean;
   /** Mixed values (rulebook-three-voice-mixed.md, Fux Fig.134), with species 3: the voice in half
    * notes; `movingVoiceId` is then the voice in quarters and the third is the cantus. */
   halvesVoiceId?: VoiceId;

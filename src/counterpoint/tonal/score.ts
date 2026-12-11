@@ -138,6 +138,7 @@ export function analyseTonalScore(score: Score, profile: ResolvedProfile): Tonal
       cfPosition: ctx.cfPosition,
       fragment: ctx.fragment,
       pins: pinsOf(ctx.cantusVoice),
+      chromatic: score.context?.chromatic ?? false,
     },
     sev,
   );
@@ -213,6 +214,7 @@ export function partialReading(score: Score, profile: ResolvedProfile): (Reading
         cfPosition: ctx.cfPosition,
         fragment: true,
         pins: pins.slice(i, j),
+        chromatic: score.context?.chromatic ?? false,
       },
       severityOf(profile),
     );
@@ -254,6 +256,7 @@ export function tonalPrefixDead(
       cfPosition: ctx.cfPosition,
       fragment: false,
       pins: pinsOf(ctx.cantusVoice),
+      chromatic: score.context?.chromatic ?? false,
     },
     severityOf(profile),
     filled,
@@ -279,7 +282,7 @@ export function pinOptions(score: Score, beat: number): PinOption[] {
   const key = keyOf(score.frame);
   const seen = new Set<string>();
   const out: (PinOption & { pref: number })[] = [];
-  for (const r of readings(key, lo, hi)) {
+  for (const r of readings(key, lo, hi, score.context?.chromatic ?? false)) {
     const l = label(r);
     if (seen.has(l)) continue;
     seen.add(l);

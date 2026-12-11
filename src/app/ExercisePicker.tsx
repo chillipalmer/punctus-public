@@ -5,6 +5,7 @@ import { counterpointExercise, speciesExercise } from "../library/exercises";
 import {
   dividedOffered,
   floridRatios,
+  oneToOneOffered,
   isTonalProfile,
   kennanExercise,
   syncOffered,
@@ -250,7 +251,9 @@ export function ExercisePicker({
       ? tonal && k3 !== "1:1"
         ? kennan3Stages(e.id).includes(k3)
         : threeOffered(e, profile?.id).length > 0
-      : !florid || floridOffered(e, ratioOf(species, ternary, pulse)),
+      : florid
+        ? floridOffered(e, ratioOf(species, ternary, pulse))
+        : !tonal || oneToOneOffered(e, e.kennan?.[0] ?? "above"),
   );
   const elab = initial?.kind === "elaborate" ? parseElaborate(initial.source) : null;
   const red = initial?.kind === "reduce" ? parseReduce(initial.source) : null;
@@ -691,8 +694,9 @@ export function ExercisePicker({
               ],
               [
                 tonal ? "Punctus originals, in a metre" : "Punctus originals",
-                offered.filter((x) => x.origin === "original"),
+                offered.filter((x) => x.origin === "original" && !x.chromatic),
               ],
+              ["Chromatic (Kennan ch. 5)", offered.filter((x) => x.chromatic)],
             ].map(([label, entries]) =>
               (entries as typeof offered).length === 0 ? null : (
                 <optgroup key={label as string} label={label as string}>

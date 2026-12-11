@@ -16,8 +16,8 @@ import { lesson61, lesson62, lesson63 } from "./unit6";
 import { lesson71, lesson72, lesson73 } from "./unit7";
 import { lesson81, lesson82, lesson83 } from "./unit8";
 import { lesson91, lesson92 } from "./unit9";
-import { lesson101, lesson102, lesson103 } from "./unit10";
-import { lesson111, lesson112, lesson113 } from "./unit11";
+import { lesson101, lesson102, lesson103, lesson104 } from "./unit10";
+import { lesson111, lesson112, lesson113, lesson114 } from "./unit11";
 import { lesson121, lesson122, lesson123, lesson124 } from "./unit12";
 import {
   lesson131,
@@ -99,6 +99,8 @@ export interface Example {
     ratio?: 2 | 3 | 4;
     /** Fourth species: the counterpoint's entering notes, each tied over the beat (Kennan p.65). */
     sync?: boolean;
+    /** A chromatic exercise (rulebook-tonal-chromatic.md): applied chords are read. */
+    chromatic?: boolean;
     /**
      * Divided activity (rulebook-tonal-divided.md): the voices are written one token per pulse
      * ("-" holds, "r" an opening rest), on this 1:1 basis (one note per beat, bars by "|").
@@ -577,8 +579,8 @@ export const UNITS: Unit[] = [
     course: "B",
     title: "Note against note in a key",
     blurb:
-      "Tonal counterpoint after Kennan: the harmony two voices imply, the chords to choose, and how to open and close in a key.",
-    lessons: [lesson101, lesson102, lesson103],
+      "Tonal counterpoint after Kennan: the harmony two voices imply, the chords to choose, how to open and close in a key, and chromatic notes as applied chords.",
+    lessons: [lesson101, lesson102, lesson103, lesson104],
   },
   {
     id: 11,
@@ -586,7 +588,7 @@ export const UNITS: Unit[] = [
     title: "Florid counterpoint in a key",
     blurb:
       "Kennan's second and third species: two, three and four notes against each beat, one chord per beat, and the non-harmonic tones between.",
-    lessons: [lesson111, lesson112, lesson113],
+    lessons: [lesson111, lesson112, lesson113, lesson114],
   },
   {
     id: 12,

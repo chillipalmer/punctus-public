@@ -44,7 +44,10 @@ export const EXPLANATIONS_TN: Record<string, Explanation> = {
   },
   "TN.VERT.DOUBLED_LT": {
     title: "Doubled leading tone",
-    message: (v) => `${at(v)}: the voices double the leading tone.`,
+    message: (v) =>
+      v.detail.startsWith("leading tone of ")
+        ? `${at(v)}: the voices double the leading tone of ${v.detail.slice(16)}, the note that must rise to the chord it leads to.`
+        : `${at(v)}: the voices double the leading tone.`,
     why: "The leading tone must rise to the tonic. Doubled, either one voice fails to resolve or both rise in parallel octaves.",
     sources: [S(`${K} p.24`), S(`${K} p.37`), Sex(`${K} Ex.3e`)],
   },
@@ -196,6 +199,43 @@ export const EXPLANATIONS_TN: Record<string, Explanation> = {
       `${at(v)}: ${v.detail} is not in the key. These exercises are diatonic (in minor, the raised sixth and seventh are allowed).`,
     why: "The first exercises stay in the key; chromatic notes come later.",
     sources: [S("Kennan, Counterpoint Workbook pp.3-8")],
+  },
+  "TN.CHROM.SPELLING": {
+    title: "Chromatic note spelled the wrong way",
+    message: (v) =>
+      v.detail.startsWith("spell as ")
+        ? `${at(v)}: no chord holds this note as written. ${v.detail.replace(/^spell/, "Spell it")}, the note of the chord you mean.`
+        : `${at(v)}: ${v.detail.replace(/^(\S+) moves to (\S+):.*/, "$1 moves to $2")}. A chromatic note is spelled by where it goes: raised when it rises, lowered when it falls, each moving by a half step.`,
+    why: "A raised note leads up and a lowered note leads down, so the spelling shows the direction; the wrong letter turns the half step into an augmented or diminished interval.",
+    sources: [S(`${K} p.55`), Sex(`${K} Ex.7-8`)],
+  },
+  "TN.CHROM.UNEXPLAINED": {
+    title: "Chromatic note no chord explains",
+    message: (v) =>
+      `${at(v)}: ${v.detail.replace("-", " against ")} belongs to no chord of the key and to no applied chord. Use the chromatic note as part of a secondary dominant or leading-tone chord, or the Neapolitan.`,
+    why: "In these exercises a chromatic note is heard as part of an altered chord, most often the dominant or leading-tone chord of another degree; a note that fits none sounds like a wrong note.",
+    sources: [S(`${K} p.56`), S(`${K} pp.51-53`)],
+  },
+  "TN.CHROM.RESOLUTION": {
+    title: "Applied leading tone does not rise",
+    message: (v) =>
+      `${at(v)}: the leading tone of the applied chord goes ${v.detail.replace(/^\S+ to /, "to ")} instead of rising a half step to the root of the chord it leads to.`,
+    why: "The raised note of a secondary dominant is a temporary leading tone: like the leading tone of the key it rises by a half step.",
+    sources: [S(`${K} p.52`), S(`${K} pp.56-58`), Sex(`${K} Ex.11, Ex.15`)],
+  },
+  "TN.CHROM.TARGET": {
+    title: "Applied chord does not reach its goal",
+    message: (v) =>
+      `${at(v)}: ${v.detail.replace(" to ", " moves to ")}. Secondary dominants and leading-tone chords normally go to the chord they belong to (V/V to V).`,
+    why: "Every applied chord in Kennan's examples moves to its target; going elsewhere weakens the sense of key the chord sets up.",
+    sources: [I(`${K} p.52`), Sex(`${K} Ex.4, Ex.11-15`)],
+  },
+  "TN.CROSS_RELATION": {
+    title: "Cross relation",
+    message: (v) =>
+      `${at(v)}: ${v.detail.replace(" / ", " in one voice, then ")} in the other. Keep a note and its chromatic alteration in the same voice.`,
+    why: "A note followed at once by its altered form in another voice sounds harsh and unclear; the voice that has the note should make the change itself.",
+    sources: [S(`${K} p.55`), Sex(`${K} Ex.9-10`)],
   },
 };
 

@@ -86,7 +86,10 @@ Kennan's chromatic exercises (Workbook pp.15–18) ask for applied chords within
 * All earlier fixtures pass unchanged: tonal-first 29, tonal-florid 22, tonal-fourth 22, tonal-divided 19, three-voice-kennan 37, three-voice-first 62, three-voice-species 80, bach-practice 22. Chromatic reading is off unless an exercise is flagged.
 * Ex.15b (2:1) is not encoded yet: some of its numerals (V⁻⁷/iii over B) need a closer reading of the scan.
 
-## 8. In the app (plan)
+## 8. In the app
+
+Items 1–3 are built (app PR after this research): `chromatic` on `ExerciseContext` and the tonal fixture format; `src/counterpoint/tonal/chromatic.test.ts` checks both fixture files and 800 near-misses against the reference checkers; the kept answers are the fixture models (`KENNAN_CHROMATIC_ANSWERS` for 1:1, `KENNAN_FLORID_ANSWERS` for 2:1). The search still writes diatonic lines only, so "Show solutions" lists the kept answer and any diatonic line it finds. The profile keeps version 0.6.0: the five new rules fire only in chromatic exercises, so no earlier judgment changes.
+
 
 1. **Engine.** Port the altered-chord vocabulary, the rules of §§3–4 and the `chromatic` flag to `src/counterpoint/tonal/` (`harmony.ts`, `rules.ts`, `florid.ts`), with parity on both fixture files and near-misses, as for 1:1 and 2:1. Labels with a slash in the numerals row; pins accept them (V65/V).
 2. **Exercises.** A chromatic flag on cantus entries in `src/library/kennan.ts`; the original chromatic cantus KC1–KC4 of the fixtures, offered in Stage I (KC1–KC3) and Stage II 2:1 (KC1, KC4), each with a kept clean answer. In the picker, a "Chromatic" group under the Kennan stages.

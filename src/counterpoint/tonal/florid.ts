@@ -14,7 +14,9 @@ import { practiceCases } from "./practice";
 import { dia, midi, pitchName, type Pitch } from "../../music/pitch";
 import type { Severity } from "../types";
 import {
+  CHROMATIC_VOCAB,
   label,
+  leadingRole,
   matchesPin,
   roleOf,
   TONIC,
@@ -26,7 +28,15 @@ import {
   type Role,
 } from "./harmony";
 import { degreeOf, inKey, isLeadingTone, isTonic, type Key } from "./key";
-import { harmonyAt, leapCase, type SeverityOf, type Strength } from "./rules";
+import {
+  appliedRules,
+  chromaticSemitone,
+  crossRelations,
+  harmonyAt,
+  leapCase,
+  type SeverityOf,
+  type Strength,
+} from "./rules";
 
 /** F.VOCAB: 1:1's chords plus the supertonic seventh (Kennan p.45 Ex.13). */
 export const FLORID_VOCAB: Readonly<Record<Key["mode"], readonly Chord[]>> = {
@@ -36,12 +46,23 @@ export const FLORID_VOCAB: Readonly<Record<Key["mode"], readonly Chord[]>> = {
 
 const DOMINANTS = new Set(["V", "vii°"]);
 /** The 1:1 rules this checker replaces for the counterpoint line. */
-const RESOLVED_HERE = new Set(["TN.LT.RESOLUTION", "TN.SEVENTH.RESOLUTION"]);
+const RESOLVED_HERE = new Set([
+  "TN.LT.RESOLUTION",
+  "TN.SEVENTH.RESOLUTION",
+  "TN.CHROM.RESOLUTION",
+  "TN.VERT.DOUBLED_LT",
+]);
 
-const step = (a: Pitch, b: Pitch): boolean =>
+const diaStep = (a: Pitch, b: Pitch): boolean =>
   Math.abs(dia(a) - dia(b)) === 1 && midi(a) !== midi(b);
+/** A step in a chromatic exercise: a second or a chromatic semitone (C to C♯, Kennan p.55). */
+const cstep = (a: Pitch, b: Pitch): boolean => diaStep(a, b) || chromaticSemitone(a, b);
 const dir = (a: Pitch, b: Pitch): number => Math.sign(midi(b) - midi(a));
-const leap = (a: Pitch, b: Pitch): boolean => !step(a, b) && midi(a) !== midi(b);
+const stepFor = (chromatic: boolean) => (chromatic ? cstep : diaStep);
+const leapFor = (chromatic: boolean) => {
+  const st = stepFor(chromatic);
+  return (a: Pitch, b: Pitch): boolean => !st(a, b) && midi(a) !== midi(b);
+};
 
 /** A beat's chord, with the roles of its principal vertical (for the 1:1 harmony rules). */
 export interface BeatReading {
@@ -52,16 +73,35 @@ export interface BeatReading {
   readonly tones: readonly (Role | null)[];
 }
 
-/** F.READING: every chord that holds the cantus note and at least one consonant chord tone. */
+/**
+ * F.READING: every chord that holds the cantus note and at least one consonant chord tone.
+ * `chromatic`: the altered chords too, when a note of the beat is outside the key or no diatonic
+ * chord reads the beat (rulebook-tonal-chromatic.md C.READING).
+ */
 export function beatReadings(
   key: Key,
   cf: Pitch,
   notes: readonly Pitch[],
   cfPosition: "lower" | "upper",
   last: boolean,
+  chromatic = false,
+): BeatReading[] {
+  const out = beatReadingsFrom(key, cf, notes, cfPosition, last, FLORID_VOCAB[key.mode]);
+  if (chromatic && (out.length === 0 || ![cf, ...notes].every((p) => inKey(key, p))))
+    out.push(...beatReadingsFrom(key, cf, notes, cfPosition, last, CHROMATIC_VOCAB[key.mode]));
+  return out;
+}
+
+function beatReadingsFrom(
+  key: Key,
+  cf: Pitch,
+  notes: readonly Pitch[],
+  cfPosition: "lower" | "upper",
+  last: boolean,
+  vocab: readonly Chord[],
 ): BeatReading[] {
   const out: BeatReading[] = [];
-  for (const ch of FLORID_VOCAB[key.mode]) {
+  for (const ch of vocab) {
     const rc = roleOf(ch, key, cf);
     if (rc === null) continue;
     const tones = notes.map((p) => roleOf(ch, key, p));
@@ -79,7 +119,11 @@ export function beatReadings(
     if (principal === null) continue;
     const rp = tones[principal] as Role;
     const [rb, ru] = cfPosition === "lower" ? [rc, rp] : [rp, rc];
+    if (ch.name === "N" && rb === "5") continue; // the Neapolitan: first inversion or root
     let pref = ch.pref + 0.6 * tones.filter((t) => t === null).length;
+    // a chromatic note is heard as part of the harmony where a chord can hold it (Kennan p.56):
+    // it is read as a non-harmonic tone only where that avoids a warning or an error
+    pref += 5 * 1e2 * notes.filter((p, j) => tones[j] === null && !inKey(key, p)).length;
     if (rb === "3") pref += 0.3;
     if (rb === "5") pref += 1.0;
     if (rb === "3" && ru === "3") pref += 1.0;
@@ -98,7 +142,13 @@ export type NhtKind = "P" | "N" | "Ch" | "App" | "E";
  * F.NHT: the kind of the non-harmonic tone at position k of the line, or null when it is
  * none. `seq` holds each note with whether it is a chord tone under the chosen readings.
  */
-export function nhtKind(seq: readonly (readonly [Pitch, boolean])[], k: number): NhtKind | null {
+export function nhtKind(
+  seq: readonly (readonly [Pitch, boolean])[],
+  k: number,
+  chromatic = false,
+): NhtKind | null {
+  const step = stepFor(chromatic);
+  const leap = leapFor(chromatic);
   const x = (seq[k] as readonly [Pitch, boolean])[0];
   const [p, pCt] = seq[k - 1] ?? [null, false];
   const [q, qCt] = seq[k + 1] ?? [null, false];
@@ -144,6 +194,8 @@ export interface FloridInput {
   prefix?: boolean;
   /** Only the line and the verticals, no harmony (for the solver, inside a beat). */
   lineOnly?: boolean;
+  /** A chromatic exercise (Kennan ch.5; rulebook-tonal-chromatic.md). */
+  chromatic?: boolean;
 }
 
 export interface FloridFinding {
@@ -183,6 +235,7 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
     });
   const { key, ratio, cfPosition, beats, pins } = inp;
   const prefix = inp.prefix ?? false;
+  const chromatic = inp.chromatic ?? false;
   const cf = prefix ? inp.cf.slice(0, beats.length) : inp.cf;
   const n = cf.length;
   const F: FloridFinding[] = [];
@@ -206,7 +259,7 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
       continue;
     }
     const iv = melodic(p, q);
-    const c = leapCase(p, q);
+    const c = leapCase(p, q, chromatic);
     if (c)
       add(
         "TN.MEL.INTERVAL",
@@ -214,7 +267,7 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
         `${iv.quality}${iv.size} ${iv.direction > 0 ? "up" : "down"}`,
         c,
       );
-    if (key.mode === "minor") {
+    if (key.mode === "minor" && !(chromatic && chromaticSemitone(p, q))) {
       const [dg, diff] = degreeOf(key, p);
       if (dg === 5 && diff === 1 && iv.direction < 0)
         add("TN.MINOR.SIX_SEVEN", i + 1, `raised 6th ${pitchName(p)} falls`); // p.14
@@ -222,7 +275,20 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
         add("TN.MINOR.SIX_SEVEN", i + 1, `lowered 7th ${pitchName(p)} rises`);
     }
   }
-  for (const [i, , p] of filled) if (!inKey(key, p)) add("TN.KEY.CHROMATIC", i + 1, pitchName(p));
+  if (!chromatic) {
+    for (const [i, , p] of filled) if (!inKey(key, p)) add("TN.KEY.CHROMATIC", i + 1, pitchName(p));
+  } else {
+    const cpv = filled.map(
+      ([i, j, p]) =>
+        [i * 12 + Math.floor((j * 12) / (beats[i] as unknown[]).length), i, p] as const,
+    );
+    const cfv = cf.flatMap((p, i) => (i < beats.length ? [[i * 12, i, p] as const] : []));
+    for (const [beat, detail] of crossRelations(key, [cfv, cpv]))
+      add("TN.CROSS_RELATION", beat + 1, detail); // p.55 Ex.9
+  }
+  // a chromatic semitone is not a leap
+  const step = stepFor(chromatic);
+  const leap = leapFor(chromatic);
   for (let k = 0; k + 2 < line.length; k++) {
     const [, , a] = line[k] as [number, number, Pitch | null];
     const [, , b] = line[k + 1] as [number, number, Pitch | null];
@@ -237,7 +303,9 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
       if (Math.abs(midi(b) - midi(a)) >= 8 && Math.abs(midi(c) - midi(b)) >= 8)
         add("TN2.MEL.LEAPS", i2 + 1, "two large leaps one way");
       else if (
-        !FLORID_VOCAB[key.mode].some((ch) => [a, b, c].every((x) => roleOf(ch, key, x) !== null))
+        ![...FLORID_VOCAB[key.mode], ...(chromatic ? CHROMATIC_VOCAB[key.mode] : [])].some((ch) =>
+          [a, b, c].every((x) => roleOf(ch, key, x) !== null),
+        )
       )
         add("TN2.MEL.LEAPS", i2 + 1, `${names} outline no chord`);
     }
@@ -332,7 +400,14 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
   if (!have || n === 0 || inp.lineOnly) return { findings: practice(F), reading: null };
   const fragment = prefix || inp.fragment;
   const cands = cf.map((c, i) => {
-    let rs = beatReadings(key, c, beats[i] as Pitch[], cfPosition, i === n - 1 && !prefix);
+    let rs = beatReadings(
+      key,
+      c,
+      beats[i] as Pitch[],
+      cfPosition,
+      i === n - 1 && !prefix,
+      chromatic,
+    );
     const pin = pins[i];
     if (pin) {
       const keep = rs.filter((r) => matchesPin(r.reading, pin));
@@ -407,6 +482,7 @@ function beatRules(ctx: Ctx, path: readonly (BeatReading | null)[], i: number): 
     cfPosition,
     fragment: ctx.fragment,
     pins: [],
+    chromatic: inp.chromatic ?? false,
   };
   for (const f of harmonyAt(
     hctx,
@@ -418,14 +494,25 @@ function beatRules(ctx: Ctx, path: readonly (BeatReading | null)[], i: number): 
     cur?.reading ?? null,
     nxt?.reading ?? null,
   ))
-    if (!RESOLVED_HERE.has(f.rule)) out.push(f);
+    if (
+      !RESOLVED_HERE.has(f.rule) ||
+      (f.rule === "TN.VERT.DOUBLED_LT" && !f.detail.includes("leading tone of"))
+    )
+      out.push(f);
   if (cur === null) return out;
+  const chromatic = inp.chromatic ?? false;
   const notes = beats[i] as Pitch[];
   const c = cf[i] as Pitch;
   // the leading tone is never doubled (p.24, p.37), wherever in the beat
   notes.forEach((p, j) => {
     if (cur.tones[j] !== null && isLeadingTone(key, p) && isLeadingTone(key, c))
       push("TN.VERT.DOUBLED_LT", pitchName(p));
+    else if (
+      cur.reading.chord.target !== undefined &&
+      cur.tones[j] === leadingRole(cur.reading.chord) &&
+      roleOf(cur.reading.chord, key, c) === leadingRole(cur.reading.chord)
+    )
+      push("TN.VERT.DOUBLED_LT", `leading tone of ${label(cur.reading)}`);
   });
   // non-harmonic tones of this beat (they need the chord tones either side)
   const seq: [Pitch, boolean][] = [];
@@ -439,11 +526,22 @@ function beatRules(ctx: Ctx, path: readonly (BeatReading | null)[], i: number): 
   }
   for (const k of mine) {
     const [p, ct] = seq[k] as [Pitch, boolean];
-    if (!ct && nhtKind(seq, k) === null)
+    if (ct) continue;
+    if (nhtKind(seq, k, chromatic) === null)
       push(
         "TN2.NHT.UNRESOLVED",
         `${pitchName(p)} is not a chord tone and does not resolve by step`,
       );
+    else if (chromatic && !inKey(key, p) && k + 1 < seq.length) {
+      const q = (seq[k + 1] as [Pitch, boolean])[0];
+      const iv = interval(p, q);
+      // spelled by where it goes: raised going up, lowered going down (p.55 Ex.7-8)
+      if (!(iv.size === 2 && iv.quality === "m"))
+        push(
+          "TN.CHROM.SPELLING",
+          `${pitchName(p)} moves to ${pitchName(q)}: spell it as the note it leads to`,
+        );
+    }
   }
   // the leading tone and the seventh: the last active tone of the beat resolves (pp.13-14, p.21)
   if (nxt !== null) {
@@ -474,6 +572,14 @@ function beatRules(ctx: Ctx, path: readonly (BeatReading | null)[], i: number): 
         if (!(iv.direction < 0 && iv.size === 2))
           push("TN.SEVENTH.RESOLUTION", `${pitchName(p)} to ${pitchName(q)}`);
       }
+    }
+    if (cur.reading.chord.target !== undefined) {
+      const j = notes.length - 1;
+      const moves: [Pitch, Pitch][] = [[c, cf[i + 1] as Pitch]];
+      if (cur.tones[j] !== null && cur.tones[j] !== undefined)
+        moves.push([notes[j] as Pitch, (beats[i + 1] as Pitch[])[0] as Pitch]);
+      for (const f of appliedRules(key, cur.reading, nxt.reading, moves))
+        if (f.rule === "TN.CHROM.RESOLUTION") push(f.rule, f.detail);
     }
   }
   // too many beats of chord tones alone (p.46; p.64)
@@ -604,6 +710,12 @@ export const FLORID_SEVERITIES: Readonly<Record<string, Default>> = {
   "TN.MEL.INTERVAL": { forbidden: "error", awkward: "warning" },
   "TN.MINOR.SIX_SEVEN": "warning",
   "TN.KEY.CHROMATIC": "error",
+  // chromatic exercises (rulebook-tonal-chromatic.md §3)
+  "TN.CHROM.SPELLING": "error",
+  "TN.CHROM.UNEXPLAINED": "error",
+  "TN.CHROM.RESOLUTION": "error",
+  "TN.CHROM.TARGET": "warning",
+  "TN.CROSS_RELATION": "error",
 };
 
 /** The default severities as a SeverityOf. */
@@ -625,7 +737,14 @@ export function floridPrefixCost(inp: FloridInput, sev: SeverityOf): number {
   if (n < 2) return 0;
   const cf = inp.cf.slice(0, n);
   const cands = cf.map((c, i) => {
-    let rs = beatReadings(inp.key, c, inp.beats[i] as Pitch[], inp.cfPosition, false);
+    let rs = beatReadings(
+      inp.key,
+      c,
+      inp.beats[i] as Pitch[],
+      inp.cfPosition,
+      false,
+      inp.chromatic ?? false,
+    );
     const pin = inp.pins[i];
     if (pin) {
       const keep = rs.filter((r) => matchesPin(r.reading, pin));
