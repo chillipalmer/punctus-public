@@ -94,6 +94,10 @@ class Params3:
     # TN3.RANGE (Kennan p.159 Ex.22)
     ranges: tuple = ()
     range_sev: str = "off"
+    # Harmonic bass (Kennan's own models, Ex.2 p.36 and Ex.25 p.160): the bottom voice may leap
+    # more than the upper voices. Off: MEL.LEAP.RUN, MEL.STEPWISE.SHARE and MEL.RANGE.AMBITUS for
+    # the lower voice; its TN3.RANGE top goes from C4 to D4 (Ex.25 beat 3). Leap sizes unchanged.
+    harmonic_bass: bool = False
     # TN3.MEL.REPEAT_MIDDLE: repeated note in the middle voice (Kennan p.159, relaxed there only)
     repeat_middle: str = "suggestion"
     # TN3.CHORD.*: Kennan Ex.18-19 (p.156-157)
@@ -109,6 +113,16 @@ class Params3:
     fs_params: fs.Params = field(default_factory=fs.Params)
 
 
+HARMONIC_BASS_OFF = ("MEL.LEAP.RUN", "MEL.STEPWISE.SHARE", "MEL.RANGE.AMBITUS")
+HARMONIC_BASS_HIGH = "D4"
+
+
+def ranges_of(params):
+    """The TN3.RANGE limits in force: the harmonic bass reaches D4 (Kennan Ex.25 p.160)."""
+    return tuple((v, lo, HARMONIC_BASS_HIGH if v == "lower" and params.harmonic_bass else hi)
+                 for v, lo, hi in params.ranges)
+
+
 FUX_RELAX = (("MEL.LEAP.RECOVERY", "suggestion"), ("MEL.LEAP.OUTLINE_NO_TURN", "suggestion"),
              ("MEL.LEAP.CONSECUTIVE_SAME_DIR", "suggestion"), ("MEL.OUTLINE.DISSONANT", "suggestion"),
              ("MEL.OUTLINE.TRITONE", "suggestion"), ("MEL.RANGE.AMBITUS", "suggestion"))
@@ -121,7 +135,7 @@ KENNAN3 = Params3(
     family="tonal", direct_outer="error", direct_upper="off", direct_inner="off", perfect_contrary="error",
     unison="warning", triad_share_sev="off", crossing="error", overlap="off",
     upper_spacing="suggestion", ranges=(("upper", "C4", "A5"), ("middle", "F3", "E5"), ("lower", "E2", "C4")),
-    range_sev="warning", close_major_third="off", fs_params=tn.KENNAN,
+    range_sev="warning", close_major_third="off", harmonic_bass=True, fs_params=tn.KENNAN,
 )
 PROFILES = {"fux-literal": FUX_LITERAL, "strict": STRICT, "kennan-tonal-1to1": KENNAN3}
 
@@ -227,7 +241,7 @@ def spacing_rules(lines, n, params, add):
 def range_rules(lines, added, n, params, add):
     if params.range_sev == "off":
         return
-    for v, lo, hi in params.ranges:
+    for v, lo, hi in ranges_of(params):
         if v not in added:
             continue
         for i, p in enumerate(lines[v]):
@@ -551,6 +565,8 @@ def analyse_tonal(key, metre, bars, cf, params=KENNAN3, pins=None, fragment=Fals
                               fragment=not complete, params=params.fs_params)
         for f in found:
             if f.rule.startswith("MEL.") and f.rule in tn.KEEP:
+                if v == "lower" and params.harmonic_bass and f.rule in HARMONIC_BASS_OFF:
+                    continue
                 add(f.rule, f.severity, f.bars[0], v, f.detail)
         notes = [(i, p) for i, p in enumerate(line) if p is not None]
         for (i, p), (j, q) in zip(notes, notes[1:]):

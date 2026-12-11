@@ -36,7 +36,7 @@ import {
 } from "../tonal/harmony";
 import { degreeOf, inKey, isLeadingTone, isTonic, type Key } from "../tonal/key";
 import { harmonyAt, leapCase, type SeverityOf, type Strength } from "../tonal/rules";
-import type { Params3, Sev, Voice3 } from "./params";
+import { HARMONIC_BASS_OFF, rangesOf, type Params3, type Sev, type Voice3 } from "./params";
 
 export const VOICES: readonly Voice3[] = ["upper", "middle", "lower"];
 /** Every pair of voices, lower-indexed voice first as the reference checker lists them. */
@@ -228,7 +228,7 @@ function spacingRules(lines: Lines, n: number, p: Params3, add: Add) {
 
 function rangeRules(lines: Lines, added: readonly Voice3[], p: Params3, add: Add) {
   if (p.range_sev === "off") return;
-  for (const { voice, low, high } of p.ranges) {
+  for (const { voice, low, high } of rangesOf(p)) {
     if (!added.includes(voice)) continue;
     const lo = midi(parsePitch(low));
     const hi = midi(parsePitch(high));
@@ -710,8 +710,11 @@ export function analyseTonal3(
       profile,
       {},
       LINE_KEEP_TONAL,
-    ))
+    )) {
+      // the harmonic bass (Kennan Ex.2 p.36, Ex.25 p.160) leaps more than the upper voices
+      if (v === "lower" && p.harmonic_bass && HARMONIC_BASS_OFF.includes(f.rule)) continue;
       add(f.rule, f.severity, f.bar, v, f.detail, f.case, f.end);
+    }
     const notes = line.flatMap((x, i) => (x ? [[i, x] as const] : []));
     for (let k = 0; k + 1 < notes.length; k++) {
       const [i, x] = notes[k] as readonly [number, Pitch];

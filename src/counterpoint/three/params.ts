@@ -47,6 +47,10 @@ export interface Params3 {
   /** TN3.RANGE (Kennan p.159 Ex.22). */
   ranges: readonly { voice: Voice3; low: string; high: string }[];
   range_sev: Sev;
+  /** Harmonic bass (Kennan's own models, Ex.2 p.36 and Ex.25 p.160): the bottom voice may leap
+   * more than the upper voices. On: MEL.LEAP.RUN, MEL.STEPWISE.SHARE and MEL.RANGE.AMBITUS are
+   * not judged in the lower voice, and its TN3.RANGE top is D4 instead of C4. Leap sizes stay. */
+  harmonic_bass: boolean;
   /** TN3.MEL.REPEAT_MIDDLE: a repeated note in the middle voice (Kennan p.159). */
   repeat_middle: Sev;
   /** TN3.CHORD.* and TN3.SEVENTH.* (Kennan Ex.18-19, pp.156-157). */
@@ -102,6 +106,22 @@ export const FUX_RELAX: Readonly<Record<string, Sev>> = {
   "MEL.RANGE.AMBITUS": "suggestion",
 };
 
+/** The lower voice's line rules the harmonic bass does not judge (rulebook-three-voice.md §4.3). */
+export const HARMONIC_BASS_OFF: readonly string[] = [
+  "MEL.LEAP.RUN",
+  "MEL.STEPWISE.SHARE",
+  "MEL.RANGE.AMBITUS",
+];
+/** The harmonic bass's highest note (Kennan Ex.25 p.160, beat 3). */
+export const HARMONIC_BASS_HIGH = "D4";
+
+/** The TN3.RANGE limits in force: with the harmonic bass the lower voice reaches D4. */
+export function rangesOf(p: Params3): Params3["ranges"] {
+  return p.ranges.map((r) =>
+    r.voice === "lower" && p.harmonic_bass ? { ...r, high: HARMONIC_BASS_HIGH } : r,
+  );
+}
+
 /** The reference checker's defaults. */
 export const DEFAULT_PARAMS_3V: Params3 = {
   family: "modal",
@@ -123,6 +143,7 @@ export const DEFAULT_PARAMS_3V: Params3 = {
   upper_spacing_beats: 2,
   ranges: [],
   range_sev: "off",
+  harmonic_bass: false,
   repeat_middle: "suggestion",
   no_third: "error",
   doubled_fifth: "warning",
@@ -197,6 +218,7 @@ export const PROFILES_3V: Readonly<Record<string, Params3>> = {
       { voice: "lower", low: "E2", high: "C4" },
     ],
     range_sev: "warning",
+    harmonic_bass: true,
     close_major_third: "off",
   },
 };
