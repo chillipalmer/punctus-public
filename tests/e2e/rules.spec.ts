@@ -1,6 +1,6 @@
 // The rule selector: the settings where the books disagree (rule-profile-comparison.md §11).
 import { expect, test, type Page } from "@playwright/test";
-import { chooseSpecies, ready } from "./support";
+import { chooseSpecies, enter, ready } from "./support";
 
 /** Waits until the settings record on the device holds this text. */
 async function storedSettings(page: Page, has: string) {
@@ -57,9 +57,7 @@ test("rules: change a setting where the books disagree; it is kept and shown", a
   await expect(page.getByTestId("rules-chip")).not.toContainText("change");
 });
 
-test("rules: a shared setting changes every species, and the tonal profile has none", async ({
-  page,
-}) => {
+test("rules: a shared setting changes every species", async ({ page }) => {
   await page.getByTestId("rules-chip").click();
   const rules = page.getByTestId("rule-selector");
   const sixth = rules.locator('[data-setting="all:major_sixth_up"]');
@@ -69,8 +67,39 @@ test("rules: a shared setting changes every species, and the tonal profile has n
   await chooseSpecies(page, 3);
   await ready(page);
   await expect(page.getByTestId("rules-chip")).toContainText("1 change");
+});
 
+test("rules: the tonal profiles have their own settings, compared with each other", async ({
+  page,
+}) => {
   await page.getByRole("button", { name: "Settings" }).click();
   await page.getByTestId("settings").getByRole("radio", { name: /Tonal/ }).check();
-  await expect(page.getByTestId("customise-rules")).toHaveCount(0);
+  await page.getByTestId("customise-rules").click();
+  const rules = page.getByTestId("rule-selector");
+  await expect(rules.getByTestId("rules-tonal-note")).toBeVisible();
+  await expect(rules.getByTestId("rules-page-all")).toHaveCount(0);
+  await expect(rules.getByTestId("rules-base").locator("option")).toHaveText([
+    "Tonal (Kennan)",
+    "Bach practice",
+  ]);
+  const repeat = rules.locator('[data-setting="t:TN.MEL.REPEAT"]');
+  await expect(repeat).toContainText("Bach practice Suggestion");
+  await expect(repeat).toContainText("Kennan p.38");
+  await repeat.getByRole("button", { name: "Suggestion", exact: true }).click();
+  await expect(repeat).toContainText("Changed from Error.");
+
+  await rules.getByTestId("rules-page-t3").click();
+  const bass = rules.locator('[data-setting="t3:harmonic_bass"]');
+  await expect(bass).toContainText("Harmonic bass");
+  await expect(bass.getByRole("button", { name: /On/ })).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+  await ready(page);
+  await expect(page.getByTestId("rules-chip")).toContainText("1 change");
+
+  // the repeated note is now only a suggestion under Kennan's profile, and its rule can be changed
+  await enter(page, "E3 F3 C3 C3 F3 A3 E3 G3 C3");
+  const found = page.locator('[data-testid=feedback] [data-rule="TN.MEL.REPEAT"]').first();
+  await expect(found).toHaveAttribute("data-severity", "suggestion");
+  await storedSettings(page, "t:TN.MEL.REPEAT");
 });

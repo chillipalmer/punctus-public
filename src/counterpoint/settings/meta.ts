@@ -1109,3 +1109,121 @@ export const THREE_META: Readonly<Record<string, ParamMeta>> = {
     basis: "Fux pp.81-82, Figs.106, 108 (Q107)",
   },
 };
+
+/**
+ * The tonal family's settings (Kennan and Bach practice), by setting id: "t:<rule>" for a rule's
+ * severity, "t:<rule>#<case>" for one case of it, "t:<param>" for a parameter, and "t3:<name>"
+ * for the three-voice table (three/params.ts). The sources are rulebook-bach-practice.md §3 and
+ * rulebook-three-voice.md §4-§5. `always`: one of Kennan's own named options, offered although
+ * the tonal profiles set it alike.
+ */
+export interface TonalMeta extends Omit<ParamMeta, "hidden"> {
+  always?: boolean;
+}
+
+export const TONAL_META: Readonly<Record<string, TonalMeta>> = {
+  "t:CP1.LEAP.SIMULTANEOUS": {
+    title: "Both voices leap at once",
+    what: "Both voices leap in the same direction at the same time. Bach leaps in both voices about once every three bars.",
+    group: "Motion",
+    rule: "CP1.LEAP.SIMULTANEOUS",
+    basis: "Gauldin 18c p.45; Bach corpus study (rulebook-bach-practice.md §3)",
+  },
+  "t:TN.MEL.REPEAT": {
+    title: "Repeated notes",
+    what: 'A note repeated in a line. Kennan forbids it, as it "would alter the intended rhythmic ratio"; every voice in Bach repeats now and then.',
+    group: "Melody",
+    rule: "TN.MEL.REPEAT",
+    basis: "Kennan p.38; Bach corpus study (rulebook-bach-practice.md §3)",
+  },
+  "t:CP1.VERT.UNISON_INTERIOR": {
+    title: "Unisons inside the exercise",
+    what: "The two voices meet on a unison between the first and last beat.",
+    group: "Intervals between the voices",
+    rule: "CP1.VERT.UNISON_INTERIOR",
+    basis: "Punctus default (Q7, provisional); Bach corpus study (rulebook-bach-practice.md §3)",
+  },
+  "t:TN.CROSSING#brief": {
+    title: "Voices crossing for one beat",
+    what: 'The voices cross for a single beat and uncross at once. Kennan forbids crossing "for the time being"; Bach\'s crossings are all brief. A crossing of two beats or more keeps its own severity.',
+    group: "Spacing and crossing",
+    rule: "TN.CROSSING",
+    basis: "Kennan p.38; Bach corpus study (rulebook-bach-practice.md §3, §5)",
+  },
+  "t:TN.LT.RESOLUTION#inner": {
+    title: "Leading tone in an upper voice, mid-phrase",
+    what: "The leading tone of a dominant away from the final cadence, in a voice above the bass, does not rise to the tonic. At the final cadence and in the bass it must still rise.",
+    group: "Harmony",
+    rule: "TN.LT.RESOLUTION",
+    basis: "Kennan p.37, pp.13-14; Bach corpus study (rulebook-bach-practice.md §3, §5)",
+  },
+  "t:MEL.RANGE.AMBITUS#wide": {
+    title: "A line wider than a tenth",
+    what: "A line that spans more than a tenth.",
+    group: "Melody",
+    rule: "MEL.RANGE.AMBITUS",
+    basis: "Kennan p.11; Bach corpus study (rulebook-bach-practice.md §3)",
+  },
+  "t:MEL.RANGE.AMBITUS#extreme": {
+    title: "A line wider than a twelfth",
+    what: "A line that spans more than a twelfth.",
+    group: "Melody",
+    rule: "MEL.RANGE.AMBITUS",
+    basis: "Kennan p.11; Bach corpus study (rulebook-bach-practice.md §3)",
+  },
+  "t:max_parallel_imperfect_run": {
+    title: "Thirds or sixths in a row",
+    what: "How many parallel thirds or sixths may follow one another before it is pointed out.",
+    group: "Motion",
+    rule: "CP1.IMPERFECT.RUN",
+    unit: "in a row",
+    min: 2,
+    max: 8,
+    basis: 'Kennan p.37 ("three or four"); Bach corpus study (rulebook-bach-practice.md §3)',
+  },
+  "t3:unison": {
+    title: "Unisons in three voices",
+    what: "Two of the three voices meet on a unison between the first and last beat.",
+    group: "Intervals between the voices",
+    rule: "T3.VERT.UNISON",
+    basis: "Punctus default (Q7, provisional); Bach corpus study (rulebook-bach-practice.md §3)",
+  },
+  "t3:crossing_brief": {
+    title: "Voices crossing for one beat, three voices",
+    what: "Two neighbouring voices cross for a single beat. A crossing of two beats or more keeps its own severity.",
+    group: "Spacing and crossing",
+    rule: "T3.CROSSING",
+    basis: "Kennan p.38; Bach corpus study (rulebook-bach-practice.md §3, §5)",
+  },
+  "t3:line_relax": {
+    title: "Leaps in the added voices",
+    what: "Bach's upper voices leap almost as much as his bass. Relaxed: leaps in a row, leap recovery, the share of steps and the range are only suggestions in every voice you write.",
+    group: "Melody",
+    rule: "MEL.LEAP.RECOVERY",
+    options: [
+      ["relaxed", "Relaxed, as Bach writes"],
+      ["kept", "As in two voices"],
+    ],
+    basis: "Bach corpus study (rulebook-bach-practice.md §3); Kennan Ex.25 p.160",
+  },
+  "t3:harmonic_bass": {
+    title: "Harmonic bass",
+    what: "The bass may leap more than the upper voices, as in Kennan's own models: no findings for leaps in a row, too few steps or a wide range in the bass, and it may rise to D4. Leap sizes and recovery are judged as before.",
+    group: "Melody",
+    rule: "MEL.LEAP.RUN",
+    options: [
+      ["true", "On, as Kennan's models"],
+      ["false", "Off, as his text"],
+    ],
+    basis: "Kennan Ex.2 p.36, Ex.24-25 p.160 (Q130)",
+    always: true,
+  },
+  "t3:repeat_middle": {
+    title: "Repeated notes in the middle voice",
+    what: 'A note repeated in the middle voice, which Kennan allows "only where a change of note is awkward or impossible". The outer voices follow "Repeated notes".',
+    group: "Melody",
+    rule: "TN3.MEL.REPEAT_MIDDLE",
+    basis: "Kennan p.159",
+    always: true,
+  },
+};

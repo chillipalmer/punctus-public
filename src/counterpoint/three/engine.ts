@@ -869,8 +869,10 @@ function practice3(
   n: number,
 ): Finding3[] {
   const inner = sev("TN.LT.RESOLUTION", "inner");
+  // "off" for the case alone (a student's rule change) reads as null while the rule is on
+  const innerOff = inner === null && sev("TN.LT.RESOLUTION") !== null;
   const brief = p.crossing_brief;
-  if (!brief && !inner) return F;
+  if (!brief && !inner && !innerOff) return F;
   const crossed = new Set(
     F.filter((f) => f.rule === "T3.CROSSING").map((f) => `${f.voices}@${f.at}`),
   );
@@ -879,10 +881,10 @@ function practice3(
       const long = crossed.has(`${f.voices}@${f.at - 1}`) || crossed.has(`${f.voices}@${f.at + 1}`);
       if (!long) return brief === "off" ? [] : [{ ...f, severity: brief }];
     }
-    if (f.rule === "TN.LT.RESOLUTION" && inner) {
+    if (f.rule === "TN.LT.RESOLUTION" && (inner || innerOff)) {
       const low = lines.lower[f.at - 1];
       if (freeLeadingTone(f.at, f.detail, n, (_, name) => !!low && pitchName(low) === name))
-        return [{ ...f, severity: inner }];
+        return inner ? [{ ...f, severity: inner }] : [];
     }
     return [f];
   });

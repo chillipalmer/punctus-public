@@ -1602,10 +1602,19 @@ export function Workspace({
             ruleFor={(f) => {
               if (cls) return null;
               const sp = state.score.context?.species;
-              const scope = (
-                three ? "3v" : typeof sp === "number" && sp >= 1 && sp <= 5 ? String(sp) : null
-              ) as Scope | null;
-              const ids = scope ? settingsForRule(f.ruleId, scope).map((x) => x.id) : [];
+              // a tonal stage's rules are on one page, its three-voice table on another
+              const scopes = (
+                isTonalProfile(profileId)
+                  ? three
+                    ? ["t3", "t"]
+                    : ["t"]
+                  : three
+                    ? ["3v"]
+                    : typeof sp === "number" && sp >= 1 && sp <= 5
+                      ? [String(sp)]
+                      : []
+              ) as Scope[];
+              const ids = scopes.flatMap((sc) => settingsForRule(f.ruleId, sc).map((x) => x.id));
               if (!ids.length) return null;
               return (
                 <button
