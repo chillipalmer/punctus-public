@@ -19,7 +19,7 @@ import {
 } from "../model/fixtureLoader";
 import type { Score } from "../model/types";
 import type { Example } from "./content";
-import { threeExampleScore, tonalExampleScore } from "./examples";
+import { fourExampleScore, threeExampleScore, tonalExampleScore } from "./examples";
 import type { Step } from "../music/pitch";
 
 export type LineKind = "melody" | "cantus";
@@ -120,7 +120,11 @@ export function judgeTonal(ex: Example): {
   findings: Finding[];
   harmony: (string | null)[];
 } {
-  const score = ex.three ? threeExampleScore(ex) : tonalExampleScore(ex);
+  const score = ex.four
+    ? fourExampleScore(ex)
+    : ex.three
+      ? threeExampleScore(ex)
+      : tonalExampleScore(ex);
   const a = analyse(score);
   if (a.unsupported) throw new Error(a.unsupported);
   return { score, findings: a.findings, harmony: a.harmony ?? [] };

@@ -32,6 +32,7 @@ import {
   lesson144,
   lesson145,
 } from "./unit13";
+import { lesson151, lesson152, lesson153, lesson154, lesson155 } from "./unit15";
 import { lesson21, lesson22, lesson23, lesson24, lesson31, lesson32 } from "./units23";
 
 export type LessonStatus = "draft" | "reviewed";
@@ -135,6 +136,18 @@ export interface Example {
       numerals?: string;
       edit?: ("upper" | "middle" | "lower")[];
     };
+  };
+  /**
+   * Four voices after Fux (rulebook-four-voice.md), soprano first, written as in
+   * fixtures/four-voice.json: one whole note per bar, the moving voice "x/d" by bar.
+   */
+  four?: {
+    cantus: "soprano" | "alto" | "tenor" | "bass";
+    profile: "fux-literal" | "strict-fux-2v";
+    final: Step;
+    species?: 2 | 3 | 4 | 5;
+    moving?: "soprano" | "alto" | "tenor" | "bass";
+    fragment?: boolean;
   };
   /** The motion between each pair of bars (two voices). Checked by the tests. */
   motions?: Motion[];
@@ -573,6 +586,13 @@ export const UNITS: Unit[] = [
     blurb:
       "Fux's species in three voices: the full triad, parallels between every pair, hidden fifths by pair, the close, and one voice moving in each later species.",
     lessons: [lesson131, lesson132, lesson133, lesson134, lesson135, lesson136],
+  },
+  {
+    id: 15,
+    title: "Four voices",
+    blurb:
+      "Fux's species in four voices: which note to double, hidden fifths in the inner voices rather than the outer, and one voice moving in each later species.",
+    lessons: [lesson151, lesson152, lesson153, lesson154, lesson155],
   },
   {
     id: 10,

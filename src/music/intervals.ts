@@ -79,7 +79,9 @@ export function classify(iv: Interval): ConsonanceClass {
 export interface Floor {
   /** The third voice, one note a bar (a voice in whole notes). */
   readonly pitches: readonly (Pitch | null)[];
-  readonly tritone: boolean;
+  /** "any-fourth" (four voices, rulebook-four-voice.md §3): every fourth above the floor, the
+   * diminished and augmented included, counts as consonant, and so does the tritone. */
+  readonly tritone: boolean | "any-fourth";
   /** Where the third voice moves too (rulebook-three-voice-mixed.md section 3): the note it
    * sounds at (bar, eighth in the bar), used instead of `pitches`. */
   readonly at?: (bar: number, eighth: number) => Pitch | null;
@@ -100,7 +102,7 @@ export function classifyOver(
   a: Pitch,
   b: Pitch,
   floor: Pitch | null | undefined,
-  tritone: boolean,
+  tritone: boolean | "any-fourth",
 ): ConsonanceClass {
   if (floor && midi(floor) < Math.min(midi(a), midi(b))) {
     if (iv.simple === 4 && iv.quality === "P") return "imperfect";
@@ -111,6 +113,8 @@ export function classifyOver(
       iv.semis % 12 === 6
     )
       return "imperfect";
+    // Fux p.112 (four voices): reckoned from the bass, any fourth between upper voices (Fig.183)
+    if (tritone === "any-fourth" && iv.simple === 4) return "imperfect";
   }
   return classify(iv);
 }

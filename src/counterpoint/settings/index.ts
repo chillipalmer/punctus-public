@@ -34,8 +34,10 @@ import { DEFAULT_PARAMS3, PROFILES3, params3 } from "../third/params";
 import { DEFAULT_PARAMS4, PROFILES4, params4 } from "../fourth/params";
 import { DEFAULT_PARAMS5, PROFILES5, params5 } from "../fifth/params";
 import { BACH_RELAX, FUX_RELAX, judgesThree, params3v, PROFILES_3V } from "../three/params";
+import { judgesFour, params4v } from "../four/params";
 import {
   FIFTH_DISSONANT_NEIGHBOUR,
+  FOUR_META,
   GROUP_ORDER,
   PARAM_META,
   THREE_META,
@@ -46,9 +48,9 @@ import {
 
 export { GROUP_ORDER, PARAM_META, type Group } from "./meta";
 
-export type Scope = "1" | SpeciesKey | "3v" | "t" | "t3";
+export type Scope = "1" | SpeciesKey | "3v" | "4v" | "t" | "t3";
 /** The modal family's pages. */
-export const SCOPES: readonly Scope[] = ["1", "2", "3", "4", "5", "3v"];
+export const SCOPES: readonly Scope[] = ["1", "2", "3", "4", "5", "3v", "4v"];
 /** The tonal family's pages. */
 export const TONAL_SCOPES: readonly Scope[] = ["t", "t3"];
 export const SCOPE_LABEL: Record<Scope, string> = {
@@ -58,6 +60,7 @@ export const SCOPE_LABEL: Record<Scope, string> = {
   "4": "Fourth",
   "5": "Fifth",
   "3v": "Three voices",
+  "4v": "Four voices",
   t: "Every stage",
   t3: "Three voices",
 };
@@ -182,6 +185,7 @@ function caseValue(s: RuleSetting | undefined, kase: string): string {
 /** The value a target has in a resolved profile (with the score's species changes, if any). */
 function valueAt(p: ResolvedProfile, t: Target): Value {
   if (t.scope === "3v" || t.scope === "t3") return value3v(p, t.key);
+  if (t.scope === "4v") return value4v(p, t.key);
   if (t.scope === "t") {
     if (t.kind === "rule") return ruleValue(p.rules[t.key]);
     if (t.kind === "case") return caseValue(p.rules[t.key], t.kase as string);
@@ -207,6 +211,36 @@ function value3v(p: ResolvedProfile, key: string): Value {
   if (key === "crossing_brief") return (all.crossing_brief ?? all.crossing) as Value;
   if (key.startsWith("line.")) return all.line[key.slice(5)] ?? "error";
   return all[key] as Value;
+}
+
+/** A four-voice setting's value; undefined for a profile that does not judge four voices. */
+function value4v(p: ResolvedProfile, key: string): Value {
+  if (!judgesFour(p.id)) return undefined as unknown as Value;
+  return (params4v(p.id, p.species["4v"]) as unknown as Record<string, Value>)[key] as Value;
+}
+
+/** The four-voice settings where the profiles that judge four voices disagree. */
+function fourSettings(): Setting[] {
+  const family = familyOf("strict-fux-2v").filter(judgesFour);
+  const out: Setting[] = [];
+  for (const [name, m] of Object.entries(FOUR_META)) {
+    const t: Target = { scope: "4v", kind: "param", key: name };
+    const vs = family.map((id) => valueAt(plain(id), t));
+    if (vs.every((v) => sameValue(v, vs[0]))) continue;
+    out.push({
+      id: `4v:${name}`,
+      name,
+      title: m.title,
+      what: m.what,
+      group: m.group,
+      basis: m.basis,
+      ...(m.rule ? { rule: m.rule } : {}),
+      control: m.options ? { kind: "choice", options: m.options } : { kind: "severity" },
+      shared: false,
+      targets: [t],
+    });
+  }
+  return out;
 }
 
 /** The three-voice settings where the modal profiles that judge three voices disagree. */
@@ -326,6 +360,7 @@ const UNREAD: Record<Scope, readonly string[]> = {
   // fifth species reads `repeat`, not the first-species repeat_triple, and no imperfect_run
   "5": [...NOT_READ_2_TO_5, "repeat_triple", "imperfect_run"],
   "3v": [],
+  "4v": [],
   t: [],
   t3: [],
 };
@@ -406,6 +441,7 @@ export function disagreements(): readonly Setting[] {
     else for (const t of differs) out.push(make([t], `${t.scope}:${name}`));
   }
   out.push(...threeSettings());
+  out.push(...fourSettings());
   out.push(...tonalSettings());
   const g = (s: Setting) => GROUP_ORDER.indexOf(s.group);
   catalogue = out.sort((a, b) => g(a) - g(b));
@@ -431,8 +467,9 @@ export function baseValue(profileId: string, s: Setting): Value {
 /** Each profile of the family with its value, for the chips beside a setting. */
 export function valuesByProfile(profileId: string, s: Setting): { id: string; value: Value }[] {
   const three = s.targets.some((t) => t.scope === "3v" || t.scope === "t3");
+  const four = s.targets.some((t) => t.scope === "4v");
   return familyOf(profileId)
-    .filter((id) => !three || judgesThree(id))
+    .filter((id) => (!three || judgesThree(id)) && (!four || judgesFour(id)))
     .map((id) => ({ id, value: baseValue(id, s) }));
 }
 
@@ -510,6 +547,9 @@ export function compile(changes: Changes): ProfileOverrides | undefined {
       } else if (t.scope === "1") {
         o.params ??= {};
         (o.params as Record<string, unknown>)[t.key] = v;
+      } else if (t.scope === "4v") {
+        o.species ??= {};
+        (o.species["4v"] ??= {})[t.key] = v;
       } else if (t.scope === "3v") {
         o.species ??= {};
         const three = (o.species["3v"] ??= {}) as Record<string, unknown>;

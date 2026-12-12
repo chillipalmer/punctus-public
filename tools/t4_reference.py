@@ -167,7 +167,7 @@ def analyse(final, species, voices, cf, moving=None, params=FUX_LITERAL, fragmen
             floor = [min((wline[x][i] for x in others if wline[x][i] is not None), key=lambda p: p.midi, default=None)
                      for i in range(n)]
             position = "lower" if ORDER[w] > ORDER[mv] else "upper"
-            found, _ = analyser(final, wline[w], sbars, position, fragment or not complete, sp_params,
+            found, _ = analyser(final, wline[w], sbars, position, fragment, sp_params,
                                 floor=floor, floor_tritone=floor_mode(params))
             for f in found:
                 if f.rule.startswith(T3S.DROP):
@@ -230,6 +230,15 @@ def analyse(final, species, voices, cf, moving=None, params=FUX_LITERAL, fragmen
         for lb in ligatures:
             if n - lb not in ps.ligature_bars:
                 add("T3S.LIGATURE.PLACE", "error", lb + 1, mv, "a ligature only at the cadence")
+            e = at(evs[mv], lb, 0)
+            nxt = next((x for x in evs[mv] if x.bar * UNIT + x.pos > lb * UNIT and not x.tied), None)
+            sn = next((snd for bar, pos, snd in moments if bar == lb and pos == 0), None)
+            if e is None or e.pitch is None or sn is None:
+                continue
+            if vertical_dissonant(mv, sn, params) and (
+                    nxt is None or nxt.pitch is None or fs.melodic(e.pitch, nxt.pitch)[0].size != 2
+                    or nxt.pitch.midi > e.pitch.midi):
+                add("T3S.LIGATURE.RESOLUTION", "error", lb + 1, mv, "a dissonant ligature resolves down by step")
         for e in evs[mv]:
             if species == 4 and e.rest and e.bar > 0:
                 add("T3S.SYNC.REST", ps.sync_rest, e.bar + 1, mv)
@@ -378,6 +387,18 @@ def analyse(final, species, voices, cf, moving=None, params=FUX_LITERAL, fragmen
 
 def floor_mode(params):
     return "any-fourth" if params.floor_any_fourth else params.t3s.floor_tritone
+
+
+def vertical_dissonant(v, snd, params):
+    """Is voice v dissonant against another sounding voice, reckoned from the lowest of the rest?"""
+    p = snd[v]
+    rest = [q for x, q in snd.items() if x != v and q is not None]
+    for k, q in enumerate(rest):
+        under = [r for j, r in enumerate(rest) if j != k]
+        floor = min(under, key=lambda r: r.midi) if under else None
+        if classify_over(interval(p, q), p, q, floor, floor_mode(params)) == "dissonant":
+            return True
+    return False
 
 
 def penult_whole(mevs, bar):

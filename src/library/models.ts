@@ -5,6 +5,8 @@
  * images of Mann's translation (1965). Each entry is also a fixture (the same id) in
  * fixtures/*-species.json, and library.test.ts keeps the two in step.
  */
+import type { Voice4 } from "../counterpoint/four/params";
+import { fourFixtureToScore } from "../model/fourLoader";
 import {
   fifthFixtureToScore,
   fixtureToScore,
@@ -53,6 +55,15 @@ export interface HistoricalModel {
   ratio?: [3, 1];
   /** A three-voice setting (Gradus Part II): its three parts and which holds the cantus. */
   three?: { cf: Voice3; upper: string; middle: string; lower: string };
+  /** A four-voice setting (Gradus Part III): its four parts, the cantus and the moving voice. */
+  four?: {
+    cf: Voice4;
+    moving?: Voice4;
+    soprano: string;
+    alto: string;
+    tenor: string;
+    bass: string;
+  };
 }
 
 export const MODELS: readonly HistoricalModel[] = [
@@ -2110,6 +2121,31 @@ export function modelCitation(m: HistoricalModel): string {
 
 /** The model as a read-only score. */
 export function modelScore(m: HistoricalModel): Score {
+  if (m.four) {
+    const { cf, moving, ...voices } = m.four;
+    const score = fourFixtureToScore({
+      id: m.id,
+      description: `${authorOf(m)}, ${m.figure}`,
+      profile: "fux-literal",
+      final: m.final,
+      species: m.species,
+      cf,
+      ...(moving ? { moving } : {}),
+      voices,
+    });
+    // the staves of the exercise it sits beside (src/library/four.ts)
+    const CLEF = { soprano: "treble", alto: "treble", tenor: "treble-8vb", bass: "bass" } as const;
+    return {
+      ...score,
+      voices: score.voices.map((v) => ({ ...v, clef: CLEF[v.id as keyof typeof CLEF] })),
+      id: `model-${m.id}`,
+      title: `${authorOf(m)}, ${m.figure}`,
+      context: {
+        ...(score.context as NonNullable<Score["context"]>),
+        provenance: { origin: "curated", sourceCitation: modelCitation(m) },
+      },
+    };
+  }
   if (m.three) {
     const score = threeFixtureToScore({
       id: m.id,

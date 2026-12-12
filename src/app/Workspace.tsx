@@ -73,6 +73,8 @@ import { floridPinOptions, floridRatio, isFlorid } from "../counterpoint/tonal/f
 import { isSync, syncPinOptions } from "../counterpoint/tonal/fourthScore";
 import { eventsInBeat, isDivided } from "../counterpoint/tonal/dividedScore";
 import { isThree, movingPart, partOf } from "../counterpoint/three/score";
+import { isFour, movingPart4, partOf4 } from "../counterpoint/four/score";
+import { fourModelFor } from "../library/four";
 import { eventsInBeat3, isKennan3 } from "../counterpoint/three/kennanScore";
 import type { K3Stage } from "../library/threeKennan";
 import { pinOptions3 } from "../counterpoint/three/pins";
@@ -340,35 +342,46 @@ export function Workspace({
     ? partOf(state.score, state.score.context?.cantusVoiceId ?? "")
     : null;
   const threeMoving = threeCantus ? movingPart(state.score) : null;
+  const fourCantus = isFour(state.score)
+    ? partOf4(state.score, state.score.context?.cantusVoiceId ?? "")
+    : null;
+  const fourMoving = fourCantus ? movingPart4(state.score) : null;
   const model =
     state.score.frame.kind === "key"
       ? null
-      : threeCantus
-        ? state.score.context?.halvesVoiceId && threeMoving
-          ? threeMixedModelFor(work.current.source, threeCantus, threeMoving)
-          : threeMoving &&
-              typeof state.score.context?.species === "number" &&
-              state.score.context.species > 1
-            ? threeSpeciesModelFor(
+      : fourCantus
+        ? fourModelFor(
+            work.current.source,
+            fourCantus,
+            (state.score.context?.species ?? 1) as 1 | MovingSpecies,
+            fourMoving,
+          )
+        : threeCantus
+          ? state.score.context?.halvesVoiceId && threeMoving
+            ? threeMixedModelFor(work.current.source, threeCantus, threeMoving)
+            : threeMoving &&
+                typeof state.score.context?.species === "number" &&
+                state.score.context.species > 1
+              ? threeSpeciesModelFor(
+                  work.current.source,
+                  threeCantus,
+                  state.score.context.species as MovingSpecies,
+                  threeMoving,
+                )
+              : threeModelFor(work.current.source, threeCantus)
+          : exerciseKind === "above" || exerciseKind === "below"
+            ? (modelsFor(
                 work.current.source,
-                threeCantus,
-                state.score.context.species as MovingSpecies,
-                threeMoving,
-              )
-            : threeModelFor(work.current.source, threeCantus)
-        : exerciseKind === "above" || exerciseKind === "below"
-          ? (modelsFor(
-              work.current.source,
-              Number(state.score.context?.species ?? 1),
-              exerciseKind,
-              isTernary(state.score),
-            )[0] ?? null)
-          : exerciseKind === "elaborate" &&
-              elabCantus &&
-              (elabSide === "above" || elabSide === "below")
-            ? (modelsFor(elabCantus, Number(state.score.context?.species ?? 2), elabSide)[0] ??
-              null)
-            : null;
+                Number(state.score.context?.species ?? 1),
+                exerciseKind,
+                isTernary(state.score),
+              )[0] ?? null)
+            : exerciseKind === "elaborate" &&
+                elabCantus &&
+                (elabSide === "above" || elabSide === "below")
+              ? (modelsFor(elabCantus, Number(state.score.context?.species ?? 2), elabSide)[0] ??
+                null)
+              : null;
   const [viewingModel, setViewingModel] = useState(false);
   // an exercise that links the species: the frame or passage it works from (link.ts)
   const link = useMemo(() => linkOf(state.score), [state.score]);
@@ -587,7 +600,9 @@ export function Workspace({
   const kennan3 = state.score.context?.kennan3;
   const divided = isDivided(state.score) || isKennan3(state.score);
   const pulse = divided ? (state.score.context?.ratio?.[0] ?? 2) : 1;
-  const three = isThree(state.score);
+  const four = isFour(state.score);
+  // four voices work like three: several lines written, V moves between them
+  const three = isThree(state.score) || four;
   const tonal =
     isTonal(state.score) ||
     florid ||
@@ -1002,6 +1017,24 @@ export function Workspace({
                 ];
       return { eyebrow: "Tonal counterpoint (Kennan) · Three voices", title, sub };
     }
+    if (four) {
+      const at = `in the ${fourCantus ?? "bass"}`;
+      const sp = state.score.context?.species;
+      if (fourMoving && (sp === 2 || sp === 3 || sp === 4 || sp === 5)) {
+        const name = ["", "", "Second", "Third", "Fourth", "Fifth"][sp];
+        const what = ["", "", "half notes", "quarters", "ligatures", "a florid line"][sp];
+        return {
+          eyebrow: "Species counterpoint · Four voices",
+          title: `${name} species in four voices`,
+          sub: `The cantus ${at}, ${what} in the ${fourMoving}, whole notes in the other voices`,
+        };
+      }
+      return {
+        eyebrow: "Species counterpoint · Four voices",
+        title: "First species in four voices",
+        sub: `Note against note, the cantus ${at}`,
+      };
+    }
     if (three) {
       const at =
         threeCantus === "upper"
@@ -1151,7 +1184,7 @@ export function Workspace({
       )}
 
       <ExercisePicker
-        key={`${pickerKey}-${three ? 3 : 2}`}
+        key={`${pickerKey}-${four ? 4 : three ? 3 : 2}`}
         onLoad={(l) => void load(l)}
         initial={{
           kind: work.current.kind,
@@ -1168,9 +1201,11 @@ export function Workspace({
                     : 1,
           ternary: isTernary(state.score) || (florid && floridRatio(state.score) === 3),
           pulse: pulse === 3 || pulse === 4 ? pulse : 2,
-          voices: three ? 3 : 2,
+          voices: four ? 4 : three ? 3 : 2,
           ...(threeCantus ? { part: threeCantus } : {}),
           ...(threeMoving ? { moving: threeMoving } : {}),
+          ...(fourCantus ? { part4: fourCantus } : {}),
+          ...(fourMoving ? { moving4: fourMoving } : {}),
           ...(state.score.context?.halvesVoiceId ? { mixed: true } : {}),
           ...(kennan3
             ? {
@@ -1617,11 +1652,13 @@ export function Workspace({
                   ? three
                     ? ["t3", "t"]
                     : ["t"]
-                  : three
-                    ? ["3v"]
-                    : typeof sp === "number" && sp >= 1 && sp <= 5
-                      ? [String(sp)]
-                      : []
+                  : four
+                    ? ["4v"]
+                    : three
+                      ? ["3v"]
+                      : typeof sp === "number" && sp >= 1 && sp <= 5
+                        ? [String(sp)]
+                        : []
               ) as Scope[];
               const ids = scopes.flatMap((sc) => settingsForRule(f.ruleId, sc).map((x) => x.id));
               if (!ids.length) return null;

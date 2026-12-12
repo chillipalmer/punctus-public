@@ -49,8 +49,8 @@ export interface Profile {
 
 /** The species whose engines read their own parameter tables (second/params.ts and on). */
 export type SpeciesKey = "2" | "3" | "4" | "5";
-/** A table key: a species, or "3v" for three voices note against note (three/params.ts). */
-export type TableKey = SpeciesKey | "3v";
+/** A table key: a species, "3v" for three voices (three/params.ts) or "4v" for four (four/params.ts). */
+export type TableKey = SpeciesKey | "3v" | "4v";
 
 export interface ProfileOverrides {
   params?: Partial<Params>;

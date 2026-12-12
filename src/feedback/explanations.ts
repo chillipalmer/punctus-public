@@ -20,6 +20,7 @@ import { EXPLANATIONS_TN4 } from "./tonalFourth";
 import { EXPLANATIONS_TND } from "./tonalDivided";
 import { EXPLANATIONS_T3K } from "./threeKennan";
 import { EXPLANATIONS_3V } from "./three";
+import { EXPLANATIONS_4V } from "./four";
 
 /** Claim types (source-review.md §1). */
 export type Claim = "S" | "S-ed" | "S-ex" | "E" | "I" | "P";
@@ -585,7 +586,7 @@ export function explain(
 ): { title: string; text: string; ex: Explanation } {
   const link = EXPLANATIONS_LINK[f.ruleId];
   if (link) return { title: link.title, text: String(f.message.args.detail), ex: link };
-  if (score.voices.length === 3) return explain3(score, f);
+  if (score.voices.length === 3 || score.voices.length === 4) return explain3(score, f);
   if (score.frame.kind === "key" && (score.context?.species ?? 1) === 1) {
     // a tonal exercise: one note per beat, so the shared rules' bars are beats
     const tn = EXPLANATIONS_TN[f.ruleId];
@@ -671,7 +672,8 @@ export function explain(
   return { title: ex.title, text: fixArticles(ex.message(viewOf(score, f))), ex };
 }
 
-const VOICE_WORD = ["upper", "middle", "lower"] as const;
+const VOICE_WORD3 = ["upper", "middle", "lower"] as const;
+const VOICE_WORD4 = ["soprano", "alto", "tenor", "bass"] as const;
 
 /** The view of a three-voice finding: "counterpoint" is the higher voice it names, "cantus" the lower. */
 export function viewOf3v(score: Score, f: Finding): View {
@@ -724,6 +726,8 @@ export function viewOf3v(score: Score, f: Finding): View {
 /** Three voices: the three-voice table, then the family's two-voice rules, naming the voices. */
 function explain3(score: Score, f: Finding): { title: string; text: string; ex: Explanation } {
   const tonal = score.frame.kind === "key";
+  const four = score.voices.length === 4;
+  const VOICE_WORD: readonly string[] = four ? VOICE_WORD4 : VOICE_WORD3;
   // mixed values (Fig.134): a two-voice rule of the half notes is explained as the second species
   const halvesId = score.context?.halvesVoiceId;
   const onHalves =
@@ -731,7 +735,12 @@ function explain3(score: Score, f: Finding): { title: string; text: string; ex: 
     f.span.voices.includes(halvesId) &&
     !f.span.voices.includes(score.context?.movingVoiceId ?? "");
   const mvId = onHalves ? halvesId : score.context?.movingVoiceId;
-  if (mvId && !EXPLANATIONS_3V[f.ruleId] && f.span.voices.includes(mvId)) {
+  if (
+    mvId &&
+    !EXPLANATIONS_3V[f.ruleId] &&
+    !(four && EXPLANATIONS_4V[f.ruleId]) &&
+    f.span.voices.includes(mvId)
+  ) {
     // species 2-5: a two-voice rule between the moving voice and one whole-note voice (or the
     // moving line itself, judged against the cantus): explained as in two voices
     const cfId = score.context?.cantusVoiceId;
@@ -775,6 +784,7 @@ function explain3(score: Score, f: Finding): { title: string; text: string; ex: 
   }
   const kennan = !!score.context?.kennan3;
   const ex =
+    (four ? EXPLANATIONS_4V[f.ruleId] : undefined) ??
     (kennan ? EXPLANATIONS_T3K[f.ruleId] : undefined) ??
     EXPLANATIONS_3V[f.ruleId] ??
     (kennan

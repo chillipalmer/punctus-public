@@ -43,7 +43,7 @@ describe("lesson content", () => {
   });
 
   it("lists the units of Course A, then Course B, in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 10, 11, 12, 14]);
+    expect(UNITS.map((u) => u.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 15, 10, 11, 12, 14]);
     expect(UNITS.filter((u) => u.course === "B").map((u) => u.id)).toEqual([10, 11, 12, 14]);
     expect(UNITS.every((u) => u.lessons.length > 0)).toBe(true);
   });
@@ -71,7 +71,7 @@ describe("lesson content", () => {
         });
         expect(got).toEqual(ex.motions);
       }
-      if (ex.tonal || ex.three) {
+      if (ex.tonal || ex.three || ex.four) {
         const t = judgeTonal(ex);
         const found = t.findings.map((f) => f.ruleId);
         expect([...new Set(found)].sort()).toEqual([...(ex.findings ?? [])].sort());

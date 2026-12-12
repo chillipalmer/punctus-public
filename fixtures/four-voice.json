@@ -1,5 +1,5 @@
 {
- "version": "0.1.0",
+ "version": "0.2.0",
  "profile": "fux-literal, strict (per fixture)",
  "notes": "Four voices, species 1-5 (Fux, Gradus Part III, Mann 1965 pp.109-139). 'voices' holds the soprano, alto, tenor and bass written parts (top to bottom staff) in scientific pitch (C4 = middle C); 'cf' names the cantus and 'moving' the species voice (absent in species 1). Whole-note voices have one note per bar; a voice with values is written 'x/d' (1 whole, 2 half, 4 quarter, 8 eighth; 'r' rest; '~' the previous note tied over), bars separated by '|'. In 'expect', 'at' is the 1-based bar and 'voices' the voice or pair. 'params' overrides profile settings. Checked by tools/t4_reference.py (docs/rulebook-four-voice.md).",
  "changelog": [
@@ -7,6 +7,11 @@
    "version": "0.1.0",
    "date": "2026-12-11",
    "change": "First set: Fux's 31 four-voice figures (Figs.160-203, Fig.204 not yet) under fux-literal and strict, and one-fault cases."
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-12-12",
+   "change": "T3S.LIGATURE.RESOLUTION in four voices (as in three): a dissonant cadence ligature in the half notes or quarters resolves down by step. New fixture T4-2-LIGATURE_RESOLUTION."
   }
  ],
  "fixtures": [
@@ -6441,6 +6446,70 @@
      "severity": "info",
      "at": 10,
      "voices": "tenor"
+    }
+   ]
+  },
+  {
+   "id": "T4-2-LIGATURE_RESOLUTION",
+   "description": "A cadence ligature in the half notes that is dissonant and leaps away: Fig.175 with the bass's F3 tied into the next-to-last bar (a seventh under E4, an augmented fifth under C#5) and left by a leap to A2.",
+   "provenance": "altered source exemplar (one fault added to Fux's Fig.175)",
+   "sources": [
+    "Fux/Mann Fig.175",
+    "Fux/Mann p.94 (the ligature resolves down by step)"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "species": 2,
+   "cf": "tenor",
+   "moving": "bass",
+   "voices": {
+    "soprano": "D5 D5 C5 D5 E5 F5 F5 E5 D5 C#5 D5",
+    "alto": "A4 A4 A4 B4 B4 D5 C5 C5 A4 A4 A4",
+    "tenor": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+    "bass": "r/2 D4/2 | D3/2 F3/2 | A3/2 C4/2 | G3/2 F3/2 | E3/2 G3/2 | D3/2 E3/2 | F3/2 A3/2 | C4/2 C3/2 | D3/2 F3/2 | ~/2 A2/2 | D3/1"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "bass"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "bass"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "suggestion",
+     "at": 2,
+     "voices": "bass"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "bass"
+    },
+    {
+     "rule": "MEL.OUTLINE.TRITONE",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "soprano"
+    },
+    {
+     "rule": "T3S.LIGATURE.RESOLUTION",
+     "severity": "error",
+     "at": 10,
+     "voices": "bass"
     }
    ]
   },

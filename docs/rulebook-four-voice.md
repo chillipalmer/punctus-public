@@ -1,6 +1,6 @@
 # Counterpoint rulebook: four voices, species 1 to 5 (Fux)
 
-Status: draft 1 (2026-12-11), research only. Executable twin: `tools/t4_reference.py`. Shared contract: `fixtures/four-voice.json` (84 fixtures). Profiles: `fux-literal` and `strict` (modal, after Fux). Each profile follows its own source (the project owner's rule, 2026-12-09). Builds on `rulebook-three-voice.md` (note against note in three voices), `rulebook-three-voice-species.md` (species 2–5 in three voices) and the two-voice rulebooks for each species.
+Status: draft 2 (2026-12-12), in the app (§8). Executable twin: `tools/t4_reference.py`. Shared contract: `fixtures/four-voice.json` (85 fixtures). Profiles: `fux-literal` and `strict` (modal, after Fux). Each profile follows its own source (the project owner's rule, 2026-12-09). Builds on `rulebook-three-voice.md` (note against note in three voices), `rulebook-three-voice-species.md` (species 2–5 in three voices) and the two-voice rulebooks for each species.
 
 Citation and claim-type tags (S, S-ed, S-ex, E, I, P, U): see `source-review.md` §1. "Fux" is the *Gradus ad Parnassum* (1725) in Alfred Mann's translation, *The Study of Counterpoint* (1965), Part III chs.1–5.
 
@@ -93,6 +93,10 @@ Layer 1 with `ts_reference`. `triad_share` 0.8 (Fux: 9/9 in every figure). `T4S.
 
 Layer 1 with `s4_reference`. `triad_share` 0.7 (Fux's lowest: 7/9, Figs.193, 196; "cannot always result in a harmony perfect", p.132). Fux's three-voice licences (pedal ligature, rests in the chain) apply unchanged.
 
+| Rule | Severity | What it checks | Basis |
+|---|---|---|---|
+| `T3S.LIGATURE.RESOLUTION` | error | In species 2 and 3, a tie in the moving voice (Fux's ligature near the close, Fig.175 bars 9–10) must resolve a dissonant downbeat down by step, as in the fourth species | Fux pp.87–88, 118 [S] (fixture `T4-2-LIGATURE_RESOLUTION`, added with the app) |
+
 ### 4.6 Florid counterpoint, and divided whole notes
 
 Layer 1 with `s5_reference`. `triad_share` 0.8 (Fux's lowest: 8/9).
@@ -127,7 +131,7 @@ Strict keeps the line warnings of the three-voice strict profile, so Fux's figur
 
 ## 6. Fixtures
 
-`fixtures/four-voice.json` (84), built by scripts kept in the project folder (`tools/four-voice/` there: `figs.py` applies the corrections of §2, `fixtures.py` writes the set); expected findings were reviewed by hand.
+`fixtures/four-voice.json` (85), built by scripts kept in the project folder (`tools/four-voice/` there: `figs.py` applies the corrections of §2, `fixtures.py` writes the set); expected findings were reviewed by hand.
 
 * `X-FUX4-FIG160` … `X-FUX4-FIG203`: Fux's 31 settings under fux-literal (no error or warning) and again under strict (`-STRICT`, no error).
 * `T4-M-*`: one fault each on Fux's note-against-note figures: parallel fifths, a fourth and a second above the bass, a downbeat unison, a minor third and no clausula at the close, the leading tone, the opening bass, a sixth in the first chord, a hidden octave in the outer voices, too few full triads, crossing and a low third (strict), and a cross relation.
@@ -141,13 +145,15 @@ Q154–Q166 in `open-questions.md`, each with a default the checker already uses
 
 ## 8. In the app
 
-1. **Exercises** (`src/library/four.ts`): every modal cantus with the cantus in each of the four voices, in the first species; in species 2–5 also a choice of the moving voice among the three added voices (Q165). Ids `<cantus>-4v-<cantus part>[-s<species>-<moving part>]`. An exercise is offered where Punctus keeps an answer or Fux wrote a setting.
-2. **Score and editing**: four staves (soprano and alto on treble, tenor on treble-8, bass on bass), or two grand-staff pairs if it fits better on a phone; the moving voice is edited with the two-voice species commands, the whole-note voices take pitches only, and in species 4 and 5 a whole note may be split into two halves (`T4.WHOLE.DIVIDED` reports it).
-3. **Engine** (`src/counterpoint/four/`): a port of `t4_reference.py` over the three-voice engines (`three/engine.ts`, `three/species.ts`), with `classifyOver` taking the `any-fourth` floor. Parity on the 84 fixtures and on generated near-misses, as for three voices.
-4. **Solver**: the three whole-note voices first (note-against-note answers, chord by chord with the doublings of §4.1), then the moving voice as in `three/solveSpecies.ts`. Each offered exercise keeps one answer, clean under fux-literal and strict, generated offline.
-5. **Models**: Fux's 31 figures beside the matching exercise, read-only.
-6. **Rule selector**: a "Four voices" page with the settings where the two profiles differ (`direct_outer`, `direct_upper`, `upper_tritone`, `low_third`, `divided`, `penult_whole`, `quarter_run`, `cross_relation_lt`).
-7. **Lessons**: a new unit, one lesson per species, on Fux's figures and the text of §1 (the doubling, the natural order, the fourth between inner voices, hidden perfects by necessity, divided whole notes).
+Built 2026-12-12 as planned, with these details:
+
+1. **Exercises** (`src/library/four.ts`): Fux's six cantus (D, E, F, G, A, C) with the cantus in each of the four voices; in species 2–5 a choice of the moving voice among the three added voices (Q165). Ids `<cantus>-4v-<cantus part>[-s<species>-<moving part>]`. The cantus sits in Fux's octave where he set it in the same place (Figs.166, 175), else in the middle of its part. An exercise is offered where Punctus keeps an answer (`fourAnswers.ts`, clean under fux-literal and strict) or Fux wrote a setting, which then serves as the answer. Of the 312 arrangements, 207 are offered: all 24 in the first species, 63 of 72 in the second, 28 in the third, 58 in the fourth and 34 in the fifth (the solver finds no clean answer for the rest within its budget; a longer offline run could add more). Ranges: soprano C4–A5, alto F3–D5, tenor C3–G4, bass E2–D4.
+2. **Score and editing**: four staves (treble, treble, treble-8, bass). V moves between the voices being written; the moving voice is edited with the two-voice species commands. Dividing a whole note into two halves is not offered in the editor yet (the checker reads it in Fux's figures).
+3. **Engine** (`src/counterpoint/four/`): a port of `t4_reference.py` over the three-voice engines, with `classifyOver` taking the `any-fourth` floor. Parity on the 85 fixtures and on 600 generated near-misses (`four.test.ts`).
+4. **Solver** (`four/solve.ts`): the three whole-note voices chord by chord (doublings of §4.1, no parallel perfects, restarts on a dead end), then the moving voice as in `three/solveSpecies.ts`. Kept answers are generated offline by a script kept in the project folder (`tools/four-voice/gen_four_answers.test.ts`); "Show other solutions" also runs the solver live.
+5. **Models**: Fux's 31 figures beside the matching exercise, read-only (`library/fourModels.ts`).
+6. **Rule selector**: a "Four voices" page with the settings where the two profiles differ (`direct_outer`, `direct_upper`, `upper_tritone`, `low_third`, `divided`, `penult_whole`, `quarter_run`, `cross_relation_lt`), stored at `species["4v"]`.
+7. **Lessons**: Unit 15, one lesson per species on Figs.160, 173, 177, 195 and 200, with one faulty variant (parallel fifths between tenor and bass).
 
 ## 9. Later milestones (not in this scope)
 
