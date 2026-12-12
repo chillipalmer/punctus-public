@@ -109,10 +109,8 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
   const noteheads = new Map<string, NoteheadPosition>();
   const beats = score.metre.beats;
   const num = (r: { n: number; d: number }) => r.n / r.d;
-  // tonal florid and syncopated counterpoint is beamed by the beat; fifth species keeps the flags
-  // of a vocal part
-  const sp = score.context?.species;
-  const beamed = score.frame.kind === "key" && (sp === 2 || sp === 3 || sp === 4 || sp === "mixed");
+  // eighths and shorter are beamed by the beat, as printed music has them, in every exercise:
+  // a run of them inside one beat shares a beam; a longer note or a rest breaks the run
   const firstStaves: InstanceType<VF["Stave"]>[] = [];
 
   for (let i = 0; i < layout.bars; i++) {
@@ -143,7 +141,8 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
       // shows its own accidental (or a natural) when it differs
       const shownAlter = new Map<string, number>();
       const triplets: { beat: number; x: number; y: number }[] = [];
-      const beamGroups = new Map<number, InstanceType<VF["StaveNote"]>[]>();
+      const beamGroups = new Map<string, InstanceType<VF["StaveNote"]>[]>();
+      let run = 0; // counts breaks, so notes either side of a longer note or rest are not joined
       voice.events
         .filter((x) => barOf(x) === i)
         .forEach((e: MusicEvent) => {
@@ -173,6 +172,8 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
                       ? "1/2"
                       : "w";
           const dotted = eighths === 1.5 || eighths === 3 || eighths === 6 || eighths === 12;
+          const beamable = e.kind === "note" && (code === "8" || code === "16");
+          if (!beamable) run++;
           if (e.kind === "rest") {
             const rest = new vf.StaveNote({
               keys: [code === "w" ? wholeRestKey(voice) : restKey(voice)],
@@ -217,13 +218,13 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
           const group = drawn[drawn.length - 1];
           const head = group?.querySelector<SVGTextElement>(".vf-notehead text");
           const drawnX = head ? Number(head.getAttribute("x")) + note.getGlyphWidth() / 2 : target;
-          if (beamed && (code === "8" || code === "16")) {
-            // tonal florid: beamed by the beat, so the note is drawn again with its beam, put
-            // where the first drawing shows the head should go
+          if (beamable) {
+            // beamed by the beat, so the note is drawn again with its beam, put where the first
+            // drawing shows the head should go
             group?.remove();
             tc.setX(tc.getX() + (target - drawnX));
-            const beat = Math.floor(num(e.onset) * beats + 1e-9);
-            beamGroups.set(beat, [...(beamGroups.get(beat) ?? []), note]);
+            const key = `${Math.floor(num(e.onset) * beats + 1e-9)}:${run}`;
+            beamGroups.set(key, [...(beamGroups.get(key) ?? []), note]);
           } else if (group && Math.abs(drawnX - target) > 0.01)
             group.setAttribute("transform", `translate(${(target - drawnX).toFixed(2)} 0)`);
           noteheads.set(e.id, { x: target, y: note.getYs()[0] ?? 0 });
