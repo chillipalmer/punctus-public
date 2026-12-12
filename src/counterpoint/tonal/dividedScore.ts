@@ -21,7 +21,8 @@ export const isDivided = (score: Score): boolean =>
   score.voices.length === 2 &&
   score.frame.kind === "key" &&
   score.context?.species === "mixed" &&
-  score.context.basis !== undefined;
+  score.context.basis !== undefined &&
+  !score.context.rhythm;
 
 const toNum = (r: Rational) => r.n / r.d;
 

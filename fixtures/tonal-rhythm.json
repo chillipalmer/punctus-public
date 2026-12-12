@@ -308,6 +308,24 @@
    "cpt": "Bb3 A3 C4 Bb3 | A3 G3 Bb3 F3 | Eb3 D3 F3 G3 | A3 F3 G3 A3 | Bb3 C4 A3 F3 | Bb3 A3 G3 F3 | Bb3",
    "expect": [],
    "analysis": "I ii vi I iii IV6 V6 V6 ii V6 I V I"
+  },
+  {
+   "id": "R3-KR5-ANSWER",
+   "description": "3:1 above KR5 (F major, 3/4, triplet eighths against a held bass): the answer Punctus keeps for this exercise (library/kennanRhythm.ts), found by tnr_reference.py --search.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.60",
+    "Workbook p.27"
+   ],
+   "cantus": "KR5",
+   "key": "F major",
+   "metre": "3/4",
+   "ratio": 3,
+   "cfPosition": "lower",
+   "cf": "F3 - - - - - - - - | A3 - - Bb3 - - - - - | G3 - - C4 - - A3 - - | Bb3 - - - - - C4 - - | F3",
+   "cpt": "C4 F4 A4 G4 F4 E4 A4 Bb4 C5 | A4 E4 D4 G4 A4 Bb4 F4 G4 D4 | F4 Bb4 A4 G4 F4 E4 G4 Bb4 A4 | G4 Bb4 A4 G4 Bb4 C5 G4 F4 E4 | F4",
+   "expect": [],
+   "analysis": "I I I iii ii6 IV ii7 V iii ii6 ii6 V I"
   }
  ]
 }

@@ -8,6 +8,7 @@ import { PROFILES } from "../counterpoint/profiles";
 import type { Step } from "../music/pitch";
 import type { Starter } from "./exercises";
 import { isTonalProfile, KENNAN_LIBRARY, KENNAN_SIDES } from "./kennan";
+import { KENNAN_RHYTHM_LIBRARY } from "./kennanRhythm";
 
 export interface CleanCount {
   count: number;
@@ -39,6 +40,12 @@ export interface CantusEntry extends Starter {
   chromatic?: boolean;
   /** A modulating cantus (rulebook-tonal-modulation.md): its key plan, the first = `key`. */
   keys?: readonly string[];
+  /**
+   * A cantus in mixed values for freer rhythm (rulebook-tonal-rhythm.md, library/kennanRhythm.ts):
+   * `cf` gives each pitch its value in beats after ":" ("E4:2 D4"). Offered in the florid stages
+   * only, never note against note.
+   */
+  rhythm?: boolean;
   origin: "historical" | "original";
   /** Originals are checked by the rules and the solver, and still need a teacher's review. */
   teacherReviewed: boolean;
@@ -633,6 +640,7 @@ export const KENNAN_OFFER: readonly CantusEntry[] = [
     const sides = KENNAN_SIDES[e.id];
     return sides?.length ? [{ ...e, kennan: sides }] : [];
   }),
+  ...KENNAN_RHYTHM_LIBRARY,
 ];
 
 /** A curated cantus by id, modal or tonal, the tonal stage's metred cantus included. */

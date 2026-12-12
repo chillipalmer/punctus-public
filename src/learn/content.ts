@@ -17,7 +17,7 @@ import { lesson71, lesson72, lesson73 } from "./unit7";
 import { lesson81, lesson82, lesson83 } from "./unit8";
 import { lesson91, lesson92 } from "./unit9";
 import { lesson101, lesson102, lesson103, lesson104, lesson105 } from "./unit10";
-import { lesson111, lesson112, lesson113, lesson114 } from "./unit11";
+import { lesson111, lesson112, lesson113, lesson114, lesson115 } from "./unit11";
 import { lesson121, lesson122, lesson123, lesson124 } from "./unit12";
 import {
   lesson131,
@@ -109,6 +109,11 @@ export interface Example {
      * ("-" holds, "r" an opening rest), on this 1:1 basis (one note per beat, bars by "|").
      */
     divided?: { pulse: 2 | 3 | 4; upper: string; lower: string };
+    /**
+     * Freer rhythm (rulebook-tonal-rhythm.md): both voices are written one token per pulse, at
+     * `ratio` pulses a beat ("-" holds, "r" an opening rest), as in fixtures/tonal-rhythm.json.
+     */
+    rhythm?: boolean;
   };
   /**
    * Three voices (rulebook-three-voice.md), top first, written as in fixtures/three-voice-first.json:
@@ -613,8 +618,8 @@ export const UNITS: Unit[] = [
     course: "B",
     title: "Florid counterpoint in a key",
     blurb:
-      "Kennan's second and third species: two, three and four notes against each beat, one chord per beat, and the non-harmonic tones between.",
-    lessons: [lesson111, lesson112, lesson113, lesson114],
+      "Kennan's second and third species: two, three and four notes against each beat, one chord per beat, the non-harmonic tones between, and a cantus in mixed values.",
+    lessons: [lesson111, lesson112, lesson113, lesson114, lesson115],
   },
   {
     id: 12,

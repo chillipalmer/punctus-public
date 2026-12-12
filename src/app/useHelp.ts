@@ -21,6 +21,8 @@ import { threeSpeciesAnswer } from "../library/threeSpecies";
 import { threeMixedAnswer } from "../library/threeMixed";
 import { isThree } from "../counterpoint/three/score";
 import { isDivided } from "../counterpoint/tonal/dividedScore";
+import { isRhythm } from "../counterpoint/tonal/rhythmScore";
+import { rhythmAnswer } from "../library/kennanRhythm";
 import { isKennan3 } from "../counterpoint/three/kennanScore";
 import { kennan3Answer } from "../library/threeKennan";
 import { pitchName, type Pitch } from "../music/pitch";
@@ -87,6 +89,7 @@ export function useDeadEnd(score: Score, analysis: Analysis, enabled: boolean): 
     enabled &&
     !isDivided(score) &&
     !isKennan3(score) &&
+    !isRhythm(score) &&
     line.some((p) => p !== null) &&
     line.some((p) => p === null) &&
     !analysis.findings.some((f) => f.severity === "error");
@@ -105,7 +108,7 @@ export function useDeadEnd(score: Score, analysis: Analysis, enabled: boolean): 
  * listed after the answers found, or alone when the search finds none.
  */
 export function useSolutions(score: Score, asked: boolean): Pending<RankedSolution[]> | "idle" {
-  const divided = isDivided(score) || isKennan3(score);
+  const divided = isDivided(score) || isKennan3(score) || isRhythm(score);
   // the library's kept answers load alongside the search, so they are there when it ends
   const r = useJob(score, asked && !divided ? "solutions" : null, (s) =>
     Promise.all([runSolutions(s, 5), loadLibraryAnswers().catch(() => {})]).then(([x]) => x),
@@ -117,13 +120,19 @@ export function useSolutions(score: Score, asked: boolean): Pending<RankedSoluti
     if (divided) {
       // divided activity: the answer Punctus keeps, both voices rewritten (library/kennan.ts)
       if (!asked) return "idle";
-      const answer = isKennan3(score) ? kennan3Answer(score) : dividedAnswer(score);
+      const answer = isKennan3(score)
+        ? kennan3Answer(score)
+        : isRhythm(score)
+          ? rhythmAnswer(score)
+          : dividedAnswer(score);
       if (!answer) return [];
       const remarks = analyse(answer).findings.filter((f) => f.severity !== "info").length;
       const k3 = score.context?.kennan3;
-      const note = k3
-        ? `Punctus's answer, the ${k3.edit.length === 1 ? `${k3.edit[0]} voice` : k3.edit.length === 2 ? "two lower voices" : "three voices"} written`
-        : undefined;
+      const note = isRhythm(score)
+        ? "Punctus's answer"
+        : k3
+          ? `Punctus's answer, the ${k3.edit.length === 1 ? `${k3.edit[0]} voice` : k3.edit.length === 2 ? "two lower voices" : "three voices"} written`
+          : undefined;
       return [{ line: [], score: answer, preference: 0, remarks, ...(note ? { note } : {}) }];
     }
     if (isFour(score)) {

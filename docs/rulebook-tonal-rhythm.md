@@ -95,7 +95,7 @@ Six original cantus, each with the ratios its values allow:
 | KR5 | F major, 3/4 | below | dotted halves and a half held across the bar: harmony changing under a held bass | 2:1, 3:1, 4:1 |
 | KR6 | B-flat major, 2/4 | above | a dotted quarter and eighth across the beat, eighths within the beat | 2:1, 4:1 |
 
-`fixtures/tonal-rhythm.json`, format as `tonal-florid.json` with `cf` and `cpt` on the pulse grid (13 fixtures, all original):
+`fixtures/tonal-rhythm.json`, format as `tonal-florid.json` with `cf` and `cpt` on the pulse grid (14 fixtures, all original):
 
 | Fixture | Ratio | What it shows | Expected |
 |---|---|---|---|
@@ -112,14 +112,15 @@ Six original cantus, each with the ratios its values allow:
 | R2-KR5-RETARDATION | 2:1 | an upward resolution | TN4.RETARDATION suggestion, beat 12 |
 | R3-KR2-MODEL | 3:1 | model in 6/8, three eighths a dotted-quarter beat | clean |
 | R2-KR6-MODEL | 2:1 | model in 2/4 with eighths in the cantus | clean |
+| R3-KR5-ANSWER | 3:1 | the kept answer of KR5 at 3:1 (triplets in 3/4) | clean |
 
-Models for the other ratios (KR1/KR3/KR5/KR6 at 4:1, KR4 and KR5 at 3:1) come with the app PR as kept answers, each with an ANSWER fixture, because `tnr_reference.py --search` is slow on long 4:1 lines.
+Each kept answer in the app is one of these fixtures (14 in all). Not offered yet: 4:1 on any cantus, because `tnr_reference.py --search` has not found a clean 4:1 line on these cantus in reasonable time; and KR4 at 3:1, whose answers found so far lean on a tonic 6/4 on weak beats.
 
 ## 8. In the app
 
 1. **Engine.** `src/counterpoint/tonal/rhythm.ts`, a port of `tnr_reference.py`, with parity tests against the Python on the fixtures and near-misses, and against `florid.ts` on the existing 2:1–4:1 fixtures (with one cantus note a beat the two must agree).
-2. **Score.** A rhythm exercise is a key frame with the ratio in `context.ratio` and the cantus in its own note values (the divided-activity pulse grid, `dividedLoader.ts`), the cantus locked. The editor is the divided-activity editor on one voice: notes on the pulse, a hold, an opening rest.
-3. **Exercises.** KR1–KR6 in `src/library/kennan.ts`, each ratio offered only where a kept answer with no error or warning exists (as Q86). In the picker, a "Freer rhythm" group under stages II–III.
+2. **Score.** A rhythm exercise (`src/model/rhythmLoader.ts`, `rhythmScore.ts`) is a key frame, species "mixed" with `context.rhythm`, the ratio in `context.ratio` and the cantus in its own note values (the divided-activity pulse grid, `dividedLoader.ts`), the cantus locked. Compound metre counts its dotted beats (`parseMetre`: 6/8 has two). The harmony is read once every pulse is written. The editor is the divided-activity editor on one voice: notes on the pulse, a hold, an opening rest.
+3. **Exercises.** KR1–KR6 in `src/library/kennanRhythm.ts`, each ratio offered only where a kept answer with no error or warning exists (as Q86): 2:1 on KR1, KR3, KR5, KR6; 3:1 on KR2 (6/8) and KR5. In the picker, a "Freer rhythm (Kennan)" group under stages II–III. There is no solver for these exercises yet: the kept answer is the solution shown.
 4. **Lessons.** Course B lesson 11.5: the ratio per beat, compound metre, the pulse kept between the voices; every example a fixture.
 5. **Later.** Mixing ratios within the line (the florid stage, Q182); a harmony change within the beat (Q183); chromatic and modulating rhythm exercises; three voices.
 

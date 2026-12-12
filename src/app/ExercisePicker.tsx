@@ -781,10 +781,11 @@ export function ExercisePicker({
               ],
               [
                 tonal ? "Punctus originals, in a metre" : "Punctus originals",
-                offered.filter((x) => x.origin === "original" && !x.chromatic),
+                offered.filter((x) => x.origin === "original" && !x.chromatic && !x.rhythm),
               ],
               ["Chromatic (Kennan ch. 5)", offered.filter((x) => x.chromatic && !x.keys)],
               ["Modulation (Kennan ch. 5)", offered.filter((x) => x.keys)],
+              ["Freer rhythm (Kennan)", offered.filter((x) => x.rhythm)],
             ].map(([label, entries]) =>
               (entries as typeof offered).length === 0 ? null : (
                 <optgroup key={label as string} label={label as string}>

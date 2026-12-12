@@ -7,6 +7,7 @@ import { analyse } from "../counterpoint/analysis";
 import { parsePitch } from "../music/pitch";
 import { solve, withLine } from "../counterpoint/solver";
 import { findCantus, KENNAN_OFFER, libraryFor, TONAL_LIBRARY } from "./cantus";
+import { KENNAN_RHYTHM_LIBRARY } from "./kennanRhythm";
 import {
   dividedAnswer,
   dividedOffered,
@@ -27,7 +28,9 @@ import {
 describe("tonal stage exercises", () => {
   it("are what the Kennan profile offers", () => {
     expect(libraryFor("kennan-tonal-1to1")).toEqual(KENNAN_OFFER);
-    expect(KENNAN_OFFER.length).toBe(KENNAN_LIBRARY.length + Object.keys(KENNAN_SIDES).length);
+    expect(KENNAN_OFFER.length).toBe(
+      KENNAN_LIBRARY.length + Object.keys(KENNAN_SIDES).length + KENNAN_RHYTHM_LIBRARY.length,
+    );
     for (const id of Object.keys(KENNAN_SIDES))
       expect(
         TONAL_LIBRARY.some((e) => e.id === id),
@@ -38,17 +41,20 @@ describe("tonal stage exercises", () => {
 
   it("open as tonal exercises with distinct ids", () => {
     const ids = new Set<string>();
-    for (const e of KENNAN_OFFER)
+    // freer rhythm has no note-against-note exercise (kennanRhythm.test.ts)
+    for (const e of KENNAN_OFFER.filter((x) => !x.rhythm))
       for (const side of e.kennan ?? []) {
         const score = kennanExercise(e, side);
         expect(score.frame.kind, e.id).toBe("key");
         expect(analyse(score).unsupported, e.id).toBeUndefined();
         ids.add(score.id);
       }
-    expect(ids.size).toBe(KENNAN_OFFER.reduce((n, e) => n + (e.kennan?.length ?? 0), 0));
+    expect(ids.size).toBe(
+      KENNAN_OFFER.filter((x) => !x.rhythm).reduce((n, e) => n + (e.kennan?.length ?? 0), 0),
+    );
   });
 
-  for (const e of KENNAN_OFFER.filter((x) => !x.chromatic))
+  for (const e of KENNAN_OFFER.filter((x) => !x.chromatic && !x.rhythm))
     for (const side of e.kennan ?? [])
       it(`${e.id} has a clean solution ${side}`, () => {
         const r = solve({

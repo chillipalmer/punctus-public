@@ -377,3 +377,97 @@ export const lesson114: Lesson = {
   drills: [DISSONANCE],
   sources: ["Kennan p.53 (the Neapolitan)", "Kennan pp.55–58 (chromatic lines and passing tones)"],
 };
+
+/** Freer rhythm (rulebook-tonal-rhythm.md): both voices one token a pulse, as the fixtures. */
+const KR1 = "E4 - - - D4 - C4 - | F4 - E4 - D4 - - - | C4 - - D4 E4 - D4 - | C4";
+const KR2 = "G3 - - B3 - - | C4 - - A3 - - | D4 - - - - - | E4 - - C4 - - | D4 - - D3 - - | G3";
+const KR3 = "D3 - F3 - | G3 A3 Bb3 - | G3 - C#3 - | D3 - F3 G3 | A3 - A2 - | D3";
+const RHYTHM_KR1 = {
+  key: "C major",
+  metre: "4/4",
+  cantus: "upper" as const,
+  ratio: 2 as const,
+  rhythm: true,
+};
+
+export const lesson115: Lesson = {
+  id: "11.5",
+  title: "Against a cantus in mixed values",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "So far the cantus has moved once a beat. Kennan's later exercises give it **mixed values**: half notes held over two beats, a dotted quarter and an eighth, quarters within a half-note beat (Workbook p.27). The counterpoint keeps its own ratio **per beat**, two, three or four notes against each beat, whatever the cantus does.",
+        "Each beat still implies **one chord**. Punctus reads it from the note the cantus sounds at the beat; a cantus note that enters later in the beat is heard as a passing or neighbour tone against that chord, as a counterpoint note would be. Under a held cantus note the chord may change from beat to beat (Kennan p.64).",
+        florid(
+          "ex-11.5-model",
+          "Two notes a beat below KR1. The chord changes under the held E and D, and the cantus's eighth D in beat 10 passes from C to E.",
+          KR1,
+          "C3 E3 D3 C3 B2 E3 F3 G3 | D3 B2 E3 F3 G3 D3 E3 F3 | G3 A3 E3 F3 C3 E3 F3 G3 | C3",
+          { ...RHYTHM_KR1, harmony: "I I V6 IV V43 iii V ii6 vi ii65 I V I" },
+          [],
+          "good",
+        ),
+      ],
+    },
+    {
+      heading: "Inside the beat",
+      body: [
+        "Where the cantus moves within the beat, the two voices can move together inside it, and the old faults come back there: two perfect fifths or octaves in a row are parallels even between two notes of one beat (Kennan p.48).",
+        florid(
+          "ex-11.5-within",
+          "Over the cantus's G–A the counterpoint moves D–E: parallel fifths inside the beat. The step and leap the same way into the next beat are faulty too.",
+          "F4 G4 E4 F4 | D4 E4 A4 Bb4 | F4 E4 G4 A4 | F4 E4 D4 G4 | E4 F4 D4 E4 | D4",
+          KR3,
+          { key: "D minor", metre: "2/2", cantus: "lower", ratio: 2, rhythm: true },
+          ["TN.HARM.HELD", "TN2.MEL.STEP_LEAP", "TN2.PARALLEL"],
+          "faulty",
+        ),
+        "A note may be held, or tied into the next beat, when the tie makes musical sense: as a suspension that steps down to a chord tone, or as a chord tone of the new beat. A tie that is neither is a fault (Kennan p.73).",
+        florid(
+          "ex-11.5-tie",
+          "E tied into beat 3 against the cantus's D, a seventh that leaps away: not a suspension (ties are taught in Lesson 12.4).",
+          KR1,
+          "C3 E3 D3 E3 - B2 F3 G3 | D3 B2 E3 F3 G3 D3 E3 F3 | G3 A3 E3 F3 C3 E3 F3 G3 | C3",
+          RHYTHM_KR1,
+          ["TN.MEL.INTERVAL", "TND.TIE.UNUSABLE"],
+          "faulty",
+        ),
+      ],
+    },
+    {
+      heading: "Three notes in compound metre",
+      body: [
+        "Kennan writes three notes against one in **compound metre**: in 6/8 or 12/8 the beat is a dotted quarter and the counterpoint moves in eighths (Workbook p.20). 6/8 has two beats a bar, strong and weak, as 2/4 does.",
+        florid(
+          "ex-11.5-compound",
+          "Three eighths a beat above KR2 in 6/8. The cantus's D holds through bar 3 while the chord stays V.",
+          "D5 B4 G4 E4 D4 C4 | E4 D4 C4 E4 A4 C5 | G4 F#4 B4 A4 G4 F#4 | A4 E4 G4 F#4 A4 B4 | C5 D5 B4 F#4 E4 A4 | G4",
+          KR2,
+          {
+            key: "G major",
+            metre: "6/8",
+            cantus: "lower",
+            ratio: 3,
+            rhythm: true,
+            harmony: "I I6 IV ii V V ii43 ii6 I64 V I",
+          },
+          [],
+          "good",
+        ),
+      ],
+    },
+  ],
+  summary: [
+    "The counterpoint keeps its ratio per beat against a cantus in mixed values.",
+    "Each beat implies one chord, read from the cantus note at the beat; the chord may change under a held cantus note.",
+    "Parallels count inside the beat too; a tie must be a suspension or a chord tone of the new beat.",
+    "Three notes against one go in compound metre: eighths in dotted-quarter beats.",
+  ],
+  drills: [DISSONANCE],
+  sources: [
+    "Kennan Workbook p.27 (cantus in mixed values)",
+    "Kennan Workbook p.20 (3:1 in compound metre)",
+    "Kennan p.48 (parallels), p.64 (one chord a beat), p.73 (ties)",
+  ],
+};

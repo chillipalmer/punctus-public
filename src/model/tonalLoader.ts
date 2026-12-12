@@ -36,11 +36,15 @@ export interface TonalFixture {
   keys?: string;
 }
 
-/** "4/4", "3/4", "2/2", "4/2", "C" as a metre counted in bars (model/types.ts Metre). */
+/**
+ * "4/4", "3/4", "2/2", "4/2", "C" as a metre counted in bars (model/types.ts Metre). Compound
+ * metre (6/8, 9/8, 12/8) counts its dotted beats: 6/8 has two (rulebook-tonal-rhythm.md R.METRE).
+ */
 export function parseMetre(s: string): Metre {
   const [top, bottom] = s === "C" ? [4, 4] : s.split("/").map(Number);
   if (!top || !bottom) throw new RangeError(`Not a metre: ${s}`);
-  return { beats: top, beatUnit: rat(1, top), written: { top, bottom } };
+  const beats = [6, 9, 12].includes(top) && bottom >= 4 ? top / 3 : top;
+  return { beats, beatUnit: rat(1, beats), written: { top, bottom } };
 }
 
 const bars = (s: string) => s.split("|").map((b) => b.trim().split(/\s+/).filter(Boolean));
