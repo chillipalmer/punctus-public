@@ -346,9 +346,11 @@ export function SettingsPanel({
         <legend>Sound</legend>
         <SoundPicker />
         <p className="hint">
-          The piano is the Salamander Grand Piano by Alexander Holm; the violin is from the
-          tonejs-instruments sample set. Both are recordings shared under the Creative Commons
-          Attribution 3.0 licence. Each loads the first time you choose it.
+          The piano is the Salamander Grand Piano by Alexander Holm, shared under the Creative
+          Commons Attribution 3.0 licence. The strings are the cello, viola and violin sections of
+          the VS Chamber Orchestra Community Edition by Versilian Studios, in the public domain
+          (CC0); low notes are played by the cellos and high ones by the violins. Each sound loads
+          the first time it plays.
         </p>
       </fieldset>
       <ClassLinkMaker />

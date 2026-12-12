@@ -115,7 +115,7 @@ Solver, generator and correction search run in a **Web Worker**. Messages carry 
 
 * **Editor.** Input devices map to a small command set: select, move pitch up or down by step, set pitch by name, set accidental, play, and so on. Each command becomes one model operation (data model §7). The editor keeps selection and focus state; the store keeps the score. Keyboard entry, pointer entry and (later) MIDI entry share the same commands, which is also the route to keyboard-only accessibility (Brief §27).
 * **Engraving adapter.** `render(score, overlays, findings) → Drawing` and `hitTest(point) → { voiceId, onset, pitch? }`. Overlays (intervals, motion, findings) are drawn by Punctus over the engraving, so they do not depend on the library. The notation evaluation will decide what sits behind this interface.
-* **Audio.** Playback events come from the sounding timeline (data model §5.5), so ties sound as one note. A look-ahead scheduler (about 250 ms ahead, 25 ms tick) queues notes on the Web Audio clock. The playhead follows the audio clock, not a UI timer. Per-voice mute, solo, volume and timbre live in the voice's `playback` field. One sound for the whole app (a synthesised tone, or a sampled piano or violin) is kept with the settings; the samples are in `public/sounds`, load the first time their sound is chosen, and are cached by the service worker from then on (audio/samples.ts; credits in sound-credits.md). Comparison playback (original against correction, Brief §18) renders two scores on one timeline and switches between them.
+* **Audio.** Playback events come from the sounding timeline (data model §5.5), so ties sound as one note. A look-ahead scheduler (about 250 ms ahead, 25 ms tick) queues notes on the Web Audio clock. The playhead follows the audio clock, not a UI timer. Per-voice mute, solo, volume and timbre live in the voice's `playback` field. One sound for the whole app (a sampled piano by default, sampled section strings, or a synthesised tone) is kept with the settings; the samples are in `public/sounds`, load the first time their sound is chosen, and are cached by the service worker from then on (audio/samples.ts; credits in sound-credits.md). The strings also play legato, with a generated room reverb and the voices panned apart. Comparison playback (original against correction, Brief §18) renders two scores on one timeline and switches between them.
 
 ## 7. State, persistence and offline use
 
@@ -151,7 +151,7 @@ Old submissions are shown with the results they had. Re-analysing them with the 
 | Language and build | TypeScript (strict), Vite | Proposed |
 | UI | React | Proposed |
 | Engraving | VexFlow 5 behind the adapter; Verovio later for MusicXML import and repertoire display | Recommended in `notation-evaluation.md` |
-| Audio | Web Audio with own scheduler, and an own small sampler for the piano and violin (no Tone.js) | Built |
+| Audio | Web Audio with own scheduler, and an own small sampler for the piano and strings (no Tone.js) | Built |
 | Storage | IndexedDB through a thin wrapper (idb) | Proposed |
 | Tests | Vitest (unit, fixtures, property tests with fast-check), Playwright (end to end) | Proposed |
 | Oracle | Python 3 standard library only (`tools/fs_reference.py`) | In place |
