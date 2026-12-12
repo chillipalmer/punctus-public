@@ -37,6 +37,7 @@ jobs:
           python3 -I tools/t3k_reference.py fixtures/three-voice-kennan.json
           python3 -I tools/bf_reference.py fixtures/bach-florid.json
           python3 -I tools/tdr_reference.py fixtures/tonal-drills.json
+          python3 -I tools/coverage/build_coverage.py --check
 
   web:
     name: Lint, typecheck, unit tests, build
