@@ -53,7 +53,8 @@ export function FeedbackPanel({
 }: Props) {
   const list = useRef<HTMLOListElement>(null);
   // the tonal stage counts beats: one cantus note on each
-  const unit = score.frame.kind === "key" ? "beat" : "bar";
+  // a single melodic line counts its struck notes
+  const unit = score.context?.melody ? "note" : score.frame.kind === "key" ? "beat" : "bar";
 
   // a marker picked on the score brings its entry into view
   useEffect(() => {
@@ -82,7 +83,7 @@ export function FeedbackPanel({
       : "Correct: no errors, warnings or suggestions."
     : summary.complete
       ? countsText(summary.counts)
-      : [2, 3, 4, 5].includes(Number(score.context?.species))
+      : [2, 3, 4, 5].includes(Number(score.context?.species)) || score.context?.melody
         ? `${countsText(summary.counts)} so far. ${summary.emptyBars} ${summary.emptyBars === 1 ? "note" : "notes"} still to write.`
         : `${countsText(summary.counts)} so far. ${summary.emptyBars} ${summary.emptyBars === 1 ? `${unit} is` : `${unit}s are`} still empty.`;
 

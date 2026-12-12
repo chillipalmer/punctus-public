@@ -28,6 +28,7 @@ import { interval, motion } from "../music/intervals";
 import { pitch as makePitch, type Pitch } from "../music/pitch";
 import { keySignature } from "../music/scales";
 import type { PinOption } from "../counterpoint/tonal/score";
+import { melodyParts } from "../counterpoint/tonal/melodyScore";
 
 interface Props {
   score: Score;
@@ -86,6 +87,19 @@ export function spanX(
   b0: number,
   b1: number,
 ): { x0: number; x1: number } {
+  const at = (t: number) => layout.left + layout.header + layout.barWidth * t;
+  if (score.context?.melody !== undefined) {
+    // a single melodic line: the numbers count struck notes, each with the events tied to it
+    const notes = melodyParts(score)?.notes ?? [];
+    const a = notes[b0 - 1]?.events[0];
+    const last = notes[b1 - 1]?.events;
+    const b = last?.[last.length - 1];
+    if (a && b)
+      return {
+        x0: at(a.onset.n / a.onset.d),
+        x1: at(b.onset.n / b.onset.d + b.duration.n / b.duration.d),
+      };
+  }
   if (
     layout.harmonyY !== undefined ||
     (score.frame.kind === "key" && (score.context?.species ?? 1) === 1)
@@ -93,7 +107,6 @@ export function spanX(
     const evs = score.voices.find((v) => v.role === "cantus")?.events ?? [];
     const a = evs[b0 - 1];
     const b = evs[b1 - 1];
-    const at = (t: number) => layout.left + layout.header + layout.barWidth * t;
     if (a && b)
       return {
         x0: at(a.onset.n / a.onset.d),
@@ -372,7 +385,9 @@ export function ScoreView({
         return [{ key: vid, x: x0 + 2, y: g.topLineY - sp * 2, w: x1 - x0 - 4, h: sp * 8 }];
       })
     : [];
-  const cantus = score.voices.find((v) => v.role === "cantus");
+  const cantus =
+    score.voices.find((v) => v.role === "cantus") ??
+    (score.context?.melody !== undefined ? score.voices[0] : undefined);
   const cpt = score.voices.find((v) => v.role === "counterpoint");
   // musical-shape bars: neutral bands on the counterpoint staff, one per run of adjacent bars
   const shapeStaff = layout.staves.find((st) => st.voiceId === cpt?.id);

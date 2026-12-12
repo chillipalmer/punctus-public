@@ -2,6 +2,13 @@ import { mixedOffered } from "../library/kennanMixed";
 import { useState } from "react";
 import { findCantus, libraryFor, type CantusEntry } from "../library/cantus";
 import { cantusExercise } from "../library/drills";
+import {
+  findMelody,
+  MELODY_MODELS,
+  melodyDrill,
+  melodyExercise,
+  melodyLabel,
+} from "../library/melodies";
 import { counterpointExercise, speciesExercise } from "../library/exercises";
 import {
   dividedOffered,
@@ -245,6 +252,8 @@ const BAND_LABEL: Record<Band, string> = {
 export type Species = 1 | 2 | 3 | 4 | 5;
 
 const newSeed = () => Math.floor(Math.random() * 1_000_000);
+/** The melody task's source for a find-the-error melody (library/melodies.ts). */
+const MELODY_SPOT = "melody-spot";
 
 /** Chooses the exercise: library or generated cantus, and the kind of exercise (Brief §17). */
 export function ExercisePicker({
@@ -368,7 +377,11 @@ export function ExercisePicker({
 
   // a profile of another style (modal or major/minor) does not offer every cantus: fall back
   const source =
-    chosenSource === GENERATE || offered.some((e) => e.id === chosenSource)
+    chosenSource === GENERATE ||
+    offered.some((e) => e.id === chosenSource) ||
+    (tonal &&
+      kind === "cantus" &&
+      (findMelody(chosenSource) !== undefined || chosenSource === MELODY_SPOT))
       ? chosenSource
       : (offered[0]?.id ?? "");
   const entry = findCantus(source);
@@ -683,6 +696,19 @@ export function ExercisePicker({
       return reduceNow(passageFrom, src, position, sp, figure);
     }
     const e = findCantus(src);
+    if (k === "cantus" && tonal) {
+      // Kennan's single melodic line: write one, or find the error in one (library/melodies.ts)
+      if (src === MELODY_SPOT) {
+        const d = melodyDrill(newSeed());
+        if (d) onLoad({ score: d.score, answer: d.answer, kind: k, source: src });
+        return;
+      }
+      const m = findMelody(src) ?? MELODY_MODELS[0];
+      if (!m) return;
+      if (m.id !== src) setSource(m.id);
+      onLoad({ score: melodyExercise(m), kind: k, source: m.id });
+      return;
+    }
     if (k === "cantus") {
       onLoad({ score: cantusExercise(final, length), kind: k, source: src });
       return;
@@ -818,7 +844,13 @@ export function ExercisePicker({
                   type="radio"
                   name="kind"
                   value={t}
-                  disabled={tonal && t !== "counterpoint" && t !== "spot" && t !== "reduce"}
+                  disabled={
+                    tonal &&
+                    t !== "counterpoint" &&
+                    t !== "spot" &&
+                    t !== "reduce" &&
+                    t !== "cantus"
+                  }
                   checked={t === "counterpoint" ? counterpoint : kind === t}
                   onChange={() => {
                     setKind(k);
@@ -830,12 +862,47 @@ export function ExercisePicker({
                     void load(k, src);
                   }}
                 />
-                {label}
+                {tonal && t === "cantus" ? "Write a melody" : label}
               </label>
             );
           })}
         </div>
       </fieldset>
+      {tonal && kind === "cantus" && (
+        <label className="field">
+          <span className="eyebrow">Melody</span>
+          <select
+            data-testid="melody"
+            value={
+              findMelody(source) || source === MELODY_SPOT ? source : (MELODY_MODELS[0]?.id ?? "")
+            }
+            onChange={(e) => {
+              setSource(e.target.value);
+              void load("cantus", e.target.value);
+            }}
+          >
+            <optgroup label="Write a melody (Kennan ch. 2)">
+              {MELODY_MODELS.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {melodyLabel(m)}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Find the error (Kennan Workbook p. 1)">
+              <option value={MELODY_SPOT}>A melody with one mistake</option>
+            </optgroup>
+          </select>
+        </label>
+      )}
+      {tonal && kind === "cantus" && source === MELODY_SPOT && (
+        <button
+          type="button"
+          data-testid="melody-another"
+          onClick={() => void load("cantus", MELODY_SPOT)}
+        >
+          Another melody
+        </button>
+      )}
       {reduce && tonal && (
         <label className="field">
           <span className="eyebrow">From</span>
@@ -878,7 +945,7 @@ export function ExercisePicker({
           </select>
         </label>
       )}
-      {reduce && !reduceLine && !tonal ? (
+      {tonal && kind === "cantus" ? null : reduce && !reduceLine && !tonal ? (
         <label className="field">
           <span className="eyebrow">Passage</span>
           <select
@@ -1491,7 +1558,7 @@ export function ExercisePicker({
         </>
       )}
 
-      {(generated || kind === "cantus") && (
+      {(generated || (kind === "cantus" && !tonal)) && (
         <div className="generator" data-testid="generator">
           <label className="field">
             <span className="eyebrow">Mode</span>

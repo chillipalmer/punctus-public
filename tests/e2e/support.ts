@@ -16,7 +16,7 @@ const SPOKEN: Record<string, number> = { "": 0, " sharp": 1, " flat": -1 };
 /** Reads the selected counterpoint note from the live status line. */
 export async function current(page: Page) {
   const text = (await page.getByTestId("status").textContent()) ?? "";
-  const m = /counterpoint: ([A-G])( sharp| flat)? (-?\d+)\./.exec(text);
+  const m = /(?:counterpoint|melody): ([A-G])( sharp| flat)? (-?\d+)\./.exec(text);
   if (!m) throw new Error(`no note in status: ${text}`);
   return { step: m[1], alter: SPOKEN[m[2] ?? ""] ?? 0, octave: Number(m[3]) };
 }

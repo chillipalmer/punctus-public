@@ -125,6 +125,10 @@ export interface ExerciseContext {
   /** Mixed figures (rulebook-tonal-mixed.md), with `rhythm`: the counterpoint chooses its figure
    * beat by beat on a grid of twelve pulses a beat (`ratio` [12, 1]). */
   figures?: boolean;
+  /** Kennan's single melodic line (rulebook-tonal-melody.md), with species "mixed": one voice
+   * on the pulse grid, `ratio` [pulses a beat, 1]; `basis.upper` holds the note at each beat
+   * (it counts the beats). `subject`: the line is a subject, so TML.OPEN.DEGREE applies. */
+  melody?: { subject?: boolean };
   cantusVoiceId?: VoiceId;
   /** Three voices, species 2-5 (rulebook-three-voice-species.md): the voice that moves; the
    * others are in whole notes. */

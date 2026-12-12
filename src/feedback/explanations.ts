@@ -18,6 +18,7 @@ import { EXPLANATIONS_TN } from "./tonal";
 import { EXPLANATIONS_TN2 } from "./tonalFlorid";
 import { EXPLANATIONS_TN4 } from "./tonalFourth";
 import { EXPLANATIONS_TND } from "./tonalDivided";
+import { EXPLANATIONS_TML } from "./tonalMelody";
 import { EXPLANATIONS_T3K } from "./threeKennan";
 import { EXPLANATIONS_3V } from "./three";
 import { EXPLANATIONS_4V } from "./four";
@@ -578,6 +579,7 @@ export const ruleTitle = (id: string): string =>
   EXPLANATIONS_TN4[id]?.title ??
   EXPLANATIONS_TND[id]?.title ??
   EXPLANATIONS_T3K[id]?.title ??
+  EXPLANATIONS_TML[id]?.title ??
   id;
 
 export function explain(
@@ -587,6 +589,11 @@ export function explain(
   const link = EXPLANATIONS_LINK[f.ruleId];
   if (link) return { title: link.title, text: String(f.message.args.detail), ex: link };
   if (score.voices.length === 3 || score.voices.length === 4) return explain3(score, f);
+  if (score.context?.melody !== undefined) {
+    // a single melodic line: findings point at struck notes
+    const ex = EXPLANATIONS_TML[f.ruleId];
+    if (ex) return { title: ex.title, text: fixArticles(ex.message(viewOf(score, f))), ex };
+  }
   if (score.frame.kind === "key" && (score.context?.species ?? 1) === 1) {
     // a tonal exercise: one note per beat, so the shared rules' bars are beats
     const tn = EXPLANATIONS_TN[f.ruleId];
