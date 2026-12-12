@@ -71,7 +71,7 @@ A lowered note that rises is read as a seventh that fails to fall (fixture C1-05
 
 ## 5. Modulation
 
-Kennan's chromatic exercises (Workbook pp.15–18) ask for applied chords within one key; modulation he relates to form, "in the dance suite ... in fugues and inventions ... in episodes" (pp.53–54), which is the work of his ch.7 onward. Punctus's exercises here are eight to sixteen beats, too short for a new key "established by a cadence" (p.54). So this part reads tonicization only: V/V and the like, in the home key. Real modulation (a pivot chord diatonic in both keys, then a cadence in the new key, to a closely related key only) is planned with longer exercises (Q147).
+Kennan's chromatic exercises (Workbook pp.15–18) ask for applied chords within one key; modulation he relates to form, "in the dance suite ... in fugues and inventions ... in episodes" (pp.53–54), which is the work of his ch.7 onward. Punctus's exercises here are eight to sixteen beats, too short for a new key "established by a cadence" (p.54). So this part reads tonicization only: V/V and the like, in the home key. Real modulation (a pivot chord diatonic in both keys, then a cadence in the new key, to a closely related key only) comes with longer exercises (Q147): `rulebook-tonal-modulation.md`.
 
 ## 6. Rules considered and not adopted
 
@@ -94,7 +94,7 @@ Items 1–3 are built (app PR after this research): `chromatic` on `ExerciseCont
 1. **Engine.** Port the altered-chord vocabulary, the rules of §§3–4 and the `chromatic` flag to `src/counterpoint/tonal/` (`harmony.ts`, `rules.ts`, `florid.ts`), with parity on both fixture files and near-misses, as for 1:1 and 2:1. Labels with a slash in the numerals row; pins accept them (V65/V).
 2. **Exercises.** A chromatic flag on cantus entries in `src/library/kennan.ts`; the original chromatic cantus KC1–KC10 (KC1–KC4 from the fixtures, KC5–KC10 added after the owner asked for more), each with a kept clean answer for what it offers: Stage I on all but KC4, Stage II 2:1, 3:1 and 4:1 on all ten. The first 3:1 and 4:1 answers (KC1, KC2, KC4, KC5) came from the solution search seeded from the 2:1 answer; the rest from a beam search that keeps each beat's first note to one of the kept 1:1 or 2:1 answers' notes (or any note, where that failed), avoids notes in cross relation with the neighbouring cantus notes, and judges each prefix with `tools/tn2_reference.py`. Each was then checked with the app's engine. Every kept answer is also a model fixture (`C1-KC*-ANSWER`, `C2-KC*-ANSWER`, `C3-KC*-3TO1-ANSWER`, `C4-KC*-4TO1-ANSWER`) that the Python checker passes. In the picker, a "Chromatic" group under the Kennan stages.
 3. **Lessons.** Course B lesson 10.4 (applied dominants, spelling, cross relations) and 11.4 (chromatic passing tones), every example a fixture.
-4. **Later.** Fourth species and divided activity in chromatic exercises (the same reading applies; their non-harmonic tones need the chromatic step); three voices (Kennan pp.149–151, where vii°7 and augmented sixths become possible); modulation (Q147: decided by the project owner as a committed later build, not dropped).
+4. **Later.** Fourth species and divided activity in chromatic exercises (the same reading applies; their non-harmonic tones need the chromatic step); three voices (Kennan pp.149–151, where vii°7 and augmented sixths become possible); modulation (Q147: decided by the project owner as a committed build; researched in `rulebook-tonal-modulation.md`).
 
 ## 9. Open questions
 
