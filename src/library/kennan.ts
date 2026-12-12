@@ -7,6 +7,7 @@
 import { tonalFixtureToScore } from "../model/tonalLoader";
 import { dividedFixtureToScore, pulseEvents, pulseGrid } from "../model/dividedLoader";
 import { rhythmExercise, rhythmRatios } from "./kennanRhythm";
+import { mixedExercise } from "./kennanMixed";
 import { add, mul, rat } from "../music/rational";
 import { parseKey } from "../counterpoint/tonal/key";
 import { PROFILES } from "../counterpoint/profiles";
@@ -302,7 +303,7 @@ export type DividedStage = "div2" | "div3" | "div4";
  * A stage of the tonal course: 1:1, florid, syncopation (stage IV, Kennan's fourth species) or
  * divided activity (stage V).
  */
-export type KennanStage = 1 | FloridRatio | "sync" | DividedStage;
+export type KennanStage = 1 | FloridRatio | "sync" | DividedStage | "mixed";
 
 const isDividedStage = (s: KennanStage): s is DividedStage =>
   s === "div2" || s === "div3" || s === "div4";
@@ -322,6 +323,8 @@ export function kennanExercise(e: CantusEntry, position: Position, ratio: Kennan
   const profile = PROFILES[KENNAN_PROFILE];
   const ref = { id: KENNAN_PROFILE, version: profile?.version ?? "" };
   if (isDividedStage(ratio)) return dividedExercise(e, position, ratio, ref);
+  // the florid stage: the figure changes from beat to beat (rulebook-tonal-mixed.md)
+  if (ratio === "mixed") return mixedExercise(e, position, ref);
   if (e.rhythm) {
     if (typeof ratio !== "number" || ratio === 1)
       throw new RangeError(`${e.id}: freer rhythm has no ${ratio === 1 ? "1:1" : ratio} exercise`);

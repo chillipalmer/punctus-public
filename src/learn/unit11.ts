@@ -471,3 +471,92 @@ export const lesson115: Lesson = {
     "Kennan p.48 (parallels), p.64 (one chord a beat), p.73 (ties)",
   ],
 };
+
+/** Mixed-ratio florid lines (rulebook-tonal-mixed.md): beat notation, as fixtures/tonal-mixed.json. */
+const MIXED_K1 = { key: "C major", metre: "4/4", cantus: "upper" as const, figures: true };
+const MODEL_K1 = "C4:3+B3 A3:2+C4+D4 A3+G3 -:2+B3+A3 | C4+B3+C4+B3 A3 E3:2+C3 F3+G3+A3 | C3";
+const K1_MIXED = "E5 D5 C5 G4 | A4 F4 G4 B4 | C5";
+
+export const lesson116: Lesson = {
+  id: "11.6",
+  title: "Florid: the figure changes from beat to beat",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "Kennan does not assign fifth species (p.75), but he quotes Fux's description of it: a combination of all the earlier species, whose chief aim is **variety**. Stage VI asks for that line. Each beat takes its own figure: one note, two, three or four, or an uneven figure, and a note may be tied into the next beat.",
+        "The uneven figures are the ones Kennan names as characteristic of the style (p.77): a dotted eighth and a sixteenth, an eighth and two sixteenths, and in triplets a quarter and an eighth. Each beat still implies one chord, read as in stages II and III.",
+        florid(
+          "ex-11.6-model",
+          "Below K1: a dotted eighth and sixteenth, an eighth and two sixteenths, eighths with the A tied over the beat as a chord tone, sixteenths, a quarter, a triplet quarter and eighth, and a triplet.",
+          K1_MIXED,
+          MODEL_K1,
+          MIXED_K1,
+          [],
+          "good",
+        ),
+      ],
+    },
+    {
+      heading: "Rhythms to avoid",
+      body: [
+        "A short note followed by a longer one in the same beat, such as a sixteenth and a dotted eighth, is the short-long rhythm Kennan calls uncharacteristic (p.77).",
+        florid(
+          "ex-11.6-snap",
+          "A sixteenth and a dotted eighth in beat 1 (the same rule as in divided activity, Lesson 12.4).",
+          K1_MIXED,
+          "C4+B3:3 A3:2+C4+D4 A3+G3 -:2+B3+A3 | C4+B3+C4+B3 A3 E3:2+C3 F3+G3+A3 | C3",
+          MIXED_K1,
+          ["TND.RHYTHM.SNAP"],
+          "faulty",
+        ),
+        "Two sixteenths and an eighth sound stiff and square-cut straight after longer notes, unless the eighth is tied into the next beat (p.77-78).",
+        florid(
+          "ex-11.6-square",
+          "Two sixteenths and an eighth right after a quarter, in beat 7.",
+          K1_MIXED,
+          "C4:3+B3 A3:2+C4+D4 A3+G3 -:2+B3+A3 | C4+B3+C4+B3 A3 E3+D3+C3:2 F3+G3+A3 | C3",
+          MIXED_K1,
+          ["TNF.RHYTHM.SQUARE"],
+          "good",
+        ),
+        "A brief slackening to a quarter is fine; two beats of it in a row stop the line.",
+        florid(
+          "ex-11.6-stall",
+          "Two quarters in a row, beats 6 and 7.",
+          K1_MIXED,
+          "C4:3+B3 A3:2+C4+D4 A3+G3 -:2+B3+A3 | C4+B3+C4+B3 A3 E3 F3+G3+A3 | C3",
+          MIXED_K1,
+          ["TNF.STALL"],
+          "good",
+        ),
+      ],
+    },
+    {
+      heading: "Variety",
+      body: [
+        "A clean line in one figure throughout is good counterpoint, but it is an earlier stage's exercise, not this one. Punctus suggests varying it.",
+        florid(
+          "ex-11.6-one-ratio",
+          "Two notes a beat throughout: clean 2:1.",
+          K1_MIXED,
+          "C4+B3 D4+B3 A3+G3 B3+A3 | G3+F3 G3+A3 B3+C4 A3+G3 | C4",
+          MIXED_K1,
+          ["TNF.VARIETY"],
+          "good",
+        ),
+      ],
+    },
+  ],
+  summary: [
+    "Each beat takes its own figure: one to four notes, an uneven figure, or a tie into the next beat.",
+    "Each beat implies one chord, as in stages II and III.",
+    "Avoid short-long rhythms, square-cut sixteenths after longer notes, and two slow beats in a row.",
+    "Vary the figures: one figure throughout belongs to an earlier stage.",
+  ],
+  drills: [DISSONANCE],
+  sources: [
+    "Kennan p.75 (fifth species, Fux on variety)",
+    "Kennan pp.77-78 (rhythms of the style, ties, short rests)",
+  ],
+};

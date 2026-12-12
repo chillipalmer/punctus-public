@@ -114,13 +114,13 @@ New: TNF.RHYTHM.OFFBEAT, TNF.RHYTHM.SQUARE, TNF.STALL, TNF.VARIETY (all suggesti
 | M-K1-ANTICIPATED | eighth and two sixteenths, the middle note the next beat's first | TN2.MEL.ANTICIPATED warning, beat 6 |
 | M-K1-REST | an eighth rest at the opening | clean |
 
-## 8. In the app (plan)
+## 8. In the app
 
-1. **Engine.** `src/counterpoint/tonal/mixed.ts`, the twelve-pulse reading on top of `rhythm.ts` (the freer-rhythm engine), with parity tests against the Python on the fixtures and near-misses, and against `rhythm.ts` with one figure throughout.
-2. **Score.** A mixed exercise is a key frame with `context.species` "florid" (Kennan's "florid" for fifth species, p.75) and the cantus one note a beat, locked. Each counterpoint event lies within one beat; a note held over a beat is two events tied, as in divided activity.
-3. **Editing.** The student picks a beat's figure (one to four notes, or an uneven one) and then its pitches; Tie holds the last note into the next beat.
-4. **Exercises.** K1–K10 on their 1:1 side, each with a kept answer from the search (§5), shown as the solution. The one-line solver is not used for mixed figures (Q197).
-5. **Lessons.** Course B lesson 11.6, every example a fixture.
+1. **Engine.** The twelve-pulse reading is part of the freer-rhythm engine, `src/counterpoint/tonal/rhythm.ts`, switched on by `mixed` (the TNF rules, the generalised TND.RHYTHM.SNAP and TN2.MEL.ANTICIPATED, TN4.SUSP.* on ties, no TND.PULSE.GAP). `mixed.test.ts` checks it against `tools/tnf_reference.py` on the fixtures and 300 near-misses. TNF.STALL skips beats still to write, and TNF.VARIETY waits for a finished line.
+2. **Score.** A mixed exercise is a freer-rhythm score (`context.species` "mixed", `rhythm`) on twelve pulses a beat, with `context.figures` set (`src/model/rhythmLoader.ts` `mixedFixtureToScore`). The cantus is one note a beat, locked; the counterpoint opens as one empty slot a beat. A note held over a beat is two events tied.
+3. **Editing.** The figure buttons (1, 2, 3, 4, 2·1·1, 1·1·2, 3·1, 2·1, 1·2, 1·3, 1·2·1) rewrite the selected beat (`set-figure`), keeping its pitches; Tie holds the last note into the next beat; Rest opens the first beat with a rest.
+4. **Exercises.** Stage VI (florid) in the picker: K1–K10 on their 1:1 side, each with a kept answer from the search (§5) in `src/library/kennanMixed.ts`, shown as the solution. There is no solver for mixed figures (Q197).
+5. **Lessons.** Course B lesson 11.6, every example a fixture line on K1.
 6. **Later.** Mixed figures against a cantus in mixed values and in compound metre (Q195); ornamented resolutions (Q196); three voices; the Bach florid reading.
 
 ## 9. Open questions

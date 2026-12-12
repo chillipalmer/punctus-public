@@ -9,12 +9,13 @@
  * token is the final, which lasts its bar. A counterpoint left out starts as empty pulses.
  */
 import { parsePitch, type Pitch } from "../music/pitch";
-import { rat, ZERO } from "../music/rational";
+import { rat, sub, ZERO } from "../music/rational";
+import { MIXED_PULSE, mixedVoice } from "../counterpoint/tonal/rhythm";
 import { parseKey } from "../counterpoint/tonal/key";
 import { pulseEvents } from "./dividedLoader";
 import { fitRegister } from "./fixtureLoader";
 import { beatTimes, parseMetre } from "./tonalLoader";
-import { SCHEMA_VERSION, type Score, type Voice } from "./types";
+import { SCHEMA_VERSION, type MusicEvent, type Score, type Voice } from "./types";
 
 export interface RhythmFixture {
   id: string;
@@ -120,4 +121,67 @@ export function rhythmFixtureToScore(f: RhythmFixture, profileVersion = "0.6.0")
     createdAt: stamp,
     modifiedAt: stamp,
   };
+}
+
+/**
+ * A mixed-figure exercise (docs/rulebook-tonal-mixed.md) as a Score: the freer-rhythm score on a
+ * grid of MIXED_PULSE pulses a beat, both voices given in beat notation (fixtures/tonal-mixed.json:
+ * "C4:2+D4+E4" is an eighth and two sixteenths, "-" holds the note before). A counterpoint left
+ * out starts as one empty beat-long slot a beat, which the student divides by choosing a figure.
+ */
+export interface MixedFixture {
+  id: string;
+  description: string;
+  key: string;
+  metre: string;
+  cfPosition: "upper" | "lower";
+  cf: string;
+  cpt?: string;
+  range?: [string, string];
+  fragment?: boolean;
+}
+
+export function mixedFixtureToScore(f: MixedFixture, profileVersion = "0.6.0"): Score {
+  const cfBars = bars(f.cf);
+  const beatsOfCf = cfBars.flat().length;
+  const score = rhythmFixtureToScore(
+    {
+      id: f.id,
+      description: f.description,
+      key: f.key,
+      metre: f.metre,
+      ratio: MIXED_PULSE,
+      cfPosition: f.cfPosition,
+      cf: mixedVoice(f.cf),
+      ...(f.cpt ? { cpt: mixedVoice(f.cpt) } : {}),
+      ...(f.range ? { range: f.range } : {}),
+      ...(f.fragment ? { fragment: true } : {}),
+    },
+    profileVersion,
+  );
+  const context = { ...(score.context as NonNullable<Score["context"]>), figures: true };
+  if (f.cpt) return { ...score, context };
+  // an empty counterpoint: one slot a beat, the final a slot of its own
+  const voices = score.voices.map((v) => {
+    if (v.role === "cantus") return v;
+    const beatsAt: MusicEvent[] = [];
+    // the empty grid has MIXED_PULSE slots a beat and one for the final
+    const starts = v.events.filter((_, k) => k % MIXED_PULSE === 0);
+    starts.forEach((e, i) => {
+      const next = starts[i + 1];
+      beatsAt.push({
+        id: `cpt${i + 1}.0`,
+        onset: e.onset,
+        duration: next ? sub(next.onset, e.onset) : e.duration,
+        locked: false,
+        kind: "slot",
+      });
+    });
+    if (beatsAt.length !== beatsOfCf)
+      throw new RangeError(
+        `${f.id}: ${beatsAt.length} beats in the counterpoint, ${beatsOfCf} in the cantus`,
+      );
+    return { ...v, events: beatsAt };
+  });
+  return { ...score, voices, context };
 }

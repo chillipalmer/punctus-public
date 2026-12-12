@@ -23,6 +23,10 @@ export const isRhythm = (score: Score): boolean =>
   score.context?.species === "mixed" &&
   score.context.rhythm === true;
 
+/** Is this a mixed-figure exercise (rulebook-tonal-mixed.md), a kind of freer-rhythm one? */
+export const isFigures = (score: Score): boolean =>
+  isRhythm(score) && score.context?.figures === true;
+
 const toNum = (r: Rational) => r.n / r.d;
 
 export interface RhythmParts {
@@ -109,6 +113,7 @@ export function rhythmInput(score: Score, parts: RhythmParts): RhythmInput | nul
     fragment: score.context?.fragment ?? false,
     pins: Array.from({ length: n }, () => null),
     unfinished: parts.unfinished,
+    ...(score.context?.figures ? { mixed: true } : {}),
   };
 }
 

@@ -1,3 +1,4 @@
+import { mixedOffered } from "../library/kennanMixed";
 import { useState } from "react";
 import { findCantus, libraryFor, type CantusEntry } from "../library/cantus";
 import { cantusExercise } from "../library/drills";
@@ -85,6 +86,7 @@ const STAGES: readonly [string, string, string, boolean][] = [
   ["4:1", "III", "Stage III, four notes against one", true],
   ["sync", "IV", "Stage IV, syncopation", true],
   ["div", "V", "Stage V, divided activity between the voices", true],
+  ["florid", "VI", "Stage VI, florid: the figure changes from beat to beat", true],
 ];
 /** A tonal stage as the picker's species and 3:1 switch: 2:1 and 3:1 are second species. */
 const STAGE_SPECIES: Record<string, [Species, boolean]> = {
@@ -94,6 +96,8 @@ const STAGE_SPECIES: Record<string, [Species, boolean]> = {
   "4:1": [3, false],
   sync: [4, false],
   div: [5, false],
+  // the florid stage rides on species 5 with the 3:1 switch on (rulebook-tonal-mixed.md)
+  florid: [5, true],
 };
 /** Notes a beat in divided activity (stage V). */
 type Pulse = 2 | 3 | 4;
@@ -104,7 +108,9 @@ const PULSE_NAME: Record<Pulse, string> = {
 };
 const stageOf = (sp: Species, tern: boolean): string =>
   sp === 5
-    ? "div"
+    ? tern
+      ? "florid"
+      : "div"
     : sp === 4
       ? "sync"
       : sp === 3
@@ -115,7 +121,19 @@ const stageOf = (sp: Species, tern: boolean): string =>
             : "2:1"
           : "1:1";
 const ratioOf = (sp: Species, tern: boolean, pulse: Pulse = 2): KennanStage =>
-  sp === 5 ? `div${pulse}` : sp === 4 ? "sync" : sp === 3 ? 4 : sp === 2 ? (tern ? 3 : 2) : 1;
+  sp === 5
+    ? tern
+      ? "mixed"
+      : `div${pulse}`
+    : sp === 4
+      ? "sync"
+      : sp === 3
+        ? 4
+        : sp === 2
+          ? tern
+            ? 3
+            : 2
+          : 1;
 
 const SPECIES_NAME: Record<Species, string> = {
   1: "First species, note against note",
@@ -262,9 +280,11 @@ export function ExercisePicker({
     e.metre !== undefined &&
     (ratio === "sync"
       ? syncOffered(e, e.kennan?.[0] ?? "above")
-      : typeof ratio === "string"
-        ? dividedOffered(e, e.kennan?.[0] ?? "above", ratio)
-        : floridRatios(e, e.kennan?.[0] ?? "above").includes(ratio as FloridRatio));
+      : ratio === "mixed"
+        ? mixedOffered(e, e.kennan?.[0] ?? "above")
+        : typeof ratio === "string"
+          ? dividedOffered(e, e.kennan?.[0] ?? "above", ratio)
+          : floridRatios(e, e.kennan?.[0] ?? "above").includes(ratio as FloridRatio));
   const offered = libraryFor(profile?.id).filter((e) =>
     four
       ? fourOffered(e, profile?.id).length > 0 ||
@@ -1191,7 +1211,7 @@ export function ExercisePicker({
           </div>
         </fieldset>
       )}
-      {tonal && counterpoint && !three && species === 5 && (
+      {tonal && counterpoint && !three && species === 5 && !ternary && (
         <fieldset className="field ratio" data-testid="pulse">
           <legend className="eyebrow">Notes per beat</legend>
           <div className="seg">

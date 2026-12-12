@@ -180,6 +180,10 @@ export const RULE_LESSON: Readonly<Record<string, string>> = {
   "TND.TIE.LONGER": "12.4",
   "TND.ALTERNATION": "12.4",
   "TND.UNDIVIDED": "12.4",
+  "TNF.RHYTHM.OFFBEAT": "11.6",
+  "TNF.RHYTHM.SQUARE": "11.6",
+  "TNF.STALL": "11.6",
+  "TNF.VARIETY": "11.6",
 };
 
 /** Rules no lesson teaches yet. Each needs a lesson before it can be recommended. */

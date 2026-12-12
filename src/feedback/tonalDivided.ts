@@ -86,4 +86,33 @@ export const EXPLANATIONS_TND: Record<string, Explanation> = {
     why: "The exercise asks for the rhythmic activity distributed between the two voices.",
     sources: [S(`${WB} p.29`), S(`${K} p.77`)],
   },
+  // the mixed-figure florid line (docs/rulebook-tonal-mixed.md §4)
+  "TNF.RHYTHM.OFFBEAT": {
+    title: "Sixteenth, eighth, sixteenth",
+    message: (v) =>
+      `${at(v)}: ${v.detail} is struck off the beat and held over its middle: a sixteenth, an eighth and a sixteenth. Kennan says this is generally avoided; try an eighth and two sixteenths, or two sixteenths and an eighth.`,
+    why: "The figure is sometimes used in a sequence when another voice fills in the third sixteenth; against a cantus that moves only on the beat, nothing fills it in.",
+    sources: [S(`${K} p.77`)],
+  },
+  "TNF.RHYTHM.SQUARE": {
+    title: "Square-cut figure",
+    message: (v) =>
+      `${at(v)}: two sixteenths and an eighth straight after a longer note sound stiff and square-cut. Lead into the figure with quicker notes, or tie its eighth (${v.detail}) into the next beat.`,
+    why: "Two sixteenths and an eighth tend to sound stiff after longer values; tied over into the next beat, the figure is usually effective.",
+    sources: [S(`${K} p.77`), S(`${K} p.78`)],
+  },
+  "TNF.STALL": {
+    title: "The line stops moving",
+    message: (v) =>
+      `${at(v)}: this is the second beat in a row with only one note. One slower beat is a welcome breath; two in a row stop the line.`,
+    why: "An occasional brief slackening of the motion is quite acceptable; a florid line otherwise keeps moving.",
+    sources: [S(`${K} p.77`), I(`${K} p.75`)],
+  },
+  "TNF.VARIETY": {
+    title: "One figure throughout",
+    message: (v) =>
+      `The line keeps the same figure on every beat (${v.detail}). That is a good line, but this exercise asks for a florid one: change the number of notes from beat to beat, with a held note or a dotted figure here and there.`,
+    why: "Florid counterpoint combines the earlier species, with variety of form and liveliness of movement (Fux, as Kennan quotes him).",
+    sources: [S(`${K} p.75`), I(`${K} p.75`)],
+  },
 };

@@ -71,7 +71,15 @@ export interface RhythmInput {
   chromatic?: boolean;
   /** Beats with an unwritten pulse: no gap is reported there, and no harmony is read. */
   unfinished?: ReadonlySet<number>;
+  /**
+   * Mixed figures (rulebook-tonal-mixed.md): the grid has MIXED_PULSE pulses a beat and each beat
+   * of the counterpoint takes its own figure; the rhythm rules of §4 replace the fixed pulse's.
+   */
+  mixed?: boolean;
 }
+
+/** Pulses a beat in a mixed-figure exercise: halves, thirds and quarters of the beat at once. */
+export const MIXED_PULSE = 12;
 
 export interface RhythmFinding {
   rule: string;
@@ -336,7 +344,18 @@ export function analyseRhythm(inp: RhythmInput, sev: SeverityOf): RhythmResult {
     if (Math.abs(midi(b) - midi(a)) >= 8 && dir(b, c) === dir(a, b))
       add("TN2.MEL.LEAP_TURN", i2 + 1, names);
   }
-  if (p === 4)
+  if (inp.mixed)
+    // the note on the middle of a beat in quarters, with another after it in the beat,
+    // anticipates the next beat's first note (p.64 Ex.8e: 4:1's third note)
+    for (let i = 0; i + 1 < n; i++) {
+      const lo = i * p;
+      const mid = line.find((nt) => nt.start === lo + p / 2);
+      const later = line.some((nt) => nt.start > lo + p / 2 && nt.start < lo + p);
+      const b = line.find((nt) => nt.start === lo + p);
+      if (mid && later && b && midi(mid.pitch) === midi(b.pitch))
+        add("TN2.MEL.ANTICIPATED", i + 2, pitchName(b.pitch));
+    }
+  else if (p === 4)
     // the third note of a group anticipates the next beat's first note (p.64 Ex.8e)
     for (let i = 0; i + 1 < n; i++) {
       const a = line.find((nt) => nt.start === i * p + 2);
@@ -354,15 +373,13 @@ export function analyseRhythm(inp: RhythmInput, sev: SeverityOf): RhythmResult {
   for (let k = 0; k + 1 < line.length; k++) {
     const a = line[k] as PulseNote;
     const b = line[k + 1] as PulseNote;
-    if (
-      a.start % p === 0 &&
-      a.end - a.start === 1 &&
-      b.start === a.end &&
-      b.end - b.start >= 3 &&
-      g.beatOf(b.start) < n - 1
-    )
+    const da = a.end - a.start;
+    // short-long: one pulse then three (a fixed pulse), or any value then three times it (mixed)
+    const snap = inp.mixed ? da < p && b.end - b.start >= 3 * da : da === 1 && b.end - b.start >= 3;
+    if (a.start % p === 0 && snap && b.start === a.end && g.beatOf(b.start) < n - 1)
       add("TND.RHYTHM.SNAP", g.beatOf(a.start) + 1, `${pitchName(a.pitch)} ${pitchName(b.pitch)}`);
   }
+  if (inp.mixed) mixedRhythm(inp, g, add);
 
   // ---- verticals and motion (F.VERT, F.PARALLEL, R.MOTION) --------------------------------
   for (let i = 0; i < n; i++)
@@ -401,11 +418,13 @@ export function analyseRhythm(inp: RhythmInput, sev: SeverityOf): RhythmResult {
         const { m } = mot(v1, v2);
         if (m === "parallel" || (m === "contrary" && t === ms[ms.length - 1])) {
           const j = t - i * p;
+          // 4:1's second note (p.65 Ex.9); in a mixed line, the second sixteenth of a beat
+          const second = inp.mixed ? j === p / 4 : p === 4 && j === 1;
           add(
             "TN2.PARALLEL",
             i + 2,
             `${kind(a)} from pulse ${j + 1}`,
-            p === 4 && j === 1 ? "second-of-four" : "any",
+            second ? "second-of-four" : "any",
           ); // p.48, p.62, p.65 Ex.9
         }
       }
@@ -475,13 +494,15 @@ export function analyseRhythm(inp: RhythmInput, sev: SeverityOf): RhythmResult {
     } else run.push(t);
   }
   if (run.length) gaps.push(run);
-  for (const gp of gaps)
-    add(
-      "TND.PULSE.GAP",
-      g.beatOf(gp[0] as number) + 1,
-      `${gp.length} pulse${gp.length > 1 ? "s" : ""} without a note`,
-      gp.length > 1 ? "long" : "brief",
-    );
+  // a mixed line has no fixed pulse: TNF.STALL stands in (rulebook-tonal-mixed.md §4)
+  if (!inp.mixed)
+    for (const gp of gaps)
+      add(
+        "TND.PULSE.GAP",
+        g.beatOf(gp[0] as number) + 1,
+        `${gp.length} pulse${gp.length > 1 ? "s" : ""} without a note`,
+        gp.length > 1 ? "long" : "brief",
+      );
 
   // ---- the harmony layer --------------------------------------------------------------------
   if (n === 0 || (inp.unfinished && inp.unfinished.size > 0) || line.length === 0)
@@ -510,7 +531,92 @@ export function analyseRhythm(inp: RhythmInput, sev: SeverityOf): RhythmResult {
         ...(f.case ? { case: f.case } : {}),
       });
     }
+  if (inp.mixed) mixedSuspensions(g, path, add);
   return { findings: F, reading: path };
+}
+
+type Add = (rule: string, beat: number, detail?: string, kase?: string) => void;
+
+/** The rhythm rules of a mixed line (rulebook-tonal-mixed.md §4; tnf_reference.py). */
+function mixedRhythm(inp: RhythmInput, g: Grid, add: Add): void {
+  const p = g.p;
+  const n = g.n;
+  const line = inp.cp;
+  const attacks = (i: number) => {
+    const [lo, hi] = g.span(i);
+    return line.filter((nt) => lo <= nt.start && nt.start < hi).map((nt) => nt.start - lo);
+  };
+  /** Offsets in beat i where a note held from an earlier beat ends. */
+  const heldEnds = (i: number) => {
+    const [lo, hi] = g.span(i);
+    return line
+      .filter((nt) => nt.start < lo && lo < nt.end && nt.end < hi)
+      .map((nt) => nt.end - lo);
+  };
+  // sixteenth, eighth, sixteenth: "generally" avoided (p.77)
+  for (const nt of line) {
+    const off = nt.start % p;
+    if ((off === p / 4 || off === (3 * p) / 4) && nt.end - nt.start === p / 2 && nt.end % p !== 0)
+      add("TNF.RHYTHM.OFFBEAT", g.beatOf(nt.start) + 1, pitchName(nt.pitch));
+  }
+  // two sixteenths and an eighth after longer notes: "stiff and square-cut" (p.77), unless the
+  // eighth is tied into the next beat, which "is usually effective" (p.78)
+  for (let i = 1; i < n - 1; i++) {
+    const lo = i * p;
+    const at = attacks(i);
+    if (at.join() !== [0, p / 4, p / 2].join() || heldEnds(i).length) continue;
+    const last = line.find((nt) => nt.start === lo + p / 2) as PulseNote;
+    if (last.end > lo + p) continue;
+    const before = line.find((nt) => nt.end === lo) ?? null;
+    if (before !== null && before.end - before.start >= p / 2)
+      add("TNF.RHYTHM.SQUARE", i + 1, pitchName(last.pitch));
+  }
+  // two beats in a row without a second note (p.77: a brief slackening only)
+  let still = 0;
+  for (let i = 0; i < n - 1; i++) {
+    // a beat still to write is not a stop
+    still = attacks(i).length <= 1 && !inp.unfinished?.has(i) ? still + 1 : 0;
+    if (still === 2) add("TNF.STALL", i + 1, "two beats in a row without a second note");
+  }
+  // one figure throughout: 2:1, 3:1 or 4:1, not florid (p.75); judged once every beat is written
+  if (inp.unfinished && inp.unfinished.size > 0) return;
+  const shapes = new Set(
+    Array.from({ length: n - 1 }, (_, i) => `${attacks(i).join(",")}/${heldEnds(i).join(",")}`),
+  );
+  if (n > 3 && shapes.size === 1) add("TNF.VARIETY", 1, `every beat is ${attacks(0).length}:1`);
+}
+
+/** The suspensions to avoid (pp.68-69 Ex.16-17), for a note held into a beat in a mixed line. */
+function mixedSuspensions(g: Grid, path: readonly (RhythmBeatReading | null)[], add: Add): void {
+  const p = g.p;
+  const line = g.cp;
+  for (let k = 0; k + 1 < line.length; k++) {
+    const nt = line[k] as PulseNote;
+    const i = Math.floor(nt.start / p) + 1;
+    if (nt.start % p === 0 || nt.end <= i * p || i >= g.n) continue;
+    const r = path[i] ?? null;
+    if (r === null) continue;
+    const own = g.inside(line, i);
+    if (r.tones[own.indexOf(nt)] !== null) continue; // a chord tone held: no suspension
+    const nx = line[k + 1] as PulseNote;
+    if (!(
+      nx.start < g.span(i)[1] &&
+      diaStep(nt.pitch, nx.pitch) &&
+      dir(nt.pitch, nx.pitch) < 0 &&
+      r.tones[own.indexOf(nx)] !== null
+    ))
+      continue; // TND.TIE.UNUSABLE or a retardation: judged with the harmony
+    const a1 = g.cfAt(i * p) as PulseNote;
+    const a2 = g.cfAt(nx.start) as PulseNote;
+    const s = g.vertical(a1.pitch, nt.pitch);
+    const rv = g.vertical(a2.pitch, nx.pitch);
+    if (rv.size === 1 && s.size === 2) add("TN4.SUSP.AVOIDED", i + 1, "2-1");
+    else if (rv.simple === 4 && rv.quality === "P" && g.pos === "upper") continue;
+    else if (rv.simple === 5 && rv.quality === "P" && s.simple === 4)
+      add("TN4.SUSP.FOUR_FIVE", i + 1, "4-5");
+    else if (rv.simple === 8 && s.simple === 2 && s.quality === "m" && s.size > 8)
+      add("TN4.SUSP.MINOR_NINTH", i + 1, "minor 9-8");
+  }
 }
 
 /** The lower and upper principal notes per beat, under the readings in `path`. */
@@ -888,8 +994,72 @@ export function rhythmInputOf(c: RhythmCase, parse: (t: string) => Pitch): Rhyth
   };
 }
 
+/**
+ * One beat of a voice in beat notation (rulebook-tonal-mixed.md §2, tnf_reference.beat_tokens)
+ * as MIXED_PULSE grid tokens: notes joined by "+", sharing the beat equally unless weighted
+ * ("C4:2+D4+E4"); "-" holds the note before, "r" an opening rest. The last beat is the final.
+ */
+export function mixedBeatTokens(beat: string, last = false): string[] {
+  const parts = beat.split("+");
+  if (last) {
+    const only = parts[0] ?? "";
+    if (parts.length !== 1 || only === "-" || only === "r" || only.includes(":"))
+      throw new RangeError(`the last beat holds one note, the final: ${beat}`);
+    return [only];
+  }
+  const names = parts.map((x) => x.split(":")[0] as string);
+  const weights = parts.map((x) => (x.includes(":") ? Number(x.split(":")[1]) : 1));
+  const total = weights.reduce((a, b) => a + b, 0);
+  if (![1, 2, 3, 4].includes(total) || weights.some((w) => !(w >= 1)))
+    throw new RangeError(`a beat divides in halves, thirds or quarters: ${beat}`);
+  const unit = MIXED_PULSE / total;
+  const out: string[] = [];
+  names.forEach((name, k) => {
+    out.push(name);
+    for (let j = 1; j < (weights[k] as number) * unit; j++) out.push(name === "r" ? "r" : "-");
+  });
+  return out;
+}
+
+/** A voice in beat notation as pulse tokens on the MIXED_PULSE grid, bar lines kept. */
+export function mixedVoice(s: string): string {
+  const bars = s.split("|").map((b) => b.trim().split(/\s+/).filter(Boolean));
+  const count = bars.flat().length;
+  let k = 0;
+  return bars
+    .map((b) => b.flatMap((x) => mixedBeatTokens(x, k++ === count - 1)).join(" "))
+    .join(" | ");
+}
+
+/** A fixture of fixtures/tonal-mixed.json. */
+export interface MixedCase {
+  key: Key;
+  metre: string;
+  cfPosition: "lower" | "upper";
+  cf: string;
+  cpt: string;
+  fragment?: boolean;
+  pins?: readonly (string | null)[];
+}
+
+/** The engine's input for a mixed case written in beat notation. */
+export const mixedInputOf = (c: MixedCase, parse: (t: string) => Pitch): RhythmInput => ({
+  ...rhythmInputOf(
+    { ...c, ratio: MIXED_PULSE, cf: mixedVoice(c.cf), cpt: mixedVoice(c.cpt) },
+    parse,
+  ),
+  mixed: true,
+});
+
 /** The rules this engine adds to 2:1's (FLORID_RULES), with their cases. */
 export const RHYTHM_RULES: Readonly<Record<string, readonly string[] | null>> = {
+  "TNF.RHYTHM.OFFBEAT": null,
+  "TNF.RHYTHM.SQUARE": null,
+  "TNF.STALL": null,
+  "TNF.VARIETY": null,
+  "TN4.SUSP.AVOIDED": null,
+  "TN4.SUSP.FOUR_FIVE": null,
+  "TN4.SUSP.MINOR_NINTH": null,
   "TND.TIE.UNUSABLE": null,
   "TND.NHT.CLASH": null,
   "TND.PULSE.GAP": ["brief", "long"],
@@ -898,10 +1068,18 @@ export const RHYTHM_RULES: Readonly<Record<string, readonly string[] | null>> = 
   "TN4.RETARDATION": ["bass", "upper"],
 };
 
+/** The rules of docs/rulebook-tonal-mixed.md §4 that are new: all suggestions. */
+export const MIXED_SEVERITIES: Readonly<Record<string, Severity>> = {
+  "TNF.RHYTHM.OFFBEAT": "suggestion",
+  "TNF.RHYTHM.SQUARE": "suggestion",
+  "TNF.STALL": "suggestion",
+  "TNF.VARIETY": "suggestion",
+};
+
 /** The severities of docs/rulebook-tonal-rhythm.md (and tools/tnr_reference.py). */
 export const rhythmDefaults: SeverityOf = (rule, kase) => {
   if (rule in RHYTHM_RULES) {
-    const d = DIVIDED_SEVERITIES[rule] ?? SYNC_SEVERITIES[rule];
+    const d = DIVIDED_SEVERITIES[rule] ?? SYNC_SEVERITIES[rule] ?? MIXED_SEVERITIES[rule];
     if (d === undefined) return null;
     if (typeof d === "string") return d;
     return kase !== undefined ? (d[kase] ?? null) : null;
