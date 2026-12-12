@@ -17,6 +17,7 @@ import { lesson71, lesson72, lesson73 } from "./unit7";
 import { lesson81, lesson82, lesson83 } from "./unit8";
 import { lesson91, lesson92 } from "./unit9";
 import { lesson101, lesson102, lesson103, lesson104, lesson105 } from "./unit10";
+import { lesson161, lesson162 } from "./unit16";
 import { lesson111, lesson112, lesson113, lesson114, lesson115, lesson116 } from "./unit11";
 import { lesson121, lesson122, lesson123, lesson124 } from "./unit12";
 import {
@@ -119,6 +120,12 @@ export interface Example {
      * fixtures/tonal-mixed.json ("C4:2+D4+E4" an eighth and two sixteenths, "-" holds).
      */
     figures?: boolean;
+    /**
+     * A single melodic line (rulebook-tonal-melody.md): one voice in the format of
+     * fixtures/tonal-melody.json (one token a pulse, "-" holds, the final's bar held to its end).
+     * `cantus` is ignored.
+     */
+    melody?: boolean;
   };
   /**
    * Three voices (rulebook-three-voice.md), top first, written as in fixtures/three-voice-first.json:
@@ -609,6 +616,14 @@ export const UNITS: Unit[] = [
     blurb:
       "Fux's species in four voices: which note to double, hidden fifths in the inner voices rather than the outer, and one voice moving in each later species.",
     lessons: [lesson151, lesson152, lesson153, lesson154, lesson155, lesson156],
+  },
+  {
+    id: 16,
+    course: "B",
+    title: "The single line in a key",
+    blurb:
+      "Kennan's first step: a melody on its own, its shape and climax, the key at its start and end, the active tones, leaps, the harmony it implies and its rhythm.",
+    lessons: [lesson161, lesson162],
   },
   {
     id: 10,

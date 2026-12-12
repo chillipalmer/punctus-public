@@ -28,6 +28,7 @@ import { EXPLANATIONS_TN } from "../feedback/tonal";
 import { EXPLANATIONS_TN2 } from "../feedback/tonalFlorid";
 import { EXPLANATIONS_TN4 } from "../feedback/tonalFourth";
 import { EXPLANATIONS_TND } from "../feedback/tonalDivided";
+import { EXPLANATIONS_TML } from "../feedback/tonalMelody";
 
 const examples: Example[] = LESSONS.flatMap((l) =>
   l.sections.flatMap((s) => s.body.flatMap((b) => (typeof b === "string" ? [] : [b.example]))),
@@ -43,8 +44,8 @@ describe("lesson content", () => {
   });
 
   it("lists the units of Course A, then Course B, in order", () => {
-    expect(UNITS.map((u) => u.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 15, 10, 11, 12, 14]);
-    expect(UNITS.filter((u) => u.course === "B").map((u) => u.id)).toEqual([10, 11, 12, 14]);
+    expect(UNITS.map((u) => u.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 15, 16, 10, 11, 12, 14]);
+    expect(UNITS.filter((u) => u.course === "B").map((u) => u.id)).toEqual([16, 10, 11, 12, 14]);
     expect(UNITS.every((u) => u.lessons.length > 0)).toBe(true);
   });
 
@@ -242,6 +243,7 @@ describe("recommendations from progress", () => {
       ...Object.keys(EXPLANATIONS_TN2),
       ...Object.keys(EXPLANATIONS_TN4),
       ...Object.keys(EXPLANATIONS_TND),
+      ...Object.keys(EXPLANATIONS_TML),
     ];
     for (const id of ids) {
       const mapped = id in RULE_LESSON;

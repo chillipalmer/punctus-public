@@ -76,6 +76,7 @@ import { floridPinOptions, floridRatio, isFlorid } from "../counterpoint/tonal/f
 import { isSync, syncPinOptions } from "../counterpoint/tonal/fourthScore";
 import { eventsInBeat, isDivided } from "../counterpoint/tonal/dividedScore";
 import { eventsInBeatRhythm, isFigures, isRhythm } from "../counterpoint/tonal/rhythmScore";
+import { eventsInBeatMelody, isMelody, melodyParts } from "../counterpoint/tonal/melodyScore";
 import { isThree, movingPart, partOf } from "../counterpoint/three/score";
 import { combinedParts4, isFour, movingPart4, partOf4 } from "../counterpoint/four/score";
 import { fourModelFor } from "../library/four";
@@ -658,7 +659,9 @@ export function Workspace({
   const rhythm = isRhythm(state.score);
   // the florid stage: a figure per beat on a grid of twelve pulses (rulebook-tonal-mixed.md)
   const figures = isFigures(state.score);
-  const divided = isDivided(state.score) || isKennan3(state.score) || rhythm;
+  // a single melodic line (rulebook-tonal-melody.md): one voice on the same pulse grid
+  const melody = isMelody(state.score);
+  const divided = isDivided(state.score) || isKennan3(state.score) || rhythm || melody;
   const pulse = divided ? (state.score.context?.ratio?.[0] ?? 2) : 1;
   const four = isFour(state.score);
   // four voices work like three: several lines written, V moves between them
@@ -697,9 +700,10 @@ export function Workspace({
   const rowCount = listed.length ? Math.max(...rows.values()) + 1 : 0;
   const focus = focused && numbers.has(focused) ? focused : null;
   const deadEnd = useDeadEnd(state.score, analysis, mode === "guided");
-  const complete = three
-    ? state.score.voices.every((v) => v.events.every((e) => e.kind !== "slot"))
-    : counterpointLine(state.score).every((p) => p !== null);
+  const complete =
+    three || melody
+      ? state.score.voices.every((v) => v.events.every((e) => e.kind !== "slot"))
+      : counterpointLine(state.score).every((p) => p !== null);
 
   // step by step through the species (docs/linking-species.md §5): an elaborate exercise, or a
   // finished first-species exercise on a library cantus, whose line becomes the frame
@@ -963,6 +967,17 @@ export function Workspace({
   const harmonyRow = useMemo(() => {
     if (!tonal || hidden) return undefined;
     const a = displayed === state.score ? analysis : analyse(displayed);
+    if (isMelody(displayed))
+      return {
+        labels: a.harmony ?? [],
+        pins: [],
+        options: () => [],
+        onPin: () => {},
+        beats: (a.harmony ?? [])
+          .map((_, i) => eventsInBeatMelody(displayed, i)[0])
+          .filter((e) => e !== undefined),
+        fixed: true,
+      };
     const cantus = displayed.voices.find((v) => v.role === "cantus");
     if (!cantus) return undefined;
     if (isDivided(displayed) || isKennan3(displayed) || isRhythm(displayed))
@@ -1093,6 +1108,14 @@ export function Workspace({
         title: "Reduce to the frame",
         sub: "A florid passage back to its first-species frame",
       };
+    if (melody && state.score.frame.kind === "key") {
+      const w = state.score.metre.written;
+      return {
+        eyebrow: "Tonal counterpoint (Kennan) · The single line",
+        title: answer ? "Find the error in a melody" : "Write a melody",
+        sub: `${keyName(keyOf(state.score.frame))}${w ? `, ${w.top}/${w.bottom}` : ""}, judged by Kennan's rules for a single line and the harmony it implies`,
+      };
+    }
     if (isCantus)
       return {
         eyebrow: "Cantus firmus",
@@ -1364,22 +1387,27 @@ export function Workspace({
           {spotted ? (
             <p className="feedback-headline correct" role="status">
               Found it:{" "}
-              {answer.bars[0] === answer.bars[1]
-                ? `${tonal ? "beat" : "bar"} ${answer.bars[0]}`
-                : `${tonal ? "beats" : "bars"} ${answer.bars[0]}–${answer.bars[1]}`}
+              {melody
+                ? `note ${answer.bars[0]}`
+                : answer.bars[0] === answer.bars[1]
+                  ? `${tonal ? "beat" : "bar"} ${answer.bars[0]}`
+                  : `${tonal ? "beats" : "bars"} ${answer.bars[0]}–${answer.bars[1]}`}
               . The feedback below explains it; now fix it.
             </p>
           ) : (
             <>
               <p>
-                Which {tonal ? "beat" : "bar"} has the{" "}
+                Which {melody ? "note" : tonal ? "beat" : "bar"} has the{" "}
                 {answer.severity === "warning" ? "weakness" : "mistake"}?
               </p>
               <div className="spot-bars">
-                {(
-                  (tonal ? state.score.voices.find((v) => v.role === "cantus") : null) ??
-                  state.score.voices[0]
-                )?.events.map((_, i) => (
+                {(melody
+                  ? (melodyParts(state.score)?.notes ?? [])
+                  : (
+                      (tonal ? state.score.voices.find((v) => v.role === "cantus") : null) ??
+                      state.score.voices[0]
+                    )?.events
+                )?.map((_, i) => (
                   <button
                     key={i}
                     type="button"
@@ -1396,7 +1424,12 @@ export function Workspace({
               </div>
               {guess !== null && (
                 <p className="hint" role="status" data-testid="spot-miss">
-                  {tonal ? `Beat ${guess} is not it.` : `Bar ${guess} breaks no rule.`} Look again.
+                  {melody
+                    ? `Note ${guess} is not it.`
+                    : tonal
+                      ? `Beat ${guess} is not it.`
+                      : `Bar ${guess} breaks no rule.`}{" "}
+                  Look again.
                 </p>
               )}
             </>
@@ -1450,6 +1483,7 @@ export function Workspace({
                   "Join the two halves of a bar into one whole note (1)",
                 )}
               {divided &&
+                !melody &&
                 button("Rest", { type: "toggle-rest" }, "Rest or note at the start of bar 1 (R)")}
               {divided &&
                 button(
@@ -1474,7 +1508,7 @@ export function Workspace({
                     )}
                   </Fragment>
                 ))}
-              {((divided && !rhythm) || three) &&
+              {((divided && !rhythm && !melody) || three) &&
                 button("Other voice", { type: "switch-voice" }, "Edit the other voice (V)")}
               {iconButton("undo", { type: "undo" }, "Undo")}
               {iconButton("redo", { type: "redo" }, "Redo")}
@@ -1547,34 +1581,42 @@ export function Workspace({
               </button>
               <fieldset className="overlays">
                 <legend className="visually-hidden">Show on the score</legend>
-                <label className="chip">
-                  <input
-                    type="checkbox"
-                    checked={showIntervals}
-                    onChange={(e) =>
-                      updateSettings({
-                        overlays: { ...settings.overlays, intervals: e.target.checked },
-                      })
-                    }
-                  />{" "}
-                  Intervals
-                </label>
-                <label className="chip">
-                  <input
-                    type="checkbox"
-                    checked={showMotion}
-                    onChange={(e) =>
-                      updateSettings({
-                        overlays: { ...settings.overlays, motion: e.target.checked },
-                      })
-                    }
-                  />{" "}
-                  Motion
-                </label>
+                {!melody && (
+                  <>
+                    <label className="chip">
+                      <input
+                        type="checkbox"
+                        checked={showIntervals}
+                        onChange={(e) =>
+                          updateSettings({
+                            overlays: { ...settings.overlays, intervals: e.target.checked },
+                          })
+                        }
+                      />{" "}
+                      Intervals
+                    </label>
+                    <label className="chip">
+                      <input
+                        type="checkbox"
+                        checked={showMotion}
+                        onChange={(e) =>
+                          updateSettings({
+                            overlays: { ...settings.overlays, motion: e.target.checked },
+                          })
+                        }
+                      />{" "}
+                      Motion
+                    </label>
+                  </>
+                )}
                 {tonal && (
                   <label
                     className="chip"
-                    title="The chords your two voices imply, as Roman numerals. Tap one to pin your own reading."
+                    title={
+                      melody
+                        ? "The chords your melody implies, one a beat, as Roman numerals."
+                        : "The chords your two voices imply, as Roman numerals. Tap one to pin your own reading."
+                    }
                   >
                     <input
                       type="checkbox"

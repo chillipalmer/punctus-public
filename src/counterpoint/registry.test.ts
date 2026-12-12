@@ -11,6 +11,7 @@ import { FLORID_RULES } from "./tonal/florid";
 import { SYNC_RULES } from "./tonal/fourth";
 import { DIVIDED_RULES } from "./tonal/divided";
 import { RHYTHM_RULES } from "./tonal/rhythm";
+import { MELODY_RULES, melodyDefaults } from "./tonal/melody";
 
 const rulebook = readFileSync("docs/counterpoint-rulebook.md", "utf8");
 /** Rule ids the rulebook names (headings, the CF table and cross-references). */
@@ -63,7 +64,8 @@ describe("profiles", () => {
             id in FLORID_RULES ||
             id in SYNC_RULES ||
             id in DIVIDED_RULES ||
-            id in RHYTHM_RULES,
+            id in RHYTHM_RULES ||
+            id in MELODY_RULES,
           `${p.id}: ${id}`,
         ).toBe(true);
       for (const k of Object.keys(p.params)) expect(PARAM_NAMES, `${p.id}: ${k}`).toContain(k);
@@ -78,6 +80,17 @@ describe("profiles", () => {
       expect(s?.enabled, id).toBe(true);
       if (cases) for (const c of cases) expect(s?.cases?.[c], `${id} ${c}`).toBeDefined();
       else expect(s?.severity, id).toBeDefined();
+    }
+  });
+
+  it("kennan-tonal-1to1 gives every melody rule and case its rulebook severity", () => {
+    const p = resolveProfile({ id: "kennan-tonal-1to1", version: "" });
+    for (const [id, cases] of Object.entries(MELODY_RULES)) {
+      const s = p.rules[id];
+      expect(s?.enabled, id).toBe(true);
+      if (cases)
+        for (const c of cases) expect(s?.cases?.[c], `${id} ${c}`).toBe(melodyDefaults(id, c));
+      else expect(s?.severity, id).toBe(melodyDefaults(id));
     }
   });
 

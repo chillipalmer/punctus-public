@@ -16,22 +16,33 @@
   "pp": "5-7",
   "ex": "1-4",
   "kind": "concept",
-  "status": "partial",
+  "status": "full",
   "title": "Melodic contour types and the climax point; avoid returning to the same high or low point",
   "lessons": [
    "2.3",
-   "10.1"
+   "10.1",
+   "16.1"
   ],
   "rules": [
-   "MEL.CLIMAX.REPEATED"
+   "MEL.CLIMAX.REPEATED",
+   "TML.CONTOUR",
+   "TML.CLIMAX.REPEATED"
   ],
   "docs": [
    "docs/rulebook-tonal.md",
-   "docs/quality-analysis.md"
+   "docs/quality-analysis.md",
+   "docs/rulebook-tonal-melody.md"
   ],
-  "exercise": "Checked inside counterpoint exercises only",
-  "gap": "No tonal single-line exercise. Unit 2 teaches contour from modal (Fux) material.",
+  "fixtures": [
+   "fixtures/tonal-melody.json"
+  ],
+  "exercise": "Write a melody (8 exercises, model answers) and lessons 16.1-16.2; the contour type is named as an info finding",
+  "gap": "The tally of contour types across a student's melodies (Q219) is not built; the low point is not checked (Q218).",
   "pre": [],
+  "q": [
+   "Q218",
+   "Q219"
+  ],
   "package": "P2"
  },
  {
@@ -67,13 +78,21 @@
   "title": "Harmonic implications of a single line; ambiguous lines settled by a second voice; harmonic rhythm",
   "lessons": [
    "10.1",
-   "10.2"
+   "10.2",
+   "16.2"
+  ],
+  "rules": [
+   "TML.NHT.UNRESOLVED"
   ],
   "docs": [
-   "docs/rulebook-tonal.md"
+   "docs/rulebook-tonal.md",
+   "docs/rulebook-tonal-melody.md"
   ],
-  "exercise": "Harmony is read for two or more voices only",
-  "gap": "No exercise that asks for the harmonies a single line implies.",
+  "fixtures": [
+   "fixtures/tonal-melody.json"
+  ],
+  "exercise": "Write a melody shows the implied harmony, a numeral a beat",
+  "gap": "No exercise that asks the student to name the harmonies a single line implies (rulebook-tonal-melody.md §8 item 3).",
   "package": "P2"
  },
  {
@@ -83,15 +102,29 @@
   "kind": "rule",
   "status": "partial",
   "title": "Tonality established at the start; subjects begin on tonic or dominant; tonic at a phrase end on a strong beat",
+  "lessons": [
+   "16.1"
+  ],
   "rules": [
    "TN.OPEN.TONIC",
-   "TN.CAD.FINAL"
+   "TN.CAD.FINAL",
+   "TML.OPEN.TONIC",
+   "TML.OPEN.DEGREE",
+   "TML.END.TONIC",
+   "TML.END.STRONG"
   ],
   "docs": [
-   "docs/rulebook-tonal.md"
+   "docs/rulebook-tonal.md",
+   "docs/rulebook-tonal-melody.md"
   ],
-  "exercise": "Checked in two-voice exercises",
-  "gap": "Not applied to single melodies or subjects.",
+  "fixtures": [
+   "fixtures/tonal-melody.json"
+  ],
+  "exercise": "Write a melody (8 exercises, model answers) and lessons 16.1-16.2",
+  "gap": "TML.OPEN.DEGREE (subjects) is in the checker but no subject exercise uses it yet (P17).",
+  "q": [
+   "Q217"
+  ],
   "package": "P2"
  },
  {
@@ -114,14 +147,22 @@
   "kind": "rule",
   "status": "partial",
   "title": "Range: usually within a 12th; fugue subjects mostly within an octave",
+  "lessons": [
+   "16.1"
+  ],
   "rules": [
-   "MEL.RANGE.AMBITUS"
+   "MEL.RANGE.AMBITUS",
+   "TML.RANGE"
   ],
   "docs": [
-   "docs/rulebook-tonal.md"
+   "docs/rulebook-tonal.md",
+   "docs/rulebook-tonal-melody.md"
   ],
-  "exercise": "Checked in counterpoint",
-  "gap": "No subject or melody exercise to apply the octave norm to.",
+  "fixtures": [
+   "fixtures/tonal-melody.json"
+  ],
+  "exercise": "Write a melody (8 exercises, model answers) and lessons 16.1-16.2",
+  "gap": "The octave norm for subjects waits for a subject exercise (P17).",
   "package": "P2"
  },
  {
@@ -130,15 +171,28 @@
   "pp": "11-12",
   "ex": "11, 14",
   "kind": "rule",
-  "status": "partial",
+  "status": "full",
   "title": "Tendencies of the active scale steps (4 down, 6 down, 7 up, 2 down), and their reversal",
+  "lessons": [
+   "16.2"
+  ],
   "rules": [
-   "TN.LT.RESOLUTION"
+   "TN.LT.RESOLUTION",
+   "TML.ACTIVE.LT",
+   "TML.ACTIVE.TENDENCY"
   ],
   "docs": [
-   "docs/rulebook-tonal.md"
+   "docs/rulebook-tonal.md",
+   "docs/rulebook-tonal-melody.md"
   ],
-  "gap": "Only the leading tone is checked; 4 to 3 and 6 to 5 were not adopted for 1:1 (rulebook-tonal.md §4).",
+  "fixtures": [
+   "fixtures/tonal-melody.json"
+  ],
+  "exercise": "Write a melody (8 exercises, model answers) and lessons 16.1-16.2; find the error in a melody",
+  "gap": "In two voices only the leading tone is checked (rulebook-tonal.md §4); the single line checks 4 and 6 as suggestions (Q216, decided).",
+  "q": [
+   "Q216"
+  ],
   "package": "P2"
  },
  {
@@ -147,20 +201,24 @@
   "pp": "12-14",
   "ex": "15-19",
   "kind": "rule",
-  "status": "partial",
+  "status": "full",
   "title": "Minor: harmonic minor for harmony, melodic minor for lines; augmented 2nd avoided except in a diminished-7th outline; diminished 7th leap usable",
   "lessons": [
-   "10.2"
+   "10.2",
+   "16.2"
   ],
   "rules": [
    "TN.MINOR.SIX_SEVEN",
    "TN.MEL.INTERVAL"
   ],
   "docs": [
-   "docs/rulebook-tonal.md"
+   "docs/rulebook-tonal.md",
+   "docs/rulebook-tonal-melody.md"
   ],
-  "exercise": "Minor cantus K2, K9 and others",
-  "gap": "No single-line exercise; the diminished-7th outline exception is not modelled.",
+  "fixtures": [
+   "fixtures/tonal-melody.json"
+  ],
+  "exercise": "Minor cantus K2, K9 and others; minor melodies (TM2, TM5, TM7)",
   "package": "P2"
  },
  {
@@ -168,15 +226,24 @@
   "ch": 2,
   "pp": "14",
   "kind": "rule",
-  "status": "partial",
+  "status": "full",
   "title": "Non-harmonic tones in a single line must resolve",
+  "lessons": [
+   "16.2"
+  ],
   "rules": [
-   "TN2.NHT.UNRESOLVED"
+   "TN2.NHT.UNRESOLVED",
+   "TML.NHT.UNRESOLVED"
   ],
   "docs": [
-   "docs/rulebook-tonal-florid.md"
+   "docs/rulebook-tonal-florid.md",
+   "docs/rulebook-tonal-melody.md"
   ],
-  "gap": "Checked in counterpoint, not in a single line.",
+  "fixtures": [
+   "fixtures/tonal-melody.json"
+  ],
+  "exercise": "Write a melody (8 exercises, model answers) and lessons 16.1-16.2",
+  "gap": "The single line is read at one chord a beat, as charitably as possible [I].",
   "package": "P2"
  },
  {
@@ -185,17 +252,25 @@
   "pp": "14-15",
   "ex": "20",
   "kind": "rule",
-  "status": "partial",
+  "status": "full",
   "title": "Consecutive leaps in one direction must outline an acceptable harmony",
+  "lessons": [
+   "16.2"
+  ],
   "rules": [
    "MEL.LEAP.CONSECUTIVE_SAME_DIR",
    "TN2.MEL.LEAPS"
   ],
   "docs": [
    "docs/rulebook-tonal.md",
-   "docs/rulebook-tonal-florid.md"
+   "docs/rulebook-tonal-florid.md",
+   "docs/rulebook-tonal-melody.md"
   ],
-  "gap": "Check is by interval pattern; whether the outline is a chord of the style is checked in florid lines only.",
+  "fixtures": [
+   "fixtures/tonal-melody.json"
+  ],
+  "exercise": "Write a melody (8 exercises, model answers) and lessons 16.1-16.2; find the error in a melody",
+  "gap": "In first-species lines the check is by interval pattern; tonal lines check the chord, with Kennan's resolved exception.",
   "package": "P2"
  },
  {
@@ -204,16 +279,24 @@
   "pp": "15",
   "ex": "21",
   "kind": "rule",
-  "status": "partial",
+  "status": "full",
   "title": "Two large leaps in one direction avoided; turn after a large leap",
+  "lessons": [
+   "16.2"
+  ],
   "rules": [
    "MEL.LEAP.RECOVERY",
-   "TN2.MEL.LEAP_TURN"
+   "TN2.MEL.LEAP_TURN",
+   "TN2.MEL.LEAPS"
   ],
   "docs": [
-   "docs/rulebook-tonal.md"
+   "docs/rulebook-tonal.md",
+   "docs/rulebook-tonal-melody.md"
   ],
-  "gap": "No single-line exercise.",
+  "fixtures": [
+   "fixtures/tonal-melody.json"
+  ],
+  "exercise": "Write a melody (8 exercises, model answers) and lessons 16.1-16.2",
   "package": "P2"
  },
  {
@@ -222,15 +305,23 @@
   "pp": "15",
   "ex": "22-23",
   "kind": "rule",
-  "status": "partial",
+  "status": "full",
   "title": "Leap then step preferred to step then leap; worse when fast, wide or over the bar line",
+  "lessons": [
+   "16.2"
+  ],
   "rules": [
    "TN2.MEL.STEP_LEAP"
   ],
   "docs": [
-   "docs/rulebook-tonal-florid.md"
+   "docs/rulebook-tonal-florid.md",
+   "docs/rulebook-tonal-melody.md"
   ],
-  "gap": "No single-line exercise.",
+  "fixtures": [
+   "fixtures/tonal-melody.json"
+  ],
+  "exercise": "Write a melody (8 exercises, model answers) and lessons 16.1-16.2; find the error in a melody",
+  "gap": "In a melody the severity follows the rhythm (Ex.22-23); in florid counterpoint, the beat.",
   "package": "P2"
  },
  {
@@ -239,9 +330,26 @@
   "pp": "16-17",
   "ex": "24-28",
   "kind": "technique",
-  "status": "missing",
+  "status": "partial",
   "title": "Corroboration: repetition, sequence (about three statements at most), rhythmic motives; too many rhythmic patterns harm unity",
-  "gap": "Sequence is not detected or taught. Prerequisite for Workbook sequence completion (KWB.043, KWB.055).",
+  "lessons": [
+   "16.2"
+  ],
+  "rules": [
+   "TML.CORROBORATION",
+   "TML.RHYTHM.VALUES"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-melody.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-melody.json"
+  ],
+  "exercise": "Write a melody (8 exercises, model answers) and lessons 16.1-16.2",
+  "gap": "A returning figure or bar rhythm is detected (a suggestion when none returns); sequence as such and its three-statement limit are not. Prerequisite for Workbook sequence completion (KWB.043, KWB.055).",
+  "q": [
+   "Q221"
+  ],
   "package": "P3"
  },
  {
@@ -249,17 +357,26 @@
   "ch": 2,
   "pp": "17-18",
   "kind": "rule",
-  "status": "partial",
+  "status": "full",
   "title": "Avoid abrupt halts in the rhythm; prefer motion on the weak beat",
+  "lessons": [
+   "16.2"
+  ],
   "rules": [
    "TND.PULSE.GAP",
-   "TNF.STALL"
+   "TNF.STALL",
+   "TML.RHYTHM.HALT",
+   "TML.RHYTHM.WEAK_LONG"
   ],
   "docs": [
    "docs/rulebook-tonal-divided.md",
-   "docs/rulebook-tonal-mixed.md"
+   "docs/rulebook-tonal-mixed.md",
+   "docs/rulebook-tonal-melody.md"
   ],
-  "gap": "Checked where the motion is shared (divided activity, florid); no single-line exercise.",
+  "fixtures": [
+   "fixtures/tonal-melody.json"
+  ],
+  "exercise": "Write a melody (8 exercises, model answers) and lessons 16.1-16.2",
   "package": "P2"
  },
  {
@@ -267,10 +384,21 @@
   "ch": 2,
   "pp": "18",
   "kind": "assignment",
-  "status": "missing",
+  "status": "partial",
   "title": "Assignment: write melodies of four to eight bars showing different contours, in major and minor, in different metres and tempos",
-  "exercise": "none (Compose a cantus is modal and unmetred)",
-  "gap": "Needs a tonal melody-writing exercise with the single-line rules above; subjective parts (contour variety) as self-assessment.",
+  "lessons": [
+   "16.1",
+   "16.2"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-melody.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-melody.json"
+  ],
+  "exercise": "Write a melody: eight exercises (C, A minor, G, F, D minor, D, E minor, B-flat; 4/4, 3/4, 6/8, 2/4, 2/2; five to eight bars, two with an anacrusis), each with a model answer",
+  "answers": "the eight original models TM1-TM8",
+  "gap": "The key, metre and length are fixed per exercise (no free choice); no tally of contours across melodies (Q219).",
   "pre": [
    "KEN.02.01",
    "KEN.02.08",
@@ -278,6 +406,10 @@
    "KEN.02.11",
    "KEN.02.12",
    "KEN.02.13"
+  ],
+  "q": [
+   "Q219",
+   "Q220"
   ],
   "package": "P2"
  },
@@ -2238,12 +2370,18 @@
   "ch": 2,
   "pp": "WB 1",
   "kind": "exercise",
-  "status": "missing",
+  "status": "full",
   "title": "Single line: error detection (ten melodies; tell the error or weakness)",
   "docs": [
-   "docs/rulebook-tonal-drills.md"
+   "docs/rulebook-tonal-drills.md",
+   "docs/rulebook-tonal-melody.md"
   ],
-  "gap": "Two-voice drills are researched (PR 82); single-line drills are not.",
+  "fixtures": [
+   "fixtures/tonal-melody.json"
+  ],
+  "exercise": "Find the error in a melody: 39 originals, each a model with one note changed that draws exactly one error or warning; pick the note, read the explanation, fix it",
+  "answers": "the model melody",
+  "gap": "Original melodies stand in for the Workbook's ten (copyright).",
   "pre": [
    "KEN.02.08",
    "KEN.02.11",

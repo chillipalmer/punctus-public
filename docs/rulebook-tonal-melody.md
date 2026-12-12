@@ -161,6 +161,14 @@ Three rules were changed by this run, each to a reading Kennan's text already su
 
 The lessons go before Course B's Unit 10 (tonal 1:1), since Kennan puts the line before two voices.
 
+**In the app (2026-12-12).** Under the Tonal (Kennan) rules the picker's third task reads "Write a melody". It offers:
+
+* **Write a melody**: eight exercises, one for each model (TM1–TM8): its key, metre, length and anacrusis, with the model as the answer Punctus keeps (`src/library/melodies.ts`). The melody is one voice on the pulse grid of divided activity (`src/model/melodyLoader.ts`), and the last bar holds the final alone, struck on its downbeat, so TML.END.STRONG can arise only when a note is tied into the final. The checker is `src/counterpoint/tonal/melody.ts`, a port of `tml_reference.py` tested against it on every fixture and on 300 near-misses (`melody.test.ts`). Findings point at struck notes. While the melody is being written, the notes before the first empty pulse are judged as a beginning: the whole-line rules (end, range, climax, contour, corroboration, values) wait, and so do the rules that look past the last two notes written (`melodyScore.ts`). The implied harmony shows under the staff, a numeral a beat.
+* **A melody with one mistake**: 39 find-the-error melodies, each a model with one note changed that draws exactly one error or warning, at that note, and nothing else above an info finding (`melodies.test.ts`). The student picks the note, then fixes it.
+* **Lessons 16.1 and 16.2** (Course B, Unit XVI, before Unit 10), with 20 examples from the fixtures above.
+
+Not built yet: the tally of contour types across the student's melodies (Q219), a free choice of key, metre and length, the optional given opening bar, and exercise 3 (name the harmonies with pins).
+
 ## 9. Not modelled
 
 * **Step-progressions** (pp.7–9) and the **relative importance of notes** (p.8). Kennan himself says these involve "the element of subjective judgment". They belong to a guided listening page (package P9).

@@ -20,6 +20,7 @@ import { judgeTonal } from "../learn/lines";
 import { pinsOf } from "../counterpoint/tonal/score";
 import { eventsInBeat, isDivided } from "../counterpoint/tonal/dividedScore";
 import { eventsInBeatRhythm, isRhythm } from "../counterpoint/tonal/rhythmScore";
+import { eventsInBeatMelody, isMelody } from "../counterpoint/tonal/melodyScore";
 import { eventsInBeat3, isKennan3 } from "../counterpoint/three/kennanScore";
 import { makeFrameQuestions } from "../learn/frameDrill";
 import { glossOf, parseParagraph } from "../learn/margin";
@@ -380,22 +381,29 @@ function MiniScore({
             })(),
             options: () => [],
             onPin: noop,
-            ...(isDivided(score) || isKennan3(score) || isRhythm(score)
+            ...(isMelody(score)
               ? {
                   fixed: true,
                   beats: harmony
-                    .map((_, i) => {
-                      const cantus = score.voices.find((v) => v.role === "cantus");
-                      if (!cantus) return undefined;
-                      return isKennan3(score)
-                        ? eventsInBeat3(score, cantus, i)[0]
-                        : isRhythm(score)
-                          ? eventsInBeatRhythm(score, cantus, i)[0]
-                          : eventsInBeat(score, cantus, i)[0];
-                    })
+                    .map((_, i) => eventsInBeatMelody(score, i)[0])
                     .filter((e) => e !== undefined),
                 }
-              : {}),
+              : isDivided(score) || isKennan3(score) || isRhythm(score)
+                ? {
+                    fixed: true,
+                    beats: harmony
+                      .map((_, i) => {
+                        const cantus = score.voices.find((v) => v.role === "cantus");
+                        if (!cantus) return undefined;
+                        return isKennan3(score)
+                          ? eventsInBeat3(score, cantus, i)[0]
+                          : isRhythm(score)
+                            ? eventsInBeatRhythm(score, cantus, i)[0]
+                            : eventsInBeat(score, cantus, i)[0];
+                      })
+                      .filter((e) => e !== undefined),
+                  }
+                : {}),
           }
         : undefined,
     [harmony, score],

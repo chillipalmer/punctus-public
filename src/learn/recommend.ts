@@ -184,6 +184,20 @@ export const RULE_LESSON: Readonly<Record<string, string>> = {
   "TNF.RHYTHM.SQUARE": "11.6",
   "TNF.STALL": "11.6",
   "TNF.VARIETY": "11.6",
+  "TML.CONTOUR": "16.1",
+  "TML.CLIMAX.REPEATED": "16.1",
+  "TML.RANGE": "16.1",
+  "TML.OPEN.TONIC": "16.1",
+  "TML.OPEN.DEGREE": "16.1",
+  "TML.END.TONIC": "16.1",
+  "TML.END.STRONG": "16.1",
+  "TML.ACTIVE.LT": "16.2",
+  "TML.ACTIVE.TENDENCY": "16.2",
+  "TML.NHT.UNRESOLVED": "16.2",
+  "TML.RHYTHM.HALT": "16.2",
+  "TML.RHYTHM.WEAK_LONG": "16.2",
+  "TML.RHYTHM.VALUES": "16.2",
+  "TML.CORROBORATION": "16.2",
 };
 
 /** Rules no lesson teaches yet. Each needs a lesson before it can be recommended. */
