@@ -255,3 +255,17 @@ test("a lesson's margins carry its terms and references", async ({ page }) => {
   expect(r2!.x + r2!.width).toBeLessThanOrEqual(p2!.x + p2!.width + 1);
   await expect(first).toContainText("the cantus (Fux/Mann p.41).");
 });
+
+test("a florid example is drawn in its own values, its eighths beamed by the beat", async ({
+  page,
+}) => {
+  await page.goto("/#learn");
+  await page.getByRole("button", { name: "8.1 Mixing the values" }).click();
+  const ex = page.getByTestId("ex-8.1-whole");
+  await ex.scrollIntoViewIfNeeded();
+  // three notes in a bar made this read as 3:1 once: a 3/2 time signature and dotted values
+  await expect(ex.locator(".vf-timesignature")).toHaveCount(0);
+  // its pairs of eighths share a beam, as printed music has them, rather than flags
+  await expect(ex.locator(".vf-beam")).not.toHaveCount(0);
+  await expect(ex.locator(".vf-flag")).toHaveCount(0);
+});

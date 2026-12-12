@@ -491,6 +491,27 @@ def role_of(path, g: Grid, notes, nt, voice):
     return False
 
 
+# Delayed resolutions (rulebook-tonal-suspensions.md SU.DELAYED, Kennan p.69 Ex.19): off until
+# the app accepts them too (Q251); tsu_reference.py turns it on for its fixtures.
+DELAYED = False
+
+
+def resolution_of(nt, later, is_ct):
+    """The note that resolves a held note (`later`: the notes struck after it within the beat): the
+    next one if a step away and a chord tone; with DELAYED, the first a step below and a chord
+    tone, else the first a step above (a retardation)."""
+    if not later:
+        return None
+    if not DELAYED:
+        x = later[0]
+        return x if step(nt.pitch, x.pitch) and is_ct(x) else None
+    for want in (-1, 1):
+        for x in later:
+            if step(nt.pitch, x.pitch) and direction(nt.pitch, x.pitch) == want and is_ct(x):
+                return x
+    return None
+
+
 def beat_rules(key, g: Grid, strength, fragment, path, i, chromatic=False):
     """Harmony, non-harmonic-tone and tie findings of beat i, given the readings of its neighbours."""
     n = g.n
@@ -552,9 +573,9 @@ def beat_rules(key, g: Grid, strength, fragment, path, i, chromatic=False):
     for k, nt in held:
         if cur.tones[cps.index(nt)] is not None:
             continue
-        nx = g.cp[k + 1] if k + 1 < len(g.cp) else None
-        ok = nx is not None and nx.start < hi_t and step(nt.pitch, nx.pitch) and \
-            cur.tones[cps.index(nx)] is not None
+        later = [x for x in g.cp[k + 1:] if x.start < hi_t]
+        nx = resolution_of(nt, later, lambda x: cur.tones[cps.index(x)] is not None)
+        ok = nx is not None
         if not ok:
             out.append(("TND.TIE.UNUSABLE", "error", str(nt.pitch)))                         # p.73 Ex.25a
         elif direction(nt.pitch, nx.pitch) > 0:

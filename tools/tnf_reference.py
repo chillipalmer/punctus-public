@@ -97,7 +97,10 @@ def beats_of(s: str):
 # --------------------------------------------------------------------------
 # The analysis
 # --------------------------------------------------------------------------
-def analyse(key: Key, metre: str, cf_s: str, cp_s: str, cf_position, fragment=False, pins=None, chromatic=False):
+def analyse(key: Key, metre: str, cf_s: str, cp_s: str, cf_position, fragment=False, pins=None, chromatic=False,
+            info=None):
+    """info: a dict that receives the grid and the best reading (tsu_reference.py counts the
+    suspensions from them)."""
     p = Q
     if compound(metre):
         raise ValueError("mixed ratios are written in simple metre (rulebook-tonal-mixed.md §1)")
@@ -329,9 +332,9 @@ def analyse(key: Key, metre: str, cf_s: str, cp_s: str, cf_position, fragment=Fa
         own = g.inside(g.cp, i)
         if r.tones[own.index(nt)] is not None:
             continue                                     # a chord tone held: no suspension
-        nx = line[k + 1]
-        if not (nx.start < g.span(i)[1] and step(nt.pitch, nx.pitch) and direction(nt.pitch, nx.pitch) < 0
-                and r.tones[own.index(nx)] is not None):
+        later = [x for x in line[k + 1:] if x.start < g.span(i)[1]]
+        nx = tnr.resolution_of(nt, later, lambda x: x in own and r.tones[own.index(x)] is not None)
+        if nx is None or direction(nt.pitch, nx.pitch) > 0:
             continue                                     # TND.TIE.UNUSABLE or a retardation: judged above
         a1, a2 = g.cf_at(i * p), g.cf_at(nx.start)
         s_iv, r_iv = g.vertical(a1.pitch, nt.pitch), g.vertical(a2.pitch, nx.pitch)
@@ -344,6 +347,8 @@ def analyse(key: Key, metre: str, cf_s: str, cp_s: str, cf_position, fragment=Fa
         elif r_iv.simple == 8 and s_iv.simple == 2 and s_iv.quality == "m" and s_iv.size > 8:
             add("TN4.SUSP.MINOR_NINTH", "suggestion", i + 1, "minor 9-8")
     analysis = [r.label if r else "?" for r in path]
+    if info is not None:
+        info.update(grid=g, path=path)
     return F, analysis
 
 

@@ -103,7 +103,8 @@ describe("drills on the library's kept answers", () => {
     );
     expect(rules.size).toBeGreaterThan(3);
   });
-  it("every kept answer is clean, so it can carry drills", () => {
+  // it runs the drill search over every stage: about 3 s here, past 5 s on a slow CI runner
+  it("every kept answer is clean, so it can carry drills", { timeout: 60_000 }, () => {
     for (const e of entries.slice(0, 3))
       for (const st of DRILL_STAGES)
         if (keptLine(e, st)) expect(drillCandidates(e, st)?.length ?? 0).toBeGreaterThan(5);

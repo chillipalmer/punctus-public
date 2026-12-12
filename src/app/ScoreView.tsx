@@ -15,7 +15,8 @@ import {
   eventBox,
   eventX,
   hitTest,
-  noteX,
+  edgeX,
+  timeX,
   pitchForY,
   yForPitch,
   type Layout,
@@ -72,7 +73,7 @@ export interface HarmonyRow {
 
 /** The horizontal extent of bars b0 to b1 (1-based, inclusive), in layout units. */
 export function barSpanX(layout: Layout, b0: number, b1: number): { x0: number; x1: number } {
-  const x0 = b0 === 1 ? noteX(layout, 0) - layout.barWidth / 2 : barX(layout, b0 - 1);
+  const x0 = b0 === 1 ? edgeX(layout, 0) : barX(layout, b0 - 1);
   const x1 = barX(layout, b1 - 1) + barWidthOf(layout, b1 - 1);
   return { x0, x1 };
 }
@@ -87,7 +88,7 @@ export function spanX(
   b0: number,
   b1: number,
 ): { x0: number; x1: number } {
-  const at = (t: number) => layout.left + layout.header + layout.barWidth * t;
+  const at = (t: number) => edgeX(layout, t);
   if (score.context?.melody !== undefined) {
     // a single melodic line: the numbers count struck notes, each with the events tied to it
     const notes = melodyParts(score)?.notes ?? [];
@@ -235,7 +236,7 @@ export function ScoreView({
     if (!svg || !scroller || scroller.scrollWidth <= scroller.clientWidth) return;
     const box = svg.getBoundingClientRect();
     const view = scroller.getBoundingClientRect();
-    const lx = layout.left + layout.header + playhead * layout.barWidth;
+    const lx = timeX(layout, playhead);
     const x =
       box.left -
       view.left -
@@ -568,8 +569,8 @@ export function ScoreView({
             className="playhead"
             data-testid="playhead"
             data-bar={Math.floor(playhead) + 1}
-            x1={layout.left + layout.header + playhead * layout.barWidth}
-            x2={layout.left + layout.header + playhead * layout.barWidth}
+            x1={timeX(layout, playhead)}
+            x2={timeX(layout, playhead)}
             y1={(layout.staves[0]?.topLineY ?? 0) - sp * 2}
             y2={(layout.staves[layout.staves.length - 1]?.topLineY ?? 0) + sp * 6}
           />
