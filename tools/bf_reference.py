@@ -41,20 +41,21 @@ import sys
 from dataclasses import dataclass
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fs_reference import P, interval  # noqa: E402
+from fs_reference import P, interval, melodic  # noqa: E402
 import tnf_reference as tnf  # noqa: E402
 import tnr_reference as tnr  # noqa: E402
 from tn2_reference import cstep  # noqa: E402
 
-Q = tnf.Q
+Q = 24                     # pulses a beat: halves, thirds, quarters, sixths and eighths of it
+WEIGHTS = (1, 2, 3, 4, 6, 8)
 
 CHORDS = {  # name: pitch classes from the root
     "M": (0, 4, 7), "m": (0, 3, 7), "d": (0, 3, 6), "A": (0, 4, 8),
-    "7": (0, 4, 7, 10), "m7": (0, 3, 7, 10), "M7": (0, 4, 7, 11), "o/7": (0, 3, 6, 10), "o7": (0, 3, 6, 9),
+    "7": (0, 4, 7, 10), "7b9": (0, 4, 7, 10, 1), "m7": (0, 3, 7, 10), "M7": (0, 4, 7, 11), "o/7": (0, 3, 6, 10), "o7": (0, 3, 6, 9),
 }
-SIMPLE = {"M": 0.0, "m": 0.0, "d": 0.3, "A": 1.5, "7": 0.7, "m7": 1.0, "M7": 1.8, "o/7": 1.0, "o7": 0.7}
+SIMPLE = {"M": 0.0, "m": 0.0, "d": 0.3, "A": 1.5, "7": 0.7, "7b9": 1.2, "m7": 1.0, "M7": 1.8, "o/7": 1.0, "o7": 0.7}
 CANDS = [(r, k, frozenset((r + x) % 12 for x in v)) for r in range(12) for k, v in CHORDS.items()]
-SEVENTH = {ch: (r + CHORDS[k][3]) % 12 for r, k, ch in CANDS if len(CHORDS[k]) == 4}
+SEVENTH = {ch: (r + CHORDS[k][3]) % 12 for r, k, ch in CANDS if len(CHORDS[k]) >= 4}
 PCN = {"C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "F": 5, "F#": 6, "Gb": 6, "G": 7,
        "G#": 8, "Ab": 8, "A": 9, "A#": 10, "Bb": 10, "B": 11, "Cb": 11, "E#": 5, "B#": 0, "Fb": 4}
 
@@ -91,6 +92,9 @@ def key_vocab(key):
                 d = (r + 7) % 12
                 chords.add(frozenset((d, (d + 4) % 12, (d + 7) % 12)))
                 chords.add(frozenset((d, (d + 4) % 12, (d + 7) % 12, (d + 10) % 12)))
+                if (r + 3) % 12 in tri:
+                    # to a minor triad: the dominant minor ninth (vii°7 over the dominant's root)
+                    chords.add(frozenset((d, (d + 4) % 12, (d + 7) % 12, (d + 10) % 12, (d + 1) % 12)))
                 l = (r - 1) % 12
                 chords.add(frozenset((l, (l + 3) % 12, (l + 6) % 12)))
                 chords.add(frozenset((l, (l + 3) % 12, (l + 6) % 12, (l + 9) % 12)))
@@ -107,9 +111,54 @@ class Params:
     charitable: bool = True       # read the chords that explain the most notes
 
 
-def notes_of(s, rests=False):
-    notes, opening, total, first = tnr.parse_voice(tnf.grid_voice(s), Q, rests=rests)
-    return notes, total, first
+def beat_tokens(beat, last=False):
+    """One beat as Q grid tokens (one for the final). Like tnf_reference.beat_tokens, with
+    sixths and eighths of the beat too (sextuplets, 32nds) and rests anywhere."""
+    parts = beat.split("+")
+    if last:
+        if len(parts) != 1 or ":" in parts[0]:
+            raise ValueError(f"the last beat holds one note, the final: {beat!r}")
+        return [parts[0]]
+    names, weights = [], []
+    for x in parts:
+        name, _, w = x.partition(":")
+        names.append(name)
+        weights.append(int(w) if w else 1)
+    total = sum(weights)
+    if total not in WEIGHTS or min(weights) < 1:
+        raise ValueError(f"a beat divides in 1, 2, 3, 4, 6 or 8: {beat!r}")
+    unit = Q // total
+    out = []
+    for name, w in zip(names, weights):
+        out += [name] + [("r" if name == "r" else "-")] * (w * unit - 1)
+    return out
+
+
+def notes_of(s):
+    """A voice in beat notation: its notes on the grid, its pulse count, the beats of its first
+    bar. A rest ("r") may stand anywhere: it ends the note before."""
+    bars = [b.split() for b in s.split("|")]
+    flat = [x for b in bars for x in b]
+    toks, k = [], 0
+    for b in bars:
+        for x in b:
+            toks += beat_tokens(x, last=k == len(flat) - 1)
+            k += 1
+    notes, cur = [], None
+    for t, tok in enumerate(toks):
+        if tok == "r":
+            cur = None
+            continue
+        if tok == "-":
+            if cur is None:
+                raise ValueError("a held pulse with nothing to hold")
+            cur = tnr.Note(cur.pitch, cur.start, t + 1)
+            notes[-1] = cur
+            continue
+        cur = tnr.Note(P(tok), t, t + 1)
+        notes.append(cur)
+    first = len(bars[0]) if len(bars) > 1 else len(flat)
+    return notes, len(toks), first
 
 
 def accent(t, strength):
@@ -119,9 +168,12 @@ def accent(t, strength):
     return 1.6 if b == "S" else (1.3 if b == "s" else 1.0)
 
 
-def span_fit(voices, lo, hi, strength, ch):
-    """How well chord ch (a pitch-class set) explains what sounds in [lo, hi)."""
+def span_fit(voices, lo, hi, strength, ch, root=None, kind=None):
+    """How well chord ch (a pitch-class set) explains what sounds in [lo, hi). With the root
+    given, a sounding root counts for the chord, and a missing third or seventh counts against
+    it, more so when a note a semitone away sounds instead (C against A7's C#)."""
     s = 0.0
+    heard = set()
     for vi, notes in enumerate(voices):
         for nt in notes:
             a, b = max(nt.start, lo), min(nt.end, hi)
@@ -130,12 +182,23 @@ def span_fit(voices, lo, hi, strength, ch):
             w = (b - a) / Q * accent(a if nt.start < lo else nt.start, strength)
             if nt.start < lo:
                 w *= 0.7
+            heard.add(nt.pitch.midi % 12)
             s += w if nt.pitch.midi % 12 in ch else -w
     bass = next((nt for nt in voices[0] if nt.start <= lo < nt.end), None)
     if bass is not None:
         s += 1.0 if bass.pitch.midi % 12 in ch else -1.0
         if len(ch) == 4 and bass.pitch.midi % 12 == SEVENTH.get(ch):
             s -= 0.8                 # a seventh in the bass is rare: it needs strong evidence
+    if root is not None:
+        if root in heard:
+            s += 0.4
+        for x in CHORDS[kind][1:]:
+            pc = (root + x) % 12
+            if x == 7 or pc in heard:
+                continue
+            s -= 0.35
+            if any(q in heard and q not in ch for q in ((pc + 1) % 12, (pc - 1) % 12)):
+                s -= 0.8
     return s
 
 
@@ -181,7 +244,7 @@ def read_harmony(voices, n, metre, strength, prm, home=None):
         sc_v = vocab(k)[1]
         key_ = (lo, hi, k)
         if key_ not in fit_cache:
-            fit_cache[key_] = max((span_fit(voices, lo, hi, strength, ch) - SIMPLE[kd], (r, kd, ch, k))
+            fit_cache[key_] = max((span_fit(voices, lo, hi, strength, ch, r, kd) - SIMPLE[kd], (r, kd, ch, k))
                                   for r, kd, ch in CANDS if ch in sc_v)
         return fit_cache[key_]
 
@@ -226,8 +289,22 @@ def ct(nt, chords, t=None):
     return nt.pitch.midi % 12 in chords[b][2]
 
 
-def explain(notes, chords, k, prm):
-    """Why notes[k], a non-chord tone, is there; None if it is not explained."""
+def stretch_of(notes, k, total):
+    """The stretch of the line between rests that holds notes[k], k's index in it, and whether
+    the stretch reaches the end of the passage. A rest of half a beat or less does not break the
+    line: Bach's sighing figures resolve across it."""
+    a = k
+    while a > 0 and notes[a].start - notes[a - 1].end <= Q // 2:
+        a -= 1
+    b = k
+    while b + 1 < len(notes) and notes[b + 1].start - notes[b].end <= Q // 2:
+        b += 1
+    return notes[a:b + 1], k - a, notes[b].end >= total
+
+
+def explain(notes, chords, k, prm, open_end=True):
+    """Why notes[k], a non-chord tone, is there; None if it is not explained. `notes` is one
+    stretch of the line between rests; `open_end` says whether it runs to the end of the passage."""
     x = notes[k]
     prv = notes[k - 1] if k else None
     nxt = notes[k + 1] if k + 1 < len(notes) else None
@@ -258,7 +335,7 @@ def explain(notes, chords, k, prm):
         if notes[m].pitch.midi == x.pitch.midi and ct(notes[m], chords):
             return "strand anticipation"
     if j + 1 >= len(notes):
-        return "end"            # resolution beyond the window
+        return "end" if open_end else None      # beyond the passage; a rest does not resolve
     # escape tone: step in from a chord tone, leap out to a chord tone
     if prv is not None and nxt is not None and cstep(prv.pitch, x.pitch) and ct(nxt, chords) and x.start % Q:
         return "escape"
@@ -302,7 +379,7 @@ def refine(chords, judge, voices, n, strength, home, base, top_k=10, passes=3):
     best = base
 
     def alts(lo, hi):
-        sc = sorted(((span_fit(voices, lo, hi, strength, ch) - SIMPLE[kd], (r, kd, ch, allowed[ch])) for r, kd, ch in cands),
+        sc = sorted(((span_fit(voices, lo, hi, strength, ch, r, kd) - SIMPLE[kd], (r, kd, ch, allowed[ch])) for r, kd, ch in cands),
                     key=lambda x: -x[0])
         return [c for _, c in sc[:top_k]]
 
@@ -325,12 +402,64 @@ def refine(chords, judge, voices, n, strength, home, base, top_k=10, passes=3):
             i = j + 1
         if not improved:
             break
+    # two beats at once, where one change alone is no better (a note explained by a strand to a
+    # chord tone a beat or two later): each beat with a finding and one of the three before it.
+    # A beat's candidates are its best fits and the chords that take in a note now foreign there.
+    def wider(t):
+        c0 = chords[t][2]
+        foreign = {x.pitch.midi % 12 for v in voices for x in v if x.start < (t + 1) * Q and x.end > t * Q} - c0
+        extra = sorted(((span_fit(voices, t * Q, (t + 1) * Q, strength, ch, r, kd) - SIMPLE[kd], (r, kd, ch, allowed[ch]))
+                        for r, kd, ch in cands if ch & foreign), key=lambda x: -x[0])
+        out = alts(t * Q, (t + 1) * Q)
+        return out + [c for _, c in extra if c not in out][:12]
+
+    if 0 < best <= 2:
+        tried = set()
+        for f in judge(chords):
+            b = f.beat - 1
+            for d in range(1, 4):
+                a = b - d
+                if a < 0 or b >= n or (a, b) in tried or not best:
+                    continue
+                tried.add((a, b))
+                wa, wb = wider(a), wider(b)
+                for ca in wa:
+                    for cb in wb:
+                        trial = list(chords)
+                        trial[a], trial[b] = ca, cb
+                        m = len(judge(trial))
+                        if m < best:
+                            best, chords = m, trial
     return chords
 
 
-def analyse(metre, lower_s, upper_s, written="upper", prm=Params(), key=None, fixed=None, out=None):
-    lower, total, first = notes_of(lower_s, rests=written == "lower")
-    upper, total2, _ = notes_of(upper_s, rests=written == "upper")
+def simplify(chords, judge, loose=False):
+    """One chord rather than two where it explains as much: a beat whose chord is part of its
+    neighbour's (Edim inside A7b9, G inside G7) takes the neighbour's chord, and a beat between
+    two beats of one chord takes it, when that leaves no more findings. With `loose`, any beat may
+    keep the chord before it on the same terms: the slowest harmony that explains Bach's notes."""
+    base = len(judge(chords))
+    changed = True
+    while changed:
+        changed = False
+        for i in range(len(chords)):
+            for j in (i - 1, i + 1):
+                if not 0 <= j < len(chords) or chords[j][2] == chords[i][2]:
+                    continue
+                between = 0 < i < len(chords) - 1 and chords[i - 1][2] == chords[i + 1][2]
+                if not (chords[i][2] <= chords[j][2] or between or (j == i - 1 and loose)):
+                    continue
+                trial = chords[:i] + [chords[j]] + chords[i + 1:]
+                m = len(judge(trial))
+                if m <= base:
+                    chords, base, changed = trial, m, True
+                    break
+    return chords
+
+
+def analyse(metre, lower_s, upper_s, written="upper", prm=Params(), key=None, fixed=None, out=None, whole=False):
+    lower, total, first = notes_of(lower_s)
+    upper, total2, _ = notes_of(upper_s)
     if total != total2:
         raise ValueError("voices differ in length")
     n = (total - 1) // Q + 1
@@ -359,16 +488,22 @@ def analyse(metre, lower_s, upper_s, written="upper", prm=Params(), key=None, fi
                             lo_, hi_ = bc * Q, bc * Q + Q
                             there = [y for y in notes if y.start < hi_ and y.end > lo_]
                             held = x.pitch.midi % 12 in chords[bc][2] or any(y is x for y in there)
-                            down = any(0 < x.pitch.midi - y.pitch.midi <= 2 for y in there)
+                            # by step down, or to the step below in another octave of the
+                            # same voice (Bach's arpeggios move a resolution up or down an octave)
+                            down = any((x.pitch.midi - y.pitch.midi) % 12 in (1, 2) for y in there)
+                        nx = notes[k + 1] if k + 1 < len(notes) else None
+                        if nx is not None and 0 < x.pitch.midi - nx.pitch.midi <= 2:
+                            down = True      # it falls by step straight away
                         if not (held or down or x.end >= total - 1):
                             F.append(Finding("BF.GIVEN.SEVENTH" if given else "BF.SEVENTH.RESOLUTION", "error",
                                              x.start // Q + 1, f"{x.pitch}"))
                     continue
-                why = explain(notes, chords, k, prm)
+                seg, kk, open_end = stretch_of(notes, k, total)
+                why = explain(seg, chords, kk, prm, open_end)
                 cb = chords[min(x.start // Q, n - 1)]
                 if why is not None and not in_some_key(x.pitch.midi % 12, cb[2], near):
                     # a chromatic note resolves by semitone, next or within its strand (Kennan p.55)
-                    nxts = notes[k + 1:k + 1 + prm.strand]
+                    nxts = seg[kk + 1:kk + 1 + prm.strand]
                     if not given and why != "end" and not any(abs(y.pitch.midi - x.pitch.midi) == 1 and ct(y, chords) for y in nxts) \
                             and not (nxts and abs(nxts[0].pitch.midi - x.pitch.midi) == 1):
                         F.append(Finding("BF.KEY.CHROMATIC", "error", x.start // Q + 1, f"{x.pitch}"))
@@ -381,7 +516,9 @@ def analyse(metre, lower_s, upper_s, written="upper", prm=Params(), key=None, fi
     F = judge(chords)
     if prm.charitable and fixed is None:
         chords = refine(chords, judge, [lower, upper], n, strength, key, len(F))
+        chords = simplify(chords, judge)
         F = judge(chords)
+    F += line_rules(upper if written == "upper" else lower, chords)
     if out is not None:
         out['chords'] = chords
     # surface: parallels between adjacent notes
@@ -402,7 +539,8 @@ def analyse(metre, lower_s, upper_s, written="upper", prm=Params(), key=None, fi
             pa, pb = prev
             if pa is not a and pb is not b:
                 p1, p2 = perfect(pa.pitch, pb.pitch), perfect(a.pitch, b.pitch)
-                strand = abs(b.pitch.midi - pb.pitch.midi) >= 8 or abs(a.pitch.midi - pa.pitch.midi) >= 8
+                strand = abs(b.pitch.midi - pb.pitch.midi) >= 8 or abs(a.pitch.midi - pa.pitch.midi) >= 8 \
+                    or (abs(b.pitch.midi - pb.pitch.midi) >= 5 and abs(a.pitch.midi - pa.pitch.midi) >= 5)
                 if p1 and p1 == p2 and (pa.pitch.midi != a.pitch.midi) and not strand:
                     F.append(Finding("BF.PARALLEL", "error", t // Q + 1, f"{p1} {pa.pitch}-{pb.pitch} to {a.pitch}-{b.pitch}"))
                 iv1, iv2 = interval(pa.pitch, pb.pitch), interval(a.pitch, b.pitch)
@@ -427,13 +565,66 @@ def analyse(metre, lower_s, upper_s, written="upper", prm=Params(), key=None, fi
             w = upper if written == "upper" else lower
             between = any(i * Q < nt.start < (i + 1) * Q for nt in w)
             F.append(Finding("BF.PARALLEL.BEAT", "suggestion" if between else "warning", i + 2, p1))
-    return F, [symbol(c, key) for c in chords]
+    if whole:
+        F += cadence(lower, upper, written, key)
+    return F, [spelled(c, i, key, lower + upper) for i, c in enumerate(chords)]
+
+
+RARE = {"A2", "d3", "d4", "A5"}       # under 0.2% of Bach's two-voice moves each (rulebook §4)
+
+
+def line_rules(notes, chords):
+    """The written line's melodic rules. Bach's two-voice lines use every interval Kennan warns
+    against (sevenths 1.8% of moves, d5 1.0%, d7 0.5%, A4 0.5%), so only the rarest are noted,
+    as suggestions, and a leap of a sixth or more followed by another leap the same way that
+    does not arpeggiate one chord."""
+    F = []
+    prev = None
+    for k, (a, b) in enumerate(zip(notes, notes[1:])):
+        if b.start - a.end > Q // 2:
+            prev = None
+            continue
+        if a.pitch.midi == b.pitch.midi:
+            prev = None
+            continue
+        iv, d = melodic(a.pitch, b.pitch)
+        if iv.name in RARE or iv.semis > 12:
+            F.append(Finding("BF.MEL.RARE", "suggestion", b.start // Q + 1, f"{iv.name} {a.pitch}-{b.pitch}"))
+        trio = notes[k - 1:k + 2] if k else []
+        one_chord = len(trio) == 3 and all(ct(x, chords, trio[1].start) for x in trio)
+        if prev is not None and prev[0].semis >= 8 and d == prev[1] and iv.semis >= 3 and not one_chord:
+            F.append(Finding("BF.MEL.LEAP_ON", "suggestion", b.start // Q + 1, f"{prev[0].name} then {iv.name}"))
+        prev = (iv, d)
+    return F
+
+
+def cadence(lower, upper, written, key):
+    """A whole exercise ends at Bach's cadence in `key`: the bass holds the dominant at the last
+    beat (on the beat or as its last note: Bach often fills the beat, A-E-C# to D) and ends on the tonic, the upper voice ends on the tonic or the third, and a leading tone in
+    the last beat rises to the tonic (rulebook-bach-practice.md section 2)."""
+    F = []
+    t = PCN[key.split()[0]]
+    third = (t + (4 if key.endswith("major") else 3)) % 12
+    lo, up = lower[-1], upper[-1]
+    n = lo.start // Q + 1
+    on_beat = next((x for x in lower if x.start <= lo.start - Q < x.end), None)   # the bass at the last beat
+    fifth = any(x is not None and (x.pitch.midi - t) % 12 == 7 for x in (on_beat, lower[-2] if len(lower) > 1 else None))
+    if lo.pitch.midi % 12 != t or not fifth:
+        F.append(Finding("BF.CAD.BASS", "error", n, "the bass moves 5-1 into the final"))
+    if up.pitch.midi % 12 not in (t, third):
+        F.append(Finding("BF.CAD.FINAL", "error", n, "the upper voice ends on the tonic or the third"))
+    w = upper if written == "upper" else lower
+    if len(w) >= 2:
+        a, b = w[-2], w[-1]
+        if a.pitch.midi % 12 == (t - 1) % 12 and b.pitch.midi - a.pitch.midi != 1:
+            F.append(Finding("BF.CAD.LEADING_TONE", "error", n, f"{a.pitch} to {b.pitch}"))
+    return F
 
 
 # --------------------------------------------------------------------------
 # Chord symbols, the given harmony, fixtures
 # --------------------------------------------------------------------------
-KIND_SYMBOL = {"M": "", "m": "m", "d": "dim", "A": "aug", "7": "7", "m7": "m7", "M7": "maj7", "o/7": "m7b5", "o7": "dim7"}
+KIND_SYMBOL = {"M": "", "m": "m", "d": "dim", "A": "aug", "7": "7", "7b9": "7b9", "m7": "m7", "M7": "maj7", "o/7": "m7b5", "o7": "dim7"}
 SYMBOL_KIND = {v: k for k, v in KIND_SYMBOL.items()}
 FLATS = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"]
 SHARPS = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
@@ -458,6 +649,18 @@ def symbol(c, key=None):
     return names[c[0]] + KIND_SYMBOL[c[1]]
 
 
+def spelled(c, i, key, notes):
+    """The chord symbol, its root spelled as Bach spells that note in or near the beat."""
+    sym = symbol(c, key)
+    names = [str(nt.pitch)[:-1] for nt in notes
+             if nt.pitch.midi % 12 == c[0] and nt.start < (i + 2) * Q and nt.end > (i - 1) * Q]
+    names = [x for x in names if not x[-1].isdigit()]
+    if names:
+        root = max(set(names), key=names.count)
+        return root + KIND_SYMBOL[c[1]]
+    return sym
+
+
 def parse_symbol(s, key):
     root = s[:2] if len(s) > 1 and s[1] in "#b" else s[:1]
     kind = SYMBOL_KIND[s[len(root):]]
@@ -476,7 +679,8 @@ def parse_harmony(s, key):
 def run(fx):
     written = fx["written"]
     fixed = parse_harmony(fx["harmony"], fx["key"]) if fx.get("harmony") else None
-    found, labels = analyse(fx["metre"], fx["lower"], fx["upper"], written, key=fx["key"], fixed=fixed)
+    found, labels = analyse(fx["metre"], fx["lower"], fx["upper"], written, key=fx["key"], fixed=fixed,
+                            whole=fx.get("whole", False))
     return found, labels
 
 
