@@ -526,11 +526,11 @@ export function ScoreView({
                   data-testid="numeral"
                   data-beat={i + 1}
                   aria-expanded={open}
-                  aria-label={`Beat ${i + 1}: ${text === "?" ? "no chord" : (text ?? pin)}${pin ? `, your pinned ${pin}` : ""}${harmony.fixed ? ", the setting's chord" : ". Choose a chord"}`}
+                  aria-label={`Beat ${i + 1}: ${text === "?" ? "no chord" : text || pin || "not named yet"}${pin ? `, your pinned ${pin}` : ""}${harmony.fixed ? ", the setting's chord" : ". Choose a chord"}`}
                   disabled={readOnly || harmony.fixed}
                   onClick={() => setPinMenu(open ? null : i)}
                 >
-                  {numeralText(text ?? pin ?? "")}
+                  {numeralText(text || pin || "")}
                 </button>
                 {open && (
                   <div
