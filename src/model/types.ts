@@ -118,6 +118,10 @@ export interface ExerciseContext {
     edit: ("upper" | "middle" | "lower")[];
     harmony?: string[];
   };
+  /** Freer rhythm (rulebook-tonal-rhythm.md), with species "mixed": a cantus in mixed values,
+   * locked, and a counterpoint at `ratio` notes a beat on the same pulse grid as divided activity.
+   * `basis` then holds only each voice's note at each beat (it counts the beats). */
+  rhythm?: boolean;
   cantusVoiceId?: VoiceId;
   /** Three voices, species 2-5 (rulebook-three-voice-species.md): the voice that moves; the
    * others are in whole notes. */

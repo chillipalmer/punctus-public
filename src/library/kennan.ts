@@ -6,6 +6,7 @@
  */
 import { tonalFixtureToScore } from "../model/tonalLoader";
 import { dividedFixtureToScore, pulseEvents, pulseGrid } from "../model/dividedLoader";
+import { rhythmExercise, rhythmRatios } from "./kennanRhythm";
 import { add, mul, rat } from "../music/rational";
 import { parseKey } from "../counterpoint/tonal/key";
 import { PROFILES } from "../counterpoint/profiles";
@@ -321,6 +322,11 @@ export function kennanExercise(e: CantusEntry, position: Position, ratio: Kennan
   const profile = PROFILES[KENNAN_PROFILE];
   const ref = { id: KENNAN_PROFILE, version: profile?.version ?? "" };
   if (isDividedStage(ratio)) return dividedExercise(e, position, ratio, ref);
+  if (e.rhythm) {
+    if (typeof ratio !== "number" || ratio === 1)
+      throw new RangeError(`${e.id}: freer rhythm has no ${ratio === 1 ? "1:1" : ratio} exercise`);
+    return rhythmExercise(e, position, ratio, ref);
+  }
   const text =
     ratio === "sync"
       ? `Write a syncopated line ${position} the cantus, in ${keyText(e)}: each note enters half-way through a beat and is tied over into the next, and the last falls on the last beat. ` +
@@ -541,9 +547,11 @@ export const KENNAN_MODULATION_ANSWERS: Readonly<Record<string, string>> = {
 
 /** Is a cantus offered in stage I on this side? A chromatic one only with a kept answer. */
 export const oneToOneOffered = (e: CantusEntry, side: Position): boolean =>
-  e.keys
-    ? `${e.id}-${side}` in KENNAN_MODULATION_ANSWERS
-    : !e.chromatic || `${e.id}-${side}` in KENNAN_CHROMATIC_ANSWERS;
+  e.rhythm
+    ? false
+    : e.keys
+      ? `${e.id}-${side}` in KENNAN_MODULATION_ANSWERS
+      : !e.chromatic || `${e.id}-${side}` in KENNAN_CHROMATIC_ANSWERS;
 
 /**
  * A clean syncopated line for each fourth-species exercise offered, as the notes enter (one per
@@ -585,7 +593,9 @@ export const syncOffered = (e: CantusEntry, side: Position): boolean =>
 
 /** The ratios a metred cantus is offered in (those with a kept answer). */
 export const floridRatios = (e: CantusEntry, side: Position): FloridRatio[] =>
-  ([2, 3, 4] as const).filter((r) => `${e.id}-${side}-${r}to1` in KENNAN_FLORID_ANSWERS);
+  e.rhythm
+    ? rhythmRatios(e, side)
+    : ([2, 3, 4] as const).filter((r) => `${e.id}-${side}-${r}to1` in KENNAN_FLORID_ANSWERS);
 /**
  * The given 1:1 setting of each metred cantus for divided activity (stage V,
  * rulebook-tonal-divided.md): the counterpoint, one note per beat. K1, K3, K4 and K5 are the

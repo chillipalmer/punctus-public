@@ -72,6 +72,7 @@ import { isTonal, pinOptions } from "../counterpoint/tonal/score";
 import { floridPinOptions, floridRatio, isFlorid } from "../counterpoint/tonal/floridScore";
 import { isSync, syncPinOptions } from "../counterpoint/tonal/fourthScore";
 import { eventsInBeat, isDivided } from "../counterpoint/tonal/dividedScore";
+import { eventsInBeatRhythm, isRhythm } from "../counterpoint/tonal/rhythmScore";
 import { isThree, movingPart, partOf } from "../counterpoint/three/score";
 import { combinedParts4, isFour, movingPart4, partOf4 } from "../counterpoint/four/score";
 import { fourModelFor } from "../library/four";
@@ -606,7 +607,9 @@ export function Workspace({
   const sync = isSync(state.score);
   // Kennan's later three-voice exercises are on the same pulse grid as divided activity
   const kennan3 = state.score.context?.kennan3;
-  const divided = isDivided(state.score) || isKennan3(state.score);
+  // freer rhythm too: the counterpoint on the pulse grid, against a cantus in mixed values
+  const rhythm = isRhythm(state.score);
+  const divided = isDivided(state.score) || isKennan3(state.score) || rhythm;
   const pulse = divided ? (state.score.context?.ratio?.[0] ?? 2) : 1;
   const four = isFour(state.score);
   // four voices work like three: several lines written, V moves between them
@@ -880,7 +883,7 @@ export function Workspace({
     const a = displayed === state.score ? analysis : analyse(displayed);
     const cantus = displayed.voices.find((v) => v.role === "cantus");
     if (!cantus) return undefined;
-    if (isDivided(displayed) || isKennan3(displayed))
+    if (isDivided(displayed) || isKennan3(displayed) || isRhythm(displayed))
       return {
         labels: a.harmony ?? [],
         pins: [],
@@ -890,7 +893,9 @@ export function Workspace({
           .map((_, i) =>
             isKennan3(displayed)
               ? eventsInBeat3(displayed, cantus, i)[0]
-              : eventsInBeat(displayed, cantus, i)[0],
+              : isRhythm(displayed)
+                ? eventsInBeatRhythm(displayed, cantus, i)[0]
+                : eventsInBeat(displayed, cantus, i)[0],
           )
           .filter((e) => e !== undefined),
         fixed: true,
@@ -1097,22 +1102,25 @@ export function Workspace({
       const k = keyOf(state.score.frame);
       const w = state.score.metre.written;
       const r = florid ? floridRatio(state.score) : 1;
-      const [stage, title] = divided
-        ? [
-            "V",
-            `Divided activity, ${["", "", "two", "three", "four"][pulse] ?? pulse} notes a beat`,
-          ]
-        : sync
-          ? ["IV", "Syncopation"]
-          : r === 1
-            ? ["I", "Note against note"]
-            : r === 4
-              ? ["III", "Four notes against one"]
-              : ["II", r === 3 ? "Three notes against one" : "Two notes against one"];
+      const notes = ["", "", "Two", "Three", "Four"][pulse] ?? String(pulse);
+      const [stage, title] = rhythm
+        ? [pulse === 4 ? "III" : "II", `${notes} notes against one, freer rhythm`]
+        : divided
+          ? [
+              "V",
+              `Divided activity, ${["", "", "two", "three", "four"][pulse] ?? pulse} notes a beat`,
+            ]
+          : sync
+            ? ["IV", "Syncopation"]
+            : r === 1
+              ? ["I", "Note against note"]
+              : r === 4
+                ? ["III", "Four notes against one"]
+                : ["II", r === 3 ? "Three notes against one" : "Two notes against one"];
       return {
         eyebrow: `Tonal counterpoint (Kennan) · Stage ${stage}`,
         title,
-        sub: `${keyName(k)}${w ? `, ${w.top}/${w.bottom}` : ", whole notes"}, ${divided ? "on the chords of a given note-against-note setting" : `judged by the harmony ${r === 1 && !sync ? "the voices imply" : "each beat implies"}`}`,
+        sub: `${keyName(k)}${w ? `, ${w.top}/${w.bottom}` : ", whole notes"}, ${rhythm ? "against a cantus in mixed values, judged by the harmony each beat implies" : divided ? "on the chords of a given note-against-note setting" : `judged by the harmony ${r === 1 && !sync ? "the voices imply" : "each beat implies"}`}`,
       };
     }
     const name = ["", "First", "Second", "Third", "Fourth", "Fifth"][sp] ?? "First";
@@ -1360,7 +1368,7 @@ export function Workspace({
                     )}
                   </Fragment>
                 ))}
-              {(divided || three) &&
+              {((divided && !rhythm) || three) &&
                 button("Other voice", { type: "switch-voice" }, "Edit the other voice (V)")}
               {iconButton("undo", { type: "undo" }, "Undo")}
               {iconButton("redo", { type: "redo" }, "Redo")}
@@ -1614,11 +1622,16 @@ export function Workspace({
           <PlaybackBar
             player={player}
             beatName={
-              state.score.metre.written?.bottom === 4
-                ? "quarter notes"
-                : state.score.metre.written?.bottom === 8
-                  ? "eighth notes"
-                  : "half notes"
+              // compound metre (6/8, 12/8) counts its dotted beats
+              state.score.metre.written && state.score.metre.written.top !== state.score.metre.beats
+                ? state.score.metre.written.bottom === 8
+                  ? "dotted quarter notes"
+                  : "dotted half notes"
+                : state.score.metre.written?.bottom === 4
+                  ? "quarter notes"
+                  : state.score.metre.written?.bottom === 8
+                    ? "eighth notes"
+                    : "half notes"
             }
             voices={state.score.voices}
             kept={kept !== null}

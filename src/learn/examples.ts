@@ -15,6 +15,7 @@ import type { Example, ExampleVoice } from "./content";
 import { TERNARY_METRE, THIRD } from "../model/ternary";
 import { tonalFixtureToScore } from "../model/tonalLoader";
 import { dividedFixtureToScore } from "../model/dividedLoader";
+import { rhythmFixtureToScore } from "../model/rhythmLoader";
 import { kennan3FixtureToScore } from "../model/kennan3Loader";
 import { threeFixtureToScore } from "../model/threeLoader";
 import { combinedFixtureToScore, fourFixtureToScore } from "../model/fourLoader";
@@ -164,34 +165,46 @@ export function tonalExampleScore(ex: Example): Score {
   const t = ex.tonal;
   if (!t) throw new RangeError(`${ex.id} is not a tonal example`);
   const [upper = "", lower = ""] = ex.voices.map((v) => v.notes);
-  const score = t.divided
-    ? dividedFixtureToScore({
+  const score = t.rhythm
+    ? rhythmFixtureToScore({
         id: ex.id,
         description: ex.caption,
         key: t.key,
         metre: t.metre,
-        pulse: t.divided.pulse,
-        basis: { upper: t.divided.upper, lower: t.divided.lower },
-        cfPosition: t.cantus,
-        upper,
-        lower,
-        fragment: t.fragment ?? false,
-      })
-    : tonalFixtureToScore({
-        id: ex.id,
-        description: ex.caption,
-        key: t.key,
-        metre: t.metre,
+        ratio: t.ratio ?? 2,
         cfPosition: t.cantus,
         cf: t.cantus === "upper" ? upper : lower,
         cpt: t.cantus === "upper" ? lower : upper,
-        ...(t.pins ? { harmony: t.pins } : {}),
         fragment: t.fragment ?? false,
-        ...(t.ratio ? { ratio: t.ratio } : {}),
-        ...(t.sync ? { sync: true } : {}),
-        ...(t.chromatic ? { chromatic: true } : {}),
-        ...(t.keys ? { keys: t.keys } : {}),
-      });
+      })
+    : t.divided
+      ? dividedFixtureToScore({
+          id: ex.id,
+          description: ex.caption,
+          key: t.key,
+          metre: t.metre,
+          pulse: t.divided.pulse,
+          basis: { upper: t.divided.upper, lower: t.divided.lower },
+          cfPosition: t.cantus,
+          upper,
+          lower,
+          fragment: t.fragment ?? false,
+        })
+      : tonalFixtureToScore({
+          id: ex.id,
+          description: ex.caption,
+          key: t.key,
+          metre: t.metre,
+          cfPosition: t.cantus,
+          cf: t.cantus === "upper" ? upper : lower,
+          cpt: t.cantus === "upper" ? lower : upper,
+          ...(t.pins ? { harmony: t.pins } : {}),
+          fragment: t.fragment ?? false,
+          ...(t.ratio ? { ratio: t.ratio } : {}),
+          ...(t.sync ? { sync: true } : {}),
+          ...(t.chromatic ? { chromatic: true } : {}),
+          ...(t.keys ? { keys: t.keys } : {}),
+        });
   return {
     ...score,
     id: `learn-${ex.id}`,
