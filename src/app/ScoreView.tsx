@@ -1,3 +1,4 @@
+import { followScroll, sidewaysScroller } from "./follow";
 import { scrollBehavior } from "./motion";
 import {
   useEffect,
@@ -176,6 +177,71 @@ export function ScoreView({
       scroller.scrollTo({ left: x - scroller.clientWidth / 2, behavior: scrollBehavior() });
     }
   }, [selection, score, layout]);
+
+  // while playing, the view follows the playhead (follow.ts); scrolling the score by hand stops
+  // that until the next play, so the student can look elsewhere without being pulled back
+  const playing = playhead !== null;
+  const follow = useRef<{ manual: boolean; target: number | null }>({
+    manual: false,
+    target: null,
+  });
+  useEffect(() => {
+    follow.current = { manual: false, target: null };
+    const scroller = playing ? sidewaysScroller(host.current) : null;
+    if (!scroller) return;
+    const byHand = () => {
+      follow.current.manual = true;
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) byHand();
+    };
+    // a press on the box itself is on its scroll bar; a press on the score is a note
+    const onPointer = (e: PointerEvent) => {
+      if (e.target === scroller) byHand();
+    };
+    // keys that move the view or the selection (Space only plays or stops)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== " " && e.key !== "Spacebar") byHand();
+    };
+    scroller.addEventListener("wheel", onWheel, { passive: true });
+    scroller.addEventListener("touchstart", byHand, { passive: true });
+    scroller.addEventListener("pointerdown", onPointer);
+    scroller.addEventListener("keydown", onKey);
+    return () => {
+      scroller.removeEventListener("wheel", onWheel);
+      scroller.removeEventListener("touchstart", byHand);
+      scroller.removeEventListener("pointerdown", onPointer);
+      scroller.removeEventListener("keydown", onKey);
+    };
+  }, [playing]);
+
+  useEffect(() => {
+    if (playhead === null || follow.current.manual) return;
+    const svg = overlay.current;
+    const scroller = sidewaysScroller(host.current);
+    if (!svg || !scroller || scroller.scrollWidth <= scroller.clientWidth) return;
+    const box = svg.getBoundingClientRect();
+    const view = scroller.getBoundingClientRect();
+    const lx = layout.left + layout.header + playhead * layout.barWidth;
+    const x =
+      box.left -
+      view.left -
+      scroller.clientLeft +
+      scroller.scrollLeft +
+      (lx / layout.width) * box.width;
+    // while a smooth scroll is on its way, judge from where it is going
+    const f = follow.current;
+    if (f.target !== null && Math.abs(scroller.scrollLeft - f.target) < 1) f.target = null;
+    const left = followScroll(
+      x,
+      f.target ?? scroller.scrollLeft,
+      scroller.clientWidth,
+      scroller.scrollWidth,
+    );
+    if (left === null || left === f.target) return;
+    f.target = left;
+    scroller.scrollTo({ left, behavior: scrollBehavior() });
+  }, [playhead, layout]);
 
   const toLayout = (e: ReactPointerEvent): { x: number; y: number } | null => {
     const svg = overlay.current;
