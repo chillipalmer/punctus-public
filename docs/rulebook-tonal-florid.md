@@ -20,7 +20,7 @@ Sources read for this chapter:
 
 ## 1. The exercise
 
-**F.SHAPE.** The cantus has one note per beat, as in 1:1, in a metre with strong and weak beats (`rulebook-tonal.md` T.METRE). The counterpoint has 2, 3 or 4 notes against each beat (the **ratio**) and one note against the last. "In most cases" the voices stay within two octaves, do not cross, and the lower voice is the bass (p.38 [S]). The Workbook's cantus with eighth notes and its 3:1 exercises in compound metre (the added voice "may take over the '1' role", Workbook p.19) are not offered: Punctus's cantus are one note per beat (Q86).
+**F.SHAPE.** The cantus has one note per beat, as in 1:1, in a metre with strong and weak beats (`rulebook-tonal.md` T.METRE). The counterpoint has 2, 3 or 4 notes against each beat (the **ratio**) and one note against the last. "In most cases" the voices stay within two octaves, do not cross, and the lower voice is the bass (p.38 [S]). The Workbook's cantus with eighth notes and its 3:1 exercises in compound metre (the added voice "may take over the '1' role", Workbook p.19) are not offered: Punctus's cantus are one note per beat (Q86). Both are researched in `rulebook-tonal-rhythm.md` (2026-12-12).
 
 **F.HARMONY.** Each beat implies one chord: "the harmonic rhythm in 4:1 normally involves no more than one chord to a beat" (p.64 [S]); in 2:1 and 3:1 the same (pp.44–45 [S-ex]). Kennan allows a second chord within a 4:1 beat "occasionally" (p.64) and one chord across two beats with an unessential first beat (p.45 Ex.12); neither is read yet (Q80, Q81).
 

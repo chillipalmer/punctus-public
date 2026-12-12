@@ -1,0 +1,313 @@
+{
+ "version": "0.1.0",
+ "profile": "kennan-tonal-1to1",
+ "notes": "Kennan's ratios against a cantus in mixed values (rulebook-tonal-rhythm.md). Both voices on a grid of `ratio` pulses a beat: a pitch strikes a note, '-' holds it, 'r' rests (the counterpoint's opening only); the last token is the final. The cantus KR1-KR6 are original. Checked by tools/tnr_reference.py.",
+ "fixtures": [
+  {
+   "id": "R2-KR1-MODEL",
+   "description": "2:1 below KR1 (C major, 4/4, a cantus in halves, quarters, a dotted quarter and eighth): the model answer. The chord changes under the held E and D, and the cantus's eighth D in beat 10 is a passing tone.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.38-48",
+    "Workbook p.27"
+   ],
+   "cantus": "KR1",
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E4 - - - D4 - C4 - | F4 - E4 - D4 - - - | C4 - - D4 E4 - D4 - | C4",
+   "cpt": "C3 E3 D3 C3 B2 E3 F3 G3 | D3 B2 E3 F3 G3 D3 E3 F3 | G3 A3 E3 F3 C3 E3 F3 G3 | C3",
+   "expect": [],
+   "analysis": "I I V6 IV V43 iii V ii6 vi ii65 I V I"
+  },
+  {
+   "id": "R2-KR1-HOLD",
+   "description": "The KR1 model with E held over the cantus's eighth in beat 10: the cantus keeps the pulse, so no gap. The reading becomes I6 I, a harmony carried into the strong beat (TN.HARM.HELD).",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.26 ex.8"
+   ],
+   "cantus": "KR1",
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E4 - - - D4 - C4 - | F4 - E4 - D4 - - - | C4 - - D4 E4 - D4 - | C4",
+   "cpt": "C3 E3 D3 C3 B2 E3 F3 G3 | D3 B2 E3 F3 G3 D3 E3 F3 | G3 A3 E3 - C3 E3 F3 G3 | C3",
+   "expect": [
+    {
+     "rule": "TN.HARM.HELD",
+     "severity": "suggestion",
+     "beat": 11
+    }
+   ],
+   "analysis": "I I V6 IV V43 iii V ii6 vi I6 I V I"
+  },
+  {
+   "id": "R2-KR1-GAP",
+   "description": "C held through beat 1 while the cantus holds its E: one pulse without a note (TND.PULSE.GAP, suggestion).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.77",
+    "Workbook p.26 ex.8"
+   ],
+   "cantus": "KR1",
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E4 - - - D4 - C4 - | F4 - E4 - D4 - - - | C4 - - D4 E4 - D4 - | C4",
+   "cpt": "C3 - D3 C3 B2 E3 F3 G3 | D3 B2 E3 F3 G3 D3 E3 F3 | G3 A3 E3 F3 C3 E3 F3 G3 | C3",
+   "expect": [
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "suggestion",
+     "beat": 1
+    }
+   ],
+   "analysis": "I I V6 IV V43 iii V ii6 vi ii65 I V I"
+  },
+  {
+   "id": "R2-KR1-REST",
+   "description": "An opening rest of one pulse: allowed (p.78). The first beat reads I6 from the E.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.78",
+    "Workbook p.21 ex.7"
+   ],
+   "cantus": "KR1",
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E4 - - - D4 - C4 - | F4 - E4 - D4 - - - | C4 - - D4 E4 - D4 - | C4",
+   "cpt": "r E3 D3 C3 B2 E3 F3 G3 | D3 B2 E3 F3 G3 D3 E3 F3 | G3 A3 E3 F3 C3 E3 F3 G3 | C3",
+   "expect": [
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    }
+   ],
+   "analysis": "I6 I V6 IV V43 iii V ii6 vi ii65 I V I"
+  },
+  {
+   "id": "R2-KR1-LONGER",
+   "description": "E struck off the beat and held through the next beat: tied into a longer value (TND.TIE.LONGER), after a short-long rhythm (TND.RHYTHM.SNAP), and two pulses with no note while the cantus holds (TND.PULSE.GAP, warning).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.77-78"
+   ],
+   "cantus": "KR1",
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E4 - - - D4 - C4 - | F4 - E4 - D4 - - - | C4 - - D4 E4 - D4 - | C4",
+   "cpt": "C3 E3 - - B2 E3 F3 G3 | D3 B2 E3 F3 G3 D3 E3 F3 | G3 A3 E3 F3 C3 E3 F3 G3 | C3",
+   "expect": [
+    {
+     "rule": "TND.RHYTHM.SNAP",
+     "severity": "warning",
+     "beat": 1
+    },
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "warning",
+     "beat": 2
+    },
+    {
+     "rule": "TND.TIE.LONGER",
+     "severity": "warning",
+     "beat": 2
+    }
+   ],
+   "analysis": "I iii V6 IV V43 iii V ii6 vi ii65 I V I"
+  },
+  {
+   "id": "R2-KR1-TIE-BAD",
+   "description": "E tied into beat 3 against D (a seventh) and left by leap: no suspension, anticipation or retained chord tone (TND.TIE.UNUSABLE); the leap B-F is a diminished fifth up (TN.MEL.INTERVAL).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.73 Ex.25a"
+   ],
+   "cantus": "KR1",
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E4 - - - D4 - C4 - | F4 - E4 - D4 - - - | C4 - - D4 E4 - D4 - | C4",
+   "cpt": "C3 E3 D3 E3 - B2 F3 G3 | D3 B2 E3 F3 G3 D3 E3 F3 | G3 A3 E3 F3 C3 E3 F3 G3 | C3",
+   "expect": [
+    {
+     "rule": "TND.TIE.UNUSABLE",
+     "severity": "error",
+     "beat": 3
+    },
+    {
+     "rule": "TN.MEL.INTERVAL",
+     "severity": "warning",
+     "beat": 4
+    }
+   ],
+   "analysis": "I iii V6 IV V43 iii V ii6 vi ii65 I V I"
+  },
+  {
+   "id": "R2-KR3-MODEL",
+   "description": "2:1 above KR3 (D minor, 2/2, a half-note beat): quarters against a cantus that moves in quarters within the beat (G A, then F G). The cadential 6/4 after i6 carries one harmony into the strong beat (TN.HARM.HELD, suggestion).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.38-48",
+    "Workbook p.27 ex.4"
+   ],
+   "cantus": "KR3",
+   "key": "D minor",
+   "metre": "2/2",
+   "ratio": 2,
+   "cfPosition": "lower",
+   "cf": "D3 - F3 - | G3 A3 Bb3 - | G3 - C#3 - | D3 - F3 G3 | A3 - A2 - | D3",
+   "cpt": "F4 G4 E4 F4 | D4 G4 A4 Bb4 | F4 E4 G4 A4 | F4 E4 D4 G4 | E4 F4 D4 E4 | D4",
+   "expect": [
+    {
+     "rule": "TN.HARM.HELD",
+     "severity": "suggestion",
+     "beat": 9
+    }
+   ],
+   "analysis": "i III iv VI ii°6 V6 i i6 i64 V i"
+  },
+  {
+   "id": "R2-KR3-WITHIN",
+   "description": "The KR3 model with D E over the cantus's G A: parallel fifths within the beat (TN2.PARALLEL), then a step and a leap the same way into the beat (TN2.MEL.STEP_LEAP).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.48",
+    "rulebook-tonal-divided.md TND.PARALLEL"
+   ],
+   "cantus": "KR3",
+   "key": "D minor",
+   "metre": "2/2",
+   "ratio": 2,
+   "cfPosition": "lower",
+   "cf": "D3 - F3 - | G3 A3 Bb3 - | G3 - C#3 - | D3 - F3 G3 | A3 - A2 - | D3",
+   "cpt": "F4 G4 E4 F4 | D4 E4 A4 Bb4 | F4 E4 G4 A4 | F4 E4 D4 G4 | E4 F4 D4 E4 | D4",
+   "expect": [
+    {
+     "rule": "TN2.PARALLEL",
+     "severity": "error",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "warning",
+     "beat": 4
+    },
+    {
+     "rule": "TN.HARM.HELD",
+     "severity": "suggestion",
+     "beat": 9
+    }
+   ],
+   "analysis": "i III V7 VI ii°6 V6 i i6 i64 V i"
+  },
+  {
+   "id": "R2-KR5-MODEL",
+   "description": "2:1 above KR5 (F major, 3/4, a bass that holds a dotted half and halves): the model answer. The harmony changes under the held bass where the line asks for it.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.38-48"
+   ],
+   "cantus": "KR5",
+   "key": "F major",
+   "metre": "3/4",
+   "ratio": 2,
+   "cfPosition": "lower",
+   "cf": "F3 - - - - - | A3 - Bb3 - - - | G3 - C4 - A3 - | Bb3 - - - C4 - | F3",
+   "cpt": "C4 F4 A4 G4 F4 E4 | D4 C4 E4 D4 G4 F4 | Bb4 A4 G4 F4 A4 C5 | G4 A4 Bb4 C5 G4 E4 | F4",
+   "expect": [],
+   "analysis": "I I I iii IV IV ii V iii ii6 IV V I"
+  },
+  {
+   "id": "R2-KR5-SUSPENSION",
+   "description": "The KR5 model with F tied over the bar into the dominant and resolved to E: a 4-3 suspension. No fault.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.67-68, 73-74"
+   ],
+   "cantus": "KR5",
+   "key": "F major",
+   "metre": "3/4",
+   "ratio": 2,
+   "cfPosition": "lower",
+   "cf": "F3 - - - - - | A3 - Bb3 - - - | G3 - C4 - A3 - | Bb3 - - - C4 - | F3",
+   "cpt": "C4 F4 A4 G4 F4 E4 | D4 C4 E4 D4 G4 F4 | Bb4 A4 G4 F4 A4 C5 | G4 A4 G4 F4 - E4 | F4",
+   "expect": [],
+   "analysis": "I I I iii IV IV ii V iii ii6 ii6 V I"
+  },
+  {
+   "id": "R2-KR5-RETARDATION",
+   "description": "The same tie resolved up to G: a retardation above the bass (TN4.RETARDATION, suggestion), and fifths on the weak halves of beats 11 and 12 (TN2.PARALLEL.OFFBEAT, warning: beat 12 begins with a dissonance).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.67, p.73 Ex.25c"
+   ],
+   "cantus": "KR5",
+   "key": "F major",
+   "metre": "3/4",
+   "ratio": 2,
+   "cfPosition": "lower",
+   "cf": "F3 - - - - - | A3 - Bb3 - - - | G3 - C4 - A3 - | Bb3 - - - C4 - | F3",
+   "cpt": "C4 F4 A4 G4 F4 E4 | D4 C4 E4 D4 G4 F4 | Bb4 A4 G4 F4 A4 C5 | G4 A4 G4 F4 - G4 | F4",
+   "expect": [
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "warning",
+     "beat": 12
+    },
+    {
+     "rule": "TN4.RETARDATION",
+     "severity": "suggestion",
+     "beat": 12
+    }
+   ],
+   "analysis": "I I I iii IV IV ii V iii ii6 ii6 V I"
+  },
+  {
+   "id": "R3-KR2-MODEL",
+   "description": "3:1 above KR2 (G major, 6/8: two dotted-quarter beats a bar, the cantus in dotted quarters and one dotted half): the model answer, three eighths a beat. The chord changes under the held D in bar 3.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.20 ex.5",
+    "Kennan p.60"
+   ],
+   "cantus": "KR2",
+   "key": "G major",
+   "metre": "6/8",
+   "ratio": 3,
+   "cfPosition": "lower",
+   "cf": "G3 - - B3 - - | C4 - - A3 - - | D4 - - - - - | E4 - - C4 - - | D4 - - D3 - - | G3",
+   "cpt": "D5 B4 G4 E4 D4 C4 | E4 D4 C4 E4 A4 C5 | G4 F#4 B4 A4 G4 F#4 | A4 E4 G4 F#4 A4 B4 | C5 D5 B4 F#4 E4 A4 | G4",
+   "expect": [],
+   "analysis": "I I6 IV ii V V ii43 ii6 I64 V I"
+  },
+  {
+   "id": "R2-KR6-MODEL",
+   "description": "2:1 below KR6 (Bb major, 2/4: a cantus with a dotted quarter and eighth, a held half and two eighths in beat 10): the model answer. The cantus's eighths are not on the beat, so each beat takes its chord from the note on the beat; the chord changes under the held F in bar 4.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.38-48",
+    "Workbook p.27"
+   ],
+   "cantus": "KR6",
+   "key": "Bb major",
+   "metre": "2/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "D5 - C5 - | Bb4 - - C5 | D5 - Eb5 - | F5 - - - | G5 - F5 Eb5 | D5 - C5 - | Bb4",
+   "cpt": "Bb3 A3 C4 Bb3 | A3 G3 Bb3 F3 | Eb3 D3 F3 G3 | A3 F3 G3 A3 | Bb3 C4 A3 F3 | Bb3 A3 G3 F3 | Bb3",
+   "expect": [],
+   "analysis": "I ii vi I iii IV6 V6 V6 ii V6 I V I"
+  }
+ ]
+}
