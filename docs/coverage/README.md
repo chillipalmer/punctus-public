@@ -1,13 +1,16 @@
 # Source coverage audit
 
-Status: draft 1 (2026-12-12). Kennan done; Fux next. Owner's brief of 2026-12-13, §2: progress is measured by how much of the adopted textbooks the app covers, not by features or pull requests.
+Status: draft 1 (2026-12-12). Kennan and Fux done; the combined plan awaits the owner. Owner's brief of 2026-12-13, §2: progress is measured by how much of the adopted textbooks the app covers, not by features or pull requests.
 
 | File | What it is |
 |---|---|
 | `kennan.md` | The coverage matrix for Kennan, *Counterpoint*, 4th ed. (1999), and his *Counterpoint Workbook*: one row per item, with tallies by chapter |
 | `kennan.json` | The same items as data |
-| `kennan-gaps.md` | The gap register: the partial and missing items grouped into work packages, with the dependency map and the proposed milestone order |
-| `../../tools/coverage/kennan_items.py` | The source of the items. Edit this, then run the builder |
+| `kennan-gaps.md` | Kennan's gap register: the partial and missing items grouped into work packages (P1-P21), with a dependency map |
+| `fux.md`, `fux.json` | The coverage matrix for Fux, *Gradus ad Parnassum* (1725) |
+| `fux-gaps.md` | Fux's source and rights check, and his gap register (F1-F8) |
+| `plan.md` | The combined dependency map and the proposed milestones, reconciled with the 12 December roadmap |
+| `../../tools/coverage/kennan_items.py`, `fux_items.py` | The source of the items. Edit these, then run the builder |
 | `../../tools/coverage/build_coverage.py` | Checks every link and writes the `.md` and `.json`. `--check` fails on a broken link or a stale file |
 
 ## Method
@@ -38,4 +41,5 @@ Status: draft 1 (2026-12-12). Kennan done; Fux next. Owner's brief of 2026-12-13
 
 ## Fux
 
-Next. The Mann translation covers only the species (Part I-III of Book II of the *Gradus*). The later chapters (imitation, double counterpoint, fugue, and the chapters on style) need a complete public-domain source: the 1725 Latin edition or Mizler's 1742 German translation, with rights checked edition by edition.
+* Fux: **37 items**. Source: the complete Latin first edition (1725) on archive.org, checked to its last page; Mizler's complete German translation (1742) as a second reading. Rights and granularity are in `fux-gaps.md`.
+* Exercises I-III are itemised per species lesson (their rules were audited against Mann on 2026-12-10); Exercises IV-V from the Latin headings, to be split when researched.

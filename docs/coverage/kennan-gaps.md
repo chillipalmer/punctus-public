@@ -56,20 +56,6 @@ M6 MusicXML / Bach corpus ──► P11 analysis ──► P14, P15 structural a
 P9 self-tests: no prerequisites; each lands with its chapter
 ```
 
-## 4. Proposed milestone order (to reconcile with the 12 December roadmap after the Fux audit)
+## 4. Milestones
 
-| Milestone | Today's roadmap | Proposed |
-|---|---|---|
-| M1 | Tonal florid line, drills, rhythm leftovers | Unchanged (P1 plus Bach florid steps 3-4) |
-| M2 | Kennan techniques: melody (ch.2), sequences, invertible (ch.9), canon (ch.8) | **M2a: finish chapters 2-6 and 11**: P2, P3, P4, P5, P6, P7, P9 (their self-tests). **M2b: techniques**: P8, P10, P12, P13 (two-voice canons first) |
-| M3 | Four voices, ground bass, chorale prelude, chorales | P16 tonal four voices, P11 analysis (after M6 import), P14 short pieces, P21; chorale prelude moves to M4 because it needs fugue for the chorale fugue |
-| M4 | Imitation and fugue | P15, P17, P18, P19, then P20 chorale forms |
-| M5, M6 | Exam and exploration; MusicXML | M6 import moves before P11 (it supplies the PD encodings analysis needs); M5 unchanged |
-
-Owner decisions this raises, in one place:
-
-1. Adopt M2a (finish chapters 2-6 and 11 first) before the new techniques?
-2. Chorale melodies as cantus (tune only): allowed under the Bach rule?
-3. Q129: a Bach four-part chorale as the given model for a three-voice version?
-4. Analysis exercises on PD Bach encodings (always shown in Bach's own voice count): go ahead?
-5. The Workbook's pages 82-89 are not in the upload. Can they be scanned, or should chapter 18's Workbook tasks be planned from the contents page alone?
+The proposed milestone order, combined with Fux, and the owner decisions it raises are in `plan.md`.
