@@ -1,6 +1,6 @@
 # Coverage plan: Kennan and Fux together
 
-Status: draft 1 (2026-12-12), for the owner to confirm. It reconciles the 12 December roadmap (M1-M6) with the gap registers `kennan-gaps.md` (P1-P21) and `fux-gaps.md` (F1-F8). It replaces nothing yet: once confirmed, the roadmap document is updated to match.
+Status: order confirmed by the project owner (2026-12-12). It reconciles the 12 December roadmap (M1-M6) with the gap registers `kennan-gaps.md` (P1-P21) and `fux-gaps.md` (F1-F8); the roadmap document now matches it.
 
 ## Where things stand
 
@@ -65,9 +65,9 @@ What moved, and why:
 
 ## Owner decisions
 
-1. Adopt M2a (finish chapters 2-6 and 11) before the new techniques? (asked 2026-12-12)
+1. Adopt M2a (finish chapters 2-6 and 11) before the new techniques? **Decided 2026-12-12: yes.**
 2. Chorale melodies as cantus (the tune only): allowed under the Bach rule?
 3. Q129: a Bach four-part chorale as the given model for a three-voice version?
 4. Analysis exercises on public-domain Bach encodings, always in Bach's own voice count?
 5. Workbook pp.82-89 are not in the upload: scan them, or plan chapter 18 from the contents page?
-6. Fux source: use the 1725 Latin as the reference (with our own working translation), and Mizler 1742 to check readings?
+6. Fux source: use the 1725 Latin as the reference (with our own working translation), and Mizler 1742 to check readings? **Decided 2026-12-12: yes.**

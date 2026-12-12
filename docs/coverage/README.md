@@ -1,6 +1,6 @@
 # Source coverage audit
 
-Status: draft 1 (2026-12-12). Kennan and Fux done; the combined plan awaits the owner. Owner's brief of 2026-12-13, §2: progress is measured by how much of the adopted textbooks the app covers, not by features or pull requests.
+Status: draft 1 (2026-12-12). Kennan and Fux done; the owner confirmed the combined order in `plan.md` on 2026-12-12. Owner's brief of 2026-12-13, §2: progress is measured by how much of the adopted textbooks the app covers, not by features or pull requests.
 
 | File | What it is |
 |---|---|

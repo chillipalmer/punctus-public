@@ -1,6 +1,6 @@
 # Kennan gap register and dependency map
 
-Status: draft 1 (2026-12-12), from `kennan.md` (184 items: 28 full, 37 partial, 113 missing, 6 unsuitable). Proposed order for the owner to confirm; the Fux audit may move items.
+Status: draft 1 (2026-12-12), from `kennan.md` (184 items: 28 full, 37 partial, 113 missing, 6 unsuitable). The confirmed order, combined with Fux, is in `plan.md`.
 
 Every partial or missing item belongs to one work package below; the builder fails if one does not, and `kennan.md` shows each item's package. A package lists the items it closes, what it needs first, and the owner decisions it raises. Packages are ordered by prerequisites, not by chapter.
 
