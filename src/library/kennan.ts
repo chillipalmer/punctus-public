@@ -364,7 +364,8 @@ export const KENNAN_FLORID_ANSWERS: Readonly<Record<string, string>> = {
   "kennan-k10-above-3to1":
     "E4 F#4 E4 D#4 E4 D#4 F#4 E4 F#4 E4 D#4 E4 F#4 G#4 A4 E4 F#4 E4 D#4 E4 D#4 E4 C#4 D#4 E4",
   // chromatic (fixtures/tonal-chromatic-florid.json: the models C2-KC1/KC4, the rest found by
-  // the solver and kept there as C2/C3/C4-KC*-ANSWER)
+  // the solver or a search seeded from the kept 1:1 and 2:1 answers, kept there as
+  // C2/C3/C4-KC*-ANSWER)
   "kennan-kc1-below-2to1": "C3 E3 F3 D3 E3 G3 F3 A3 G3 G#3 A3 G3 F3 F#3 G3 D3 C3",
   "kennan-kc4-above-2to1": "F4 A4 G4 E4 F4 D4 A4 C5 Bb4 G4 B4 D5 C#5 E5 Eb5 D5 C#5 E5 D5",
   "kennan-kc2-above-2to1": "A4 C5 D5 E5 F5 E5 F5 E5 G5 F#5 F5 E5 F5 E5 F5 D5 C5 B4 C5",
@@ -389,6 +390,36 @@ export const KENNAN_FLORID_ANSWERS: Readonly<Record<string, string>> = {
     "A2 F2 A2 D3 E3 D3 E3 F3 E3 F3 D3 F3 E3 D3 C3 F3 E3 D3 G3 A3 F3 E3 D3 E3 C3 D3 C3 F3",
   "kennan-kc1-below-4to1":
     "E3 F3 E3 G3 F3 E3 F3 G3 E3 F3 G3 Gb3 F3 E3 D3 C3 G3 E3 F3 E3 A3 G3 E3 G3 F3 E3 D3 F3 G3 Ab3 G3 A3 C3",
+  "kennan-kc3-below-3to1":
+    "G3 B3 C4 A3 B3 C4 B3 A3 G3 C4 D4 C4 B3 A3 G3 C4 A3 G3 B3 A3 G3 A3 G3 A3 F#3 A3 G3 A3 F#3 E3 G3 B3 C4 D4 C4 D4 G3",
+  "kennan-kc6-above-3to1":
+    "A4 B4 A4 C5 A4 G4 B4 D5 C#5 D5 B4 C#5 A4 E4 D4 G4 D4 C#4 E4 D4 F#4 E4 D4 C#4 E4 D4 F#4 E4 G4 F#4 E4 D4 C#4 E4 F#4 G4 F#4",
+  "kennan-kc7-below-3to1":
+    "E3 F#3 E3 F#3 E3 F#3 G3 D3 C3 E3 F#3 D3 D#3 A#2 B2 C#3 D#3 E3 D3 C#3 D3 C3 D3 C3 B2 E3 F#3 E3",
+  "kennan-kc8-above-3to1":
+    "F4 Eb4 F4 Eb4 F4 D4 G4 Bb4 A4 Bb4 G4 F4 A4 Bb4 C5 G4 Bb4 C5 B4 C5 A4 Bb4 A4 D5 Bb4 C5 A4 G4 F4 Eb4 D4 Eb4 D4 E4 F4 C4 D4",
+  "kennan-kc9-below-3to1":
+    "G3 F3 Eb3 E3 F3 E3 G3 E3 F#3 F3 Eb3 D3 Eb3 D3 G3 Bb3 F3 F#3 G3 A3 Bb3 A3 G3 F3 F#3 G3 A3 E3 F#3 E3 F#3 F3 Eb3 D3 G3 A3 G3",
+  "kennan-kc10-below-3to1":
+    "A3 D4 C#4 B3 C#4 G#3 B#3 C#4 G#3 C#4 B3 C#4 B3 A3 B3 G3 G#3 E3 F#3 E3 F#3 D3 E3 D3 E3 F#3 E3 A3",
+  "kennan-kc2-above-4to1":
+    "E5 F#5 G#5 A5 E5 D5 E5 D5 F5 E5 F#5 G#5 A5 G5 F#5 F5 A5 G5 F5 F#5 G#5 F#5 G#5 F#5 A5 G5 F5 G5 E5 F#5 F5 E5 D5 C5 E5 D5 C5",
+  "kennan-kc3-below-4to1":
+    "G3 F#3 G3 F#3 A3 B3 A3 G3 B3 C4 D4 B3 C4 B3 A3 C4 B3 C4 D4 E4 C4 D4 E4 C4 B3 A3 B3 G3 A3 B3 A3 B3 F#3 A3 G3 F#3 A3 G3 B3 A3 G3 A3 B3 C4 D4 B3 C4 D4 G3",
+  "kennan-kc4-above-4to1":
+    "F4 G4 F4 A4 G4 F4 G4 E4 F4 E4 D4 F4 A4 F4 G4 A4 E4 D4 C4 B3 D4 E4 D4 C4 C#4 D4 C#4 D4 E4 F4 E4 D4 C#4 D4 B3 C#4 D4",
+  "kennan-kc5-below-4to1":
+    "F3 G3 A3 Bb3 F3 A3 G3 A3 E3 D3 E3 D3 F3 D3 C3 D3 E3 F3 E3 G3 F3 G3 A3 Bb3 G3 A3 G3 F3 E3 D3 E3 D3 C3 Bb2 D3 C3 F3",
+  "kennan-kc6-above-4to1":
+    "D5 C#5 D5 C#5 C5 D5 E5 C#5 A4 B4 C#5 B4 D5 C#5 B4 D5 C#5 B4 C#5 D5 B4 D5 E5 F#5 C#5 D5 C#5 B4 D5 E5 D5 E5 C#5 A4 G4 A4 E4 F#4 G4 A4 E4 F#4 G4 F#4 A4 G4 A4 G4 F#4",
+  "kennan-kc7-below-4to1":
+    "E3 F#3 G3 F#3 E3 D#3 E3 F#3 G3 F#3 E3 G3 F#3 G3 F#3 E3 D#3 C#3 D#3 B2 D3 C#3 D#3 C#3 D3 D#3 B2 A2 C3 B2 C#3 C3 B2 C3 B2 A2 E3",
+  "kennan-kc8-above-4to1":
+    "F4 G4 F4 Eb4 Ab4 G4 F4 A4 G4 Bb4 A4 G4 Bb4 A4 G4 F4 A4 C5 Bb4 A4 G4 Bb4 C5 D5 A4 Bb4 C5 D5 Bb4 A4 C5 Bb4 A4 G4 F4 Eb4 G4 F4 Eb4 F4 D4 Eb4 C4 D4 E4 F4 G4 Eb4 D4",
+  "kennan-kc9-below-4to1":
+    "Bb3 C4 Bb3 D4 A3 C4 Bb3 A3 G3 F#3 E3 Eb3 F3 D3 E3 F3 Eb3 F3 Eb3 G3 Bb3 A3 Bb3 A3 G3 A3 G3 F#3 A3 Bb3 A3 G3 F#3 E3 F#3 G3 E3 F3 E3 F3 F#3 D3 E3 F#3 D3 Eb3 D3 C3 G3",
+  "kennan-kc10-below-4to1":
+    "A3 B3 C#4 D4 A3 B3 A3 G#3 B#3 B3 A3 B3 C#4 B3 A3 G#3 G3 F#3 G#3 A3 G3 G#3 E3 D3 F#3 G#3 E3 F#3 D3 B2 C#3 B2 E3 F#3 E3 D3 A3",
   "kennan-k10-above-4to1":
     "E5 B4 A4 B4 E4 A4 B4 A4 G#4 F#4 A4 B4 C#5 B4 A4 B4 E4 F#4 E4 D#4 F#4 E4 D#4 E4 C#4 E4 D#4 E4 C#4 E4 D#4 C#4 G#4",
 };

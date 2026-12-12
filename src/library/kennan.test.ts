@@ -60,7 +60,7 @@ describe("tonal stage exercises", () => {
 
 describe("chromatic exercises (rulebook-tonal-chromatic.md §8)", () => {
   const chromatic = KENNAN_LIBRARY.filter((e) => e.chromatic);
-  it("are the ten chromatic cantus, with 3:1 and 4:1 only where an answer is kept", () => {
+  it("are the ten chromatic cantus, each with a kept answer at every florid ratio", () => {
     const ids = Array.from({ length: 10 }, (_, i) => `kennan-kc${i + 1}`);
     expect(chromatic.map((e) => e.id)).toEqual(ids);
     const side = (e: (typeof chromatic)[number]) => e.kennan?.[0] ?? "above";
@@ -70,8 +70,8 @@ describe("chromatic exercises (rulebook-tonal-chromatic.md §8)", () => {
     const with_ = (r: 2 | 3 | 4) =>
       chromatic.filter((e) => floridRatios(e, side(e)).includes(r)).map((e) => e.id);
     expect(with_(2)).toEqual(ids);
-    expect(with_(3)).toEqual(["kennan-kc1", "kennan-kc2", "kennan-kc4", "kennan-kc5"]);
-    expect(with_(4)).toEqual(["kennan-kc1"]);
+    expect(with_(3)).toEqual(ids);
+    expect(with_(4)).toEqual(ids);
   });
   for (const e of chromatic)
     for (const side of e.kennan ?? [])
