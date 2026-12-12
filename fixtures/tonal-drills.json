@@ -1,0 +1,775 @@
+{
+  "version": "0.1.0",
+  "profile": "kennan-tonal-1to1",
+  "notes": "Tonal drills (docs/rulebook-tonal-drills.md). reduce: a florid or syncopated line, the 1:1 basis the reference reads (shown, and accepted per beat), what the basis shows on perfect intervals (hidden), and student answers with the DR.REDUCE.BASIS_NOTE case of each wrong note. spot: a clean kept answer, the same line with one note changed, and the one error or weakness the stage checker finds. Checked by tools/tdr_reference.py. All material is original.",
+  "reduce": [
+    {
+      "id": "DR-2-K1",
+      "description": "Reduce the model 2:1 of fixtures/tonal-florid.json F2-K1-MODEL to its 1:1 basis.",
+      "provenance": "original",
+      "from": "fixtures/tonal-florid.json F2-K1-MODEL",
+      "sources": [
+        "Workbook p.35",
+        "Kennan pp.73-74"
+      ],
+      "stage": 2,
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "cpt": "E3 G3 F3 D3 E3 C3 E3 G3 F3 G3 A3 F3 E3 F3 G3 D3 C3",
+      "shown": "E3 F3 E3 E3 F3 A3 E3 G3 C3",
+      "accepted": "E3 G3 | F3 D3 | E3 C3 | E3 G3 | F3 | A3 F3 | E3 | G3 D3 | C3",
+      "analysis": "I6 ii6 I6 I6 IV IV6 I6 V I",
+      "hidden": [],
+      "answers": [
+        {
+          "basis": "E3 F3 E3 E3 F3 A3 E3 G3 C3",
+          "expect": []
+        },
+        {
+          "basis": "G3 F3 E3 E3 F3 A3 E3 G3 C3",
+          "expect": []
+        },
+        {
+          "basis": "E3 F3 E3 E3 G3 A3 E3 G3 C3",
+          "expect": [
+            "not-essential@5"
+          ]
+        },
+        {
+          "basis": "E3 F3 E4 E3 F3 A3 E3 G3 C3",
+          "expect": [
+            "octave@3"
+          ]
+        },
+        {
+          "basis": "E3 F3 E3 D3 F3 A3 E3 G3 C3",
+          "expect": [
+            "absent@4"
+          ]
+        },
+        {
+          "basis": "E3 F3 E3 E3 F3 _ E3 G3 C3",
+          "expect": [
+            "missing@6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DR-2-K2",
+      "description": "Reduce the model 2:1 of fixtures/tonal-florid.json F2-K2-MODEL to its 1:1 basis.",
+      "provenance": "original",
+      "from": "fixtures/tonal-florid.json F2-K2-MODEL",
+      "sources": [
+        "Workbook p.35",
+        "Kennan pp.73-74"
+      ],
+      "stage": 2,
+      "key": "A minor",
+      "metre": "3/4",
+      "cfPosition": "lower",
+      "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+      "cpt": "A4 G4 F4 E4 C5 F4 E4 B4 A4 E4 F#4 B4 G#4 A4 E4 F4 G4 E4 C4",
+      "shown": "A4 E4 C5 B4 A4 F#4 A4 F4 E4 C4",
+      "accepted": "A4 | E4 | C5 | B4 | A4 E4 | F#4 B4 | A4 | F4 | E4 | C4",
+      "analysis": "i i6 i64 V42 i6 ii i6 iv V i",
+      "hidden": [
+        "CP1.PERFECT.SIMILAR@5"
+      ],
+      "answers": [
+        {
+          "basis": "A4 E4 C5 B4 A4 F#4 A4 F4 E4 C4",
+          "expect": []
+        },
+        {
+          "basis": "A4 E4 C5 B4 E4 F#4 A4 F4 E4 C4",
+          "expect": []
+        },
+        {
+          "basis": "G4 E4 C5 B4 A4 F#4 A4 F4 E4 C4",
+          "expect": [
+            "not-essential@1"
+          ]
+        },
+        {
+          "basis": "A4 E4 C6 B4 A4 F#4 A4 F4 E4 C4",
+          "expect": [
+            "octave@3"
+          ]
+        },
+        {
+          "basis": "A4 E4 C5 A4 A4 F#4 A4 F4 E4 C4",
+          "expect": [
+            "absent@4"
+          ]
+        },
+        {
+          "basis": "A4 E4 C5 B4 A4 _ A4 F4 E4 C4",
+          "expect": [
+            "missing@6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DR-3-K3",
+      "description": "Reduce the model 3:1 of fixtures/tonal-florid.json F3-K3-MODEL to its 1:1 basis.",
+      "provenance": "original",
+      "from": "fixtures/tonal-florid.json F3-K3-MODEL",
+      "sources": [
+        "Workbook p.35",
+        "Kennan pp.73-74"
+      ],
+      "stage": 3,
+      "key": "G major",
+      "metre": "2/2",
+      "cfPosition": "lower",
+      "cf": "D3 | G2 B2 | C3 E3 | A2 D3 | G2",
+      "cpt": "F#3 A3 C4 B3 A3 G3 A3 B3 D4 E4 D4 C4 B3 C4 D4 E4 D4 C4 B3 A3 F#3 G3",
+      "shown": "F#3 B3 B3 E4 C4 E4 A3 G3",
+      "accepted": "F#3 A3 | B3 G3 | B3 D4 | E4 C4 | C4 | E4 C4 | A3 F#3 | G3",
+      "analysis": "V I iii IV IV6 ii V I",
+      "hidden": [
+        "CP1.PERFECT.CONSECUTIVE_CONTRARY@6"
+      ],
+      "answers": [
+        {
+          "basis": "F#3 B3 B3 E4 C4 E4 A3 G3",
+          "expect": []
+        },
+        {
+          "basis": "A3 B3 B3 E4 C4 E4 A3 G3",
+          "expect": []
+        },
+        {
+          "basis": "C4 B3 B3 E4 C4 E4 A3 G3",
+          "expect": [
+            "not-essential@1"
+          ]
+        },
+        {
+          "basis": "F#3 B3 B4 E4 C4 E4 A3 G3",
+          "expect": [
+            "octave@3"
+          ]
+        },
+        {
+          "basis": "F#3 B3 B3 F#4 C4 E4 A3 G3",
+          "expect": [
+            "absent@4"
+          ]
+        },
+        {
+          "basis": "F#3 B3 B3 E4 C4 _ A3 G3",
+          "expect": [
+            "missing@6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DR-3-K2",
+      "description": "Reduce the model 3:1 of fixtures/tonal-florid.json F3-K2-MODEL to its 1:1 basis.",
+      "provenance": "original",
+      "from": "fixtures/tonal-florid.json F3-K2-MODEL",
+      "sources": [
+        "Workbook p.35",
+        "Kennan pp.73-74"
+      ],
+      "stage": 3,
+      "key": "A minor",
+      "metre": "3/4",
+      "cfPosition": "lower",
+      "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+      "cpt": "C4 B3 A3 E4 D4 C4 B3 C4 E4 F4 E4 D4 E4 D4 C4 D4 E4 F4 E4 D4 C4 F4 E4 D4 C4 B3 G#3 A3",
+      "shown": "C4 E4 C4 F4 E4 D4 E4 F4 B3 A3",
+      "accepted": "C4 A3 | E4 C4 | C4 E4 | F4 D4 | E4 C4 | D4 | E4 C4 | F4 D4 | B3 G#3 | A3",
+      "analysis": "i i6 i64 iv III ii\u00b0 III iv V i",
+      "hidden": [],
+      "answers": [
+        {
+          "basis": "C4 E4 C4 F4 E4 D4 E4 F4 B3 A3",
+          "expect": []
+        },
+        {
+          "basis": "A3 E4 C4 F4 E4 D4 E4 F4 B3 A3",
+          "expect": []
+        },
+        {
+          "basis": "B3 E4 C4 F4 E4 D4 E4 F4 B3 A3",
+          "expect": [
+            "not-essential@1"
+          ]
+        },
+        {
+          "basis": "C4 E4 C5 F4 E4 D4 E4 F4 B3 A3",
+          "expect": [
+            "octave@3"
+          ]
+        },
+        {
+          "basis": "C4 E4 C4 F#4 E4 D4 E4 F4 B3 A3",
+          "expect": [
+            "absent@4"
+          ]
+        },
+        {
+          "basis": "C4 E4 C4 F4 E4 _ E4 F4 B3 A3",
+          "expect": [
+            "missing@6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DR-4-K5",
+      "description": "Reduce the model 4:1 of fixtures/tonal-florid.json F4-K5-MODEL to its 1:1 basis.",
+      "provenance": "original",
+      "from": "fixtures/tonal-florid.json F4-K5-MODEL",
+      "sources": [
+        "Workbook p.35",
+        "Kennan pp.73-74"
+      ],
+      "stage": 4,
+      "key": "G major",
+      "metre": "4/4",
+      "cfPosition": "lower",
+      "cf": "G2 C3 B2 E3 | C3 A2 D3 D3 | G2",
+      "cpt": "B3 C4 D4 B3 C4 D4 E4 F#4 G4 F#4 E4 D4 C4 B3 E4 G4 A4 G4 F#4 E4 D4 C4 A3 C4 B3 D4 G4 B4 A4 F#4 D4 F#4 G4",
+      "shown": "B3 C4 G4 B3 G4 C4 B3 A4 G4",
+      "accepted": "B3 D4 | C4 E4 | G4 D4 | B3 E4 G4 | G4 E4 | C4 A3 | B3 D4 B4 | A4 F#4 D4 | G4",
+      "analysis": "I IV I6 vi IV ii I64 V I",
+      "hidden": [
+        "CP1.PERFECT.CONSECUTIVE_CONTRARY@4"
+      ],
+      "answers": [
+        {
+          "basis": "B3 C4 G4 B3 G4 C4 B3 A4 G4",
+          "expect": []
+        },
+        {
+          "basis": "D4 C4 G4 B3 G4 C4 B3 A4 G4",
+          "expect": []
+        },
+        {
+          "basis": "C4 C4 G4 B3 G4 C4 B3 A4 G4",
+          "expect": [
+            "not-essential@1"
+          ]
+        },
+        {
+          "basis": "B3 C4 G5 B3 G4 C4 B3 A4 G4",
+          "expect": [
+            "octave@3"
+          ]
+        },
+        {
+          "basis": "B3 C4 G4 A3 G4 C4 B3 A4 G4",
+          "expect": [
+            "absent@4"
+          ]
+        },
+        {
+          "basis": "B3 C4 G4 B3 G4 _ B3 A4 G4",
+          "expect": [
+            "missing@6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DR-sync-K1",
+      "description": "Reduce the model syncopated line of fixtures/tonal-fourth.json F4-K1-MODEL to its 1:1 basis.",
+      "provenance": "original",
+      "from": "fixtures/tonal-fourth.json F4-K1-MODEL",
+      "sources": [
+        "Workbook p.35",
+        "Kennan pp.73-74"
+      ],
+      "stage": "sync",
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "cpt": "C4 B3 A3 G3 F3 C3 D3 G3 C3",
+      "shown": "C4 B3 A3 G3 F3 F3 C3 G3 C3",
+      "accepted": "C4 | B3 | A3 | G3 | F3 | F3 | C3 | D3 G3 | C3",
+      "analysis": "I V6 IV6 I64 IV IV I V I",
+      "hidden": [
+        "CP1.PERFECT.SIMILAR@3"
+      ],
+      "answers": [
+        {
+          "basis": "C4 B3 A3 G3 F3 F3 C3 G3 C3",
+          "expect": []
+        },
+        {
+          "basis": "C4 B3 A3 G3 F3 F3 C3 D3 C3",
+          "expect": []
+        },
+        {
+          "basis": "C4 C4 A3 G3 F3 F3 C3 G3 C3",
+          "expect": [
+            "not-essential@2"
+          ]
+        },
+        {
+          "basis": "C4 B3 A4 G3 F3 F3 C3 G3 C3",
+          "expect": [
+            "octave@3"
+          ]
+        },
+        {
+          "basis": "C4 B3 A3 F3 F3 F3 C3 G3 C3",
+          "expect": [
+            "absent@4"
+          ]
+        },
+        {
+          "basis": "C4 B3 A3 G3 F3 _ C3 G3 C3",
+          "expect": [
+            "missing@6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DR-sync-K5",
+      "description": "Reduce the model syncopated line of fixtures/tonal-fourth.json F4-K5-MODEL to its 1:1 basis.",
+      "provenance": "original",
+      "from": "fixtures/tonal-fourth.json F4-K5-MODEL",
+      "sources": [
+        "Workbook p.35",
+        "Kennan pp.73-74"
+      ],
+      "stage": "sync",
+      "key": "G major",
+      "metre": "4/4",
+      "cfPosition": "lower",
+      "cf": "G2 C3 B2 E3 | C3 A2 D3 D3 | G2",
+      "cpt": "B3 A3 G3 B3 A3 B3 G3 F#3 G3",
+      "shown": "B3 A3 G3 B3 A3 A3 B3 F#3 G3",
+      "accepted": "B3 | A3 | G3 | G3 B3 | A3 | A3 | B3 | F#3 | G3",
+      "analysis": "I ii6 I6 vi ii6 ii I64 V I",
+      "hidden": [
+        "CP1.PERFECT.SIMILAR@3"
+      ],
+      "answers": [
+        {
+          "basis": "B3 A3 G3 B3 A3 A3 B3 F#3 G3",
+          "expect": []
+        },
+        {
+          "basis": "B3 A3 G3 G3 A3 A3 B3 F#3 G3",
+          "expect": []
+        },
+        {
+          "basis": "B3 B3 G3 B3 A3 A3 B3 F#3 G3",
+          "expect": [
+            "not-essential@2"
+          ]
+        },
+        {
+          "basis": "B3 A3 G4 B3 A3 A3 B3 F#3 G3",
+          "expect": [
+            "octave@3"
+          ]
+        },
+        {
+          "basis": "B3 A3 G3 A3 A3 A3 B3 F#3 G3",
+          "expect": [
+            "absent@4"
+          ]
+        },
+        {
+          "basis": "B3 A3 G3 B3 A3 _ B3 F#3 G3",
+          "expect": [
+            "missing@6"
+          ]
+        }
+      ]
+    }
+  ],
+  "spot": [
+    {
+      "id": "DS-1-K1-VERT-DISSONANT",
+      "description": "C major, stage 1, note 2 changed from F3 to A3: TN.VERT.DISSONANT (P11).",
+      "provenance": "original",
+      "from": "src/library/kennan.ts kennan-k1",
+      "sources": [
+        "Workbook pp.2, 9"
+      ],
+      "stage": 1,
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "clean": "E3 F3 C3 E3 F3 A3 E3 G3 C3",
+      "cpt": "E3 A3 C3 E3 F3 A3 E3 G3 C3",
+      "answer": {
+        "rule": "TN.VERT.DISSONANT",
+        "severity": "error",
+        "beat": 2
+      }
+    },
+    {
+      "id": "DS-1-K2-VERT-OCTAVE",
+      "description": "A minor, stage 1, note 5 changed from A4 to E4: TN.VERT.OCTAVE (B2).",
+      "provenance": "original",
+      "from": "src/library/kennan.ts kennan-k2",
+      "sources": [
+        "Workbook pp.2, 9"
+      ],
+      "stage": 1,
+      "key": "A minor",
+      "metre": "3/4",
+      "cfPosition": "lower",
+      "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+      "clean": "E4 A4 C5 B4 A4 B4 A4 B4 G#4 A4",
+      "cpt": "E4 A4 C5 B4 E4 B4 A4 B4 G#4 A4",
+      "answer": {
+        "rule": "TN.VERT.OCTAVE",
+        "severity": "warning",
+        "beat": 6
+      }
+    },
+    {
+      "id": "DS-1-K3-PERFECT-SIMILAR",
+      "description": "G major, stage 1, note 5 changed from G3 to B3: CP1.PERFECT.SIMILAR (direct5: M6->P5).",
+      "provenance": "original",
+      "from": "src/library/kennan.ts kennan-k3",
+      "sources": [
+        "Workbook pp.2, 9"
+      ],
+      "stage": 1,
+      "key": "G major",
+      "metre": "2/2",
+      "cfPosition": "lower",
+      "cf": "D3 | G2 B2 | C3 E3 | A2 D3 | G2",
+      "clean": "A3 B3 G3 A3 G3 C4 A3 G3",
+      "cpt": "A3 B3 G3 A3 B3 C4 A3 G3",
+      "answer": {
+        "rule": "CP1.PERFECT.SIMILAR",
+        "severity": "error",
+        "beat": 4
+      }
+    },
+    {
+      "id": "DS-1-K5-LT-RESOLUTION",
+      "description": "G major, stage 1, note 8 changed from A3 to F#3: TN.LT.RESOLUTION (F#3 to B3).",
+      "provenance": "original",
+      "from": "src/library/kennan.ts kennan-k5",
+      "sources": [
+        "Workbook pp.2, 9"
+      ],
+      "stage": 1,
+      "key": "G major",
+      "metre": "4/4",
+      "cfPosition": "lower",
+      "cf": "G2 C3 B2 E3 | C3 A2 D3 D3 | G2",
+      "clean": "D4 E4 G4 G3 A3 C4 B3 A3 B3",
+      "cpt": "D4 E4 G4 G3 A3 C4 B3 F#3 B3",
+      "answer": {
+        "rule": "TN.LT.RESOLUTION",
+        "severity": "error",
+        "beat": 8
+      }
+    },
+    {
+      "id": "DS-2-K1-NHT-UNRESOLVED",
+      "description": "C major, stage 2, note 2 changed from B3 to F3: TN2.NHT.UNRESOLVED (F3 is not a chord tone and does not resolve by step).",
+      "provenance": "original",
+      "from": "src/library/kennan.ts kennan-k1",
+      "sources": [
+        "Workbook pp.2, 9"
+      ],
+      "stage": 2,
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "clean": "C4 B3 D4 B3 A3 G3 B3 A3 G3 F3 G3 A3 B3 C4 A3 G3 C4",
+      "cpt": "C4 F3 D4 B3 A3 G3 B3 A3 G3 F3 G3 A3 B3 C4 A3 G3 C4",
+      "answer": {
+        "rule": "TN2.NHT.UNRESOLVED",
+        "severity": "error",
+        "beat": 1
+      }
+    },
+    {
+      "id": "DS-2-K2-PERFECT-DIRECT",
+      "description": "A minor, stage 2, note 5 changed from C5 to E5: TN2.PERFECT.DIRECT (similar motion into a octave).",
+      "provenance": "original",
+      "from": "src/library/kennan.ts kennan-k2",
+      "sources": [
+        "Workbook pp.2, 9"
+      ],
+      "stage": 2,
+      "key": "A minor",
+      "metre": "3/4",
+      "cfPosition": "lower",
+      "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+      "clean": "A4 C5 B4 A4 C5 B4 C5 D5 B4 A4 G4 F#4 A4 B4 C5 D5 C5 B4 A4",
+      "cpt": "A4 C5 B4 A4 E5 B4 C5 D5 B4 A4 G4 F#4 A4 B4 C5 D5 C5 B4 A4",
+      "answer": {
+        "rule": "TN2.PERFECT.DIRECT",
+        "severity": "error",
+        "beat": 3
+      }
+    },
+    {
+      "id": "DS-2-K3-PARALLEL",
+      "description": "G major, stage 2, note 2 changed from F#4 to D4: TN2.PARALLEL (octaves from note 2).",
+      "provenance": "original",
+      "from": "src/library/kennan.ts kennan-k3",
+      "sources": [
+        "Workbook pp.2, 9"
+      ],
+      "stage": 2,
+      "key": "G major",
+      "metre": "2/2",
+      "cfPosition": "lower",
+      "cf": "D3 | G2 B2 | C3 E3 | A2 D3 | G2",
+      "clean": "A4 F#4 G4 A4 G4 F#4 A4 B4 C5 B4 A4 G4 B4 A4 G4",
+      "cpt": "A4 D4 G4 A4 G4 F#4 A4 B4 C5 B4 A4 G4 B4 A4 G4",
+      "answer": {
+        "rule": "TN2.PARALLEL",
+        "severity": "error",
+        "beat": 2
+      }
+    },
+    {
+      "id": "DS-2-K4-MEL-STEP_LEAP",
+      "description": "F major, stage 2, note 13 changed from Bb3 to D4: TN2.MEL.STEP_LEAP (G3 A3 D4).",
+      "provenance": "original",
+      "from": "src/library/kennan.ts kennan-k4",
+      "sources": [
+        "Workbook pp.2, 9"
+      ],
+      "stage": 2,
+      "key": "F major",
+      "metre": "4/2",
+      "cfPosition": "upper",
+      "cf": "A4 C5 Bb4 A4 | G4 F4 D4 E4 | F4",
+      "clean": "F3 D3 C3 E3 F3 D3 E3 D3 E3 F3 G3 A3 Bb3 A3 C4 G3 F3",
+      "cpt": "F3 D3 C3 E3 F3 D3 E3 D3 E3 F3 G3 A3 D4 A3 C4 G3 F3",
+      "answer": {
+        "rule": "TN2.MEL.STEP_LEAP",
+        "severity": "warning",
+        "beat": 7
+      }
+    },
+    {
+      "id": "DS-3-K1-SEVENTH-RESOLUTION",
+      "description": "C major, stage 3, note 16 changed from C3 to G3: TN.SEVENTH.RESOLUTION (F4 to G4).",
+      "provenance": "original",
+      "from": "src/library/kennan.ts kennan-k1",
+      "sources": [
+        "Workbook pp.2, 9"
+      ],
+      "stage": 3,
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "clean": "C4 B3 C4 B3 C4 B3 A3 G3 F3 E3 D3 E3 D3 C3 B2 C3 B2 D3 E3 D3 C3 F3 G3 A3 C3",
+      "cpt": "C4 B3 C4 B3 C4 B3 A3 G3 F3 E3 D3 E3 D3 C3 B2 G3 B2 D3 E3 D3 C3 F3 G3 A3 C3",
+      "answer": {
+        "rule": "TN.SEVENTH.RESOLUTION",
+        "severity": "error",
+        "beat": 6
+      }
+    },
+    {
+      "id": "DS-3-K2-PARALLEL-OFFBEAT",
+      "description": "A minor, stage 3, note 5 changed from G4 to C4: TN2.PARALLEL.OFFBEAT (octaves on note 2).",
+      "provenance": "original",
+      "from": "src/library/kennan.ts kennan-k2",
+      "sources": [
+        "Workbook pp.2, 9"
+      ],
+      "stage": 3,
+      "key": "A minor",
+      "metre": "3/4",
+      "cfPosition": "lower",
+      "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+      "clean": "A4 G4 F4 E4 G4 E4 D4 E4 F4 E4 G4 F4 E4 F4 E4 F4 E4 D4 F4 G4 E4 F4 G4 F4 E4 F4 D4 C4",
+      "cpt": "A4 G4 F4 E4 C4 E4 D4 E4 F4 E4 G4 F4 E4 F4 E4 F4 E4 D4 F4 G4 E4 F4 G4 F4 E4 F4 D4 C4",
+      "answer": {
+        "rule": "TN2.PARALLEL.OFFBEAT",
+        "severity": "warning",
+        "beat": 3
+      }
+    },
+    {
+      "id": "DS-3-K3-BEAT-ESSENTIAL",
+      "description": "G major, stage 3, note 14 changed from E4 to A3: TN2.BEAT.ESSENTIAL (no chord holds the cantus note and a consonant counterpoint note).",
+      "provenance": "original",
+      "from": "src/library/kennan.ts kennan-k3",
+      "sources": [
+        "Workbook pp.2, 9"
+      ],
+      "stage": 3,
+      "key": "G major",
+      "metre": "2/2",
+      "cfPosition": "lower",
+      "cf": "D3 | G2 B2 | C3 E3 | A2 D3 | G2",
+      "clean": "C4 D4 E4 C4 D4 C4 D4 C4 D4 E4 D4 C4 D4 E4 D4 C4 D4 C4 D4 C4 A4 G4",
+      "cpt": "C4 D4 E4 C4 D4 C4 D4 C4 D4 E4 D4 C4 D4 A3 D4 C4 D4 C4 D4 C4 A4 G4",
+      "answer": {
+        "rule": "TN2.BEAT.ESSENTIAL",
+        "severity": "error",
+        "beat": 5
+      }
+    },
+    {
+      "id": "DS-4-K1-NHT-UNRESOLVED",
+      "description": "C major, stage 4, note 2 changed from D4 to A3: TN2.NHT.UNRESOLVED (A3 is not a chord tone and does not resolve by step).",
+      "provenance": "original",
+      "from": "src/library/kennan.ts kennan-k1",
+      "sources": [
+        "Workbook pp.2, 9"
+      ],
+      "stage": 4,
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "clean": "C4 D4 C4 B3 A3 B3 C4 D4 B3 C4 B3 A3 C4 D4 B3 A3 C4 B3 C4 B3 A3 C4 D4 A3 B3 C4 B3 C4 A3 G3 F3 D3 C3",
+      "cpt": "C4 A3 C4 B3 A3 B3 C4 D4 B3 C4 B3 A3 C4 D4 B3 A3 C4 B3 C4 B3 A3 C4 D4 A3 B3 C4 B3 C4 A3 G3 F3 D3 C3",
+      "answer": {
+        "rule": "TN2.NHT.UNRESOLVED",
+        "severity": "error",
+        "beat": 1
+      }
+    },
+    {
+      "id": "DS-4-K2-MEL-ANTICIPATED",
+      "description": "A minor, stage 4, note 3 changed from F4 to A4: TN2.MEL.ANTICIPATED (A4).",
+      "provenance": "original",
+      "from": "src/library/kennan.ts kennan-k2",
+      "sources": [
+        "Workbook pp.2, 9"
+      ],
+      "stage": 4,
+      "key": "A minor",
+      "metre": "3/4",
+      "cfPosition": "lower",
+      "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+      "clean": "C4 E4 F4 E4 A4 C5 B4 C5 D5 B4 C5 B4 D5 E5 F5 D5 B4 C5 D5 E5 A4 G4 F4 E4 D4 C4 D4 E4 F4 E4 F4 G4 E4 D4 E4 F4 C4",
+      "cpt": "C4 E4 A4 E4 A4 C5 B4 C5 D5 B4 C5 B4 D5 E5 F5 D5 B4 C5 D5 E5 A4 G4 F4 E4 D4 C4 D4 E4 F4 E4 F4 G4 E4 D4 E4 F4 C4",
+      "answer": {
+        "rule": "TN2.MEL.ANTICIPATED",
+        "severity": "warning",
+        "beat": 2
+      }
+    },
+    {
+      "id": "DS-4-K6-CAD-DOMINANT",
+      "description": "D major, stage 4, note 32 changed from E3 to G3: TN.CAD.DOMINANT (ii6).",
+      "provenance": "original",
+      "from": "src/library/kennan.ts kennan-k6",
+      "sources": [
+        "Workbook pp.2, 9"
+      ],
+      "stage": 4,
+      "key": "D major",
+      "metre": "3/4",
+      "cfPosition": "upper",
+      "cf": "F#4 A4 G4 | B4 A4 G4 | F#4 G4 E4 | D4",
+      "clean": "D3 C#3 D3 E3 F#3 E3 D3 E3 B2 A2 G2 B2 D3 E3 D3 E3 F#3 G3 A3 G3 B3 A3 B3 A3 G3 F#3 A3 G3 F#3 E3 D3 E3 F#3 G3 A3 G3 D4",
+      "cpt": "D3 C#3 D3 E3 F#3 E3 D3 E3 B2 A2 G2 B2 D3 E3 D3 E3 F#3 G3 A3 G3 B3 A3 B3 A3 G3 F#3 A3 G3 F#3 E3 D3 G3 F#3 G3 A3 G3 D4",
+      "answer": {
+        "rule": "TN.CAD.DOMINANT",
+        "severity": "error",
+        "beat": 9
+      }
+    },
+    {
+      "id": "DS-sync-K1-TIE-UNUSABLE",
+      "description": "C major, stage sync, note 2 changed from B3 to F3: TN4.TIE.UNUSABLE (C4 is neither a chord tone nor resolves by step).",
+      "provenance": "original",
+      "from": "src/library/kennan.ts kennan-k1",
+      "sources": [
+        "Workbook pp.2, 9"
+      ],
+      "stage": "sync",
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "clean": "C4 B3 A3 G3 F3 E3 D3 G3 C3",
+      "cpt": "C4 F3 A3 G3 F3 E3 D3 G3 C3",
+      "answer": {
+        "rule": "TN4.TIE.UNUSABLE",
+        "severity": "error",
+        "beat": 2
+      }
+    },
+    {
+      "id": "DS-sync-K2-OFFBEAT-UNUSABLE",
+      "description": "A minor, stage sync, note 5 changed from B4 to F#4: TN4.OFFBEAT.UNUSABLE (F#4 is neither a chord tone nor an anticipation).",
+      "provenance": "original",
+      "from": "src/library/kennan.ts kennan-k2",
+      "sources": [
+        "Workbook pp.2, 9"
+      ],
+      "stage": "sync",
+      "key": "A minor",
+      "metre": "3/4",
+      "cfPosition": "lower",
+      "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+      "clean": "E4 A4 B4 C5 B4 G#4 A4 G#4 A4 A4",
+      "cpt": "E4 A4 B4 C5 F#4 G#4 A4 G#4 A4 A4",
+      "answer": {
+        "rule": "TN4.OFFBEAT.UNUSABLE",
+        "severity": "error",
+        "beat": 5
+      }
+    },
+    {
+      "id": "DS-sync-K3-PARALLEL",
+      "description": "G major, stage sync, note 2 changed from D4 to F#4: TN4.PARALLEL (fifths in the 1:1 basis).",
+      "provenance": "original",
+      "from": "src/library/kennan.ts kennan-k3",
+      "sources": [
+        "Workbook pp.2, 9"
+      ],
+      "stage": "sync",
+      "key": "G major",
+      "metre": "2/2",
+      "cfPosition": "lower",
+      "cf": "D3 | G2 B2 | C3 E3 | A2 D3 | G2",
+      "clean": "D5 D4 E4 G4 A4 E4 D4 D4",
+      "cpt": "D5 F#4 E4 G4 A4 E4 D4 D4",
+      "answer": {
+        "rule": "TN4.PARALLEL",
+        "severity": "error",
+        "beat": 3
+      }
+    },
+    {
+      "id": "DS-sync-K4-RETARDATION",
+      "description": "F major, stage sync, note 2 changed from D3 to G3: TN4.RETARDATION (C3 rises to D3 in the bass).",
+      "provenance": "original",
+      "from": "src/library/kennan.ts kennan-k4",
+      "sources": [
+        "Workbook pp.2, 9"
+      ],
+      "stage": "sync",
+      "key": "F major",
+      "metre": "4/2",
+      "cfPosition": "upper",
+      "cf": "A4 C5 Bb4 A4 | G4 F4 D4 E4 | F4",
+      "clean": "F3 D3 C3 D3 Bb2 A2 D3 C3 F3",
+      "cpt": "F3 G3 C3 D3 Bb2 A2 D3 C3 F3",
+      "answer": {
+        "rule": "TN4.RETARDATION",
+        "severity": "warning",
+        "beat": 4
+      }
+    }
+  ]
+}
