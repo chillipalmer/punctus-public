@@ -19,6 +19,7 @@ import { EXPLANATIONS_TN2 } from "./tonalFlorid";
 import { EXPLANATIONS_TN4 } from "./tonalFourth";
 import { EXPLANATIONS_TND } from "./tonalDivided";
 import { EXPLANATIONS_TML } from "./tonalMelody";
+import { EXPLANATIONS_TSQ, LICENSED_NOTE } from "./tonalSequence";
 import { EXPLANATIONS_T3K } from "./threeKennan";
 import { EXPLANATIONS_3V } from "./three";
 import { EXPLANATIONS_4V } from "./four";
@@ -580,12 +581,28 @@ export const ruleTitle = (id: string): string =>
   EXPLANATIONS_TND[id]?.title ??
   EXPLANATIONS_T3K[id]?.title ??
   EXPLANATIONS_TML[id]?.title ??
+  EXPLANATIONS_TSQ[id]?.title ??
   id;
 
 export function explain(
   score: Score,
   f: Finding,
 ): { title: string; text: string; ex: Explanation } {
+  const tsq = EXPLANATIONS_TSQ[f.ruleId];
+  if (tsq) {
+    const v = viewOf(score, f);
+    const text = tsq.message(v);
+    return {
+      title: tsq.title,
+      text: score.context?.melody ? text.replace(/^Beat/, "Note") : text,
+      ex: tsq,
+    };
+  }
+  const r = explainRule(score, f);
+  return f.message.args.licensed ? { ...r, text: r.text + LICENSED_NOTE } : r;
+}
+
+function explainRule(score: Score, f: Finding): { title: string; text: string; ex: Explanation } {
   const link = EXPLANATIONS_LINK[f.ruleId];
   if (link) return { title: link.title, text: String(f.message.args.detail), ex: link };
   if (score.voices.length === 3 || score.voices.length === 4) return explain3(score, f);

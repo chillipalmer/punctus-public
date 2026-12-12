@@ -9,6 +9,15 @@ import {
   melodyExercise,
   melodyLabel,
 } from "../library/melodies";
+import {
+  answerExercise,
+  findPattern,
+  findSequenceCantus,
+  patternLabel,
+  SEQUENCE_CANTUS,
+  SEQUENCE_PATTERNS,
+  sequenceExercise,
+} from "../library/sequences";
 import { counterpointExercise, speciesExercise } from "../library/exercises";
 import {
   dividedOffered,
@@ -254,6 +263,11 @@ export type Species = 1 | 2 | 3 | 4 | 5;
 const newSeed = () => Math.floor(Math.random() * 1_000_000);
 /** The melody task's source for a find-the-error melody (library/melodies.ts). */
 const MELODY_SPOT = "melody-spot";
+/** The melody task's sources for the sequence exercises (library/sequences.ts). */
+const SEQ_PREFIX = "seq:";
+const isSequenceSource = (s: string) =>
+  (s.startsWith(SEQ_PREFIX) && findPattern(s.slice(SEQ_PREFIX.length)) !== undefined) ||
+  findSequenceCantus(s) !== undefined;
 
 /** Chooses the exercise: library or generated cantus, and the kind of exercise (Brief §17). */
 export function ExercisePicker({
@@ -381,7 +395,9 @@ export function ExercisePicker({
     offered.some((e) => e.id === chosenSource) ||
     (tonal &&
       kind === "cantus" &&
-      (findMelody(chosenSource) !== undefined || chosenSource === MELODY_SPOT))
+      (findMelody(chosenSource) !== undefined ||
+        chosenSource === MELODY_SPOT ||
+        isSequenceSource(chosenSource)))
       ? chosenSource
       : (offered[0]?.id ?? "");
   const entry = findCantus(source);
@@ -703,6 +719,19 @@ export function ExercisePicker({
         if (d) onLoad({ score: d.score, answer: d.answer, kind: k, source: src });
         return;
       }
+      // sequence (library/sequences.ts): complete a pattern, or answer a cantus's sequence
+      const pat = src.startsWith(SEQ_PREFIX)
+        ? findPattern(src.slice(SEQ_PREFIX.length))
+        : undefined;
+      if (pat) {
+        onLoad({ score: sequenceExercise(pat), kind: k, source: src });
+        return;
+      }
+      const sc = findSequenceCantus(src);
+      if (sc) {
+        onLoad({ score: answerExercise(sc), kind: k, source: src });
+        return;
+      }
       const m = findMelody(src) ?? MELODY_MODELS[0];
       if (!m) return;
       if (m.id !== src) setSource(m.id);
@@ -862,7 +891,7 @@ export function ExercisePicker({
                     void load(k, src);
                   }}
                 />
-                {tonal && t === "cantus" ? "Write a melody" : label}
+                {tonal && t === "cantus" ? "Melody and sequence" : label}
               </label>
             );
           })}
@@ -870,11 +899,13 @@ export function ExercisePicker({
       </fieldset>
       {tonal && kind === "cantus" && (
         <label className="field">
-          <span className="eyebrow">Melody</span>
+          <span className="eyebrow">Melody or sequence</span>
           <select
             data-testid="melody"
             value={
-              findMelody(source) || source === MELODY_SPOT ? source : (MELODY_MODELS[0]?.id ?? "")
+              findMelody(source) || source === MELODY_SPOT || isSequenceSource(source)
+                ? source
+                : (MELODY_MODELS[0]?.id ?? "")
             }
             onChange={(e) => {
               setSource(e.target.value);
@@ -890,6 +921,20 @@ export function ExercisePicker({
             </optgroup>
             <optgroup label="Find the error (Kennan Workbook p. 1)">
               <option value={MELODY_SPOT}>A melody with one mistake</option>
+            </optgroup>
+            <optgroup label="Complete the sequence (Kennan Workbook pp. 43, 55)">
+              {SEQUENCE_PATTERNS.map((p) => (
+                <option key={p.id} value={`${SEQ_PREFIX}${p.id}`}>
+                  {patternLabel(p)}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Answer the sequence (Kennan Workbook p. 11)">
+              {SEQUENCE_CANTUS.map((e) => (
+                <option key={e.id} value={e.id}>
+                  2:1 below a cantus with a sequence, {e.key}, {e.metre}
+                </option>
+              ))}
             </optgroup>
           </select>
         </label>
