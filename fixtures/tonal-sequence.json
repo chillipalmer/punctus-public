@@ -1,0 +1,616 @@
+{
+ "version": "0.1.0",
+ "profile": "kennan-tonal",
+ "notes": "Original material in the formats of Kennan's treatment of sequence (Counterpoint 4th ed. pp.16-17; Workbook pp.11, 43, 55-56). Built by project tools/sequences/build_fixtures.py; checked by tools/tsq_reference.py. 'at' is the beat (complete, answer) or the struck-note number (melody).",
+ "fixtures": [
+  {
+   "id": "SQ-C-MODEL",
+   "description": "C major, a two-beat statement in eighths falling a step each time (I vi, then V6 V, vi IV), continued to the downbeat of the fourth statement. The model answer: the statement moved down a scale step twice, every note.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.43",
+    "Kennan p.144 assignment 4",
+    "Kennan pp.16-17"
+   ],
+   "kind": "complete",
+   "key": "C major",
+   "metre": "4/4",
+   "pulse": 2,
+   "statementBeats": 2,
+   "step": -1,
+   "beats": 7,
+   "cantus": "upper",
+   "model": {
+    "voices": {
+     "upper": "E5 D5 C5 E5",
+     "lower": "C3 - A2 C3"
+    },
+    "basis": {
+     "upper": "E5 C5",
+     "lower": "C3 A2"
+    }
+   },
+   "voices": {
+    "upper": "E5 D5 C5 E5 D5 C5 B4 D5 C5 B4 A4 C5 B4",
+    "lower": "C3 - A2 C3 B2 - G2 B2 A2 - F2 A2 G2"
+   },
+   "expect": [],
+   "analysis": "I vi V6 V vi IV V"
+  },
+  {
+   "id": "SQ-C-WRONG",
+   "description": "SQ-C with one note of the third statement off the pattern: the upper voice's B4 (beat 6) written D5. The pattern is broken there; the counterpoint is also judged.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.43",
+    "Kennan p.144 assignment 4",
+    "Kennan pp.16-17"
+   ],
+   "kind": "complete",
+   "key": "C major",
+   "metre": "4/4",
+   "pulse": 2,
+   "statementBeats": 2,
+   "step": -1,
+   "beats": 7,
+   "cantus": "upper",
+   "model": {
+    "voices": {
+     "upper": "E5 D5 C5 E5",
+     "lower": "C3 - A2 C3"
+    },
+    "basis": {
+     "upper": "E5 C5",
+     "lower": "C3 A2"
+    }
+   },
+   "voices": {
+    "upper": "E5 D5 C5 E5 D5 C5 B4 D5 C5 B4 A4 D5 B4",
+    "lower": "C3 - A2 C3 B2 - G2 B2 A2 - F2 A2 G2"
+   },
+   "expect": [
+    {
+     "rule": "TN2.NHT.UNRESOLVED",
+     "severity": "error",
+     "at": 6
+    },
+    {
+     "rule": "TSQ.PATTERN",
+     "severity": "error",
+     "at": 6
+    }
+   ],
+   "analysis": "I vi V6 V vi IV V"
+  },
+  {
+   "id": "SQ-C-ALTERED",
+   "description": "SQ-C with the second statement's B2 in the bass written Bb2: the letter is right but the note is not in the key (a real, not a tonal, sequence would need a reason).",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.43",
+    "Kennan p.144 assignment 4",
+    "Kennan pp.16-17"
+   ],
+   "kind": "complete",
+   "key": "C major",
+   "metre": "4/4",
+   "pulse": 2,
+   "statementBeats": 2,
+   "step": -1,
+   "beats": 7,
+   "cantus": "upper",
+   "model": {
+    "voices": {
+     "upper": "E5 D5 C5 E5",
+     "lower": "C3 - A2 C3"
+    },
+    "basis": {
+     "upper": "E5 C5",
+     "lower": "C3 A2"
+    }
+   },
+   "voices": {
+    "upper": "E5 D5 C5 E5 D5 C5 B4 D5 C5 B4 A4 C5 B4",
+    "lower": "C3 - A2 C3 Bb2 - G2 B2 A2 - F2 A2 G2"
+   },
+   "expect": [
+    {
+     "rule": "TN.KEY.CHROMATIC",
+     "severity": "error",
+     "at": 3
+    },
+    {
+     "rule": "TN2.NHT.UNRESOLVED",
+     "severity": "error",
+     "at": 3
+    },
+    {
+     "rule": "TND.BASIS",
+     "severity": "error",
+     "at": 3
+    },
+    {
+     "rule": "TND.NHT.CLASH",
+     "severity": "warning",
+     "at": 3
+    },
+    {
+     "rule": "TSQ.ALTERED",
+     "severity": "warning",
+     "at": 3
+    }
+   ],
+   "analysis": "I vi V6 V vi IV V"
+  },
+  {
+   "id": "SQ-G-MODEL",
+   "description": "G major, sixteenths in the upper voice and a dotted rhythm in the bass, the two-beat statement rising a step (I vi, ii V6, iii I). The model answer.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.43",
+    "Kennan p.144 assignment 4",
+    "Kennan pp.16-17"
+   ],
+   "kind": "complete",
+   "key": "G major",
+   "metre": "4/4",
+   "pulse": 4,
+   "statementBeats": 2,
+   "step": 1,
+   "beats": 7,
+   "cantus": "upper",
+   "model": {
+    "voices": {
+     "upper": "B4 C5 D5 B4 G4 A4 B4 -",
+     "lower": "G2 - - - E2 - - G2"
+    },
+    "basis": {
+     "upper": "B4 G4",
+     "lower": "G2 E2"
+    }
+   },
+   "voices": {
+    "upper": "B4 C5 D5 B4 G4 A4 B4 - C5 D5 E5 C5 A4 B4 C5 - D5 E5 F#5 D5 B4 C5 D5 - E5",
+    "lower": "G2 - - - E2 - - G2 A2 - - - F#2 - - A2 B2 - - - G2 - - B2 C3"
+   },
+   "expect": [],
+   "analysis": "I vi ii V6 iii I IV"
+  },
+  {
+   "id": "SQ-G-STEP",
+   "description": "SQ-G with the second statement moved up a third instead of a step in the upper voice: every note of it leaves the pattern.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.43",
+    "Kennan p.144 assignment 4",
+    "Kennan pp.16-17"
+   ],
+   "kind": "complete",
+   "key": "G major",
+   "metre": "4/4",
+   "pulse": 4,
+   "statementBeats": 2,
+   "step": 1,
+   "beats": 7,
+   "cantus": "upper",
+   "model": {
+    "voices": {
+     "upper": "B4 C5 D5 B4 G4 A4 B4 -",
+     "lower": "G2 - - - E2 - - G2"
+    },
+    "basis": {
+     "upper": "B4 G4",
+     "lower": "G2 E2"
+    }
+   },
+   "voices": {
+    "upper": "B4 C5 D5 B4 G4 A4 B4 - D5 E5 F#5 D5 B4 C5 D5 - D5 E5 F#5 D5 B4 C5 D5 - E5",
+    "lower": "G2 - - - E2 - - G2 A2 - - - F#2 - - A2 B2 - - - G2 - - B2 C3"
+   },
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "warning",
+     "at": 3
+    },
+    {
+     "rule": "TN2.NHT.UNRESOLVED",
+     "severity": "error",
+     "at": 3
+    },
+    {
+     "rule": "TN2.NHT.UNRESOLVED",
+     "severity": "error",
+     "at": 3
+    },
+    {
+     "rule": "TND.BASIS",
+     "severity": "error",
+     "at": 3
+    },
+    {
+     "rule": "TSQ.PATTERN",
+     "severity": "error",
+     "at": 3
+    },
+    {
+     "rule": "TN2.NHT.UNRESOLVED",
+     "severity": "error",
+     "at": 4
+    },
+    {
+     "rule": "TN2.NHT.UNRESOLVED",
+     "severity": "error",
+     "at": 4
+    },
+    {
+     "rule": "TND.BASIS",
+     "severity": "error",
+     "at": 4
+    },
+    {
+     "rule": "TSQ.PATTERN",
+     "severity": "error",
+     "at": 4
+    },
+    {
+     "rule": "TN.MEL.REPEAT",
+     "severity": "error",
+     "at": 5
+    }
+   ],
+   "analysis": "I vi ii V6 iii I IV"
+  },
+  {
+   "id": "SQ-DM-MODEL",
+   "description": "D minor, the statement rising a step (i iv, ii° V, III VI). At each join the upper voice steps up and then leaps a third (F4 G4 Bb4, G4 A4 C5): a step-leap succession in one direction, unusual alone but corroborated by the sequence (Ex.26), so it is shown as information.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.43",
+    "Kennan p.144 assignment 4",
+    "Kennan pp.16-17",
+    "Kennan p.15"
+   ],
+   "kind": "complete",
+   "key": "D minor",
+   "metre": "4/4",
+   "pulse": 2,
+   "statementBeats": 2,
+   "step": 1,
+   "beats": 7,
+   "cantus": "upper",
+   "model": {
+    "voices": {
+     "upper": "F4 A4 G4 F4",
+     "lower": "D3 - G2 D3"
+    },
+    "basis": {
+     "upper": "F4 G4",
+     "lower": "D3 G2"
+    }
+   },
+   "voices": {
+    "upper": "F4 A4 G4 F4 G4 Bb4 A4 G4 A4 C5 Bb4 A4 Bb4",
+    "lower": "D3 - G2 D3 E3 - A2 E3 F3 - Bb2 F3 G3"
+   },
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "info",
+     "at": 3
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "info",
+     "at": 5
+    }
+   ],
+   "analysis": "i iv ii° V III VI iv"
+  },
+  {
+   "id": "SQ-F-MODEL",
+   "description": "F major, 3/4, a one-bar statement (I V65 I) falling a step a bar for three bars. The model answer.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.43",
+    "Kennan p.144 assignment 4",
+    "Kennan pp.16-17"
+   ],
+   "kind": "complete",
+   "key": "F major",
+   "metre": "3/4",
+   "pulse": 2,
+   "statementBeats": 3,
+   "step": -1,
+   "beats": 10,
+   "cantus": "upper",
+   "model": {
+    "voices": {
+     "upper": "A4 - Bb4 C5 A4 Bb4",
+     "lower": "F3 A3 E3 G3 F3 -"
+    },
+    "basis": {
+     "upper": "A4 Bb4 A4",
+     "lower": "F3 E3 F3"
+    }
+   },
+   "voices": {
+    "upper": "A4 - Bb4 C5 A4 Bb4 G4 - A4 Bb4 G4 A4 F4 - G4 A4 F4 G4 E4",
+    "lower": "F3 A3 E3 G3 F3 - E3 G3 D3 F3 E3 - D3 F3 C3 E3 D3 - C3"
+   },
+   "expect": [],
+   "analysis": "I V65 I V6 vi V6 IV6 V vi V"
+  },
+  {
+   "id": "SQ-F-BADMODEL",
+   "description": "A pattern that cannot be continued cleanly: in F major the bass's falling fourth F3-C3 becomes E3-Bb2, an augmented fourth, when the bar moves down a step, and it leaves an unresolved Bb2. An objectionable feature is not justified by a sequence (p.17), so the library offers only patterns whose exact continuation is clean.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.43",
+    "Kennan p.144 assignment 4",
+    "Kennan pp.16-17",
+    "Kennan p.14"
+   ],
+   "kind": "complete",
+   "key": "F major",
+   "metre": "3/4",
+   "pulse": 2,
+   "statementBeats": 3,
+   "step": -1,
+   "beats": 10,
+   "cantus": "upper",
+   "model": {
+    "voices": {
+     "upper": "A4 F4 Bb4 C5 A4 -",
+     "lower": "F3 - E3 G3 F3 C3"
+    },
+    "basis": {
+     "upper": "A4 Bb4 A4",
+     "lower": "F3 E3 F3"
+    }
+   },
+   "voices": {
+    "upper": "A4 F4 Bb4 C5 A4 - G4 E4 A4 Bb4 G4 - F4 D4 G4 A4 F4 - E4",
+    "lower": "F3 - E3 G3 F3 C3 E3 - D3 F3 E3 Bb2 D3 - C3 E3 D3 A2 C3"
+   },
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "info",
+     "at": 3
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "info",
+     "at": 4
+    },
+    {
+     "rule": "TN.MEL.INTERVAL",
+     "severity": "error",
+     "at": 6
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "info",
+     "at": 6
+    },
+    {
+     "rule": "TN2.NHT.UNRESOLVED",
+     "severity": "error",
+     "at": 6
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "info",
+     "at": 7
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "info",
+     "at": 9
+    }
+   ],
+   "analysis": "I V65 I V6 vi V6 IV6 V vi V"
+  },
+  {
+   "id": "SQ3-C-MODEL",
+   "description": "Three voices, C major: SQ-C with a middle voice in quarters (I vi, vii° V, vi IV), falling a step. The model answer.",
+   "provenance": "original",
+   "sources": [
+    "Workbook pp.55-56",
+    "Kennan pp.16-17"
+   ],
+   "kind": "complete",
+   "key": "C major",
+   "metre": "4/4",
+   "pulse": 2,
+   "statementBeats": 2,
+   "step": -1,
+   "beats": 7,
+   "cantus": "upper",
+   "model": {
+    "voices": {
+     "upper": "E5 D5 C5 E5",
+     "middle": "G4 - A4 -",
+     "lower": "C3 - A2 C3"
+    },
+    "basis": {
+     "upper": "E5 C5",
+     "middle": "G4 A4",
+     "lower": "C3 A2"
+    }
+   },
+   "voices": {
+    "upper": "E5 D5 C5 E5 D5 C5 B4 D5 C5 B4 A4 C5 B4",
+    "middle": "G4 - A4 - F4 - G4 - E4 - F4 - D4",
+    "lower": "C3 - A2 C3 B2 - G2 B2 A2 - F2 A2 G2"
+   },
+   "expect": [],
+   "analysis": "I vi vii° V vi IV V"
+  },
+  {
+   "id": "SQ3-C-WRONG",
+   "description": "SQ3-C with the middle voice's third statement left on the second statement's notes (F4 G4 again instead of E4 F4).",
+   "provenance": "original",
+   "sources": [
+    "Workbook pp.55-56",
+    "Kennan pp.16-17"
+   ],
+   "kind": "complete",
+   "key": "C major",
+   "metre": "4/4",
+   "pulse": 2,
+   "statementBeats": 2,
+   "step": -1,
+   "beats": 7,
+   "cantus": "upper",
+   "model": {
+    "voices": {
+     "upper": "E5 D5 C5 E5",
+     "middle": "G4 - A4 -",
+     "lower": "C3 - A2 C3"
+    },
+    "basis": {
+     "upper": "E5 C5",
+     "middle": "G4 A4",
+     "lower": "C3 A2"
+    }
+   },
+   "voices": {
+    "upper": "E5 D5 C5 E5 D5 C5 B4 D5 C5 B4 A4 C5 B4",
+    "middle": "G4 - A4 - F4 - G4 - F4 - G4 - D4",
+    "lower": "C3 - A2 C3 B2 - G2 B2 A2 - F2 A2 G2"
+   },
+   "expect": [
+    {
+     "rule": "TND.BASIS",
+     "severity": "error",
+     "at": 5
+    },
+    {
+     "rule": "TND.NHT.CLASH",
+     "severity": "warning",
+     "at": 5
+    },
+    {
+     "rule": "TND.PARALLEL",
+     "severity": "error",
+     "at": 5
+    },
+    {
+     "rule": "TSQ.PATTERN",
+     "severity": "error",
+     "at": 5
+    },
+    {
+     "rule": "TN2.NHT.UNRESOLVED",
+     "severity": "error",
+     "at": 6
+    },
+    {
+     "rule": "TND.BASIS",
+     "severity": "error",
+     "at": 6
+    },
+    {
+     "rule": "TSQ.PATTERN",
+     "severity": "error",
+     "at": 6
+    }
+   ],
+   "analysis": "I vi vii° V vi IV V"
+  },
+  {
+   "id": "SQA-C-MODEL",
+   "description": "2:1 below an original cantus whose first two bars are a sequence (a four-note figure moved up a third, its last note changed for the cadence). The counterpoint answers with its own sequence: bar 2 is bar 1 a third higher until the cadence.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.11",
+    "Kennan pp.16-17"
+   ],
+   "kind": "answer",
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "C5 E5 D5 F5 | E5 G5 F5 D5 | C5",
+   "cpt": "C4 B3 A3 G3 B3 C4 D4 A3 | E4 D4 C4 B3 D4 E4 F4 G4 | C4",
+   "expect": [],
+   "analysis": "I vi V6 ii iii I ii V I"
+  },
+  {
+   "id": "SQA-C-NONE",
+   "description": "A clean 2:1 counterpoint to the same cantus with no sequence of its own: the one suggestion is to answer the cantus's sequence with one (Workbook p.11).",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.11",
+    "Kennan pp.16-17"
+   ],
+   "kind": "answer",
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "C5 E5 D5 F5 | E5 G5 F5 D5 | C5",
+   "cpt": "G3 C4 A3 G3 B3 E4 D4 C4 | E4 B3 A3 G3 C4 D4 A3 G3 | C4",
+   "expect": [
+    {
+     "rule": "TSQ.ANSWER",
+     "severity": "suggestion",
+     "at": 5
+    }
+   ],
+   "analysis": "I vi V6 ii iii V ii V I"
+  },
+  {
+   "id": "SQM-FOUR",
+   "description": "A melody whose four-note figure climbs by step four times running: the fourth statement passes Kennan's safe limit of three.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.16-17"
+   ],
+   "kind": "melody",
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "C4 D4 E4 C4 D4 E4 F4 D4 | E4 F4 G4 E4 F4 G4 A4 F4 | G4 F4 E4 D4 C4 - B3 - | C4 - - - - - - -",
+   "expect": [
+    {
+     "rule": "TSQ.LIMIT",
+     "severity": "suggestion",
+     "at": 13
+    },
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "at": 15
+    },
+    {
+     "rule": "TML.ACTIVE.TENDENCY",
+     "severity": "suggestion",
+     "at": 16
+    }
+   ],
+   "analysis": "I I ii ii I I ii ii I I I V I I I I"
+  },
+  {
+   "id": "SQM-THREE",
+   "description": "The same figure stated three times, then a change of direction: within the limit.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.16-17"
+   ],
+   "kind": "melody",
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "C4 D4 E4 C4 D4 E4 F4 D4 | E4 F4 G4 E4 A4 G4 F4 E4 | D4 F4 E4 D4 C4 - B3 - | C4 - - - - - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "at": 13
+    }
+   ],
+   "analysis": "I I ii ii I I ii ii ii I I V I I I I"
+  }
+ ]
+}

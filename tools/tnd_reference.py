@@ -68,8 +68,10 @@ def parse_voice(s, n, p):
     return notes, opening
 
 
-def basis_readings(key, metre, upper_bars, lower_bars, fragment=False, cantus="upper"):
-    """The basis's chords, read as 1:1 reads them (tn_reference.analyse, most charitable)."""
+def basis_readings(key, metre, upper_bars, lower_bars, fragment=False, cantus="upper", basis_check=True):
+    """The basis's chords, read as 1:1 reads them (tn_reference.analyse, most charitable).
+    basis_check=False: a basis that the exercise derives (a sequence moved by its step,
+    tsq_reference.py) is read without being judged."""
     up = [P(x) for bar in upper_bars for x in bar]
     lo = [P(x) for bar in lower_bars for x in bar]
     ub = [[P(x) for x in bar] for bar in upper_bars]
@@ -77,7 +79,7 @@ def basis_readings(key, metre, upper_bars, lower_bars, fragment=False, cantus="u
     cf_bars, cpt_bars = (ub, lb) if cantus == "upper" else (lb, ub)
     F, labels = analyse_11(key, metre, cf_bars, cpt_bars, cantus, fragment)
     bad = [f for f in F if f.severity in ("error", "warning")]
-    if bad:
+    if bad and basis_check:
         raise ValueError(f"the basis is not clean: {[f.rule for f in bad]}")
     out = []
     for i, lab in enumerate(labels):
@@ -94,8 +96,9 @@ def perf(iv):
     return "5" if iv.simple == 5 else ("8" if iv.simple in (1, 8) else None)
 
 
-def analyse(key, metre, p, basis_upper, basis_lower, upper_s, lower_s, fragment=False, cantus="upper"):
-    up_b, lo_b, rd, labels = basis_readings(key, metre, basis_upper, basis_lower, fragment, cantus)
+def analyse(key, metre, p, basis_upper, basis_lower, upper_s, lower_s, fragment=False, cantus="upper",
+            basis_check=True):
+    up_b, lo_b, rd, labels = basis_readings(key, metre, basis_upper, basis_lower, fragment, cantus, basis_check)
     n = len(up_b)
     total = (n - 1) * p + 1
     voices = {}
