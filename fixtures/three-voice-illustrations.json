@@ -1,0 +1,300 @@
+{
+  "version": "0.1.0",
+  "profile": "fux-literal (per fixture)",
+  "notes": "Fux's shorter three-voice illustrations (Gradus 1725, Exercise II; Mann 1965 Part II), read from the 1725 plates and checked against Fux's printed interval figures and Mann. 'voices' holds the upper, middle and lower parts in scientific pitch; 'cf' names the given voice (the stepwise bass where Fux gives no cantus). Note against note, one whole note per bar, as fixtures/three-voice-first.json. Checked by tools/t3_reference.py (docs/fux-leftovers.md section 2).",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-13",
+      "change": "First set: Figs.91, 92, 96 (two pairs), 98 (second example), 102, 103, 135, 138."
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "X-FUX3-ILL-FIG91",
+      "description": "Fux's demonstration that the triad is given up where needed (Fig.91): over a bass rising by step he takes the sixth (bar 4) and the octave (bars 3, 6) instead of the fifth, to avoid successive perfect consonances. No cantus: the stepwise bass is taken as the given voice. Fux-literal must raise no error.",
+      "provenance": "source exemplar (public-domain 1725 music, read from the 1725 plates (Ex.II) and checked against Fux's printed interval figures and Mann 1965)",
+      "sources": [
+        "Fux 1725 p.82 (Ex.II L.1)",
+        "Fux/Mann p.73 Fig.91"
+      ],
+      "profile": "fux-literal",
+      "final": "C",
+      "cf": "lower",
+      "voices": {
+        "upper": "G4 F4 E4 D4 D4 C4",
+        "middle": "E4 D4 C4 A3 B3 C4",
+        "lower": "C3 D3 E3 F3 G3 C3"
+      },
+      "expect": []
+    },
+    {
+      "id": "X-FUX3-ILL-FIG92",
+      "description": "Joseph's variant of Fig.91 with the triad completed in bars 2-3 (Fig.92). Aloys: 'not to be considered wrong', only less natural and less varied, because the tenor leaps where Fig.91 moves by step. Fux-literal must raise no error.",
+      "provenance": "source exemplar (public-domain 1725 music, read from the 1725 plates (Ex.II) and checked against Fux's printed interval figures and Mann 1965)",
+      "sources": [
+        "Fux 1725 p.83",
+        "Fux/Mann p.73 Fig.92"
+      ],
+      "profile": "fux-literal",
+      "final": "C",
+      "cf": "lower",
+      "voices": {
+        "upper": "G4 F4 E4 D4 D4 C4",
+        "middle": "E4 A3 G3 A3 B3 C4",
+        "lower": "C3 D3 E3 F3 G3 C3"
+      },
+      "expect": [
+        {
+          "rule": "MEL.LEAP.RECOVERY",
+          "severity": "suggestion",
+          "at": 1,
+          "voices": "middle"
+        }
+      ]
+    },
+    {
+      "id": "X-FUX3-ILL-FIG96A",
+      "description": "Fig.96, first pair: when the bass's mi (E) leaps rather than rising to fa, the chord on it takes the fifth, not the sixth (pp.74-75). A two-bar fragment.",
+      "provenance": "source exemplar (public-domain 1725 music, read from the 1725 plates (Ex.II) and checked against Fux's printed interval figures and Mann 1965)",
+      "sources": [
+        "Fux 1725 p.84",
+        "Fux/Mann p.75 Fig.96"
+      ],
+      "profile": "fux-literal",
+      "final": "C",
+      "cf": "lower",
+      "voices": {
+        "upper": "B3 C4",
+        "middle": "G3 E3",
+        "lower": "E3 C3"
+      },
+      "fragment": true,
+      "expect": []
+    },
+    {
+      "id": "X-FUX3-ILL-FIG96B",
+      "description": "Fig.96, second pair: the bass's mi (E) leaps up a fourth, so its chord again takes the fifth (12 and 10 over E). A two-bar fragment.",
+      "provenance": "source exemplar (public-domain 1725 music, read from the 1725 plates (Ex.II) and checked against Fux's printed interval figures and Mann 1965)",
+      "sources": [
+        "Fux 1725 p.84 (clefs change: soprano, alto, tenor)",
+        "Fux/Mann p.75 Fig.96"
+      ],
+      "profile": "fux-literal",
+      "final": "A",
+      "cf": "lower",
+      "voices": {
+        "upper": "B4 C5",
+        "middle": "G4 E4",
+        "lower": "E3 A3"
+      },
+      "fragment": true,
+      "expect": []
+    },
+    {
+      "id": "X-FUX3-ILL-FIG98B",
+      "description": "Joseph's second example of Fig.98, over the same rising bass. Aloys finds nothing wrong but the rising sixths on the downbeats (bars 2-4), which 'sound rather harsh' (p.77); the checker has no rule for that. No cantus: the bass is taken as the given voice.",
+      "provenance": "source exemplar (public-domain 1725 music, read from the 1725 plates (Ex.II) and checked against Fux's printed interval figures and Mann 1965)",
+      "sources": [
+        "Fux 1725 p.85",
+        "Fux/Mann p.76 Fig.98 (second example)"
+      ],
+      "profile": "fux-literal",
+      "final": "C",
+      "cf": "lower",
+      "voices": {
+        "upper": "G3 B3 C4 D4 D4 C4",
+        "middle": "E3 F3 G3 A3 B3 C4",
+        "lower": "C3 D3 E3 F3 G3 C3"
+      },
+      "expect": [
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "at": 1,
+          "voices": "upper"
+        }
+      ]
+    },
+    {
+      "id": "X-FUX3-ILL-FIG102",
+      "description": "Joseph's amendment of Fig.101 bars 7-11: the bass goes from F to the high C by contrary motion (Fig.102). Aloys rejects it: two hidden progressions of the same kind follow at once (bars 9-10 and 10-11), the tenor and bass meet in a unison in bar 9, and the bass leaves the five lines (pp.78-79). Bars 1-6 as Fig.101.",
+      "provenance": "source exemplar (public-domain 1725 music, read from the 1725 plates (Ex.II) and checked against Fux's printed interval figures and Mann 1965)",
+      "sources": [
+        "Fux 1725 p.87",
+        "Fux/Mann p.78 Fig.102"
+      ],
+      "profile": "fux-literal",
+      "final": "D",
+      "cf": "upper",
+      "voices": {
+        "upper": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+        "middle": "F3 A3 C4 A3 B3 D4 C4 E4 D4 C#4 D4",
+        "lower": "D3 D3 A3 F3 E3 D3 F3 C4 D4 A3 D3"
+      },
+      "expect": [
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "at": 1,
+          "voices": "middle"
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "at": 1,
+          "voices": "lower"
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+          "severity": "suggestion",
+          "at": 6,
+          "voices": "lower"
+        },
+        {
+          "rule": "MEL.LEAP.RECOVERY",
+          "severity": "suggestion",
+          "at": 7,
+          "voices": "lower"
+        },
+        {
+          "rule": "T3.PERFECT.DIRECT",
+          "severity": "suggestion",
+          "at": 9,
+          "voices": "lower-upper"
+        },
+        {
+          "rule": "T3.VERT.UNISON",
+          "severity": "suggestion",
+          "at": 9,
+          "voices": "lower-middle"
+        }
+      ]
+    },
+    {
+      "id": "X-FUX3-ILL-FIG103",
+      "description": "Joseph's second try at Fig.101 bars 7-11 (Fig.103): 'even less acceptable', because the bass leaps a seventh from C down to D (p.79). Bars 1-6 as Fig.101.",
+      "provenance": "source exemplar (public-domain 1725 music, read from the 1725 plates (Ex.II) and checked against Fux's printed interval figures and Mann 1965)",
+      "sources": [
+        "Fux 1725 p.88",
+        "Fux/Mann p.79 Fig.103"
+      ],
+      "profile": "fux-literal",
+      "final": "D",
+      "cf": "upper",
+      "voices": {
+        "upper": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+        "middle": "F3 A3 C4 A3 B3 D4 C4 E4 D4 C#4 D4",
+        "lower": "D3 D3 A3 F3 E3 D3 F3 C4 D3 A3 D3"
+      },
+      "expect": [
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "at": 1,
+          "voices": "middle"
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "at": 1,
+          "voices": "lower"
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+          "severity": "suggestion",
+          "at": 6,
+          "voices": "lower"
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "at": 6,
+          "voices": "lower"
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "suggestion",
+          "at": 6,
+          "voices": "lower"
+        },
+        {
+          "rule": "MEL.INTERVAL.FORBIDDEN",
+          "severity": "error",
+          "at": 8,
+          "voices": "lower"
+        }
+      ]
+    },
+    {
+      "id": "X-FUX3-ILL-FIG135",
+      "description": "Fig.135, 'without ligatures': the consonances that Fig.136's ligatures delay (bars 2-5; Fux opens the middle voice with a half rest and a half-note E, left out here). A fragment.",
+      "provenance": "source exemplar (public-domain 1725 music, read from the 1725 plates (Ex.II) and checked against Fux's printed interval figures and Mann 1965)",
+      "sources": [
+        "Fux 1725 p.103 ('Sine Ligatura')",
+        "Fux/Mann p.94 Fig.135"
+      ],
+      "profile": "fux-literal",
+      "final": "C",
+      "cf": "lower",
+      "voices": {
+        "upper": "F4 E4 D4 C4",
+        "middle": "D4 C4 B3 C4",
+        "lower": "D3 E3 G3 C3"
+      },
+      "fragment": true,
+      "expect": [
+        {
+          "rule": "T3.VERT.UNISON",
+          "severity": "suggestion",
+          "at": 4,
+          "voices": "middle-upper"
+        }
+      ]
+    },
+    {
+      "id": "X-FUX3-ILL-FIG138",
+      "description": "Fig.138: Fig.137 with the bass's ligatures removed. Fux gives it as a faulty example: successive fifths between the outer voices (p.95).",
+      "provenance": "source exemplar (public-domain 1725 music, read from the 1725 plates (Ex.II) and checked against Fux's printed interval figures and Mann 1965)",
+      "sources": [
+        "Fux 1725 p.104",
+        "Fux/Mann p.95 Fig.138"
+      ],
+      "profile": "fux-literal",
+      "final": "D",
+      "cf": "upper",
+      "voices": {
+        "upper": "E4 D4 C4 B3 A3",
+        "middle": "C4 B3 A3 G3 F3",
+        "lower": "A3 G3 F3 E3 D3"
+      },
+      "fragment": true,
+      "expect": [
+        {
+          "rule": "T3.PERFECT.PARALLEL",
+          "severity": "error",
+          "at": 1,
+          "voices": "lower-upper"
+        },
+        {
+          "rule": "T3.PERFECT.PARALLEL",
+          "severity": "error",
+          "at": 2,
+          "voices": "lower-upper"
+        },
+        {
+          "rule": "T3.PERFECT.PARALLEL",
+          "severity": "error",
+          "at": 3,
+          "voices": "lower-upper"
+        },
+        {
+          "rule": "T3.PERFECT.PARALLEL",
+          "severity": "error",
+          "at": 4,
+          "voices": "lower-upper"
+        }
+      ]
+    }
+  ]
+}

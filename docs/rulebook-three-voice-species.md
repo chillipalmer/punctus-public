@@ -92,6 +92,7 @@ Layer 1 with `s5_reference` (Fux p.104: nothing new). `T3.TRIAD.SHARE` (half the
 | `T3S.CAD.DIM_FIFTH` | `cadence_dim_fifth` | The moving bass resolves its last dissonance onto the leading tone a semitone below the final, a diminished fifth below a whole note (the two-voice resolution or weak-dissonance finding is replaced by this one) | Figs.123, 144, 151, 156 [S-ex] (Q117) |
 | `T3.CAD.CLAUSULA` | `clausula_bass_step` when the bass steps down to the final; error otherwise | No pair of voices closes by contrary steps onto the final | Fig.125 (mode on E, cantus in the bass, closing on the fifth and the major third) [S-ex] (Q114) |
 | `CP1.MODE.FICTA_NONCADENTIAL` | `ficta_step_up` when the raised note rises a semitone | A raised note inside the line, as Fux writes it (C♯ to D, G♯ to A) | Figs.130, 131, 133, 154, 155, 158, 159 [S-ex] (Q118) |
+| `T3S.WHOLE.PEDAL_PASSING` | `pedal_passing` | Over a bass held for three bars, the other whole-note voice passes by step through a dissonance with it, as in the third species; otherwise `T3.VERT.DISSONANT` | Fux p.98, Fig.142 bar 4; Mann n.3 p.98 [S] (Q260, `fux-leftovers.md` §2.3) |
 | `T3S.WHOLE.FOURTH` | `whole_fourth` | The two whole-note voices a fourth apart on a downbeat, consonant only while the moving voice lies below | Mann n.4 p.92 [S-ed] (Q121) |
 | `T3.VERT.DISSONANT` | error | The two whole-note voices dissonant at a vertical, reckoned from its bass | Fux p.88 [S] |
 
@@ -109,6 +110,7 @@ Layer 1 with `s5_reference` (Fux p.104: nothing new). `T3.TRIAD.SHARE` (half the
 | `sync_rest` | off | suggestion |
 | `open_bar_rest` | suggestion | suggestion |
 | `pedal_ligature` | yes | yes |
+| `pedal_passing` | off | warning |
 | `cadence_dim_fifth` | off | warning |
 | `clausula_bass_step` | suggestion | warning |
 | `ficta_step_up` | suggestion | (warning, unchanged) |

@@ -1,0 +1,168 @@
+{
+  "version": "0.1.0",
+  "profile": "fux-literal, strict (per fixture)",
+  "notes": "Fux's shorter three-voice illustrations (Gradus 1725, Exercise II; Mann 1965 Part II), read from the 1725 plates and checked against Fux's printed interval figures and Mann. 'voices' holds the upper, middle and lower parts in scientific pitch; 'cf' names the given voice (the stepwise bass where Fux gives no cantus). One voice moves, written as fixtures/three-voice-species.json. Checked by tools/t3s_reference.py (docs/fux-leftovers.md section 2).",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-13",
+      "change": "First set: Figs.136, 137, 142 (fux-literal and strict), 145."
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "X-FUX3-ILL-FIG136",
+      "description": "Fig.136, 'with ligatures': the middle voice's 9-8, 7-6 and 4-3 delay the consonances of Fig.135, and the third voice keeps the same consonance it would have had without them (p.94). No cantus: the bass is taken as the given voice. Fux-literal must raise no error.",
+      "provenance": "source exemplar (public-domain 1725 music, read from the 1725 plates (Ex.II) and checked against Fux's printed interval figures and Mann 1965)",
+      "sources": [
+        "Fux 1725 p.103 ('Cum Ligatura')",
+        "Fux/Mann p.94 Fig.136"
+      ],
+      "profile": "fux-literal",
+      "final": "C",
+      "species": 4,
+      "cf": "lower",
+      "voices": {
+        "upper": "G4 F4 E4 D4 C4",
+        "middle": "r/2 E4/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 B3/2 | C4/1",
+        "lower": "C3 D3 E3 G3 C3"
+      },
+      "expect": []
+    },
+    {
+      "id": "X-FUX3-ILL-FIG137",
+      "description": "Fig.137: ligatures in the bass (2-3 suspensions) under fifths with the upper voice on every resolution. Approved by the masters, while the same notes without the ligatures (Fig.138) are wrong (pp.95-97). A fragment; fux-literal must raise no error.",
+      "provenance": "source exemplar (public-domain 1725 music, read from the 1725 plates (Ex.II) and checked against Fux's printed interval figures and Mann 1965)",
+      "sources": [
+        "Fux 1725 p.104",
+        "Fux/Mann p.95 Fig.137"
+      ],
+      "profile": "fux-literal",
+      "final": "D",
+      "species": 4,
+      "cf": "upper",
+      "voices": {
+        "upper": "E4 D4 C4 B3 A3",
+        "middle": "C4 B3 A3 G3 F3",
+        "lower": "r/2 A3/2 | ~/2 G3/2 | ~/2 F3/2 | ~/2 E3/2 | ~/2 D3/2"
+      },
+      "fragment": true,
+      "expect": []
+    },
+    {
+      "id": "X-FUX3-ILL-FIG142",
+      "description": "Fig.142: over a held bass (pedal point) a ligature may consist of dissonances only, and 'is not only correct but even very beautiful' (p.98): 7-6 against the descending middle voice, with the middle voice's fourth over the pedal (bar 4) as in third species. A fragment; fux-literal must raise no error.",
+      "provenance": "source exemplar (public-domain 1725 music, read from the 1725 plates (Ex.II) and checked against Fux's printed interval figures and Mann 1965)",
+      "sources": [
+        "Fux 1725 p.107",
+        "Fux/Mann p.99 Fig.142"
+      ],
+      "profile": "fux-literal",
+      "final": "G",
+      "species": 4,
+      "cf": "lower",
+      "voices": {
+        "upper": "r/2 D5/2 | ~/2 C5/2 | ~/2 B4/2 | ~/2 A4/2 | ~/2 G4/2",
+        "middle": "B3 E4 D4 C4 B3",
+        "lower": "G3 G3 G3 G3 G3"
+      },
+      "fragment": true,
+      "expect": []
+    },
+    {
+      "id": "X-FUX3-ILL-FIG145",
+      "description": "Fig.144 as Aloys would have begun it (Fig.145): instead of a whole bar's rest the bass enters on the second half of bar 1, and the tenor, below it, serves as the bass for that bar (p.100). Fux-literal must raise no error.",
+      "provenance": "source exemplar (public-domain 1725 music, read from the 1725 plates (Ex.II) and checked against Fux's printed interval figures and Mann 1965)",
+      "sources": [
+        "Fux 1725 p.108",
+        "Fux/Mann p.100 Figs.144-145"
+      ],
+      "profile": "fux-literal",
+      "final": "D",
+      "species": 4,
+      "cf": "upper",
+      "voices": {
+        "upper": "D4 F4 E4 D4 G4 F4 A4 G4 F4 E4 D4",
+        "middle": "D3 D4 G3 G3 B3 A3 F3 C4 A3 G3 F#3",
+        "lower": "r/2 F3/2 | ~/2 D3/2 | ~/2 C3/2 | ~/2 B2/2 | ~/2 E3/2 | ~/2 D3/2 | ~/2 F3/2 | ~/2 E3/2 | ~/2 D3/2 | ~/2 C#3/2 | D3/1"
+      },
+      "expect": [
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "at": 1,
+          "voices": "lower"
+        },
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "at": 1,
+          "voices": "middle"
+        },
+        {
+          "rule": "MEL.LEAP.RECOVERY",
+          "severity": "suggestion",
+          "at": 2,
+          "voices": "middle"
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "suggestion",
+          "at": 5,
+          "voices": "middle"
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "at": 6,
+          "voices": "middle"
+        },
+        {
+          "rule": "T3.CLOSE.MAJOR_THIRD",
+          "severity": "info",
+          "at": 11,
+          "voices": "lower-middle"
+        }
+      ]
+    },
+    {
+      "id": "X-FUX3-ILL-FIG142-STRICT",
+      "description": "Fig.142 under strict: the middle voice's passing fourth over the pedal is a warning (T3S.WHOLE.PEDAL_PASSING, Q260).",
+      "provenance": "source exemplar (public-domain 1725 music, read from the 1725 plates (Ex.II) and checked against Fux's printed interval figures and Mann 1965)",
+      "sources": [
+        "Fux 1725 p.107",
+        "Fux/Mann p.99 Fig.142"
+      ],
+      "profile": "strict",
+      "final": "G",
+      "species": 4,
+      "cf": "lower",
+      "voices": {
+        "upper": "r/2 D5/2 | ~/2 C5/2 | ~/2 B4/2 | ~/2 A4/2 | ~/2 G4/2",
+        "middle": "B3 E4 D4 C4 B3",
+        "lower": "G3 G3 G3 G3 G3"
+      },
+      "fragment": true,
+      "expect": [
+        {
+          "rule": "CP4.SUSP.CHAIN",
+          "severity": "suggestion",
+          "at": 2,
+          "voices": "middle-upper"
+        },
+        {
+          "rule": "T3S.WHOLE.FOURTH",
+          "severity": "suggestion",
+          "at": 4,
+          "voices": "lower-middle"
+        },
+        {
+          "rule": "T3S.WHOLE.PEDAL_PASSING",
+          "severity": "warning",
+          "at": 4,
+          "voices": "lower-middle"
+        }
+      ]
+    }
+  ]
+}
