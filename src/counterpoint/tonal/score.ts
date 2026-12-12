@@ -13,8 +13,35 @@ import type { ResolvedProfile } from "../profiles";
 import { RULES } from "../rules";
 import type { Finding, RawFinding, Severity } from "../types";
 import { isRootless, isSixFour, label, readings, type Reading } from "./harmony";
-import { keyOf } from "./key";
+import { keyOf, parseKey, type Key } from "./key";
+import { analyseModulation, chordPcs, keyedLabel, keyShort, type KeyedReading } from "./modulation";
 import { analyseTonal, harmonyPrefixCost, type SeverityOf, type Strength } from "./rules";
+
+/** A modulating exercise's key plan (rulebook-tonal-modulation.md), or null for one key. */
+export function keyPlan(score: Score): Key[] | null {
+  const keys = score.context?.keys;
+  return keys && keys.length > 1 ? keys.map((k) => keyOf(parseKey(k))) : null;
+}
+
+/** Is this a modulating exercise (a key plan of two keys or more)? */
+export const isModulating = (score: Score): boolean => (score.context?.keys?.length ?? 0) > 1;
+
+/**
+ * The numerals of a modulating exercise: a key name where a key begins ("C: I"), a pivot as both
+ * readings with the new key's name ("I=G: IV"), as Kennan prints Ex.6 (p.54).
+ */
+export function keyedNumerals(plan: readonly Key[], path: readonly KeyedReading[]): string[] {
+  return path.map((c, i) => {
+    const prev = i > 0 ? path[i - 1] : undefined;
+    const lbl = keyedLabel(c);
+    if (c.pivot && c.reading) {
+      const [a, b] = lbl.split("=");
+      return `${a}=${keyShort(plan[c.region + 1] as Key)}: ${b}`;
+    }
+    const starts = !prev || (prev.region !== c.region && !prev.pivot);
+    return starts ? `${keyShort(plan[c.region] as Key)}: ${lbl}` : lbl;
+  });
+}
 
 export const TONAL_RULE_VERSION = "0.2.0";
 
@@ -57,6 +84,8 @@ export interface TonalAnalysis {
   deferred: { ruleId: string; needs: string }[];
   /** The reading per beat (null: no reading yet). */
   reading: (Reading | null)[];
+  /** A modulating exercise: the numerals with keys and pivots (keyedNumerals), once complete. */
+  labels?: string[];
   unsupported?: string;
 }
 
@@ -129,19 +158,34 @@ export function analyseTonalScore(score: Score, profile: ResolvedProfile): Tonal
     }
   }
 
-  const r = analyseTonal(
-    {
-      key,
-      strength: strengths(score, ctx.cantusVoice),
-      cf: ctx.cf,
-      cpt: ctx.cpt,
-      cfPosition: ctx.cfPosition,
-      fragment: ctx.fragment,
-      pins: pinsOf(ctx.cantusVoice),
-      chromatic: score.context?.chromatic ?? false,
-    },
-    sev,
-  );
+  const plan = keyPlan(score);
+  const inputBase = {
+    strength: strengths(score, ctx.cantusVoice),
+    cf: ctx.cf,
+    cpt: ctx.cpt,
+    cfPosition: ctx.cfPosition,
+    fragment: ctx.fragment,
+    pins: pinsOf(ctx.cantusVoice),
+  };
+  const m = plan ? analyseModulation({ ...inputBase, plan, chromatic: true }, sev) : null;
+  const r = m
+    ? {
+        findings: m.findings,
+        reading: m.reading ? m.reading.map((c) => c.reading) : null,
+      }
+    : analyseTonal(
+        {
+          key,
+          strength: strengths(score, ctx.cantusVoice),
+          cf: ctx.cf,
+          cpt: ctx.cpt,
+          cfPosition: ctx.cfPosition,
+          fragment: ctx.fragment,
+          pins: pinsOf(ctx.cantusVoice),
+          chromatic: score.context?.chromatic ?? false,
+        },
+        sev,
+      );
   for (const f of r.findings) {
     const melodicOnly =
       f.rule.startsWith("TN.MEL.") ||
@@ -169,6 +213,13 @@ export function analyseTonalScore(score: Score, profile: ResolvedProfile): Tonal
   }
   const deferred =
     r.reading === null && !ctx.fragment ? [{ ruleId: "TN.HARM", needs: "every beat" }] : [];
+  if (plan)
+    return {
+      findings,
+      deferred,
+      reading: r.reading ?? ctx.cf.map(() => null),
+      ...(m?.reading ? { labels: keyedNumerals(plan, m.reading) } : {}),
+    };
   return { findings, deferred, reading: r.reading ?? partialReading(score, profile) };
 }
 
@@ -241,7 +292,7 @@ export function tonalPrefixDead(
   filled: number,
   avoid: readonly Severity[],
 ): boolean {
-  if (filled < 2 || score.frame.kind !== "key") return false;
+  if (filled < 2 || score.frame.kind !== "key" || keyPlan(score)) return false;
   const built = buildContext(score);
   if (!built.ok || built.ctx.kind !== "counterpoint") return false;
   const ctx = built.ctx;
@@ -279,6 +330,8 @@ export function pinOptions(score: Score, beat: number): PinOption[] {
   const lo = lower[beat];
   const hi = upper[beat];
   if (!lo || !hi) return [];
+  const plan = keyPlan(score);
+  if (plan) return keyedPinOptions(plan, lo, hi);
   const key = keyOf(score.frame);
   const seen = new Set<string>();
   const out: (PinOption & { pref: number })[] = [];
@@ -296,4 +349,46 @@ export function pinOptions(score: Score, beat: number): PinOption[] {
     out.push({ label: l, pref: r.pref, ...(note ? { note } : {}) });
   }
   return out.sort((a, b) => a.pref - b.pref).map(({ pref: _p, ...o }) => (void _p, o));
+}
+
+/**
+ * A modulating exercise's pin menu: the readings in each key of the plan, with the keys they
+ * belong to, then the pivots between neighbouring keys, written old=new (rulebook-tonal-modulation.md
+ * §2, Q180).
+ */
+function keyedPinOptions(plan: readonly Key[], lo: Pitch, hi: Pitch): PinOption[] {
+  const plain = new Map<string, { pref: number; keys: string[] }>();
+  const pivots: (PinOption & { pref: number })[] = [];
+  const seenPivot = new Set<string>();
+  plan.forEach((key, r) => {
+    for (const x of readings(key, lo, hi, true)) {
+      const l = label(x);
+      const e = plain.get(l) ?? { pref: x.pref, keys: [] };
+      if (!e.keys.includes(keyShort(key))) e.keys.push(keyShort(key));
+      e.pref = Math.min(e.pref, x.pref);
+      plain.set(l, e);
+    }
+    const next = plan[r + 1];
+    if (!next) return;
+    for (const a of readings(key, lo, hi, false))
+      for (const b of readings(next, lo, hi, false)) {
+        if (chordPcs(key, a.chord) !== chordPcs(next, b.chord)) continue;
+        const l = `${label(a)}=${label(b)}`;
+        if (seenPivot.has(l)) continue;
+        seenPivot.add(l);
+        pivots.push({
+          label: l,
+          pref: (a.pref + b.pref) / 2,
+          note: `pivot, ${keyShort(key)} to ${keyShort(next)}`,
+        });
+      }
+  });
+  const out = [...plain].map(([l, e]) => ({
+    label: l,
+    pref: e.pref,
+    note: `in ${e.keys.join(" or ")}`,
+  }));
+  return [...out.sort((a, b) => a.pref - b.pref), ...pivots.sort((a, b) => a.pref - b.pref)].map(
+    ({ pref: _p, ...o }) => (void _p, o),
+  );
 }

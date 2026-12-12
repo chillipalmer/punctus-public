@@ -37,6 +37,8 @@ export interface CantusEntry extends Starter {
    * applied chords and the Neapolitan, and allow chromatic notes.
    */
   chromatic?: boolean;
+  /** A modulating cantus (rulebook-tonal-modulation.md): its key plan, the first = `key`. */
+  keys?: readonly string[];
   origin: "historical" | "original";
   /** Originals are checked by the rules and the solver, and still need a teacher's review. */
   teacherReviewed: boolean;

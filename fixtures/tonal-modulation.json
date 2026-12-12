@@ -1,5 +1,5 @@
 {
- "version": "0.1.0",
+ "version": "0.2.0",
  "profile": "kennan-tonal-1to1",
  "notes": "Modulating tonal note-against-note (Kennan ch.5 pp.53-54), two voices. Format as tonal-chromatic.json, plus 'keys' (the key plan, e.g. 'C major>G major'; 'key' is the home key) and 'keyAnalysis' (the key each beat is read in; a pivot as 'C/G'). Checked by tools/tnm_reference.py (docs/rulebook-tonal-modulation.md). All fixtures are original.",
  "changelog": [
@@ -7,6 +7,11 @@
    "version": "0.1.0",
    "date": "2026-12-12",
    "change": "First modulation set: four original modulating cantus (KM1-KM4) with models, one fault per new rule, a cross relation at the turn, pins."
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-12-12",
+   "change": "Models for KM5-KM8 (G>e, d>a, F>C, e>G>e), the kept answers of the app's modulating exercises, found by tnm_reference.py --search."
   }
  ],
  "fixtures": [
@@ -145,6 +150,91 @@
    "expect": [],
    "analysis": "I vii°6/V V=I V65 I ii I6 I V6 vi V6 V I",
    "keyAnalysis": "D D D/A A A A A A A A A A A"
+  },
+  {
+   "id": "M1-KM5-MODEL",
+   "description": "KM5 (G major to E minor, the relative minor, cantus above, original): G holds until the pivot IV6=VI6 on beat 14; the bass's D#3 then makes V6 of E minor and the cantus's D#4 its V again before i (Kennan p.140: vi as a goal of the major key).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.140"
+   ],
+   "key": "G major",
+   "keys": "G major>E minor",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "G4 B4 A4 D5 | C5 B4 A4 C5 | B4 A4 G4 B4 | A4 G4 F#4 D#4 | E4",
+   "cpt": "B3 D4 C4 B3 | A3 G3 F#3 E3 | G3 A3 B3 E3 | F#3 E3 D#3 B3 | E3",
+   "expect": [],
+   "analysis": "I6 I64 ii6 iii ii vi6 V6 IV6 I ii I6 vi V6 IV6=VI6 V6 V i",
+   "keyAnalysis": "G G G G G G G G G G G G G G/e e e e"
+  },
+  {
+   "id": "M1-KM6-MODEL",
+   "description": "KM6 (D minor to A minor, the minor dominant, cantus below, original): pivot i=iv on beat 7, then G#4 as vii°6 of A minor and the cadence ii6 V i (Kennan p.140: v as a goal of the minor key).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.140"
+   ],
+   "key": "D minor",
+   "keys": "D minor>A minor",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "chromatic": true,
+   "cf": "D3 F3 E3 | D3 Bb2 A2 | D3 C3 B2 | C3 D3 E3 | A2",
+   "cpt": "A4 D5 C5 | Bb4 G4 A4 | F4 G4 G#4 | G4 F#4 G#4 | A4",
+   "expect": [],
+   "analysis": "i i6 VII6 iv64 iv6 V i=iv III vii°6 III ii6 V i",
+   "keyAnalysis": "d d d d d d d/a a a a a a a"
+  },
+  {
+   "id": "M1-KM7-MODEL",
+   "description": "KM7 (F major to C major, cantus above, original): pivot I=IV on beat 7, the cantus's B4 over D3 as vii°6 of C, then V6 I V I (Kennan p.81: major to its dominant).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.81"
+   ],
+   "key": "F major",
+   "keys": "F major>C major",
+   "metre": "3/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "A4 G4 F4 | Bb4 A4 G4 | A4 B4 C5 | G4 E4 D4 | C4",
+   "cpt": "F3 G3 A3 | G3 F3 E3 | F3 D3 C3 | B2 C3 G3 | C3",
+   "expect": [
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 12
+    }
+   ],
+   "analysis": "I ii I6 ii vi6 V6 I=IV vii°6 I V6 I V I",
+   "keyAnalysis": "F F F F F F F/C C C C C C C"
+  },
+  {
+   "id": "M1-KM8-MODEL",
+   "description": "KM8 (E minor to G major and back, cantus below, original): pivot III6=I6 on beat 2, V I in G on the strong beat 7, then vii°=ii° on beat 15 back to E minor with D#4 over B2 as V (Kennan p.140: III as the minor key's goal, then home).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.81",
+    "Kennan p.140"
+   ],
+   "key": "E minor",
+   "keys": "E minor>G major>E minor",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "chromatic": true,
+   "cf": "E3 B2 C3 A2 | B2 D3 G2 E3 | C3 A2 B2 G2 | A2 C3 F#2 B2 | E2",
+   "cpt": "G4 D4 E4 F#4 | G4 F#4 G4 C4 | A4 F#4 D4 G4 | F#4 E4 F#4 D#4 | E4",
+   "expect": [
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 7
+    }
+   ],
+   "analysis": "i III6=I6 IV vii°6 I6 V I IV6 ii6 vii°6 iii I vii°6 IV vii°=ii° V i",
+   "keyAnalysis": "e e/G G G G G G G G G G G G G G/e e e"
   },
   {
    "id": "M1-DIRECT",

@@ -587,8 +587,31 @@ export function ScoreView({
   );
 }
 
-/** "V65" as figures: the inversion digits set apart, so I64 reads as I with 6 over 4. */
-function numeralText(label: string) {
+/**
+ * "V65" as figures: the inversion digits set apart, so I64 reads as I with 6 over 4. In a
+ * modulating exercise a key name leads the beat where a key begins ("G: V"), and a pivot stacks
+ * its two readings, the old key's over the new one's ("I" over "G: IV"), as Kennan prints Ex.6.
+ */
+function numeralText(label: string): React.ReactNode {
+  const pivot = /^([^=:]+)=([^:]+): (.+)$/.exec(label);
+  if (pivot)
+    return (
+      <span className="pivot-stack" data-testid="pivot">
+        <span>{numeralText(pivot[1] as string)}</span>
+        <span>
+          <span className="key-label">{pivot[2]}:</span>
+          {numeralText(pivot[3] as string)}
+        </span>
+      </span>
+    );
+  const keyed = /^([^:=]+): (.+)$/.exec(label);
+  if (keyed)
+    return (
+      <>
+        <span className="key-label">{keyed[1]}:</span>
+        {numeralText(keyed[2] as string)}
+      </>
+    );
   const m = /^([ivIV]+°?)(\d*)$/.exec(label);
   if (!m) return label;
   const [, name, fig = ""] = m;

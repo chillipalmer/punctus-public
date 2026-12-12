@@ -32,6 +32,8 @@ export interface TonalFixture {
   sync?: boolean;
   /** A chromatic exercise (rulebook-tonal-chromatic.md). */
   chromatic?: boolean;
+  /** A modulating exercise's key plan (rulebook-tonal-modulation.md): "C major>G major". */
+  keys?: string;
 }
 
 /** "4/4", "3/4", "2/2", "4/2", "C" as a metre counted in bars (model/types.ts Metre). */
@@ -144,6 +146,9 @@ export function tonalFixtureToScore(f: TonalFixture, profileVersion = "0.6.0"): 
       cantusVoiceId: "cf",
       fragment: f.fragment ?? false,
       ...(f.chromatic ? { chromatic: true } : {}),
+      ...(f.keys && f.keys.includes(">")
+        ? { keys: f.keys.split(">").map((k) => k.trim()), chromatic: true }
+        : {}),
       practiceMode: "guided",
       instructions: { text: "" },
       provenance: { origin: "curated" },

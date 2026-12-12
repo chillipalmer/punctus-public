@@ -310,7 +310,7 @@ class Mod:
         states = {}
         for c in cands[0]:
             if c.region == 0 and c.pivot is None:
-                states[(None, c, (False, False))] = (own_cost(c, 0), [c])
+                states[(None, c, (False, False))] = (own_cost(c, 0) + trans_pref(None, self.view(c, 0, 0)), [c])
         for i in range(1, n + 1):
             new = {}
             for (a, b, fl), (cs, path) in states.items():

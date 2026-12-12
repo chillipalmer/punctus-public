@@ -260,6 +260,22 @@
       "enabled": true,
       "severity": "error"
     },
+    "TN.MOD.PIVOT": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.MOD.CADENCE": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.MOD.CONFIRM": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TN.MOD.PLAN": {
+      "enabled": true,
+      "severity": "error"
+    },
     "TN.HARM.HELD": {
       "enabled": true,
       "cases": {
