@@ -1,0 +1,337 @@
+{
+ "version": "0.1.0",
+ "profile": "kennan-tonal-1to1",
+ "notes": "Modulating tonal note-against-note (Kennan ch.5 pp.53-54), two voices. Format as tonal-chromatic.json, plus 'keys' (the key plan, e.g. 'C major>G major'; 'key' is the home key) and 'keyAnalysis' (the key each beat is read in; a pivot as 'C/G'). Checked by tools/tnm_reference.py (docs/rulebook-tonal-modulation.md). All fixtures are original.",
+ "changelog": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-12",
+   "change": "First modulation set: four original modulating cantus (KM1-KM4) with models, one fault per new rule, a cross relation at the turn, pins."
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "M1-KM1-MODEL",
+   "description": "KM1 (C major to G major, cantus above, original): the pivot is I=IV on beat 4, the last chord the keys share before the cantus's F#, as in Kennan's Ex.6 (p.54); V I in G, then the final cadence ii6 V I in G.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.53-54"
+   ],
+   "key": "C major",
+   "keys": "C major>G major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "E4 D4 C4 E4 | F#4 G4 A4 B4 | C5 B4 A4 F#4 | G4",
+   "cpt": "C3 G3 A3 C3 | D3 B2 C3 G3 | E3 G3 C3 D3 | G2",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 7
+    }
+   ],
+   "analysis": "I V vi I=IV V I6 ii6 I IV6 I ii6 V I",
+   "keyAnalysis": "C C C C/G G G G G G G G G G"
+  },
+  {
+   "id": "M1-KM1-LATE",
+   "description": "KM1 with another counterpoint: the cantus's F# is read as V/V in C (a tonicization) until a late pivot vi6=ii6 on beat 11. G is established only by the final cadence; no fault (rulebook §2).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.54"
+   ],
+   "key": "C major",
+   "keys": "C major>G major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "E4 D4 C4 E4 | F#4 G4 A4 B4 | C5 B4 A4 F#4 | G4",
+   "cpt": "C3 D3 E3 C3 | D3 B2 C3 D3 | C3 D3 C3 D3 | G3",
+   "expect": [],
+   "analysis": "I ii I6 I V/V V6 vi6 vii°6 I vii°6 vi6=ii6 V I",
+   "keyAnalysis": "C C C C C C C C C C C/G G G"
+  },
+  {
+   "id": "M1-KM2-MODEL",
+   "description": "KM2 (A minor to C major, the relative major, cantus below, original): pivot iv6=ii6 on beat 5, then V I in C and the final cadence. C major has no note A minor lacks, so TN.MOD.CONFIRM does not apply.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.81",
+    "Kennan p.140"
+   ],
+   "key": "A minor",
+   "keys": "A minor>C major",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "chromatic": true,
+   "cf": "A3 D3 E3 | A3 F3 G3 | C3 F3 D3 | E3 F3 G3 | C3",
+   "cpt": "C4 A4 G#4 | A4 D5 B4 | C5 A4 F4 | C5 A4 B4 | C5",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 7
+    }
+   ],
+   "analysis": "i iv V i iv6=ii6 V I IV ii I6 IV V I",
+   "keyAnalysis": "a a a a a/C C C C C C C C C"
+  },
+  {
+   "id": "M1-KM3-MODEL",
+   "description": "KM3 (C major to G major and back, cantus above, original): pivot I=IV on beat 4, the cantus's F#4 G4 make V I in G on the strong beat 9, which is also the pivot back (I=V); the bass's F3 on beat 11 confirms C before the final cadence.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.54",
+    "Kennan p.81",
+    "Kennan p.140"
+   ],
+   "key": "C major",
+   "keys": "C major>G major>C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "E4 G4 F4 E4 | A4 B4 A4 F#4 | G4 B4 A4 G4 | F4 E4 F4 D4 | C4",
+   "cpt": "E3 C3 D3 C3 | C4 B3 C4 D4 | G3 D3 F3 E3 | D3 E3 D3 G3 | C3",
+   "expect": [
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 8
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 16
+    }
+   ],
+   "analysis": "I6 I ii I=IV ii6 iii ii6 V I=V vii°6 IV iii ii iii ii V I",
+   "keyAnalysis": "C C C C/G G G G G G/C C C C C C C C C"
+  },
+  {
+   "id": "M1-KM4-MODEL",
+   "description": "KM4 (D major to A major, cantus below, original): G#4 first as vii°6/V in D, the pivot V=I on beat 3, then the cantus's G# as V6 of A.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.81"
+   ],
+   "key": "D major",
+   "keys": "D major>A major",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "chromatic": true,
+   "cf": "D4 B3 A3 | G#3 A3 B3 | C#4 A3 G#3 | F#3 G#3 E3 | A3",
+   "cpt": "F#4 G#4 A4 | D5 C#5 B4 | A4 C#5 B4 | C#5 B4 G#4 | A4",
+   "expect": [],
+   "analysis": "I vii°6/V V=I V65 I ii I6 I V6 vi V6 V I",
+   "keyAnalysis": "D D D/A A A A A A A A A A A"
+  },
+  {
+   "id": "M1-DIRECT",
+   "description": "TN.MOD.PIVOT: C major ii (D F A) straight to V of G (D F# A), with no chord the keys share between them (Kennan p.54: common-chord modulation 'by far the most frequent').",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.54"
+   ],
+   "key": "C major",
+   "keys": "C major>G major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "chromatic": true,
+   "cf": "C3 G2 A2 F2 | G2 C3 D3 D3 | G2",
+   "cpt": "E4 B3 C4 D4 | B3 C4 F4 F#4 | G4",
+   "expect": [
+    {
+     "rule": "TN.MOD.PIVOT",
+     "severity": "error",
+     "beat": 8
+    }
+   ],
+   "analysis": "I V vi ii6 V I ii V I",
+   "keyAnalysis": "C C C C C C C G G"
+  },
+  {
+   "id": "M1-NO-CADENCE",
+   "description": "TN.MOD.CADENCE: C to G and back, but G is left (pivot IV64=I64 on beat 8) before any V-I in G on a strong beat; the cantus's F#4 G4 falls on beats 7-8 (Kennan p.54: 'the new key being established by a cadence').",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.54"
+   ],
+   "key": "C major",
+   "keys": "C major>G major>C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "E4 F4 G4 A4 | B4 A4 F#4 G4 | A4 F4 E4 D4 | C4",
+   "cpt": "C3 D3 C3 F3 | E3 F#3 A3 G3 | F3 D3 C3 G3 | C3",
+   "expect": [
+    {
+     "rule": "TN.MOD.CADENCE",
+     "severity": "error",
+     "beat": 8
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 12
+    }
+   ],
+   "analysis": "I vii°6 I IV iii=vi V6 vii°6 IV64=I64 IV V43 I V I",
+   "keyAnalysis": "C C C C C/G G G G/C C C C C C"
+  },
+  {
+   "id": "M1-NO-CONFIRM",
+   "description": "TN.MOD.CONFIRM: the plan reaches G with V=I and D-A to G, but no F# sounds anywhere in G, so nothing tells the ear the key has changed (D-A is ii of C).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.54 Ex.6"
+   ],
+   "key": "C major",
+   "keys": "C major>G major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "E4 D4 C4 E4 | G4 A4 B4 G4 | E4 C5 B4 A4 | G4",
+   "cpt": "E3 G3 A3 C4 | B3 A3 G3 B3 | C4 A3 G3 D4 | G3",
+   "expect": [
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 12
+    },
+    {
+     "rule": "TN.MOD.CONFIRM",
+     "severity": "error",
+     "beat": 13
+    }
+   ],
+   "analysis": "I6 V vi I V6 vi V V6 I IV6 V=I V I",
+   "keyAnalysis": "C C C C C C C C C C C/G G G"
+  },
+  {
+   "id": "M1-CROSS",
+   "description": "KM1 with a hasty turn: F3 in the bass on beat 11, F#4 in the cantus on beat 12. A cross relation (Kennan p.55 Ex.9), and with no shared chord between F major and D major, a direct change of key too.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.55",
+    "Kennan p.54"
+   ],
+   "key": "C major",
+   "keys": "C major>G major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "E4 D4 C4 E4 | F#4 G4 A4 B4 | C5 B4 A4 F#4 | G4",
+   "cpt": "C3 D3 E3 G3 | A3 G3 F#3 G3 | F#3 G3 F3 D3 | G3",
+   "expect": [
+    {
+     "rule": "TN.CROSS_RELATION",
+     "severity": "error",
+     "beat": 12
+    },
+    {
+     "rule": "TN.MOD.PIVOT",
+     "severity": "error",
+     "beat": 12
+    }
+   ],
+   "analysis": "I ii I6 I64 vii°6/V V V6/V V V65/V V ii6 V I",
+   "keyAnalysis": "C C C C C C C C C C C G G"
+  },
+  {
+   "id": "M1-PIN",
+   "description": "The KM1 model with the pivot pinned a beat earlier, vi=ii on beat 3: a different reading, no fault.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.54"
+   ],
+   "key": "C major",
+   "keys": "C major>G major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "E4 D4 C4 E4 | F#4 G4 A4 B4 | C5 B4 A4 F#4 | G4",
+   "cpt": "C3 G3 A3 C3 | D3 B2 C3 G3 | E3 G3 C3 D3 | G2",
+   "harmony": "_ _ vi=ii _ | _ _ _ _ | _ _ _ _ | _",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 7
+    }
+   ],
+   "analysis": "I V vi=ii IV V I6 ii6 I IV6 I ii6 V I",
+   "keyAnalysis": "C C C/G G G G G G G G G G G"
+  },
+  {
+   "id": "M1-PIN-BAD",
+   "description": "The KM1 model with a pivot pin that fits no reading: B2-G4 on beat 6 is V6 of C and I6 of G, not I=IV.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.54"
+   ],
+   "key": "C major",
+   "keys": "C major>G major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "chromatic": true,
+   "cf": "E4 D4 C4 E4 | F#4 G4 A4 B4 | C5 B4 A4 F#4 | G4",
+   "cpt": "C3 G3 A3 C3 | D3 B2 C3 G3 | E3 G3 C3 D3 | G2",
+   "harmony": "_ _ _ _ | _ I=IV _ _ | _ _ _ _ | _",
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.HARM.PIN",
+     "severity": "error",
+     "beat": 6
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 7
+    }
+   ],
+   "analysis": "I V vi I=IV V I6 ii6 I IV6 I ii6 V I",
+   "keyAnalysis": "C C C C/G G G G G G G G G G"
+  }
+ ]
+}

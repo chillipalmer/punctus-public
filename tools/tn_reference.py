@@ -580,9 +580,64 @@ def melodic_interval_rule(iv, d, chromatic=False):
     return None
 
 
+def vertical_findings(key, i, lower, upper, have, strength, n, chromatic=False):
+    """The findings of beat i that depend on its vertical and the key (not on the reading).
+    Returns [(rule, severity, beat, detail)]; empty where the beat has no two notes."""
+    out = []
+
+    def add(rule, sev, beat, detail=""):
+        out.append((rule, sev, beat, detail))
+
+    if not have[i]:
+        return out
+    lo, hi = lower[i], upper[i]
+    iv = interval(lo, hi)
+    tritone_v7 = iv.simple in (4, 5) and iv.quality in ("A", "d") and (key.is_lt(lo) or key.is_lt(hi)) and \
+        any(key.degree(p) == (3, 0) for p in (lo, hi))
+    if chromatic and not tritone_v7 and iv.simple in (4, 5) and iv.quality in ("A", "d"):
+        tritone_v7 = bool(readings(key, lo, hi, chromatic=True))   # 3-7 of an applied V7 (p.57)
+    fixes = []
+    if chromatic and not (key.in_key(lo) and key.in_key(hi)) and not readings(key, lo, hi, chromatic=True):
+        fixes = [f"{x}" for p0 in (lo, hi) if not key.in_key(p0) for x in respellings(p0)
+                 if readings(key, *((x, hi) if p0 is lo else (lo, x)), chromatic=True)]
+    if fixes:
+        add("TN.CHROM.SPELLING", "error", i + 1, f"spell as {fixes[0]}")          # p.55
+    elif classify(iv) == "dissonant" and not tritone_v7:
+        add("TN.VERT.DISSONANT", "error", i + 1, iv.name)              # p.37, p.45
+    elif chromatic and not (key.in_key(lo) and key.in_key(hi)) and not readings(key, lo, hi, chromatic=True):
+        add("TN.CHROM.UNEXPLAINED", "error", i + 1, f"{lo}-{hi}")              # p.56
+    elif key.in_key(lo) and key.in_key(hi) and not readings(key, lo, hi, chromatic=chromatic):
+        # Q79 (project owner, 2026-12-10): consonant, diatonic, yet no chord of the key
+        add("TN.HARM.NO_CHORD", "warning", i + 1, f"{lo}-{hi}")
+    if iv.simple == 8 or iv.size == 1:
+        if key.is_lt(lo):
+            add("TN.VERT.DOUBLED_LT", "error", i + 1)                  # p.24, p.37, Ex.3e
+        elif 0 < i < n - 1 and key.degree(lo)[0] not in (0, 4):
+            ok = (not strong(strength[i]) and have[i - 1] and have[i + 1]
+                  and motion(lower[i - 1], upper[i - 1], lo, hi) == "contrary"
+                  and motion(lo, hi, lower[i + 1], upper[i + 1]) == "contrary"
+                  and interval(lower[i - 1], lo).size == 2 and interval(lo, lower[i + 1]).size == 2
+                  and interval(upper[i - 1], hi).size == 2 and interval(hi, upper[i + 1]).size == 2)
+            if not ok:
+                add("TN.VERT.OCTAVE", "warning", i + 1, str(lo))      # p.37
+    if iv.simple == 5 and iv.quality == "P":
+        around = [ivx for ivx in ((interval(lower[j], upper[j]) if 0 <= j < n and have[j] else None) for j in (i - 1, i + 1))]
+        if any(a is not None and classify(a) != "imperfect" for a in around):
+            add("TN.VERT.FIFTH", "suggestion", i + 1)                  # p.37, Ex.3a-b
+    if i + 1 < n and have[i + 1]:
+        nx = interval(lower[i + 1], upper[i + 1])
+        if iv.simple == 5 and iv.quality == "d" and nx.simple == 5 and nx.quality == "P":
+            add("TN.PERFECT.DIM_TO_PERFECT", "error", i + 1)           # p.21 Ex.3c
+    # crossing (p.38: "for the time being, the voices should not cross")
+    if lo.midi > hi.midi:
+        add("TN.CROSSING", "error", i + 1)
+    return out
+
+
 def analyse(key: Key, metre: str, cf_bars, cpt_bars, cf_position, fragment=False, pins=None, params=None,
-            chromatic=False):
-    """chromatic: a chromatic exercise (Kennan ch.5; rulebook-tonal-chromatic.md)."""
+            chromatic=False, harmony=True):
+    """chromatic: a chromatic exercise (Kennan ch.5; rulebook-tonal-chromatic.md).
+    harmony: False skips the harmony layer (tnm_reference reads modulating exercises itself)."""
     params = params or KENNAN
     cf = [p for bar in cf_bars for p in bar]
     cpt = [p for bar in cpt_bars for p in bar]
@@ -612,49 +667,8 @@ def analyse(key: Key, metre: str, cf_bars, cpt_bars, cf_position, fragment=False
     have = [cf[i] is not None and cpt[i] is not None for i in range(n)]
     complete = all(have) and not fragment
     for i in range(n):
-        if not have[i]:
-            continue
-        lo, hi = lower[i], upper[i]
-        iv = interval(lo, hi)
-        tritone_v7 = iv.simple in (4, 5) and iv.quality in ("A", "d") and (key.is_lt(lo) or key.is_lt(hi)) and \
-            any(key.degree(p) == (3, 0) for p in (lo, hi))
-        if chromatic and not tritone_v7 and iv.simple in (4, 5) and iv.quality in ("A", "d"):
-            tritone_v7 = bool(readings(key, lo, hi, chromatic=True))   # 3-7 of an applied V7 (p.57)
-        fixes = []
-        if chromatic and not (key.in_key(lo) and key.in_key(hi)) and not readings(key, lo, hi, chromatic=True):
-            fixes = [f"{x}" for p0 in (lo, hi) if not key.in_key(p0) for x in respellings(p0)
-                     if readings(key, *((x, hi) if p0 is lo else (lo, x)), chromatic=True)]
-        if fixes:
-            add("TN.CHROM.SPELLING", "error", i + 1, f"spell as {fixes[0]}")          # p.55
-        elif classify(iv) == "dissonant" and not tritone_v7:
-            add("TN.VERT.DISSONANT", "error", i + 1, iv.name)              # p.37, p.45
-        elif chromatic and not (key.in_key(lo) and key.in_key(hi)) and not readings(key, lo, hi, chromatic=True):
-            add("TN.CHROM.UNEXPLAINED", "error", i + 1, f"{lo}-{hi}")              # p.56
-        elif key.in_key(lo) and key.in_key(hi) and not readings(key, lo, hi, chromatic=chromatic):
-            # Q79 (project owner, 2026-12-10): consonant, diatonic, yet no chord of the key
-            add("TN.HARM.NO_CHORD", "warning", i + 1, f"{lo}-{hi}")
-        if iv.simple == 8 or iv.size == 1:
-            if key.is_lt(lo):
-                add("TN.VERT.DOUBLED_LT", "error", i + 1)                  # p.24, p.37, Ex.3e
-            elif 0 < i < n - 1 and key.degree(lo)[0] not in (0, 4):
-                ok = (not strong(strength[i]) and have[i - 1] and have[i + 1]
-                      and motion(lower[i - 1], upper[i - 1], lo, hi) == "contrary"
-                      and motion(lo, hi, lower[i + 1], upper[i + 1]) == "contrary"
-                      and interval(lower[i - 1], lo).size == 2 and interval(lo, lower[i + 1]).size == 2
-                      and interval(upper[i - 1], hi).size == 2 and interval(hi, upper[i + 1]).size == 2)
-                if not ok:
-                    add("TN.VERT.OCTAVE", "warning", i + 1, str(lo))      # p.37
-        if iv.simple == 5 and iv.quality == "P":
-            around = [ivx for ivx in ((interval(lower[j], upper[j]) if 0 <= j < n and have[j] else None) for j in (i - 1, i + 1))]
-            if any(a is not None and classify(a) != "imperfect" for a in around):
-                add("TN.VERT.FIFTH", "suggestion", i + 1)                  # p.37, Ex.3a-b
-        if i + 1 < n and have[i + 1]:
-            nx = interval(lower[i + 1], upper[i + 1])
-            if iv.simple == 5 and iv.quality == "d" and nx.simple == 5 and nx.quality == "P":
-                add("TN.PERFECT.DIM_TO_PERFECT", "error", i + 1)           # p.21 Ex.3c
-        # crossing (p.38: "for the time being, the voices should not cross")
-        if lo.midi > hi.midi:
-            add("TN.CROSSING", "error", i + 1)
+        for rule, sev, beat, detail in vertical_findings(key, i, lower, upper, have, strength, n, chromatic):
+            add(rule, sev, beat, detail)
 
     # the counterpoint as a line
     notes = [(i, p) for i, p in enumerate(cpt) if p is not None]
@@ -684,7 +698,7 @@ def analyse(key: Key, metre: str, cf_bars, cpt_bars, cf_position, fragment=False
 
     # the harmony layer
     analysis = [None] * n
-    if all(have):
+    if all(have) and harmony:
         ctx = Ctx(key, lower, upper, strength, n, fragment, chromatic)
         cands = []
         for i in range(n):
@@ -709,7 +723,7 @@ def analyse(key: Key, metre: str, cf_bars, cpt_bars, cf_position, fragment=False
             nxt = path[i + 1] if i < n - 1 else None
             for rule, sev, detail in rules_at(ctx, i, prev, path[i], nxt):
                 add(rule, sev, i + 1, detail)
-    return F, [r.label if r else "?" for r in analysis] if all(have) else None
+    return F, [r.label if r else "?" for r in analysis] if all(have) and harmony else None
 
 
 # --------------------------------------------------------------------------
