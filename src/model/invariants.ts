@@ -3,7 +3,7 @@
  * musical finding: the loader refuses the score and operations reject the change.
  */
 import { samePitch, spellingConflict, type Pitch } from "../music/pitch";
-import { add, eq, isPositive, isReduced, ZERO, type Rational } from "../music/rational";
+import { add, eq, isPositive, isReduced, sub, ZERO, type Rational } from "../music/rational";
 import { slices } from "../music/timeline";
 import type { Score } from "./types";
 
@@ -31,7 +31,8 @@ export function checkInvariants(score: Score): Violation[] {
     if (ids.has(v.id))
       out.push({ code: "duplicate-id", message: `Voice id ${v.id} is used twice`, ...at });
     ids.add(v.id);
-    let t = ZERO;
+    // an incomplete first bar starts at 1 − pickup (model/types.ts Metre)
+    let t = score.metre.pickup ? sub({ n: 1, d: 1 }, score.metre.pickup) : ZERO;
     v.events.forEach((e, i) => {
       const here = { ...at, eventId: e.id };
       if (ids.has(e.id))

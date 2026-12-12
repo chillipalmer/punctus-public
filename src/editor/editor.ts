@@ -53,6 +53,11 @@ export type Command =
   | { type: "set-duration"; eighths: number }
   /** Divided activity: the selected note's value, in pulses of the exercise's grid. */
   | { type: "set-pulses"; pulses: number }
+  /**
+   * Mixed figures (rulebook-tonal-mixed.md): divide the selected note's beat by these weights,
+   * which add up to 1, 2, 3 or 4 ([2, 1, 1] is an eighth and two sixteenths in a quarter beat).
+   */
+  | { type: "set-figure"; weights: readonly number[] }
   /** Divided activity: select the other voice's note sounding at the same moment. */
   | { type: "switch-voice" }
   /** A tonal exercise: pin a chord on a beat (the cantus note's ref), or unpin it with null. */
@@ -394,7 +399,17 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
     case "set-duration":
       return setDuration(state, voice, index, cmd.eighths);
     case "set-pulses":
-      return setPulses(state, voice, index, cmd.pulses);
+      // in a mixed-figure exercise, a digit divides the beat into that many equal notes
+      return state.score.context?.figures
+        ? setFigure(
+            state,
+            voice,
+            index,
+            Array.from({ length: cmd.pulses }, () => 1),
+          )
+        : setPulses(state, voice, index, cmd.pulses);
+    case "set-figure":
+      return setFigure(state, voice, index, cmd.weights);
     case "toggle-rest": {
       if (divided(state.score)) {
         const { onBeat } = syncTiming(state.score);
@@ -698,6 +713,76 @@ function setPulses(state: EditorState, voice: Voice, index: number, len: number)
     events: [resized, ...after],
   });
   return r.notice ? r : { ...r, notice: null };
+}
+
+/**
+ * Mixed figures: the beat of the selected note rewritten as notes of the given weights, keeping
+ * its pitches in order (rulebook-tonal-mixed.md §2). A note tied into the beat stays tied if the
+ * first new note keeps its pitch; a tie out of the beat stays on its last note likewise.
+ */
+function setFigure(
+  state: EditorState,
+  voice: Voice,
+  index: number,
+  weights: readonly number[],
+): EditorState {
+  const score = state.score;
+  if (!score.context?.figures)
+    return { ...state, notice: "Figures belong to the florid (mixed) exercises." };
+  const total = weights.reduce((a, b) => a + b, 0);
+  if (![1, 2, 3, 4].includes(total) || weights.some((w) => !(w >= 1)))
+    return { ...state, notice: "A beat divides in halves, thirds or quarters." };
+  const { start, unit, pulse } = pulseGrid(score);
+  const n = score.context.basis?.upper.length ?? 0;
+  const u = unit.n / unit.d;
+  const at = (r: { n: number; d: number }) => Math.round((r.n / r.d - start.n / start.d) / u);
+  const event = voice.events[index] as MusicEvent;
+  const beat = Math.floor(at(event.onset) / pulse);
+  if (beat >= n - 1) return { ...state, notice: "The final keeps its value." };
+  let lo = index;
+  while (lo > 0 && Math.floor(at((voice.events[lo - 1] as MusicEvent).onset) / pulse) === beat)
+    lo--;
+  let hi = index + 1;
+  while (
+    hi < voice.events.length &&
+    Math.floor(at((voice.events[hi] as MusicEvent).onset) / pulse) === beat
+  )
+    hi++;
+  const old = voice.events.slice(lo, hi);
+  if (old.some((e) => e.locked)) return { ...state, notice: REASONS.locked };
+  const pitches = old.flatMap((e) => (e.kind === "note" ? [e.pitch] : []));
+  const opening = beat === 0 && old[0]?.kind === "rest";
+  const lastOld = old[old.length - 1];
+  const step = pulse / total;
+  let pos = 0;
+  const events: MusicEvent[] = weights.map((w, k) => {
+    const onset = add(start, mul(unit, rat(beat * pulse + pos)));
+    const duration = mul(unit, rat(w * step));
+    const id = `${voice.id}${beat + 1}.${pos}`;
+    pos += w * step;
+    if (k === 0 && opening) return { id, onset, duration, locked: false, kind: "rest" };
+    const p = pitches[opening ? k - 1 : k];
+    if (!p) return { id, onset, duration, locked: false, kind: "slot" };
+    const last = k === weights.length - 1;
+    const tie =
+      last && lastOld?.kind === "note" && lastOld.tieToNext && midi(lastOld.pitch) === midi(p);
+    return { id, onset, duration, locked: false, kind: "note", pitch: p, tieToNext: tie };
+  });
+  const r = run(state, {
+    type: "splice",
+    voiceId: voice.id,
+    start: lo,
+    deleteCount: hi - lo,
+    events,
+  });
+  if (r.notice) return r;
+  const v2 = r.score.voices.find((v) => v.id === voice.id);
+  const sel = v2?.events[lo];
+  return {
+    ...r,
+    notice: null,
+    ...(v2 && sel ? { selection: { voiceId: v2.id, eventId: sel.id } } : {}),
+  };
 }
 
 /** Applies an operation without touching history (used for drag previews). */

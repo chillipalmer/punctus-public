@@ -72,7 +72,7 @@ import { isTonal, pinOptions } from "../counterpoint/tonal/score";
 import { floridPinOptions, floridRatio, isFlorid } from "../counterpoint/tonal/floridScore";
 import { isSync, syncPinOptions } from "../counterpoint/tonal/fourthScore";
 import { eventsInBeat, isDivided } from "../counterpoint/tonal/dividedScore";
-import { eventsInBeatRhythm, isRhythm } from "../counterpoint/tonal/rhythmScore";
+import { eventsInBeatRhythm, isFigures, isRhythm } from "../counterpoint/tonal/rhythmScore";
 import { isThree, movingPart, partOf } from "../counterpoint/three/score";
 import { combinedParts4, isFour, movingPart4, partOf4 } from "../counterpoint/four/score";
 import { fourModelFor } from "../library/four";
@@ -215,6 +215,24 @@ function opening(boot: Boot): { score: Score; work: WorkRecord; restored: boolea
   const score = counterpointExercise(FIRST, "above");
   return { score, work: newWork(score, "above", FIRST.id), restored: false };
 }
+
+/**
+ * The florid stage's figures (rulebook-tonal-mixed.md §2): [button, weights, title]. The titles
+ * name the values in a quarter-note beat.
+ */
+const FIGURES: readonly [string, readonly number[], string][] = [
+  ["1", [1], "One note on the beat (1)"],
+  ["2", [1, 1], "Two notes: eighths in a quarter beat (2)"],
+  ["3", [1, 1, 1], "Three notes: a triplet (3)"],
+  ["4", [1, 1, 1, 1], "Four notes: sixteenths in a quarter beat (4)"],
+  ["2·1·1", [2, 1, 1], "An eighth and two sixteenths"],
+  ["1·1·2", [1, 1, 2], "Two sixteenths and an eighth"],
+  ["3·1", [3, 1], "A dotted eighth and a sixteenth"],
+  ["2·1", [2, 1], "A triplet quarter and eighth"],
+  ["1·2", [1, 2], "A triplet eighth and quarter"],
+  ["1·3", [1, 3], "A sixteenth and a dotted eighth (short-long: Kennan avoids it)"],
+  ["1·2·1", [1, 2, 1], "Sixteenth, eighth, sixteenth (generally avoided)"],
+];
 
 export function Workspace({
   boot,
@@ -609,6 +627,8 @@ export function Workspace({
   const kennan3 = state.score.context?.kennan3;
   // freer rhythm too: the counterpoint on the pulse grid, against a cantus in mixed values
   const rhythm = isRhythm(state.score);
+  // the florid stage: a figure per beat on a grid of twelve pulses (rulebook-tonal-mixed.md)
+  const figures = isFigures(state.score);
   const divided = isDivided(state.score) || isKennan3(state.score) || rhythm;
   const pulse = divided ? (state.score.context?.ratio?.[0] ?? 2) : 1;
   const four = isFour(state.score);
@@ -848,12 +868,24 @@ export function Workspace({
         space,
         isTernary(state.score),
         tonal ? state.score.metre.beats : 0,
-        divided ? pulse : florid ? floridRatio(state.score) : sync ? 2 : 1,
+        // a florid line's figures need the room of four sixteenths, not twelve pulses
+        figures ? 4 : divided ? pulse : florid ? floridRatio(state.score) : sync ? 2 : 1,
       ),
       footer: rowCount ? space * (MARKER_ROW * rowCount + 0.6) : 0,
       harmony: tonal && showNumerals,
     });
-  }, [state.score, rowCount, layoutSpecies, tonal, florid, sync, divided, pulse, showNumerals]);
+  }, [
+    state.score,
+    rowCount,
+    layoutSpecies,
+    tonal,
+    florid,
+    sync,
+    divided,
+    pulse,
+    figures,
+    showNumerals,
+  ]);
   const referenceLayout = useMemo(
     () =>
       reference
@@ -1103,24 +1135,26 @@ export function Workspace({
       const w = state.score.metre.written;
       const r = florid ? floridRatio(state.score) : 1;
       const notes = ["", "", "Two", "Three", "Four"][pulse] ?? String(pulse);
-      const [stage, title] = rhythm
-        ? [pulse === 4 ? "III" : "II", `${notes} notes against one, freer rhythm`]
-        : divided
-          ? [
-              "V",
-              `Divided activity, ${["", "", "two", "three", "four"][pulse] ?? pulse} notes a beat`,
-            ]
-          : sync
-            ? ["IV", "Syncopation"]
-            : r === 1
-              ? ["I", "Note against note"]
-              : r === 4
-                ? ["III", "Four notes against one"]
-                : ["II", r === 3 ? "Three notes against one" : "Two notes against one"];
+      const [stage, title] = figures
+        ? ["VI", "Florid: the figure changes from beat to beat"]
+        : rhythm
+          ? [pulse === 4 ? "III" : "II", `${notes} notes against one, freer rhythm`]
+          : divided
+            ? [
+                "V",
+                `Divided activity, ${["", "", "two", "three", "four"][pulse] ?? pulse} notes a beat`,
+              ]
+            : sync
+              ? ["IV", "Syncopation"]
+              : r === 1
+                ? ["I", "Note against note"]
+                : r === 4
+                  ? ["III", "Four notes against one"]
+                  : ["II", r === 3 ? "Three notes against one" : "Two notes against one"];
       return {
         eyebrow: `Tonal counterpoint (Kennan) · Stage ${stage}`,
         title,
-        sub: `${keyName(k)}${w ? `, ${w.top}/${w.bottom}` : ", whole notes"}, ${rhythm ? "against a cantus in mixed values, judged by the harmony each beat implies" : divided ? "on the chords of a given note-against-note setting" : `judged by the harmony ${r === 1 && !sync ? "the voices imply" : "each beat implies"}`}`,
+        sub: `${keyName(k)}${w ? `, ${w.top}/${w.bottom}` : ", whole notes"}, ${figures ? "judged by the harmony each beat implies and Kennan's rhythms" : rhythm ? "against a cantus in mixed values, judged by the harmony each beat implies" : divided ? "on the chords of a given note-against-note setting" : `judged by the harmony ${r === 1 && !sync ? "the voices imply" : "each beat implies"}`}`,
       };
     }
     const name = ["", "First", "Second", "Third", "Fourth", "Fifth"][sp] ?? "First";
@@ -1217,7 +1251,7 @@ export function Workspace({
           kind: work.current.kind,
           source: work.current.source,
           species:
-            state.score.context?.species === 5
+            state.score.context?.species === 5 || figures
               ? 5
               : state.score.context?.species === 4
                 ? 4
@@ -1226,7 +1260,7 @@ export function Workspace({
                   : state.score.context?.species === 2
                     ? 2
                     : 1,
-          ternary: isTernary(state.score) || (florid && floridRatio(state.score) === 3),
+          ternary: isTernary(state.score) || figures || (florid && floridRatio(state.score) === 3),
           pulse: pulse === 3 || pulse === 4 ? pulse : 2,
           voices: four ? 4 : three ? 3 : 2,
           ...(threeCantus ? { part: threeCantus } : {}),
@@ -1358,7 +1392,14 @@ export function Workspace({
                   { type: "toggle-tie" },
                   "Hold the note over the beat, or strike again (T)",
                 )}
+              {figures &&
+                FIGURES.map(([label, weights, title]) => (
+                  <Fragment key={label}>
+                    {button(label, { type: "set-figure", weights }, title)}
+                  </Fragment>
+                ))}
               {divided &&
+                !figures &&
                 Array.from({ length: pulse }, (_, i) => i + 1).map((n) => (
                   <Fragment key={n}>
                     {button(

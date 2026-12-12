@@ -351,7 +351,8 @@ function MiniScore({
     ...score.voices.flatMap((v) => v.events.map((e) => Math.round(e.duration.d / e.duration.n))),
   );
   // a Course B example: room per beat, more when the counterpoint has several notes a beat
-  const ratio = score.context?.ratio?.[0] ?? 1;
+  // a florid line's figures (twelve pulses a beat) take the room of four sixteenths
+  const ratio = score.context?.figures ? 4 : (score.context?.ratio?.[0] ?? 1);
   const barWidth = harmony
     ? 40 + (ratio > 1 ? 30 * ratio + 10 : 70) * score.metre.beats
     : shortest >= 8

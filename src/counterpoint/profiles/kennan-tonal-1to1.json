@@ -420,6 +420,22 @@
     "TND.UNDIVIDED": {
       "enabled": true,
       "severity": "suggestion"
+    },
+    "TNF.RHYTHM.OFFBEAT": {
+      "enabled": true,
+      "severity": "suggestion"
+    },
+    "TNF.RHYTHM.SQUARE": {
+      "enabled": true,
+      "severity": "suggestion"
+    },
+    "TNF.STALL": {
+      "enabled": true,
+      "severity": "suggestion"
+    },
+    "TNF.VARIETY": {
+      "enabled": true,
+      "severity": "suggestion"
     }
   }
 }

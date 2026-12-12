@@ -23,6 +23,7 @@ import { isThree } from "../counterpoint/three/score";
 import { isDivided } from "../counterpoint/tonal/dividedScore";
 import { isRhythm } from "../counterpoint/tonal/rhythmScore";
 import { rhythmAnswer } from "../library/kennanRhythm";
+import { mixedAnswer } from "../library/kennanMixed";
 import { isKennan3 } from "../counterpoint/three/kennanScore";
 import { kennan3Answer } from "../library/threeKennan";
 import { pitchName, type Pitch } from "../music/pitch";
@@ -123,7 +124,9 @@ export function useSolutions(score: Score, asked: boolean): Pending<RankedSoluti
       const answer = isKennan3(score)
         ? kennan3Answer(score)
         : isRhythm(score)
-          ? rhythmAnswer(score)
+          ? score.context?.figures
+            ? mixedAnswer(score)
+            : rhythmAnswer(score)
           : dividedAnswer(score);
       if (!answer) return [];
       const remarks = analyse(answer).findings.filter((f) => f.severity !== "info").length;

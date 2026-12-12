@@ -122,6 +122,9 @@ export interface ExerciseContext {
    * locked, and a counterpoint at `ratio` notes a beat on the same pulse grid as divided activity.
    * `basis` then holds only each voice's note at each beat (it counts the beats). */
   rhythm?: boolean;
+  /** Mixed figures (rulebook-tonal-mixed.md), with `rhythm`: the counterpoint chooses its figure
+   * beat by beat on a grid of twelve pulses a beat (`ratio` [12, 1]). */
+  figures?: boolean;
   cantusVoiceId?: VoiceId;
   /** Three voices, species 2-5 (rulebook-three-voice-species.md): the voice that moves; the
    * others are in whole notes. */
