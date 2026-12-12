@@ -139,7 +139,10 @@ export function exampleScore(
   const bars = barsOf(voices[0]?.notes ?? "", oneBar(0)).length;
   if (voices.some((v, i) => barsOf(v.notes, oneBar(i)).length !== bars))
     throw new RangeError(`${id}: voices differ in length`);
-  const ternary = voices.some((v, i) => barsOf(v.notes, oneBar(i)).some((b) => b.length === 3));
+  // three plain notes in a bar is 3:1; a fifth-species bar ("x/d" values) of three notes is not
+  const ternary = voices.some(
+    (v, i) => !v.notes.includes("/") && barsOf(v.notes, oneBar(i)).some((b) => b.length === 3),
+  );
   return {
     schemaVersion: SCHEMA_VERSION,
     id: `learn-${id}`,
