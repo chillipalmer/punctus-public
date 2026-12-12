@@ -169,3 +169,68 @@ test("plays with the piano by default, then the chosen sound, and remembers it",
     .toBe("strings");
   await page.getByTestId("play").click();
 });
+
+/** Is the playhead inside the visible part of the score box? */
+const playheadInView = (page: Page) =>
+  page.evaluate(() => {
+    const line = document.querySelector('[data-testid="playhead"]');
+    const box = document.querySelector(".score-scroller");
+    if (!line || !box) return null;
+    const l = line.getBoundingClientRect();
+    const b = box.getBoundingClientRect();
+    return l.left >= b.left - 1 && l.right <= b.right + 1;
+  });
+const scrollLeft = (page: Page) =>
+  page
+    .locator(".score-scroller")
+    .first()
+    .evaluate((el) => el.scrollLeft);
+
+test("the view follows the playhead across a score wider than the screen", async ({ page }) => {
+  await page.setViewportSize({ width: 420, height: 900 });
+  await ready(page);
+  await fast(page);
+  await page.getByTestId("play").click();
+  await expect(page.getByTestId("playhead")).toHaveAttribute("data-bar", "1");
+  const seen: (boolean | null)[] = [];
+  let moved = 0;
+  // sample through the 11 bars (6.6 s); each sample waits out a page turn (smooth scroll)
+  for (let i = 0; i < 12; i++) {
+    await page.waitForTimeout(500);
+    if ((await page.getByTestId("playhead").count()) === 0) break;
+    seen.push(await playheadInView(page));
+    moved = Math.max(moved, await scrollLeft(page));
+  }
+  expect(moved).toBeGreaterThan(100);
+  expect(seen.filter((v) => v === false).length).toBeLessThanOrEqual(1); // at most mid-turn once
+});
+
+test("scrolling the score by hand stops the following until the next play", async ({ page }) => {
+  await page.setViewportSize({ width: 420, height: 900 });
+  await ready(page);
+  await page.getByRole("slider", { name: /Tempo/ }).fill("60");
+  await page.getByTestId("play").click();
+  await expect(page.getByTestId("playhead")).toHaveAttribute("data-bar", "1");
+  const box = page.locator(".score-scroller").first();
+  const b = await box.boundingBox();
+  if (!b) throw new Error("no score box");
+  // a sideways swipe or trackpad scroll towards the end of the score
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+  await page.mouse.wheel(2000, 0);
+  await expect.poll(() => scrollLeft(page)).toBeGreaterThan(100);
+  // WebKit eases a wheel scroll over several frames: wait until it has come to rest
+  let held = -1;
+  await expect
+    .poll(async () => {
+      const prev = held;
+      held = await scrollLeft(page);
+      return held === prev;
+    })
+    .toBe(true);
+  await page.waitForTimeout(1200);
+  expect(await scrollLeft(page)).toBe(held); // not pulled back to bar 1
+  await page.getByTestId("play").click(); // stop
+  await page.getByTestId("play").click(); // play again: following resumes from the start
+  await expect.poll(() => scrollLeft(page)).toBeLessThan(held);
+  await page.getByTestId("play").click();
+});
