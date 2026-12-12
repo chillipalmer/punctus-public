@@ -211,7 +211,10 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
           tc.addTickable(note).preFormat();
           tc.setX(target - note.getGlyphWidth() / 2 - stave.getNoteStartX());
           note.setContext(ctx).draw();
-          const group = svg.querySelector<SVGGElement>(`#vf-ev-${CSS.escape(e.id)}`);
+          // the note just drawn is the last element with its id: two voices of an example can
+          // share event ids, and the first match would be the other voice's note
+          const drawn = svg.querySelectorAll<SVGGElement>(`#vf-ev-${CSS.escape(e.id)}`);
+          const group = drawn[drawn.length - 1];
           const head = group?.querySelector<SVGTextElement>(".vf-notehead text");
           const drawnX = head ? Number(head.getAttribute("x")) + note.getGlyphWidth() / 2 : target;
           if (beamed && (code === "8" || code === "16")) {

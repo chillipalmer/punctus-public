@@ -102,4 +102,21 @@ test("lesson 13.6 shows quarters, half notes and whole notes together", async ({
     .getByRole("button", { name: "13.6 Quarters, half notes and whole notes together" })
     .click();
   await expect(page.getByTestId("ex-13.6-fig134")).toBeVisible();
+  // notes that sound together line up across the staves: in each bar the whole note in the bass,
+  // the first half note and the first quarter stand one above the other, at the start of the bar
+  const heads = await page.evaluate(() =>
+    [...document.querySelectorAll('[data-testid="ex-13.6-fig134"] [id^="vf-ev-"]')].map((g) => {
+      const q = g.querySelector(".vf-notehead text")?.getBoundingClientRect();
+      return { id: g.id, x: q ? q.x + q.width / 2 : NaN };
+    }),
+  );
+  for (let bar = 1; bar <= 10; bar++) {
+    const together = heads.filter((h) => h.id === `vf-ev-l${bar}` || h.id === `vf-ev-cpt${bar}p0`);
+    expect(together, `bar ${bar}`).toHaveLength(3);
+    const xs = together.map((h) => h.x);
+    expect(Math.max(...xs) - Math.min(...xs), `bar ${bar}`).toBeLessThan(1.5);
+    // and the quarter after it comes later, not stacked over the half note
+    const next = heads.find((h) => h.id === `vf-ev-cpt${bar}p2`);
+    expect((next?.x ?? 0) - (xs[0] ?? 0), `bar ${bar}`).toBeGreaterThan(5);
+  }
 });

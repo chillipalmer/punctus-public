@@ -134,24 +134,81 @@ export const barX = (l: Layout, i: number): number =>
   i === 0 ? l.left : l.left + l.header + i * l.barWidth;
 export const barWidthOf = (l: Layout, i: number): number =>
   i === 0 ? l.header + l.barWidth : l.barWidth;
-/** The x of the notehead column inside a bar: the middle of its note area. */
-export const noteX = (l: Layout, i: number): number =>
-  l.left + l.header + i * l.barWidth + l.barWidth / 2;
+/**
+ * Horizontal time (notation-evaluation.md §5). Notes that sound together share an x, as in any
+ * engraved score: a note sits where it starts, not in the middle of the time it fills, so a
+ * quarter lines up with the first of the four sixteenths against it in another voice, and a
+ * whole note stands at the start of its bar. Inside a bar time runs evenly from a lead-in (room
+ * for an accidental after the bar line) to a little short of the next bar line.
+ */
+export const LEAD_SPACES = 2;
+export const TAIL_SPACES = 0.6;
+
+/** The bar (0-based, kept inside the score) that holds time `t`. */
+const barAt = (l: Layout, t: number): number =>
+  Math.max(0, Math.min(Math.max(0, l.bars - 1), Math.floor(t + 1e-9)));
+
+/** Where the notes of bar `i` start (just after its bar line or the clef area). */
+const noteAreaX = (l: Layout, i: number): number => l.left + l.header + i * l.barWidth;
+
+/** The x of a moment, in whole notes from the start: where a note starting then has its head. */
+export function timeX(l: Layout, t: number): number {
+  const i = barAt(l, t);
+  const lead = l.space * LEAD_SPACES;
+  const run = l.barWidth - l.space * (LEAD_SPACES + TAIL_SPACES);
+  return noteAreaX(l, i) + lead + run * (t - i);
+}
+
+/** The time (in whole notes) at x, inside the bar x falls in; the lead-in counts as its start. */
+export function xTime(l: Layout, x: number): number {
+  if (l.bars === 0) return 0;
+  const i =
+    x < l.left + l.header + l.barWidth
+      ? 0
+      : Math.min(l.bars - 1, Math.floor((x - l.left - l.header) / l.barWidth));
+  const lead = l.space * LEAD_SPACES;
+  const run = l.barWidth - l.space * (LEAD_SPACES + TAIL_SPACES);
+  const frac = (x - noteAreaX(l, i) - lead) / run;
+  return i + Math.max(0, Math.min(1 - 1e-6, frac));
+}
+
+/** The x of bar `i`'s first notehead (a whole note's place). */
+export const noteX = (l: Layout, i: number): number => timeX(l, i);
 
 /**
- * The x of an event's notehead: the middle of the part of its bar it fills. A whole note sits
- * where noteX puts it; two half notes sit at a quarter and three quarters of the bar.
+ * The x of an event's notehead: where it starts (timeX). A rest that fills a whole bar is the
+ * exception engravers make: it sits in the middle of the bar.
  */
-export const eventX = (l: Layout, e: Pick<MusicEvent, "onset" | "duration">): number =>
-  l.left + l.header + l.barWidth * (num(e.onset) + num(e.duration) / 2);
-/** Where an event's share of the bar starts and how wide it is (selection and slot boxes). */
+export function eventX(
+  l: Layout,
+  e: Pick<MusicEvent, "onset" | "duration"> & { kind?: MusicEvent["kind"] },
+): number {
+  const t = num(e.onset);
+  if (e.kind === "rest" && Math.abs(t - Math.round(t)) < 1e-9 && num(e.duration) >= 1 - 1e-9) {
+    const i = barAt(l, t);
+    return noteAreaX(l, i) + l.barWidth / 2;
+  }
+  return timeX(l, t);
+}
+
+/**
+ * The left edge of the stretch that belongs to time `t`: a bar line at the start or end of a
+ * bar, otherwise just before the notehead of a note starting then.
+ */
+export function edgeX(l: Layout, t: number): number {
+  const r = Math.round(t);
+  if (Math.abs(t - r) < 1e-9) return noteAreaX(l, r);
+  return timeX(l, t) - l.space * 0.9;
+}
+
+/** Where an event's stretch of the bar starts and how wide it is (selection and slot boxes). */
 export const eventBox = (
   l: Layout,
   e: Pick<MusicEvent, "onset" | "duration">,
-): { x: number; w: number } => ({
-  x: l.left + l.header + l.barWidth * num(e.onset),
-  w: l.barWidth * num(e.duration),
-});
+): { x: number; w: number } => {
+  const x = edgeX(l, num(e.onset));
+  return { x, w: edgeX(l, num(e.onset) + num(e.duration)) - x };
+};
 /** The bar (0-based) an event starts in. */
 export const barOf = (e: Pick<MusicEvent, "onset">): number => Math.floor(num(e.onset) + 1e-9);
 
@@ -196,7 +253,8 @@ export function hitTest(l: Layout, x: number, y: number): Hit | null {
   while (k < l.splits.length && y > (l.splits[k] as number)) k++;
   const best = l.staves[k];
   if (!best) return null;
-  const time = Math.max(0, Math.min(l.bars - 1e-6, (x - l.left - l.header) / l.barWidth));
+  // a pointer just left of a notehead still means that note
+  const time = Math.max(bar, Math.min(bar + 1 - 1e-6, xTime(l, x + l.space * 0.7)));
   return { voiceId: best.voiceId, bar, time, pitch: pitchForY(best, l.space, y) };
 }
 

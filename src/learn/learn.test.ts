@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { layoutScore } from "../engraving/layout";
+import { eventX, layoutScore } from "../engraving/layout";
 import { classify, interval, intervalName } from "../music/intervals";
 import { parsePitch, pitchName } from "../music/pitch";
 import { LESSONS, UNITS, findLesson, type Example } from "./content";
@@ -118,6 +118,15 @@ describe("lesson content", () => {
     const layout = layoutScore(score);
     expect(score.voices.length).toBe(ex.voices.length);
     expect(layout.staves.length).toBe(ex.voices.length);
+    // notes that sound together line up across the staves, whatever their values
+    const xs = new Map<number, Set<number>>();
+    for (const v of score.voices)
+      for (const e of v.events) {
+        if (e.kind !== "note") continue;
+        const t = e.onset.n / e.onset.d;
+        xs.set(t, (xs.get(t) ?? new Set()).add(eventX(layout, e)));
+      }
+    for (const [t, at] of xs) expect(at.size, `onset ${t}`).toBe(1);
   });
 });
 
