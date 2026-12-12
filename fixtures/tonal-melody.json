@@ -1,0 +1,870 @@
+{
+ "version": "0.1.0",
+ "profile": "kennan-tonal-1to1",
+ "notes": "Single tonal melodies after Kennan ch.2 (rulebook-tonal-melody.md). One voice on a grid of `grid` pulses a beat (default two in simple metre, three in compound): a pitch strikes a note, '-' holds it. A first bar shorter than the metre is an anacrusis; the last struck note is the final. Positions are struck-note numbers from 1. Every melody is original. Checked by tools/tml_reference.py.",
+ "fixtures": [
+  {
+   "id": "ML-TM1-MODEL",
+   "description": "C major, 4/4, six bars: an arch that climbs by steps and small leaps to D5 on the downbeat of bar 4, then falls to the tonic through the leading tone. The descending scale C5 B4 A4 G4 takes the leading tone down (Ex.14a). A model answer: no error, warning or suggestion.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.5-18",
+    "Kennan p.18 assignment 2"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "C4 - E4 - G4 - F4 E4 | D4 - G4 - E4 F4 G4 A4 | G4 F4 E4 F4 G4 A4 B4 C5 | D5 - - - C5 B4 A4 G4 | A4 G4 F4 E4 D4 - B3 - | C4 - - - - - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 20
+    }
+   ],
+   "analysis": "I I I ii ii I I I I I I V V V IV IV IV IV V V I I I I"
+  },
+  {
+   "id": "ML-TM2-MODEL",
+   "description": "A minor, 3/4, seven bars: the line dips to the raised seventh G#3, then climbs to D5 above its start (the Ex.3 type). Raised seventh up to the tonic both times; the lowered sixth F4 falls. A model answer: no error, warning or suggestion.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.5-18",
+    "Kennan p.18 assignment 2"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "melody": "E4 - C4 - B3 A3 | G#3 - A3 - B3 C4 | D4 - E4 - F4 - | E4 - A4 - G#4 A4 | B4 - D5 - C5 B4 | C5 - B4 - G#4 - | A4 - - - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 17
+    }
+   ],
+   "analysis": "i i V V i V iv i iv i i V V iv i i V V i i i"
+  },
+  {
+   "id": "ML-TM3-MODEL",
+   "description": "G major, 6/8, five bars on a grid of three eighths a beat: a falling line from D5 to G3, two statements of a figure in sequence, then the IV arpeggio G4 E4 C4. A model answer: no error, warning or suggestion.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.5-18",
+    "Kennan p.18 assignment 2"
+   ],
+   "key": "G major",
+   "metre": "6/8",
+   "melody": "D5 - B4 C5 - A4 | B4 - G4 A4 - F#4 | G4 - E4 C4 - B3 | A3 - C4 B3 - A3 | G3 - - - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 17
+    }
+   ],
+   "analysis": "I ii I V IV ii ii I I I"
+  },
+  {
+   "id": "ML-TM4-MODEL",
+   "description": "F major, 2/4, six bars: a rising line from its lowest note F4 to its highest, the tonic F5, at the end. A model answer: no error, warning or suggestion.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.5-18",
+    "Kennan p.18 assignment 2"
+   ],
+   "key": "F major",
+   "metre": "2/4",
+   "melody": "F4 G4 A4 F4 | C5 - A4 - | D5 C5 Bb4 A4 | G4 - C5 - | D5 C5 D5 E5 | F5 - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 17
+    }
+   ],
+   "analysis": "I I I I ii ii ii I IV IV IV IV"
+  },
+  {
+   "id": "ML-TM5-MODEL",
+   "description": "D minor, 4/4, five bars: the tonic arpeggio down, the vii° outline G4 E4 C#4 resolving to D4, a climb to the lowered sixth Bb4, which falls, and a stepwise close. A model answer: no error, warning or suggestion.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.5-18",
+    "Kennan p.18 assignment 2"
+   ],
+   "key": "D minor",
+   "metre": "4/4",
+   "melody": "A4 - F4 - D4 - E4 F4 | G4 - E4 - C#4 - D4 E4 | F4 G4 A4 Bb4 A4 - G4 F4 | E4 - G4 - F4 E4 D4 C#4 | D4 - - - - - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 8
+    }
+   ],
+   "analysis": "i i i V iv V V i i i i iv V iv i i i i i i"
+  },
+  {
+   "id": "ML-TM6-MODEL",
+   "description": "D major, 4/4, with a one-beat anacrusis: two rising arpeggio figures in sequence, a scale to the climax D5 on the fourth beat of bar 3, and a close through the leading tone. A model answer: no error, warning or suggestion.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.5-18",
+    "Kennan p.18 assignment 2"
+   ],
+   "key": "D major",
+   "metre": "4/4",
+   "melody": "A3 - | D4 - F#4 - A4 - G4 F#4 | E4 - G4 - B4 - A4 G4 | F#4 G4 A4 B4 C#5 - D5 - | A4 - F#4 - E4 - C#4 - | D4 - - - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 17
+    }
+   ],
+   "analysis": "I I I I ii ii ii ii I I I V I I I V V I I I"
+  },
+  {
+   "id": "ML-TM7-MODEL",
+   "description": "E minor, 2/2 (two half-note beats, quarters on the grid), six bars: the high point D5 late in the line, the natural seventh D5 falling and the raised seventh D#4 rising. A model answer: no error, warning or suggestion.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.5-18",
+    "Kennan p.18 assignment 2"
+   ],
+   "key": "E minor",
+   "metre": "2/2",
+   "melody": "E4 - B4 - | C5 B4 A4 G4 | F#4 - B4 E4 | G4 B4 D5 C5 | B4 - D#4 - | E4 - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 12
+    }
+   ],
+   "analysis": "i i iv iv V i i III V V i i"
+  },
+  {
+   "id": "ML-TM8-MODEL",
+   "description": "B-flat major, 3/4, with an anacrusis, eight bars: the tonic arpeggio to the climax G5 early (Kennan's Ex.1a type, high point in the first third), a leap of a minor sixth that turns at once, and a close through the leading tone. A model answer: no error, warning or suggestion.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.5-18",
+    "Kennan p.18 assignment 2"
+   ],
+   "key": "Bb major",
+   "metre": "3/4",
+   "melody": "F4 - | Bb4 - D5 - F5 - | G5 - F5 Eb5 D5 C5 | D5 - Bb4 - C5 - | D5 C5 Bb4 A4 G4 F4 | G4 - Eb5 - D5 C5 | Bb4 - C5 - A4 Bb4 | C5 Bb4 A4 G4 F4 A4 | Bb4 - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 5
+    }
+   ],
+   "analysis": "I I I I ii I I I I ii I I ii ii ii I I V V V V V I I"
+  },
+  {
+   "id": "ML-TM1-CHROMATIC",
+   "description": "TM1 with F#4 for F4 in bar 2: a note outside the key (diatonic exercise).",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.1"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "C4 - E4 - G4 - F4 E4 | D4 - G4 - E4 F#4 G4 A4 | G4 F4 E4 F4 G4 A4 B4 C5 | D5 - - - C5 B4 A4 G4 | A4 G4 F4 E4 D4 - B3 - | C4 - - - - - - -",
+   "expect": [
+    {
+     "rule": "TN.KEY.CHROMATIC",
+     "severity": "error",
+     "note": 9
+    },
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 20
+    }
+   ],
+   "analysis": "I I I ii ii I I I I I I V V V IV IV IV IV V V I I I I"
+  },
+  {
+   "id": "ML-TM1-END-TONIC",
+   "description": "TM1 ending on the supertonic: no tonic harmony at the end (p.10).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.10"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "C4 - E4 - G4 - F4 E4 | D4 - G4 - E4 F4 G4 A4 | G4 F4 E4 F4 G4 A4 B4 C5 | D5 - - - C5 B4 A4 G4 | A4 G4 F4 E4 E4 - C4 - | D4 - - - - - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 20
+    },
+    {
+     "rule": "TML.END.TONIC",
+     "severity": "warning",
+     "note": 31
+    }
+   ],
+   "analysis": "I I I ii ii I I I I I I V V V IV IV IV IV I I ii ii ii ii"
+  },
+  {
+   "id": "ML-TM6-END-WEAK",
+   "description": "TM6 with the final struck on the last eighth of bar 4 and held across the bar line: tonic harmony at the end belongs on a strong beat (p.10).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.10"
+   ],
+   "key": "D major",
+   "metre": "4/4",
+   "melody": "A3 - | D4 - F#4 - A4 - G4 F#4 | E4 - G4 - B4 - A4 G4 | F#4 G4 A4 B4 C#5 - D5 - | A4 - F#4 - E4 - C#4 D4 | - - - - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 17
+    },
+    {
+     "rule": "TML.END.STRONG",
+     "severity": "warning",
+     "note": 22
+    }
+   ],
+   "analysis": "I I I I ii ii ii ii I I I V I I I ii I I I I"
+  },
+  {
+   "id": "ML-TM1-OPEN",
+   "description": "TM1 opening on D4: the first downbeat is not a note of the tonic triad, so the key is not established at the start (p.10).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.10"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "D4 - E4 - G4 - F4 E4 | D4 - G4 - E4 F4 G4 A4 | G4 F4 E4 F4 G4 A4 B4 C5 | D5 - - - C5 B4 A4 G4 | A4 G4 F4 E4 D4 - B3 - | C4 - - - - - - -",
+   "expect": [
+    {
+     "rule": "TML.OPEN.TONIC",
+     "severity": "warning",
+     "note": 1
+    },
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 20
+    }
+   ],
+   "analysis": "ii I I ii ii I I I I I I V V V IV IV IV IV V V I I I I"
+  },
+  {
+   "id": "ML-TM2-SUBJECT",
+   "description": "TM2 judged as a subject: it begins on E4, the dominant, which subjects nearly always do (p.10), so the subject rule is silent.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.10"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "melody": "E4 - C4 - B3 A3 | G#3 - A3 - B3 C4 | D4 - E4 - F4 - | E4 - A4 - G#4 A4 | B4 - D5 - C5 B4 | C5 - B4 - G#4 - | A4 - - - - -",
+   "subject": true,
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 17
+    }
+   ],
+   "analysis": "i i V V i V iv i iv i i V V iv i i V V i i i"
+  },
+  {
+   "id": "ML-TM1-SUBJECT-THIRD",
+   "description": "TM1 opening on the third, judged as a subject: subjects and invention motives 'nearly always begin on either the tonic or the dominant' (p.10). A suggestion; the same melody as a plain melody gets nothing.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.10"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "E4 - C4 - G4 - F4 E4 | D4 - G4 - E4 F4 G4 A4 | G4 F4 E4 F4 G4 A4 B4 C5 | D5 - - - C5 B4 A4 G4 | A4 G4 F4 E4 D4 - B3 - | C4 - - - - - - -",
+   "subject": true,
+   "expect": [
+    {
+     "rule": "TML.OPEN.DEGREE",
+     "severity": "suggestion",
+     "note": 1
+    },
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 20
+    }
+   ],
+   "analysis": "I I I ii ii I I I I I I V V V IV IV IV IV V V I I I I"
+  },
+  {
+   "id": "ML-RANGE",
+   "description": "A melody spanning C4 to A5, a 13th: wider than the 12th Kennan's melodies keep to (p.11).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.11"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "C4 - E4 - G4 - C5 - | E5 - D5 C5 B4 C5 D5 E5 | F5 - E5 D5 C5 - A5 - | G5 - F5 E5 D5 - B4 - | C5 - - - - - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 16
+    },
+    {
+     "rule": "TML.RANGE",
+     "severity": "warning",
+     "note": 16
+    }
+   ],
+   "analysis": "I I I I I V V ii ii I I ii I ii ii V I I I I"
+  },
+  {
+   "id": "ML-TM4-CLIMAX",
+   "description": "TM4 with F5 in bar 3: the high point is reached twice (p.7: 'avoid having the line move to the same high point ... more than once').",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.7"
+   ],
+   "key": "F major",
+   "metre": "2/4",
+   "melody": "F4 G4 A4 F4 | C5 - A4 - | F5 C5 Bb4 A4 | G4 - C5 - | D5 C5 D5 E5 | F5 - - -",
+   "expect": [
+    {
+     "rule": "TML.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "note": 17
+    },
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 17
+    }
+   ],
+   "analysis": "I I I I I ii ii I IV IV IV IV"
+  },
+  {
+   "id": "ML-TM1-LT",
+   "description": "TM1 ending B3 E4: the leading tone leaps up to the third instead of rising to the tonic, and E4 is not a note of the dominant chord that could carry its resolution on (pp.11-12). E4 is a tonic-chord ending, so the ending itself is not faulted.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.11-12"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "C4 - E4 - G4 - F4 E4 | D4 - G4 - E4 F4 G4 A4 | G4 F4 E4 F4 G4 A4 B4 C5 | D5 - - - C5 B4 A4 G4 | A4 G4 F4 E4 D4 - B3 - | E4 - - - - - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 20
+    },
+    {
+     "rule": "TML.ACTIVE.LT",
+     "severity": "warning",
+     "note": 30
+    }
+   ],
+   "analysis": "I I I ii ii I I I I I I V V V IV IV IV IV V V I I I I"
+  },
+  {
+   "id": "ML-TM1-LT-SERIES",
+   "description": "TM1 closing C4 B3 D4 C4: the leading tone leaps to the second degree, another active tone, and the series resolves from its last note (p.12, Ex.14b). No finding.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.12"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "C4 - E4 - G4 - F4 E4 | D4 - G4 - E4 F4 G4 A4 | G4 F4 E4 F4 G4 A4 B4 C5 | D5 - - - C5 B4 A4 G4 | A4 G4 F4 E4 D4 C4 B3 D4 | C4 - - - - - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 20
+    }
+   ],
+   "analysis": "I I I ii ii I I I I I I V V V IV IV IV IV V V I I I I"
+  },
+  {
+   "id": "ML-TM1-LT-SERIES-BAD",
+   "description": "TM1 closing B3 D4 F4 G4: the leading tone leaps through the dominant seventh, and the last active tone of the series, F4, rises instead of falling to E4 (Ex.14b). F4 rising after a leap is also a reversed tendency. The final G4, on the strong third beat, belongs to the tonic chord.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.12"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "C4 - E4 - G4 - F4 E4 | D4 - G4 - E4 F4 G4 A4 | G4 F4 E4 F4 G4 A4 B4 C5 | D5 - - - C5 B4 A4 G4 | A4 G4 F4 E4 D4 C4 B3 D4 | F4 - - - G4 - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 20
+    },
+    {
+     "rule": "TML.ACTIVE.LT",
+     "severity": "warning",
+     "note": 31
+    },
+    {
+     "rule": "TML.ACTIVE.TENDENCY",
+     "severity": "suggestion",
+     "note": 33
+    }
+   ],
+   "analysis": "I I I ii ii I I I I I I V V V IV IV IV IV V V ii ii I I"
+  },
+  {
+   "id": "ML-TM1-TENDENCY",
+   "description": "TM1 with bar 2 D4 A4 F4 G4 A4: the fourth degree F4, reached by a leap, rises to G4 instead of falling to E4 (pp.11-12). A suggestion (Q216).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.11-12"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "C4 - E4 - G4 - F4 E4 | D4 - A4 - F4 - G4 A4 | G4 F4 E4 F4 G4 A4 B4 C5 | D5 - - - C5 B4 A4 G4 | A4 G4 F4 E4 D4 - B3 - | C4 - - - - - - -",
+   "expect": [
+    {
+     "rule": "TML.ACTIVE.TENDENCY",
+     "severity": "suggestion",
+     "note": 8
+    },
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 19
+    }
+   ],
+   "analysis": "I I I ii ii ii ii I I I I V V V IV IV IV IV V V I I I I"
+  },
+  {
+   "id": "ML-TM2-AUG2",
+   "description": "TM2 with F4 G#4: an augmented 2nd, 'awkward and unvocal' (p.13). The augmented 2nd counts as a leap of the line, so E4 F4 G#4 is also a step then a leap, a suggestion.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.13"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "melody": "E4 - C4 - B3 A3 | G#3 - A3 - B3 C4 | D4 - E4 - F4 - | G#4 - A4 - G#4 A4 | B4 - D5 - C5 B4 | C5 - B4 - G#4 - | A4 - - - - -",
+   "expect": [
+    {
+     "rule": "TN.MEL.INTERVAL",
+     "severity": "error",
+     "note": 12
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "note": 12
+    },
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 17
+    }
+   ],
+   "analysis": "i i V V i V iv i iv V i V V iv i i V V i i i"
+  },
+  {
+   "id": "ML-DIM7",
+   "description": "An augmented 2nd inside a diminished-seventh outline, G#4 F4 D4 B3: Kennan's exception (p.13, Ex.18). The leading tone moves on through the chord, and the series ends B3 C4. No finding.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.13"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "melody": "E4 - A4 - C5 B4 | A4 - G#4 - B4 - | G#4 F4 D4 B3 C4 - | D4 C4 B3 A3 G#3 - | A3 - - - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 3
+    }
+   ],
+   "analysis": "i i i i V V iv iv i iv V V i i i"
+  },
+  {
+   "id": "ML-TM2-SIX-SEVEN",
+   "description": "TM2 with the raised sixth F#4 falling to E4 (p.13: raised forms rise).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.13"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "melody": "E4 - C4 - B3 A3 | G#3 - A3 - B3 C4 | D4 - E4 - F#4 - | E4 - A4 - G#4 A4 | B4 - D5 - C5 B4 | C5 - B4 - G#4 - | A4 - - - - -",
+   "expect": [
+    {
+     "rule": "TN.MINOR.SIX_SEVEN",
+     "severity": "warning",
+     "note": 11
+    },
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 17
+    }
+   ],
+   "analysis": "i i V V i V iv i i i i V V iv i i V V i i i"
+  },
+  {
+   "id": "ML-STEP-LEAP-FAST",
+   "description": "Eighths E4 F4 G4 and a leap up a 4th from the last eighth to the next downbeat: Kennan's 'poor' case (Ex.22d).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.15"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "C4 - E4 - D4 E4 F4 G4 | C5 - B4 - A4 G4 F4 E4 | D4 E4 F4 D4 B3 - - - | C4 - - - - - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 7
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "warning",
+     "note": 7
+    }
+   ],
+   "analysis": "I I V V7 I V ii ii ii ii V V I I I I"
+  },
+  {
+   "id": "ML-STEP-LEAP-SLOW",
+   "description": "Quarters D4 E4 F4 then a leap up to A4 over the bar line: 'weak' (Ex.23a), a suggestion.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.15"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "C4 - D4 - E4 - F4 - | A4 - G4 - F4 - E4 - | D4 - G4 - F4 - D4 - | E4 - D4 - B3 - - - | C4 - - - - - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 5
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "note": 5
+    }
+   ],
+   "analysis": "I ii I ii ii I ii I V V ii ii I V V V I I I I"
+  },
+  {
+   "id": "ML-STEP-LEAP-STRONG",
+   "description": "3/4 in quarters (a grid of one pulse a beat): steps up to the downbeat F4, then a leap from the strong beat to a weak one (Ex.23b, 'better; usable'). No finding.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.15"
+   ],
+   "key": "C major",
+   "metre": "3/4",
+   "melody": "C4 D4 E4 | F4 A4 G4 | F4 E4 D4 | E4 C4 D4 | B3 - - | C4 - -",
+   "grid": 1,
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 5
+    }
+   ],
+   "analysis": "I ii I ii ii I ii I ii I I V V V V I I I"
+  },
+  {
+   "id": "ML-LEAPS-NO-CHORD",
+   "description": "D4 G4 C5: two 4ths in one direction outline no chord of the style (Ex.20).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.14-15"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "C4 - E4 - D4 - G4 - | C5 - A4 - G4 - E4 - | F4 - E4 - D4 - B3 - | C4 - - - - - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 5
+    },
+    {
+     "rule": "TN2.MEL.LEAPS",
+     "severity": "warning",
+     "note": 5
+    }
+   ],
+   "analysis": "I I V V IV IV I I ii I V V I I I I"
+  },
+  {
+   "id": "ML-LEAPS-RESOLVED",
+   "description": "D4 G4 C5 again, but C5 is heard as non-harmonic and resolves at once to B4 (D G B, the dominant): 'most such successions become usable' (p.15). No finding.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.15"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "C4 - E4 - D4 - G4 - | C5 B4 A4 G4 F4 - E4 - | D4 E4 F4 E4 D4 - B3 - | C4 - - - - - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 5
+    }
+   ],
+   "analysis": "I I V V IV IV IV I ii ii ii V I I I I"
+  },
+  {
+   "id": "ML-LEAPS-LARGE",
+   "description": "C4 A4 F5: two large leaps (sixths) in one direction, then a step on (Ex.21a-c).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.15"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "C4 - E4 - D4 - B3 - | C4 - A4 - F5 - E5 - | D5 C5 B4 A4 G4 - B3 - | C4 - - - - - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 4
+    },
+    {
+     "rule": "TN2.MEL.LEAPS",
+     "severity": "warning",
+     "note": 7
+    },
+    {
+     "rule": "TN2.MEL.LEAP_TURN",
+     "severity": "suggestion",
+     "note": 7
+    }
+   ],
+   "analysis": "I I V V IV IV IV I V V V V I I I I"
+  },
+  {
+   "id": "ML-LEAP-TURN",
+   "description": "G3 up a 6th to E4 and on up to F4: after a large leap the line should turn (Ex.21d-e).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.15"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "C4 - E4 - D4 - G3 - | E4 - F4 - G4 - E4 - | D4 E4 F4 D4 B3 - D4 - | C4 - - - - - - -",
+   "expect": [
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 4
+    },
+    {
+     "rule": "TN2.MEL.LEAP_TURN",
+     "severity": "suggestion",
+     "note": 6
+    }
+   ],
+   "analysis": "I I ii I I ii I I ii ii V V I I I I"
+  },
+  {
+   "id": "ML-HALT",
+   "description": "Kennan's less satisfactory rhythm, two eighths then a quarter on every beat pair, so the motion stops on each weak beat (p.17-18).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.17-18"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "E4 D4 C4 - F4 E4 D4 - | G4 F4 E4 - A4 G4 F4 - | E4 F4 G4 - D4 E4 C4 - | D4 E4 D4 - C4 - - -",
+   "expect": [
+    {
+     "rule": "TML.RHYTHM.HALT",
+     "severity": "suggestion",
+     "note": 3
+    },
+    {
+     "rule": "TML.RHYTHM.HALT",
+     "severity": "suggestion",
+     "note": 6
+    },
+    {
+     "rule": "TML.RHYTHM.HALT",
+     "severity": "suggestion",
+     "note": 9
+    },
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 10
+    },
+    {
+     "rule": "TML.RHYTHM.HALT",
+     "severity": "suggestion",
+     "note": 12
+    },
+    {
+     "rule": "TML.RHYTHM.HALT",
+     "severity": "suggestion",
+     "note": 15
+    },
+    {
+     "rule": "TML.RHYTHM.HALT",
+     "severity": "suggestion",
+     "note": 18
+    },
+    {
+     "rule": "TML.RHYTHM.HALT",
+     "severity": "suggestion",
+     "note": 21
+    }
+   ],
+   "analysis": "I I ii ii I I ii ii I I ii I ii ii I I"
+  },
+  {
+   "id": "ML-WEAK-LONG",
+   "description": "TM1 with G4 struck on beat 2 and held through beat 3: a long note on the weak beat, the length and the beat not 'mutually supportive' (p.18).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.18"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "C4 - E4 - G4 - F4 E4 | D4 - G4 - - - G4 A4 | G4 F4 E4 F4 G4 A4 B4 C5 | D5 - - - C5 B4 A4 G4 | A4 G4 F4 E4 D4 - B3 - | C4 - - - - - - -",
+   "expect": [
+    {
+     "rule": "TML.RHYTHM.WEAK_LONG",
+     "severity": "suggestion",
+     "note": 7
+    },
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 18
+    }
+   ],
+   "analysis": "I I I ii ii I I I I I I V V V IV IV IV IV V V I I I I"
+  },
+  {
+   "id": "ML-VALUES",
+   "description": "Whole notes, dotted halves, a dotted quarter, quarters and eighths in a six-bar melody: 'too widely divergent values' (p.17). No bar's rhythm comes back either, so TML.CORROBORATION speaks too.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.17"
+   ],
+   "key": "C major",
+   "metre": "2/2",
+   "melody": "C4 - - - - - - - | E4 - - - - - D4 C4 | D4 - - E4 F4 - G4 - | A4 - G4 - F4 - E4 - | D4 - - - B3 - - - | C4 - - - - - - -",
+   "grid": 4,
+   "expect": [
+    {
+     "rule": "TML.CORROBORATION",
+     "severity": "suggestion",
+     "note": 1
+    },
+    {
+     "rule": "TML.RHYTHM.VALUES",
+     "severity": "suggestion",
+     "note": 1
+    },
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 9
+    }
+   ],
+   "analysis": "I I I I ii ii ii ii ii V I I"
+  },
+  {
+   "id": "ML-NO-CORROBORATION",
+   "description": "A line in which no figure of four notes (other than a plain scale) and no bar's rhythm comes back: 'there should be some corroboration of musical elements' (p.16). A suggestion; the line is otherwise clean.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.16"
+   ],
+   "key": "C major",
+   "metre": "3/4",
+   "melody": "E4 - G4 - C5 - | B4 - A4 G4 F4 - | E4 - - D4 C4 - | A4 - F4 - E4 D4 | C4 - - - - -",
+   "expect": [
+    {
+     "rule": "TML.CORROBORATION",
+     "severity": "suggestion",
+     "note": 1
+    },
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 3
+    }
+   ],
+   "analysis": "I I I V ii ii I I I ii ii I I I I"
+  },
+  {
+   "id": "ML-TM3-NHT",
+   "description": "TM3 with bar 2 B4 G4 | C5 G4 B4: C5 is leapt to and leapt from inside a beat whose other notes are G4 and B4. No chord holds all three, and C5 is no passing tone, neighbour, appoggiatura or escape tone, so it is a non-harmonic tone that is not resolved (p.14 item 2).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.14",
+    "Kennan pp.39-43"
+   ],
+   "key": "G major",
+   "metre": "6/8",
+   "melody": "D5 - B4 C5 - A4 | B4 - G4 C5 G4 B4 | G4 - E4 C4 - B3 | A3 - C4 B3 - A3 | G3 - - - - -",
+   "expect": [
+    {
+     "rule": "TML.NHT.UNRESOLVED",
+     "severity": "warning",
+     "note": 7
+    },
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 18
+    }
+   ],
+   "analysis": "I ii I I IV ii ii I I I"
+  },
+  {
+   "id": "ML-TM1-PIN",
+   "description": "TM1 with the student's numeral pinned: V under the opening C4 leaves it a non-harmonic tone that nothing explains. Unpinned, the reading is I.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.9-10"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "melody": "C4 - E4 - G4 - F4 E4 | D4 - G4 - E4 F4 G4 A4 | G4 F4 E4 F4 G4 A4 B4 C5 | D5 - - - C5 B4 A4 G4 | A4 G4 F4 E4 D4 - B3 - | C4 - - - - - - -",
+   "harmony": "V",
+   "expect": [
+    {
+     "rule": "TML.NHT.UNRESOLVED",
+     "severity": "warning",
+     "note": 1
+    },
+    {
+     "rule": "TML.CONTOUR",
+     "severity": "info",
+     "note": 20
+    }
+   ],
+   "analysis": "V I I ii ii I I I I I I V V V IV IV IV IV V V I I I I"
+  }
+ ]
+}
