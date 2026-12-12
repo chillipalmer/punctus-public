@@ -35,6 +35,7 @@ jobs:
           python3 -I tools/t4_reference.py fixtures/four-voice.json
           python3 -I tools/t4c_reference.py fixtures/four-voice-combined.json
           python3 -I tools/t3k_reference.py fixtures/three-voice-kennan.json
+          python3 -I tools/bf_reference.py fixtures/bach-florid.json
 
   web:
     name: Lint, typecheck, unit tests, build
