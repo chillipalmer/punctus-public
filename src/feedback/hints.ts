@@ -24,7 +24,7 @@ type Group =
   | "elaborate";
 
 function groupOf(ruleId: string): Group {
-  if (ruleId === "LINK.REDUCE.FRAME_NOTE") return "reduce";
+  if (ruleId === "LINK.REDUCE.FRAME_NOTE" || ruleId.startsWith("DR.REDUCE.")) return "reduce";
   if (ruleId === "LINK.ELABORATE.FRAME_KEPT") return "elaborate";
   if (ruleId.startsWith("CP1.PERFECT.") || ruleId === "CP1.BATTUTA") return "perfect";
   if (ruleId === "CP1.OPEN.INTERVAL") return "opening";

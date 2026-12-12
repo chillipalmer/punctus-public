@@ -26,6 +26,15 @@ import {
   type PassageOrigin,
 } from "../library/linking";
 import type { Position } from "../library/exercises";
+import {
+  drillOffered,
+  keptLine,
+  lineOf,
+  tonalReduceExercise,
+  tonalSide,
+  type DrillStage,
+  type TonalPassageOrigin,
+} from "../library/tonalDrills";
 import type { Pitch } from "../music/pitch";
 import type { ProfileRef, Score } from "../model/types";
 import { passageText } from "../counterpoint/link";
@@ -120,6 +129,31 @@ const stageOf = (sp: Species, tern: boolean): string =>
             ? "3:1"
             : "2:1"
           : "1:1";
+/** The tonal stage as a drill's stage (rulebook-tonal-drills.md): null where none is offered. */
+const drillStageOf = (sp: Species, tern: boolean): DrillStage | null =>
+  sp === 1 ? 1 : sp === 2 ? (tern ? 3 : 2) : sp === 3 ? 4 : sp === 4 ? "sync" : null;
+/** The tonal stages a drill is offered in: spot the error from 1:1, reduce from 2:1. */
+const drillStageOk = (k: Kind, id: string): boolean =>
+  k === "spot"
+    ? ["1:1", "2:1", "3:1", "4:1", "sync"].includes(id)
+    : k === "reduce"
+      ? ["2:1", "3:1", "4:1", "sync"].includes(id)
+      : true;
+const TONAL_PASSAGE_LABEL: Record<TonalPassageOrigin, string> = {
+  punctus: "Punctus's own answer",
+  own: "My finished work",
+};
+/** A tonal reduce exercise's picker settings: "tonal|origin|cantus|stage". */
+const tonalReduceSource = (from: TonalPassageOrigin, cantusId: string, stage: DrillStage) =>
+  `tonal|${from}|${cantusId}|${stage}`;
+function parseTonalReduce(
+  src: string,
+): { origin: TonalPassageOrigin; cantusId: string; stage: DrillStage } | null {
+  const [tag, origin, cantusId = "", stage] = src.split("|");
+  if (tag !== "tonal") return null;
+  const st: DrillStage = stage === "sync" ? "sync" : stage === "3" ? 3 : stage === "4" ? 4 : 2;
+  return { origin: origin === "own" ? "own" : "punctus", cantusId, stage: st };
+}
 const ratioOf = (sp: Species, tern: boolean, pulse: Pulse = 2): KennanStage =>
   sp === 5
     ? tern
@@ -184,6 +218,13 @@ function parseReduce(src: string): {
   figure?: string;
 } {
   if (!src.includes("|")) return { origin: "fux", figure: src };
+  const t = parseTonalReduce(src);
+  if (t)
+    return {
+      origin: t.origin,
+      cantusId: t.cantusId,
+      species: t.stage === "sync" ? 4 : t.stage === 4 ? 3 : 2,
+    };
   const [origin, cantusId = "", position, species] = src.split("|");
   const sp = Number(species);
   return {
@@ -251,7 +292,10 @@ export function ExercisePicker({
       : (initial?.species ?? 1),
   );
   // second species as 3:1 (rulebook-second-species.md §8)
-  const [ternary, setTernary] = useState<boolean>(initial?.ternary ?? false);
+  const [ternary, setTernary] = useState<boolean>(
+    initial?.ternary ??
+      (initial?.kind === "reduce" && parseTonalReduce(initial.source)?.stage === 3),
+  );
   const [pulse, setPulse] = useState<Pulse>(initial?.pulse ?? 2);
   // three voices, note against note, under the profiles that judge them
   const threeOk = profile !== undefined && judgesThree(profile.id);
@@ -293,9 +337,11 @@ export function ExercisePicker({
         ? tonal && k3 !== "1:1"
           ? kennan3Stages(e.id).includes(k3)
           : threeOffered(e, profile?.id).length > 0
-        : florid
-          ? floridOffered(e, ratioOf(species, ternary, pulse))
-          : !tonal || oneToOneOffered(e, e.kennan?.[0] ?? "above"),
+        : tonal && (kind === "spot" || kind === "reduce")
+          ? drillOffered(e, drillStageOf(species, ternary) ?? 1)
+          : florid
+            ? floridOffered(e, ratioOf(species, ternary, pulse))
+            : !tonal || oneToOneOffered(e, e.kennan?.[0] ?? "above"),
   );
   const elab = initial?.kind === "elaborate" ? parseElaborate(initial.source) : null;
   const red = initial?.kind === "reduce" ? parseReduce(initial.source) : null;
@@ -311,7 +357,9 @@ export function ExercisePicker({
   );
   const [origin, setOrigin] = useState<FrameOrigin>(elab?.origin ?? "fux");
   const [figure, setFigure] = useState<string>(red?.figure ?? REDUCIBLE[0]?.id ?? "");
-  const [passageFrom, setPassageFrom] = useState<PassageOrigin>(red?.origin ?? "fux");
+  const [passageFrom, setPassageFrom] = useState<PassageOrigin>(
+    red?.origin ?? (tonal ? "punctus" : "fux"),
+  );
   const [final, setFinal] = useState<Step>("D");
   const [length, setLength] = useState(10);
   const [band, setBand] = useState<Band>("introductory");
@@ -437,6 +485,35 @@ export function ExercisePicker({
       score: reduceLineExercise(e, pos, sp, cpt, from),
       kind: "reduce",
       source: reduceSource(from, cantusId, pos, sp),
+    });
+  };
+
+  /** Reduce a tonal line to its basis (rulebook-tonal-drills.md §2): the kept answer or the student's. */
+  const loadTonalReduce = async (from: TonalPassageOrigin, cantusId: string, stage: DrillStage) => {
+    setMessage(null);
+    const e = findCantus(cantusId);
+    if (!e || stage === 1) return;
+    let line: Pitch[] | null;
+    const name = stage === "sync" ? "syncopated line" : `${stage}:1 line`;
+    if (from === "own") {
+      const id = kennanExercise(e, tonalSide(e), stage as KennanStage).id;
+      const own = ownFinished ? await ownFinished(id) : null;
+      line = own ? lineOf(own) : null;
+      if (!line) {
+        setMessage(
+          `You have not finished a ${name} on this cantus yet. Write one first (Counterpoint, this stage), or reduce Punctus's own answer.`,
+        );
+        return;
+      }
+    } else line = keptLine(e, stage);
+    if (!line) {
+      setMessage(`Punctus keeps no ${name} on this cantus.`);
+      return;
+    }
+    onLoad({
+      score: tonalReduceExercise(e, stage, line, from),
+      kind: "reduce",
+      source: tonalReduceSource(from, cantusId, stage),
     });
   };
 
@@ -589,6 +666,18 @@ export function ExercisePicker({
       if (sp === 1) setSpecies(2);
       return loadElaborate(s, position, origin, sp);
     }
+    if (k === "reduce" && tonal) {
+      const st = drillStageOf(sp, tern);
+      const stage = st === null || st === 1 ? 2 : st;
+      if (stage !== st) {
+        setSpecies(2);
+        setTernary(false);
+      }
+      const fits = libraryFor(profile?.id).filter((x) => drillOffered(x, stage));
+      const id = fits.some((x) => x.id === src) ? src : (fits[0]?.id ?? "");
+      if (id !== src) setSource(id);
+      return loadTonalReduce(passageFrom === "own" ? "own" : "punctus", id, stage);
+    }
     if (k === "reduce") {
       if (sp === 1) setSpecies(2);
       return reduceNow(passageFrom, src, position, sp, figure);
@@ -596,6 +685,32 @@ export function ExercisePicker({
     const e = findCantus(src);
     if (k === "cantus") {
       onLoad({ score: cantusExercise(final, length), kind: k, source: src });
+      return;
+    }
+    if (k === "spot" && tonal) {
+      const st = drillStageOf(sp, tern);
+      const stage = st ?? 1;
+      if (st === null) {
+        setSpecies(1);
+        setTernary(false);
+      }
+      const fits = libraryFor(profile?.id).filter((x) => drillOffered(x, stage));
+      const cantus = fits.find((x) => x.id === src) ?? fits[0];
+      if (!cantus) return;
+      if (cantus.id !== src) setSource(cantus.id);
+      const seed = newSeed();
+      setBusy("Preparing an exercise with one mistake…");
+      try {
+        const r = await run({ kind: "tonal-drill", cantusId: cantus.id, stage, seed });
+        if (r.drill)
+          onLoad({ score: r.drill.score, answer: r.drill.answer, kind: k, source: cantus.id });
+        else
+          setMessage("No suitable exercise was found for this cantus. Try again or pick another.");
+      } catch (err) {
+        if (!(err instanceof Cancelled)) setMessage("Something went wrong preparing the exercise.");
+      } finally {
+        setBusy(null);
+      }
       return;
     }
     if (k === "spot") {
@@ -703,7 +818,7 @@ export function ExercisePicker({
                   type="radio"
                   name="kind"
                   value={t}
-                  disabled={tonal && t !== "counterpoint"}
+                  disabled={tonal && t !== "counterpoint" && t !== "spot" && t !== "reduce"}
                   checked={t === "counterpoint" ? counterpoint : kind === t}
                   onChange={() => {
                     setKind(k);
@@ -721,7 +836,27 @@ export function ExercisePicker({
           })}
         </div>
       </fieldset>
-      {reduce && (
+      {reduce && tonal && (
+        <label className="field">
+          <span className="eyebrow">From</span>
+          <select
+            data-testid="passage-origin"
+            value={passageFrom === "own" ? "own" : "punctus"}
+            onChange={(e) => {
+              const from = e.target.value as TonalPassageOrigin;
+              setPassageFrom(from);
+              void load("reduce", source);
+            }}
+          >
+            {(Object.keys(TONAL_PASSAGE_LABEL) as TonalPassageOrigin[]).map((o) => (
+              <option key={o} value={o}>
+                {TONAL_PASSAGE_LABEL[o]}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {reduce && !tonal && (
         <label className="field">
           <span className="eyebrow">From</span>
           <select
@@ -743,7 +878,7 @@ export function ExercisePicker({
           </select>
         </label>
       )}
-      {reduce && !reduceLine ? (
+      {reduce && !reduceLine && !tonal ? (
         <label className="field">
           <span className="eyebrow">Passage</span>
           <select
@@ -1171,7 +1306,7 @@ export function ExercisePicker({
           </div>
         </fieldset>
       )}
-      {tonal && counterpoint && !three && (
+      {tonal && (counterpoint || kind === "spot" || reduce) && !(three && counterpoint) && (
         <fieldset className="field species" data-testid="stage">
           <legend className="eyebrow">Stage</legend>
           <div className="seg">
@@ -1185,7 +1320,7 @@ export function ExercisePicker({
                   name="stage"
                   value={id}
                   checked={id === stageOf(species, ternary)}
-                  disabled={!ready}
+                  disabled={!ready || !drillStageOk(kind, id)}
                   onChange={() => {
                     const [sp, tern] = STAGE_SPECIES[id] ?? [1, false];
                     setSpecies(sp);
@@ -1302,36 +1437,37 @@ export function ExercisePicker({
           </div>
         </fieldset>
       )}
-      {!((three || four) && counterpoint) && (counterpoint || elaborate || reduceLine) && (
-        <fieldset className="field side" data-testid="position">
-          <legend className="eyebrow">Your voice</legend>
-          <div className="seg">
-            {(["above", "below"] as const).map((pos) => (
-              <label key={pos}>
-                <input
-                  type="radio"
-                  name="side"
-                  value={pos}
-                  disabled={tonal && entry?.kennan !== undefined && !entry.kennan.includes(pos)}
-                  checked={(counterpoint ? kind : position) === pos}
-                  onChange={() => {
-                    setPosition(pos);
-                    if (counterpoint) {
-                      setKind(pos);
-                      void load(pos, source);
-                    } else
-                      void (elaborate
-                        ? loadElaborate(source, pos, origin, species)
-                        : reduceNow(passageFrom, source, pos, species, figure));
-                  }}
-                />
-                <SideIcon side={pos} />
-                {pos === "above" ? "Above" : "Below"}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      )}
+      {!((three || four) && counterpoint) &&
+        (counterpoint || elaborate || (reduceLine && !tonal)) && (
+          <fieldset className="field side" data-testid="position">
+            <legend className="eyebrow">Your voice</legend>
+            <div className="seg">
+              {(["above", "below"] as const).map((pos) => (
+                <label key={pos}>
+                  <input
+                    type="radio"
+                    name="side"
+                    value={pos}
+                    disabled={tonal && entry?.kennan !== undefined && !entry.kennan.includes(pos)}
+                    checked={(counterpoint ? kind : position) === pos}
+                    onChange={() => {
+                      setPosition(pos);
+                      if (counterpoint) {
+                        setKind(pos);
+                        void load(pos, source);
+                      } else
+                        void (elaborate
+                          ? loadElaborate(source, pos, origin, species)
+                          : reduceNow(passageFrom, source, pos, species, figure));
+                    }}
+                  />
+                  <SideIcon side={pos} />
+                  {pos === "above" ? "Above" : "Below"}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
       {elaborate && (
         <>
           <label className="field">

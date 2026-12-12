@@ -28,6 +28,33 @@ export const EXPLANATIONS_LINK: Record<string, Explanation> = {
       I("Punctus reads the frame bar by bar (linking-species.md §2)"),
     ],
   },
+  "DR.REDUCE.BASIS_NOTE": {
+    title: "Not the basis of this beat",
+    message: worded,
+    why: "Under a florid tonal line lies a 1:1 basis: on each beat one chord tone of the beat's chord, consonant with the cantus, which the other notes pass to, decorate or delay. Reducing the line means leaving out the non-harmonic tones and putting delayed notes back on the beat, keeping the register of the passage.",
+    sources: [
+      S(
+        "Kennan Workbook p.35 (reduce the upper voice to its basic form, as close as possible to the underlying 1:1 relationship)",
+      ),
+      S("Kennan pp.73–74, Ex.27–28 (a florid passage, its 2:1 basis, and its 1:1 form)"),
+      S("Kennan pp.39–45 (the non-harmonic tones, and the accented ones)"),
+      I(
+        "Punctus reads each beat's chord as the stage's checker does (rulebook-tonal-drills.md §2)",
+      ),
+    ],
+  },
+  "DR.REDUCE.CHORD": {
+    title: "Not this beat's chord",
+    message: worded,
+    why: "Once the line is reduced, Kennan asks for a harmonic analysis below the bass: the chord each beat implies. All the passage's notes on the beat count, the cantus note with them, so a chord the passage's chord tones do not spell is not the beat's chord.",
+    sources: [
+      S("Kennan Workbook p.35 (write a harmonic analysis, chord symbols, below the bass)"),
+      S("Kennan p.64 (no more than one chord to a beat)"),
+      I(
+        "Any reading the stage's checker allows for the beat is accepted (rulebook-tonal-drills.md §2)",
+      ),
+    ],
+  },
   "LINK.ELABORATE.FRAME_KEPT": {
     title: "The frame is not kept",
     message: worded,

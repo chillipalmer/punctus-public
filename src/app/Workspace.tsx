@@ -69,6 +69,9 @@ import type { Position } from "../library/exercises";
 import { SettingsPanel } from "./SettingsPanel";
 import { isTernary } from "../model/ternary";
 import { isTonal, pinOptions } from "../counterpoint/tonal/score";
+import { parseLine, readBasis } from "../counterpoint/tonal/basis";
+import { resolveProfile } from "../counterpoint/profiles";
+import { tonalPassageScore } from "../library/tonalDrills";
 import { floridPinOptions, floridRatio, isFlorid } from "../counterpoint/tonal/floridScore";
 import { isSync, syncPinOptions } from "../counterpoint/tonal/fourthScore";
 import { eventsInBeat, isDivided } from "../counterpoint/tonal/dividedScore";
@@ -412,12 +415,16 @@ export function Workspace({
   const [viewingModel, setViewingModel] = useState(false);
   // an exercise that links the species: the frame or passage it works from (link.ts)
   const link = useMemo(() => linkOf(state.score), [state.score]);
+  // a tonal reduce (rulebook-tonal-drills.md §2): the Kennan line, and its basis beat by beat
+  const tonalLink = link?.id === "link.passage" ? link.params.tonal : undefined;
   const reference = useMemo(
     () =>
       link?.id === "link.frame"
         ? frameScore(state.score, link)
         : link?.id === "link.passage"
-          ? passageScore(state.score, link)
+          ? link.params.tonal
+            ? tonalPassageScore(link)
+            : passageScore(state.score, link)
           : null,
     // the reference depends only on the exercise, not on what the student has written
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -430,11 +437,33 @@ export function Workspace({
   const [chainBusy, setChainBusy] = useState(false);
   const [chainMessage, setChainMessage] = useState<string | null>(null);
   const [pickerKey, setPickerKey] = useState(0);
+  const basisRows = useMemo(
+    () =>
+      link?.id === "link.passage" && link.params.tonal
+        ? readBasis(
+            state.score,
+            link.params.tonal.stage,
+            parseLine(link.params.cpt),
+            resolveProfile(state.score.profile),
+          )
+        : null,
+    // the basis depends only on the exercise, not on what the student has written
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [state.score.id, link?.id, link?.params.origin],
+  );
   const reductionScore = useMemo(() => {
     if (viewingRef !== "reduction" || !reference || link?.id !== "link.passage") return null;
+    if (basisRows)
+      return {
+        ...withLine(
+          state.score,
+          basisRows.map((b) => b.shown),
+        ),
+        title: "The basis Punctus reads",
+      };
     const frame = frameBars(reference).map((b) => b.canonical);
     return { ...withLine(state.score, frame), title: "The frame Punctus reads" };
-  }, [viewingRef, reference, link, state.score]);
+  }, [viewingRef, reference, link, state.score, basisRows]);
   const shownModel = useMemo(
     () =>
       viewingRef === "reference"
@@ -869,7 +898,19 @@ export function Workspace({
         isTernary(state.score),
         tonal ? state.score.metre.beats : 0,
         // a florid line's figures need the room of four sixteenths, not twelve pulses
-        figures ? 4 : divided ? pulse : florid ? floridRatio(state.score) : sync ? 2 : 1,
+        tonalLink
+          ? tonalLink.stage === "sync"
+            ? 2
+            : tonalLink.stage
+          : figures
+            ? 4
+            : divided
+              ? pulse
+              : florid
+                ? floridRatio(state.score)
+                : sync
+                  ? 2
+                  : 1,
       ),
       footer: rowCount ? space * (MARKER_ROW * rowCount + 0.6) : 0,
       harmony: tonal && showNumerals,
@@ -885,16 +926,25 @@ export function Workspace({
     pulse,
     figures,
     showNumerals,
+    tonalLink,
   ]);
   const referenceLayout = useMemo(
     () =>
       reference
         ? layoutScore(reference, {
             space: 10,
-            barWidth: barWidthFor(layoutSpecies, 10, isTernary(reference)),
+            barWidth: tonalLink
+              ? barWidthFor(
+                  layoutSpecies,
+                  10,
+                  false,
+                  reference.metre.beats,
+                  tonalLink.stage === "sync" ? 2 : tonalLink.stage,
+                )
+              : barWidthFor(layoutSpecies, 10, isTernary(reference)),
           })
         : null,
-    [reference, layoutSpecies],
+    [reference, layoutSpecies, tonalLink],
   );
 
   const previousLayout = useMemo(
@@ -932,8 +982,11 @@ export function Workspace({
           .filter((e) => e !== undefined),
         fixed: true,
       };
+    // a tonal reduce: the student names the chords (Workbook p.35), so Punctus's are shown only
+    // with its answer
+    const ownReduce = tonalLink !== undefined && displayed === state.score;
     return {
-      labels: a.harmony ?? [],
+      labels: ownReduce ? cantus.events.map(() => "") : (a.harmony ?? []),
       pins: cantus.events.map(pinOf),
       options: (beat: number) =>
         isThree(displayed)
@@ -949,7 +1002,7 @@ export function Workspace({
         if (live && e) dispatch({ type: "pin", ref: { voiceId: live.id, eventId: e.id }, label });
       },
     };
-  }, [tonal, hidden, displayed, state.score, analysis]);
+  }, [tonal, hidden, displayed, state.score, analysis, tonalLink]);
 
   const focusFinding = (f: Finding) => {
     if (f.id === focus) {
@@ -1027,6 +1080,12 @@ export function Workspace({
         eyebrow: "Linking the species",
         title: "Elaborate a frame",
         sub: "From first species to " + (ORDINAL_NAME[sp] ?? "a later") + " species",
+      };
+    if (link?.id === "link.passage" && link.params.tonal)
+      return {
+        eyebrow: "Tonal drills (Kennan)",
+        title: "Reduce to the basis",
+        sub: "A florid line back to its note-against-note basis, then its chords",
       };
     if (link?.id === "link.passage")
       return {
@@ -1306,15 +1365,21 @@ export function Workspace({
             <p className="feedback-headline correct" role="status">
               Found it:{" "}
               {answer.bars[0] === answer.bars[1]
-                ? `bar ${answer.bars[0]}`
-                : `bars ${answer.bars[0]}–${answer.bars[1]}`}
+                ? `${tonal ? "beat" : "bar"} ${answer.bars[0]}`
+                : `${tonal ? "beats" : "bars"} ${answer.bars[0]}–${answer.bars[1]}`}
               . The feedback below explains it; now fix it.
             </p>
           ) : (
             <>
-              <p>Which bar goes wrong?</p>
+              <p>
+                Which {tonal ? "beat" : "bar"} has the{" "}
+                {answer.severity === "warning" ? "weakness" : "mistake"}?
+              </p>
               <div className="spot-bars">
-                {(state.score.voices[0]?.events ?? []).map((_, i) => (
+                {(
+                  (tonal ? state.score.voices.find((v) => v.role === "cantus") : null) ??
+                  state.score.voices[0]
+                )?.events.map((_, i) => (
                   <button
                     key={i}
                     type="button"
@@ -1331,7 +1396,7 @@ export function Workspace({
               </div>
               {guess !== null && (
                 <p className="hint" role="status" data-testid="spot-miss">
-                  Bar {guess} breaks no rule. Look again.
+                  {tonal ? `Beat ${guess} is not it.` : `Bar ${guess} breaks no rule.`} Look again.
                 </p>
               )}
             </>
@@ -1810,10 +1875,20 @@ export function Workspace({
 
           {link?.id === "link.passage" && reference && (
             <ReductionAnswer
-              bars={frameBars(reference).map((b) => ({
-                note: shownPitch(b.canonical),
-                why: b.why,
-              }))}
+              {...(basisRows
+                ? {
+                    tonal: true,
+                    bars: basisRows.map((b) => ({
+                      note: `${shownPitch(b.shown)} (${b.label})`,
+                      why: b.why,
+                    })),
+                  }
+                : {
+                    bars: frameBars(reference).map((b) => ({
+                      note: shownPitch(b.canonical),
+                      why: b.why,
+                    })),
+                  })}
               viewing={viewingRef === "reduction"}
               onView={(on) => {
                 setViewing(null);

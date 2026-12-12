@@ -100,12 +100,14 @@ Kennan reduces Bach. Two-voice Bach passages belong with the Bach florid mode no
 
 Every kept answer is clean at error and warning, so every one can carry drills. Each stage has well over a hundred drills, from 19 to 23 different rules. The skew towards unresolved tones and repeated notes in the florid stages is why the drill picks the rule first (§1).
 
-## 5. In the app (next step)
+## 5. In the app
 
-* The picker's **Spot the error** and **Reduce to the frame** become available in the tonal profile. They are disabled there today. Spot the error offers stages I to IV. Reduce offers 2:1, 3:1, 4:1 and syncopation, with the passage from the kept answer or the student's own work.
-* The engine port: the drill generator runs each stage's existing TypeScript checker, and the basis reading comes from that checker's own beat readings (`beatReadings`, `syncReadings`), so no new harmony code is needed.
-* Learn: a short lesson for the tonal Unit, with a "find the basis" drill on the model solutions, like 9.1's "Find the frame".
-* Parity: a test runs every fixture here through the TypeScript and checks the same shown, accepted, hidden and drill findings.
+* The picker's **Spot the error** and **Reduce to the frame** are now offered in the Kennan tonal profile. Spot the error offers stages I to IV (1:1, 2:1, 3:1, 4:1, syncopation) on every library cantus with a kept answer at that stage. Reduce offers 2:1, 3:1, 4:1 and syncopation, with the passage from Punctus's kept answer or the student's own saved work (the picker's "From" choice).
+* Spot the error is asked per cantus beat: "Which beat has the mistake?" (or "weakness" for a warning). The drill is made in the solver worker (`tonal-drill` job, `src/library/tonalDrills.ts`) by the rule-first method of §1, with the stage's TypeScript checker.
+* Reduce: the student writes one note per cantus note. The basis is read by `src/counterpoint/tonal/basis.ts` (`readBasis`) from the stage checker (`analyseFlorid` or `analyseSync`): accepted notes, shown note, label. `checkBasis` gives DR.REDUCE.BASIS_NOTE (not-essential, octave, absent) and, for pinned numerals, DR.REDUCE.CHORD. The reduced line's perfect-interval findings under Kennan 1:1 show as info notes (DR.REDUCE.HIDDEN, §2).
+* Chord step (Q213, decided): optional. Punctus's numerals are hidden on the student's reduction; the student may pin one on any beat. A pin is accepted if, pinned on the passage at that beat, it adds no error or warning to the stage checker's findings. "Show the basis" gives the shown notes with Punctus's numerals.
+* Parity: `basis.test.ts` runs the 7 reduce fixtures (shown, accepted, hidden, answer cases, chord checks) and `tonalDrills.test.ts` the 18 spot fixtures (rule and beat), plus every library drill and reduce exercise. e2e: `tests/e2e/tonalDrills.spec.ts`.
+* Not yet: a Learn lesson with a "find the basis" drill on the model solutions (like 9.1's "Find the frame").
 
 ## 6. Not done yet
 
