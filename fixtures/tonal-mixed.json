@@ -1,0 +1,348 @@
+{
+  "version": "0.1.0",
+  "profile": "kennan-tonal-1to1",
+  "notes": "Kennan's florid counterpoint with mixed ratios against his metred cantus (rulebook-tonal-mixed.md). Both voices in beat notation: beats separated by spaces, the notes of a beat joined by '+' and sharing the beat equally unless weighted (C4:2+D4+E4 is an eighth and two sixteenths), '-' holds the note before, 'r' an opening rest; the last beat is the final. All fixtures are original. Checked by tools/tnf_reference.py.",
+  "fixtures": [
+    {
+      "id": "M-K1-MODEL",
+      "description": "Mixed-ratio counterpoint below K1 (C major, 4/4): the model. A dotted eighth and sixteenth, an eighth and two sixteenths, eighths, an eighth tied over the beat as a retained chord tone (p.72), sixteenths, a quarter, a triplet quarter and eighth, and a triplet.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.75",
+        "Kennan pp.77-78"
+      ],
+      "cantus": "K1",
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "cpt": "C4:3+B3 A3:2+C4+D4 A3+G3 -:2+B3+A3 | C4+B3+C4+B3 A3 E3:2+C3 F3+G3+A3 | C3",
+      "expect": [],
+      "analysis": "I ii vi V ii42 IV6 I6 V I"
+    },
+    {
+      "id": "M-K2-MODEL",
+      "description": "Mixed-ratio counterpoint above K2 (A minor, 3/4): the model. A quarter held into beat 3 as a chord tone, sixteenths, a triplet with a quarter at its end, a triplet quarter and eighth.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.75",
+        "Kennan pp.77-78"
+      ],
+      "cantus": "K2",
+      "key": "A minor",
+      "metre": "3/4",
+      "cfPosition": "lower",
+      "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+      "cpt": "C4+E4 A4 -:2+C5+B4 | D5+E5+F5+D5 B4+C5+D5:2 A4:2+F4+E4 | D4+C4 F4:3+G4 E4:2+D4 | C4",
+      "expect": [],
+      "analysis": "i i6 i64 iv III ii°7 III iv V i"
+    },
+    {
+      "id": "M-K1-SNAP",
+      "description": "A sixteenth and a dotted eighth in beat 1: the short-long rhythm Kennan calls uncharacteristic (p.77).",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.77"
+      ],
+      "cantus": "K1",
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "cpt": "C4+B3:3 A3:2+C4+D4 A3+G3 -:2+B3+A3 | C4+B3+C4+B3 A3 E3:2+C3 F3+G3+A3 | C3",
+      "expect": [
+        {
+          "rule": "TND.RHYTHM.SNAP",
+          "severity": "warning",
+          "beat": 1
+        }
+      ],
+      "analysis": "I ii vi V ii42 IV6 I6 V I"
+    },
+    {
+      "id": "M-K1-OFFBEAT",
+      "description": "Sixteenth, eighth, sixteenth in beat 2: 'generally' avoided (p.77) unless another voice fills in the third sixteenth, which a cantus a note a beat never does.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.77"
+      ],
+      "cantus": "K1",
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "cpt": "C4:3+B3 A3+C4:2+D4 A3+G3 -:2+B3+A3 | C4+B3+C4+B3 A3 E3:2+C3 F3+G3+A3 | C3",
+      "expect": [
+        {
+          "rule": "TNF.RHYTHM.OFFBEAT",
+          "severity": "suggestion",
+          "beat": 2
+        }
+      ],
+      "analysis": "I ii vi V ii42 IV6 I6 V I"
+    },
+    {
+      "id": "M-K1-SQUARE",
+      "description": "Two sixteenths and an eighth right after a quarter: 'stiff and square-cut' when preceded by longer notes (p.77).",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.77"
+      ],
+      "cantus": "K1",
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "cpt": "C4:3+B3 A3:2+C4+D4 A3+G3 -:2+B3+A3 | C4+B3+C4+B3 A3 E3+D3+C3:2 F3+G3+A3 | C3",
+      "expect": [
+        {
+          "rule": "TNF.RHYTHM.SQUARE",
+          "severity": "suggestion",
+          "beat": 7
+        }
+      ],
+      "analysis": "I ii vi V ii42 IV6 I6 V I"
+    },
+    {
+      "id": "M-K1-SQUARE-TIED",
+      "description": "The same figure with its eighth tied into the next beat, which Kennan calls 'usually effective' (p.78): no finding.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.78"
+      ],
+      "cantus": "K1",
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "cpt": "C4:3+B3 A3:2+C4+D4 A3+G3 -:2+B3+A3 | C4+B3+C4+B3 A3 E3+F3+G3:2 -+F3+G3+A3 | C3",
+      "expect": [],
+      "analysis": "I ii vi V ii42 IV6 I6 V I"
+    },
+    {
+      "id": "M-K1-STALL",
+      "description": "Two quarters in a row: an occasional brief slackening is 'quite acceptable' (p.77), two beats of it stop the line.",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.77"
+      ],
+      "cantus": "K1",
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "cpt": "C4:3+B3 A3:2+C4+D4 A3+G3 -:2+B3+A3 | C4+B3+C4+B3 A3 E3 F3+G3+A3 | C3",
+      "expect": [
+        {
+          "rule": "TNF.STALL",
+          "severity": "suggestion",
+          "beat": 7
+        }
+      ],
+      "analysis": "I ii vi V ii42 IV6 I6 V I"
+    },
+    {
+      "id": "M-K1-ONE-RATIO",
+      "description": "Clean 2:1 throughout: a good line, but not the mixed exercise Fux's description of florid counterpoint asks for (Kennan p.75).",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.75"
+      ],
+      "cantus": "K1",
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "cpt": "C4+B3 D4+B3 A3+G3 B3+A3 | G3+F3 G3+A3 B3+C4 A3+G3 | C4",
+      "expect": [
+        {
+          "rule": "TNF.VARIETY",
+          "severity": "suggestion",
+          "beat": 1
+        }
+      ],
+      "analysis": "I ii vi V6 IV IV6 I V I"
+    },
+    {
+      "id": "M-K1-LONGER",
+      "description": "A sixteenth tied through the whole next beat: 'it is normally weak to tie a note to another note of longer value' (p.78).",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.78"
+      ],
+      "cantus": "K1",
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "cpt": "C4:3+B3 A3:2+C4+D4 A3:3+G3 - | C4+B3+C4+B3 A3 E3:2+C3 F3+G3+A3 | C3",
+      "expect": [
+        {
+          "rule": "TND.TIE.LONGER",
+          "severity": "warning",
+          "beat": 4
+        }
+      ],
+      "analysis": "I ii vi V ii42 IV6 I6 V I"
+    },
+    {
+      "id": "M-K1-SNAP-ACROSS",
+      "description": "An eighth and then a dotted quarter across the beat: short-long (p.77) and a tie into a longer value (p.78).",
+      "provenance": "original",
+      "sources": [
+        "Kennan pp.77-78"
+      ],
+      "cantus": "K1",
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "cpt": "C4:3+B3 A3:2+C4+D4 A3+G3 - | C4+B3+C4+B3 A3 E3:2+C3 F3+G3+A3 | C3",
+      "expect": [
+        {
+          "rule": "TND.RHYTHM.SNAP",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "TND.TIE.LONGER",
+          "severity": "warning",
+          "beat": 4
+        }
+      ],
+      "analysis": "I ii vi V ii42 IV6 I6 V I"
+    },
+    {
+      "id": "M-K1-SUSPENSION",
+      "description": "A 9-10 suspension in the bass: E3 tied under the cantus's F4 and resolved down by step to D3 within the beat. The leap of a sixth before it is followed by a step the same way, a suggestion.",
+      "provenance": "original",
+      "sources": [
+        "Kennan pp.67-68",
+        "Kennan p.73"
+      ],
+      "cantus": "K1",
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "cpt": "C4:3+B3 A3:2+C4+D4 A3+G3 -:2+B3+A3 | C4+E3 -+D3 E3:2+C3 F3+G3+A3 | C3",
+      "expect": [
+        {
+          "rule": "TN2.MEL.LEAP_TURN",
+          "severity": "suggestion",
+          "beat": 6
+        }
+      ],
+      "analysis": "I ii vi V ii42 ii I6 V I"
+    },
+    {
+      "id": "M-K1-RETARDATION",
+      "description": "The tied E3 resolved upward: a retardation in the bass, 'scarcely ever used' (p.73).",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.73"
+      ],
+      "cantus": "K1",
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "cpt": "C4:3+B3 A3:2+C4+D4 A3+G3 -:2+B3+A3 | C4+E3 -+F3 E3:2+C3 F3+G3+A3 | C3",
+      "expect": [
+        {
+          "rule": "TN4.RETARDATION",
+          "severity": "warning",
+          "beat": 6
+        },
+        {
+          "rule": "TN2.MEL.STEP_LEAP",
+          "severity": "suggestion",
+          "beat": 7
+        }
+      ],
+      "analysis": "I ii vi V ii42 IV I6 V I"
+    },
+    {
+      "id": "M-K1-TIE-BAD",
+      "description": "C3 tied into the dominant beat and left by leap: neither a suspension, an anticipation nor a retained chord tone (p.73 Ex.25a).",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.73"
+      ],
+      "cantus": "K1",
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "cpt": "C4:3+B3 A3:2+C4+D4 A3+G3 -:2+B3+A3 | C4+B3+C4+B3 A3 E3+D3+C3:2 -+G3+A3 | C3",
+      "expect": [
+        {
+          "rule": "TND.TIE.UNUSABLE",
+          "severity": "error",
+          "beat": 8
+        }
+      ],
+      "analysis": "I ii vi V ii42 IV6 I6 V I"
+    },
+    {
+      "id": "M-K1-FOUR-FIVE",
+      "description": "D4 tied a fourth below the cantus's G4 and resolved to the fifth: the 4-5 suspension, 'a rather bare effect' (p.68).",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.68"
+      ],
+      "cantus": "K1",
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "cpt": "C4:3+B3 A3:2+C4+D4 A3+G3 -:2+B3+A3 | C4+B3+C4+B3 A3+D4 -+C4+B3+A3 G3+F3+E3+D3 | C3",
+      "expect": [
+        {
+          "rule": "TN4.SUSP.FOUR_FIVE",
+          "severity": "warning",
+          "beat": 7
+        }
+      ],
+      "analysis": "I ii vi V ii42 IV6 I V I"
+    },
+    {
+      "id": "M-K1-ANTICIPATED",
+      "description": "Eighth and two sixteenths whose middle note is the next beat's first note: 4:1's anticipated third note (p.64 Ex.8e).",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.64"
+      ],
+      "cantus": "K1",
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "cpt": "C4:3+B3 A3:2+C4+D4 A3+G3 -:2+B3+A3 | C4:2+A3+B3 A3 E3:2+C3 F3+G3+A3 | C3",
+      "expect": [
+        {
+          "rule": "TN2.MEL.ANTICIPATED",
+          "severity": "warning",
+          "beat": 6
+        }
+      ],
+      "analysis": "I ii vi V ii42 IV6 I6 V I"
+    },
+    {
+      "id": "M-K1-REST",
+      "description": "An eighth rest at the opening: 'rests of short duration ... principally at the beginnings of exercises' (p.78).",
+      "provenance": "original",
+      "sources": [
+        "Kennan p.78"
+      ],
+      "cantus": "K1",
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+      "cpt": "r+C4 A3:2+C4+D4 A3+G3 -:2+B3+A3 | C4+B3+C4+B3 A3 E3:2+C3 F3+G3+A3 | C3",
+      "expect": [],
+      "analysis": "I ii vi V ii42 IV6 I6 V I"
+    }
+  ]
+}
