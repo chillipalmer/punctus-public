@@ -252,9 +252,11 @@ def analyse4(final: str, cf, bars, cf_position: str, fragment: bool = False, par
         return interval(lo, up)
 
     def vclass(e, iv):
-        if floor is None or e.bar >= len(floor):
+        if floor is None or (not callable(floor) and e.bar >= len(floor)):
             return classify(iv)
-        return classify_over(iv, cf[e.bar], e.pitch, floor[e.bar], floor_tritone)
+        # floor: one note a bar (a whole-note voice), or a function of the event for a moving voice
+        under = floor(e) if callable(floor) else floor[e.bar]
+        return classify_over(iv, cf[e.bar], e.pitch, under, floor_tritone)
 
     def diss(e: Ev):
         iv = iv_of(e)

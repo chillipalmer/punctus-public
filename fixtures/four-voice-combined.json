@@ -1,0 +1,728 @@
+{
+ "version": "0.1.0",
+ "profile": "fux-literal, strict (per fixture)",
+ "notes": "Four voices, the species combined (Fux, Gradus Part III ch.5, Mann 1965 p.137, Fig.204). 'voices' holds the soprano, alto, tenor and bass written parts in scientific pitch (C4 = middle C); 'cf' names the cantus (whole notes) and 'species' gives each added voice its species (2 half notes, 3 quarters, 4 ligatures). Values are written 'x/d' (1 whole, 2 half, 4 quarter; 'r' rest; '~' the previous note tied over), bars separated by '|'. In 'expect', 'at' is the 1-based bar and 'voices' the voice or pair. Checked by tools/t4c_reference.py (docs/rulebook-four-voice-combined.md).",
+ "changelog": [
+  {
+   "version": "0.1.0",
+   "date": "2026-12-12",
+   "change": "First set: Fig.204 under fux-literal and strict, and one-fault cases for the rules between moving voices."
+  }
+ ],
+ "fixtures": [
+  {
+   "id": "X-FUX4-FIG204",
+   "description": "Fux's own combined species, mode on D: the cantus in the bass, half notes in the soprano, quarters in the alto, ligatures in the tenor (Fig.204). Fux-literal must raise no error or warning.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.137 Fig.204"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "bass",
+   "species": {
+    "soprano": 2,
+    "alto": 3,
+    "tenor": 4
+   },
+   "voices": {
+    "soprano": "A4/2 D5/2 | C5/2 A4/2 | B4/2 C5/2 | D5/2 D4/2 | Bb4/2 G4/2 | A4/2 F4/2 | C5/2 A4/2 | Bb4/2 G4/2 | A4/2 F4/2 | G4/2 E4/2 | F#4/1",
+    "alto": "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 D4/4 F4/4 E4/4 | D4/4 C4/4 Bb3/4 D4/4 | F4/4 G4/4 A4/4 F4/4 | E4/4 D4/4 C4/4 A3/4 | D4/4 C4/4 Bb3/4 G3/4 | C4/4 Bb3/4 A3/4 D4/4 | E4/4 E3/4 F3/4 G3/4 | A3/1",
+    "tenor": "r/2 A3/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 Bb3/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 F4/2 | ~/2 E4/2 | ~/2 D4/2 | ~/2 C#4/2 | D4/1",
+    "bass": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "alto"
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "alto"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "soprano"
+    },
+    {
+     "rule": "T4.CLOSE.MAJOR_THIRD",
+     "severity": "info",
+     "at": 11,
+     "voices": "bass-soprano"
+    }
+   ]
+  },
+  {
+   "id": "X-FUX4-FIG204-STRICT",
+   "description": "Fig.204 under strict: no error; the warnings are strict's own line settings for the quarters and the half notes.",
+   "provenance": "source exemplar (public-domain 1725 music; Gotham's CC0 encoding, checked against Mann 1965)",
+   "sources": [
+    "Fux/Mann p.137 Fig.204"
+   ],
+   "profile": "strict",
+   "final": "D",
+   "cf": "bass",
+   "species": {
+    "soprano": 2,
+    "alto": 3,
+    "tenor": 4
+   },
+   "voices": {
+    "soprano": "A4/2 D5/2 | C5/2 A4/2 | B4/2 C5/2 | D5/2 D4/2 | Bb4/2 G4/2 | A4/2 F4/2 | C5/2 A4/2 | Bb4/2 G4/2 | A4/2 F4/2 | G4/2 E4/2 | F#4/1",
+    "alto": "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 D4/4 F4/4 E4/4 | D4/4 C4/4 Bb3/4 D4/4 | F4/4 G4/4 A4/4 F4/4 | E4/4 D4/4 C4/4 A3/4 | D4/4 C4/4 Bb3/4 G3/4 | C4/4 Bb3/4 A3/4 D4/4 | E4/4 E3/4 F3/4 G3/4 | A3/1",
+    "tenor": "r/2 A3/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 Bb3/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 F4/2 | ~/2 E4/2 | ~/2 D4/2 | ~/2 C#4/2 | D4/1",
+    "bass": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "alto"
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "soprano"
+    },
+    {
+     "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+     "severity": "suggestion",
+     "at": 2,
+     "voices": "alto"
+    },
+    {
+     "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "alto"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "warning",
+     "at": 3,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "soprano"
+    },
+    {
+     "rule": "T4.CROSSING",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "alto-soprano"
+    },
+    {
+     "rule": "CP2.DOWNBEAT.SAME_RUN",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "bass-soprano"
+    },
+    {
+     "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "alto"
+    },
+    {
+     "rule": "MEL.LEAP.CONSECUTIVE_STRICT",
+     "severity": "warning",
+     "at": 5,
+     "voices": "alto"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "at": 5,
+     "voices": "alto"
+    },
+    {
+     "rule": "MEL.OUTLINE.DISSONANT",
+     "severity": "warning",
+     "at": 5,
+     "voices": "alto"
+    },
+    {
+     "rule": "T4.CROSSING",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "tenor-alto"
+    },
+    {
+     "rule": "CP3.MEL.LEAP_AFTER_RUN",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "alto"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "soprano"
+    },
+    {
+     "rule": "T4.CROSSING",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "alto-soprano"
+    },
+    {
+     "rule": "CP3.PERFECT.DOWNBEAT_RUN",
+     "severity": "warning",
+     "at": 7,
+     "voices": "bass-alto"
+    },
+    {
+     "rule": "T4.CROSSING",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "tenor-alto"
+    },
+    {
+     "rule": "T4.CROSSING",
+     "severity": "suggestion",
+     "at": 8,
+     "voices": "tenor-alto"
+    },
+    {
+     "rule": "T4.VERT.UPPER_TRITONE",
+     "severity": "suggestion",
+     "at": 8,
+     "voices": "tenor-alto"
+    },
+    {
+     "rule": "CP3.MEL.SKIP_UP_FROM_ACCENTED",
+     "severity": "suggestion",
+     "at": 9,
+     "voices": "alto"
+    },
+    {
+     "rule": "T4.CROSSING",
+     "severity": "suggestion",
+     "at": 9,
+     "voices": "tenor-alto"
+    },
+    {
+     "rule": "T4.CROSSING",
+     "severity": "suggestion",
+     "at": 10,
+     "voices": "tenor-alto"
+    },
+    {
+     "rule": "T4.VERT.UPPER_TRITONE",
+     "severity": "suggestion",
+     "at": 10,
+     "voices": "tenor-alto"
+    },
+    {
+     "rule": "T4.CLOSE.MAJOR_THIRD",
+     "severity": "info",
+     "at": 11,
+     "voices": "bass-soprano"
+    },
+    {
+     "rule": "T4.CROSSING",
+     "severity": "suggestion",
+     "at": 11,
+     "voices": "tenor-alto"
+    }
+   ]
+  },
+  {
+   "id": "T4C-STRUCK",
+   "description": "Bar 4: the half notes strike A4 with the ligature's B-flat3 on the second half, a major seventh between two moving voices, each consonant with the cantus.",
+   "provenance": "altered source exemplar (one fault added to Fux's Fig.204)",
+   "sources": [
+    "Fux/Mann p.137 Fig.204"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "bass",
+   "species": {
+    "soprano": 2,
+    "alto": 3,
+    "tenor": 4
+   },
+   "voices": {
+    "soprano": "A4/2 D5/2 | C5/2 A4/2 | B4/2 C5/2 | D5/2 A4/2 | Bb4/2 G4/2 | A4/2 F4/2 | C5/2 A4/2 | Bb4/2 G4/2 | A4/2 F4/2 | G4/2 E4/2 | F#4/1",
+    "alto": "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 D4/4 F4/4 E4/4 | D4/4 C4/4 Bb3/4 D4/4 | F4/4 G4/4 A4/4 F4/4 | E4/4 D4/4 C4/4 A3/4 | D4/4 C4/4 Bb3/4 G3/4 | C4/4 Bb3/4 A3/4 D4/4 | E4/4 E3/4 F3/4 G3/4 | A3/1",
+    "tenor": "r/2 A3/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 Bb3/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 F4/2 | ~/2 E4/2 | ~/2 D4/2 | ~/2 C#4/2 | D4/1",
+    "bass": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "alto"
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "soprano"
+    },
+    {
+     "rule": "T4C.VERT.STRUCK",
+     "severity": "error",
+     "at": 4,
+     "voices": "tenor-soprano"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "alto"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "soprano"
+    },
+    {
+     "rule": "T4.CLOSE.MAJOR_THIRD",
+     "severity": "info",
+     "at": 11,
+     "voices": "bass-soprano"
+    }
+   ]
+  },
+  {
+   "id": "T4C-HELD",
+   "description": "Bar 6: the last quarter D4 is reached by a skip and dissonant against the ligature's C4, struck on the second half and still held.",
+   "provenance": "altered source exemplar (one fault added to Fux's Fig.204)",
+   "sources": [
+    "Fux/Mann p.137 Fig.204"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "bass",
+   "species": {
+    "soprano": 2,
+    "alto": 3,
+    "tenor": 4
+   },
+   "voices": {
+    "soprano": "A4/2 D5/2 | C5/2 A4/2 | B4/2 C5/2 | D5/2 D4/2 | Bb4/2 G4/2 | A4/2 F4/2 | C5/2 A4/2 | Bb4/2 G4/2 | A4/2 F4/2 | G4/2 E4/2 | F#4/1",
+    "alto": "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 D4/4 F4/4 E4/4 | D4/4 C4/4 Bb3/4 D4/4 | F4/4 G4/4 A4/4 D4/4 | E4/4 D4/4 C4/4 A3/4 | D4/4 C4/4 Bb3/4 G3/4 | C4/4 Bb3/4 A3/4 D4/4 | E4/4 E3/4 F3/4 G3/4 | A3/1",
+    "tenor": "r/2 A3/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 Bb3/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 F4/2 | ~/2 E4/2 | ~/2 D4/2 | ~/2 C#4/2 | D4/1",
+    "bass": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "alto"
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "alto"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "soprano"
+    },
+    {
+     "rule": "T4C.VERT.HELD",
+     "severity": "error",
+     "at": 6,
+     "voices": "tenor-alto"
+    },
+    {
+     "rule": "T4.CLOSE.MAJOR_THIRD",
+     "severity": "info",
+     "at": 11,
+     "voices": "bass-soprano"
+    }
+   ]
+  },
+  {
+   "id": "T4C-SUSP-RESOLUTION",
+   "description": "Bars 2-3: the ligature ties C4 into bar 3, a seventh against the soprano's B4 struck under it, and strikes C4 again instead of resolving down.",
+   "provenance": "altered source exemplar (one fault added to Fux's Fig.204)",
+   "sources": [
+    "Fux/Mann p.137 Fig.204"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "bass",
+   "species": {
+    "soprano": 2,
+    "alto": 3,
+    "tenor": 4
+   },
+   "voices": {
+    "soprano": "A4/2 D5/2 | C5/2 A4/2 | B4/2 C5/2 | D5/2 D4/2 | Bb4/2 G4/2 | A4/2 F4/2 | C5/2 A4/2 | Bb4/2 G4/2 | A4/2 F4/2 | G4/2 E4/2 | F#4/1",
+    "alto": "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 D4/4 F4/4 E4/4 | D4/4 C4/4 Bb3/4 D4/4 | F4/4 G4/4 A4/4 F4/4 | E4/4 D4/4 C4/4 A3/4 | D4/4 C4/4 Bb3/4 G3/4 | C4/4 Bb3/4 A3/4 D4/4 | E4/4 E3/4 F3/4 G3/4 | A3/1",
+    "tenor": "r/2 A3/2 | ~/2 C4/2 | ~/2 C4/2 | ~/2 Bb3/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 F4/2 | ~/2 E4/2 | ~/2 D4/2 | ~/2 C#4/2 | D4/1",
+    "bass": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "alto"
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "soprano"
+    },
+    {
+     "rule": "T4C.SUSP.RESOLUTION",
+     "severity": "error",
+     "at": 3,
+     "voices": "tenor-soprano"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "alto"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "soprano"
+    },
+    {
+     "rule": "T4.CLOSE.MAJOR_THIRD",
+     "severity": "info",
+     "at": 11,
+     "voices": "bass-soprano"
+    }
+   ]
+  },
+  {
+   "id": "T4C-PERFECT-STRUCK",
+   "description": "Bar 7: soprano and alto strike octaves on the downbeat (E5/E4) and again half a bar later (C5/C4), by similar motion, the quarters moving by step between them.",
+   "provenance": "altered source exemplar (one fault added to Fux's Fig.204)",
+   "sources": [
+    "Fux/Mann p.137 Fig.204"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "bass",
+   "species": {
+    "soprano": 2,
+    "alto": 3,
+    "tenor": 4
+   },
+   "voices": {
+    "soprano": "A4/2 D5/2 | C5/2 A4/2 | B4/2 C5/2 | D5/2 D4/2 | Bb4/2 G4/2 | A4/2 A4/2 | E5/2 C5/2 | Bb4/2 G4/2 | A4/2 F4/2 | G4/2 E4/2 | F#4/1",
+    "alto": "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 D4/4 F4/4 E4/4 | D4/4 C4/4 Bb3/4 D4/4 | F4/4 G4/4 A4/4 F4/4 | E4/4 D4/4 C4/4 A3/4 | D4/4 C4/4 Bb3/4 G3/4 | C4/4 Bb3/4 A3/4 D4/4 | E4/4 E3/4 F3/4 G3/4 | A3/1",
+    "tenor": "r/2 A3/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 Bb3/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 F4/2 | ~/2 E4/2 | ~/2 D4/2 | ~/2 C#4/2 | D4/1",
+    "bass": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "alto"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "alto"
+    },
+    {
+     "rule": "T4.PERFECT.DIRECT",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "bass-soprano"
+    },
+    {
+     "rule": "T4C.PERFECT.STRUCK",
+     "severity": "error",
+     "at": 7,
+     "voices": "alto-soprano"
+    },
+    {
+     "rule": "T4.CLOSE.MAJOR_THIRD",
+     "severity": "info",
+     "at": 11,
+     "voices": "bass-soprano"
+    }
+   ]
+  },
+  {
+   "id": "T4C-PERFECT-STRUCK-SAVED",
+   "description": "As T4C-PERFECT-STRUCK, but the quarters skip a fifth between the two octaves (E4-A3-C4): saved, as Fux's three-voice second species (Fig.120).",
+   "provenance": "altered source exemplar (one fault added to Fux's Fig.204)",
+   "sources": [
+    "Fux/Mann p.137 Fig.204"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "bass",
+   "species": {
+    "soprano": 2,
+    "alto": 3,
+    "tenor": 4
+   },
+   "voices": {
+    "soprano": "A4/2 D5/2 | C5/2 A4/2 | B4/2 C5/2 | D5/2 D4/2 | Bb4/2 G4/2 | A4/2 A4/2 | E5/2 C5/2 | Bb4/2 G4/2 | A4/2 F4/2 | G4/2 E4/2 | F#4/1",
+    "alto": "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 D4/4 F4/4 E4/4 | D4/4 C4/4 Bb3/4 D4/4 | F4/4 G4/4 A4/4 F4/4 | E4/4 A3/4 C4/4 A3/4 | D4/4 C4/4 Bb3/4 G3/4 | C4/4 Bb3/4 A3/4 D4/4 | E4/4 E3/4 F3/4 G3/4 | A3/1",
+    "tenor": "r/2 A3/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 Bb3/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 F4/2 | ~/2 E4/2 | ~/2 D4/2 | ~/2 C#4/2 | D4/1",
+    "bass": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "alto"
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "alto"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "alto"
+    },
+    {
+     "rule": "T4.PERFECT.DIRECT",
+     "severity": "suggestion",
+     "at": 7,
+     "voices": "bass-soprano"
+    },
+    {
+     "rule": "T4.CLOSE.MAJOR_THIRD",
+     "severity": "info",
+     "at": 11,
+     "voices": "bass-soprano"
+    }
+   ]
+  },
+  {
+   "id": "T4C-SUSP-FREE",
+   "description": "Fux's bar 4 (unchanged notes, the quarters' D4 against the held C4) with the suspension resolving up to D4: the quarter's dissonance is no longer carried by a suspension.",
+   "provenance": "altered source exemplar (one fault added to Fux's Fig.204)",
+   "sources": [
+    "Fux/Mann p.137 Fig.204"
+   ],
+   "profile": "fux-literal",
+   "final": "D",
+   "cf": "bass",
+   "species": {
+    "soprano": 2,
+    "alto": 3,
+    "tenor": 4
+   },
+   "voices": {
+    "soprano": "A4/2 D5/2 | C5/2 A4/2 | B4/2 C5/2 | D5/2 D4/2 | Bb4/2 G4/2 | A4/2 F4/2 | C5/2 A4/2 | Bb4/2 G4/2 | A4/2 F4/2 | G4/2 E4/2 | F#4/1",
+    "alto": "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 D4/4 F4/4 E4/4 | D4/4 C4/4 Bb3/4 D4/4 | F4/4 G4/4 A4/4 F4/4 | E4/4 D4/4 C4/4 A3/4 | D4/4 C4/4 Bb3/4 G3/4 | C4/4 Bb3/4 A3/4 D4/4 | E4/4 E3/4 F3/4 G3/4 | A3/1",
+    "tenor": "r/2 A3/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 D4/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 F4/2 | ~/2 E4/2 | ~/2 D4/2 | ~/2 C#4/2 | D4/1",
+    "bass": "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3"
+   },
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "alto"
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "soprano"
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": "soprano"
+    },
+    {
+     "rule": "T4.TRIAD.SHARE",
+     "severity": "suggestion",
+     "at": 1,
+     "voices": ""
+    },
+    {
+     "rule": "MEL.FLAT.MIXED",
+     "severity": "suggestion",
+     "at": 3,
+     "voices": "soprano"
+    },
+    {
+     "rule": "CP4.SUSP.RESOLUTION",
+     "severity": "error",
+     "at": 4,
+     "voices": "bass-tenor"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 4,
+     "voices": "soprano"
+    },
+    {
+     "rule": "T4C.SUSP.RESOLUTION",
+     "severity": "error",
+     "at": 4,
+     "voices": "tenor-soprano"
+    },
+    {
+     "rule": "T4C.VERT.HELD",
+     "severity": "error",
+     "at": 4,
+     "voices": "tenor-alto"
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "alto"
+    },
+    {
+     "rule": "T4.VERT.UNISON",
+     "severity": "suggestion",
+     "at": 5,
+     "voices": "tenor-alto"
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "at": 6,
+     "voices": "soprano"
+    },
+    {
+     "rule": "T4.CLOSE.MAJOR_THIRD",
+     "severity": "info",
+     "at": 11,
+     "voices": "bass-soprano"
+    }
+   ]
+  }
+ ]
+}
