@@ -734,7 +734,19 @@ function explain3(score: Score, f: Finding): { title: string; text: string; ex: 
     !!halvesId &&
     f.span.voices.includes(halvesId) &&
     !f.span.voices.includes(score.context?.movingVoiceId ?? "");
-  const mvId = onHalves ? halvesId : score.context?.movingVoiceId;
+  // the species combined (Fig.204): the one added voice a two-voice rule is about, in its species
+  const qId = score.context?.quartersVoiceId;
+  const combined = qId
+    ? (
+        [
+          [score.context?.movingVoiceId, 4],
+          [halvesId, 2],
+          [qId, 3],
+        ] as const
+      ).filter(([id]) => id && f.span.voices.includes(id))
+    : [];
+  const comb = combined.length === 1 ? combined[0] : undefined;
+  const mvId = qId ? comb?.[0] : onHalves ? halvesId : score.context?.movingVoiceId;
   if (
     mvId &&
     !EXPLANATIONS_3V[f.ruleId] &&
@@ -753,11 +765,13 @@ function explain3(score: Score, f: Finding): { title: string; text: string; ex: 
         context: {
           ...(score.context as NonNullable<Score["context"]>),
           cantusVoiceId: otherId as string,
-          ...(onHalves ? { species: 2 as const } : {}),
+          ...(onHalves && !qId ? { species: 2 as const } : {}),
+          ...(comb ? { species: comb[1] } : {}),
         },
       };
       delete sub.context?.movingVoiceId;
       delete sub.context?.halvesVoiceId;
+      delete sub.context?.quartersVoiceId;
       const r = explain(sub, f);
       const idx = score.voices
         .map((v, i) => (f.span.voices.includes(v.id) ? i : -1))

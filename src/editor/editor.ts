@@ -148,8 +148,10 @@ const refOf = (voice: Voice, e: MusicEvent): NoteRef => ({ voiceId: voice.id, ev
  * downbeat is tied over into it, since that is what the species writes.
  */
 function edit4(score: Score, changes: readonly { ref: NoteRef; pitch: Pitch | null }[]): Op {
-  // fifth species ties only where the student asks for one
-  const autoCarry = fourth(score);
+  // fifth species ties only where the student asks for one; with several moving voices (the
+  // species combined) only the ligatures carry their ties
+  const mvId = movingId(score);
+  const combined = !!score.context?.quartersVoiceId;
   const { onBeat, tieTarget } = syncTiming(score);
   const pre: Op[] = [];
   const mid: Op[] = [];
@@ -159,6 +161,7 @@ function edit4(score: Score, changes: readonly { ref: NoteRef; pitch: Pitch | nu
     const at = locate(score, c.ref);
     if (!at) continue;
     const { voice, index, event } = at;
+    const autoCarry = fourth(score) && (!combined || voice.id === mvId);
     const prev = voice.events[index - 1];
     const next = voice.events[index + 1];
     if (prev?.kind === "note" && prev.tieToNext && !touched.has(prev.id))
@@ -299,7 +302,20 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
 
   // three voices with one moving: values, ties and rests belong to the moving voice
   const mvId = movingId(state.score);
-  if (
+  // four voices, ligatures and florid: a whole note may be divided into two halves (Fux
+  // pp.129-130, p.136; rulebook-four-voice.md §8.2)
+  if (mvId && voice.id !== mvId && cmd.type === "set-duration" && divisible(state.score, voice))
+    return divideWhole(state, voice, index, cmd.eighths);
+  // four voices, the species combined (Fig.204): the half notes and the quarters keep their
+  // values, but may rest at the start or tie like the ligatures
+  const ex = state.score.context;
+  if (ex?.quartersVoiceId && (voice.id === ex.halvesVoiceId || voice.id === ex.quartersVoiceId)) {
+    if (cmd.type === "set-duration")
+      return {
+        ...state,
+        notice: `This voice is in ${voice.id === ex.halvesVoiceId ? "half notes" : "quarters"}: its values are given.`,
+      };
+  } else if (
     mvId &&
     voice.id !== mvId &&
     (cmd.type === "toggle-tie" || cmd.type === "toggle-rest" || cmd.type === "set-duration")
@@ -479,6 +495,75 @@ export function reduce(state: EditorState, cmd: Command): EditorState {
       });
     }
   }
+}
+
+/** Four voices in the fourth or fifth species: an added whole-note voice may be divided. */
+function divisible(score: Score, voice: Voice): boolean {
+  const sp = score.context?.species;
+  return (
+    score.voices.length === 4 &&
+    !score.context?.quartersVoiceId &&
+    (sp === 4 || sp === 5) &&
+    voice.editable &&
+    voice.id !== score.context?.cantusVoiceId
+  );
+}
+
+/**
+ * Four voices: divides a whole note of an added whole-note voice into two halves (2), or joins
+ * the two halves of a bar again (1). The first half keeps the pitch; the second is empty. One
+ * undoable step. Not in the last bar, whose whole note closes the setting.
+ */
+function divideWhole(state: EditorState, voice: Voice, index: number, len: number): EditorState {
+  const event = voice.events[index] as MusicEvent;
+  const bar = Math.floor(event.onset.n / event.onset.d);
+  const bars = Math.max(...voice.events.map((e) => Math.floor(e.onset.n / e.onset.d))) + 1;
+  if (len !== 4 && len !== 8)
+    return { ...state, notice: "In this voice a bar holds one whole note or two half notes." };
+  if (bar >= bars - 1) return { ...state, notice: "The final keeps its whole note." };
+  const inBar = voice.events
+    .map((e, k) => ({ e, k }))
+    .filter(({ e }) => Math.floor(e.onset.n / e.onset.d) === bar);
+  const first = inBar[0];
+  if (!first) return state;
+  if (inBar.some(({ e }) => e.locked)) return { ...state, notice: REASONS.locked };
+  if (len === 4) {
+    if (inBar.length > 1 || eighthsOf(event.duration) !== 8) return { ...state, notice: null };
+    const firstHalf = {
+      ...event,
+      duration: rat(1, 2),
+      ...(event.kind === "note" ? { tieToNext: false } : {}),
+    } as MusicEvent;
+    const second: MusicEvent = {
+      id: `${event.id}b`,
+      onset: rat(2 * bar + 1, 2),
+      duration: rat(1, 2),
+      locked: false,
+      kind: "slot",
+    };
+    const r = run(state, {
+      type: "splice",
+      voiceId: voice.id,
+      start: index,
+      deleteCount: 1,
+      events: [firstHalf, second],
+    });
+    return r.notice ? r : { ...r, notice: null };
+  }
+  if (inBar.length === 1) return { ...state, notice: null };
+  const whole = {
+    ...first.e,
+    duration: rat(1),
+    ...(first.e.kind === "note" ? { tieToNext: false } : {}),
+  } as MusicEvent;
+  const r = run(state, {
+    type: "splice",
+    voiceId: voice.id,
+    start: first.k,
+    deleteCount: inBar.length,
+    events: [whole],
+  });
+  return r.notice ? r : { ...r, notice: null, selection: { voiceId: voice.id, eventId: whole.id } };
 }
 
 const VALUE_NAME: Record<number, string> = {

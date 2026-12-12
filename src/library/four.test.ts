@@ -78,7 +78,7 @@ describe("four-voice exercises", () => {
     for (const m of FOUR_MODELS) {
       const four = m.four;
       expect(four, m.id).toBeDefined();
-      if (!four) continue;
+      if (!four || four.quarters) continue; // the species combined: fourCombined.test.ts
       const e = findCantus(m.cantusId);
       if (!e || !FOUR_CANTUS.includes(e.id)) continue;
       const species = m.species as 1 | MovingSpecies;

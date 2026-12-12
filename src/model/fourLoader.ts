@@ -104,3 +104,25 @@ export function fourFixtureToScore(f: FourFixture): Score {
     modifiedAt: stamp,
   };
 }
+
+/** A combined-species fixture (fixtures/four-voice-combined.json, Fux Fig.204): each added
+ * voice's species (2 half notes, 3 quarters, 4 ligatures). */
+export interface CombinedFixture extends Omit<FourFixture, "species" | "moving"> {
+  species: Partial<Record<Voice4, 2 | 3 | 4>>;
+}
+
+export function combinedFixtureToScore(f: CombinedFixture): Score {
+  const part = (sp: 2 | 3 | 4) =>
+    (Object.entries(f.species).find(([, x]) => x === sp)?.[0] ?? null) as Voice4 | null;
+  const [h, q, l] = [part(2), part(3), part(4)];
+  if (!h || !q || !l) throw new RangeError(`${f.id}: a species is missing`);
+  const score = fourFixtureToScore({ ...f, species: 4, moving: l });
+  return {
+    ...score,
+    context: {
+      ...(score.context as NonNullable<Score["context"]>),
+      halvesVoiceId: h,
+      quartersVoiceId: q,
+    },
+  };
+}

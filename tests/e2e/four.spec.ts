@@ -83,3 +83,51 @@ test("unit 15 shows four-voice examples", async ({ page }) => {
   await page.getByRole("button", { name: "15.1 Four voices, note against note" }).click();
   await expect(page.getByTestId("ex-15.1-fig160")).toBeVisible();
 });
+
+// the selected bar is in a whole-note voice ("Bar 1 of 11, tenor: ...")
+const WHOLE_VOICE = /of \d+(, \w+ half)?, (tenor|bass):/;
+
+test("four voices: a whole note may be divided in the ligature species", async ({ page }) => {
+  await page.goto("/");
+  await ready(page);
+  await page.getByTestId("voices").locator('input[value="4"]').check();
+  await ready(page);
+  await page.getByTestId("four-species").locator('input[value="4"]').check();
+  await ready(page);
+  await expect(page.getByTestId("exercise-heading")).toContainText("Fourth species in four voices");
+  await page.getByTestId("score").focus();
+  for (let i = 0; i < 3; i++) {
+    const text = (await page.getByTestId("status").textContent()) ?? "";
+    if (WHOLE_VOICE.test(text)) break;
+    await page.keyboard.press("v");
+  }
+  await expect(page.getByTestId("status")).toContainText(WHOLE_VOICE);
+  await page.getByRole("button", { name: "Divide" }).click();
+  await expect(page.getByTestId("status")).toContainText("first half");
+  await page.getByRole("button", { name: "Join" }).click();
+  await expect(page.getByTestId("status")).not.toContainText("first half");
+});
+
+test("four voices: the species combined, with Fux's Fig.204", async ({ page }) => {
+  await page.goto("/");
+  await ready(page);
+  await page.getByTestId("voices").locator('input[value="4"]').check();
+  await ready(page);
+  await page.selectOption("select", "fux-d");
+  await ready(page);
+  await page.getByTestId("four-cantus-part").locator('input[value="bass"]').check();
+  await ready(page);
+  await page.getByTestId("four-combined").check();
+  await ready(page);
+  await expect(page.getByTestId("exercise-heading")).toContainText(
+    "The species combined in four voices",
+  );
+  await page.getByTestId("four-halves-part").locator('input[value="soprano"]').check();
+  await page.getByTestId("four-quarters-part").locator('input[value="alto"]').check();
+  await ready(page);
+  await expect(page.getByTestId("exercise-heading")).toContainText("ligatures in the tenor");
+  await expect(page.getByRole("button", { name: "Divide" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Show Fux’s Fig.204" }).click();
+  await expect(page.getByText("Showing Fux’s Fig.204, read-only.")).toBeVisible();
+  await page.getByRole("button", { name: "Back to your version" }).first().click();
+});

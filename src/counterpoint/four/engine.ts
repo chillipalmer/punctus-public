@@ -45,7 +45,7 @@ import {
 import type { Params4, Voice4 } from "./params";
 
 export const VOICES4: readonly Voice4[] = ["soprano", "alto", "tenor", "bass"];
-const ORDER: Record<Voice4, number> = { soprano: 0, alto: 1, tenor: 2, bass: 3 };
+export const ORDER4: Record<Voice4, number> = { soprano: 0, alto: 1, tenor: 2, bass: 3 };
 export const PAIRS4: readonly (readonly [Voice4, Voice4])[] = VOICES4.flatMap((a, i) =>
   VOICES4.slice(i + 1).map((b) => [a, b] as const),
 );
@@ -58,26 +58,26 @@ const ADJACENT: readonly (readonly [Voice4, Voice4])[] = [
 
 /** The lower written part first: "bass-soprano". */
 export const pairName4 = (a: Voice4, b: Voice4): string =>
-  ORDER[a] > ORDER[b] ? `${a}-${b}` : `${b}-${a}`;
+  ORDER4[a] > ORDER4[b] ? `${a}-${b}` : `${b}-${a}`;
 
-type Snd4 = Record<Voice4, Pitch | null>;
-interface Moment4 {
+export type Snd4 = Record<Voice4, Pitch | null>;
+export interface Moment4 {
   bar: number;
   pos: number;
   snd: Snd4;
 }
 
 /** Sounding voices low to high; ties keep the written order, bass first. */
-function sounding(snd: Partial<Record<Voice4, Pitch | null>>): [Voice4, Pitch][] {
+export function sounding4(snd: Partial<Record<Voice4, Pitch | null>>): [Voice4, Pitch][] {
   return VOICES4.flatMap((v) => (snd[v] ? [[v, snd[v]] as [Voice4, Pitch]] : [])).sort(
-    (a, b) => midi(a[1]) - midi(b[1]) || ORDER[b[0]] - ORDER[a[0]],
+    (a, b) => midi(a[1]) - midi(b[1]) || ORDER4[b[0]] - ORDER4[a[0]],
   );
 }
 
 const pcOf = (x: Pitch) => ((midi(x) % 12) + 12) % 12;
 const samePitch = (a: Pitch | null, b: Pitch | null) =>
   !!a && !!b && a.step === b.step && a.alter === b.alter && a.octave === b.octave;
-const lowest = (xs: readonly Pitch[]): Pitch | null =>
+export const lowest4 = (xs: readonly Pitch[]): Pitch | null =>
   xs.length ? xs.reduce((lo, q) => (midi(q) < midi(lo) ? q : lo)) : null;
 
 export interface FourInput {
@@ -168,10 +168,10 @@ export function analyseFour(inp: FourInput, p: Params4, profile: ResolvedProfile
     for (const w of whole) {
       const others = whole.filter((x) => x !== w);
       const floorPitches = Array.from({ length: n }, (_, i) =>
-        lowest(others.flatMap((x) => (wline[x][i] ? [wline[x][i] as Pitch] : []))),
+        lowest4(others.flatMap((x) => (wline[x][i] ? [wline[x][i] as Pitch] : []))),
       );
       const floor: Floor = { pitches: floorPitches, tritone: mode };
-      const position = ORDER[w] > ORDER[mv] ? "lower" : "upper";
+      const position = ORDER4[w] > ORDER4[mv] ? "lower" : "upper";
       const found = twoVoice(sps, final, wline[w], sbars, position, fragment, sp, floor);
       for (const f of found) {
         if (starts(f.rule, DROP)) continue;
@@ -371,7 +371,7 @@ export function analyseFour(inp: FourInput, p: Params4, profile: ResolvedProfile
         const w = a === mv ? b : a;
         if (!divided[w]?.has(bar)) continue; // judged by layer 1
       }
-      const floor = lowest(live.filter((v) => v !== a && v !== b).map((v) => snd[v] as Pitch));
+      const floor = lowest4(live.filter((v) => v !== a && v !== b).map((v) => snd[v] as Pitch));
       const iv = interval(x, y);
       if (classifyOver(iv, x, y, floor, mode) === "dissonant") {
         if (mv && (a === mv || b === mv) && movingLicensed(evs[mv], bar, pos)) continue;
@@ -380,7 +380,7 @@ export function analyseFour(inp: FourInput, p: Params4, profile: ResolvedProfile
       }
     }
     if (live.length === 4) {
-      const s = sounding(snd);
+      const s = sounding4(snd);
       const [bv, bass] = s[0] as [Voice4, Pitch];
       const ups = s.slice(1);
       for (let i = 0; i < ups.length; i++)
@@ -430,7 +430,7 @@ export function analyseFour(inp: FourInput, p: Params4, profile: ResolvedProfile
       .map((m) => m.snd);
     if (!cand.length || cand.some((snd) => whole.some((v) => !snd[v]))) continue;
     interior++;
-    if (cand.some((snd) => VOICES4.every((v) => snd[v]) && fullTriad(snd))) full++;
+    if (cand.some((snd) => VOICES4.every((v) => snd[v]) && fullTriad4(snd))) full++;
   }
   const share = p.triad_share[species] ?? 0;
   if (complete && interior && full / interior < share)
@@ -440,7 +440,7 @@ export function analyseFour(inp: FourInput, p: Params4, profile: ResolvedProfile
   // ---- opening ---------------------------------------------------------------------------------
   const f0 = moments.find((m) => m.bar === 0)?.snd;
   if (f0) {
-    const s0 = sounding(f0);
+    const s0 = sounding4(f0);
     const base = s0[0];
     if (base) {
       if (pcOf(base[1]) !== finalPc) add("T4.OPEN.BASS", "error", 1, base[0], pitchName(base[1]));
@@ -453,7 +453,7 @@ export function analyseFour(inp: FourInput, p: Params4, profile: ResolvedProfile
     if (mv) {
       const entry = evs[mv].find((e) => e.bar === 0 && e.pos > 0 && e.pitch) ?? null;
       if (entry && entry.pitch && !f0[mv]) {
-        const low = lowest(VOICES4.flatMap((v) => (f0[v] ? [f0[v] as Pitch] : [])));
+        const low = lowest4(VOICES4.flatMap((v) => (f0[v] ? [f0[v] as Pitch] : [])));
         if (low) {
           if (midi(entry.pitch) < midi(low)) {
             if (pcOf(entry.pitch) !== finalPc)
@@ -477,7 +477,7 @@ export function analyseFour(inp: FourInput, p: Params4, profile: ResolvedProfile
   }
   if (VOICES4.every((v) => last[v])) {
     const L = last as Record<Voice4, Pitch>;
-    const s = sounding(L);
+    const s = sounding4(L);
     const [bv, bass] = s[0] as [Voice4, Pitch];
     if (pcOf(bass) !== finalPc) add("T4.CLOSE.BASS", "error", n, bv, pitchName(bass));
     for (const [v, x] of s.slice(1)) {
@@ -521,13 +521,13 @@ function firstInBar(evs: readonly EvS[], i: number): Pitch | null {
   return e && !e.rest ? e.pitch : null;
 }
 
-function penultWhole(mevs: readonly EvS[], bar: number): boolean {
+export function penultWhole(mevs: readonly EvS[], bar: number): boolean {
   const e = eventAt(mevs, bar, 0);
   return !!e && e.dur === UNIT && !e.tied && e.pitch !== null;
 }
 
 /** Four quarters by step in one direction in this bar (Fig.186 bar 1). */
-function quarterRun(mevs: readonly EvS[], bar: number): boolean {
+export function quarterRun(mevs: readonly EvS[], bar: number): boolean {
   const q = mevs.filter((e) => e.bar === bar && e.pitch && !e.tied);
   if (q.length !== 4 || q.some((e) => e.dur !== 2)) return false;
   const d = q.slice(1).map((e, k) => midi(e.pitch as Pitch) - midi((q[k] as EvS).pitch as Pitch));
@@ -557,8 +557,8 @@ function movingLicensed(mevs: readonly EvS[], bar: number, pos: number): boolean
   );
 }
 
-function fullTriad(snd: Snd4): boolean {
-  const s = sounding(snd);
+export function fullTriad4(snd: Snd4): boolean {
+  const s = sounding4(snd);
   const bass = (s[0] as [Voice4, Pitch])[1];
   if (new Set(s.map(([, x]) => pcOf(x))).size < 3) return false;
   const sims = new Set(s.slice(1).map(([, x]) => interval(bass, x).simple));
@@ -570,7 +570,7 @@ export function verticalDissonant4(v: Voice4, snd: Snd4, mode: boolean | "any-fo
   const x = snd[v] as Pitch;
   const rest = VOICES4.filter((o) => o !== v && snd[o]).map((o) => snd[o] as Pitch);
   return rest.some((q, k) => {
-    const floor = lowest(rest.filter((_, j) => j !== k));
+    const floor = lowest4(rest.filter((_, j) => j !== k));
     return classifyOver(interval(x, q), x, q, floor, mode) === "dissonant";
   });
 }
@@ -597,7 +597,7 @@ function cadenceDimFifth(
 }
 
 /** t3s_reference.ficta_judged for four voices. */
-function fictaJudged4(
+export function fictaJudged4(
   at: number,
   severity: Severity,
   evs: Readonly<Record<Voice4, readonly EvS[]>>,
@@ -625,7 +625,7 @@ function fictaJudged4(
     )
       return null;
     if (i === n - 1 && others.length) {
-      const bass = lowest([...others, x]) as Pitch;
+      const bass = lowest4([...others, x]) as Pitch;
       if (interval(bass, x).simple === 3) return null;
     }
     const k = line.indexOf(e);
@@ -635,7 +635,7 @@ function fictaJudged4(
   return severity;
 }
 
-type Add4 = (
+export type Add4 = (
   rule: string,
   sev: Sev | "",
   at: number,
@@ -647,7 +647,7 @@ type Add4 = (
 ) => void;
 
 /** Between successive verticals, for each pair of voices (t4_reference.progression). */
-function progression4(
+export function progression4(
   moments: readonly Moment4[],
   n: number,
   p: Params4,
@@ -661,7 +661,7 @@ function progression4(
     const { bar: b2, snd: nxt } = moments[k + 1] as Moment4;
     const pin = (rule: string, sev: Sev | "", pn: string, detail = "") =>
       add(rule, sev, b2 + 1, pn, detail, undefined, undefined, b1 + 1);
-    const snd = sounding(nxt).map(([v]) => v);
+    const snd = sounding4(nxt).map(([v]) => v);
     if (!snd.length) continue;
     const outer = new Set([snd[0], snd[snd.length - 1]]);
     const upper = snd.length >= 3 ? new Set([snd[snd.length - 2], snd[snd.length - 1]]) : outer;
@@ -721,7 +721,7 @@ function progression4(
   }
 }
 
-function crossing4(moments: readonly Moment4[], p: Params4, add: Add4) {
+export function crossing4(moments: readonly Moment4[], p: Params4, add: Add4) {
   if (p.base.crossing === "off") return;
   const seen = new Set<string>();
   for (const { bar, snd } of moments)

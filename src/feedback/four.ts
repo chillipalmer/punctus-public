@@ -149,6 +149,34 @@ export const EXPLANATIONS_4V: Record<string, Explanation> = {
     why: "In two voices the third quarter may be dissonant only between consonant neighbours. In a stepwise run of four quarters Fux lets the second and third both pass (Fig.186 bar 1).",
     sources: [Sex(`${FUX} Fig.186`), I("Punctus: Q159")],
   },
+  "T4C.VERT.STRUCK": {
+    title: "Moving voices clash",
+    message: (v) =>
+      `${at(v)}: two moving voices strike a ${v.detail || "dissonance"} together. Where they sound at the same moment they must agree, reckoned from the lowest voice, as the whole notes do.`,
+    why: "In the species combined each voice keeps its own species against the cantus, and where two of them strike together they make a chord like any other. Fux's Fig.204 has no dissonance struck by two moving voices at once.",
+    sources: [S(`${FUX} p.137`), Sex(`${FUX} Fig.204`)],
+  },
+  "T4C.VERT.HELD": {
+    title: "Dissonance against a held note",
+    message: (v) =>
+      `${at(v)}: ${v.detail ? `${v.detail}, a dissonance` : "a note dissonant against another moving voice's held note"}. A note may clash with a held note only as a passing or neighbour note of its own species, or against a tie that resolves down by step.`,
+    why: "The rule of each species holds against every voice, not only the cantus: a dissonance on a weak beat passes by step, and the tied note's dissonance resolves down. Anything else sounds as a plain clash.",
+    sources: [S(`${FUX} p.137`), Sex(`${FUX} Fig.204`), I("Punctus: Q168, Q169")],
+  },
+  "T4C.SUSP.RESOLUTION": {
+    title: "Ligature does not resolve",
+    message: (v) =>
+      `${at(v)}: ${v.detail || "a tied note is dissonant against a voice struck under it"}. A ligature that is dissonant on the downbeat, against any voice, must fall a step.`,
+    why: "Fux asks for each species to be written as it was taught on its own, so the ligature's dissonance must resolve down by step against every voice it clashes with, not only the cantus.",
+    sources: [S(`${FUX} p.137`), I("Punctus: the fourth species against every voice")],
+  },
+  "T4C.PERFECT.STRUCK": {
+    title: "Fifths or octaves half a bar apart",
+    message: (v) =>
+      `${at(v)}: two moving voices make the same perfect interval (${v.detail}) on attacks half a bar apart, moving the same way. A skip of a third or more in the faster voice between them hides it; otherwise change one of the notes.`,
+    why: "As in second species, perfect consonances on successive strong points sound as parallels unless a skip breaks them. Fux's combined setting avoids them between every pair of moving voices.",
+    sources: [Sex(`${FUX} Fig.204`), I("Punctus: Q170")],
+  },
   "T3S.LIGATURE.PLACE": three("T3S.LIGATURE.PLACE"),
   "T3S.LIGATURE.RESOLUTION": three("T3S.LIGATURE.RESOLUTION"),
   "T3S.SYNC.REST": three("T3S.SYNC.REST"),

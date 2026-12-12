@@ -112,3 +112,9 @@ Q167–Q172 in `open-questions.md`, each with a default the checker already uses
 5. **Model**: Fig.204 beside its exercise.
 6. **Rule selector**: `flat_mixed` on the "Four voices" page, the one setting where the profiles differ.
 7. **Lesson**: Unit 15, lesson 15.6 on Fig.204 and one changed bar.
+
+**As built** (app PR after this rulebook):
+
+* The score keeps `context.species` 4 with `movingVoiceId` the ligatures, so the editor's tie handling serves them; `halvesVoiceId` and a new `quartersVoiceId` name the other two (`four/score.ts` `combinedParts4`). The half notes and quarters keep their values; they may begin with a rest and tie, and only the ligatures carry a tie on by themselves.
+* `strict` names `flat_mixed` as "warning" (the two-voice value it leaves unchanged), so the rule selector can offer it.
+* The solver takes the ligatures from the fourth-species answer Punctus keeps for the same cantus and part (or solves one), then writes the half notes and quarters together, note by note in time order, with local checks for consonance, passing dissonance, parallels, hidden perfects after a skip, cross relations and the line's leaps. It does not find a clean answer for every arrangement; only those with a kept answer (or Fig.204 itself) are offered.

@@ -12,6 +12,7 @@ import type { ResolvedProfile } from "../profiles";
 import type { Finding } from "../types";
 import type { Finding3 } from "../three/engine";
 import type { EvS, MovingSpecies } from "../three/species";
+import { analyseCombined4, type CombinedSpecies } from "./combined";
 import { analyseFour, VOICES4 } from "./engine";
 import { judgesFour, params4v, type Params4, type Voice4 } from "./params";
 
@@ -85,6 +86,65 @@ export function fourInput(
   return { voices, cf, mv, n };
 }
 
+/** Four voices, the species combined (Fux Fig.204): the cantus and the three added parts. */
+export function combinedParts4(
+  score: Score,
+): { cf: Voice4; halves: Voice4; quarters: Voice4; ligatures: Voice4 } | null {
+  const ex = score.context;
+  if (!isFour(score) || !ex?.quartersVoiceId || !ex.halvesVoiceId || !ex.movingVoiceId) return null;
+  const cfIdx = score.voices.findIndex(
+    (v) => v.id === ex.cantusVoiceId || (!ex.cantusVoiceId && v.role === "cantus"),
+  );
+  const cf = VOICES4[cfIdx];
+  const halves = partOf4(score, ex.halvesVoiceId);
+  const quarters = partOf4(score, ex.quartersVoiceId);
+  const ligatures = partOf4(score, ex.movingVoiceId);
+  if (!cf || !halves || !quarters || !ligatures) return null;
+  if (new Set([cf, halves, quarters, ligatures]).size !== 4) return null;
+  return { cf, halves, quarters, ligatures };
+}
+
+/** Is this the combined species in four voices? */
+export const isCombined4 = (score: Score): boolean => combinedParts4(score) !== null;
+
+/** The combined species on a score (combined.ts). */
+function analyseCombinedScore(score: Score, profile: ResolvedProfile): FourAnalysis {
+  const none = { findings: [], deferred: [], have: [] };
+  const parts = combinedParts4(score);
+  if (!parts) return { ...none, unsupported: "no moving voices" };
+  const { cf } = parts;
+  const n = (score.voices[VOICES4.indexOf(cf)] as Voice).events.length;
+  const voices = {} as Record<Voice4, EvS[]>;
+  for (const [k, v] of score.voices.entries()) {
+    const part = VOICES4[k] as Voice4;
+    const evs = evsOfVoice(v, n);
+    if (typeof evs === "string") return { ...none, unsupported: evs };
+    if (part === cf && (evs.length !== n || evs.some((e) => e.dur !== 8)))
+      return { ...none, unsupported: "the cantus has one whole note a bar" };
+    voices[part] = evs;
+  }
+  const species: Partial<Record<Voice4, CombinedSpecies>> = {
+    [parts.halves]: 2,
+    [parts.quarters]: 3,
+    [parts.ligatures]: 4,
+  };
+  const fragment = score.context?.fragment ?? false;
+  const F = analyseCombined4(
+    { final: score.frame.kind === "mode" ? score.frame.final : "D", voices, cf, species, fragment },
+    params4Of(profile),
+    profile,
+  );
+  const findings = F.map((f) => toFinding4(score, f, n));
+  const have = Array.from({ length: n }, (_, i) =>
+    VOICES4.every((v) =>
+      voices[v].filter((e) => e.bar === i).every((e) => e.pitch !== null || e.rest),
+    ),
+  );
+  const complete = have.every(Boolean);
+  const deferred = !complete && !fragment ? [{ ruleId: "T4.CLOSE", needs: "all four voices" }] : [];
+  return { findings, deferred, have };
+}
+
 /** The rules of four voices on a score. */
 export function analyseFourScore(score: Score, profile: ResolvedProfile): FourAnalysis {
   const none = { findings: [], deferred: [], have: [] };
@@ -96,6 +156,7 @@ export function analyseFourScore(score: Score, profile: ResolvedProfile): FourAn
     };
   if (score.frame.kind !== "mode")
     return { ...none, unsupported: "these rules judge modal exercises: choose a modal one" };
+  if (isCombined4(score)) return analyseCombinedScore(score, profile);
   const got = fourInput(score);
   if (typeof got === "string") return { ...none, unsupported: got };
   const { voices, cf, mv, n } = got;
@@ -156,14 +217,19 @@ function toFinding4(score: Score, f: Finding3, n: number): Finding {
     const bar = at(e).bar + 1;
     return bar >= first && bar <= last;
   };
-  const mvId = score.context?.movingVoiceId;
+  // the voices whose notes a finding's marks point at: the moving one (in the combined species,
+  // any added voice)
+  const ex = score.context;
+  const movers = new Set(
+    [ex?.movingVoiceId, ex?.halvesVoiceId, ex?.quartersVoiceId].filter(Boolean),
+  );
   const marked = (e: { onset: { n: number; d: number } }) =>
     (f.marks ?? []).some((m) => m.bar === at(e).bar && m.pos === at(e).pos);
   const notes: NoteRef[] = [];
   for (const v of voices)
     for (const e of v.events) {
       if (e.kind !== "note") continue;
-      if (f.marks && v.id === mvId ? marked(e) : inBars(e))
+      if (f.marks && movers.has(v.id) ? marked(e) : inBars(e))
         notes.push({ voiceId: v.id, eventId: e.id });
     }
   return {

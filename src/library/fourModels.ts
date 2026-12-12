@@ -2,7 +2,8 @@
  * Fux's four-voice settings (Gradus Part III, Figs.160-203; Mann 1965 pp.109-136), from Mark
  * Gotham's CC0 encoding, each checked note by note against Mann's pages
  * (fixtures/four-voice.json, the same ids; three corrections there: Figs.165, 176, 184).
- * Fig.204 (the species combined) is not shown yet (Q164).
+ * Fig.204, the species combined (Mann p.137; fixtures/four-voice-combined.json), sits beside the
+ * combined exercise on its cantus (library/fourCombined.ts).
  */
 import type { HistoricalModel } from "./models";
 
@@ -639,5 +640,30 @@ export const FOUR_MODELS: readonly HistoricalModel[] = [
       bass: "r/2 D3/2 | ~/4 E3/4 F3/4 G3/4 | A3/4 A2/4 A3/2 | ~/2 G3/2 | ~/4 F3/4 E3/2 | D3/4 E3/4 F3/2 | ~/4 G3/4 A3/4 B3/4 | C4/4 C3/4 E3/2 | ~/2 D3/2 | ~/2 C#3/2 | D3/1",
     },
     note: "Several whole notes divided; a cross relation into the leading tone at the cadence (Q160).",
+  },
+  {
+    id: "X-FUX4-FIG204",
+    cantusId: "fux-d",
+    species: 4,
+    position: "above",
+    figure: "Fig.204",
+    page: 137,
+    pages: "137-139",
+    final: "D",
+    cf: "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3",
+    cpt: "",
+    four: {
+      cf: "bass",
+      moving: "tenor",
+      halves: "soprano",
+      quarters: "alto",
+      soprano:
+        "A4/2 D5/2 | C5/2 A4/2 | B4/2 C5/2 | D5/2 D4/2 | Bb4/2 G4/2 | A4/2 F4/2 | C5/2 A4/2 | Bb4/2 G4/2 | A4/2 F4/2 | G4/2 E4/2 | F#4/1",
+      alto: "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 D4/4 F4/4 E4/4 | D4/4 C4/4 Bb3/4 D4/4 | F4/4 G4/4 A4/4 F4/4 | E4/4 D4/4 C4/4 A3/4 | D4/4 C4/4 Bb3/4 G3/4 | C4/4 Bb3/4 A3/4 D4/4 | E4/4 E3/4 F3/4 G3/4 | A3/1",
+      tenor:
+        "r/2 A3/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 Bb3/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 F4/2 | ~/2 E4/2 | ~/2 D4/2 | ~/2 C#4/2 | D4/1",
+      bass: "D3 F3 E3 D3 G3 F3 A3 G3 F3 E3 D3",
+    },
+    note: "The species combined: half notes, quarters and ligatures over the cantus at once, each voice keeping its own species against the cantus and agreeing with the others where they meet.",
   },
 ];

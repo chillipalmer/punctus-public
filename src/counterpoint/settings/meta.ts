@@ -1310,4 +1310,11 @@ export const FOUR_META: Readonly<Record<string, ParamMeta>> = {
     rule: "T4.CROSS_RELATION",
     basis: "Fux Fig.203 bars 8-9 (Q160)",
   },
+  combined_flat_mixed: {
+    title: "B and B-flat close together in the species combined",
+    what: "In the species combined, a voice using B-flat and B-natural within a few notes, as Fux's soprano does in Fig.204.",
+    group: "Melody",
+    rule: "MEL.FLAT.MIXED",
+    basis: "Fux Fig.204 bars 3-5 (Q163)",
+  },
 };
