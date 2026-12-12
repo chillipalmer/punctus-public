@@ -67,6 +67,27 @@ const chromaticOriginal = (
 });
 
 /**
+ * A modulating cantus (rulebook-tonal-modulation.md §8): it begins in the plan's first key and
+ * turns through a pivot chord to each next one, closely related (Kennan pp.53-54).
+ */
+const modulatingOriginal = (
+  id: string,
+  keys: string,
+  metre: string,
+  cf: string,
+  side: Position,
+): CantusEntry => {
+  const plan = keys.split(">");
+  return {
+    ...original(id, plan[0] as string, metre, cf, side),
+    name: `Punctus ${id.replace("kennan-", "").toUpperCase()} (modulating), ${plan.join(" to ")}, ${metre}`,
+    source: "Original (Punctus), after Kennan's common-chord modulation (Counterpoint pp.53-54)",
+    chromatic: true,
+    keys: plan,
+  };
+};
+
+/**
  * The metred cantus. K1-K5 are the cantus of fixtures/tonal-first.json (each with a model
  * solution there); the rest were checked with the solver (src/library/kennan.test.ts). `kennan`
  * names the side the student writes on: a cantus that ends 2-1 or 7-1 is a soprano, with the
@@ -160,6 +181,64 @@ export const KENNAN_LIBRARY: readonly CantusEntry[] = [
     "3/4",
     "C#5 D5 D#5 | E5 F#5 E5 | A#4 B4 G#4 | A4",
     "below",
+  ),
+  // modulating (rulebook-tonal-modulation.md §8): KM1-KM8 are the cantus of
+  // fixtures/tonal-modulation.json, each with its model there as the kept answer
+  modulatingOriginal(
+    "kennan-km1",
+    "C major>G major",
+    "4/4",
+    "E4 D4 C4 E4 | F#4 G4 A4 B4 | C5 B4 A4 F#4 | G4",
+    "below",
+  ),
+  modulatingOriginal(
+    "kennan-km2",
+    "A minor>C major",
+    "3/4",
+    "A3 D3 E3 | A3 F3 G3 | C3 F3 D3 | E3 F3 G3 | C3",
+    "above",
+  ),
+  modulatingOriginal(
+    "kennan-km3",
+    "C major>G major>C major",
+    "4/4",
+    "E4 G4 F4 E4 | A4 B4 A4 F#4 | G4 B4 A4 G4 | F4 E4 F4 D4 | C4",
+    "below",
+  ),
+  modulatingOriginal(
+    "kennan-km4",
+    "D major>A major",
+    "3/4",
+    "D4 B3 A3 | G#3 A3 B3 | C#4 A3 G#3 | F#3 G#3 E3 | A3",
+    "above",
+  ),
+  modulatingOriginal(
+    "kennan-km5",
+    "G major>E minor",
+    "4/4",
+    "G4 B4 A4 D5 | C5 B4 A4 C5 | B4 A4 G4 B4 | A4 G4 F#4 D#4 | E4",
+    "below",
+  ),
+  modulatingOriginal(
+    "kennan-km6",
+    "D minor>A minor",
+    "3/4",
+    "D3 F3 E3 | D3 Bb2 A2 | D3 C3 B2 | C3 D3 E3 | A2",
+    "above",
+  ),
+  modulatingOriginal(
+    "kennan-km7",
+    "F major>C major",
+    "3/4",
+    "A4 G4 F4 | Bb4 A4 G4 | A4 B4 C5 | G4 E4 D4 | C4",
+    "below",
+  ),
+  modulatingOriginal(
+    "kennan-km8",
+    "E minor>G major>E minor",
+    "4/4",
+    "E3 B2 C3 A2 | B2 D3 G2 E3 | C3 A2 B2 G2 | A2 C3 F#2 B2 | E2",
+    "above",
   ),
 ];
 
@@ -271,6 +350,7 @@ export function kennanExercise(e: CantusEntry, position: Position, ratio: Kennan
       cpt: blanks,
       ...(ratio === "sync" ? { sync: true } : ratio > 1 ? { ratio } : {}),
       ...(e.chromatic ? { chromatic: true } : {}),
+      ...(e.keys ? { keys: e.keys.join(">") } : {}),
     });
     const r = RANGES[position];
     score = {
@@ -296,9 +376,12 @@ export function kennanExercise(e: CantusEntry, position: Position, ratio: Kennan
       frame: parseKey(e.key ?? "C major"),
     };
   }
-  const chromaticText = e.chromatic
-    ? " Chromatic notes are allowed as members of applied chords (V/V, V7/IV, vii°7/V…) or the Neapolitan: raise a note going up, lower it going down, let a raised note rise a half step to the root of the chord it leads to, and keep a note and its alteration in the same voice."
-    : "";
+  const plan = (e.keys ?? []).map((k) => k.replace("b ", "♭ ").replace("# ", "♯ "));
+  const chromaticText = e.keys
+    ? ` Modulate from ${plan.join(" to ")}: turn to each new key through a pivot chord the two keys share (I in C = IV in G), let the new key sound a note the old one lacks, and confirm it with a cadence, V to I. Applied chords are allowed as in the chromatic exercises; Punctus reads the keys once every beat is filled.`
+    : e.chromatic
+      ? " Chromatic notes are allowed as members of applied chords (V/V, V7/IV, vii°7/V…) or the Neapolitan: raise a note going up, lower it going down, let a raised note rise a half step to the root of the chord it leads to, and keep a note and its alteration in the same voice."
+      : "";
   return {
     ...score,
     profile: ref,
@@ -440,9 +523,27 @@ export const KENNAN_CHROMATIC_ANSWERS: Readonly<Record<string, string>> = {
   "kennan-kc10-below": "A3 B3 B#3 C#4 B3 E3 F#3 D3 E3 A3",
 };
 
+/**
+ * The kept 1:1 answer of each modulating cantus (rulebook-tonal-modulation.md §8): KM1-KM8 the
+ * models of fixtures/tonal-modulation.json (KM5-KM8 found by tools/tnm_reference.py --search). The solver does not search modulating exercises (the reading
+ * waits for every beat), so this answer is the one shown.
+ */
+export const KENNAN_MODULATION_ANSWERS: Readonly<Record<string, string>> = {
+  "kennan-km1-below": "C3 G3 A3 C3 D3 B2 C3 G3 E3 G3 C3 D3 G2",
+  "kennan-km2-above": "C4 A4 G#4 A4 D5 B4 C5 A4 F4 C5 A4 B4 C5",
+  "kennan-km3-below": "E3 C3 D3 C3 C4 B3 C4 D4 G3 D3 F3 E3 D3 E3 D3 G3 C3",
+  "kennan-km4-above": "F#4 G#4 A4 D5 C#5 B4 A4 C#5 B4 C#5 B4 G#4 A4",
+  "kennan-km5-below": "B3 D4 C4 B3 A3 G3 F#3 E3 G3 A3 B3 E3 F#3 E3 D#3 B3 E3",
+  "kennan-km6-above": "A4 D5 C5 Bb4 G4 A4 F4 G4 G#4 G4 F#4 G#4 A4",
+  "kennan-km7-below": "F3 G3 A3 G3 F3 E3 F3 D3 C3 B2 C3 G3 C3",
+  "kennan-km8-above": "G4 D4 E4 F#4 G4 F#4 G4 C4 A4 F#4 D4 G4 F#4 E4 F#4 D#4 E4",
+};
+
 /** Is a cantus offered in stage I on this side? A chromatic one only with a kept answer. */
 export const oneToOneOffered = (e: CantusEntry, side: Position): boolean =>
-  !e.chromatic || `${e.id}-${side}` in KENNAN_CHROMATIC_ANSWERS;
+  e.keys
+    ? `${e.id}-${side}` in KENNAN_MODULATION_ANSWERS
+    : !e.chromatic || `${e.id}-${side}` in KENNAN_CHROMATIC_ANSWERS;
 
 /**
  * A clean syncopated line for each fourth-species exercise offered, as the notes enter (one per
@@ -473,7 +574,8 @@ export function floridAnswer(score: Score): Pitch[] | null {
     const n = notes.length;
     return notes.flatMap((p, i) => (i === 0 || i === n - 1 ? [p] : [notes[i - 1] as Pitch, p]));
   }
-  const line = KENNAN_FLORID_ANSWERS[id] ?? KENNAN_CHROMATIC_ANSWERS[id];
+  const line =
+    KENNAN_FLORID_ANSWERS[id] ?? KENNAN_CHROMATIC_ANSWERS[id] ?? KENNAN_MODULATION_ANSWERS[id];
   return line ? line.split(" ").map(parsePitch) : null;
 }
 

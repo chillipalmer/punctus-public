@@ -57,6 +57,8 @@ export interface TonalInput {
   pins: readonly (string | null)[];
   /** A chromatic exercise (Kennan ch.5; rulebook-tonal-chromatic.md). */
   chromatic?: boolean;
+  /** false: the line and vertical rules only, no harmony layer (modulation.ts reads the keys). */
+  harmony?: boolean;
 }
 
 export interface TonalFinding {
@@ -355,6 +357,99 @@ export function respellings(p: Pitch): Pitch[] {
   return out;
 }
 
+/** A raw finding before its severity: the profile decides that (and whether it is off). */
+export interface RawTonal {
+  rule: string;
+  beat: number;
+  detail?: string;
+  case?: string;
+}
+
+/**
+ * The findings of beat i (0-based) that depend on its vertical and the key, not on the reading
+ * (tn_reference.vertical_findings): the modulating exercises judge them in each beat's key.
+ */
+export function verticalFindings(
+  key: Key,
+  i: number,
+  lower: readonly (Pitch | null)[],
+  upper: readonly (Pitch | null)[],
+  have: readonly boolean[],
+  strength: readonly Strength[],
+  chromatic: boolean,
+): RawTonal[] {
+  const out: RawTonal[] = [];
+  if (!have[i]) return out;
+  const n = lower.length;
+  const add = (rule: string, beat: number, detail?: string) =>
+    out.push({ rule, beat, ...(detail === undefined ? {} : { detail }) });
+  const lo = (j: number) => lower[j] as Pitch;
+  const hi = (j: number) => upper[j] as Pitch;
+  const l = lo(i);
+  const h = hi(i);
+  const iv = interval(l, h);
+  const tritone =
+    (iv.simple === 4 || iv.simple === 5) &&
+    (iv.quality === "A" || iv.quality === "d") &&
+    (isLeadingTone(key, l) || isLeadingTone(key, h)) &&
+    [l, h].some((p) => {
+      const [d, diff] = degreeOf(key, p);
+      return d === 3 && diff === 0;
+    });
+  const diatonic = inKey(key, l) && inKey(key, h);
+  const triTone =
+    (iv.simple === 4 || iv.simple === 5) && (iv.quality === "A" || iv.quality === "d");
+  // the tritone as 3-7 of an applied V7 (p.57)
+  const tritoneV7 = tritone || (chromatic && triTone && readings(key, l, h, true).length > 0);
+  const fixes: Pitch[] = [];
+  if (chromatic && !diatonic && readings(key, l, h, true).length === 0)
+    for (const p0 of [l, h]) {
+      if (inKey(key, p0)) continue;
+      for (const x of respellings(p0))
+        if (readings(key, p0 === l ? x : l, p0 === l ? h : x, true).length) fixes.push(x);
+    }
+  if (fixes.length)
+    add("TN.CHROM.SPELLING", i + 1, `spell as ${pitchName(fixes[0] as Pitch)}`); // p.55
+  else if (classify(iv) === "dissonant" && !tritoneV7)
+    add("TN.VERT.DISSONANT", i + 1, `${iv.quality}${iv.size}`); // p.37, p.45
+  else if (chromatic && !diatonic && readings(key, l, h, true).length === 0)
+    add("TN.CHROM.UNEXPLAINED", i + 1, `${pitchName(l)}-${pitchName(h)}`); // p.56
+  // Q79 (the project owner, 2026-12-10): consonant and diatonic, yet no chord of the key
+  else if (diatonic && readings(key, l, h, chromatic).length === 0)
+    add("TN.HARM.NO_CHORD", i + 1, `${pitchName(l)}-${pitchName(h)}`);
+  if (iv.simple === 8 || iv.size === 1) {
+    if (isLeadingTone(key, l))
+      add("TN.VERT.DOUBLED_LT", i + 1); // p.24, p.37, Ex.3e
+    else if (i > 0 && i < n - 1 && ![0, 4].includes(degreeOf(key, l)[0])) {
+      const steps = (a: Pitch, b: Pitch) => interval(a, b).size === 2;
+      const ok =
+        !isStrong(strength[i]) &&
+        have[i - 1] &&
+        have[i + 1] &&
+        motion(lo(i - 1), hi(i - 1), l, h) === "contrary" &&
+        motion(l, h, lo(i + 1), hi(i + 1)) === "contrary" &&
+        steps(lo(i - 1), l) &&
+        steps(l, lo(i + 1)) &&
+        steps(hi(i - 1), h) &&
+        steps(h, hi(i + 1));
+      if (!ok) add("TN.VERT.OCTAVE", i + 1, pitchName(l)); // p.37
+    }
+  }
+  if (iv.simple === 5 && iv.quality === "P") {
+    const around = [i - 1, i + 1].map((j) =>
+      j >= 0 && j < n && have[j] ? interval(lo(j), hi(j)) : null,
+    );
+    if (around.some((a) => a !== null && classify(a) !== "imperfect")) add("TN.VERT.FIFTH", i + 1); // p.37, Ex.3a-b
+  }
+  if (i + 1 < n && have[i + 1]) {
+    const nx = interval(lo(i + 1), hi(i + 1));
+    if (iv.simple === 5 && iv.quality === "d" && nx.simple === 5 && nx.quality === "P")
+      add("TN.PERFECT.DIM_TO_PERFECT", i + 1); // p.21 Ex.3c
+  }
+  if (midi(l) > midi(h)) add("TN.CROSSING", i + 1); // p.38
+  return out;
+}
+
 /** Kennan's rules on a 1:1 exercise, and the reading they were judged against. */
 export function analyseTonal(inp: TonalInput, sev: SeverityOf): TonalResult {
   const practice = <X extends { rule: string; severity: Severity; beat: number; detail: string }>(
@@ -374,75 +469,10 @@ export function analyseTonal(inp: TonalInput, sev: SeverityOf): TonalResult {
     if (s) F.push({ rule, severity: s, beat, detail, ...(kase ? { case: kase } : {}) });
   };
   const have = cf.map((p, i) => p !== null && cpt[i] !== null);
-  const lo = (j: number) => lower[j] as Pitch;
-  const hi = (j: number) => upper[j] as Pitch;
 
-  for (let i = 0; i < n; i++) {
-    if (!have[i]) continue;
-    const l = lo(i);
-    const h = hi(i);
-    const iv = interval(l, h);
-    const tritone =
-      (iv.simple === 4 || iv.simple === 5) &&
-      (iv.quality === "A" || iv.quality === "d") &&
-      (isLeadingTone(key, l) || isLeadingTone(key, h)) &&
-      [l, h].some((p) => {
-        const [d, diff] = degreeOf(key, p);
-        return d === 3 && diff === 0;
-      });
-    const diatonic = inKey(key, l) && inKey(key, h);
-    const triTone =
-      (iv.simple === 4 || iv.simple === 5) && (iv.quality === "A" || iv.quality === "d");
-    // the tritone as 3-7 of an applied V7 (p.57)
-    const tritoneV7 = tritone || (chromatic && triTone && readings(key, l, h, true).length > 0);
-    const fixes: Pitch[] = [];
-    if (chromatic && !diatonic && readings(key, l, h, true).length === 0)
-      for (const p0 of [l, h]) {
-        if (inKey(key, p0)) continue;
-        for (const x of respellings(p0))
-          if (readings(key, p0 === l ? x : l, p0 === l ? h : x, true).length) fixes.push(x);
-      }
-    if (fixes.length)
-      add("TN.CHROM.SPELLING", i + 1, `spell as ${pitchName(fixes[0] as Pitch)}`); // p.55
-    else if (classify(iv) === "dissonant" && !tritoneV7)
-      add("TN.VERT.DISSONANT", i + 1, `${iv.quality}${iv.size}`); // p.37, p.45
-    else if (chromatic && !diatonic && readings(key, l, h, true).length === 0)
-      add("TN.CHROM.UNEXPLAINED", i + 1, `${pitchName(l)}-${pitchName(h)}`); // p.56
-    // Q79 (the project owner, 2026-12-10): consonant and diatonic, yet no chord of the key
-    else if (diatonic && readings(key, l, h, chromatic).length === 0)
-      add("TN.HARM.NO_CHORD", i + 1, `${pitchName(l)}-${pitchName(h)}`);
-    if (iv.simple === 8 || iv.size === 1) {
-      if (isLeadingTone(key, l))
-        add("TN.VERT.DOUBLED_LT", i + 1); // p.24, p.37, Ex.3e
-      else if (i > 0 && i < n - 1 && ![0, 4].includes(degreeOf(key, l)[0])) {
-        const steps = (a: Pitch, b: Pitch) => interval(a, b).size === 2;
-        const ok =
-          !isStrong(strength[i]) &&
-          have[i - 1] &&
-          have[i + 1] &&
-          motion(lo(i - 1), hi(i - 1), l, h) === "contrary" &&
-          motion(l, h, lo(i + 1), hi(i + 1)) === "contrary" &&
-          steps(lo(i - 1), l) &&
-          steps(l, lo(i + 1)) &&
-          steps(hi(i - 1), h) &&
-          steps(h, hi(i + 1));
-        if (!ok) add("TN.VERT.OCTAVE", i + 1, pitchName(l)); // p.37
-      }
-    }
-    if (iv.simple === 5 && iv.quality === "P") {
-      const around = [i - 1, i + 1].map((j) =>
-        j >= 0 && j < n && have[j] ? interval(lo(j), hi(j)) : null,
-      );
-      if (around.some((a) => a !== null && classify(a) !== "imperfect"))
-        add("TN.VERT.FIFTH", i + 1); // p.37, Ex.3a-b
-    }
-    if (i + 1 < n && have[i + 1]) {
-      const nx = interval(lo(i + 1), hi(i + 1));
-      if (iv.simple === 5 && iv.quality === "d" && nx.simple === 5 && nx.quality === "P")
-        add("TN.PERFECT.DIM_TO_PERFECT", i + 1); // p.21 Ex.3c
-    }
-    if (midi(l) > midi(h)) add("TN.CROSSING", i + 1); // p.38
-  }
+  for (let i = 0; i < n; i++)
+    for (const f of verticalFindings(key, i, lower, upper, have, strength, chromatic))
+      add(f.rule, f.beat, f.detail);
 
   // the counterpoint as a line
   const notes = cpt.flatMap((p, i) => (p ? [[i, p] as const] : []));
@@ -482,7 +512,8 @@ export function analyseTonal(inp: TonalInput, sev: SeverityOf): TonalResult {
   }
 
   // the harmony layer: judged once every beat is filled
-  if (!have.every(Boolean) || n === 0) return { findings: practice(F), reading: null };
+  if (!have.every(Boolean) || n === 0 || inp.harmony === false)
+    return { findings: practice(F), reading: null };
   const L = lower as readonly Pitch[];
   const U = upper as readonly Pitch[];
   const cands = L.map((l, i) => {
@@ -557,6 +588,10 @@ export const TONAL_RULES: Readonly<Record<string, readonly string[] | null>> = {
   "TN.CHROM.RESOLUTION": null,
   "TN.CHROM.TARGET": null,
   "TN.CROSS_RELATION": null,
+  "TN.MOD.PIVOT": null,
+  "TN.MOD.CADENCE": null,
+  "TN.MOD.CONFIRM": null,
+  "TN.MOD.PLAN": null,
 };
 
 const WEIGHTS: Readonly<Record<Severity, number>> = {

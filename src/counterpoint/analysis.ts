@@ -233,7 +233,8 @@ function analyseSpecies(score: Score, options: AnalyseOptions): Analysis {
       ...base,
       findings: t.findings,
       deferred: t.deferred,
-      harmony: numerals(t.reading, have),
+      // a modulating exercise is read only once complete (rulebook-tonal-modulation.md §8)
+      harmony: t.labels ?? (score.context?.keys ? have.map(() => null) : numerals(t.reading, have)),
     };
   }
   const built = buildContext(score);

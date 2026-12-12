@@ -2096,6 +2096,21 @@ button.icon svg.icon-filled {
   color: var(--muted);
 }
 
+/* modulation: the key where it begins, and a pivot's two readings stacked */
+.key-label {
+  margin-right: 0.2em;
+  color: var(--muted);
+  font-size: 0.8em;
+  font-style: italic;
+}
+
+.pivot-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+}
+
 .numeral sup,
 .numeral sub,
 .pin-menu sup,

@@ -135,7 +135,13 @@ export async function runSolutions(
     run({ kind: "solutions", score, count, ...(tries ? { tries } : {}) }).then((r) => r.solutions);
   const cores = typeof navigator === "undefined" ? 1 : (navigator.hardwareConcurrency ?? 1);
   const width = Math.min(4, cores - 1);
-  if (!workersWork || width < 2 || score.voices.length >= 3) return single();
+  if (
+    !workersWork ||
+    width < 2 ||
+    score.voices.length >= 3 ||
+    (score.context?.keys?.length ?? 0) > 1
+  )
+    return single();
   cancelSeeds();
   cancel("solutions");
   let mine!: { reject: (e: Error) => void };

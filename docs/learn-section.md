@@ -65,6 +65,6 @@ Each lesson is `draft` until the maintainer has reviewed it (roadmap decision 2)
 
 ## Course B, Unit X Note against note in a key
 
-* **10.1 Two voices, one harmony**, **10.2 Choosing the chords**, **10.3 Opening and closing in a key**, **10.4 Chromatic notes: applied chords** (`src/learn/unit10.ts`), drafts for review. They follow Kennan's 1:1 chapter (`rulebook-tonal.md`); the list of units shows a "Course B" heading before them.
+* **10.1 Two voices, one harmony**, **10.2 Choosing the chords**, **10.3 Opening and closing in a key**, **10.4 Chromatic notes: applied chords**, **10.5 Modulation: the pivot chord** (`src/learn/unit10.ts`), drafts for review. They follow Kennan's 1:1 chapter (`rulebook-tonal.md`); the list of units shows a "Course B" heading before them.
 * An example can carry `tonal` (key, metre, which voice is the cantus, optional pins and the expected reading). Its voices use the tonal fixture notation (one note per beat, bars separated by `|`). It is judged by the Kennan profile (`judgeTonal` in `src/learn/lines.ts`), and learn.test.ts checks its findings and, where given, the numerals Punctus reads. The numerals are shown under the example, read-only; pinned ones are marked.
 * Every TN rule is mapped to the lesson that teaches it (`recommend.ts`), so a learner's tonal errors suggest these lessons too.

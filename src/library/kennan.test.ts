@@ -1,6 +1,8 @@
 // The tonal stage's exercises (docs/rulebook-tonal.md §5): each side offered has a Kennan 1:1
 // solution with no error or warning, found by the solver.
 import { describe, expect, it } from "vitest";
+import { keyOf, parseKey, type Key } from "../counterpoint/tonal/key";
+import { closelyRelated } from "../counterpoint/tonal/modulation";
 import { analyse } from "../counterpoint/analysis";
 import { parsePitch } from "../music/pitch";
 import { solve, withLine } from "../counterpoint/solver";
@@ -15,6 +17,7 @@ import {
   KENNAN_FLORID_ANSWERS,
   KENNAN_SYNC_ANSWERS,
   KENNAN_LIBRARY,
+  KENNAN_MODULATION_ANSWERS,
   KENNAN_SIDES,
   kennanExercise,
   oneToOneOffered,
@@ -59,7 +62,7 @@ describe("tonal stage exercises", () => {
 });
 
 describe("chromatic exercises (rulebook-tonal-chromatic.md §8)", () => {
-  const chromatic = KENNAN_LIBRARY.filter((e) => e.chromatic);
+  const chromatic = KENNAN_LIBRARY.filter((e) => e.chromatic && !e.keys);
   it("are the ten chromatic cantus, each with a kept answer at every florid ratio", () => {
     const ids = Array.from({ length: 10 }, (_, i) => `kennan-kc${i + 1}`);
     expect(chromatic.map((e) => e.id)).toEqual(ids);
@@ -86,6 +89,41 @@ describe("chromatic exercises (rulebook-tonal-chromatic.md §8)", () => {
           expect(bad.map((f) => `${f.ruleId}@${f.bars[1]}`)).toEqual([]);
           expect(a.harmony?.some((x) => x?.includes("/"))).toBe(true);
         });
+});
+
+describe("modulating exercises (rulebook-tonal-modulation.md §8)", () => {
+  const modulating = KENNAN_LIBRARY.filter((e) => e.keys);
+  it("are the eight modulating cantus, stage I only, each with a kept answer", () => {
+    const ids = Array.from({ length: 8 }, (_, i) => `kennan-km${i + 1}`);
+    expect(modulating.map((e) => e.id)).toEqual(ids);
+    expect(Object.keys(KENNAN_MODULATION_ANSWERS).length).toBe(8);
+    for (const e of modulating) {
+      const side = e.kennan?.[0] ?? "above";
+      expect(oneToOneOffered(e, side), e.id).toBe(true);
+      expect(floridRatios(e, side), e.id).toEqual([]);
+      expect(syncOffered(e, side), e.id).toBe(false);
+    }
+  });
+  it("move between closely related keys, the first the cantus's own", () => {
+    for (const e of modulating) {
+      const plan = (e.keys ?? []).map((k) => keyOf(parseKey(k)));
+      expect(e.keys?.[0], e.id).toBe(e.key);
+      plan.slice(1).forEach((k, i) => expect(closelyRelated(plan[i] as Key, k), e.id).toBe(true));
+    }
+  });
+  for (const e of modulating)
+    for (const side of e.kennan ?? [])
+      it(`${e.id} ${side}: the kept answer modulates through a pivot with no error or warning`, () => {
+        const score = kennanExercise(e, side);
+        expect(score.context?.keys).toEqual(e.keys);
+        const line = floridAnswer(score);
+        expect(line, score.id).not.toBeNull();
+        const a = analyse(withLine(score, line ?? []));
+        const bad = a.findings.filter((f) => f.severity === "error" || f.severity === "warning");
+        expect(bad.map((f) => `${f.ruleId}@${f.bars[1]}`)).toEqual([]);
+        const pivots = a.harmony?.filter((x) => x?.includes("=")) ?? [];
+        expect(pivots.length, a.harmony?.join(" ")).toBe((e.keys?.length ?? 1) - 1);
+      });
 });
 
 describe("tonal florid exercises (stages II and III)", () => {

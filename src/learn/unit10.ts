@@ -461,7 +461,7 @@ export const lesson104: Lesson = {
           [],
           "good",
         ),
-        "For now the chromatic exercises stay in one key: applied chords **tonicize** a degree for a moment, but nothing modulates (Kennan pp.53–54).",
+        "These exercises stay in one key: applied chords **tonicize** a degree for a moment, but nothing modulates. Lesson 10.5 takes the next step (Kennan pp.53–54).",
       ],
     },
   ],
@@ -476,5 +476,97 @@ export const lesson104: Lesson = {
     "Kennan pp.51–53 (altered chords)",
     "Kennan p.55 (spelling; cross relations)",
     "Kennan pp.56–58 (chromatic notes in two voices)",
+  ],
+};
+
+const KM1 = "E4 D4 C4 E4 | F#4 G4 A4 B4 | C5 B4 A4 F#4 | G4";
+const C_TO_G = { key: "C major", keys: "C major>G major", metre: "4/4", chromatic: true };
+
+export const lesson105: Lesson = {
+  id: "10.5",
+  title: "Modulation: the pivot chord",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "A longer exercise may **modulate**: leave the home key and end in another. Kennan teaches one way for the student's work, **common-chord modulation** (pp.53–54): a chord that belongs to both keys, the **pivot**, is heard first in the old key and then in the new one. From C major to G major, C–E–G is I in C and IV in G, written **I=IV**, and under the score as I=G: IV, the new key's name before its reading.",
+        "The new keys are the **closely related** ones, whose signatures differ by at most one sharp or flat: from a major key most often its dominant, V; from a minor key its relative major, III (Kennan p.81).",
+        tonal(
+          "ex-10.5-model",
+          "Below KM1, C major to G major: the pivot I=IV on beat 4, the last chord the keys share before the cantus's F♯; then V I in G, and the final cadence ii6 V I in G.",
+          KM1,
+          "C3 G3 A3 C3 | D3 B2 C3 G3 | E3 G3 C3 D3 | G2",
+          {
+            ...C_TO_G,
+            cantus: "upper",
+            harmony: "C: I V vi I=G: IV V I6 ii6 I IV6 I ii6 V I",
+          },
+          ["MEL.STEPWISE.SHARE", "MEL.LEAP.RUN"],
+          "good",
+        ),
+        "Punctus reads the key of every beat once the counterpoint is complete. It places the pivot as late as the music allows, on the last chord the two keys share before the new key's own notes; you may pin a pivot of your own with both numerals, as in vi=ii.",
+      ],
+    },
+    {
+      heading: "Confirming the new key",
+      body: [
+        "Kennan's new key is **established by a cadence** (p.54). Punctus asks three things of each change of key:",
+        "**A common chord.** Jumping from a chord of the old key straight to the new key's own chords, with no chord the keys share between them, is an error.",
+        tonal(
+          "ex-10.5-direct",
+          "ii6 of C (D–F–A) goes straight to V of G (D–F♯–A) at the end: no chord the keys share.",
+          "E4 B3 C4 D4 | B3 C4 F4 F#4 | G4",
+          "C3 G2 A2 F2 | G2 C3 D3 D3 | G2",
+          { ...C_TO_G, cantus: "lower", harmony: "C: I V vi ii6 V I ii G: V I" },
+          ["TN.MOD.PIVOT"],
+          "faulty",
+        ),
+        '**The new key\'s own note.** At least one note that the new key has and the old one lacks (F♯ for G after C) must sound before its cadence. Without it a D–A to G "cadence" is still heard as V–I of C.',
+        tonal(
+          "ex-10.5-no-confirm",
+          "The reading turns to G on beat 12, but no F♯ sounds: the close is heard in C.",
+          "E4 D4 C4 E4 | G4 A4 B4 G4 | E4 C5 B4 A4 | G4",
+          "E3 G3 A3 C4 | B3 A3 G3 B3 | C4 A3 G3 D4 | G3",
+          { ...C_TO_G, cantus: "upper", harmony: "C: I6 V vi I V6 vi V V6 I IV6 V=G: I V I" },
+          ["TN.VERT.DOUBLED_THIRD", "TN.VERT.FIFTH", "TN.MOD.CONFIRM"],
+          "faulty",
+        ),
+        "**A cadence before moving on.** In a there-and-back plan (C, G, then C again), the middle key needs its own V (root position) to I on a strong beat before the next pivot. The last key's cadence is the exercise's final cadence.",
+      ],
+    },
+    {
+      heading: "In minor",
+      body: [
+        "From a minor key the usual goal is the relative major. A minor and C major share every chord of the natural minor, so the pivot can come anywhere; here iv6 of A minor turns into ii6 of C.",
+        tonal(
+          "ex-10.5-minor",
+          "Above KM2, A minor to C major: i iv V i, then the pivot iv6=ii6 and a cadence in C.",
+          "C4 A4 G#4 | A4 D5 B4 | C5 A4 F4 | C5 A4 B4 | C5",
+          "A3 D3 E3 | A3 F3 G3 | C3 F3 D3 | E3 F3 G3 | C3",
+          {
+            key: "A minor",
+            keys: "A minor>C major",
+            metre: "3/4",
+            cantus: "lower",
+            chromatic: true,
+            harmony: "a: i iv V i iv6=C: ii6 V I IV ii I6 IV V I",
+          },
+          ["MEL.STEPWISE.SHARE", "MEL.LEAP.RUN"],
+          "good",
+        ),
+      ],
+    },
+  ],
+  summary: [
+    "Modulate to a closely related key through a pivot: a chord both keys share, read in each (I=IV).",
+    "From major, most often to V; from minor, to III.",
+    "Let the new key sound its own note (F♯ for G after C) and confirm it with a cadence, V to I.",
+    "Punctus reads the keys once every beat is filled; pin a pivot as old=new if you hear it elsewhere.",
+  ],
+  drills: [ESSENTIAL],
+  sources: [
+    "Kennan pp.53–54 (common-chord modulation; the new key established by a cadence)",
+    "Kennan p.81 (the usual goals: V in major, III in minor)",
+    "Kennan pp.138–140 (closely related keys)",
   ],
 };

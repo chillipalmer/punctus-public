@@ -95,6 +95,10 @@ The subdominant (p.140: the last middle entry, which "becomes IV ... in the orig
 | M1-KM2-MODEL | a > C | Minor to the relative major: pivot iv6=ii6, then V I in C; no confirming note needed |
 | M1-KM3-MODEL | C > G > C | There and back: a cadence in G on a strong beat, a pivot back, F natural, the final cadence in C |
 | M1-KM4-MODEL | D > A | Major to the dominant, cantus below |
+| M1-KM5-MODEL | G > e | Major to the relative minor: a late pivot IV6=VI6, D# in both voices before i |
+| M1-KM6-MODEL | d > a | Minor to the minor dominant: pivot i=iv, G# as vii°6 of A minor |
+| M1-KM7-MODEL | F > C | Major to the dominant in 3/4: pivot I=IV, the cantus's B natural as vii°6 of C |
+| M1-KM8-MODEL | e > G > e | Minor to the relative major and back: III6=I6, V I in G, then vii°=ii° home |
 | M1-DIRECT | C > G | TN.MOD.PIVOT: ii (D F A) straight to V of G |
 | M1-NO-CADENCE | C > G > C | TN.MOD.CADENCE: G reached and left with no V–I on a strong beat |
 | M1-NO-CONFIRM | C > G | TN.MOD.CONFIRM: G "cadence" D–A to G with no F# anywhere in G |
@@ -104,9 +108,11 @@ The subdominant (p.140: the last middle entry, which "becomes IV ... in the orig
 
 ## 8. In the app
 
+Built 2026-12-12 as planned below (items 1–4); item 5 is still to come.
+
 1. **Engine.** `src/counterpoint/tonal/`: the key plan on `ExerciseContext` (`keys`), the region reading (a Viterbi over pairs of beat readings with the two key flags, as `tools/tnm_reference.py`), the three rules, pins with `=`. Parity with the Python on the fixtures and near-misses, as for every tonal part so far.
-2. **Score view.** The numerals row gains a key label where a key begins ("G:") and a stacked numeral at the pivot (I over IV), as Kennan prints them.
-3. **Exercises.** Original modulating cantus KM1–KM8 in `src/library/kennan.ts`, with the plans of §4, 13–17 beats, each with a kept clean answer (the fixture models, then answers found by the search). In the picker, a "Modulation" group under the Kennan stages; Stage I only to begin with (Q179).
+2. **Score view.** The numerals row gains a key label where a key begins ("G:") and a stacked numeral at the pivot (I over G: IV), as Kennan prints them. The keys are read only once every beat is filled, so the row stays empty until then. The pin menu lists each reading with the keys it belongs to, then the pivots (old=new).
+3. **Exercises.** Original modulating cantus KM1–KM8 in `src/library/kennan.ts`, with the plans of §4, 13–17 beats, each with a kept clean answer (the fixture models M1-KM1…KM8-MODEL; KM5–KM8 found by `--search`). In the picker, a "Modulation (Kennan ch. 5)" group; Stage I only to begin with (Q179). The solver does not search modulating exercises (with no reading until the end it cannot prune), so the kept answer is the solution shown and "leads nowhere" stays silent.
 4. **Lessons.** Course B lesson 10.5: key plans, the pivot chord, the confirming cadence, cross relations at the turn; every example a fixture.
 5. **Later.** 2:1, 3:1 and 4:1 (the same reading on each beat's principal vertical, `rulebook-tonal-florid.md`); modulation in three voices (Kennan p.149); the Bach florid reading (the owner's note of 2026-12-11).
 

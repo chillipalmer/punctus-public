@@ -237,6 +237,34 @@ export const EXPLANATIONS_TN: Record<string, Explanation> = {
     why: "A note followed at once by its altered form in another voice sounds harsh and unclear; the voice that has the note should make the change itself.",
     sources: [S(`${K} p.55`), Sex(`${K} Ex.9-10`)],
   },
+  "TN.MOD.PIVOT": {
+    title: "Change of key without a common chord",
+    message: (v) =>
+      `${at(v)}: from ${v.detail.replace(" with no chord in common", "")} with no chord the two keys share. Turn through a pivot chord, one that belongs to both keys (I of C = IV of G), before the new key's own chords.`,
+    why: "Kennan's modulations go through a chord the old and new keys have in common, heard first in the old key and then in the new; a jump straight into the new key's chords sounds abrupt.",
+    sources: [S(`${K} pp.53-54`), Sex(`${K} Ex.6`)],
+  },
+  "TN.MOD.CADENCE": {
+    title: "New key not confirmed by a cadence",
+    message: (v) =>
+      `${at(v)}: ${v.detail}. Before moving on, close in the new key with V (root position) to I on a strong beat.`,
+    why: "A key counts as reached only once a cadence establishes it; without one the passage is a passing tonicization, not a modulation.",
+    sources: [S(`${K} p.54`), I(`${G} pp.54-55`)],
+  },
+  "TN.MOD.CONFIRM": {
+    title: "New key never sounds its own note",
+    message: (v) =>
+      `${at(v)}: ${v.detail}. Let the new key's characteristic note sound (F# for G major after C major) before its cadence.`,
+    why: "Without the note that the old key lacks, the new key's cadence can still be heard in the old key (ii–V of C rather than V–I of G), so the modulation is not heard.",
+    sources: [I(`${K} p.54`), Sex(`${K} Ex.6`)],
+  },
+  "TN.MOD.PLAN": {
+    title: "Key plan cannot be read",
+    message: (v) =>
+      `${at(v)}: these beats cannot be read through the exercise's keys in order. Begin in the home key, turn through a chord each pair of keys shares, and end in the last key.`,
+    why: "A modulating exercise follows a given key plan; the reading must visit each key in turn.",
+    sources: [S(`${K} pp.53-54`)],
+  },
 };
 
 export { beat as beatRange };

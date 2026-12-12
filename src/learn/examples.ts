@@ -190,6 +190,7 @@ export function tonalExampleScore(ex: Example): Score {
         ...(t.ratio ? { ratio: t.ratio } : {}),
         ...(t.sync ? { sync: true } : {}),
         ...(t.chromatic ? { chromatic: true } : {}),
+        ...(t.keys ? { keys: t.keys } : {}),
       });
   return {
     ...score,

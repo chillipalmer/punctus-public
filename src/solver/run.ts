@@ -4,6 +4,7 @@ import { corrections, deadEnd } from "../counterpoint/corrections";
 import { otherSolutions, runSeed } from "../counterpoint/solutions";
 import { verifyElaboration } from "../counterpoint/linkSolve";
 import { isDivided } from "../counterpoint/tonal/dividedScore";
+import { isModulating } from "../counterpoint/tonal/score";
 import { isKennan3 } from "../counterpoint/three/kennanScore";
 import { isThree } from "../counterpoint/three/score";
 import { isCombined4, isFour } from "../counterpoint/four/score";
@@ -29,8 +30,10 @@ function sameScore(score: Score): Score {
 }
 
 export function runJob(job: Job): JobResult {
-  // divided activity (stage V) rewrites both voices: the one-line solver does not apply
-  if ("score" in job && (isDivided(job.score) || isKennan3(job.score))) {
+  // divided activity (stage V) rewrites both voices: the one-line solver does not apply. A
+  // modulating exercise is read only once complete, so the solver cannot prune: its kept answer
+  // stands in (library/kennan.ts KENNAN_MODULATION_ANSWERS)
+  if ("score" in job && (isDivided(job.score) || isKennan3(job.score) || isModulating(job.score))) {
     if (job.kind === "corrections") return { kind: "corrections", corrections: [] };
     if (job.kind === "dead-end") return { kind: "dead-end", deadEnd: null };
     if (job.kind === "solutions") return { kind: "solutions", solutions: [] };
