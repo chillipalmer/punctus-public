@@ -1,0 +1,2745 @@
+[
+ {
+  "id": "KEN.01.01",
+  "ch": 1,
+  "pp": "1-4",
+  "kind": "background",
+  "status": "unsuitable",
+  "title": "Objectives; the nature of counterpoint; the stylistic approach; history; strict versus free counterpoint",
+  "exercise": "none",
+  "gap": "Reading only. A short introduction to Course B could paraphrase it.",
+  "package": "P9"
+ },
+ {
+  "id": "KEN.02.01",
+  "ch": 2,
+  "pp": "5-7",
+  "ex": "1-4",
+  "kind": "concept",
+  "status": "partial",
+  "title": "Melodic contour types and the climax point; avoid returning to the same high or low point",
+  "lessons": [
+   "2.3",
+   "10.1"
+  ],
+  "rules": [
+   "MEL.CLIMAX.REPEATED"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md",
+   "docs/quality-analysis.md"
+  ],
+  "exercise": "Checked inside counterpoint exercises only",
+  "gap": "No tonal single-line exercise. Unit 2 teaches contour from modal (Fux) material.",
+  "pre": [],
+  "package": "P2"
+ },
+ {
+  "id": "KEN.02.02",
+  "ch": 2,
+  "pp": "7-9",
+  "ex": "5-7",
+  "kind": "concept",
+  "status": "missing",
+  "title": "Pivotal lines and step-progressions (non-adjacent notes forming a stepwise line)",
+  "exercise": "none",
+  "gap": "Not taught or shown. Suits guided exploration: mark step-progressions on a line (self-checked).",
+  "package": "P2"
+ },
+ {
+  "id": "KEN.02.03",
+  "ch": 2,
+  "pp": "8",
+  "kind": "concept",
+  "status": "missing",
+  "title": "Relative importance of notes in a melody (eight factors)",
+  "exercise": "none",
+  "gap": "Not taught. Partly unsuitable for deterministic marking; a lesson with listening fits.",
+  "package": "P9"
+ },
+ {
+  "id": "KEN.02.04",
+  "ch": 2,
+  "pp": "9-10",
+  "ex": "8-9",
+  "kind": "concept",
+  "status": "partial",
+  "title": "Harmonic implications of a single line; ambiguous lines settled by a second voice; harmonic rhythm",
+  "lessons": [
+   "10.1",
+   "10.2"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md"
+  ],
+  "exercise": "Harmony is read for two or more voices only",
+  "gap": "No exercise that asks for the harmonies a single line implies.",
+  "package": "P2"
+ },
+ {
+  "id": "KEN.02.05",
+  "ch": 2,
+  "pp": "10",
+  "kind": "rule",
+  "status": "partial",
+  "title": "Tonality established at the start; subjects begin on tonic or dominant; tonic at a phrase end on a strong beat",
+  "rules": [
+   "TN.OPEN.TONIC",
+   "TN.CAD.FINAL"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md"
+  ],
+  "exercise": "Checked in two-voice exercises",
+  "gap": "Not applied to single melodies or subjects.",
+  "package": "P2"
+ },
+ {
+  "id": "KEN.02.06",
+  "ch": 2,
+  "pp": "10",
+  "ex": "10",
+  "kind": "concept",
+  "status": "missing",
+  "title": "The compound line (two or more lines heard alternately in one voice)",
+  "exercise": "none",
+  "gap": "The harmony layer assumes one note per voice per vertical; compound lines are not read.",
+  "package": "P2"
+ },
+ {
+  "id": "KEN.02.07",
+  "ch": 2,
+  "pp": "11",
+  "ex": "12",
+  "kind": "rule",
+  "status": "partial",
+  "title": "Range: usually within a 12th; fugue subjects mostly within an octave",
+  "rules": [
+   "MEL.RANGE.AMBITUS"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md"
+  ],
+  "exercise": "Checked in counterpoint",
+  "gap": "No subject or melody exercise to apply the octave norm to.",
+  "package": "P2"
+ },
+ {
+  "id": "KEN.02.08",
+  "ch": 2,
+  "pp": "11-12",
+  "ex": "11, 14",
+  "kind": "rule",
+  "status": "partial",
+  "title": "Tendencies of the active scale steps (4 down, 6 down, 7 up, 2 down), and their reversal",
+  "rules": [
+   "TN.LT.RESOLUTION"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md"
+  ],
+  "gap": "Only the leading tone is checked; 4 to 3 and 6 to 5 were not adopted for 1:1 (rulebook-tonal.md §4).",
+  "package": "P2"
+ },
+ {
+  "id": "KEN.02.09",
+  "ch": 2,
+  "pp": "12-14",
+  "ex": "15-19",
+  "kind": "rule",
+  "status": "partial",
+  "title": "Minor: harmonic minor for harmony, melodic minor for lines; augmented 2nd avoided except in a diminished-7th outline; diminished 7th leap usable",
+  "lessons": [
+   "10.2"
+  ],
+  "rules": [
+   "TN.MINOR.SIX_SEVEN",
+   "TN.MEL.INTERVAL"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md"
+  ],
+  "exercise": "Minor cantus K2, K9 and others",
+  "gap": "No single-line exercise; the diminished-7th outline exception is not modelled.",
+  "package": "P2"
+ },
+ {
+  "id": "KEN.02.10",
+  "ch": 2,
+  "pp": "14",
+  "kind": "rule",
+  "status": "partial",
+  "title": "Non-harmonic tones in a single line must resolve",
+  "rules": [
+   "TN2.NHT.UNRESOLVED"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-florid.md"
+  ],
+  "gap": "Checked in counterpoint, not in a single line.",
+  "package": "P2"
+ },
+ {
+  "id": "KEN.02.11",
+  "ch": 2,
+  "pp": "14-15",
+  "ex": "20",
+  "kind": "rule",
+  "status": "partial",
+  "title": "Consecutive leaps in one direction must outline an acceptable harmony",
+  "rules": [
+   "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+   "TN2.MEL.LEAPS"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md",
+   "docs/rulebook-tonal-florid.md"
+  ],
+  "gap": "Check is by interval pattern; whether the outline is a chord of the style is checked in florid lines only.",
+  "package": "P2"
+ },
+ {
+  "id": "KEN.02.12",
+  "ch": 2,
+  "pp": "15",
+  "ex": "21",
+  "kind": "rule",
+  "status": "partial",
+  "title": "Two large leaps in one direction avoided; turn after a large leap",
+  "rules": [
+   "MEL.LEAP.RECOVERY",
+   "TN2.MEL.LEAP_TURN"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md"
+  ],
+  "gap": "No single-line exercise.",
+  "package": "P2"
+ },
+ {
+  "id": "KEN.02.13",
+  "ch": 2,
+  "pp": "15",
+  "ex": "22-23",
+  "kind": "rule",
+  "status": "partial",
+  "title": "Leap then step preferred to step then leap; worse when fast, wide or over the bar line",
+  "rules": [
+   "TN2.MEL.STEP_LEAP"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-florid.md"
+  ],
+  "gap": "No single-line exercise.",
+  "package": "P2"
+ },
+ {
+  "id": "KEN.02.14",
+  "ch": 2,
+  "pp": "16-17",
+  "ex": "24-28",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Corroboration: repetition, sequence (about three statements at most), rhythmic motives; too many rhythmic patterns harm unity",
+  "gap": "Sequence is not detected or taught. Prerequisite for Workbook sequence completion (KWB.043, KWB.055).",
+  "package": "P3"
+ },
+ {
+  "id": "KEN.02.15",
+  "ch": 2,
+  "pp": "17-18",
+  "kind": "rule",
+  "status": "partial",
+  "title": "Avoid abrupt halts in the rhythm; prefer motion on the weak beat",
+  "rules": [
+   "TND.PULSE.GAP",
+   "TNF.STALL"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-divided.md",
+   "docs/rulebook-tonal-mixed.md"
+  ],
+  "gap": "Checked where the motion is shared (divided activity, florid); no single-line exercise.",
+  "package": "P2"
+ },
+ {
+  "id": "KEN.02.A2",
+  "ch": 2,
+  "pp": "18",
+  "kind": "assignment",
+  "status": "missing",
+  "title": "Assignment: write melodies of four to eight bars showing different contours, in major and minor, in different metres and tempos",
+  "exercise": "none (Compose a cantus is modal and unmetred)",
+  "gap": "Needs a tonal melody-writing exercise with the single-line rules above; subjective parts (contour variety) as self-assessment.",
+  "pre": [
+   "KEN.02.01",
+   "KEN.02.08",
+   "KEN.02.09",
+   "KEN.02.11",
+   "KEN.02.12",
+   "KEN.02.13"
+  ],
+  "package": "P2"
+ },
+ {
+  "id": "KEN.02.A3",
+  "ch": 2,
+  "pp": "18",
+  "kind": "assignment",
+  "status": "unsuitable",
+  "title": "Assignment: find step-progressions in Baroque or Classical music",
+  "gap": "Repertoire search; a guided listening page with PD examples could stand in.",
+  "pre": [
+   "KEN.02.02"
+  ],
+  "package": "P9"
+ },
+ {
+  "id": "KEN.03.01",
+  "ch": 3,
+  "pp": "19",
+  "kind": "concept",
+  "status": "full",
+  "title": "The five requisites of two-voice counterpoint",
+  "lessons": [
+   "10.1"
+  ],
+  "review": "lesson drafts await owner review; no teacher review",
+  "package": ""
+ },
+ {
+  "id": "KEN.03.02",
+  "ch": 3,
+  "pp": "20",
+  "kind": "concept",
+  "status": "partial",
+  "title": "Independence: rhythmic independence, dissimilar curves, limited parallel motion",
+  "rules": [
+   "CP1.MOTION.SIMILAR_SHARE",
+   "CP1.IMPERFECT.RUN"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md"
+  ],
+  "lessons": [
+   "10.1"
+  ],
+  "gap": "Rhythmic independence is not measured outside divided activity.",
+  "package": "P14"
+ },
+ {
+  "id": "KEN.03.03",
+  "ch": 3,
+  "pp": "20-21",
+  "ex": "2-3",
+  "kind": "rule",
+  "status": "full",
+  "title": "Parallel octaves, unisons and fifths; diminished to perfect fifth bad, perfect to diminished possible with resolution",
+  "rules": [
+   "CP1.PERFECT.SIMILAR",
+   "TN.PERFECT.DIM_TO_PERFECT"
+  ],
+  "lessons": [
+   "10.1"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-first.json"
+  ],
+  "review": "lesson drafts await owner review; no teacher review",
+  "package": ""
+ },
+ {
+  "id": "KEN.03.04",
+  "ch": 3,
+  "pp": "21",
+  "ex": "4",
+  "kind": "rule",
+  "status": "full",
+  "title": "Similar motion into a perfect interval avoided in two voices, except the cadential octave (step above, leap below); freer in inner voices",
+  "rules": [
+   "CP1.PERFECT.SIMILAR",
+   "TN2.PERFECT.DIRECT"
+  ],
+  "lessons": [
+   "10.3"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-first.json"
+  ],
+  "q": [
+   "Q76"
+  ],
+  "review": "lesson drafts await owner review; no teacher review",
+  "package": ""
+ },
+ {
+  "id": "KEN.03.05",
+  "ch": 3,
+  "pp": "21-22",
+  "ex": "5",
+  "kind": "concept",
+  "status": "missing",
+  "title": "Unity: shared values and rhythmic patterns, steady (motoric) pulse, corroboration of figures between the voices",
+  "gap": "Not taught or measured; overlaps motive work in chapter 10.",
+  "package": "P14"
+ },
+ {
+  "id": "KEN.03.06",
+  "ch": 3,
+  "pp": "22-23",
+  "ex": "6-8",
+  "kind": "rule",
+  "status": "full",
+  "title": "Implied harmony and choice of chord tones: root and third needed, fifth may go",
+  "lessons": [
+   "10.1",
+   "10.2"
+  ],
+  "rules": [
+   "TN.HARM",
+   "TN.HARM.NO_CHORD"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-first.json"
+  ],
+  "q": [
+   "Q72",
+   "Q79"
+  ],
+  "review": "lesson drafts await owner review; no teacher review",
+  "package": ""
+ },
+ {
+  "id": "KEN.03.07",
+  "ch": 3,
+  "pp": "24",
+  "ex": "9-10",
+  "kind": "rule",
+  "status": "full",
+  "title": "Doubling: doubled third a slight weakness, doubled leading tone avoided; contrary stepwise motion excuses",
+  "rules": [
+   "TN.VERT.DOUBLED_THIRD",
+   "TN.VERT.DOUBLED_LT"
+  ],
+  "lessons": [
+   "10.2"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-first.json"
+  ],
+  "gap": "'Sequences often justify a doubling' is not modelled.",
+  "review": "lesson drafts await owner review; no teacher review",
+  "package": ""
+ },
+ {
+  "id": "KEN.03.08",
+  "ch": 3,
+  "pp": "25",
+  "ex": "11",
+  "kind": "rule",
+  "status": "full",
+  "title": "Harmonic successions: V-IV and ii-I in root position weak; iii6 and vi6 only as passing chords",
+  "rules": [
+   "TN.HARM.RETROGRESSION",
+   "TN.HARM.MEDIANT_SIX"
+  ],
+  "lessons": [
+   "10.2"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-first.json"
+  ],
+  "review": "lesson drafts await owner review; no teacher review",
+  "package": ""
+ },
+ {
+  "id": "KEN.03.09",
+  "ch": 3,
+  "pp": "25-27",
+  "ex": "12",
+  "kind": "rule",
+  "status": "full",
+  "title": "The four uses of the 6/4 (cadential, passing, chord repetition, embellishing); no leap to or from its bass except ii-I6/4 and repetition; no ii6/4, iii6/4, vi6/4",
+  "rules": [
+   "TN.HARM.SIX_FOUR",
+   "TN.HARM.SIX_FOUR_LEAP",
+   "TN.HARM.SIX_FOUR_DEGREE"
+  ],
+  "lessons": [
+   "10.2"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-first.json"
+  ],
+  "q": [
+   "Q74",
+   "Q78"
+  ],
+  "review": "lesson drafts await owner review; no teacher review",
+  "package": ""
+ },
+ {
+  "id": "KEN.03.10",
+  "ch": 3,
+  "pp": "27-28",
+  "ex": "13-15",
+  "kind": "rule",
+  "status": "partial",
+  "title": "Harmonic rhythm: metric versus harmonic rhythm; harmony held weak-to-strong is static; long-short in triple metre avoided",
+  "rules": [
+   "TN.HARM.HELD"
+  ],
+  "lessons": [
+   "10.2"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md"
+  ],
+  "gap": "One chord per beat is assumed (Q80, Q81). The triple-metre pattern is not checked.",
+  "package": "P4"
+ },
+ {
+  "id": "KEN.03.11",
+  "ch": 3,
+  "pp": "28-29",
+  "ex": "16-17",
+  "kind": "rule",
+  "status": "partial",
+  "title": "Cadences: the authentic cadence formulas, V in root position, the cadential 6/4; deceptive resolution; interior cadences keep the motion going",
+  "rules": [
+   "TN.CAD.FINAL",
+   "TN.CAD.DOMINANT",
+   "TN.CAD.APPROACH"
+  ],
+  "lessons": [
+   "10.3"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-first.json"
+  ],
+  "gap": "Final cadence only. Interior cadences and deceptive resolutions are not taught or checked; they matter for longer pieces (chapter 7 onward).",
+  "package": "P4"
+ },
+ {
+  "id": "KEN.03.12",
+  "ch": 3,
+  "pp": "30-32",
+  "ex": "18-19",
+  "kind": "rule",
+  "status": "full",
+  "title": "Consonance and dissonance; essential and unessential intervals; frequency chart (3rds, 6ths, octaves most usable; 5th sparing)",
+  "rules": [
+   "TN.VERT.DISSONANT",
+   "TN.VERT.FIFTH",
+   "TN.VERT.OCTAVE"
+  ],
+  "lessons": [
+   "10.1",
+   "11.1"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-first.json"
+  ],
+  "review": "lesson drafts await owner review; no teacher review",
+  "package": ""
+ },
+ {
+  "id": "KEN.03.13",
+  "ch": 3,
+  "pp": "32",
+  "ex": "20",
+  "kind": "concept",
+  "status": "missing",
+  "title": "Horn fifths",
+  "gap": "Not taught; similar-motion fifths of this pattern would be flagged by CP1.PERFECT.SIMILAR.",
+  "package": "P4"
+ },
+ {
+  "id": "KEN.03.14",
+  "ch": 3,
+  "pp": "32-33",
+  "ex": "21-22",
+  "kind": "rule",
+  "status": "partial",
+  "title": "The perfect 4th: a dissonance against the bass; essential only on a weak beat, quickly, over a root-position harmony",
+  "rules": [
+   "TN.VERT.DISSONANT"
+  ],
+  "lessons": [
+   "10.1"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md"
+  ],
+  "gap": "The weak-beat essential 4th in later species is not modelled; check whether florid reading accepts it.",
+  "package": "P4"
+ },
+ {
+  "id": "KEN.03.15",
+  "ch": 3,
+  "pp": "33",
+  "ex": "23",
+  "kind": "analysis",
+  "status": "missing",
+  "title": "Analysis of intervals (essential and unessential) in a Bach passage",
+  "gap": "No analysis exercise type. Deterministic with a given harmony; needs PD encodings.",
+  "package": "P11"
+ },
+ {
+  "id": "KEN.03.A1",
+  "ch": 3,
+  "pp": "33",
+  "kind": "assignment",
+  "status": "missing",
+  "title": "Assignment: error detection, 1:1 (Workbook p.2)",
+  "pre": [
+   "KWB.002"
+  ],
+  "package": "P1"
+ },
+ {
+  "id": "KEN.03.A3",
+  "ch": 3,
+  "pp": "33",
+  "kind": "assignment",
+  "status": "missing",
+  "title": "Assignment: comment analytically on two-voice music",
+  "gap": "Analysis; see KEN.03.15.",
+  "package": "P11"
+ },
+ {
+  "id": "KEN.03.ST",
+  "ch": 3,
+  "pp": "34",
+  "kind": "self-test",
+  "status": "missing",
+  "title": "Self-test questions on chapters 2-3",
+  "gap": "No quiz type for conceptual questions; Learn has interval and motion drills only.",
+  "package": "P9"
+ },
+ {
+  "id": "KEN.04.01",
+  "ch": 4,
+  "pp": "35-36",
+  "kind": "concept",
+  "status": "full",
+  "title": "Cantus firmus and the species ratios; Kennan does not set fifth species as such",
+  "lessons": [
+   "10.1",
+   "11.6"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-mixed.md"
+  ],
+  "review": "lesson drafts await owner review; no teacher review",
+  "package": ""
+ },
+ {
+  "id": "KEN.04.02",
+  "ch": 4,
+  "pp": "36-38",
+  "ex": "2-5",
+  "kind": "exercise",
+  "status": "full",
+  "title": "1:1 against a given voice: only essential intervals; octaves and fifths placed sparingly; no interval more than three or four times running; a line that keeps returning to a note",
+  "lessons": [
+   "10.1",
+   "10.2",
+   "10.3"
+  ],
+  "rules": [
+   "TN.VERT.DISSONANT",
+   "TN.VERT.OCTAVE",
+   "TN.VERT.FIFTH",
+   "CP1.IMPERFECT.RUN"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-first.json"
+  ],
+  "exercise": "Stage I on K1-K10 (major and minor, several metres)",
+  "answers": "kept clean answer for every offered exercise",
+  "review": "lesson drafts await owner review; no teacher review",
+  "gap": "'Keeps returning to one note' is left to the quality panel (rulebook-tonal.md §4).",
+  "package": ""
+ },
+ {
+  "id": "KEN.04.03",
+  "ch": 4,
+  "pp": "38",
+  "kind": "rule",
+  "status": "full",
+  "title": "Exercise directions: no repeated pitch, voices within two octaves, no crossing, the lower voice is a bass",
+  "rules": [
+   "TN.MEL.REPEAT",
+   "CP1.SPACING.WIDE",
+   "TN.CROSSING"
+  ],
+  "docs": [
+   "docs/rulebook-tonal.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-first.json"
+  ],
+  "q": [
+   "Q153"
+  ],
+  "review": "lesson drafts await owner review; no teacher review",
+  "package": ""
+ },
+ {
+  "id": "KEN.04.04",
+  "ch": 4,
+  "pp": "39-43",
+  "ex": "7-9",
+  "kind": "concept",
+  "status": "partial",
+  "title": "Non-harmonic tones: passing, neighbour, changing tones, appoggiatura, escape tone, suspension, anticipation, pedal point",
+  "lessons": [
+   "11.1",
+   "12.1",
+   "12.3"
+  ],
+  "rules": [
+   "TN2.NHT.UNRESOLVED",
+   "TN4.ANTICIPATION.CHAIN"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-florid.md",
+   "docs/rulebook-tonal-fourth.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-florid.json"
+  ],
+  "gap": "Pedal point is neither taught nor read. Double and chromatic neighbours as Kennan draws them: check.",
+  "package": "P4"
+ },
+ {
+  "id": "KEN.04.05",
+  "ch": 4,
+  "pp": "44-45",
+  "ex": "10-12",
+  "kind": "rule",
+  "status": "partial",
+  "title": "Placement within the beat: chord tone then NHT, two chord tones, accented NHT then chord tone; an unessential interval over a two-beat harmony",
+  "rules": [
+   "TN2.BEAT.ESSENTIAL"
+  ],
+  "lessons": [
+   "11.1"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-florid.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-florid.json"
+  ],
+  "q": [
+   "Q80"
+  ],
+  "gap": "The two-beat harmony case (Ex.12) is not read (Q80).",
+  "package": "P4"
+ },
+ {
+  "id": "KEN.04.06",
+  "ch": 4,
+  "pp": "45",
+  "ex": "13",
+  "kind": "rule",
+  "status": "full",
+  "title": "Seconds, sevenths and 4ths usable as unessential intervals in 2:1; rarely M2 or m7 as essential (seventh chord)",
+  "rules": [
+   "TN2.BEAT.ESSENTIAL"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-florid.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-florid.json"
+  ],
+  "package": ""
+ },
+ {
+  "id": "KEN.04.07",
+  "ch": 4,
+  "pp": "46-47",
+  "ex": "14-16",
+  "kind": "technique",
+  "status": "partial",
+  "title": "Writing 2:1 by elaborating a 1:1 version (passing tones, leaps to chord tones, not too many arpeggios) or directly",
+  "rules": [
+   "TN2.LINE.ARPEGGIO"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-florid.md",
+   "docs/rulebook-tonal-drills.md"
+  ],
+  "exercise": "Stage II writes directly; the tonal Elaborate task is switched off in the picker",
+  "gap": "No tonal elaborate-from-1:1 exercise yet (modal one exists, Unit 9).",
+  "package": "P6"
+ },
+ {
+  "id": "KEN.04.08",
+  "ch": 4,
+  "pp": "47-48",
+  "ex": "17-19",
+  "kind": "rule",
+  "status": "full",
+  "title": "Parallels in 2:1: open, symmetrical on strong or weak beats, asymmetrical; added notes can create octaves; the unessential second fifth is fine",
+  "rules": [
+   "TN2.PARALLEL",
+   "TN2.PARALLEL.OFFBEAT"
+  ],
+  "lessons": [
+   "11.1"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-florid.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-florid.json"
+  ],
+  "q": [
+   "Q215"
+  ],
+  "gap": "Q215: parallels between basis notes after an accented NHT are missed by TN2.PARALLEL.",
+  "package": ""
+ },
+ {
+  "id": "KEN.04.09",
+  "ch": 4,
+  "pp": "38-48",
+  "kind": "exercise",
+  "status": "full",
+  "title": "2:1 exercises, diatonic, major and minor",
+  "lessons": [
+   "11.1"
+  ],
+  "exercise": "Stage II 2:1 on K1-K10",
+  "answers": "kept clean answers (KENNAN_FLORID_ANSWERS)",
+  "fixtures": [
+   "fixtures/tonal-florid.json"
+  ],
+  "review": "lesson drafts await owner review; no teacher review",
+  "pre": [
+   "KEN.04.02",
+   "KEN.04.04",
+   "KEN.04.05"
+  ],
+  "package": ""
+ },
+ {
+  "id": "KEN.05.01",
+  "ch": 5,
+  "pp": "50-53",
+  "ex": "1-5",
+  "kind": "rule",
+  "status": "full",
+  "title": "Chromaticism melodic or harmonic; chromatic notes as applied (secondary) chords; chromatic passing tones",
+  "lessons": [
+   "10.4",
+   "11.4"
+  ],
+  "rules": [
+   "TN.CHROM.UNEXPLAINED",
+   "TN.CHROM.TARGET",
+   "TN.CHROM.RESOLUTION"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-chromatic.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-chromatic.json",
+   "fixtures/tonal-chromatic-florid.json"
+  ],
+  "exercise": "Chromatic exercises KC on 1:1, 2:1, 3:1, 4:1",
+  "review": "lesson drafts await owner review; no teacher review",
+  "q": [
+   "Q147"
+  ],
+  "package": ""
+ },
+ {
+  "id": "KEN.05.02",
+  "ch": 5,
+  "pp": "53-55",
+  "kind": "rule",
+  "status": "partial",
+  "title": "Modulation: closely related keys, pivot chord, confirming cadence",
+  "lessons": [
+   "10.5"
+  ],
+  "rules": [
+   "TN.MOD.PIVOT",
+   "TN.MOD.CONFIRM",
+   "TN.MOD.CADENCE",
+   "TN.MOD.PLAN"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-modulation.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-modulation.json"
+  ],
+  "exercise": "Modulating cantus KM1-KM8, 1:1 only",
+  "review": "lesson drafts await owner review; no teacher review",
+  "gap": "Modulation in 2:1-4:1, fourth species and three voices not offered (rulebook-tonal-modulation.md §8).",
+  "package": "P8"
+ },
+ {
+  "id": "KEN.05.03",
+  "ch": 5,
+  "pp": "55",
+  "kind": "rule",
+  "status": "full",
+  "title": "Chromatic spelling",
+  "rules": [
+   "TN.CHROM.SPELLING"
+  ],
+  "lessons": [
+   "10.4"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-chromatic.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-chromatic.json"
+  ],
+  "package": ""
+ },
+ {
+  "id": "KEN.05.04",
+  "ch": 5,
+  "pp": "55-56",
+  "kind": "rule",
+  "status": "full",
+  "title": "Cross relations",
+  "rules": [
+   "TN.CROSS_RELATION"
+  ],
+  "lessons": [
+   "10.4"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-chromatic.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-chromatic.json"
+  ],
+  "package": ""
+ },
+ {
+  "id": "KEN.05.05",
+  "ch": 5,
+  "pp": "56-59",
+  "ex": "9-15",
+  "kind": "exercise",
+  "status": "partial",
+  "title": "Two-voice chromatic exercises: implied altered harmonies at marked points",
+  "exercise": "KC cantus with kept answers",
+  "docs": [
+   "docs/rulebook-tonal-chromatic.md"
+  ],
+  "gap": "The Workbook's 'imply an altered harmony at the points marked' format (instructor marks the spot) is not offered; fourth species and divided activity have no chromatic version.",
+  "package": "P6"
+ },
+ {
+  "id": "KEN.05.A3",
+  "ch": 5,
+  "pp": "59",
+  "kind": "analysis",
+  "status": "missing",
+  "title": "Assignment: analyse chromatic passages (circle chromatic NHTs, chord symbols for chromatic chord tones)",
+  "gap": "Analysis exercise type; deterministic if the harmony reading is compared with a key.",
+  "package": "P11"
+ },
+ {
+  "id": "KEN.06.01",
+  "ch": 6,
+  "pp": "60-63",
+  "ex": "1-6",
+  "kind": "exercise",
+  "status": "full",
+  "title": "3:1 (including the triplet and compound-metre forms); one chord per beat; do not leap from NHTs",
+  "lessons": [
+   "11.2",
+   "11.5"
+  ],
+  "rules": [
+   "TN2.NHT.UNRESOLVED"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-florid.md",
+   "docs/rulebook-tonal-rhythm.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-florid.json",
+   "fixtures/tonal-rhythm.json"
+  ],
+  "exercise": "Stage II 3:1 on K cantus; 3:1 in 6/8 and 12/8 on KR2, KR5",
+  "answers": "kept answers",
+  "gap": "KR4 3:1 answer leans on a weak-beat I6/4 (M1 leftover).",
+  "review": "lesson drafts await owner review; no teacher review",
+  "package": ""
+ },
+ {
+  "id": "KEN.06.02",
+  "ch": 6,
+  "pp": "63-65",
+  "ex": "7-10",
+  "kind": "exercise",
+  "status": "partial",
+  "title": "4:1: one chord per beat, occasionally two",
+  "lessons": [
+   "11.3"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-florid.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-florid.json"
+  ],
+  "exercise": "Stage III on K cantus (K9 none)",
+  "q": [
+   "Q81"
+  ],
+  "gap": "Two chords in a beat not read (Q81). No 4:1 on the mixed-value cantus (M1 leftover).",
+  "package": "P4"
+ },
+ {
+  "id": "KEN.06.03",
+  "ch": 6,
+  "pp": "65-67",
+  "ex": "11-12",
+  "kind": "technique",
+  "status": "partial",
+  "title": "Syncopation as a 1:1 setting shifted by half a beat; the three outcomes: suspension, anticipation, chord tone",
+  "lessons": [
+   "12.1"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-fourth.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-fourth.json"
+  ],
+  "exercise": "Stage IV writes a syncopated line against the cantus",
+  "gap": "The Workbook's shift-a-given-1:1 task and the S/R/H/U labelling are not offered (KWB.031).",
+  "package": "P5"
+ },
+ {
+  "id": "KEN.06.04",
+  "ch": 6,
+  "pp": "67-71",
+  "ex": "13-22",
+  "kind": "rule",
+  "status": "partial",
+  "title": "Suspensions: preparation, suspension, resolution; usual types; retardation; ones to avoid (2-1, 3-4, 5-4), 4-5 poor, 6-5 and 7-8; chains; placement and length; no change of harmony at the resolution",
+  "lessons": [
+   "12.2"
+  ],
+  "rules": [
+   "TN4.SUSP.AVOIDED",
+   "TN4.SUSP.FOUR_FIVE",
+   "TN4.SUSP.MINOR_NINTH",
+   "TN4.RETARDATION",
+   "TN4.TIE.BROKEN",
+   "TN4.TIE.UNUSABLE"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-fourth.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-fourth.json"
+  ],
+  "q": [
+   "Q91"
+  ],
+  "gap": "Delayed and ornamented resolutions (Ex.19-20) and longer suspensions (Ex.22) are outside the model (Q91).",
+  "package": "P5"
+ },
+ {
+  "id": "KEN.06.05",
+  "ch": 6,
+  "pp": "71-73",
+  "ex": "23-26",
+  "kind": "rule",
+  "status": "full",
+  "title": "Anticipations (not in chains); tied chord tones; unusable patterns; syncopated parallels; the 5-6 over a rising bass",
+  "lessons": [
+   "12.3"
+  ],
+  "rules": [
+   "TN4.ANTICIPATION.CHAIN",
+   "TN4.OFFBEAT.UNUSABLE",
+   "TN4.PARALLEL"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-fourth.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-fourth.json"
+  ],
+  "review": "lesson drafts await owner review; no teacher review",
+  "package": ""
+ },
+ {
+  "id": "KEN.06.06",
+  "ch": 6,
+  "pp": "73-75",
+  "ex": "27-29",
+  "kind": "technique",
+  "status": "partial",
+  "title": "Ties within 3:1 and 4:1; reduction of a florid line to its 2:1 and 1:1 basis",
+  "docs": [
+   "docs/rulebook-tonal-fourth.md",
+   "docs/rulebook-tonal-drills.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-drills.json"
+  ],
+  "gap": "Ties in 3:1/4:1 not modelled (Q91). Reduction researched (PR 82), app pending in M1.",
+  "package": "P1"
+ },
+ {
+  "id": "KEN.06.07",
+  "ch": 6,
+  "pp": "75-76",
+  "kind": "concept",
+  "status": "full",
+  "title": "Fifth species: not assigned as such; the florid combination of the earlier ratios",
+  "lessons": [
+   "11.6"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-mixed.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-mixed.json"
+  ],
+  "exercise": "Stage VI florid (owner's choice, Q182)",
+  "review": "lesson drafts await owner review; no teacher review",
+  "package": ""
+ },
+ {
+  "id": "KEN.06.08",
+  "ch": 6,
+  "pp": "77-78",
+  "ex": "32",
+  "kind": "exercise",
+  "status": "full",
+  "title": "Rhythmic activity divided between the voices: converting 1:1 to 2:1, 3:1 or 4:1 with the motion shared",
+  "lessons": [
+   "12.4"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-divided.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-divided.json"
+  ],
+  "exercise": "Stage V, K1-K10 at 2, 3 and 4 notes a beat",
+  "answers": "kept answers (only solution; solver off)",
+  "review": "lesson drafts await owner review; no teacher review",
+  "package": ""
+ },
+ {
+  "id": "KEN.06.A8",
+  "ch": 6,
+  "pp": "78",
+  "kind": "assignment",
+  "status": "missing",
+  "title": "Assignment: read chapter 19 and write 2:1, 3:1 and 4:1 counterpoints to a passacaglia theme",
+  "pre": [
+   "KEN.19.01",
+   "KEN.06.01",
+   "KEN.06.02"
+  ],
+  "gap": "Repeating-bass exercise type missing (M3).",
+  "package": "P10"
+ },
+ {
+  "id": "KEN.06.ST",
+  "ch": 6,
+  "pp": "78",
+  "kind": "self-test",
+  "status": "missing",
+  "title": "Self-test questions on chapters 4-6",
+  "package": "P9"
+ },
+ {
+  "id": "KEN.07.01",
+  "ch": 7,
+  "pp": "79-83",
+  "kind": "concept",
+  "status": "missing",
+  "title": "Form of short two-voice pieces: binary dance-suite movements, key schemes, preludes",
+  "pre": [
+   "KEN.03.11",
+   "KEN.05.02"
+  ],
+  "gap": "No piece-length exercises; interior cadences and modulation in florid writing are prerequisites.",
+  "package": "P14"
+ },
+ {
+  "id": "KEN.07.02",
+  "ch": 7,
+  "pp": "83-86",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Reducing or increasing the number of voices (extra notes at cadences and for fullness)",
+  "gap": "Engine assumes a fixed voice count per exercise.",
+  "package": "P14"
+ },
+ {
+  "id": "KEN.07.03",
+  "ch": 7,
+  "pp": "86-90",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Varied repetition",
+  "pre": [
+   "KEN.02.14"
+  ],
+  "package": "P14"
+ },
+ {
+  "id": "KEN.07.A1",
+  "ch": 7,
+  "pp": "90",
+  "kind": "analysis",
+  "status": "missing",
+  "title": "Assignment: analyse a dance-suite movement (Workbook p.37) and others",
+  "pre": [
+   "KWB.037"
+  ],
+  "package": "P14"
+ },
+ {
+  "id": "KEN.07.A3",
+  "ch": 7,
+  "pp": "90",
+  "kind": "assignment",
+  "status": "missing",
+  "title": "Assignment: write a short two-voice dance-suite movement, and a short piece in freer style",
+  "gap": "Composition-length task; checks per bar plus form self-assessment.",
+  "pre": [
+   "KEN.07.01"
+  ],
+  "package": "P14"
+ },
+ {
+  "id": "KEN.07.ST",
+  "ch": 7,
+  "pp": "90",
+  "kind": "self-test",
+  "status": "missing",
+  "title": "Self-test on suite forms",
+  "package": "P9"
+ },
+ {
+  "id": "KEN.08.01",
+  "ch": 8,
+  "pp": "91-94",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Two-voice canon at the octave (leader, follower, time interval)",
+  "pre": [
+   "KEN.06.08"
+  ],
+  "package": "P13"
+ },
+ {
+  "id": "KEN.08.02",
+  "ch": 8,
+  "pp": "94-96",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Two-voice canons at other harmonic intervals",
+  "pre": [
+   "KEN.08.01"
+  ],
+  "package": "P13"
+ },
+ {
+  "id": "KEN.08.03",
+  "ch": 8,
+  "pp": "96-97",
+  "kind": "technique",
+  "status": "missing",
+  "title": "How to write a two-voice canon (working method)",
+  "pre": [
+   "KEN.08.01"
+  ],
+  "package": "P13"
+ },
+ {
+  "id": "KEN.08.04",
+  "ch": 8,
+  "pp": "97-103",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Canons with special devices: contrary motion, augmentation, diminution, retrograde (crab)",
+  "pre": [
+   "KEN.08.02"
+  ],
+  "package": "P13"
+ },
+ {
+  "id": "KEN.08.05",
+  "ch": 8,
+  "pp": "103-105",
+  "kind": "technique",
+  "status": "missing",
+  "title": "The accompanied canon",
+  "pre": [
+   "KEN.08.02",
+   "KEN.11.05"
+  ],
+  "package": "P13"
+ },
+ {
+  "id": "KEN.08.06",
+  "ch": 8,
+  "pp": "105-108",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Canons in three or more voices; the round",
+  "pre": [
+   "KEN.08.02",
+   "KEN.11.05"
+  ],
+  "package": "P13"
+ },
+ {
+  "id": "KEN.08.07",
+  "ch": 8,
+  "pp": "108-110",
+  "kind": "technique",
+  "status": "missing",
+  "title": "The perpetual canon",
+  "pre": [
+   "KEN.08.01"
+  ],
+  "package": "P13"
+ },
+ {
+  "id": "KEN.08.08",
+  "ch": 8,
+  "pp": "111-112",
+  "kind": "technique",
+  "status": "missing",
+  "title": "The double canon",
+  "pre": [
+   "KEN.08.06"
+  ],
+  "package": "P13"
+ },
+ {
+  "id": "KEN.08.09",
+  "ch": 8,
+  "pp": "112-114",
+  "kind": "concept",
+  "status": "unsuitable",
+  "title": "The enigma canon",
+  "gap": "Puzzle solving; a guided exploration with PD examples fits.",
+  "package": "P9"
+ },
+ {
+  "id": "KEN.08.10",
+  "ch": 8,
+  "pp": "114",
+  "kind": "concept",
+  "status": "unsuitable",
+  "title": "The spiral canon",
+  "gap": "Listening and analysis only.",
+  "package": "P9"
+ },
+ {
+  "id": "KEN.08.A1",
+  "ch": 8,
+  "pp": "114",
+  "kind": "assignment",
+  "status": "missing",
+  "title": "Assignment: write canons (octave, other interval, contrary motion, augmentation, diminution, retrograde, accompanied; three-voice, round; four-voice; double)",
+  "pre": [
+   "KEN.08.01",
+   "KEN.08.02",
+   "KEN.08.04",
+   "KEN.08.05",
+   "KEN.08.06",
+   "KEN.08.08"
+  ],
+  "package": "P13"
+ },
+ {
+  "id": "KEN.08.ST",
+  "ch": 8,
+  "pp": "114",
+  "kind": "self-test",
+  "status": "missing",
+  "title": "Self-test on canon",
+  "package": "P9"
+ },
+ {
+  "id": "KEN.09.01",
+  "ch": 9,
+  "pp": "115-118",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Invertible counterpoint at the octave (avoid the 5th; spacing limit)",
+  "pre": [
+   "KEN.06.08"
+  ],
+  "package": "P12"
+ },
+ {
+  "id": "KEN.09.02",
+  "ch": 9,
+  "pp": "118-121",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Inversion at other intervals: the 10th and the 12th",
+  "pre": [
+   "KEN.09.01"
+  ],
+  "package": "P12"
+ },
+ {
+  "id": "KEN.09.03",
+  "ch": 9,
+  "pp": "121-123",
+  "kind": "rule",
+  "status": "missing",
+  "title": "General principles for writing invertible counterpoint",
+  "pre": [
+   "KEN.09.01"
+  ],
+  "package": "P12"
+ },
+ {
+  "id": "KEN.09.04",
+  "ch": 9,
+  "pp": "123",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Invertible counterpoint in three or more voices (triple and quadruple)",
+  "pre": [
+   "KEN.09.03",
+   "KEN.11.05"
+  ],
+  "package": "P12"
+ },
+ {
+  "id": "KEN.09.A2",
+  "ch": 9,
+  "pp": "123",
+  "kind": "assignment",
+  "status": "missing",
+  "title": "Assignment: write two-voice counterpoint invertible at the octave, 10th and 12th; find examples",
+  "pre": [
+   "KEN.09.02"
+  ],
+  "package": "P12"
+ },
+ {
+  "id": "KEN.09.ST",
+  "ch": 9,
+  "pp": "123",
+  "kind": "self-test",
+  "status": "missing",
+  "title": "Self-test on invertible counterpoint",
+  "package": "P9"
+ },
+ {
+  "id": "KEN.10.01",
+  "ch": 10,
+  "pp": "126-128",
+  "kind": "concept",
+  "status": "missing",
+  "title": "The invention motive",
+  "pre": [
+   "KEN.02.05",
+   "KEN.02.14"
+  ],
+  "package": "P15"
+ },
+ {
+  "id": "KEN.10.02",
+  "ch": 10,
+  "pp": "128-129",
+  "kind": "technique",
+  "status": "missing",
+  "title": "The imitation and the countermotive",
+  "pre": [
+   "KEN.10.01",
+   "KEN.09.01"
+  ],
+  "package": "P15"
+ },
+ {
+  "id": "KEN.10.03",
+  "ch": 10,
+  "pp": "129-130",
+  "kind": "technique",
+  "status": "missing",
+  "title": "The accompanying line",
+  "pre": [
+   "KEN.10.02"
+  ],
+  "package": "P15"
+ },
+ {
+  "id": "KEN.10.04",
+  "ch": 10,
+  "pp": "130-133",
+  "kind": "concept",
+  "status": "missing",
+  "title": "Plans of the initial announcements (keys and voices)",
+  "pre": [
+   "KEN.10.02"
+  ],
+  "package": "P15"
+ },
+ {
+  "id": "KEN.10.05",
+  "ch": 10,
+  "pp": "133-134",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Development through special devices (inversion, augmentation and the like)",
+  "pre": [
+   "KEN.08.04"
+  ],
+  "package": "P15"
+ },
+ {
+  "id": "KEN.10.06",
+  "ch": 10,
+  "pp": "134-138",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Episodes (sequential, from motive material)",
+  "pre": [
+   "KEN.02.14",
+   "KEN.10.01"
+  ],
+  "package": "P15"
+ },
+ {
+  "id": "KEN.10.07",
+  "ch": 10,
+  "pp": "138-139",
+  "kind": "concept",
+  "status": "missing",
+  "title": "Middle entries, final statements, overall construction",
+  "pre": [
+   "KEN.05.02",
+   "KEN.10.04"
+  ],
+  "package": "P15"
+ },
+ {
+  "id": "KEN.10.08",
+  "ch": 10,
+  "pp": "140-144",
+  "ex": "13",
+  "kind": "analysis",
+  "status": "missing",
+  "title": "Analysis of inventions (structural labelling)",
+  "pre": [
+   "KEN.10.07"
+  ],
+  "package": "P15"
+ },
+ {
+  "id": "KEN.10.A",
+  "ch": 10,
+  "pp": "144",
+  "kind": "assignment",
+  "status": "missing",
+  "title": "Assignments: analyse inventions; write countermotives; extend passages sequentially; write and complete an invention",
+  "pre": [
+   "KWB.039",
+   "KWB.041",
+   "KWB.043"
+  ],
+  "package": "P15"
+ },
+ {
+  "id": "KEN.10.ST",
+  "ch": 10,
+  "pp": "144",
+  "kind": "self-test",
+  "status": "missing",
+  "title": "Self-test on the two-part invention",
+  "package": "P9"
+ },
+ {
+  "id": "KEN.11.01",
+  "ch": 11,
+  "pp": "145-149",
+  "kind": "concept",
+  "status": "full",
+  "title": "Rhythmic relationships in three voices; relative importance of the voices",
+  "lessons": [
+   "14.3"
+  ],
+  "docs": [
+   "docs/rulebook-three-voice-kennan.md"
+  ],
+  "fixtures": [
+   "fixtures/three-voice-kennan.json"
+  ],
+  "review": "lesson drafts await owner review; no teacher review",
+  "package": ""
+ },
+ {
+  "id": "KEN.11.02",
+  "ch": 11,
+  "pp": "149-151",
+  "kind": "rule",
+  "status": "partial",
+  "title": "Harmonic considerations in three voices, including chromatic chords and modulation",
+  "lessons": [
+   "14.1"
+  ],
+  "docs": [
+   "docs/rulebook-three-voice.md"
+  ],
+  "gap": "Three-voice chromaticism (vii°7, augmented sixths) and modulation are not offered (rulebook-tonal-chromatic.md §9).",
+  "package": "P8"
+ },
+ {
+  "id": "KEN.11.03",
+  "ch": 11,
+  "pp": "151-155",
+  "ex": "11-16",
+  "kind": "rule",
+  "status": "partial",
+  "title": "Ties and suspensions in three voices: naming from the bass, strength by resolution, chains, double suspensions, delayed resolutions",
+  "lessons": [
+   "14.2"
+  ],
+  "docs": [
+   "docs/rulebook-three-voice-kennan.md"
+  ],
+  "fixtures": [
+   "fixtures/three-voice-kennan.json"
+  ],
+  "exercise": "Add a suspension to a given three-voice 1:1 setting",
+  "gap": "Chains and double suspensions are judged note by note, not taught as formats; no free 'write a passage with several suspensions'.",
+  "package": "P5"
+ },
+ {
+  "id": "KEN.11.04",
+  "ch": 11,
+  "pp": "156-159",
+  "ex": "17-23",
+  "kind": "exercise",
+  "status": "full",
+  "title": "Three-voice 1:1: complete chords, doubling, sevenths, the fourth between upper voices, d5-P5 between upper voices, ranges, spacing",
+  "lessons": [
+   "14.1"
+  ],
+  "docs": [
+   "docs/rulebook-three-voice.md"
+  ],
+  "fixtures": [
+   "fixtures/three-voice-first.json"
+  ],
+  "exercise": "1:1 with the top or the bottom voice given",
+  "answers": "kept answers",
+  "review": "lesson drafts await owner review; no teacher review",
+  "package": ""
+ },
+ {
+  "id": "KEN.11.05",
+  "ch": 11,
+  "pp": "160-161",
+  "ex": "24-27",
+  "kind": "exercise",
+  "status": "full",
+  "title": "Converting three-voice 1:1 to 2:1, 3:1 and 4:1 with the motion shared; a suspension in a lower voice",
+  "lessons": [
+   "14.2",
+   "14.3"
+  ],
+  "docs": [
+   "docs/rulebook-three-voice-kennan.md"
+  ],
+  "fixtures": [
+   "fixtures/three-voice-kennan.json"
+  ],
+  "exercise": "Kennan three-voice suspension and conversion kinds",
+  "answers": "kept answers",
+  "review": "lesson drafts await owner review; no teacher review",
+  "package": ""
+ },
+ {
+  "id": "KEN.11.06",
+  "ch": 11,
+  "pp": "161-162",
+  "kind": "exercise",
+  "status": "full",
+  "title": "Supplying a middle voice for given outer voices; two voices below a given top voice",
+  "lessons": [
+   "14.4",
+   "14.5"
+  ],
+  "docs": [
+   "docs/rulebook-three-voice-kennan.md"
+  ],
+  "fixtures": [
+   "fixtures/three-voice-kennan.json"
+  ],
+  "exercise": "middle and below kinds",
+  "q": [
+   "Q124",
+   "Q125"
+  ],
+  "review": "lesson drafts await owner review; no teacher review",
+  "package": ""
+ },
+ {
+  "id": "KEN.11.07",
+  "ch": 11,
+  "pp": "162",
+  "kind": "exercise",
+  "status": "missing",
+  "title": "A three-voice version of a four-part harmonization (top voice kept)",
+  "q": [
+   "Q129"
+  ],
+  "pre": [
+   "KEN.15.04"
+  ],
+  "gap": "Needs four-voice input; owner to decide whether a Bach four-part setting may be the given model (voice-count rule).",
+  "package": "P16"
+ },
+ {
+  "id": "KEN.11.ST",
+  "ch": 11,
+  "pp": "162-163",
+  "kind": "self-test",
+  "status": "missing",
+  "title": "Self-test on three-voice counterpoint",
+  "package": "P9"
+ },
+ {
+  "id": "KEN.12.01",
+  "ch": 12,
+  "pp": "164-169",
+  "kind": "exercise",
+  "status": "missing",
+  "title": "Short three-voice pieces: prelude style and dance-suite movements (analysis and writing)",
+  "pre": [
+   "KEN.07.01",
+   "KEN.11.05"
+  ],
+  "package": "P14"
+ },
+ {
+  "id": "KEN.13.01",
+  "ch": 13,
+  "pp": "170-171",
+  "kind": "concept",
+  "status": "missing",
+  "title": "Why three-voice imitation moves to the dominant level (monotony, range)",
+  "pre": [
+   "KEN.10.04"
+  ],
+  "package": "P17"
+ },
+ {
+  "id": "KEN.13.02",
+  "ch": 13,
+  "pp": "171-174",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Real imitation (real answers)",
+  "package": "P17"
+ },
+ {
+  "id": "KEN.13.03",
+  "ch": 13,
+  "pp": "174-183",
+  "kind": "rule",
+  "status": "missing",
+  "title": "Tonal imitation: when a tonal answer is needed (dominant note early; modulating subject) and how tonal notes shift",
+  "pre": [
+   "KEN.13.02",
+   "KEN.05.02"
+  ],
+  "package": "P17"
+ },
+ {
+  "id": "KEN.13.04",
+  "ch": 13,
+  "pp": "183-185",
+  "kind": "exercise",
+  "status": "missing",
+  "title": "Writing answers, real and tonal",
+  "pre": [
+   "KEN.13.03"
+  ],
+  "gap": "Answers are largely deterministic and suit a checker with listed alternatives.",
+  "package": "P17"
+ },
+ {
+  "id": "KEN.13.ST",
+  "ch": 13,
+  "pp": "185",
+  "kind": "self-test",
+  "status": "missing",
+  "title": "Self-test on imitation",
+  "package": "P9"
+ },
+ {
+  "id": "KEN.14.01",
+  "ch": 14,
+  "pp": "186-190",
+  "kind": "concept",
+  "status": "missing",
+  "title": "The three-part invention: plan of the exposition",
+  "pre": [
+   "KEN.13.04",
+   "KEN.10.07"
+  ],
+  "package": "P18"
+ },
+ {
+  "id": "KEN.14.02",
+  "ch": 14,
+  "pp": "190",
+  "kind": "concept",
+  "status": "missing",
+  "title": "Exceptional features of three-part inventions",
+  "package": "P18"
+ },
+ {
+  "id": "KEN.14.03",
+  "ch": 14,
+  "pp": "190-192",
+  "ex": "4",
+  "kind": "analysis",
+  "status": "missing",
+  "title": "Analysis of an entire three-part invention",
+  "pre": [
+   "KEN.14.01"
+  ],
+  "package": "P18"
+ },
+ {
+  "id": "KEN.14.04",
+  "ch": 14,
+  "pp": "192-198",
+  "kind": "concept",
+  "status": "missing",
+  "title": "The trio sonata (texture, continuo, movements)",
+  "pre": [
+   "KEN.11.06"
+  ],
+  "package": "P18"
+ },
+ {
+  "id": "KEN.14.05",
+  "ch": 14,
+  "pp": "198-200",
+  "kind": "concept",
+  "status": "missing",
+  "title": "Baroque duo sonatas of similar design",
+  "package": "P18"
+ },
+ {
+  "id": "KEN.14.A",
+  "ch": 14,
+  "pp": "200-201",
+  "kind": "assignment",
+  "status": "missing",
+  "title": "Assignments: analyse a sinfonia; write part of a three-part invention (given or own motive); episodes; analyse or write part of a trio or duo sonata",
+  "pre": [
+   "KWB.059",
+   "KWB.063"
+  ],
+  "package": "P18"
+ },
+ {
+  "id": "KEN.15.01",
+  "ch": 15,
+  "pp": "202-206",
+  "kind": "concept",
+  "status": "missing",
+  "title": "The fugue subject",
+  "pre": [
+   "KEN.02.05",
+   "KEN.02.07"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KEN.15.02",
+  "ch": 15,
+  "pp": "206",
+  "kind": "rule",
+  "status": "missing",
+  "title": "The answer (as in chapter 13)",
+  "pre": [
+   "KEN.13.04"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KEN.15.03",
+  "ch": 15,
+  "pp": "206-209",
+  "kind": "technique",
+  "status": "missing",
+  "title": "The three-voice fugue exposition (order of entries, codetta, countersubject)",
+  "pre": [
+   "KEN.15.02",
+   "KEN.09.01",
+   "KEN.11.05"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KEN.15.04",
+  "ch": 15,
+  "pp": "209-210",
+  "kind": "rule",
+  "status": "partial",
+  "title": "Four-voice counterpoint (tonal)",
+  "q": [
+   "Q129"
+  ],
+  "gap": "Only Fux's modal four-voice species exist (Unit 15); Kennan's tonal four-voice texture is not checked (M3).",
+  "package": "P16"
+ },
+ {
+  "id": "KEN.15.05",
+  "ch": 15,
+  "pp": "210-214",
+  "kind": "technique",
+  "status": "missing",
+  "title": "The four-voice fugue exposition",
+  "pre": [
+   "KEN.15.03",
+   "KEN.15.04"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KEN.15.06",
+  "ch": 15,
+  "pp": "214-216",
+  "kind": "concept",
+  "status": "missing",
+  "title": "The subject and the material that follows it (countersubject, free counterpoint)",
+  "pre": [
+   "KEN.09.01"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KEN.15.07",
+  "ch": 15,
+  "pp": "216-217",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Subject and answer in stretto; the stretto fugue",
+  "pre": [
+   "KEN.08.02"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KEN.15.08",
+  "ch": 15,
+  "pp": "217-218",
+  "kind": "concept",
+  "status": "missing",
+  "title": "Special devices in the exposition; the counterexposition",
+  "package": "P19"
+ },
+ {
+  "id": "KEN.15.A",
+  "ch": 15,
+  "pp": "218-219",
+  "kind": "assignment",
+  "status": "missing",
+  "title": "Assignments: analyse expositions; write answers; write three- and four-voice expositions on given and original subjects; write subjects",
+  "pre": [
+   "KEN.15.03",
+   "KEN.15.05",
+   "KWB.081"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KEN.16.01",
+  "ch": 16,
+  "pp": "220-222",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Fugal episodes",
+  "pre": [
+   "KEN.10.06"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KEN.16.02",
+  "ch": 16,
+  "pp": "222-225",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Middle entries and special devices applied to them",
+  "pre": [
+   "KEN.15.07",
+   "KEN.10.05"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KEN.16.03",
+  "ch": 16,
+  "pp": "225-228",
+  "kind": "technique",
+  "status": "missing",
+  "title": "The final portion (pedal points, stretto, coda)",
+  "pre": [
+   "KEN.04.04"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KEN.16.04",
+  "ch": 16,
+  "pp": "228-234",
+  "ex": "10",
+  "kind": "analysis",
+  "status": "missing",
+  "title": "The fugue as a whole (structural analysis)",
+  "pre": [
+   "KEN.16.01",
+   "KEN.16.02"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KEN.16.05",
+  "ch": 16,
+  "pp": "234-236",
+  "kind": "concept",
+  "status": "missing",
+  "title": "The scholastic fugue; other types of fugal design",
+  "package": "P19"
+ },
+ {
+  "id": "KEN.16.A",
+  "ch": 16,
+  "pp": "236-237",
+  "kind": "assignment",
+  "status": "missing",
+  "title": "Assignments: analyse fugues (Workbook pp.65-71); write strettos; complete the fugues begun in chapter 15",
+  "pre": [
+   "KWB.065",
+   "KWB.069",
+   "KWB.072"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KEN.17.01",
+  "ch": 17,
+  "pp": "238-240",
+  "kind": "concept",
+  "status": "missing",
+  "title": "Fugues of five, six or more voices",
+  "pre": [
+   "KEN.16.04"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KEN.17.02",
+  "ch": 17,
+  "pp": "240",
+  "kind": "technique",
+  "status": "missing",
+  "title": "The two-voice fugue",
+  "pre": [
+   "KEN.15.03"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KEN.17.03",
+  "ch": 17,
+  "pp": "240-246",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Double, triple and multiple fugues",
+  "pre": [
+   "KEN.09.04"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KEN.17.04",
+  "ch": 17,
+  "pp": "246-248",
+  "kind": "concept",
+  "status": "unsuitable",
+  "title": "Fughetta, fugato, concert fugue, fugue fantasia, group fugue",
+  "gap": "Listening and analysis only.",
+  "package": "P9"
+ },
+ {
+  "id": "KEN.17.05",
+  "ch": 17,
+  "pp": "248-249",
+  "kind": "concept",
+  "status": "unsuitable",
+  "title": "Fugue writing and the medium",
+  "gap": "Reading only.",
+  "package": "P9"
+ },
+ {
+  "id": "KEN.17.A",
+  "ch": 17,
+  "pp": "249",
+  "kind": "analysis",
+  "status": "missing",
+  "title": "Assignment: analyse five-voice, two-voice and double fugues",
+  "pre": [
+   "KWB.075"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KEN.18.01",
+  "ch": 18,
+  "pp": "250-264",
+  "kind": "technique",
+  "status": "missing",
+  "title": "The chorale prelude and its types",
+  "pre": [
+   "KEN.11.06",
+   "KEN.15.04"
+  ],
+  "package": "P20"
+ },
+ {
+  "id": "KEN.18.02",
+  "ch": 18,
+  "pp": "264-265",
+  "kind": "technique",
+  "status": "missing",
+  "title": "The chorale melody in various voices",
+  "package": "P20"
+ },
+ {
+  "id": "KEN.18.03",
+  "ch": 18,
+  "pp": "265-268",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Chorale variations (partita)",
+  "package": "P20"
+ },
+ {
+  "id": "KEN.18.04",
+  "ch": 18,
+  "pp": "268-269",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Chorale fantasia and chorale fugue",
+  "pre": [
+   "KEN.15.03"
+  ],
+  "package": "P20"
+ },
+ {
+  "id": "KEN.18.A",
+  "ch": 18,
+  "pp": "269-270",
+  "kind": "assignment",
+  "status": "missing",
+  "title": "Assignments: identify chorale-prelude types; analyse; write the first phrase of three types; complete one; write other types",
+  "pre": [
+   "KWB.082",
+   "KWB.087"
+  ],
+  "package": "P20"
+ },
+ {
+  "id": "KEN.19.01",
+  "ch": 19,
+  "pp": "271-277",
+  "kind": "technique",
+  "status": "missing",
+  "title": "Cantus-firmus variation types: ground, passacaglia, chaconne",
+  "pre": [
+   "KEN.06.08"
+  ],
+  "package": "P21"
+ },
+ {
+  "id": "KEN.19.02",
+  "ch": 19,
+  "pp": "277-278",
+  "kind": "concept",
+  "status": "missing",
+  "title": "Theme and variations (contrapuntal)",
+  "package": "P21"
+ },
+ {
+  "id": "KEN.19.A",
+  "ch": 19,
+  "pp": "278",
+  "kind": "assignment",
+  "status": "missing",
+  "title": "Assignments: characteristics of ground, passacaglia, chaconne; write a ground and a passacaglia (theme plus three variations)",
+  "pre": [
+   "KWB.036"
+  ],
+  "package": "P21"
+ },
+ {
+  "id": "KWB.001",
+  "ch": 2,
+  "pp": "WB 1",
+  "kind": "exercise",
+  "status": "missing",
+  "title": "Single line: error detection (ten melodies; tell the error or weakness)",
+  "docs": [
+   "docs/rulebook-tonal-drills.md"
+  ],
+  "gap": "Two-voice drills are researched (PR 82); single-line drills are not.",
+  "pre": [
+   "KEN.02.08",
+   "KEN.02.11",
+   "KEN.02.12",
+   "KEN.02.13"
+  ],
+  "package": "P2"
+ },
+ {
+  "id": "KWB.002",
+  "ch": 3,
+  "pp": "WB 2",
+  "kind": "exercise",
+  "status": "missing",
+  "title": "Two voices 1:1: error detection (numbered points)",
+  "docs": [
+   "docs/rulebook-tonal-drills.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-drills.json"
+  ],
+  "gap": "Researched (PR 82); app in M1. Kennan's format points at several faults per example; the drill plan has one changed note.",
+  "package": "P1"
+ },
+ {
+  "id": "KWB.003",
+  "ch": 4,
+  "pp": "WB 3-5",
+  "kind": "exercise",
+  "status": "full",
+  "title": "Two voices 1:1, major, diatonic",
+  "exercise": "Stage I, major K cantus",
+  "answers": "kept answers",
+  "fixtures": [
+   "fixtures/tonal-first.json"
+  ],
+  "review": "not reviewed",
+  "pre": [
+   "KEN.04.02"
+  ],
+  "package": ""
+ },
+ {
+  "id": "KWB.006",
+  "ch": 4,
+  "pp": "WB 6-8",
+  "kind": "exercise",
+  "status": "full",
+  "title": "Two voices 1:1, minor, diatonic (raised 6 and 7 not counted as chromatic)",
+  "exercise": "Stage I, minor K cantus",
+  "rules": [
+   "TN.KEY.CHROMATIC"
+  ],
+  "fixtures": [
+   "fixtures/tonal-first.json"
+  ],
+  "review": "not reviewed",
+  "package": ""
+ },
+ {
+  "id": "KWB.009",
+  "ch": 4,
+  "pp": "WB 9",
+  "kind": "exercise",
+  "status": "missing",
+  "title": "Two voices 2:1, 3:1, 4:1: error detection (one in 12/8)",
+  "docs": [
+   "docs/rulebook-tonal-drills.md"
+  ],
+  "gap": "Researched (PR 82); app in M1.",
+  "package": "P1"
+ },
+ {
+  "id": "KWB.011",
+  "ch": 4,
+  "pp": "WB 11-16",
+  "kind": "exercise",
+  "status": "partial",
+  "title": "Two voices 2:1, major and minor: answer a sequence in the given voice with one; eighths in the cantus",
+  "exercise": "Stage II 2:1; mixed-value cantus KR (2:1)",
+  "fixtures": [
+   "fixtures/tonal-florid.json",
+   "fixtures/tonal-rhythm.json"
+  ],
+  "gap": "No cantus with a sequence to imitate; sequence not checked (KEN.02.14).",
+  "package": "P3"
+ },
+ {
+  "id": "KWB.017",
+  "ch": 5,
+  "pp": "WB 17-18",
+  "kind": "exercise",
+  "status": "partial",
+  "title": "1:1 and 2:1 with chromatic alterations (imply altered harmony at marked points); 2:1 on chorale melodies, motion may continue or pause at fermatas",
+  "exercise": "KC chromatic cantus",
+  "fixtures": [
+   "fixtures/tonal-chromatic.json"
+  ],
+  "gap": "No marked-point format; no chorale-melody cantus; fermatas not supported.",
+  "package": "P6"
+ },
+ {
+  "id": "KWB.019",
+  "ch": 6,
+  "pp": "WB 19-22",
+  "kind": "exercise",
+  "status": "partial",
+  "title": "3:1: triplets in the cantus (take over the '1' role or keep triplets); a cantus reused from p.11 (elaborate the earlier solution); consider imitation",
+  "exercise": "Stage II 3:1; KR2/KR5 compound",
+  "gap": "Cantus triplets, 'elaborate your earlier answer' and imitation are not offered.",
+  "package": "P6"
+ },
+ {
+  "id": "KWB.023",
+  "ch": 6,
+  "pp": "WB 23-26",
+  "kind": "exercise",
+  "status": "partial",
+  "title": "4:1: add sixteenths or eighths; chorale melodies; continue a given opening in any values keeping a sixteenth-note flow",
+  "exercise": "Stage III on K cantus",
+  "gap": "No given openings; no chorale cantus; no 4:1 on mixed-value cantus.",
+  "package": "P6"
+ },
+ {
+  "id": "KWB.027",
+  "ch": 6,
+  "pp": "WB 27",
+  "kind": "exercise",
+  "status": "partial",
+  "title": "Comprehensive exercise: 1:1, 2:1, 3:1 and 4:1 on cantus in mixed values",
+  "docs": [
+   "docs/rulebook-tonal-rhythm.md"
+  ],
+  "exercise": "KR1-KR6 one ratio each",
+  "gap": "4:1 answers missing (M1).",
+  "package": "P6"
+ },
+ {
+  "id": "KWB.029",
+  "ch": 6,
+  "pp": "WB 29-30",
+  "kind": "exercise",
+  "status": "partial",
+  "title": "Convert a given 1:1 (or your own) to eighth, triplet and sixteenth versions with the motion shared",
+  "exercise": "Stage V on a given clean 1:1",
+  "fixtures": [
+   "fixtures/tonal-divided.json"
+  ],
+  "gap": "'Write your own 1:1, then convert it' as one chained exercise is not offered.",
+  "package": "P6"
+ },
+ {
+  "id": "KWB.031",
+  "ch": 6,
+  "pp": "WB 31-33",
+  "kind": "exercise",
+  "status": "partial",
+  "title": "Fourth species: shift a given 1:1 by half a beat (upper, then lower voice), label S, R, H, U and figures; create suspensions with ties at marked spots; convert a passage; suspension error detection",
+  "exercise": "Stage IV (write against a cantus)",
+  "fixtures": [
+   "fixtures/tonal-fourth.json"
+  ],
+  "gap": "Labelling (S/R/H/U, figures), lower-voice syncopation from a given 1:1, marked-spot tasks and error detection are missing.",
+  "package": "P5"
+ },
+ {
+  "id": "KWB.034",
+  "ch": 6,
+  "pp": "WB 34",
+  "kind": "analysis",
+  "status": "missing",
+  "title": "Analysis of suspensions in Bach, Telemann, Couperin excerpts (S, R, figures; delayed or ornamented resolutions); write a passage with several",
+  "gap": "Labelling is deterministic; needs PD encodings and an analysis exercise type.",
+  "package": "P11"
+ },
+ {
+  "id": "KWB.035",
+  "ch": 6,
+  "pp": "WB 35",
+  "kind": "exercise",
+  "status": "missing",
+  "title": "Reduce a fourth-species composition (Bach, Partita 6, Corrente) to its 1:1 basis; chord symbols",
+  "docs": [
+   "docs/rulebook-tonal-drills.md"
+  ],
+  "q": [
+   "Q213"
+  ],
+  "gap": "Researched (PR 82); app in M1 with original passages; Bach's own two-voice Corrente would need a PD encoding.",
+  "package": "P1"
+ },
+ {
+  "id": "KWB.036",
+  "ch": 19,
+  "pp": "WB 36",
+  "kind": "exercise",
+  "status": "missing",
+  "title": "Write a ground or passacaglia on a given theme (two voices after ch.6, three or four after ch.14); variations grow more animated",
+  "pre": [
+   "KEN.19.01"
+  ],
+  "package": "P10"
+ },
+ {
+  "id": "KWB.037",
+  "ch": 7,
+  "pp": "WB 37",
+  "kind": "analysis",
+  "status": "missing",
+  "title": "Dance-suite movement (French Suite 4, Menuet): chord symbols, circle and label NHTs, interval numbers, bracket motives",
+  "gap": "Chord symbols, NHT labels and interval numbers are deterministic; motive bracketing is self-assessed.",
+  "package": "P11"
+ },
+ {
+  "id": "KWB.039",
+  "ch": 10,
+  "pp": "WB 39-40",
+  "kind": "analysis",
+  "status": "missing",
+  "title": "Two-part invention (No. 11): label motive, countermotive, episodes and their source, cadences and keys",
+  "pre": [
+   "KEN.10.08"
+  ],
+  "package": "P15"
+ },
+ {
+  "id": "KWB.041",
+  "ch": 10,
+  "pp": "WB 41-42",
+  "kind": "exercise",
+  "status": "missing",
+  "title": "Write counterpoints to invention motives restated in the lower voice; or whole inventions",
+  "pre": [
+   "KEN.10.02",
+   "KEN.09.01"
+  ],
+  "package": "P15"
+ },
+ {
+  "id": "KWB.043",
+  "ch": 10,
+  "pp": "WB 43",
+  "kind": "exercise",
+  "status": "missing",
+  "title": "Two voices: complete sequential patterns (motives by Bach, Handel, Pachelbel)",
+  "pre": [
+   "KEN.02.14"
+  ],
+  "gap": "Largely deterministic (transpose the pattern by its step); good early win.",
+  "package": "P3"
+ },
+ {
+  "id": "KWB.045",
+  "ch": 11,
+  "pp": "WB 45",
+  "kind": "exercise",
+  "status": "missing",
+  "title": "Three voices 1:1: error detection",
+  "pre": [
+   "KEN.11.04"
+  ],
+  "package": "P7"
+ },
+ {
+  "id": "KWB.046",
+  "ch": 11,
+  "pp": "WB 46",
+  "kind": "exercise",
+  "status": "missing",
+  "title": "Three voices 2:1: error detection (points on the half beat)",
+  "pre": [
+   "KEN.11.05"
+  ],
+  "package": "P7"
+ },
+ {
+  "id": "KWB.047",
+  "ch": 11,
+  "pp": "WB 47-48",
+  "kind": "exercise",
+  "status": "full",
+  "title": "Three voices 1:1, top or bottom voice given, then conversion to eighths, triplets, sixteenths",
+  "exercise": "3v 1:1 and convert kinds",
+  "fixtures": [
+   "fixtures/three-voice-kennan.json"
+  ],
+  "gap": "Conversion starts from a given 1:1, not the student's own.",
+  "review": "not reviewed",
+  "package": ""
+ },
+ {
+  "id": "KWB.049",
+  "ch": 11,
+  "pp": "WB 49",
+  "kind": "exercise",
+  "status": "partial",
+  "title": "Three voices, suspensions: create one in a lower voice; create chains; write a passage with several",
+  "exercise": "suspension kind (one voice)",
+  "gap": "Chains and a free passage are not offered.",
+  "package": "P5"
+ },
+ {
+  "id": "KWB.050",
+  "ch": 11,
+  "pp": "WB 50",
+  "kind": "analysis",
+  "status": "missing",
+  "title": "Suspensions in the Goldberg canons: S, R, chord symbols; also canonic writing",
+  "package": "P11"
+ },
+ {
+  "id": "KWB.051",
+  "ch": 11,
+  "pp": "WB 51",
+  "kind": "exercise",
+  "status": "partial",
+  "title": "Middle voice in eighths for a chorale melody and bass (Die goldne Sonne); bass may be animated",
+  "exercise": "middle kind on original material",
+  "gap": "Chorale material and an unfigured (not numeral-given) bass are not offered; animating the bass is not allowed.",
+  "package": "P6"
+ },
+ {
+  "id": "KWB.052A",
+  "ch": 11,
+  "pp": "WB 52",
+  "kind": "exercise",
+  "status": "partial",
+  "title": "Middle voice for trio-sonata outer voices (Organ Sonata 3): sixteenths when the others rest; imitate where possible",
+  "exercise": "middle kind",
+  "gap": "No trio-sonata material; imitation not suggested or checked.",
+  "package": "P6"
+ },
+ {
+  "id": "KWB.052B",
+  "ch": 11,
+  "pp": "WB 52",
+  "kind": "exercise",
+  "status": "missing",
+  "title": "Work from a four-part harmonization to a three-voice version (two Bach chorales)",
+  "q": [
+   "Q129"
+  ],
+  "pre": [
+   "KEN.11.07"
+  ],
+  "package": "P16"
+ },
+ {
+  "id": "KWB.053",
+  "ch": 11,
+  "pp": "WB 53",
+  "kind": "analysis",
+  "status": "missing",
+  "title": "Analysis of a Corelli trio-sonata movement: chord symbols, NHTs, suspensions, figured-bass symbols",
+  "gap": "Figured-bass figures are deterministic from the score.",
+  "package": "P11"
+ },
+ {
+  "id": "KWB.055",
+  "ch": 11,
+  "pp": "WB 55-56",
+  "kind": "exercise",
+  "status": "missing",
+  "title": "Three voices: complete sequential patterns",
+  "pre": [
+   "KWB.043"
+  ],
+  "package": "P3"
+ },
+ {
+  "id": "KWB.057",
+  "ch": 13,
+  "pp": "WB 57-58",
+  "kind": "exercise",
+  "status": "missing",
+  "title": "Real or tonal answer, and why; write the answers (subjects by Bach, Buxtehude, Fischer, Handel, Mozart, Pachelbel, Scarlatti, Telemann)",
+  "pre": [
+   "KEN.13.04"
+  ],
+  "package": "P17"
+ },
+ {
+  "id": "KWB.059",
+  "ch": 14,
+  "pp": "WB 59-61",
+  "kind": "analysis",
+  "status": "missing",
+  "title": "Three-part invention (Sinfonia 14): structural analysis",
+  "pre": [
+   "KEN.14.03"
+  ],
+  "package": "P18"
+ },
+ {
+  "id": "KWB.063",
+  "ch": 14,
+  "pp": "WB 63-64",
+  "kind": "exercise",
+  "status": "missing",
+  "title": "Fill in the missing voices to make the exposition of a three-voice invention (tonal or real answer to choose)",
+  "pre": [
+   "KEN.14.01"
+  ],
+  "package": "P18"
+ },
+ {
+  "id": "KWB.065",
+  "ch": 15,
+  "pp": "WB 65-67",
+  "kind": "analysis",
+  "status": "missing",
+  "title": "Three-voice fugue (WTC I/11): structural analysis",
+  "pre": [
+   "KEN.16.04"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KWB.069",
+  "ch": 16,
+  "pp": "WB 69-71",
+  "kind": "analysis",
+  "status": "missing",
+  "title": "Four-voice fugue (WTC II/7): structural analysis",
+  "pre": [
+   "KEN.16.04"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KWB.072",
+  "ch": 16,
+  "pp": "WB 72-73",
+  "kind": "exercise",
+  "status": "missing",
+  "title": "Write two-voice strettos on given subjects (interval given or to find)",
+  "pre": [
+   "KEN.15.07"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KWB.075",
+  "ch": 17,
+  "pp": "WB 75-79",
+  "kind": "analysis",
+  "status": "missing",
+  "title": "Five-voice fugue (WTC I/4): structural analysis with several subjects",
+  "pre": [
+   "KEN.17.01"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KWB.081",
+  "ch": 15,
+  "pp": "WB 81",
+  "kind": "exercise",
+  "status": "missing",
+  "title": "Fugue subjects for exposition and fugue writing",
+  "pre": [
+   "KEN.15.01"
+  ],
+  "package": "P19"
+ },
+ {
+  "id": "KWB.082",
+  "ch": 18,
+  "pp": "WB 82-83",
+  "kind": "analysis",
+  "status": "missing",
+  "title": "Chorale preludes: identify the types (four settings of one chorale)",
+  "gap": "Pages not in the upload.",
+  "package": "P20"
+ },
+ {
+  "id": "KWB.084",
+  "ch": 18,
+  "pp": "WB 84-85",
+  "kind": "analysis",
+  "status": "missing",
+  "title": "Chorale prelude analysis",
+  "gap": "Pages not in the upload.",
+  "package": "P20"
+ },
+ {
+  "id": "KWB.087",
+  "ch": 18,
+  "pp": "WB 87-89",
+  "kind": "exercise",
+  "status": "missing",
+  "title": "Write chorale preludes on given harmonizations or chorale melodies",
+  "gap": "Pages not in the upload.",
+  "pre": [
+   "KEN.18.01"
+  ],
+  "package": "P20"
+ }
+]
