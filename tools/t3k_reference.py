@@ -171,7 +171,7 @@ def analyse(fx, params=PARAMS):
         bars = {v: t3.parse_bars(fx["basis"][v]) for v in VOICES}
         found, labels = t3.analyse_tonal(key, metre, bars, fx["basis_cf"], T3P, fragment=fragment)
         bad = [f for f in found if f.severity in ("error", "warning")]
-        if bad:
+        if bad and fx.get("basisCheck", True):
             raise ValueError(f"{fx['id']}: the basis is not clean: {[(f.rule, f.at) for f in bad]}")
         basis = {v: [x for bar in bars[v] for x in bar] for v in VOICES}
         n = len(basis["upper"])

@@ -44,6 +44,7 @@ class MelodyParams:
     subject: bool = False               # TML.OPEN.DEGREE applies to subjects and motives (p.10)
     max_values: int = 4                 # TML.RHYTHM.VALUES: different note values (p.17) [I]
     max_value_ratio: int = 8            # TML.RHYTHM.VALUES: longest to shortest (p.17) [I]
+    sequence_corroborates: bool = False # TML.CORROBORATION also counts a sequence (rulebook-tonal-sequence.md §6, Q228)
 
 
 DEFAULT = MelodyParams()
@@ -298,7 +299,7 @@ def analyse(key: Key, metre: str, s: str, grid: int = None, pins=None, params: M
             add("TML.RHYTHM.VALUES", "suggestion", 0, f"{len(values)} different note values")
         elif max(values) > params.max_value_ratio * min(values):
             add("TML.RHYTHM.VALUES", "suggestion", 0, f"values from {min(values)} to {max(values)} pulses")
-    if not corroborated(G, notes, total):
+    if not corroborated(G, notes, total, params.sequence_corroborates):
         add("TML.CORROBORATION", "suggestion", 0, "no figure or rhythm comes back")
 
     # ---- implied harmony (ML.HARMONY, p.9-10, p.14 item 2) -------------------------------------
@@ -444,7 +445,7 @@ def contour(pitches):
     return f"arch: high point in the {third(ih)}", ih
 
 
-def corroborated(G, notes, total):
+def corroborated(G, notes, total, sequences=False):
     """TML.CORROBORATION (p.16 item 6) [I]: a melodic figure of four notes (its intervals in scale
     steps; a plain scale does not count) or a full bar's rhythm comes back."""
     dia = [x.pitch.dia for x in notes]
@@ -461,7 +462,12 @@ def corroborated(G, notes, total):
         b = (x.onset + G.offset) // G.per_bar
         bars.setdefault(b, []).append(((x.onset + G.offset) % G.per_bar, x.dur))
     rhythms = [tuple(v) for b, v in sorted(bars.items()) if sum(d for _, d in v) == G.per_bar and len(v) > 1]
-    return len(set(rhythms)) < len(rhythms)
+    if len(set(rhythms)) < len(rhythms):
+        return True
+    if not sequences:
+        return False
+    import tsq_reference as tsq      # a sequence of a shorter figure counts too (p.16; package P3)
+    return bool(tsq.find_sequences(tsq.tones(notes)))
 
 
 # --------------------------------------------------------------------------
