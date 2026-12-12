@@ -218,7 +218,15 @@ test("scrolling the score by hand stops the following until the next play", asyn
   await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
   await page.mouse.wheel(2000, 0);
   await expect.poll(() => scrollLeft(page)).toBeGreaterThan(100);
-  const held = await scrollLeft(page);
+  // WebKit eases a wheel scroll over several frames: wait until it has come to rest
+  let held = -1;
+  await expect
+    .poll(async () => {
+      const prev = held;
+      held = await scrollLeft(page);
+      return held === prev;
+    })
+    .toBe(true);
   await page.waitForTimeout(1200);
   expect(await scrollLeft(page)).toBe(held); // not pulled back to bar 1
   await page.getByTestId("play").click(); // stop
