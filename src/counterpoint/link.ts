@@ -243,10 +243,20 @@ export interface FrameConstraint {
   id: "link.frame";
   params: { frame: string; origin: string };
 }
-/** Reduce: the florid passage to reduce, in the fixture notation of its species. */
+/**
+ * Reduce: the florid passage to reduce, in the fixture notation of its species. A tonal passage
+ * (rulebook-tonal-drills.md §2) is a line of pitches against the exercise's own cantus, `stage`
+ * notes a beat or the syncopated line's entering notes, with the library cantus and side it was
+ * written on (to show it).
+ */
 export interface PassageConstraint {
   id: "link.passage";
-  params: { species: 2 | 3 | 4 | 5; cpt: string; origin: string };
+  params: {
+    species: 2 | 3 | 4 | 5;
+    cpt: string;
+    origin: string;
+    tonal?: { stage: 2 | 3 | 4 | "sync"; cantus: string; side: "above" | "below" };
+  };
 }
 export type LinkConstraint = FrameConstraint | PassageConstraint;
 
@@ -311,6 +321,7 @@ export function frameScore(score: Score, c: FrameConstraint): Score | null {
 
 /** The florid passage a reduce exercise works from (read-only). */
 export function passageScore(score: Score, c: PassageConstraint): Score | null {
+  if (c.params.tonal) return null;
   const f = fixtureOf(score, c.params.cpt);
   if (!f) return null;
   const load = [null, null, secondFixtureToScore, thirdFixtureToScore, fourthFixtureToScore][
@@ -322,7 +333,11 @@ export function passageScore(score: Score, c: PassageConstraint): Score | null {
 
 /** A finding of the linking checks, before the analysis gives it its span and id. */
 export interface LinkFinding {
-  rule: "LINK.REDUCE.FRAME_NOTE" | "LINK.ELABORATE.FRAME_KEPT";
+  rule:
+    | "LINK.REDUCE.FRAME_NOTE"
+    | "LINK.ELABORATE.FRAME_KEPT"
+    | "DR.REDUCE.BASIS_NOTE"
+    | "DR.REDUCE.CHORD";
   bar: number;
   case: string;
   /** The whole message, already worded. */
@@ -341,6 +356,7 @@ const name = (p: Pitch) =>
  * (LINK.REDUCE.FRAME_NOTE). Bars not yet filled are skipped.
  */
 export function checkReduction(score: Score, c: PassageConstraint): LinkFinding[] {
+  if (c.params.tonal) return [];
   const passage = passageScore(score, c);
   const vs = voicesOf(score);
   if (!passage || !vs) return [];
@@ -436,7 +452,9 @@ const SPECIES_NAME: Record<number, string> = {
  * is not sung.
  */
 export const REDUCTION_NOTES = (ruleId: string): boolean =>
-  ruleId.startsWith("CP1.PERFECT.") || ruleId === "CP1.VERT.UNISON_INTERIOR";
+  ruleId.startsWith("CP1.PERFECT.") ||
+  ruleId === "CP1.VERT.UNISON_INTERIOR" ||
+  ruleId === "TN.PERFECT.DIM_TO_PERFECT";
 
 /** Whether a whole line keeps the frame (for filtering solver answers). */
 export const keepsFrame = (score: Score, c: FrameConstraint): boolean =>

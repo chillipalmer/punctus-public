@@ -9,11 +9,14 @@ import type { Score } from "../model/types";
 import type { Drill } from "../library/drills";
 import type { Position, Starter } from "../library/exercises";
 import type { Generated, GeneratorConfig } from "../library/generator";
+import type { DrillStage } from "../library/tonalDrills";
 
 export type Job =
   | { kind: "corrections"; score: Score; findingId: string; max: number }
   | { kind: "generate"; config: GeneratorConfig }
   | { kind: "drill"; cantus: Starter; position: Position; seed: number }
+  /** A tonal spot-the-error drill (rulebook-tonal-drills.md §1) on a library cantus. */
+  | { kind: "tonal-drill"; cantusId: string; stage: DrillStage; seed: number }
   | { kind: "dead-end"; score: Score }
   | { kind: "solutions"; score: Score; count: number; tries?: number }
   /** One of the searches behind other solutions; the app runs several side by side. */
@@ -29,6 +32,7 @@ export type JobResult =
   | { kind: "corrections"; corrections: CorrectionResult[] }
   | { kind: "generate"; generated: Generated | null }
   | { kind: "drill"; drill: Drill | null }
+  | { kind: "tonal-drill"; drill: Drill | null }
   | { kind: "dead-end"; deadEnd: Place | null }
   | { kind: "solutions"; solutions: RankedSolution[] }
   | { kind: "solution-seed"; found: SeedResult }

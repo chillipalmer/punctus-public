@@ -175,18 +175,32 @@ export function ReductionAnswer({
   bars,
   viewing,
   onView,
+  tonal = false,
 }: {
-  /** Per bar: the note and why it is the frame. */
+  /** Per bar (in a tonal reduce, per beat): the note and why it is the frame. */
   bars: readonly { note: string; why: string }[];
   viewing: boolean;
   onView: (on: boolean) => void;
+  /** A tonal reduce (rulebook-tonal-drills.md §2): the basis per beat, with its chord. */
+  tonal?: boolean;
 }) {
   return (
     <section className="solutions" aria-labelledby="reduction-title" data-testid="reduction">
-      <h2 id="reduction-title">The frame Punctus reads</h2>
+      <h2 id="reduction-title">{tonal ? "The basis Punctus reads" : "The frame Punctus reads"}</h2>
       <p className="hint">
-        Each bar&rsquo;s frame note is a consonance with the cantus on the beat the species builds
-        on. Where a bar has two such notes, either is accepted; this is the one Punctus shows.
+        {tonal ? (
+          <>
+            Each beat&rsquo;s basis note is a chord tone of the beat&rsquo;s chord, consonant with
+            the cantus. Where a beat sounds more than one, any is accepted; this is the one Punctus
+            shows, with the chord it reads.
+          </>
+        ) : (
+          <>
+            Each bar&rsquo;s frame note is a consonance with the cantus on the beat the species
+            builds on. Where a bar has two such notes, either is accepted; this is the one Punctus
+            shows.
+          </>
+        )}
       </p>
       <p>
         <button
@@ -195,14 +209,14 @@ export function ReductionAnswer({
           data-testid="view-reduction"
           onClick={() => onView(!viewing)}
         >
-          {viewing ? "Back to your version" : "Show the frame"}
+          {viewing ? "Back to your version" : tonal ? "Show the basis" : "Show the frame"}
         </button>
       </p>
       {viewing && (
         <ol className="reduction-list">
           {bars.map((b, i) => (
             <li key={i}>
-              Bar {i + 1}: {b.note}, {b.why}.
+              {tonal ? "Beat" : "Bar"} {i + 1}: {b.note}, {b.why}.
             </li>
           ))}
         </ol>

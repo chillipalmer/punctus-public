@@ -16,6 +16,7 @@ import { analyseFloridScore, isFlorid } from "./tonal/floridScore";
 import { analyseSyncScore, isSync } from "./tonal/fourthScore";
 import { analyseDividedScore, isDivided } from "./tonal/dividedScore";
 import { analyseRhythmScore, isRhythm } from "./tonal/rhythmScore";
+import { checkBasis, parseLine, readBasis } from "./tonal/basis";
 import { analyseThreeScore, isThree, numerals3 } from "./three/score";
 import { analyseFourScore, isFour } from "./four/score";
 import { analyseKennan3Score, isKennan3 } from "./three/kennanScore";
@@ -109,7 +110,25 @@ export function analyse(score: Score, options: AnalyseOptions = {}): Analysis {
   const link = linkOf(score);
   if (!link || r.unsupported) return r;
   const reduce = link.id === "link.passage";
-  const raw = reduce ? checkReduction(score, link) : checkElaboration(score, link);
+  // a tonal reduce (rulebook-tonal-drills.md §2): the basis of a Kennan florid line, and the
+  // chords it carries; the harmony shown is the passage's
+  const tonal = link.id === "link.passage" ? link.params.tonal : undefined;
+  const rows =
+    tonal && link.id === "link.passage"
+      ? readBasis(
+          score,
+          tonal.stage,
+          parseLine(link.params.cpt),
+          options.profile ?? resolveProfile(score.profile),
+        )
+      : null;
+  const raw = tonal
+    ? rows
+      ? checkBasis(score, rows)
+      : []
+    : reduce
+      ? checkReduction(score, link)
+      : checkElaboration(score, link);
   const species = reduce
     ? r.findings
         .filter((f) => REDUCTION_NOTES(f.ruleId))
@@ -117,7 +136,12 @@ export function analyse(score: Score, options: AnalyseOptions = {}): Analysis {
     : r.findings;
   const findings = [...species, ...raw.map((x) => linkFinding(score, x))];
   sortAndName(findings);
-  return { ...r, findings, deferred: reduce ? [] : r.deferred };
+  return {
+    ...r,
+    findings,
+    deferred: reduce ? [] : r.deferred,
+    ...(rows ? { harmony: rows.map((b) => b.label) } : {}),
+  };
 }
 
 function linkFinding(score: Score, x: LinkFinding): Finding {

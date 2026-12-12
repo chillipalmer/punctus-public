@@ -15,6 +15,8 @@ import { threeSolutions } from "../counterpoint/three/solve";
 import { threeSpeciesSolutions } from "../counterpoint/three/solveSpecies";
 import { threeMixedSolutions } from "../counterpoint/three/solveMixed";
 import { errorDrill } from "../library/drills";
+import { findCantus } from "../library/cantus";
+import { tonalErrorDrill } from "../library/tonalDrills";
 import { generateExercise } from "../library/generator";
 import type { Score } from "../model/types";
 import type { Job, JobResult } from "./protocol";
@@ -86,6 +88,10 @@ export function runJob(job: Job): JobResult {
       return { kind: "generate", generated: generateExercise(job.config) };
     case "drill":
       return { kind: "drill", drill: errorDrill(job.cantus, job.position, job.seed) };
+    case "tonal-drill": {
+      const e = findCantus(job.cantusId);
+      return { kind: "tonal-drill", drill: e ? tonalErrorDrill(e, job.stage, job.seed) : null };
+    }
     case "solutions":
       return {
         kind: "solutions",
