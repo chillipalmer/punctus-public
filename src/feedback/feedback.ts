@@ -38,7 +38,7 @@ export function summarise(score: Score, analysis: Analysis): Summary {
     score.voices.find((v) => v.role === "counterpoint") ?? score.voices.find((v) => v.editable);
   // a rest is part of the line (the opening rest in second species), not a gap; with three
   // voices both added voices count
-  const lines = score.voices.length === 3 ? score.voices.filter((v) => v.editable) : [line];
+  const lines = score.voices.length >= 3 ? score.voices.filter((v) => v.editable) : [line];
   const emptyBars = lines.reduce(
     (n, v) => n + (v ? v.events.filter((e) => e.kind === "slot").length : 0),
     0,

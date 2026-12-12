@@ -14,6 +14,8 @@ import type { Score } from "../model/types";
 import { dividedAnswer, floridAnswer } from "../library/kennan";
 import { libraryAnswer, loadLibraryAnswers } from "../library/libraryAnswers";
 import { threeAnswer } from "../library/three";
+import { fourAnswer, fourKept } from "../library/four";
+import { isFour } from "../counterpoint/four/score";
 import { threeSpeciesAnswer } from "../library/threeSpecies";
 import { threeMixedAnswer } from "../library/threeMixed";
 import { isThree } from "../counterpoint/three/score";
@@ -122,6 +124,24 @@ export function useSolutions(score: Score, asked: boolean): Pending<RankedSoluti
         ? `Punctus's answer, the ${k3.edit.length === 1 ? `${k3.edit[0]} voice` : k3.edit.length === 2 ? "two lower voices" : "three voices"} written`
         : undefined;
       return [{ line: [], score: answer, preference: 0, remarks, ...(note ? { note } : {}) }];
+    }
+    if (isFour(score)) {
+      // four voices: the answer Punctus keeps (or Fux's own) first, then the solver's
+      const answer = fourAnswer(score);
+      if (r === "idle" || r === undefined || !answer) return r;
+      const remarks = analyse(answer).findings.filter((f) => f.severity !== "info").length;
+      const same = (x: RankedSolution) =>
+        JSON.stringify(x.score?.voices) === JSON.stringify(answer.voices);
+      return [
+        {
+          line: [],
+          score: answer,
+          preference: 0,
+          remarks,
+          note: fourKept(score) ? "Punctus's answer, every voice" : "Fux's own setting",
+        },
+        ...(r ?? []).filter((x) => !same(x)),
+      ];
     }
     if (isThree(score)) {
       // three voices: the answer Punctus keeps comes first, then the ones the solver writes now

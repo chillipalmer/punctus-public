@@ -37,6 +37,8 @@ import { Cancelled, run } from "../solver/client";
 import type { Kind } from "../persistence/records";
 import { judgesThree, type Voice3 } from "../counterpoint/three/params";
 import { CANTUS_AT, threeOffered, threeVoiceExercise } from "../library/three";
+import { judgesFour, type Voice4 } from "../counterpoint/four/params";
+import { CANTUS_AT4, fourOffered, fourVoiceExercise } from "../library/four";
 import { threeSpeciesExercise, threeSpeciesOffered } from "../library/threeSpecies";
 import { threeMixedExercise, threeMixedOffered } from "../library/threeMixed";
 import {
@@ -200,8 +202,11 @@ export function ExercisePicker({
     ternary?: boolean;
     pulse?: Pulse;
     /** Three voices (rulebook-three-voice.md), and the part the cantus is in. */
-    voices?: 2 | 3;
+    voices?: 2 | 3 | 4;
     part?: Voice3;
+    /** Four voices (rulebook-four-voice.md): the cantus part and, in species 2-5, the moving one. */
+    part4?: Voice4;
+    moving4?: Voice4;
     /** Three voices in species 2-5: the voice that moves (with mixed values, the quarters). */
     moving?: Voice3;
     /** Three voices with mixed values (Fux Fig.134): quarters, half notes and the cantus. */
@@ -229,7 +234,14 @@ export function ExercisePicker({
   const [pulse, setPulse] = useState<Pulse>(initial?.pulse ?? 2);
   // three voices, note against note, under the profiles that judge them
   const threeOk = profile !== undefined && judgesThree(profile.id);
-  const [voices, setVoices] = useState<2 | 3>(threeOk ? (initial?.voices ?? 2) : 2);
+  // four voices after Fux (modal only)
+  const fourOk = profile !== undefined && judgesFour(profile.id) && !tonal;
+  const [voices, setVoices] = useState<2 | 3 | 4>(
+    initial?.voices === 4 ? (fourOk ? 4 : 2) : threeOk ? (initial?.voices ?? 2) : 2,
+  );
+  const [part4, setPart4] = useState<Voice4>(initial?.part4 ?? "soprano");
+  const [moving4, setMoving4] = useState<Voice4>(initial?.moving4 ?? "alto");
+  const four = fourOk && voices === 4;
   const [part, setPart] = useState<Voice3>(initial?.part ?? "upper");
   const [moving, setMoving] = useState<Voice3>(initial?.moving ?? "middle");
   const [mixed, setMixed] = useState<boolean>(initial?.mixed ?? false);
@@ -247,13 +259,15 @@ export function ExercisePicker({
         ? dividedOffered(e, e.kennan?.[0] ?? "above", ratio)
         : floridRatios(e, e.kennan?.[0] ?? "above").includes(ratio as FloridRatio));
   const offered = libraryFor(profile?.id).filter((e) =>
-    three
-      ? tonal && k3 !== "1:1"
-        ? kennan3Stages(e.id).includes(k3)
-        : threeOffered(e, profile?.id).length > 0
-      : florid
-        ? floridOffered(e, ratioOf(species, ternary, pulse))
-        : !tonal || oneToOneOffered(e, e.kennan?.[0] ?? "above"),
+    four
+      ? fourOffered(e, profile?.id).length > 0
+      : three
+        ? tonal && k3 !== "1:1"
+          ? kennan3Stages(e.id).includes(k3)
+          : threeOffered(e, profile?.id).length > 0
+        : florid
+          ? floridOffered(e, ratioOf(species, ternary, pulse))
+          : !tonal || oneToOneOffered(e, e.kennan?.[0] ?? "above"),
   );
   const elab = initial?.kind === "elaborate" ? parseElaborate(initial.source) : null;
   const red = initial?.kind === "reduce" ? parseReduce(initial.source) : null;
@@ -468,6 +482,36 @@ export function ExercisePicker({
     onLoad({ score: threeVoiceExercise(e, p, profile.id), kind: "above", source: e.id });
   };
 
+  /** A four-voice exercise on a cantus: the cantus in `pt`, species `sp`, `mv` moving, or the
+   * nearest arrangement offered. */
+  const loadFour = (
+    src: string,
+    pt: Voice4 = part4,
+    sp: Species = species,
+    mv: Voice4 = moving4,
+  ) => {
+    setMessage(null);
+    const e = findCantus(src);
+    if (!e || !profile) return;
+    const all = fourOffered(e, profile.id);
+    const inPart = all.filter((c) => c.part === pt);
+    const pool = inPart.length ? inPart : all;
+    const c =
+      pool.find((x) => x.species === sp && (sp === 1 || x.moving === mv)) ??
+      pool.find((x) => x.species === sp) ??
+      pool.find((x) => x.species === 1) ??
+      pool[0];
+    if (!c) return;
+    if (c.part !== part4) setPart4(c.part);
+    if (c.species !== species) setSpecies(c.species);
+    if (c.moving && c.moving !== moving4) setMoving4(c.moving);
+    onLoad({
+      score: fourVoiceExercise(e, c.part, profile.id, c.species, c.moving),
+      kind: "above",
+      source: e.id,
+    });
+  };
+
   const load = async (
     k: Kind,
     src: string,
@@ -476,6 +520,7 @@ export function ExercisePicker({
     pl: Pulse = pulse,
   ) => {
     setMessage(null);
+    if (four && (k === "above" || k === "below")) return loadFour(src);
     if (three && (k === "above" || k === "below")) return loadThree(src);
     if (k === "elaborate") {
       const s = src === GENERATE ? (offered[0]?.id ?? "") : src;
@@ -712,29 +757,45 @@ export function ExercisePicker({
               !elaborate &&
               !reduce &&
               !three &&
+              !four &&
               offered.some((x) => x.style === "modal") && (
                 <option value={GENERATE}>Generate a new cantus…</option>
               )}
           </select>
         </label>
       )}
-      {threeOk && counterpoint && (
+      {(threeOk || fourOk) && counterpoint && (
         <fieldset className="field ratio" data-testid="voices">
           <legend className="eyebrow">Voices</legend>
           <div className="seg">
-            {([2, 3] as const).map((n) => (
+            {([2, 3, 4] as const).map((n) => (
               <label
                 key={n}
-                title={n === 3 ? "Three voices, note against note" : "Two voices, every species"}
+                title={
+                  n === 4
+                    ? "Four voices, Fux's five species"
+                    : n === 3
+                      ? "Three voices"
+                      : "Two voices, every species"
+                }
               >
                 <input
                   type="radio"
                   name="voices"
                   value={n}
                   checked={voices === n}
+                  disabled={(n === 3 && !threeOk) || (n === 4 && !fourOk)}
                   onChange={() => {
                     setVoices(n);
-                    if (n === 3) {
+                    if (n === 4) {
+                      setTernary(false);
+                      const fits = libraryFor(profile?.id).filter(
+                        (x) => fourOffered(x, profile?.id).length > 0,
+                      );
+                      const src = fits.some((x) => x.id === source) ? source : (fits[0]?.id ?? "");
+                      if (src !== source) setSource(src);
+                      loadFour(src, part4, 1, moving4);
+                    } else if (n === 3) {
                       if (tonal) setSpecies(1);
                       setTernary(false);
                       const fits = libraryFor(profile?.id).filter(
@@ -893,6 +954,91 @@ export function ExercisePicker({
           </div>
         </fieldset>
       )}
+      {four && counterpoint && (
+        <fieldset className="field side" data-testid="four-cantus-part">
+          <legend className="eyebrow">Cantus voice</legend>
+          <div className="seg">
+            {(["soprano", "alto", "tenor", "bass"] as const).map((pt) => (
+              <label key={pt} title={CANTUS_AT4[pt]}>
+                <input
+                  type="radio"
+                  name="four-cantus-part"
+                  value={pt}
+                  checked={part4 === pt}
+                  disabled={!entry || !fourOffered(entry, profile?.id).some((c) => c.part === pt)}
+                  onChange={() => {
+                    setPart4(pt);
+                    loadFour(source, pt);
+                  }}
+                />
+                {pt[0]?.toUpperCase()}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      {four && counterpoint && (
+        <fieldset className="field species" data-testid="four-species">
+          <legend className="eyebrow">Species</legend>
+          <div className="seg">
+            {([1, 2, 3, 4, 5] as const).map((sp) => (
+              <label key={sp} title={SPECIES_NAME[sp]}>
+                <input
+                  type="radio"
+                  name="four-species"
+                  value={sp}
+                  checked={species === sp}
+                  disabled={
+                    !(
+                      entry &&
+                      fourOffered(entry, profile?.id).some(
+                        (c) => c.part === part4 && c.species === sp,
+                      )
+                    )
+                  }
+                  onChange={() => {
+                    setSpecies(sp);
+                    loadFour(source, part4, sp);
+                  }}
+                />
+                <span aria-hidden="true">{ROMAN[sp]}</span>
+                <span className="visually-hidden">{SPECIES_NAME[sp]}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      {four && counterpoint && species > 1 && (
+        <fieldset className="field side" data-testid="four-moving-part">
+          <legend className="eyebrow">Moving voice</legend>
+          <div className="seg">
+            {(["soprano", "alto", "tenor", "bass"] as const).map((mv) => (
+              <label key={mv} title={`The ${mv} moves`}>
+                <input
+                  type="radio"
+                  name="four-moving-part"
+                  value={mv}
+                  checked={moving4 === mv}
+                  disabled={
+                    mv === part4 ||
+                    !(
+                      entry &&
+                      fourOffered(entry, profile?.id).some(
+                        (c) => c.part === part4 && c.species === species && c.moving === mv,
+                      )
+                    )
+                  }
+                  onChange={() => {
+                    setMoving4(mv);
+                    loadFour(source, part4, species, mv);
+                  }}
+                />
+                {mv[0]?.toUpperCase()}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
       {tonal && counterpoint && !three && (
         <fieldset className="field species" data-testid="stage">
           <legend className="eyebrow">Stage</legend>
@@ -964,36 +1110,38 @@ export function ExercisePicker({
           </div>
         </fieldset>
       )}
-      {!tonal && !(three && counterpoint) && (counterpoint || elaborate || reduceLine) && (
-        <fieldset className="field species" data-testid="species">
-          <legend className="eyebrow">{elaborate ? "Into species" : "Species"}</legend>
-          <div className="seg">
-            {([1, 2, 3, 4, 5] as const).map((sp) => {
-              const off = (elaborate || reduceLine) && sp === 1;
-              const shown = (elaborate || reduceLine) && species === 1 ? 2 : species;
-              return (
-                <label key={sp} title={SPECIES_NAME[sp]}>
-                  <input
-                    type="radio"
-                    name="species"
-                    value={sp}
-                    checked={shown === sp}
-                    disabled={off}
-                    onChange={() => {
-                      setSpecies(sp);
-                      // a generated cantus waits for the Generate button in every species
-                      void load(kind, source, sp);
-                    }}
-                  />
-                  <span aria-hidden="true">{ROMAN[sp]}</span>
-                  <span className="visually-hidden">{SPECIES_NAME[sp]}</span>
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
-      )}
-      {!tonal && !three && counterpoint && species === 2 && (
+      {!tonal &&
+        !((three || four) && counterpoint) &&
+        (counterpoint || elaborate || reduceLine) && (
+          <fieldset className="field species" data-testid="species">
+            <legend className="eyebrow">{elaborate ? "Into species" : "Species"}</legend>
+            <div className="seg">
+              {([1, 2, 3, 4, 5] as const).map((sp) => {
+                const off = (elaborate || reduceLine) && sp === 1;
+                const shown = (elaborate || reduceLine) && species === 1 ? 2 : species;
+                return (
+                  <label key={sp} title={SPECIES_NAME[sp]}>
+                    <input
+                      type="radio"
+                      name="species"
+                      value={sp}
+                      checked={shown === sp}
+                      disabled={off}
+                      onChange={() => {
+                        setSpecies(sp);
+                        // a generated cantus waits for the Generate button in every species
+                        void load(kind, source, sp);
+                      }}
+                    />
+                    <span aria-hidden="true">{ROMAN[sp]}</span>
+                    <span className="visually-hidden">{SPECIES_NAME[sp]}</span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+        )}
+      {!tonal && !three && !four && counterpoint && species === 2 && (
         <fieldset className="field ratio" data-testid="ratio">
           <legend className="eyebrow">Notes per bar</legend>
           <div className="seg">
@@ -1022,7 +1170,7 @@ export function ExercisePicker({
           </div>
         </fieldset>
       )}
-      {!(three && counterpoint) && (counterpoint || elaborate || reduceLine) && (
+      {!((three || four) && counterpoint) && (counterpoint || elaborate || reduceLine) && (
         <fieldset className="field side" data-testid="position">
           <legend className="eyebrow">Your voice</legend>
           <div className="seg">

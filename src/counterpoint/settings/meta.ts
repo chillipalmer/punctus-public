@@ -1248,3 +1248,66 @@ export const TONAL_META: Readonly<Record<string, TonalMeta>> = {
     always: true,
   },
 };
+
+/**
+ * Four voices (four/params.ts, rulebook-four-voice.md §5): the settings whose own values differ
+ * between the profiles that judge four voices.
+ */
+export const FOUR_META: Readonly<Record<string, ParamMeta>> = {
+  direct_outer: {
+    title: "Hidden fifths and octaves in the outer voices (four voices)",
+    what: "Soprano and bass moving the same way into a fifth or an octave. Fux tolerates them in four voices by necessity, but rather in the inner voices.",
+    group: "Perfect intervals",
+    rule: "T4.PERFECT.DIRECT",
+    basis: "Fux pp.110, 123",
+  },
+  direct_upper: {
+    title: "Hidden fifths and octaves between upper voices (four voices)",
+    what: "Two voices above the bass, one of them the soprano, moving the same way into a fifth or an octave.",
+    group: "Perfect intervals",
+    rule: "T4.PERFECT.DIRECT",
+    basis: "Fux pp.110, 123",
+  },
+  low_third: {
+    title: "A third close above a low bass",
+    what: "A third right above a bass in the low register, which sounds thick. Fux writes it without comment.",
+    group: "Spacing and crossing",
+    rule: "T4.CHORD.LOW_THIRD",
+    basis: "Fux pp.111-112 (Q161)",
+  },
+  divided: {
+    title: "A whole-note voice divided into halves",
+    what: "One of the whole-note voices takes two half notes in a bar, as Fux allows when it is needed.",
+    group: "Rhythm",
+    rule: "T4.WHOLE.DIVIDED",
+    basis: "Fux pp.129-130, Figs.191, 193, 195, 202 (Q157)",
+  },
+  upper_tritone: {
+    title: "A tritone between two upper voices",
+    what: "An augmented fourth or diminished fifth between two voices above the bass, both consonant with the bass.",
+    group: "Intervals between the voices",
+    rule: "T4.VERT.UPPER_TRITONE",
+    basis: "Fux p.112, Fig.183 (Q156)",
+  },
+  penult_whole: {
+    title: "A whole note in the next-to-last bar of the moving voice",
+    what: "The moving voice takes a whole note before the close instead of its own note values.",
+    group: "Opening and close",
+    rule: "T4S.PENULT.WHOLE",
+    basis: "Fux p.118 (Q158)",
+  },
+  quarter_run: {
+    title: "Two dissonant quarters in a stepwise run",
+    what: "In quarters, two dissonances in a row inside a run of steps, as in Fux's Fig.186.",
+    group: "Dissonance",
+    rule: "T4S.QUARTER.RUN",
+    basis: "Fux Fig.186 bar 1 (Q159)",
+  },
+  cross_relation_lt: {
+    title: "False relation into the raised leading tone",
+    what: "A note and its sharpened form in two voices, one bar apart, where the sharp is the leading tone of the close.",
+    group: "Motion",
+    rule: "T4.CROSS_RELATION",
+    basis: "Fux Fig.203 bars 8-9 (Q160)",
+  },
+};
