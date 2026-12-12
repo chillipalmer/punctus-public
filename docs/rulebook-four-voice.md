@@ -30,7 +30,7 @@ Taken from Mark Gotham's CC0 encoding (`III/III-Solutions.mxl`, 32 figures; Goth
 
 One reading: Figs.169 (soprano) and 170 (tenor) write a B♭ in bar 5 and the same B again in bar 6 without a sign; read as B♭, the flat carrying over as in three voices (Q101). Fig.169 bar 6 then has a B♮ after the B♭, printed, over a bass G2. (Q154)
 
-Fig.204 (species 2, 3 and 4 at once) is encoded and checked, but not judged here (Q164). Not encoded by Gotham, and not used: Fux's demonstrations Figs.161–162, 178–179, 187–192, 194, 198–199.
+Fig.204 (species 2, 3 and 4 at once) is encoded and checked, but not judged here: see `rulebook-four-voice-combined.md` (Q164). Not encoded by Gotham, and not used: Fux's demonstrations Figs.161–162, 178–179, 187–192, 194, 198–199.
 
 Fux's figures are the floor for both profiles: under `fux-literal` none raises an error or a warning; under `strict` none raises an error.
 
@@ -157,7 +157,7 @@ Built 2026-12-12 as planned, with these details:
 
 ## 9. Later milestones (not in this scope)
 
-* Fux's combined species, Fig.204 (Q164).
+* Fux's combined species, Fig.204 (Q164): researched in `rulebook-four-voice-combined.md` (2026-12-12).
 * Fux's demonstrations not encoded by Gotham (§2), if a lesson needs them.
 * Kennan's four-voice writing (p.209) and the four-to-three-part chorale reduction (Q129).
 * Mozart's four-voice exercises for Ployer (note against note in halves; the owner agreed 2026-12-08 that they wait for four voices).

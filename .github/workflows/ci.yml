@@ -31,6 +31,7 @@ jobs:
           python3 -I tools/t3s_reference.py fixtures/three-voice-species.json
           python3 -I tools/t3m_reference.py fixtures/three-voice-mixed.json
           python3 -I tools/t4_reference.py fixtures/four-voice.json
+          python3 -I tools/t4c_reference.py fixtures/four-voice-combined.json
           python3 -I tools/t3k_reference.py fixtures/three-voice-kennan.json
 
   web:
