@@ -1,0 +1,978 @@
+{
+ "version": 1,
+ "profile": "kennan-tonal-1to1",
+ "notes": "Kennan's suspension exercises (rulebook-tonal-suspensions.md). Checked by tools/tsu_reference.py. All settings are Punctus's own: the library's metred cantus with their kept 1:1 bases and answers.",
+ "fixtures": [
+  {
+   "id": "SU-L-K1-UP",
+   "description": "K1's 1:1 setting with the upper voice delayed by half a beat: 7-6, 9-8, then harmony tones and two 9-10 retardations (upward, no finding above the bass, p.67). The student's labels are all right.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.31 A",
+    "Kennan pp.65-68"
+   ],
+   "kind": "label",
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "cf": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3",
+   "cpt": "E5 D5 C5 G4 A4 F4 G4 B4 C5",
+   "labels": [
+    "2:S 7-6",
+    "3:S 9-8",
+    "4:H",
+    "5:S 9-10",
+    "6:H",
+    "7:S 9-10",
+    "8:H"
+   ],
+   "student": {
+    "2": "S 7-6",
+    "3": "S 9-8",
+    "4": "H",
+    "5": "S 9-10",
+    "6": "H",
+    "7": "S 9-10",
+    "8": "H"
+   },
+   "expect": []
+  },
+  {
+   "id": "SU-L-K1-LO",
+   "description": "The same setting with the lower voice delayed instead: retardations in the bass (a warning, p.73 Ex.25c, so S or U), and three beats that do not work (U). The student calls beat 3 a suspension and gives beat 5 the wrong figures.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.31 A",
+    "Kennan pp.65-68"
+   ],
+   "kind": "label",
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 F3 C3 E3 F3 A3 E3 G3 C3",
+   "labels": [
+    "2:S/U 7-6",
+    "3:U",
+    "4:H",
+    "5:S/U 4-3",
+    "6:H",
+    "7:U",
+    "8:U"
+   ],
+   "student": {
+    "2": "S 7-6",
+    "3": "S 9-8",
+    "4": "H",
+    "5": "S 9-8",
+    "6": "H",
+    "7": "U",
+    "8": "U"
+   },
+   "expect": [
+    {
+     "rule": "SU.LABEL",
+     "severity": "error",
+     "beat": 3
+    },
+    {
+     "rule": "SU.FIGURE",
+     "severity": "error",
+     "beat": 5
+    }
+   ]
+  },
+  {
+   "id": "SU-L-K1-KEPT",
+   "description": "Punctus's kept fourth-species answer below K1: a chain of bass suspensions (9-10, 9-10, 7-8, 9-10), a harmony tone and two anticipations arriving (A). The student marks beat 6 as a suspension.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.33 (labelling S, R and figures)",
+    "Kennan pp.67-72"
+   ],
+   "kind": "label",
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "C4 B3 A3 G3 F3 E3 D3 G3 C3",
+   "labels": [
+    "2:S 9-10",
+    "3:S 9-10",
+    "4:S 7-8",
+    "5:S 9-10",
+    "6:H",
+    "7:A",
+    "8:A"
+   ],
+   "student": {
+    "2": "S 9-10",
+    "3": "S 9-10",
+    "4": "S 7-8",
+    "5": "S 9-10",
+    "6": "S 9-10",
+    "7": "A",
+    "8": "A"
+   },
+   "expect": [
+    {
+     "rule": "SU.LABEL",
+     "severity": "error",
+     "beat": 6
+    }
+   ]
+  },
+  {
+   "id": "SU-L-K2-UP",
+   "description": "K2 (A minor, 3/4) with the upper voice delayed: harmony tones, three 7-6s and a 7-8 with the bass rising (p.69 Ex.18), and an anticipation arriving.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.31 A",
+    "Kennan pp.65-68"
+   ],
+   "kind": "label",
+   "key": "A minor",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+   "cpt": "E4 A4 C5 B4 A4 B4 A4 B4 G#4 A4",
+   "labels": [
+    "2:H",
+    "3:H",
+    "4:S 7-6",
+    "5:S 7-6",
+    "6:S 7-8",
+    "7:S 7-6",
+    "8:H",
+    "9:A"
+   ],
+   "student": {
+    "2": "H",
+    "3": "H",
+    "4": "S 7-6",
+    "5": "S 7-6",
+    "6": "S 7-8",
+    "7": "S 7-6",
+    "8": "H",
+    "9": "A"
+   },
+   "expect": []
+  },
+  {
+   "id": "SU-L-K7-UP",
+   "description": "K7 (B-flat major, 3/4) with the upper voice delayed: 7-6, 4-3s, two unusable beats, a 4-5 retardation and a 9-10. The student leaves out the figures at beat 2 and calls beat 4 a harmony tone.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.31 A",
+    "Kennan pp.65-68"
+   ],
+   "kind": "label",
+   "key": "Bb major",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "cf": "D3 Eb3 G3 | A3 Bb3 A3 | D4 C4 F3 | Bb3",
+   "cpt": "D5 C5 Bb4 Eb5 D5 C5 F4 G4 A4 Bb4",
+   "labels": [
+    "2:S 7-6",
+    "3:S 4-3",
+    "4:U",
+    "5:S 4-3",
+    "6:S 4-3",
+    "7:U",
+    "8:S 4-5",
+    "9:S 9-10"
+   ],
+   "student": {
+    "2": "S",
+    "3": "S 4-3",
+    "4": "H",
+    "5": "S 4-3",
+    "6": "S 4-3",
+    "7": "U",
+    "8": "S 4-5",
+    "9": "S 9-10"
+   },
+   "expect": [
+    {
+     "rule": "SU.FIGURE",
+     "severity": "error",
+     "beat": 2
+    },
+    {
+     "rule": "SU.LABEL",
+     "severity": "error",
+     "beat": 4
+    }
+   ]
+  },
+  {
+   "id": "SU-C-K7-SPOT",
+   "description": "K7's 1:1 setting, a suspension asked for in the upper voice at beat 2: the D held over, a 7-6 (Workbook p.31 B).",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.31 B-C, p.32 D",
+    "Kennan pp.67-71"
+   ],
+   "kind": "create",
+   "key": "Bb major",
+   "metre": "3/4",
+   "cantus": "upper",
+   "basis": {
+    "upper": "D5 C5 Bb4 | Eb5 D5 C5 | F4 G4 A4 | Bb4",
+    "lower": "D3 Eb3 G3 | A3 Bb3 A3 | D4 C4 F3 | Bb3"
+   },
+   "task": {
+    "spots": [
+     [
+      "upper",
+      2
+     ]
+    ]
+   },
+   "upper": "D5 - - C5 Bb4 - Eb5 - D5 - C5 - F4 - G4 - A4 - Bb4",
+   "lower": "D3 - Eb3 - G3 - A3 - Bb3 - A3 - D4 - C4 - F3 - Bb3",
+   "expect": [],
+   "suspensions": [
+    "upper 2 7-6"
+   ]
+  },
+  {
+   "id": "SU-C-K7-WRONG-SPOT",
+   "description": "The same task, but the tie is made at beat 3: a good 4-3, but not where it was asked for.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.31 B-C, p.32 D",
+    "Kennan pp.67-71"
+   ],
+   "kind": "create",
+   "key": "Bb major",
+   "metre": "3/4",
+   "cantus": "upper",
+   "basis": {
+    "upper": "D5 C5 Bb4 | Eb5 D5 C5 | F4 G4 A4 | Bb4",
+    "lower": "D3 Eb3 G3 | A3 Bb3 A3 | D4 C4 F3 | Bb3"
+   },
+   "task": {
+    "spots": [
+     [
+      "upper",
+      2
+     ]
+    ]
+   },
+   "upper": "D5 - C5 - - Bb4 Eb5 - D5 - C5 - F4 - G4 - A4 - Bb4",
+   "lower": "D3 - Eb3 - G3 - A3 - Bb3 - A3 - D4 - C4 - F3 - Bb3",
+   "expect": [
+    {
+     "rule": "SU.SPOT",
+     "severity": "error",
+     "beat": 2
+    }
+   ],
+   "suspensions": [
+    "upper 3 4-3"
+   ]
+  },
+  {
+   "id": "SU-C-K8-BOTH",
+   "description": "K8 (F major): three suspensions asked for, some in each voice (Workbook p.31 C): 9-8 and 7-6 above, a 9-10 in the bass.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.31 B-C, p.32 D",
+    "Kennan pp.67-71"
+   ],
+   "kind": "create",
+   "key": "F major",
+   "metre": "4/4",
+   "cantus": "upper",
+   "basis": {
+    "upper": "C5 | A4 G4 F4 Bb4 | A4 D5 C5 Bb4 | A4 Bb4 G4 E4 | F4",
+    "lower": "E3 | F3 G3 A3 G3 | F3 Bb3 A3 Bb3 | C4 D4 Bb3 C4 | F3"
+   },
+   "task": {
+    "count": 3,
+    "both": true
+   },
+   "upper": "C5 - A4 - - G4 - F4 Bb4 - A4 - D5 - C5 - Bb4 - A4 - Bb4 - G4 - E4 - F4",
+   "lower": "E3 - F3 - G3 - A3 - - G3 F3 - Bb3 - A3 - Bb3 - C4 - D4 - Bb3 - C4 - F3",
+   "expect": [],
+   "suspensions": [
+    "upper 3 9-8",
+    "upper 4 7-6",
+    "lower 5 9-10"
+   ]
+  },
+  {
+   "id": "SU-C-K8-ONE-VOICE",
+   "description": "Three good suspensions, all in the upper voice.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.31 B-C, p.32 D",
+    "Kennan pp.67-71"
+   ],
+   "kind": "create",
+   "key": "F major",
+   "metre": "4/4",
+   "cantus": "upper",
+   "basis": {
+    "upper": "C5 | A4 G4 F4 Bb4 | A4 D5 C5 Bb4 | A4 Bb4 G4 E4 | F4",
+    "lower": "E3 | F3 G3 A3 G3 | F3 Bb3 A3 Bb3 | C4 D4 Bb3 C4 | F3"
+   },
+   "task": {
+    "count": 3,
+    "both": true
+   },
+   "upper": "C5 - A4 - - G4 - F4 Bb4 - - A4 D5 - C5 - Bb4 - A4 - Bb4 - G4 - E4 - F4",
+   "lower": "E3 - F3 - G3 - A3 - G3 - F3 - Bb3 - A3 - Bb3 - C4 - D4 - Bb3 - C4 - F3",
+   "expect": [
+    {
+     "rule": "SU.BOTH_VOICES",
+     "severity": "error",
+     "beat": 1
+    }
+   ],
+   "suspensions": [
+    "upper 3 9-8",
+    "upper 4 7-6",
+    "upper 6 4-3"
+   ]
+  },
+  {
+   "id": "SU-C-K8-SHORT",
+   "description": "One suspension where three were asked for.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.31 B-C, p.32 D",
+    "Kennan pp.67-71"
+   ],
+   "kind": "create",
+   "key": "F major",
+   "metre": "4/4",
+   "cantus": "upper",
+   "basis": {
+    "upper": "C5 | A4 G4 F4 Bb4 | A4 D5 C5 Bb4 | A4 Bb4 G4 E4 | F4",
+    "lower": "E3 | F3 G3 A3 G3 | F3 Bb3 A3 Bb3 | C4 D4 Bb3 C4 | F3"
+   },
+   "task": {
+    "count": 3
+   },
+   "upper": "C5 - A4 - - G4 F4 - Bb4 - A4 - D5 - C5 - Bb4 - A4 - Bb4 - G4 - E4 - F4",
+   "lower": "E3 - F3 - G3 - A3 - G3 - F3 - Bb3 - A3 - Bb3 - C4 - D4 - Bb3 - C4 - F3",
+   "expect": [
+    {
+     "rule": "SU.COUNT",
+     "severity": "error",
+     "beat": 1
+    }
+   ],
+   "suspensions": [
+    "upper 3 9-8"
+   ]
+  },
+  {
+   "id": "SU-C-K8-BAD-TIE",
+   "description": "A tie at beat 5 that is no suspension, retardation or retained chord tone (p.73 Ex.25a).",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.31 B-C, p.32 D",
+    "Kennan pp.67-71"
+   ],
+   "kind": "create",
+   "key": "F major",
+   "metre": "4/4",
+   "cantus": "upper",
+   "basis": {
+    "upper": "C5 | A4 G4 F4 Bb4 | A4 D5 C5 Bb4 | A4 Bb4 G4 E4 | F4",
+    "lower": "E3 | F3 G3 A3 G3 | F3 Bb3 A3 Bb3 | C4 D4 Bb3 C4 | F3"
+   },
+   "task": {
+    "count": 2
+   },
+   "upper": "C5 - A4 - - G4 F4 - - Bb4 A4 - D5 - C5 - Bb4 - A4 - Bb4 - G4 - E4 - F4",
+   "lower": "E3 - F3 - G3 - A3 - G3 - F3 - Bb3 - A3 - Bb3 - C4 - D4 - Bb3 - C4 - F3",
+   "expect": [
+    {
+     "rule": "TND.TIE.UNUSABLE",
+     "severity": "error",
+     "beat": 5
+    },
+    {
+     "rule": "SU.COUNT",
+     "severity": "error",
+     "beat": 1
+    }
+   ],
+   "suspensions": [
+    "upper 3 9-8"
+   ]
+  },
+  {
+   "id": "SU-C-K8-NOT-A-TIE",
+   "description": "A passing note added instead of a tie: this exercise changes the rhythm only by ties.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.31 B-C, p.32 D",
+    "Kennan pp.67-71"
+   ],
+   "kind": "create",
+   "key": "F major",
+   "metre": "4/4",
+   "cantus": "upper",
+   "basis": {
+    "upper": "C5 | A4 G4 F4 Bb4 | A4 D5 C5 Bb4 | A4 Bb4 G4 E4 | F4",
+    "lower": "E3 | F3 G3 A3 G3 | F3 Bb3 A3 Bb3 | C4 D4 Bb3 C4 | F3"
+   },
+   "task": {
+    "count": 1
+   },
+   "upper": "C5 Bb4 A4 - - G4 F4 - Bb4 - A4 - D5 - C5 - Bb4 - A4 - Bb4 - G4 - E4 - F4",
+   "lower": "E3 - F3 - G3 - A3 - G3 - F3 - Bb3 - A3 - Bb3 - C4 - D4 - Bb3 - C4 - F3",
+   "expect": [
+    {
+     "rule": "SU.NOT_A_TIE",
+     "severity": "error",
+     "beat": 1
+    }
+   ],
+   "suspensions": [
+    "upper 3 9-8"
+   ]
+  },
+  {
+   "id": "SU-C-K2-SEVEN-EIGHT",
+   "description": "K2: a 7-8 with the bass suspended, 'acceptable for use in student work' (p.69 Ex.18).",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.31 B-C, p.32 D",
+    "Kennan pp.67-71"
+   ],
+   "kind": "create",
+   "key": "A minor",
+   "metre": "3/4",
+   "cantus": "lower",
+   "basis": {
+    "upper": "E4 A4 C5 | B4 A4 B4 | A4 B4 G#4 | A4",
+    "lower": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2"
+   },
+   "task": {
+    "count": 1
+   },
+   "upper": "E4 - A4 - C5 - B4 - A4 - B4 - A4 - B4 - G#4 - A4",
+   "lower": "A2 - C3 - E3 - D3 - C3 - - B2 C3 - D3 - E3 - A2",
+   "expect": [],
+   "suspensions": [
+    "lower 6 7-8"
+   ]
+  },
+  {
+   "id": "SU-C-K4-CONSONANT",
+   "description": "K4: the bass held from D into a vi6 beat, a consonant 5-6: allowed, but 2nds and 7ths are 'somewhat more effective' (p.68).",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.31 B-C, p.32 D",
+    "Kennan pp.67-71"
+   ],
+   "kind": "create",
+   "key": "F major",
+   "metre": "4/2",
+   "cantus": "upper",
+   "basis": {
+    "upper": "A4 C5 Bb4 A4 | G4 F4 D4 E4 | F4",
+    "lower": "F3 C3 D3 C3 | Bb2 A2 Bb2 C3 | F2"
+   },
+   "task": {
+    "count": 1
+   },
+   "upper": "A4 - C5 - Bb4 - A4 - G4 - F4 - D4 - E4 - F4",
+   "lower": "F3 - C3 - D3 - - C3 Bb2 - A2 - Bb2 - C3 - F2",
+   "expect": [
+    {
+     "rule": "SU.CONSONANT",
+     "severity": "suggestion",
+     "beat": 4
+    }
+   ],
+   "suspensions": [
+    "lower 4 5-6"
+   ]
+  },
+  {
+   "id": "SU-C-K9-BOTH-AT-ONCE",
+   "description": "K9: both voices tied at beat 8, so the bass moves as the upper suspension resolves, which Kennan keeps out of two-voice work (p.71).",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.31 B-C, p.32 D",
+    "Kennan pp.67-71"
+   ],
+   "kind": "create",
+   "key": "G minor",
+   "metre": "4/2",
+   "cantus": "upper",
+   "basis": {
+    "upper": "D5 C5 Bb4 A4 | G4 Bb4 Eb5 D5 | C5 Bb4 A4 F#4 | G4",
+    "lower": "G3 A3 G3 A3 | Bb3 G3 C4 Bb3 | A3 Bb3 C4 D4 | G3"
+   },
+   "task": {
+    "count": 1
+   },
+   "upper": "D5 - C5 - Bb4 - A4 - G4 - Bb4 - Eb5 - - D5 C5 - Bb4 - A4 - F#4 - G4",
+   "lower": "G3 - A3 - G3 - A3 - Bb3 - G3 - C4 - - Bb3 A3 - Bb3 - C4 - D4 - G3",
+   "expect": [
+    {
+     "rule": "SU.CONSONANT",
+     "severity": "suggestion",
+     "beat": 8
+    },
+    {
+     "rule": "SU.CONSONANT",
+     "severity": "suggestion",
+     "beat": 8
+    },
+    {
+     "rule": "SU.MOVES",
+     "severity": "warning",
+     "beat": 8
+    },
+    {
+     "rule": "SU.MOVES",
+     "severity": "warning",
+     "beat": 8
+    }
+   ],
+   "suspensions": [
+    "lower 8 3-4",
+    "upper 8 3-2"
+   ]
+  },
+  {
+   "id": "SU-D-K1-THIRD",
+   "description": "Divided activity at four notes a beat on K1: D held into beat 3 (a 9th over C), then B, then the resolution C: a delayed resolution. Without SU.DELAYED it is an unusable tie.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.69 Ex.19",
+    "Workbook p.29"
+   ],
+   "kind": "delayed",
+   "key": "C major",
+   "metre": "4/4",
+   "pulse": 4,
+   "cantus": "upper",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+   },
+   "upper": "E5 D5 C5 - | D5 - - - | - B4 C5 - | G4 A4 - G4 | A4 B4 A4 G4 | F4 - G4 A4 | G4 - A4 - | B4 - - - | C5",
+   "lower": "E3 - D3 E3 | F3 E3 D3 E3 | C3 D3 C3 D3 | E3 - F3 G3 | F3 - G3 - | A3 G3 - F3 | E3 D3 E3 F3 | G3 F3 G3 D3 | C3",
+   "expectOff": [
+    {
+     "rule": "TND.TIE.UNUSABLE",
+     "severity": "error",
+     "beat": 3
+    }
+   ],
+   "expect": [],
+   "suspensions": [
+    "upper 3 9-8 delayed"
+   ]
+  },
+  {
+   "id": "SU-D-K1-UPWARD-FIRST",
+   "description": "D held into beat 3 moves up to E before falling to C: Kennan's Ex.19b, which 'must not be mistaken for' a retardation. Without SU.DELAYED it is read as one.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.69 Ex.19",
+    "Workbook p.29"
+   ],
+   "kind": "delayed",
+   "key": "C major",
+   "metre": "4/4",
+   "pulse": 4,
+   "cantus": "upper",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "lower": "E3 F3 C3 E3 | F3 A3 E3 G3 | C3"
+   },
+   "upper": "E5 D5 C5 - | D5 - - - | - E5 C5 - | G4 A4 - G4 | A4 B4 A4 G4 | F4 - G4 A4 | G4 - A4 - | B4 - - - | C5",
+   "lower": "E3 - D3 E3 | F3 E3 D3 E3 | C3 D3 C3 D3 | E3 - F3 G3 | F3 - G3 - | A3 G3 - F3 | E3 D3 E3 F3 | G3 F3 G3 D3 | C3",
+   "expectOff": [
+    {
+     "rule": "TN4.RETARDATION",
+     "severity": "suggestion",
+     "beat": 3
+    }
+   ],
+   "expect": [],
+   "suspensions": [
+    "upper 3 9-8 delayed"
+   ]
+  },
+  {
+   "id": "SU-T-K1-CHAIN",
+   "description": "K1's three-voice setting: a chain in the top voice, 4-3 then 9-8, each resolution held over as the next suspension (Workbook p.49 B).",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.49 A-B",
+    "Kennan pp.152-155, 160"
+   ],
+   "kind": "create3",
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - - D5 - C5 G4 - A4 - F4 - G4 - B4 - C5",
+    "middle": "C4 - G4 - E4 - C4 - C4 - D4 - C4 - D4 - E4",
+    "lower": "C3 - B2 - C3 - E3 - F3 - D3 - E3 - G3 - C3"
+   },
+   "edit": [
+    "upper",
+    "middle",
+    "lower"
+   ],
+   "task": {
+    "count": 2,
+    "chain": true
+   },
+   "expect": [
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "T3K.SUSP.TO_FIFTH",
+     "severity": "suggestion",
+     "beat": 2
+    }
+   ],
+   "suspensions": [
+    "upper 2 4-3",
+    "upper 3 9-8"
+   ],
+   "chains": [
+    "upper 2-3"
+   ]
+  },
+  {
+   "id": "SU-T-K1-NO-CHAIN",
+   "description": "Two suspensions, but not in a chain.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.49 A-B",
+    "Kennan pp.152-155, 160"
+   ],
+   "kind": "create3",
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - - D5 C5 - G4 - A4 - F4 - G4 - B4 - C5",
+    "middle": "C4 - G4 - E4 - C4 - C4 - D4 - - C4 D4 - E4",
+    "lower": "C3 - B2 - C3 - E3 - F3 - D3 - E3 - G3 - C3"
+   },
+   "edit": [
+    "upper",
+    "middle",
+    "lower"
+   ],
+   "task": {
+    "chain": true
+   },
+   "expect": [
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "T3K.SUSP.TO_FIFTH",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "SU.CHAIN",
+     "severity": "error",
+     "beat": 1
+    }
+   ],
+   "suspensions": [
+    "upper 2 4-3",
+    "middle 7 7-6"
+   ],
+   "chains": []
+  },
+  {
+   "id": "SU-T-K1-COUNT",
+   "description": "One 7-6 in the middle voice where several were asked for (Workbook p.49 C).",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.49 A-B",
+    "Kennan pp.152-155, 160"
+   ],
+   "kind": "create3",
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - A4 - F4 - G4 - B4 - C5",
+    "middle": "C4 - G4 - E4 - C4 - C4 - D4 - - C4 D4 - E4",
+    "lower": "C3 - B2 - C3 - E3 - F3 - D3 - E3 - G3 - C3"
+   },
+   "edit": [
+    "upper",
+    "middle",
+    "lower"
+   ],
+   "task": {
+    "count": 3
+   },
+   "expect": [
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "SU.COUNT",
+     "severity": "error",
+     "beat": 1
+    }
+   ],
+   "suspensions": [
+    "middle 7 7-6"
+   ],
+   "chains": []
+  },
+  {
+   "id": "SU-T-K1-DOUBLE",
+   "description": "A double suspension at beat 7: the top voice rises (a 9-10 retardation, like the asterisked ones of Ex.15) while the middle voice falls 7-6.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.49 A-B",
+    "Kennan pp.152-155, 160"
+   ],
+   "kind": "create3",
+   "profile": "kennan-tonal-1to1",
+   "key": "C major",
+   "metre": "4/4",
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "C4 G4 E4 C4 | C4 D4 C4 D4 | E4",
+    "lower": "C3 B2 C3 E3 | F3 D3 E3 G3 | C3"
+   },
+   "basis_cf": "upper",
+   "cf": "upper",
+   "pulse": 2,
+   "voices": {
+    "upper": "E5 - D5 - C5 - G4 - A4 - F4 - - G4 B4 - C5",
+    "middle": "C4 - G4 - E4 - C4 - C4 - D4 - - C4 D4 - E4",
+    "lower": "C3 - B2 - C3 - E3 - F3 - D3 - E3 - G3 - C3"
+   },
+   "edit": [
+    "upper",
+    "middle",
+    "lower"
+   ],
+   "task": {
+    "count": 2
+   },
+   "expect": [
+    {
+     "rule": "TN4.RETARDATION",
+     "severity": "suggestion",
+     "beat": 7
+    },
+    {
+     "rule": "TN3.MEL.REPEAT_MIDDLE",
+     "severity": "suggestion",
+     "beat": 5
+    }
+   ],
+   "suspensions": [
+    "middle 7 7-6",
+    "upper 7 9-10 up"
+   ],
+   "chains": []
+  },
+  {
+   "id": "SU-P-K1-MODEL",
+   "description": "A mixed-figure bass below K1 with four suspensions: 9-10, a 9-10 delayed by G (p.69), 7-8, 9-10.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.34 D",
+    "Kennan pp.69-75"
+   ],
+   "kind": "passage",
+   "cantus": "K1",
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "r+C4 -+B3 -+G3+A3:2 -+G3 | -+F3 -+E3 -+D3 G3 | C3",
+   "task": {
+    "count": 3
+   },
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TNF.STALL",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TNF.STALL",
+     "severity": "suggestion",
+     "beat": 5
+    }
+   ],
+   "expectOff": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TNF.STALL",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TNF.STALL",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "TND.TIE.UNUSABLE",
+     "severity": "error",
+     "beat": 3
+    }
+   ],
+   "suspensions": [
+    "cp 2 9-10",
+    "cp 3 9-10 delayed",
+    "cp 4 7-8",
+    "cp 5 9-10"
+   ]
+  },
+  {
+   "id": "SU-P-K1-FEW",
+   "description": "Stage VI's suspension fixture as a passage asked to hold three: it has one.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.34 D",
+    "Kennan pp.69-75"
+   ],
+   "kind": "passage",
+   "cantus": "K1",
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "C4:3+B3 A3:2+C4+D4 A3+G3 -:2+B3+A3 | C4+E3 -+D3 E3:2+C3 F3+G3+A3 | C3",
+   "task": {
+    "count": 3
+   },
+   "expect": [
+    {
+     "rule": "TN2.MEL.LEAP_TURN",
+     "severity": "suggestion",
+     "beat": 6
+    },
+    {
+     "rule": "SU.COUNT",
+     "severity": "error",
+     "beat": 1
+    }
+   ],
+   "suspensions": [
+    "cp 6 9-10"
+   ]
+  },
+  {
+   "id": "SU-P-K1-ORNAMENTED",
+   "description": "The resolution A heard first and ornamented by its upper neighbour before it returns (p.70 Ex.20): read as resolving at once, with or without SU.DELAYED.",
+   "provenance": "original",
+   "sources": [
+    "Workbook p.34 D",
+    "Kennan pp.69-75"
+   ],
+   "kind": "passage",
+   "cantus": "K1",
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "r+C4 -+B3 -+A3+B3+A3 -+G3 | -+F3 -+E3 -+D3 G3 | C3",
+   "task": {
+    "count": 3
+   },
+   "expect": [
+    {
+     "rule": "TND.TIE.LONGER",
+     "severity": "warning",
+     "beat": 4
+    },
+    {
+     "rule": "TNF.STALL",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TNF.STALL",
+     "severity": "suggestion",
+     "beat": 5
+    }
+   ],
+   "expectOff": [
+    {
+     "rule": "TND.TIE.LONGER",
+     "severity": "warning",
+     "beat": 4
+    },
+    {
+     "rule": "TNF.STALL",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TNF.STALL",
+     "severity": "suggestion",
+     "beat": 5
+    }
+   ],
+   "suspensions": [
+    "cp 2 9-10",
+    "cp 3 9-10",
+    "cp 4 7-8",
+    "cp 5 9-10"
+   ]
+  }
+ ]
+}

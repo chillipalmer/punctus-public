@@ -103,8 +103,9 @@ def perf(iv):
     return "5" if iv.simple == 5 else ("8" if iv.simple in (1, 8) else None)
 
 
-def analyse(key, metre, cf_bars, cpt, cf_position, fragment=False, pins=None, prefix=False):
-    """prefix: the first notes of an exercise, as entered (for the search); no cadence."""
+def analyse(key, metre, cf_bars, cpt, cf_position, fragment=False, pins=None, prefix=False, info=None):
+    """prefix: the first notes of an exercise, as entered (for the search); no cadence.
+    info: a dict that receives the beats and the best reading (tsu_reference.py labels from them)."""
     cf_all = [p for bar in cf_bars for p in bar]
     cf = cf_all[:len(cpt)] if prefix else cf_all
     n = len(cf)
@@ -179,6 +180,8 @@ def analyse(key, metre, cf_bars, cpt, cf_position, fragment=False, pins=None, pr
     for i in range(n - 1 if prefix else n):
         for rule, sev, detail in beat_rules(key, cf, beats, strength, cf_position, fragment, path, i, prefix):
             add(rule, sev, i + 1, detail)
+    if info is not None:
+        info.update(beats=beats, path=path, cf=cf)
     return F, [r.label if r else "?" for r in path]
 
 

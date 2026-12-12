@@ -87,7 +87,7 @@ The nine tonal fourth-species settings in `fixtures/fourth-species.json` that ke
 ## 8. Rules considered and not adopted
 
 * **Placement** (quarter-note suspensions on strong beats only, a preparation at least as long as the suspension, p.70 Ex.22): every suspension here is half a beat with a preparation of half a beat, which is Kennan's "eighth-note suspensions ... may occur on any beat" [I].
-* **Delayed and ornamented resolutions** (p.69 Ex.19, p.70 Ex.20) and **ties in 3:1 and 4:1** (pp.73–75): not in the one-note-per-beat model (Q91).
+* **Delayed and ornamented resolutions** (p.69 Ex.19, p.70 Ex.20) and **ties in 3:1 and 4:1** (pp.73–75): not in the one-note-per-beat model (Q91). They belong to the free stages: `rulebook-tonal-suspensions.md` §1 and §7.
 * **Preferring 2nds and 7ths** ("somewhat more effective than the others", p.68): a matter of quality, not a rule [P].
 
 ## 9. Open questions
