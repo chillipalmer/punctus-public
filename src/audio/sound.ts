@@ -1,19 +1,25 @@
 /**
- * Which sound plays the music: the synthesised tone, a sampled piano or a sampled violin. One
- * choice for the whole app (the exercises, the solutions and the Learn section's examples), kept
- * with the settings.
+ * Which sound plays the music: a sampled piano (the default), sampled section strings or the
+ * synthesised tone. One choice for the whole app (the exercises, the solutions and the Learn
+ * section's examples), kept with the settings.
  */
-export type Sound = "tone" | "piano" | "violin";
+export type Sound = "tone" | "piano" | "strings";
 
 export const SOUNDS: readonly (readonly [Sound, string])[] = [
-  ["tone", "Plain tone"],
   ["piano", "Piano"],
-  ["violin", "Violin"],
+  ["strings", "Strings"],
+  ["tone", "Plain tone"],
 ];
+
+export const DEFAULT_SOUND: Sound = "piano";
 
 export const isSound = (x: unknown): x is Sound => SOUNDS.some(([s]) => s === x);
 
-let current: Sound = "tone";
+/** A saved sound: the old solo violin became the strings; anything unknown, the default. */
+export const readSound = (x: unknown): Sound =>
+  x === "violin" ? "strings" : isSound(x) ? x : DEFAULT_SOUND;
+
+let current: Sound = DEFAULT_SOUND;
 const listeners = new Set<() => void>();
 
 export const getSound = (): Sound => current;

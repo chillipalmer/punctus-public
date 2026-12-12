@@ -19,10 +19,11 @@ describe("sampled instruments", () => {
   it("retune the nearest recording by at most two semitones inside the range", () => {
     for (let midi = noteMidi("A1"); midi <= noteMidi("C7"); midi++)
       expect(Math.abs(nearestSample("piano", midi).shift)).toBeLessThanOrEqual(2);
-    for (let midi = noteMidi("G3"); midi <= noteMidi("C7"); midi++)
-      expect(Math.abs(nearestSample("violin", midi).shift)).toBeLessThanOrEqual(2);
+    for (let midi = noteMidi("C2"); midi <= noteMidi("E6"); midi++)
+      expect(Math.abs(nearestSample("strings", midi).shift)).toBeLessThanOrEqual(2);
     expect(nearestSample("piano", 61)).toEqual({ note: "C4", shift: 1 });
-    // below the violin's G string: the G retuned downwards
-    expect(nearestSample("violin", noteMidi("D3"))).toEqual({ note: "G3", shift: -5 });
+    // the bass is played by the cellos, the treble by the violins
+    expect(nearestSample("strings", noteMidi("D3"))).toEqual({ note: "D3", shift: 0 });
+    expect(nearestSample("strings", noteMidi("Fs5"))).toEqual({ note: "G5", shift: -1 });
   });
 });

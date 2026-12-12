@@ -148,22 +148,24 @@ test("AC6: isolate voices and compare two versions at the same tempo", async ({ 
   await page.getByTestId("play").click();
 });
 
-test("plays with the chosen sound, and remembers it", async ({ page }) => {
+test("plays with the piano by default, then the chosen sound, and remembers it", async ({
+  page,
+}) => {
   await enter(page, ["A", "ArrowRight", "F"]);
   await fast(page);
-  await page.getByTestId("sound").first().selectOption("piano");
+  await expect(page.getByTestId("sound").first()).toHaveValue("piano");
   await page.getByTestId("play").click();
   await expect
     .poll(() => page.evaluate(() => window.__punctusAudio?.sound() ?? null), { timeout: 10_000 })
     .toBe("piano");
   await page.getByTestId("play").click();
+  await page.getByTestId("sound").first().selectOption("strings");
   await page.reload();
   await ready(page);
-  await expect(page.getByTestId("sound").first()).toHaveValue("piano");
-  await page.getByTestId("sound").first().selectOption("violin");
+  await expect(page.getByTestId("sound").first()).toHaveValue("strings");
   await page.getByTestId("play").click();
   await expect
     .poll(() => page.evaluate(() => window.__punctusAudio?.sound() ?? null), { timeout: 10_000 })
-    .toBe("violin");
+    .toBe("strings");
   await page.getByTestId("play").click();
 });

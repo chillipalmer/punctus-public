@@ -4,8 +4,9 @@
  * public/sounds (credits in docs/sound-credits.md) and load the first time the sound is chosen.
  *
  * - Piano: Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0), every minor third, A1 to C7.
- * - Violin: the tonejs-instruments violin (CC BY 3.0), G3 to C7. A note below the violin's G is
- *   the G retuned downwards.
+ * - Strings: the string sections of the VS Chamber Orchestra 2 Community Edition (CC0), C2 to D6:
+ *   cellos up to C4, violas D4 to A4, violins from C5, so each voice sounds in its section's
+ *   register. Built by tools/sounds/build_strings.py.
  */
 import type { Sound } from "./sound";
 
@@ -40,16 +41,15 @@ export const INSTRUMENTS: Record<SampledSound, Instrument> = {
     level: 2,
     release: 0.12,
   },
-  violin: {
+  strings: {
     notes: [
-      "G3",
-      "A3",
-      ...[4, 5, 6].flatMap((o) => ["C", "E", "G", "A"].map((n) => `${n}${o}`)),
-      "C7",
+      ...["C2", "E2", "G2", "B2", "D3", "F3", "A3", "C4"], // cellos
+      ...["D4", "F4", "A4"], // violas
+      ...["C5", "E5", "G5", "B5", "D6"], // violins
     ],
-    level: 1.6,
-    release: 0.1,
-    loop: [1.5, 5.6],
+    level: 1.4,
+    release: 0.15,
+    loop: [1.5, 5.0],
   },
 };
 

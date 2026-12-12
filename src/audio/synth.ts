@@ -1,12 +1,12 @@
 /**
  * The Web Audio side: a clear, organ-like synthesised timbre (a few sine partials, soft attack and
- * release) or a sampled piano or violin (samples.ts), and one gain node per voice, so volume, mute
+ * release) or sampled piano or strings (samples.ts), and one gain node per voice, so volume, mute
  * and solo change live without rescheduling.
  */
 import type { PlaybackEvent } from "./events";
 import { INSTRUMENTS, nearestSample, sampleUrl, type SampledSound } from "./samples";
 import type { Clock, SoundSource, Timer, Voice } from "./scheduler";
-import type { Sound } from "./sound";
+import { DEFAULT_SOUND, type Sound } from "./sound";
 
 export interface VoiceMix {
   volume: number;
@@ -33,7 +33,7 @@ export class WebAudioOut implements SoundSource, Clock {
   private readonly buses = new Map<string, GainNode>();
   private readonly wave: PeriodicWave;
   /** The sound new notes start with; a sampled one plays the tone until its recordings load. */
-  sound: Sound = "tone";
+  sound: Sound = DEFAULT_SOUND;
   /** The sound the last note started with (for tests). */
   lastSound: Sound | null = null;
   private readonly buffers = new Map<string, AudioBuffer>();
