@@ -17,7 +17,7 @@ import { tonalFixtureToScore } from "../model/tonalLoader";
 import { dividedFixtureToScore } from "../model/dividedLoader";
 import { kennan3FixtureToScore } from "../model/kennan3Loader";
 import { threeFixtureToScore } from "../model/threeLoader";
-import { fourFixtureToScore } from "../model/fourLoader";
+import { combinedFixtureToScore, fourFixtureToScore } from "../model/fourLoader";
 
 const STAMP = "1970-01-01T00:00:00.000Z";
 const VALUE5: Record<string, number> = { "1": 8, "2.": 6, "2": 4, "4": 2, "8": 1 };
@@ -254,17 +254,26 @@ export function fourExampleScore(ex: Example): Score {
   const t = ex.four;
   if (!t) throw new RangeError(`${ex.id} is not a four-voice example`);
   const [soprano = "", alto = "", tenor = "", bass = ""] = ex.voices.map((v) => v.notes);
-  const score = fourFixtureToScore({
+  const base = {
     id: ex.id,
     description: ex.caption,
     profile: t.profile,
     final: t.final,
-    species: t.species ?? 1,
     cf: t.cantus,
-    ...(t.moving ? { moving: t.moving } : {}),
     voices: { soprano, alto, tenor, bass },
     ...(t.fragment ? { fragment: true } : {}),
-  });
+  };
+  const score =
+    t.halves && t.quarters && t.moving
+      ? combinedFixtureToScore({
+          ...base,
+          species: { [t.halves]: 2, [t.quarters]: 3, [t.moving]: 4 },
+        })
+      : fourFixtureToScore({
+          ...base,
+          species: t.species ?? 1,
+          ...(t.moving ? { moving: t.moving } : {}),
+        });
   return {
     ...score,
     id: `learn-${ex.id}`,

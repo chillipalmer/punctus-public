@@ -130,6 +130,10 @@ export interface ExerciseContext {
   /** Mixed values (rulebook-three-voice-mixed.md, Fux Fig.134), with species 3: the voice in half
    * notes; `movingVoiceId` is then the voice in quarters and the third is the cantus. */
   halvesVoiceId?: VoiceId;
+  /** Four voices, the species combined (rulebook-four-voice-combined.md, Fux Fig.204), with
+   * species 4: the voice in quarters; `halvesVoiceId` is the voice in half notes, `movingVoiceId`
+   * the voice in ligatures, and the fourth is the cantus. */
+  quartersVoiceId?: VoiceId;
   fragment: boolean;
   practiceMode: "guided" | "traditional" | "examination" | "exploration";
   instructions: { text: string; lessonConstraints?: LessonConstraint[] };

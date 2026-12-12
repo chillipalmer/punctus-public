@@ -32,7 +32,7 @@ import {
   lesson144,
   lesson145,
 } from "./unit13";
-import { lesson151, lesson152, lesson153, lesson154, lesson155 } from "./unit15";
+import { lesson151, lesson152, lesson153, lesson154, lesson155, lesson156 } from "./unit15";
 import { lesson21, lesson22, lesson23, lesson24, lesson31, lesson32 } from "./units23";
 
 export type LessonStatus = "draft" | "reviewed";
@@ -147,6 +147,10 @@ export interface Example {
     final: Step;
     species?: 2 | 3 | 4 | 5;
     moving?: "soprano" | "alto" | "tenor" | "bass";
+    /** The species combined (Fig.204): the half-note and quarter parts; `moving` holds the
+     * ligatures. */
+    halves?: "soprano" | "alto" | "tenor" | "bass";
+    quarters?: "soprano" | "alto" | "tenor" | "bass";
     fragment?: boolean;
   };
   /** The motion between each pair of bars (two voices). Checked by the tests. */
@@ -592,7 +596,7 @@ export const UNITS: Unit[] = [
     title: "Four voices",
     blurb:
       "Fux's species in four voices: which note to double, hidden fifths in the inner voices rather than the outer, and one voice moving in each later species.",
-    lessons: [lesson151, lesson152, lesson153, lesson154, lesson155],
+    lessons: [lesson151, lesson152, lesson153, lesson154, lesson155, lesson156],
   },
   {
     id: 10,

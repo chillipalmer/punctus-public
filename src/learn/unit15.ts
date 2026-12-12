@@ -1,6 +1,6 @@
 /**
  * Four voices after Fux (docs/rulebook-four-voice.md; Gradus Part III, Mann pp.109-140): one
- * lesson per species. Fux's figures are public domain, checked note by note against Mann's
+ * lesson per species, and one on the species combined (rulebook-four-voice-combined.md). Fux's figures are public domain, checked note by note against Mann's
  * pages (fixtures/four-voice.json). The tests prove that each example raises exactly the
  * findings listed.
  */
@@ -271,4 +271,76 @@ export const lesson155: Lesson = {
   ],
   drills: [CLASSES],
   sources: ["Fux, trans. Mann pp.134–136, Figs.200–203 (fifth species in four voices)"],
+};
+
+const FIG204 = {
+  soprano:
+    "A4/2 D5/2 | C5/2 A4/2 | B4/2 C5/2 | D5/2 D4/2 | Bb4/2 G4/2 | A4/2 F4/2 | C5/2 A4/2 | Bb4/2 G4/2 | A4/2 F4/2 | G4/2 E4/2 | F#4/1",
+  alto: "D4/4 E4/4 F4/4 G4/4 | A4/4 G4/4 F4/4 A4/4 | G4/4 F4/4 E4/4 G4/4 | F4/4 D4/4 F4/4 E4/4 | D4/4 C4/4 Bb3/4 D4/4 | F4/4 G4/4 A4/4 F4/4 | E4/4 D4/4 C4/4 A3/4 | D4/4 C4/4 Bb3/4 G3/4 | C4/4 Bb3/4 A3/4 D4/4 | E4/4 E3/4 F3/4 G3/4 | A3/1",
+  tenor:
+    "r/2 A3/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 Bb3/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 F4/2 | ~/2 E4/2 | ~/2 D4/2 | ~/2 C#4/2 | D4/1",
+};
+const COMBINED = {
+  cantus: "bass",
+  profile: "fux-literal",
+  final: "D",
+  moving: "tenor",
+  halves: "soprano",
+  quarters: "alto",
+} as const;
+
+export const lesson156: Lesson = {
+  id: "15.6",
+  title: "The species combined",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "Fux ends the four-voice species by setting three of them against the cantus at once: half notes, quarters and ligatures (p.137). Each voice keeps the rules of its own species against the cantus, as it was taught separately.",
+        four(
+          "ex-15.6-fig204",
+          "Fux's Fig.204: the cantus in the bass, ligatures in the tenor, quarters in the alto and half notes in the soprano.",
+          [FIG204.soprano, FIG204.alto, FIG204.tenor, FUX_D_BASS_CF],
+          COMBINED,
+          [
+            "MEL.CLIMAX.REPEATED",
+            "MEL.FLAT.MIXED",
+            "MEL.LEAP.OUTLINE_NO_TURN",
+            "MEL.LEAP.RUN",
+            "MEL.STEPWISE.SHARE",
+            "T4.CLOSE.MAJOR_THIRD",
+          ],
+          "good",
+        ),
+        "The moving voices must also agree with each other. Where two of them strike together they make a consonant chord; a quarter or half note may pass by step against another voice's held note; and a tied note that is dissonant against any voice falls a step.",
+        four(
+          "ex-15.6-struck",
+          "Fig.204 with one note changed: in bar 4 the soprano's second half is A4, struck together with the tenor's B-flat3, a seventh between two moving voices though each agrees with the cantus.",
+          [
+            FIG204.soprano.replace("D5/2 D4/2", "D5/2 A4/2"),
+            FIG204.alto,
+            FIG204.tenor,
+            FUX_D_BASS_CF,
+          ],
+          COMBINED,
+          [
+            "MEL.CLIMAX.REPEATED",
+            "MEL.FLAT.MIXED",
+            "MEL.LEAP.OUTLINE_NO_TURN",
+            "MEL.LEAP.RUN",
+            "T4.CLOSE.MAJOR_THIRD",
+            "T4C.VERT.STRUCK",
+          ],
+          "faulty",
+        ),
+      ],
+    },
+  ],
+  summary: [
+    "Each voice keeps its own species against the cantus.",
+    "Moving voices that strike together agree; against a held note only passing notes clash.",
+    "A dissonant ligature falls a step against every voice.",
+  ],
+  drills: [CLASSES],
+  sources: ["Fux, trans. Mann pp.137–139, Fig.204 (the species combined)"],
 };

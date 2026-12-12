@@ -6,7 +6,7 @@
  * fixtures/*-species.json, and library.test.ts keeps the two in step.
  */
 import type { Voice4 } from "../counterpoint/four/params";
-import { fourFixtureToScore } from "../model/fourLoader";
+import { combinedFixtureToScore, fourFixtureToScore } from "../model/fourLoader";
 import {
   fifthFixtureToScore,
   fixtureToScore,
@@ -59,6 +59,10 @@ export interface HistoricalModel {
   four?: {
     cf: Voice4;
     moving?: Voice4;
+    /** The species combined (Fig.204): the voices in half notes and in quarters; `moving` is
+     * then the voice in ligatures. */
+    halves?: Voice4;
+    quarters?: Voice4;
     soprano: string;
     alto: string;
     tenor: string;
@@ -2122,17 +2126,22 @@ export function modelCitation(m: HistoricalModel): string {
 /** The model as a read-only score. */
 export function modelScore(m: HistoricalModel): Score {
   if (m.four) {
-    const { cf, moving, ...voices } = m.four;
-    const score = fourFixtureToScore({
+    const { cf, moving, halves, quarters, ...voices } = m.four;
+    const base = {
       id: m.id,
       description: `${authorOf(m)}, ${m.figure}`,
       profile: "fux-literal",
       final: m.final,
-      species: m.species,
       cf,
-      ...(moving ? { moving } : {}),
       voices,
-    });
+    };
+    const score =
+      halves && quarters && moving
+        ? combinedFixtureToScore({
+            ...base,
+            species: { [halves]: 2, [quarters]: 3, [moving]: 4 },
+          })
+        : fourFixtureToScore({ ...base, species: m.species, ...(moving ? { moving } : {}) });
     // the staves of the exercise it sits beside (src/library/four.ts)
     const CLEF = { soprano: "treble", alto: "treble", tenor: "treble-8vb", bass: "bass" } as const;
     return {

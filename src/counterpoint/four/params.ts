@@ -34,6 +34,20 @@ export interface Params4 {
   quarter_run: Sev;
   /** T4.CROSS_RELATION into the cadence's raised leading tone (Fig.203 bars 8-9, Q160). */
   cross_relation_lt: Sev;
+  /** The species combined (rulebook-four-voice-combined.md §5, Fig.204): two moving voices
+   * struck together on a dissonance (T4C.VERT.STRUCK). */
+  combined_struck_dissonance: Sev;
+  /** T4C.VERT.HELD: a note dissonant against another moving voice's held note. */
+  combined_held_dissonance: Sev;
+  /** T4C.SUSP.RESOLUTION: a tie dissonant against a voice struck under it, not resolving down. */
+  combined_susp_resolution: Sev;
+  /** T4C.PERFECT.STRUCK, saved by a skip of `combined_struck_save_leap` in the faster voice. */
+  combined_struck_perfects: Sev;
+  combined_struck_save_leap: number;
+  /** The least share of interior bars with the full triad on one of the first three quarters. */
+  combined_triad_share: number;
+  /** MEL.FLAT.MIXED in a moving voice lowered to this severity ("" = unchanged, Q163). */
+  combined_flat_mixed: Sev | "";
 }
 
 const FUX_3V = PROFILES_3V["fux-literal"] as Params3;
@@ -55,6 +69,13 @@ const FUX_LITERAL_4V: Params4 = {
   penult_whole: "info",
   quarter_run: "suggestion",
   cross_relation_lt: "suggestion",
+  combined_struck_dissonance: "error",
+  combined_held_dissonance: "error",
+  combined_susp_resolution: "error",
+  combined_struck_perfects: "error",
+  combined_struck_save_leap: 3,
+  combined_triad_share: 0.8,
+  combined_flat_mixed: "suggestion",
 };
 
 /** strict: Fux's near perfects in four-voice quarters (Figs.182 bar 8, 184 bar 7) are warnings. */
@@ -75,6 +96,9 @@ const STRICT_4V: Params4 = {
   penult_whole: "suggestion",
   quarter_run: "warning",
   cross_relation_lt: "warning",
+  // as the two-voice rule gives it (t4c_reference: "" = unchanged); named so the selector can
+  // offer it
+  combined_flat_mixed: "warning",
 };
 
 /** The profiles that judge four voices, by profile id (rulebook-four-voice.md §5, Q166). */

@@ -73,8 +73,9 @@ import { floridPinOptions, floridRatio, isFlorid } from "../counterpoint/tonal/f
 import { isSync, syncPinOptions } from "../counterpoint/tonal/fourthScore";
 import { eventsInBeat, isDivided } from "../counterpoint/tonal/dividedScore";
 import { isThree, movingPart, partOf } from "../counterpoint/three/score";
-import { isFour, movingPart4, partOf4 } from "../counterpoint/four/score";
+import { combinedParts4, isFour, movingPart4, partOf4 } from "../counterpoint/four/score";
 import { fourModelFor } from "../library/four";
+import { fourCombinedModelFor } from "../library/fourCombined";
 import { eventsInBeat3, isKennan3 } from "../counterpoint/three/kennanScore";
 import type { K3Stage } from "../library/threeKennan";
 import { pinOptions3 } from "../counterpoint/three/pins";
@@ -346,42 +347,49 @@ export function Workspace({
     ? partOf4(state.score, state.score.context?.cantusVoiceId ?? "")
     : null;
   const fourMoving = fourCantus ? movingPart4(state.score) : null;
+  const combined4 = combinedParts4(state.score);
   const model =
     state.score.frame.kind === "key"
       ? null
-      : fourCantus
-        ? fourModelFor(
-            work.current.source,
-            fourCantus,
-            (state.score.context?.species ?? 1) as 1 | MovingSpecies,
-            fourMoving,
-          )
-        : threeCantus
-          ? state.score.context?.halvesVoiceId && threeMoving
-            ? threeMixedModelFor(work.current.source, threeCantus, threeMoving)
-            : threeMoving &&
-                typeof state.score.context?.species === "number" &&
-                state.score.context.species > 1
-              ? threeSpeciesModelFor(
+      : combined4
+        ? fourCombinedModelFor(work.current.source, {
+            part: combined4.cf,
+            halves: combined4.halves,
+            quarters: combined4.quarters,
+          })
+        : fourCantus
+          ? fourModelFor(
+              work.current.source,
+              fourCantus,
+              (state.score.context?.species ?? 1) as 1 | MovingSpecies,
+              fourMoving,
+            )
+          : threeCantus
+            ? state.score.context?.halvesVoiceId && threeMoving
+              ? threeMixedModelFor(work.current.source, threeCantus, threeMoving)
+              : threeMoving &&
+                  typeof state.score.context?.species === "number" &&
+                  state.score.context.species > 1
+                ? threeSpeciesModelFor(
+                    work.current.source,
+                    threeCantus,
+                    state.score.context.species as MovingSpecies,
+                    threeMoving,
+                  )
+                : threeModelFor(work.current.source, threeCantus)
+            : exerciseKind === "above" || exerciseKind === "below"
+              ? (modelsFor(
                   work.current.source,
-                  threeCantus,
-                  state.score.context.species as MovingSpecies,
-                  threeMoving,
-                )
-              : threeModelFor(work.current.source, threeCantus)
-          : exerciseKind === "above" || exerciseKind === "below"
-            ? (modelsFor(
-                work.current.source,
-                Number(state.score.context?.species ?? 1),
-                exerciseKind,
-                isTernary(state.score),
-              )[0] ?? null)
-            : exerciseKind === "elaborate" &&
-                elabCantus &&
-                (elabSide === "above" || elabSide === "below")
-              ? (modelsFor(elabCantus, Number(state.score.context?.species ?? 2), elabSide)[0] ??
-                null)
-              : null;
+                  Number(state.score.context?.species ?? 1),
+                  exerciseKind,
+                  isTernary(state.score),
+                )[0] ?? null)
+              : exerciseKind === "elaborate" &&
+                  elabCantus &&
+                  (elabSide === "above" || elabSide === "below")
+                ? (modelsFor(elabCantus, Number(state.score.context?.species ?? 2), elabSide)[0] ??
+                  null)
+                : null;
   const [viewingModel, setViewingModel] = useState(false);
   // an exercise that links the species: the frame or passage it works from (link.ts)
   const link = useMemo(() => linkOf(state.score), [state.score]);
@@ -821,8 +829,13 @@ export function Workspace({
 
   // the layout follows the committed score so the staves do not jump while dragging
   // a reduce exercise is laid out at the passage's width, so its bars line up with the passage
+  // the species combined is laid out for its quarters
   const layoutSpecies =
-    link?.id === "link.passage" ? link.params.species : state.score.context?.species;
+    link?.id === "link.passage"
+      ? link.params.species
+      : combined4
+        ? 3
+        : state.score.context?.species;
   const layout = useMemo(() => {
     const space = 10;
     return layoutScore(state.score, {
@@ -1020,6 +1033,12 @@ export function Workspace({
     if (four) {
       const at = `in the ${fourCantus ?? "bass"}`;
       const sp = state.score.context?.species;
+      if (combined4)
+        return {
+          eyebrow: "Species counterpoint · Four voices",
+          title: "The species combined in four voices",
+          sub: `The cantus ${at}, half notes in the ${combined4.halves}, quarters in the ${combined4.quarters}, ligatures in the ${combined4.ligatures} (Fux, Fig.204)`,
+        };
       if (fourMoving && (sp === 2 || sp === 3 || sp === 4 || sp === 5)) {
         const name = ["", "", "Second", "Third", "Fourth", "Fifth"][sp];
         const what = ["", "", "half notes", "quarters", "ligatures", "a florid line"][sp];
@@ -1206,7 +1225,10 @@ export function Workspace({
           ...(threeMoving ? { moving: threeMoving } : {}),
           ...(fourCantus ? { part4: fourCantus } : {}),
           ...(fourMoving ? { moving4: fourMoving } : {}),
-          ...(state.score.context?.halvesVoiceId ? { mixed: true } : {}),
+          ...(combined4
+            ? { combined4: { halves: combined4.halves, quarters: combined4.quarters } }
+            : {}),
+          ...(state.score.context?.halvesVoiceId && !combined4 ? { mixed: true } : {}),
           ...(kennan3
             ? {
                 k3: (/-k3-(\w+)$/.exec(state.score.context?.exerciseId ?? "")?.[1] ??
@@ -1304,6 +1326,22 @@ export function Workspace({
               {fifth && button("Half", { type: "set-duration", eighths: 4 }, "Half note (2)")}
               {fifth && button("Quarter", { type: "set-duration", eighths: 2 }, "Quarter note (4)")}
               {fifth && button("Eighth", { type: "set-duration", eighths: 1 }, "Eighth note (8)")}
+              {four &&
+                fourth &&
+                !combined4 &&
+                button(
+                  "Divide",
+                  { type: "set-duration", eighths: 4 },
+                  "Divide a whole note of a whole-note voice into two halves (2)",
+                )}
+              {four &&
+                fourth &&
+                !combined4 &&
+                button(
+                  "Join",
+                  { type: "set-duration", eighths: 8 },
+                  "Join the two halves of a bar into one whole note (1)",
+                )}
               {divided &&
                 button("Rest", { type: "toggle-rest" }, "Rest or note at the start of bar 1 (R)")}
               {divided &&

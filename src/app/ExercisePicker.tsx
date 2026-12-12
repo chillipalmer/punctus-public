@@ -39,6 +39,7 @@ import { judgesThree, type Voice3 } from "../counterpoint/three/params";
 import { CANTUS_AT, threeOffered, threeVoiceExercise } from "../library/three";
 import { judgesFour, type Voice4 } from "../counterpoint/four/params";
 import { CANTUS_AT4, fourOffered, fourVoiceExercise } from "../library/four";
+import { fourCombinedExercise, fourCombinedOffered } from "../library/fourCombined";
 import { threeSpeciesExercise, threeSpeciesOffered } from "../library/threeSpecies";
 import { threeMixedExercise, threeMixedOffered } from "../library/threeMixed";
 import {
@@ -207,6 +208,8 @@ export function ExercisePicker({
     /** Four voices (rulebook-four-voice.md): the cantus part and, in species 2-5, the moving one. */
     part4?: Voice4;
     moving4?: Voice4;
+    /** Four voices, the species combined (Fux Fig.204): the half-note and quarter parts. */
+    combined4?: { halves: Voice4; quarters: Voice4 };
     /** Three voices in species 2-5: the voice that moves (with mixed values, the quarters). */
     moving?: Voice3;
     /** Three voices with mixed values (Fux Fig.134): quarters, half notes and the cantus. */
@@ -242,6 +245,10 @@ export function ExercisePicker({
   const [part4, setPart4] = useState<Voice4>(initial?.part4 ?? "soprano");
   const [moving4, setMoving4] = useState<Voice4>(initial?.moving4 ?? "alto");
   const four = fourOk && voices === 4;
+  // the species combined (rulebook-four-voice-combined.md): half notes, quarters and ligatures
+  const [combined4, setCombined4] = useState<boolean>(initial?.combined4 !== undefined);
+  const [halves4, setHalves4] = useState<Voice4>(initial?.combined4?.halves ?? "soprano");
+  const [quarters4, setQuarters4] = useState<Voice4>(initial?.combined4?.quarters ?? "alto");
   const [part, setPart] = useState<Voice3>(initial?.part ?? "upper");
   const [moving, setMoving] = useState<Voice3>(initial?.moving ?? "middle");
   const [mixed, setMixed] = useState<boolean>(initial?.mixed ?? false);
@@ -260,7 +267,8 @@ export function ExercisePicker({
         : floridRatios(e, e.kennan?.[0] ?? "above").includes(ratio as FloridRatio));
   const offered = libraryFor(profile?.id).filter((e) =>
     four
-      ? fourOffered(e, profile?.id).length > 0
+      ? fourOffered(e, profile?.id).length > 0 ||
+        (combined4 && fourCombinedOffered(e, profile?.id).length > 0)
       : three
         ? tonal && k3 !== "1:1"
           ? kennan3Stages(e.id).includes(k3)
@@ -489,10 +497,13 @@ export function ExercisePicker({
     pt: Voice4 = part4,
     sp: Species = species,
     mv: Voice4 = moving4,
+    cmb: boolean = combined4,
   ) => {
     setMessage(null);
     const e = findCantus(src);
     if (!e || !profile) return;
+    if (cmb && loadCombined4(src, pt)) return;
+    if (combined4) setCombined4(false);
     const all = fourOffered(e, profile.id);
     const inPart = all.filter((c) => c.part === pt);
     const pool = inPart.length ? inPart : all;
@@ -510,6 +521,37 @@ export function ExercisePicker({
       kind: "above",
       source: e.id,
     });
+  };
+
+  const loadFourPlain = (src: string, pt: Voice4, sp: Species, mv: Voice4 = moving4) =>
+    loadFour(src, pt, sp, mv, false);
+
+  /** A combined exercise on a cantus: the cantus in `pt`, half notes in `h`, quarters in `q`, or
+   * the nearest arrangement offered. */
+  const loadCombined4 = (
+    src: string,
+    pt: Voice4 = part4,
+    h: Voice4 = halves4,
+    q: Voice4 = quarters4,
+  ) => {
+    setMessage(null);
+    const e = findCantus(src);
+    if (!e || !profile) return false;
+    const all = fourCombinedOffered(e, profile.id);
+    const inPart = all.filter((c) => c.part === pt);
+    const pool = inPart.length ? inPart : all;
+    const c =
+      pool.find((x) => x.halves === h && x.quarters === q) ??
+      pool.find((x) => x.halves === h) ??
+      pool.find((x) => x.quarters === q) ??
+      pool[0];
+    if (!c) return false;
+    if (c.part !== part4) setPart4(c.part);
+    if (c.halves !== halves4) setHalves4(c.halves);
+    if (c.quarters !== quarters4) setQuarters4(c.quarters);
+    setCombined4(true);
+    onLoad({ score: fourCombinedExercise(e, c, profile.id), kind: "above", source: e.id });
+    return true;
   };
 
   const load = async (
@@ -794,7 +836,7 @@ export function ExercisePicker({
                       );
                       const src = fits.some((x) => x.id === source) ? source : (fits[0]?.id ?? "");
                       if (src !== source) setSource(src);
-                      loadFour(src, part4, 1, moving4);
+                      loadFourPlain(src, part4, 1, moving4);
                     } else if (n === 3) {
                       if (tonal) setSpecies(1);
                       setTernary(false);
@@ -965,7 +1007,14 @@ export function ExercisePicker({
                   name="four-cantus-part"
                   value={pt}
                   checked={part4 === pt}
-                  disabled={!entry || !fourOffered(entry, profile?.id).some((c) => c.part === pt)}
+                  disabled={
+                    !entry ||
+                    !(
+                      combined4
+                        ? fourCombinedOffered(entry, profile?.id)
+                        : fourOffered(entry, profile?.id)
+                    ).some((c) => c.part === pt)
+                  }
                   onChange={() => {
                     setPart4(pt);
                     loadFour(source, pt);
@@ -987,7 +1036,7 @@ export function ExercisePicker({
                   type="radio"
                   name="four-species"
                   value={sp}
-                  checked={species === sp}
+                  checked={species === sp && !combined4}
                   disabled={
                     !(
                       entry &&
@@ -998,17 +1047,78 @@ export function ExercisePicker({
                   }
                   onChange={() => {
                     setSpecies(sp);
-                    loadFour(source, part4, sp);
+                    setCombined4(false);
+                    loadFourPlain(source, part4, sp);
                   }}
                 />
                 <span aria-hidden="true">{ROMAN[sp]}</span>
                 <span className="visually-hidden">{SPECIES_NAME[sp]}</span>
               </label>
             ))}
+            <label title="The species combined: half notes, quarters and ligatures at once (Fux, Fig.204)">
+              <input
+                type="radio"
+                name="four-species"
+                value="combined"
+                data-testid="four-combined"
+                checked={combined4}
+                disabled={
+                  !(entry && fourCombinedOffered(entry, profile?.id).some((c) => c.part === part4))
+                }
+                onChange={() => {
+                  setSpecies(4);
+                  loadCombined4(source, part4);
+                }}
+              />
+              <span aria-hidden="true">Mix</span>
+              <span className="visually-hidden">
+                The species combined: half notes, quarters and ligatures
+              </span>
+            </label>
           </div>
         </fieldset>
       )}
-      {four && counterpoint && species > 1 && (
+      {four && counterpoint && combined4 && (
+        <>
+          {(["halves", "quarters"] as const).map((which) => (
+            <fieldset key={which} className="field side" data-testid={`four-${which}-part`}>
+              <legend className="eyebrow">
+                {which === "halves" ? "Half notes in" : "Quarters in"}
+              </legend>
+              <div className="seg">
+                {(["soprano", "alto", "tenor", "bass"] as const).map((v) => {
+                  const h = which === "halves" ? v : halves4;
+                  const q = which === "quarters" ? v : quarters4;
+                  return (
+                    <label
+                      key={v}
+                      title={`${which === "halves" ? "Half notes" : "Quarters"} in the ${v}`}
+                    >
+                      <input
+                        type="radio"
+                        name={`four-${which}-part`}
+                        value={v}
+                        checked={(which === "halves" ? halves4 : quarters4) === v}
+                        disabled={
+                          !(
+                            entry &&
+                            fourCombinedOffered(entry, profile?.id).some(
+                              (c) => c.part === part4 && c.halves === h && c.quarters === q,
+                            )
+                          )
+                        }
+                        onChange={() => loadCombined4(source, part4, h, q)}
+                      />
+                      {v[0]?.toUpperCase()}
+                    </label>
+                  );
+                })}
+              </div>
+            </fieldset>
+          ))}
+        </>
+      )}
+      {four && counterpoint && species > 1 && !combined4 && (
         <fieldset className="field side" data-testid="four-moving-part">
           <legend className="eyebrow">Moving voice</legend>
           <div className="seg">
@@ -1030,7 +1140,7 @@ export function ExercisePicker({
                   }
                   onChange={() => {
                     setMoving4(mv);
-                    loadFour(source, part4, species, mv);
+                    loadFourPlain(source, part4, species, mv);
                   }}
                 />
                 {mv[0]?.toUpperCase()}

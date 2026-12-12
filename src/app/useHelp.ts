@@ -15,7 +15,8 @@ import { dividedAnswer, floridAnswer } from "../library/kennan";
 import { libraryAnswer, loadLibraryAnswers } from "../library/libraryAnswers";
 import { threeAnswer } from "../library/three";
 import { fourAnswer, fourKept } from "../library/four";
-import { isFour } from "../counterpoint/four/score";
+import { fourCombinedAnswer, fourCombinedKept } from "../library/fourCombined";
+import { isCombined4, isFour } from "../counterpoint/four/score";
 import { threeSpeciesAnswer } from "../library/threeSpecies";
 import { threeMixedAnswer } from "../library/threeMixed";
 import { isThree } from "../counterpoint/three/score";
@@ -127,7 +128,8 @@ export function useSolutions(score: Score, asked: boolean): Pending<RankedSoluti
     }
     if (isFour(score)) {
       // four voices: the answer Punctus keeps (or Fux's own) first, then the solver's
-      const answer = fourAnswer(score);
+      const combined = isCombined4(score);
+      const answer = combined ? fourCombinedAnswer(score) : fourAnswer(score);
       if (r === "idle" || r === undefined || !answer) return r;
       const remarks = analyse(answer).findings.filter((f) => f.severity !== "info").length;
       const same = (x: RankedSolution) =>
@@ -138,7 +140,9 @@ export function useSolutions(score: Score, asked: boolean): Pending<RankedSoluti
           score: answer,
           preference: 0,
           remarks,
-          note: fourKept(score) ? "Punctus's answer, every voice" : "Fux's own setting",
+          note: (combined ? fourCombinedKept(score) : fourKept(score))
+            ? "Punctus's answer, every voice"
+            : "Fux's own setting",
         },
         ...(r ?? []).filter((x) => !same(x)),
       ];

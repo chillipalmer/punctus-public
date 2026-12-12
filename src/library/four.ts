@@ -148,7 +148,7 @@ export function fourVoiceExercise(
   const stamp = new Date(0).toISOString();
   const metre = { beats: 2, beatUnit: rat(1, 2) };
   const text = mv
-    ? `Write the ${others.join(" and the ")} in whole notes, and in the ${mv} ${HOW4[species as MovingSpecies]}. Use full triads on the notes that carry each bar's harmony, the fourth voice doubling one of their notes; begin and end on the final in the bass, and let two voices close by step onto the final. Press V to move to the next voice.`
+    ? `Write the ${others.join(" and the ")} in whole notes, and in the ${mv} ${HOW4[species as MovingSpecies]}. Use full triads on the notes that carry each bar's harmony, the fourth voice doubling one of their notes; begin and end on the final in the bass, and let two voices close by step onto the final.${species === 4 || species === 5 ? " Where the harmony needs it, a whole note may be divided into two halves (2; 1 joins them again), as Fux allows here." : ""} Press V to move to the next voice.`
     : `Write the ${others.slice(0, -1).join(", the ")} and the ${others.at(-1) as string}, one whole note against each cantus note. Each chord is a triad with one note doubled (by preference the octave, else the third); begin and end on the final in the bass, and let two voices close by step onto the final. Press V to move to the next voice.`;
   return {
     schemaVersion: SCHEMA_VERSION,
@@ -189,6 +189,7 @@ export function fourModelFor(
         m.cantusId === cantusId &&
         m.species === species &&
         m.four?.cf === part &&
+        !m.four.quarters &&
         (species === 1 || m.four?.moving === moving),
     ) ?? null
   );
