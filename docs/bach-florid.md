@@ -155,10 +155,12 @@ practice's beat-level settings were:
 exercises. Bach's voice is given and Bach's line is the answer. Two voices come first, three
 voices after the three-voice work.
 
+Step 1 of this plan is `rulebook-bach-florid.md` (2026-12-12).
+
 ## 5. Open questions
 
 | # | Question | Facts | Proposal | Status |
 |---|---|---|---|---|
-| Q199 | ★ Build a Bach florid mode for Bach practice? | Under today's checkers, none of Bach's 8-bar two-voice passages passes (section 2), and no severity table fixes it (section 3). | Build it in steps: harmony and non-harmonic tone model first (research PR with corpus pass rates), then settings and notation, then the exercises; three voices after. | Owner to decide |
+| Q199 | ★ Build a Bach florid mode for Bach practice? | Under today's checkers, none of Bach's 8-bar two-voice passages passes (section 2), and no severity table fixes it (section 3). | Build it in steps: harmony and non-harmonic tone model first (research PR with corpus pass rates), then settings and notation, then the exercises; three voices after. | Decided by the project owner (2026-12-12): build it in steps |
 | Q200 | How are rests inside a line read? | 9% of two-voice beats have a rest; Kennan's checkers allow only an opening rest. | Model rests (the line breaks; no melodic or parallel rule across the rest) rather than reading them as held notes. | Proposal |
 | Q201 | What pass rate counts as "Bach passes"? | Encodings have some errors, and Bach has rare true exceptions (the WTC I/10 octaves). | 90% of 8-bar passages clean, with the rest listed and explained one by one, as the masters' exceptions were. | Proposal |

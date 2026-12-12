@@ -1,0 +1,191 @@
+{
+  "version": "0.1.0",
+  "profile": "bach-practice",
+  "notes": "Bach florid exercises (rulebook-bach-florid.md): two florid voices in tnf_reference.py's beat notation (beats separated by spaces, the notes of a beat joined by '+' and sharing it equally unless weighted, '-' holds the note before, 'r' an opening rest; the last beat is the final), 'written' names the student's voice, 'harmony' gives Bach's harmony as chord symbols, one per beat, read by bf_reference.read and not yet checked by hand (Q203). Passages from Craig Sapp's encodings via the Bach-corpus; his permission covers Punctus. Reading choices (docs/bach-florid.md section 1): 2/2 in quarter beats, a rest of up to a beat read as the note before held. Checked by tools/bf_reference.py.",
+  "fixtures": [
+    {
+      "id": "BF-I5-3",
+      "description": "Invention 5, BWV 776, bb.3-10: Bach's lower voice given, his upper voice as the answer.",
+      "provenance": "Bach",
+      "sources": [
+        "BWV 776, bb.3-10",
+        "Craig Sapp's encoding (Bach-corpus)"
+      ],
+      "key": "Eb major",
+      "metre": "4/4",
+      "written": "upper",
+      "lower": "Eb3+Eb4+D4+C4 D4+Eb4+C4+D4 Bb3+Eb4+D4+C4 Bb3+C4+Ab3+Bb3 | G3+C4+Bb3+Ab3 G3+Ab3+F3+G3 C3+Bb3+A3+G3 A3+Bb3+G3+A3 | Bb3:2+Bb2+A2 Bb2+C3 D3 Eb3 | -:2+C3+Bb2 C3+D3 Eb3 F3 | D3+G3 F3+Eb3 D3+Eb3+F3+Eb3 D3+C3 | Bb2+D3 F3+Ab3 -+F3+G3+Ab3 Bb3+Ab3 | G3+Ab3+G3+F3 G3+Ab3+F3+G3 Eb3+Eb4+Db4+Eb4 C4+Db4+Bb3+C4 | Ab3+Bb3+Ab3+G3 Ab3+Bb3+G3+Ab3 F3+F4+Eb4+F4 D4+Eb4+C4+D4 | Bb3",
+      "upper": "G4+C5 Bb4+Ab4 G4+Ab4+Bb4+Ab4 G4+F4 | Eb4+G4 Bb4+Eb5 -+C5+D5+Eb5 F5+Eb5 | D5+Eb5+D5+C5 D5+Eb5+C5+D5 Bb4+Bb5+A5+Bb5 G5+A5+F5+G5 | Eb5+G5+F5+G5 Eb5+F5+D5+Eb5 C5+Bb5+A5+G5 A5+Bb5+G5+A5 | Bb4+Bb5+A5+G5 A5+Bb5+G5+A5 F5+Bb5+Ab5+G5 F5+G5+Eb5+F5 | D5+G5+F5+Eb5 D5+Eb5+C5+D5 F4+Eb5+D5+C5 D5+Eb5+C5+D5 | Eb5:2+Bb4+Ab4 Bb4+C5 Db5 Eb5 | -:2+C5+Bb4 C5+D5 Eb5 F5 | F5",
+      "harmony": "Cm Bb Gm Gm | Eb Eb F7 F7 | Bb Bb Bb Eb | Cm Cm Cm F | Gm F Bb Bb | Bb7 Bb7 Bb7 Bb7 | Eb7 Eb7 Eb7 Eb7 | Ab Ab Db Bb | Bb",
+      "expect": []
+    },
+    {
+      "id": "BF-I8-3",
+      "description": "Invention 8, BWV 779, bb.3-10: Bach's lower voice given, his upper voice as the answer.",
+      "provenance": "Bach",
+      "sources": [
+        "BWV 779, bb.3-10",
+        "Craig Sapp's encoding (Bach-corpus)"
+      ],
+      "key": "F major",
+      "metre": "3/4",
+      "written": "upper",
+      "lower": "F4:2+E4+D4 C4+D4+C4+Bb3 A3+Bb3+A3+G3 | F3+A3 C4+A3 F4+C4 | A4+C5+Bb4+C5 A4+C5+Bb4+C5 A4+C5+Bb4+C5 | F4+A4+G4+A4 F4+A4+G4+A4 F4+A4+G4+A4 | D4+F4+E4+F4 D4+F4+E4+F4 D4+F4+E4+F4 | B3+G3 C4+G3 E4+C4 | F4+G4+F4+E4 D4+E4+D4+C4 B3+C4+B3+A3 | G3:2+C4+B3 A3+B3+A3+G3 F3+G3+F3+E3 | D3",
+      "upper": "F4+A4 C5+A4 F5+C5 | A5+C6+Bb5+C6 A5+C6+Bb5+C6 A5+C6+Bb5+C6 | F5+A5+G5+A5 F5+A5+G5+A5 F5+A5+G5+A5 | D5+F5+E5+F5 D5+F5+E5+F5 D5+F5+E5+F5 | B4+G4 D5+B4 F5+D5 | G5+A5+G5+F5 E5+F5+E5+D5 C5+D5+C5+Bb4 | A4:2+D5+C5 B4+C5+B4+A4 G4+A4+G4+F4 | E4+F4+E4+D4 C4:2+C5+B4 C5+E4 | F4",
+      "harmony": "F F F | F F F | F F F | Dm Dm Dm | G7 G7 Dm | G C Am | Dm G G | C C C | Bb",
+      "expect": [
+        {
+          "rule": "BF.PARALLEL.BEAT",
+          "severity": "suggestion",
+          "beat": 2
+        }
+      ]
+    },
+    {
+      "id": "BF-I11-3",
+      "description": "Invention 11, BWV 782, bb.3-10: Bach's lower voice given, his upper voice as the answer.",
+      "provenance": "Bach",
+      "sources": [
+        "BWV 782, bb.3-10",
+        "Craig Sapp's encoding (Bach-corpus)"
+      ],
+      "key": "D minor",
+      "metre": "4/4",
+      "written": "upper",
+      "lower": "G3+D3+E3+F#3 G3+A3+Bb3+G3 A3+G3+F3+E3 D3+C4+Bb3+A3 | G3+F3+Eb3+D3 C3+Bb3+A3+G3 D4+C4+Bb3+D4 C4+Bb3+A3+C4 | Bb3+A3+G3+A3 Bb3+C4+D4+Bb3 C4+Eb3 F3+F2 | Bb2+Bb3 A3+D4 Bb3+G3 A3+A2 | D2+A2+B2+C#3 D3+E3+F3+D3 E3+D3+C#3+B2 A2+G3+F3+E3 | D3+C3+B2+A2 G2+F3+E3+D3 A3+G3+F3+A3 G3+F3+E3+G3 | F3+E3+D3+F3 E3+D3+C#3+E3 D3+E3+F3+D3 G3+A3+Bb3+G3 | C#4+A3+B3+C#4 D4+F3+G3+A3 Bb3+E3+F3+G3 A3+A2 | D3",
+      "upper": "Bb4+A4+G4+A4 Bb4+C5+D5+E5 F5+D5 -+D5 | Eb5+D5+C5+D5 Eb5+E5 F5+E5+D5+E5 F5+F#5 | G5:2+D5+C5 D5+Eb5+F5+D5 Eb5+D5+C5+Bb4 A4+G5+F5+Eb5 | D5+C5+D5+E5 F5+G5+A5+F5 G5+F5+E5+D5 C#5+Bb5+A5+G5 | F5 -+G5+A5+Bb5 C#5+D5+E5+D5 C#5+C5 | B4+C5+D5+C5 B4+Bb4 A4+D5 -+C#5 | A4+F5 -+E5 A4+A5 -+G5 | -:2+F5+E5 F5+D5+E5+C#5 D5:3+E5 E5:3+D5 | D5",
+      "harmony": "Gm Gm Dm Dm | Cm Cm Bb F | Gm Bb F F | Bb Dm Gm A | Dm Dm A A | G G Dm Gm | Dm A Dm Gm | C#dim Dm Bb Am | Bb",
+      "expect": []
+    },
+    {
+      "id": "BF-I9-1",
+      "description": "Invention 9, BWV 780, bb.1-8: Bach's upper voice given, his lower voice as the answer.",
+      "provenance": "Bach",
+      "sources": [
+        "BWV 780, bb.1-8",
+        "Craig Sapp's encoding (Bach-corpus)"
+      ],
+      "key": "F minor",
+      "metre": "3/4",
+      "written": "lower",
+      "lower": "F2+F3 -+G3+Ab3+G3 F3+Eb3+Db3+C3 | Bb2+G3 -+Ab3+Bb3+Ab3 G3+F3+E3+D3 | C3+D3+E3+F3 G3+Ab3+Bb3+G3 F3+E3+F3+E3 | F3 -+C3+D3+E3 F3+G3+Ab3+Bb3 | C4+Bb3+Ab3+G3 Ab3+F3 Db4 | -+C4+Bb3+A3 Bb3+G3 E4 | -+F4+G4+Ab4 Bb4:2+G4+E4 Db4+C4 | Bb3+Ab3+G3+Ab3 Bb3+Db4+C4+Bb3 Ab3+G3+F3+E3 | Ab3",
+      "upper": "C5+Bb4+Ab4+G4 Ab4+F4 Db5 | -+C5+Bb4+A4 Bb4+G4 E5 | -+F5+G5+Ab5 Bb5:2+G5+E5 Db5+C5 | Bb4+Ab4+G4+Ab4 Bb4+Db5+C5+Bb4 Ab4+G4+F4+E4 | Ab4+F5 -+G5+Ab5+G5 F5+Eb5+Db5+C5 | Bb4+G5 -+Ab5+Bb5+Ab5 G5+F5+E5+D5 | C5+D5+E5+F5 G5+Ab5+Bb5+G5 F5+E5+F5+E5 | F5+C5 -+Bb4+Ab4+G4 F4+E4+Ab4+G4 | C5",
+      "harmony": "Fm Fm Bbm | Gdim Gm C | C Gm Bbm | Bb7 Bb7 Bb7 | Fm Fm Bbm | Gdim Gm C | C Gm Bbm | Bb7 Bb7 Bb7 | Ab",
+      "expect": []
+    },
+    {
+      "id": "BF-I15-3",
+      "description": "Invention 15, BWV 786, bb.3-10: Bach's lower voice given, his upper voice as the answer.",
+      "provenance": "Bach",
+      "sources": [
+        "BWV 786, bb.3-10",
+        "Craig Sapp's encoding (Bach-corpus)"
+      ],
+      "key": "D major",
+      "metre": "4/4",
+      "written": "upper",
+      "lower": "F#2:2+F#3+E#3 F#3+C#3 D3+C#3 F#3+C#3 | C#3+B2 G#3+B2 B2:2+A2+G#2 A2+B2 | C#3+B2 C#3+C#2 F#2:3+G#2 A2+B2+G#2+A2 | B2+C#3+B2+G#2 A2+B2+A2+F#2 G#2+A2+G#2+F#2 E#2+G#2+F#2+E#2 | F#2:2+F#3+E#3 F#3+C#3 D3:2+D4+C#4 D4+E4+D4+A#3 | B3+A3 G3+F#3 E3+E2 F#2+G2 | A2+G3 F#3+E3 D3+D2 E2+F#2 | G2+G3 F#3+B3 E3+A3 D3+D4 | D4",
+      "upper": "F#4 -+A4+G#4+A4 B4+C#5+B4+G#4 A4+B4+A4+F#4 | G#4+A4+G#4+F#4 E#4+G#4+F#4+E#4 C#5:2+F#4+E#4 F#4+A4+G#4+B4 | A4+B4+C#5+D5 G#4:3+F#4 F#4:2+F#5+E#5 F#5+C#5 | D5+C#5 F#5+C#5 C#5+B4 G#5+B4 | B4:2+A4+G#4 A4+B4+A4+E#4 F#4:2+F#5+E5 F#5+C#5 | D5+E5+D5+B4 E5+B4+F#5+B4 G5+A5+G5+E5 A5+E5+B5+D5 | C#5+D5+C#5+A4 D5+A4+E5+A4 F#5+G5+F#5+D5 G5+D5+A5+D5 | B5+C6+B5+E5 A5+B5+A5+D5 G5+A5+G5+C#5 F#5+G5+F#5+D5 | E5",
+      "harmony": "F#m F#m Bm F#m | C# E#dim C# C# | A C# F#m F#m | Bm F#m C#7 C#7 | Bm F#m Bm Bm | Bm Em Em Bm7 | A D Bm Em7 | Em7 Bm A7 Bm | Bm",
+      "expect": []
+    },
+    {
+      "id": "BF-AF-Duo-9",
+      "description": "Art of Fugue, Canon alla Duodecima, bb.9-16: Bach's upper voice given, his lower voice as the answer.",
+      "provenance": "Bach",
+      "sources": [
+        "BWV 1080/18, bb.9-16",
+        "Craig Sapp's encoding (Bach-corpus)"
+      ],
+      "key": "A minor",
+      "metre": "4/4",
+      "written": "lower",
+      "lower": "D3 - A2+B2+A2 G#2+A2+B2 | C3+A2 B2+C3 D3+E3 F#3+G#3 | A3+G3 F3+E3 D3 -+E3 | F3+E3 D3+C3 B2+C3 D3+B2 | G#2+A2 B2+E2 E3+C3 D3+E3 | F#2+A2 D3 G#2+B2 E3 | A2+C3 D3+E3 F3+D3 C3+B2 | C3 F3 D3 E3 | F3",
+      "upper": "A4+B4+A4 G#4+A4+B4 C5+D5+C5 B4+C5+D5 | E5 - -+D5 C5+B4 | C5 - -+B4 A4+G#4 | A4 B4+C5 D5+E5 F5 | F5 G#4 -+E4 F#4+G#4 | A4+G#4 F#4+E4 B4+G#4 F#4+E4 | C5+B4 A4 -+F5 E5+D#5 | E5+C5 B4+A4 C5+B4 A4+G#4 | A4",
+      "harmony": "Dm Dm Am E | Am Am Bm Bm | Dm7 Dm7 Dm7 Dm7 | F Bm Bdim Bdim | Bdim7 E E Bm | D D E E | Am Dm Dm Am | Am Bdim D7 Am | F",
+      "expect": [],
+      "reading": "2/2 read in quarter beats"
+    },
+    {
+      "id": "BF-I5-3-CLASH",
+      "description": "Invention 5, BWV 776, bb.3-10, with a student's mistake (clash) put into the upper voice at beat 17.",
+      "provenance": "original",
+      "sources": [
+        "BWV 776, bb.3-10",
+        "Craig Sapp's encoding (Bach-corpus)"
+      ],
+      "key": "Eb major",
+      "metre": "4/4",
+      "written": "upper",
+      "lower": "Eb3+Eb4+D4+C4 D4+Eb4+C4+D4 Bb3+Eb4+D4+C4 Bb3+C4+Ab3+Bb3 | G3+C4+Bb3+Ab3 G3+Ab3+F3+G3 C3+Bb3+A3+G3 A3+Bb3+G3+A3 | Bb3:2+Bb2+A2 Bb2+C3 D3 Eb3 | -:2+C3+Bb2 C3+D3 Eb3 F3 | D3+G3 F3+Eb3 D3+Eb3+F3+Eb3 D3+C3 | Bb2+D3 F3+Ab3 -+F3+G3+Ab3 Bb3+Ab3 | G3+Ab3+G3+F3 G3+Ab3+F3+G3 Eb3+Eb4+Db4+Eb4 C4+Db4+Bb3+C4 | Ab3+Bb3+Ab3+G3 Ab3+Bb3+G3+Ab3 F3+F4+Eb4+F4 D4+Eb4+C4+D4 | Bb3",
+      "upper": "G4+C5 Bb4+Ab4 G4+Ab4+Bb4+Ab4 G4+F4 | Eb4+G4 Bb4+Eb5 -+C5+D5+Eb5 F5+Eb5 | D5+Eb5+D5+C5 D5+Eb5+C5+D5 Bb4+Bb5+A5+Bb5 G5+A5+F5+G5 | Eb5+G5+F5+G5 Eb5+F5+D5+Eb5 C5+Bb5+A5+G5 A5+Bb5+G5+A5 | Eb4 A5+Bb5+G5+A5 F5+Bb5+Ab5+G5 F5+G5+Eb5+F5 | D5+G5+F5+Eb5 D5+Eb5+C5+D5 F4+Eb5+D5+C5 D5+Eb5+C5+D5 | Eb5:2+Bb4+Ab4 Bb4+C5 Db5 Eb5 | -:2+C5+Bb4 C5+D5 Eb5 F5 | F5",
+      "harmony": "Cm Bb Gm Gm | Eb Eb F7 F7 | Bb Bb Bb Eb | Cm Cm Cm F | Gm F Bb Bb | Bb7 Bb7 Bb7 Bb7 | Eb7 Eb7 Eb7 Eb7 | Ab Ab Db Bb | Bb",
+      "expect": [
+        {
+          "rule": "BF.NHT.UNEXPLAINED",
+          "severity": "error",
+          "beat": 17
+        }
+      ]
+    },
+    {
+      "id": "BF-I11-3-PARALLEL",
+      "description": "Invention 11, BWV 782, bb.3-10, with a student's mistake (parallel) put into the upper voice at beat 10.",
+      "provenance": "original",
+      "sources": [
+        "BWV 782, bb.3-10",
+        "Craig Sapp's encoding (Bach-corpus)"
+      ],
+      "key": "D minor",
+      "metre": "4/4",
+      "written": "upper",
+      "lower": "G3+D3+E3+F#3 G3+A3+Bb3+G3 A3+G3+F3+E3 D3+C4+Bb3+A3 | G3+F3+Eb3+D3 C3+Bb3+A3+G3 D4+C4+Bb3+D4 C4+Bb3+A3+C4 | Bb3+A3+G3+A3 Bb3+C4+D4+Bb3 C4+Eb3 F3+F2 | Bb2+Bb3 A3+D4 Bb3+G3 A3+A2 | D2+A2+B2+C#3 D3+E3+F3+D3 E3+D3+C#3+B2 A2+G3+F3+E3 | D3+C3+B2+A2 G2+F3+E3+D3 A3+G3+F3+A3 G3+F3+E3+G3 | F3+E3+D3+F3 E3+D3+C#3+E3 D3+E3+F3+D3 G3+A3+Bb3+G3 | C#4+A3+B3+C#4 D4+F3+G3+A3 Bb3+E3+F3+G3 A3+A2 | D3",
+      "upper": "Bb4+A4+G4+A4 Bb4+C5+D5+E5 F5+D5 -+D5 | Eb5+D5+C5+D5 Eb5+E5 F5+E5+D5+E5 F5+F#5 | G5:2+D5+C5 F5 G5 A4+G5+F5+Eb5 | D5+C5+D5+E5 F5+G5+A5+F5 G5+F5+E5+D5 C#5+Bb5+A5+G5 | F5 -+G5+A5+Bb5 C#5+D5+E5+D5 C#5+C5 | B4+C5+D5+C5 B4+Bb4 A4+D5 -+C#5 | A4+F5 -+E5 A4+A5 -+G5 | -:2+F5+E5 F5+D5+E5+C#5 D5:3+E5 E5:3+D5 | D5",
+      "harmony": "Gm Gm Dm Dm | Cm Cm Bb F | Gm Bb F F | Bb Dm Gm A | Dm Dm A A | G G Dm Gm | Dm A Dm Gm | C#dim Dm Bb Am | Bb",
+      "expect": [
+        {
+          "rule": "BF.NHT.UNEXPLAINED",
+          "severity": "error",
+          "beat": 11
+        },
+        {
+          "rule": "BF.PARALLEL",
+          "severity": "error",
+          "beat": 11
+        },
+        {
+          "rule": "BF.PARALLEL.BEAT",
+          "severity": "warning",
+          "beat": 11
+        }
+      ]
+    },
+    {
+      "id": "BF-I8-3-CHROMATIC",
+      "description": "Invention 8, BWV 779, bb.3-10, with a student's mistake (chromatic) put into the upper voice at beat 23.",
+      "provenance": "original",
+      "sources": [
+        "BWV 779, bb.3-10",
+        "Craig Sapp's encoding (Bach-corpus)"
+      ],
+      "key": "F major",
+      "metre": "3/4",
+      "written": "upper",
+      "lower": "F4:2+E4+D4 C4+D4+C4+Bb3 A3+Bb3+A3+G3 | F3+A3 C4+A3 F4+C4 | A4+C5+Bb4+C5 A4+C5+Bb4+C5 A4+C5+Bb4+C5 | F4+A4+G4+A4 F4+A4+G4+A4 F4+A4+G4+A4 | D4+F4+E4+F4 D4+F4+E4+F4 D4+F4+E4+F4 | B3+G3 C4+G3 E4+C4 | F4+G4+F4+E4 D4+E4+D4+C4 B3+C4+B3+A3 | G3:2+C4+B3 A3+B3+A3+G3 F3+G3+F3+E3 | D3",
+      "upper": "F4+A4 C5+A4 F5+C5 | A5+C6+Bb5+C6 A5+C6+Bb5+C6 A5+C6+Bb5+C6 | F5+A5+G5+A5 F5+A5+G5+A5 F5+A5+G5+A5 | D5+F5+E5+F5 D5+F5+E5+F5 D5+F5+E5+F5 | B4+G4 D5+B4 F5+D5 | G5+A5+G5+F5 E5+F5+E5+D5 C5+D5+C5+Bb4 | A4:2+D5+C5 B4+C5+B4+A4 G4+A4+G4+F4 | E4+F4+E4+D4 C#4 C5+E4 | F4",
+      "harmony": "F F F | F F F | F F F | Dm Dm Dm | G7 G7 Dm | G C Am | Dm G G | C C C | Bb",
+      "expect": [
+        {
+          "rule": "BF.NHT.UNEXPLAINED",
+          "severity": "error",
+          "beat": 23
+        },
+        {
+          "rule": "BF.PARALLEL.BEAT",
+          "severity": "suggestion",
+          "beat": 2
+        }
+      ]
+    }
+  ]
+}
