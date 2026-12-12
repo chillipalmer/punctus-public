@@ -1,5 +1,5 @@
 {
- "version": "0.1.0",
+ "version": "0.2.0",
  "profile": "kennan-tonal-1to1",
  "notes": "Chromatic tonal 2:1 (Kennan ch.5), two voices. Format as tonal-florid.json, plus 'chromatic': true. Checked by tools/tn2_reference.py (docs/rulebook-tonal-chromatic.md). All fixtures are original.",
  "changelog": [
@@ -7,6 +7,11 @@
    "version": "0.1.0",
    "date": "2026-12-11",
    "change": "First chromatic 2:1 set: KC1 and KC4 (D minor, Neapolitan) models, spelling, cross relation, resolution."
+  },
+  {
+   "version": "0.2.0",
+   "date": "2026-12-11",
+   "change": "Kept 3:1 and 4:1 answers for the remaining chromatic cantus (C3-KC3, C3-KC6, C3-KC7, C3-KC8, C3-KC9, C3-KC10, C4-KC2, C4-KC3, C4-KC4, C4-KC5, C4-KC6, C4-KC7, C4-KC8, C4-KC9, C4-KC10)."
   }
  ],
  "fixtures": [
@@ -493,6 +498,261 @@
     }
    ],
    "analysis": "I6 IV6 V6 V42/V V6 vi6 ii7 V6 V I"
+  },
+  {
+   "id": "C3-KC3-3TO1-ANSWER",
+   "description": "3:1 below KC3 (G major, original): the answer Punctus keeps, found by a search seeded from the kept 1:1 and 2:1 answers (I ii I6 IV V65/IV IV I6 V/V V6 V43 I V I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "G major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "ratio": 3,
+   "chromatic": true,
+   "cf": "B4 C5 D5 E5 | F5 E5 D5 C#5 | D5 C5 B4 A4 | G4",
+   "cpt": "G3 B3 C4 A3 B3 C4 B3 A3 G3 C4 D4 C4 B3 A3 G3 C4 A3 G3 B3 A3 G3 A3 G3 A3 F#3 A3 G3 A3 F#3 E3 G3 B3 C4 D4 C4 D4 G3",
+   "expect": [],
+   "analysis": "I ii I6 IV V65/IV IV I6 V/V V6 V43 I V I"
+  },
+  {
+   "id": "C3-KC6-3TO1-ANSWER",
+   "description": "3:1 above KC6 (D major, original): the answer Punctus keeps, found by a search seeded from the kept 1:1 and 2:1 answers (I V65/IV IV V65/V V IV6 V65/vi vi ii ii6 V V7 I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "D major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "ratio": 3,
+   "chromatic": true,
+   "cf": "D3 F#3 G3 G#3 | A3 B3 A#3 B3 | E3 G3 A3 A2 | D3",
+   "cpt": "A4 B4 A4 C5 A4 G4 B4 D5 C#5 D5 B4 C#5 A4 E4 D4 G4 D4 C#4 E4 D4 F#4 E4 D4 C#4 E4 D4 F#4 E4 G4 F#4 E4 D4 C#4 E4 F#4 G4 F#4",
+   "expect": [],
+   "analysis": "I V65/IV IV V65/V V IV6 V65/vi vi ii ii6 V V7 I"
+  },
+  {
+   "id": "C3-KC7-3TO1-ANSWER",
+   "description": "3:1 below KC7 (E minor, original): the answer Punctus keeps, found by a search seeded from the kept 1:1 and 2:1 answers (i ii°7 III V42/V V6 i VII VI V i).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "E minor",
+   "metre": "3/4",
+   "cfPosition": "upper",
+   "ratio": 3,
+   "chromatic": true,
+   "cf": "B4 C5 B4 | A#4 B4 G4 | F#4 E4 D#4 | E4",
+   "cpt": "E3 F#3 E3 F#3 E3 F#3 G3 D3 C3 E3 F#3 D3 D#3 A#2 B2 C#3 D#3 E3 D3 C#3 D3 C3 D3 C3 B2 E3 F#3 E3",
+   "expect": [],
+   "analysis": "i ii°7 III V42/V V6 i VII VI V i"
+  },
+  {
+   "id": "C3-KC8-3TO1-ANSWER",
+   "description": "3:1 above KC8 (Bb major, original): the answer Punctus keeps, found by a search seeded from the kept 1:1 and 2:1 answers (I I6 IV V65/V V ii43 V65/vi vi ii ii6 I64 V I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "Bb major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "ratio": 3,
+   "chromatic": true,
+   "cf": "Bb2 D3 Eb3 E3 | F3 G3 F#3 G3 | C3 Eb3 F3 F2 | Bb2",
+   "cpt": "F4 Eb4 F4 Eb4 F4 D4 G4 Bb4 A4 Bb4 G4 F4 A4 Bb4 C5 G4 Bb4 C5 B4 C5 A4 Bb4 A4 D5 Bb4 C5 A4 G4 F4 Eb4 D4 Eb4 D4 E4 F4 C4 D4",
+   "expect": [],
+   "analysis": "I I6 IV V65/V V ii43 V65/vi vi ii ii6 I64 V I"
+  },
+  {
+   "id": "C3-KC9-3TO1-ANSWER",
+   "description": "3:1 below KC9 (G minor, original): the answer Punctus keeps, found by a search seeded from the kept 1:1 and 2:1 answers (i IV6 i V42/iv iv6 III ii°42 V/V V6 vii°65/V V6 V i).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "G minor",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "ratio": 3,
+   "chromatic": true,
+   "cf": "D5 C5 Bb4 B4 | C5 D5 Eb5 C#5 | D5 Bb4 A4 F#4 | G4",
+   "cpt": "G3 F3 Eb3 E3 F3 E3 G3 E3 F#3 F3 Eb3 D3 Eb3 D3 G3 Bb3 F3 F#3 G3 A3 Bb3 A3 G3 F3 F#3 G3 A3 E3 F#3 E3 F#3 F3 Eb3 D3 G3 A3 G3",
+   "expect": [],
+   "analysis": "i IV6 i V42/iv iv6 III ii°42 V/V V6 vii°65/V V6 V i"
+  },
+  {
+   "id": "C3-KC10-3TO1-ANSWER",
+   "description": "3:1 below KC10 (A major, original): the answer Punctus keeps, found by a search seeded from the kept 1:1 and 2:1 answers (I vii°6 V6/iii iii ii vii°42/ii V/ii ii6 V I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "A major",
+   "metre": "3/4",
+   "cfPosition": "upper",
+   "ratio": 3,
+   "chromatic": true,
+   "cf": "C#5 D5 D#5 | E5 F#5 E5 | A#4 B4 G#4 | A4",
+   "cpt": "A3 D4 C#4 B3 C#4 G#3 B#3 C#4 G#3 C#4 B3 C#4 B3 A3 B3 G3 G#3 E3 F#3 E3 F#3 D3 E3 D3 E3 F#3 E3 A3",
+   "expect": [],
+   "analysis": "I vii°6 V6/iii iii ii vii°42/ii V/ii ii6 V I"
+  },
+  {
+   "id": "C4-KC2-4TO1-ANSWER",
+   "description": "4:1 above KC2 (A minor, original): the answer Punctus keeps, found by a search seeded from the kept 1:1 and 2:1 answers (i ii° III iv V65/V V III iv V7 i).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "ratio": 4,
+   "chromatic": true,
+   "cf": "A3 B3 C4 | D4 D#4 E4 | C4 D4 E4 | A3",
+   "cpt": "E5 F#5 G#5 A5 E5 D5 E5 D5 F5 E5 F#5 G#5 A5 G5 F#5 F5 A5 G5 F5 F#5 G#5 F#5 G#5 F#5 A5 G5 F5 G5 E5 F#5 F5 E5 D5 C5 E5 D5 C5",
+   "expect": [],
+   "analysis": "i ii° III iv V65/V V III iv V7 i"
+  },
+  {
+   "id": "C4-KC3-4TO1-ANSWER",
+   "description": "4:1 below KC3 (G major, original): the answer Punctus keeps, found by a search seeded from the kept 1:1 and 2:1 answers (I ii iii ii6 V65/IV IV I6 V/V V6 V43 I V7 I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "G major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "ratio": 4,
+   "chromatic": true,
+   "cf": "B4 C5 D5 E5 | F5 E5 D5 C#5 | D5 C5 B4 A4 | G4",
+   "cpt": "G3 F#3 G3 F#3 A3 B3 A3 G3 B3 C4 D4 B3 C4 B3 A3 C4 B3 C4 D4 E4 C4 D4 E4 C4 B3 A3 B3 G3 A3 B3 A3 B3 F#3 A3 G3 F#3 A3 G3 B3 A3 G3 A3 B3 C4 D4 B3 C4 D4 G3",
+   "expect": [],
+   "analysis": "I ii iii ii6 V65/IV IV I6 V/V V6 V43 I V7 I"
+  },
+  {
+   "id": "C4-KC4-4TO1-ANSWER",
+   "description": "4:1 above KC4 (D minor, original): the answer Punctus keeps, found by a search seeded from the kept 1:1 and 2:1 answers (i V65 i III IV V6/V V ii°6 V i).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "D minor",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "ratio": 4,
+   "chromatic": true,
+   "cf": "D3 C#3 D3 | F3 G3 G#3 | A3 G3 A3 | D3",
+   "cpt": "F4 G4 F4 A4 G4 F4 G4 E4 F4 E4 D4 F4 A4 F4 G4 A4 E4 D4 C4 B3 D4 E4 D4 C4 C#4 D4 C#4 D4 E4 F4 E4 D4 C#4 D4 B3 C#4 D4",
+   "expect": [],
+   "analysis": "i V65 i III IV V6/V V ii°6 V i"
+  },
+  {
+   "id": "C4-KC5-4TO1-ANSWER",
+   "description": "4:1 below KC5 (F major, original): the answer Punctus keeps, found by a search seeded from the kept 1:1 and 2:1 answers (I ii7 V6 V42/V V6 I ii V6 V I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "F major",
+   "metre": "3/4",
+   "cfPosition": "upper",
+   "ratio": 4,
+   "chromatic": true,
+   "cf": "A4 Bb4 C5 | B4 C5 A4 | Bb4 G4 E4 | F4",
+   "cpt": "F3 G3 A3 Bb3 F3 A3 G3 A3 E3 D3 E3 D3 F3 D3 C3 D3 E3 F3 E3 G3 F3 G3 A3 Bb3 G3 A3 G3 F3 E3 D3 E3 D3 C3 Bb2 D3 C3 F3",
+   "expect": [],
+   "analysis": "I ii7 V6 V42/V V6 I ii V6 V I"
+  },
+  {
+   "id": "C4-KC6-4TO1-ANSWER",
+   "description": "4:1 above KC6 (D major, original): the answer Punctus keeps, found by a search seeded from the kept 1:1 and 2:1 answers (I viiø7/IV IV V65/V V vi V6/vi vi V43 ii6 V7 V I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "D major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "ratio": 4,
+   "chromatic": true,
+   "cf": "D3 F#3 G3 G#3 | A3 B3 A#3 B3 | E3 G3 A3 A2 | D3",
+   "cpt": "D5 C#5 D5 C#5 C5 D5 E5 C#5 A4 B4 C#5 B4 D5 C#5 B4 D5 C#5 B4 C#5 D5 B4 D5 E5 F#5 C#5 D5 C#5 B4 D5 E5 D5 E5 C#5 A4 G4 A4 E4 F#4 G4 A4 E4 F#4 G4 F#4 A4 G4 A4 G4 F#4",
+   "expect": [],
+   "analysis": "I viiø7/IV IV V65/V V vi V6/vi vi V43 ii6 V7 V I"
+  },
+  {
+   "id": "C4-KC7-4TO1-ANSWER",
+   "description": "4:1 below KC7 (E minor, original): the answer Punctus keeps, found by a search seeded from the kept 1:1 and 2:1 answers (i ii°42 i6 V/V V6 vii°65/V V6 VI V i).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "E minor",
+   "metre": "3/4",
+   "cfPosition": "upper",
+   "ratio": 4,
+   "chromatic": true,
+   "cf": "B4 C5 B4 | A#4 B4 G4 | F#4 E4 D#4 | E4",
+   "cpt": "E3 F#3 G3 F#3 E3 D#3 E3 F#3 G3 F#3 E3 G3 F#3 G3 F#3 E3 D#3 C#3 D#3 B2 D3 C#3 D#3 C#3 D3 D#3 B2 A2 C3 B2 C#3 C3 B2 C3 B2 A2 E3",
+   "expect": [],
+   "analysis": "i ii°42 i6 V/V V6 vii°65/V V6 VI V i"
+  },
+  {
+   "id": "C4-KC8-4TO1-ANSWER",
+   "description": "4:1 above KC8 (Bb major, original): the answer Punctus keeps, found by a search seeded from the kept 1:1 and 2:1 answers (I V65/IV IV V65/V V ii43 V65/vi vi ii IV V7 V7 I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "Bb major",
+   "metre": "4/4",
+   "cfPosition": "lower",
+   "ratio": 4,
+   "chromatic": true,
+   "cf": "Bb2 D3 Eb3 E3 | F3 G3 F#3 G3 | C3 Eb3 F3 F2 | Bb2",
+   "cpt": "F4 G4 F4 Eb4 Ab4 G4 F4 A4 G4 Bb4 A4 G4 Bb4 A4 G4 F4 A4 C5 Bb4 A4 G4 Bb4 C5 D5 A4 Bb4 C5 D5 Bb4 A4 C5 Bb4 A4 G4 F4 Eb4 G4 F4 Eb4 F4 D4 Eb4 C4 D4 E4 F4 G4 Eb4 D4",
+   "expect": [],
+   "analysis": "I V65/IV IV V65/V V ii43 V65/vi vi ii IV V7 V7 I"
+  },
+  {
+   "id": "C4-KC9-4TO1-ANSWER",
+   "description": "4:1 below KC9 (G minor, original): the answer Punctus keeps, found by a search seeded from the kept 1:1 and 2:1 answers (i6 ii° VI6 V42/iv iv6 III ii°42 V/V V6 vii°65/V V6 V i).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "G minor",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "ratio": 4,
+   "chromatic": true,
+   "cf": "D5 C5 Bb4 B4 | C5 D5 Eb5 C#5 | D5 Bb4 A4 F#4 | G4",
+   "cpt": "Bb3 C4 Bb3 D4 A3 C4 Bb3 A3 G3 F#3 E3 Eb3 F3 D3 E3 F3 Eb3 F3 Eb3 G3 Bb3 A3 Bb3 A3 G3 A3 G3 F#3 A3 Bb3 A3 G3 F#3 E3 F#3 G3 E3 F3 E3 F3 F#3 D3 E3 F#3 D3 Eb3 D3 C3 G3",
+   "expect": [],
+   "analysis": "i6 ii° VI6 V42/iv iv6 III ii°42 V/V V6 vii°65/V V6 V i"
+  },
+  {
+   "id": "C4-KC10-4TO1-ANSWER",
+   "description": "4:1 below KC10 (A major, original): the answer Punctus keeps, found by a search seeded from the kept 1:1 and 2:1 answers (I ii7 vii°7/iii iii vi vii°42/ii V/ii ii6 V I).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.50-59"
+   ],
+   "key": "A major",
+   "metre": "3/4",
+   "cfPosition": "upper",
+   "ratio": 4,
+   "chromatic": true,
+   "cf": "C#5 D5 D#5 | E5 F#5 E5 | A#4 B4 G#4 | A4",
+   "cpt": "A3 B3 C#4 D4 A3 B3 A3 G#3 B#3 B3 A3 B3 C#4 B3 A3 G#3 G3 F#3 G#3 A3 G3 G#3 E3 D3 F#3 G#3 E3 F#3 D3 B2 C#3 B2 E3 F#3 E3 D3 A3",
+   "expect": [],
+   "analysis": "I ii7 vii°7/iii iii vi vii°42/ii V/ii ii6 V I"
   }
  ]
 }

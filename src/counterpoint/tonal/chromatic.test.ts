@@ -241,7 +241,7 @@ describe("the chromatic engine against the reference checkers", () => {
         });
       });
       for (const r of ["TN.CROSS_RELATION", "TN.CHROM.RESOLUTION"]) expect(rules).toContain(r);
-    });
+    }, 30_000);
 });
 
 describe("chromatic explanations", () => {
