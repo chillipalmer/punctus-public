@@ -335,12 +335,23 @@ export const lesson156: Lesson = {
         ),
       ],
     },
+    {
+      heading: "More than four voices",
+      body: [
+        "Here Fux's teaching of the species ends. Asked whether he will go on to more voices, the master answers that whoever can write a good four-part piece already has the way to more parts open, for as the number of voices grows, the strictness of the rules is somewhat relaxed (Fux 1725 p.279; Mann pp.138–139). He had said the same when the third voice was added: a further voice only doubles a note of the triad (1725 p.81; Mann p.71).",
+        "So there is no new rule to learn for five or more voices. The same consonances, the same treatment of dissonance and the same care with perfect intervals apply, with a little more freedom in the inner voices where the harmony is crowded.",
+      ],
+    },
   ],
   summary: [
     "Each voice keeps its own species against the cantus.",
     "Moving voices that strike together agree; against a held note only passing notes clash.",
     "A dissonant ligature falls a step against every voice.",
+    "More voices need no new rules; Fux relaxes them a little as the voices grow.",
   ],
   drills: [CLASSES],
-  sources: ["Fux, trans. Mann pp.137–139, Fig.204 (the species combined)"],
+  sources: [
+    "Fux, trans. Mann pp.137–139, Fig.204 (the species combined)",
+    "More than four voices: Fux 1725 p.279 (Mann pp.138–139) and p.81 (Mann p.71)",
+  ],
 };
