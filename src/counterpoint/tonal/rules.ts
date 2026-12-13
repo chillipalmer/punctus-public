@@ -59,6 +59,108 @@ export interface TonalInput {
   chromatic?: boolean;
   /** false: the line and vertical rules only, no harmony layer (modulation.ts reads the keys). */
   harmony?: boolean;
+  /**
+   * Kennan's harmonic rhythm (rulebook-tonal-harmonic-rhythm.md): bar positions and interior
+   * phrase ends. Absent: those rules are not applied (tn_reference.py p4=False).
+   */
+  rhythm?: HarmonicRhythm;
+}
+
+/** The harmonic-rhythm setting of an analysis (rulebook-tonal-harmonic-rhythm.md). */
+export interface HarmonicRhythm {
+  /** Per note (or harmonic unit): its beat within the bar, from 0. */
+  readonly pos: readonly number[];
+  /** Beats per bar. */
+  readonly beats: number;
+  /** 0-based notes (or units) that end an interior phrase (TN.CAD.INTERIOR). */
+  readonly cadences: ReadonlySet<number>;
+}
+
+/**
+ * Per note, its beat within the bar from 0, from the onsets in bars (an anacrusis counts back
+ * from the bar line), for HarmonicRhythm.pos.
+ */
+export const barPositions = (
+  onsets: readonly { n: number; d: number }[],
+  beats: number,
+): number[] =>
+  onsets.map((o) => {
+    const f = o.n / o.d - Math.floor(o.n / o.d);
+    return Math.round(f * beats);
+  });
+
+/**
+ * HarmonicRhythm from a fixture's bars (tools/tn_reference.py bar_positions): `shape` holds the
+ * notes per bar, an incomplete first bar is an anacrusis; `phrases` are 1-based.
+ */
+export function rhythmFromBars(
+  metre: string,
+  shape: readonly number[],
+  phrases: readonly number[] = [],
+): HarmonicRhythm {
+  const beats = metre === "C" ? 4 : Number(metre.split("/")[0]);
+  const pos: number[] = [];
+  shape.forEach((count, b) => {
+    const offset = b === 0 && count < beats ? beats - count : 0;
+    for (let k = 0; k < count; k++) pos.push(k + offset);
+  });
+  return { pos, beats, cadences: new Set(phrases.map((b) => b - 1)) };
+}
+
+/**
+ * The cadence that prev-cur makes at the end of an interior phrase, or null (Kennan pp.28-29):
+ * authentic (V or V7 in root position, then the tonic in root position), deceptive (V then vi),
+ * or half (ending on V in root position).
+ */
+export function cadenceKind(
+  key: Key,
+  prev: Reading | null,
+  cur: Reading | null,
+): "authentic" | "deceptive" | "half" | null {
+  if (cur === null) return null;
+  const vBefore = prev !== null && prev.chord.name === "V" && isRootPosition(prev);
+  if (vBefore && cur.chord.name === TONIC[key.mode] && isRootPosition(cur)) return "authentic";
+  if (vBefore && ["vi", "VI"].includes(cur.chord.name) && cur.chord.target === undefined)
+    return "deceptive";
+  if (cur.chord.name === "V" && isRootPosition(cur) && !cur.chord.seventh) return "half";
+  return null;
+}
+
+/**
+ * Kennan p.32 Ex.20, the horn fifth: the upper voice falls by step from the third scale degree
+ * to the second while the lower falls a fourth (or rises a fifth) from the tonic to the dominant,
+ * a third (or tenth) moving to a fifth.
+ */
+export function hornFifth(key: Key, lo1: Pitch, hi1: Pitch, lo2: Pitch, hi2: Pitch): boolean {
+  const [d5, a5] = degreeOf(key, lo2);
+  const fall = midi(lo1) - midi(lo2);
+  return (
+    degreeOf(key, hi1)[0] === 2 &&
+    degreeOf(key, hi2)[0] === 1 &&
+    midi(hi2) < midi(hi1) &&
+    interval(hi1, hi2).size === 2 &&
+    isTonic(key, lo1) &&
+    d5 === 4 &&
+    a5 === 0 &&
+    (fall === 5 || fall === -7) &&
+    interval(lo2, hi2).simple === 5 &&
+    interval(lo1, hi1).simple === 3
+  );
+}
+
+/**
+ * Kennan p.28: the short-long pattern "can be made to sound quite acceptable by being
+ * corroborated through repetition". A TN.HARM.SHORT_LONG with another in the bar before or after
+ * is dropped, with that one.
+ */
+export function corroborateShortLong<X extends { rule: string; beat: number }>(
+  F: X[],
+  beats: number,
+): X[] {
+  const at = new Set(F.filter((f) => f.rule === "TN.HARM.SHORT_LONG").map((f) => f.beat));
+  return F.filter(
+    (f) => f.rule !== "TN.HARM.SHORT_LONG" || !(at.has(f.beat - beats) || at.has(f.beat + beats)),
+  );
 }
 
 export interface TonalFinding {
@@ -110,7 +212,9 @@ export function harmonyAt(
     const s = sev(rule, kase);
     if (s) out.push({ rule, severity: s, detail, ...(kase ? { case: kase } : {}) });
   };
+  const hr = inp.rhythm;
   if (cur === null) {
+    if (hr && hr.cadences.has(i) && i < n - 1) push("TN.CAD.INTERIOR", "?");
     // a beat no chord explains cannot open or close the exercise (Q79)
     if (!inp.fragment) {
       if (i === 0) push("TN.OPEN.TONIC", "?");
@@ -138,7 +242,8 @@ export function harmonyAt(
       push("TN.HARM.SIX_FOUR_DEGREE", label(cur));
     const cadential =
       cur.chord.name === tonic &&
-      isStrong(strength[i]) &&
+      // in triple metre the cadential 6/4 may fall on beat 2 (p.28)
+      (isStrong(strength[i]) || (hr?.beats === 3 && hr.pos[i] === 1)) &&
       nxt !== null &&
       nxt.chord.name === "V" &&
       isRootPosition(nxt);
@@ -176,6 +281,28 @@ export function harmonyAt(
       push("TN.HARM.HELD", `${label(prev)}-${label(cur)}, same bass`, "same-bass");
     else push("TN.HARM.HELD", `${label(prev)}-${label(cur)}`, "bass-moves");
   }
+  // TN.HARM.SHORT_LONG: in triple metre, a harmony that enters on beat 2 and holds through beat 3
+  // (p.28: "generally avoided because of the unnatural agogic accent it tends to give the second
+  // beat"); reported on beat 2. Corroboration by repetition: corroborateShortLong.
+  if (
+    hr &&
+    hr.beats === 3 &&
+    prev !== null &&
+    nxt !== null &&
+    i + 1 < n &&
+    hr.pos[i] === 1 &&
+    hr.pos[i + 1] === 2 &&
+    hr.pos[i - 1] === 0 &&
+    sameHarmony(cur, nxt) &&
+    !sameHarmony(prev, cur)
+  )
+    push("TN.HARM.SHORT_LONG", `${label(cur)} on beats 2-3`);
+  // TN.CAD.INTERIOR: a phrase that ends inside the exercise ends on a cadence (pp.28-29, Ex.16-17)
+  if (hr && hr.cadences.has(i) && i < n - 1 && cadenceKind(key, prev, cur) === null)
+    push(
+      "TN.CAD.INTERIOR",
+      `${prev ? label(prev) : "?"}-${label(cur)}: not V-I, V-vi or a half cadence on V`,
+    );
   // TN.LT.RESOLUTION: the leading tone of a dominant harmony rises to the tonic (p.37 Ex.3c)
   if (
     nxt !== null &&
@@ -553,7 +680,10 @@ export function analyseTonal(inp: TonalInput, sev: SeverityOf): TonalResult {
         ...(f.case ? { case: f.case } : {}),
       });
   }
-  return { findings: practice(F), reading: path };
+  return {
+    findings: practice(inp.rhythm ? corroborateShortLong(F, inp.rhythm.beats) : F),
+    reading: path,
+  };
 }
 
 /** Kennan's rules by id, with the cases a profile must give a severity (rulebook-tonal.md §3). */
@@ -572,6 +702,7 @@ export const TONAL_RULES: Readonly<Record<string, readonly string[] | null>> = {
   "TN.HARM.MEDIANT_SIX": null,
   "TN.HARM.RETROGRESSION": null,
   "TN.HARM.HELD": ["same-bass", "bass-moves"],
+  "TN.HARM.SHORT_LONG": null,
   "TN.HARM.PIN": null,
   "TN.LT.RESOLUTION": null,
   "TN.SEVENTH.RESOLUTION": null,
@@ -579,6 +710,7 @@ export const TONAL_RULES: Readonly<Record<string, readonly string[] | null>> = {
   "TN.CAD.FINAL": null,
   "TN.CAD.DOMINANT": null,
   "TN.CAD.APPROACH": null,
+  "TN.CAD.INTERIOR": null,
   "TN.MEL.REPEAT": null,
   "TN.MEL.INTERVAL": ["forbidden", "awkward"],
   "TN.MINOR.SIX_SEVEN": null,
@@ -624,7 +756,8 @@ export function harmonyPrefixCost(inp: TonalInput, sev: SeverityOf, k: number): 
   }
   const at = (i: number, a: Reading | null, b: Reading | null, c: Reading | null) =>
     harmonyAt({ ...inp, fragment: false }, L, U, sev, i, a, b, c).reduce(
-      (s, f) => s + WEIGHTS[f.severity],
+      // a short-long pattern may yet be corroborated by the next bar
+      (s, f) => (f.rule === "TN.HARM.SHORT_LONG" ? s : s + WEIGHTS[f.severity]),
       0,
     );
   // states after beat j: (reading j-1, reading j) -> least cost of findings on beats < j

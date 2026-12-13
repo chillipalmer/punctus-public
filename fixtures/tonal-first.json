@@ -1238,6 +1238,11 @@
      "rule": "TN.VERT.FIFTH",
      "severity": "suggestion",
      "beat": 9
+    },
+    {
+     "rule": "TN.HARM.SHORT_LONG",
+     "severity": "suggestion",
+     "beat": 2
     }
    ],
    "analysis": "VI6 i6 i64 iv i6 ii° III iv V i"

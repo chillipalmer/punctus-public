@@ -1116,8 +1116,11 @@ export function ExercisePicker({
               ],
               [
                 tonal ? "Punctus originals, in a metre" : "Punctus originals",
-                offered.filter((x) => x.origin === "original" && !x.chromatic && !x.rhythm),
+                offered.filter(
+                  (x) => x.origin === "original" && !x.chromatic && !x.rhythm && !x.phrases,
+                ),
               ],
+              ["Two phrases (Kennan ch. 3)", offered.filter((x) => x.phrases)],
               ["Chromatic (Kennan ch. 5)", offered.filter((x) => x.chromatic && !x.keys)],
               ["Modulation (Kennan ch. 5)", offered.filter((x) => x.keys)],
               ["Freer rhythm (Kennan)", offered.filter((x) => x.rhythm)],

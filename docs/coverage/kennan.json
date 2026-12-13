@@ -640,18 +640,28 @@
   "pp": "27-28",
   "ex": "13-15",
   "kind": "rule",
-  "status": "partial",
+  "status": "full",
   "title": "Harmonic rhythm: metric versus harmonic rhythm; harmony held weak-to-strong is static; long-short in triple metre avoided",
   "rules": [
-   "TN.HARM.HELD"
+   "TN.HARM.HELD",
+   "TN.HARM.SHORT_LONG"
   ],
   "lessons": [
-   "10.2"
+   "10.2",
+   "10.6"
   ],
   "docs": [
-   "docs/rulebook-tonal.md"
+   "docs/rulebook-tonal.md",
+   "docs/rulebook-tonal-harmonic-rhythm.md"
   ],
-  "gap": "One chord per beat is assumed (Q80, Q81). The triple-metre pattern is not checked.",
+  "fixtures": [
+   "fixtures/tonal-harmonic-rhythm.json"
+  ],
+  "q": [
+   "Q80",
+   "Q81"
+  ],
+  "review": "lesson drafts await owner review; no teacher review",
   "package": "P4"
  },
  {
@@ -660,23 +670,29 @@
   "pp": "28-29",
   "ex": "16-17",
   "kind": "rule",
-  "status": "partial",
+  "status": "full",
   "title": "Cadences: the authentic cadence formulas, V in root position, the cadential 6/4; deceptive resolution; interior cadences keep the motion going",
   "rules": [
    "TN.CAD.FINAL",
    "TN.CAD.DOMINANT",
-   "TN.CAD.APPROACH"
+   "TN.CAD.APPROACH",
+   "TN.CAD.INTERIOR"
   ],
   "lessons": [
-   "10.3"
+   "10.3",
+   "10.6"
   ],
   "docs": [
-   "docs/rulebook-tonal.md"
+   "docs/rulebook-tonal.md",
+   "docs/rulebook-tonal-harmonic-rhythm.md"
   ],
   "fixtures": [
-   "fixtures/tonal-first.json"
+   "fixtures/tonal-first.json",
+   "fixtures/tonal-harmonic-rhythm.json",
+   "fixtures/tonal-harmonic-rhythm-florid.json"
   ],
-  "gap": "Final cadence only. Interior cadences and deceptive resolutions are not taught or checked; they matter for longer pieces (chapter 7 onward).",
+  "exercise": "Two-phrase cantus KP1-KP3 (1:1, 2:1), the phrase end shown as a breath mark",
+  "review": "lesson drafts await owner review; no teacher review",
   "package": "P4"
  },
  {
@@ -711,9 +727,22 @@
   "pp": "32",
   "ex": "20",
   "kind": "concept",
-  "status": "missing",
+  "status": "full",
   "title": "Horn fifths",
-  "gap": "Not taught; similar-motion fifths of this pattern would be flagged by CP1.PERFECT.SIMILAR.",
+  "rules": [
+   "CP1.PERFECT.SIMILAR",
+   "TN2.PERFECT.DIRECT"
+  ],
+  "lessons": [
+   "10.6"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-harmonic-rhythm.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-harmonic-rhythm.json"
+  ],
+  "review": "lesson drafts await owner review; no teacher review",
   "package": "P4"
  },
  {
@@ -722,18 +751,24 @@
   "pp": "32-33",
   "ex": "21-22",
   "kind": "rule",
-  "status": "partial",
+  "status": "full",
   "title": "The perfect 4th: a dissonance against the bass; essential only on a weak beat, quickly, over a root-position harmony",
   "rules": [
-   "TN.VERT.DISSONANT"
+   "TN.VERT.DISSONANT",
+   "TN2.BEAT.ESSENTIAL"
   ],
   "lessons": [
-   "10.1"
+   "10.1",
+   "10.6"
   ],
   "docs": [
-   "docs/rulebook-tonal.md"
+   "docs/rulebook-tonal.md",
+   "docs/rulebook-tonal-harmonic-rhythm.md"
   ],
-  "gap": "The weak-beat essential 4th in later species is not modelled; check whether florid reading accepts it.",
+  "fixtures": [
+   "fixtures/tonal-harmonic-rhythm-florid.json"
+  ],
+  "review": "lesson drafts await owner review; no teacher review",
   "package": "P4"
  },
  {
@@ -875,7 +910,7 @@
   "fixtures": [
    "fixtures/tonal-florid.json"
   ],
-  "gap": "Pedal point is neither taught nor read. Double and chromatic neighbours as Kennan draws them: check.",
+  "gap": "Pedal point is named in lesson 10.6 but not read: Kennan p.42 places it in free composition. Double and chromatic neighbours as Kennan draws them: check.",
   "package": "P4"
  },
  {
@@ -884,24 +919,27 @@
   "pp": "44-45",
   "ex": "10-12",
   "kind": "rule",
-  "status": "partial",
+  "status": "full",
   "title": "Placement within the beat: chord tone then NHT, two chord tones, accented NHT then chord tone; an unessential interval over a two-beat harmony",
   "rules": [
    "TN2.BEAT.ESSENTIAL"
   ],
   "lessons": [
-   "11.1"
+   "11.1",
+   "10.6"
   ],
   "docs": [
-   "docs/rulebook-tonal-florid.md"
+   "docs/rulebook-tonal-florid.md",
+   "docs/rulebook-tonal-harmonic-rhythm.md"
   ],
   "fixtures": [
-   "fixtures/tonal-florid.json"
+   "fixtures/tonal-florid.json",
+   "fixtures/tonal-harmonic-rhythm-florid.json"
   ],
   "q": [
    "Q80"
   ],
-  "gap": "The two-beat harmony case (Ex.12) is not read (Q80).",
+  "review": "lesson drafts await owner review; no teacher review",
   "package": "P4"
  },
  {
@@ -1163,11 +1201,14 @@
   "fixtures": [
    "fixtures/tonal-florid.json"
   ],
-  "exercise": "Stage III on K cantus (K9 none)",
+  "rules": [
+   "TN2.HARM.SPLIT"
+  ],
+  "exercise": "Stage III on K cantus (K9 none); two chords in a beat read (lesson 10.6)",
   "q": [
    "Q81"
   ],
-  "gap": "Two chords in a beat not read (Q81). No 4:1 on the mixed-value cantus (M1 leftover).",
+  "gap": "No 4:1 on the mixed-value cantus (M1 leftover).",
   "package": "P4"
  },
  {

@@ -1,6 +1,6 @@
 # Rulebook: harmonic rhythm and cadences (Kennan)
 
-Status: draft 1 (2026-12-13), research. Package P4 of the coverage plan (`coverage/plan.md`, milestone M2a). Executable twins: `tools/tn_reference.py` (1:1) and `tools/tn2_reference.py` (2:1, 3:1, 4:1), with the option `p4` (on in the new fixtures; the app turns it on for the Kennan profile in the app PR, and the older fixture files then gain the findings listed in §8). Shared contracts: `fixtures/tonal-harmonic-rhythm.json` (1:1) and `fixtures/tonal-harmonic-rhythm-florid.json` (florid). Profile: `kennan-tonal-1to1`.
+Status: draft 2 (2026-12-13), in the app. Package P4 of the coverage plan (`coverage/plan.md`, milestone M2a). Executable twins: `tools/tn_reference.py` (1:1) and `tools/tn2_reference.py` (2:1, 3:1, 4:1), with the option `p4`. The app reads this chapter in the 1:1 and florid stages under the Kennan profile (and Bach practice, which is based on it), and the fixture runners turn `p4` on unless a fixture sets `"p4": false`; the older fixture files gained the findings listed in §4. The other tonal checkers (divided activity, freer rhythm, mixed florid, three voices, modulation) do not read it yet. Shared contracts: `fixtures/tonal-harmonic-rhythm.json` (1:1) and `fixtures/tonal-harmonic-rhythm-florid.json` (florid). Profile: `kennan-tonal-1to1`.
 
 Citation tags as in `source-review.md` §1. "Kennan" is *Counterpoint*, 4th ed. (1998), and "Workbook" is his *Counterpoint Workbook*. Both are under copyright, so their examples are never shipped. Every exercise and fixture here is original.
 
@@ -65,7 +65,7 @@ A pin names both chords with `+` ("I64+V"); a pin without `+` keeps the one-chor
 
 **TN.HARM.SHORT_LONG: in triple metre, a harmony that enters on beat 2 and holds through beat 3** (p.28 [S]). Suggestion, on beat 2. Not reported when the same pattern comes in the bar before or after ("corroborated through repetition"); the corroboration looks at the neighbouring bars only [I]. Fixtures HR1-SL-01, HR1-SL-02 (repeated, so silent).
 
-Three existing originals end with it (vi, then V6–V before the final I in 3/4): C1-KC5-ANSWER, M1-KM4-MODEL, C3-KC5-3TO1-ANSWER and C4-KC5-4TO1-ANSWER. They gain the suggestion when the app turns the rule on; none gains a warning or an error.
+Three existing originals end with it (vi, then V6–V before the final I in 3/4): C1-KC5-ANSWER, M1-KM4-MODEL, C3-KC5-3TO1-ANSWER and C4-KC5-4TO1-ANSWER. They gained the suggestion when the app turned the rule on (M1-KM4-MODEL only in the reference with `p4`: the modulation checker does not read this chapter); none gains a warning or an error.
 
 ## 5. The cadential 6/4 in triple metre
 
@@ -106,7 +106,7 @@ Three original cantus in Kennan's format, two phrases each, with the interior ph
 | KP2 `A2 B2 C3 \| D3 B2 C3 \| E3 D3 C3 \| F3 D3 E3 \| A2` | A minor, 3/4 | upper voice above | beat 7 | half; half |
 | KP3 `B4 C5 A4 F#4 \| G4 B4 E5 D5 \| C5 E5 B4 A4 \| G4` | G major, 4/4 | bass below | beat 5 | deceptive; authentic |
 
-The app PR adds them to the picker (1:1 and each florid ratio where the solver finds a clean answer, kept as the shown solution), the phrase mark on the score (a breath mark over the cantus), and a lesson on harmonic rhythm and cadences.
+**In the app.** KP1–KP3 are in the picker of the tonal stage (library/kennan.ts): 1:1, where the solver finds the answer, and 2:1 with the solutions above kept as the shown answer. The phrase end is a breath mark over the cantus, and the instructions ask for a cadence there. KP3's bass may rise to E4 (the cantus climbs to E5; no clean bass stays at or below D4). Lesson 10.6, "Harmonic rhythm and cadences", teaches §3–§7 with the fixtures as examples, and names pedal point (Kennan p.42) without reading it. The horn fifth is always allowed in the app; it is not yet a separate setting in the rule selector.
 
 ## 10. Fixtures
 

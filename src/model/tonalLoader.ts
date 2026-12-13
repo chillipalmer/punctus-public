@@ -34,6 +34,10 @@ export interface TonalFixture {
   chromatic?: boolean;
   /** A modulating exercise's key plan (rulebook-tonal-modulation.md): "C major>G major". */
   keys?: string;
+  /** Interior phrase ends, 1-based cantus notes (rulebook-tonal-harmonic-rhythm.md). */
+  phrases?: number[];
+  /** false: the fixture shows the rules without the harmonic-rhythm layer (Python only). */
+  p4?: boolean;
 }
 
 /**
@@ -150,6 +154,7 @@ export function tonalFixtureToScore(f: TonalFixture, profileVersion = "0.6.0"): 
       cantusVoiceId: "cf",
       fragment: f.fragment ?? false,
       ...(f.chromatic ? { chromatic: true } : {}),
+      ...(f.phrases?.length ? { phrases: [...f.phrases] } : {}),
       ...(f.keys && f.keys.includes(">")
         ? { keys: f.keys.split(">").map((k) => k.trim()), chromatic: true }
         : {}),

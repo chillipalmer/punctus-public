@@ -186,7 +186,7 @@
       "cpt": "C4 B3 A3 E4 D4 C4 B3 C4 E4 F4 E4 D4 E4 D4 C4 D4 E4 F4 E4 D4 C4 F4 E4 D4 C4 B3 G#3 A3",
       "shown": "C4 E4 C4 F4 E4 D4 E4 F4 B3 A3",
       "accepted": "C4 A3 | E4 C4 | C4 E4 | F4 D4 | E4 C4 | D4 | E4 C4 | F4 D4 | B3 G#3 | A3",
-      "analysis": "i i6 i64 iv III ii\u00b0 III iv V i",
+      "analysis": "i i6 i64 iv III ii° III iv V i",
       "hidden": [],
       "answers": [
         {
@@ -605,7 +605,7 @@
     },
     {
       "id": "DS-3-K3-BEAT-ESSENTIAL",
-      "description": "G major, stage 3, note 14 changed from E4 to A3: TN2.BEAT.ESSENTIAL (no chord holds the cantus note and a consonant counterpoint note).",
+      "description": "G major, stage 3, note 14 changed from E4 to F#4: TN2.BEAT.ESSENTIAL (no chord holds the cantus note and a consonant counterpoint note).",
       "provenance": "original",
       "from": "src/library/kennan.ts kennan-k3",
       "sources": [
@@ -617,7 +617,7 @@
       "cfPosition": "lower",
       "cf": "D3 | G2 B2 | C3 E3 | A2 D3 | G2",
       "clean": "C4 D4 E4 C4 D4 C4 D4 C4 D4 E4 D4 C4 D4 E4 D4 C4 D4 C4 D4 C4 A4 G4",
-      "cpt": "C4 D4 E4 C4 D4 C4 D4 C4 D4 E4 D4 C4 D4 A3 D4 C4 D4 C4 D4 C4 A4 G4",
+      "cpt": "C4 D4 E4 C4 D4 C4 D4 C4 D4 E4 D4 C4 D4 F#4 D4 C4 D4 C4 D4 C4 A4 G4",
       "answer": {
         "rule": "TN2.BEAT.ESSENTIAL",
         "severity": "error",
@@ -668,7 +668,7 @@
     },
     {
       "id": "DS-4-K6-CAD-DOMINANT",
-      "description": "D major, stage 4, note 32 changed from E3 to G3: TN.CAD.DOMINANT (ii6).",
+      "description": "D major, stage 4, note 32 changed from E3 to B3: TN.CAD.DOMINANT (ii6).",
       "provenance": "original",
       "from": "src/library/kennan.ts kennan-k6",
       "sources": [
@@ -680,7 +680,7 @@
       "cfPosition": "upper",
       "cf": "F#4 A4 G4 | B4 A4 G4 | F#4 G4 E4 | D4",
       "clean": "D3 C#3 D3 E3 F#3 E3 D3 E3 B2 A2 G2 B2 D3 E3 D3 E3 F#3 G3 A3 G3 B3 A3 B3 A3 G3 F#3 A3 G3 F#3 E3 D3 E3 F#3 G3 A3 G3 D4",
-      "cpt": "D3 C#3 D3 E3 F#3 E3 D3 E3 B2 A2 G2 B2 D3 E3 D3 E3 F#3 G3 A3 G3 B3 A3 B3 A3 G3 F#3 A3 G3 F#3 E3 D3 G3 F#3 G3 A3 G3 D4",
+      "cpt": "D3 C#3 D3 E3 F#3 E3 D3 E3 B2 A2 G2 B2 D3 E3 D3 E3 F#3 G3 A3 G3 B3 A3 B3 A3 G3 F#3 A3 G3 F#3 E3 D3 B3 F#3 G3 A3 G3 D4",
       "answer": {
         "rule": "TN.CAD.DOMINANT",
         "severity": "error",

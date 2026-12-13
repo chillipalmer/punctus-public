@@ -18,6 +18,7 @@ import {
   label,
   leadingRole,
   matchesPin,
+  parseLabel,
   roleOf,
   TONIC,
   transPref,
@@ -31,9 +32,13 @@ import { degreeOf, inKey, isLeadingTone, isTonic, type Key } from "./key";
 import {
   appliedRules,
   chromaticSemitone,
+  corroborateShortLong,
   crossRelations,
   harmonyAt,
+  hornFifth,
+  isStrong,
   leapCase,
+  type HarmonicRhythm,
   type SeverityOf,
   type Strength,
 } from "./rules";
@@ -67,11 +72,35 @@ const leapFor = (chromatic: boolean) => {
 /** A beat's chord, with the roles of its principal vertical (for the 1:1 harmony rules). */
 export interface BeatReading {
   readonly reading: Reading;
-  /** Index of the principal counterpoint note in the beat. */
+  /** Index of the principal counterpoint note in the beat (-1: a held beat). */
   readonly principal: number;
-  /** Per counterpoint note: its role in the chord, or null (a non-harmonic tone). */
+  /** Per counterpoint note: its role in its chord, or null (a non-harmonic tone). */
   readonly tones: readonly (Role | null)[];
+  /**
+   * HR.TWO_BEATS (rulebook-tonal-harmonic-rhythm.md): the beat has no essential interval of its
+   * own and takes its chord from the next or the previous beat.
+   */
+  readonly held?: "next" | "prev";
+  /** HR.SPLIT: the chord of the second half of a 4:1 beat, and its principal note. */
+  readonly second?: Reading;
+  readonly principal2?: number;
+  /** false: a held beat whose cantus note is an appoggiatura, not a member of the chord. */
+  readonly cfTone?: boolean;
 }
+
+/** The chord in force at the end of the beat (the second chord of a split beat). */
+const lastReading = (r: BeatReading): Reading => r.second ?? r.reading;
+/** The chord that note j of the beat belongs to. */
+const chordAt = (r: BeatReading, j: number): Chord =>
+  r.second !== undefined && j >= 2 ? r.second.chord : r.reading.chord;
+
+/** A beat's numeral: "(V)" for a held beat, "I64+V" for a split one. */
+export const beatLabel = (r: BeatReading): string =>
+  r.held
+    ? `(${r.reading.chord.name})`
+    : r.second
+      ? `${label(r.reading)}+${label(r.second)}`
+      : label(r.reading);
 
 /**
  * F.READING: every chord that holds the cantus note and at least one consonant chord tone.
@@ -131,6 +160,249 @@ function beatReadingsFrom(
     if (ch.name.startsWith("vii") && rb === "R") pref += 2.0;
     if (last && tones[0] === null) continue;
     out.push({ reading: { chord: ch, bass: rb, upper: ru, pref }, principal, tones });
+  }
+  return out;
+}
+
+/** A two-beat harmony is "seen less frequently" (p.45): a normal reading wins a tie. */
+const HELD_PREF = 50.0;
+
+/** Is cf against p an essential interval of the chord (consonant, or V7's tritone)? */
+function essential(cf: Pitch, p: Pitch, cfPosition: "lower" | "upper", ch: Chord): boolean {
+  const [lo, hi] = cfPosition === "lower" ? [cf, p] : [p, cf];
+  const iv = interval(lo, hi);
+  const tritone =
+    (iv.simple === 4 || iv.simple === 5) && (iv.quality === "A" || iv.quality === "d");
+  return classify(iv) !== "dissonant" || (tritone && !!ch.seventh);
+}
+
+/**
+ * HR.TWO_BEATS (Kennan p.45 Ex.12; pp.32-33 Ex.22): beat i has no essential interval of its own
+ * and takes its chord from the neighbouring beat of the same two-beat harmony, which has one.
+ * The harmony begins on a strong beat. As the first beat, its cantus note may be an appoggiatura
+ * that resolves by step to the next cantus note, a member of the chord; as the second, the
+ * cantus note is a member of the chord. The partner is checked in heldOk.
+ */
+export function heldReadings(
+  key: Key,
+  cf: Pitch,
+  i: number,
+  cfs: readonly Pitch[],
+  notes: readonly Pitch[],
+  cfPosition: "lower" | "upper",
+  strength: readonly Strength[],
+): BeatReading[] {
+  const n = cfs.length;
+  const out: BeatReading[] = [];
+  for (const ch of FLORID_VOCAB[key.mode]) {
+    const tones = notes.map((p) => roleOf(ch, key, p));
+    const rc = roleOf(ch, key, cf);
+    if (ch.seventh && !tones.includes("7") && rc !== "7") continue;
+    if (tones.every((t) => t === null)) continue; // the counterpoint touches the chord (Ex.12)
+    if (rc !== null && notes.some((p, j) => tones[j] !== null && essential(cf, p, cfPosition, ch)))
+      continue; // the beat has an essential interval of this chord: no hold
+    const pref = ch.pref + 0.6 * tones.filter((t) => t === null).length + HELD_PREF;
+    // the first beat of the harmony, the essential interval on the next
+    if (isStrong(strength[i]) && i + 1 < n - 1) {
+      const nextCf = cfs[i + 1] as Pitch;
+      if (rc !== null || (diaStep(cf, nextCf) && roleOf(ch, key, nextCf) !== null)) {
+        const [rb, ru] = cfPosition === "lower" ? [rc, null] : [null, rc];
+        out.push({
+          reading: { chord: ch, bass: rb ?? "R", upper: ru ?? "R", pref },
+          principal: -1,
+          tones,
+          held: "next",
+          cfTone: rc !== null,
+        });
+      }
+    }
+    // the second beat of the harmony, the essential interval on the one before
+    if (i >= 1 && isStrong(strength[i - 1]) && !isStrong(strength[i]) && i < n - 1 && rc !== null)
+      out.push({
+        reading: { chord: ch, bass: "R", upper: "R", pref },
+        principal: -1,
+        tones,
+        held: "prev",
+      });
+  }
+  return out;
+}
+
+/**
+ * HR.SPLIT (Kennan p.64): "occasionally the harmony may change once within the beat if
+ * necessary". In 4:1 only: notes 1-2 under one chord, notes 3-4 under another; the cantus note
+ * belongs to both, and each half has its own principal note.
+ */
+export function splitReadings(
+  key: Key,
+  cf: Pitch,
+  notes: readonly Pitch[],
+  cfPosition: "lower" | "upper",
+  chromatic = false,
+): BeatReading[] {
+  if (notes.length !== 4) return [];
+  const a = beatReadings(key, cf, notes.slice(0, 2), cfPosition, false, chromatic);
+  const b = beatReadings(key, cf, notes.slice(2), cfPosition, false, chromatic);
+  const out: BeatReading[] = [];
+  for (const x of a)
+    for (const y of b) {
+      if (x.reading.chord.name === y.reading.chord.name) continue;
+      out.push({
+        reading: { ...x.reading, pref: x.reading.pref + y.reading.pref },
+        principal: x.principal,
+        tones: [...x.tones, ...y.tones],
+        second: y.reading,
+        principal2: 2 + y.principal,
+      });
+    }
+  return out;
+}
+
+/** A pin names the beat's chord ("V6", or "V" in any position); "I64+V" names a split beat's two. */
+export function pinMatches(pin: string, r: BeatReading | null): boolean {
+  if (r === null) return false;
+  const plus = pin.indexOf("+");
+  if (plus >= 0)
+    return (
+      r.second !== undefined &&
+      matchesPin(r.reading, pin.slice(0, plus)) &&
+      matchesPin(r.second, pin.slice(plus + 1))
+    );
+  if (r.second !== undefined) return false;
+  if (r.held) return parseLabel(pin)?.[0] === r.reading.chord.name;
+  return matchesPin(r.reading, pin);
+}
+
+/**
+ * The readings of every beat (F.READING), with the held and split readings of the harmonic
+ * rhythm when `rhythm` is set; a pin that fits no reading is reported through `misfit`.
+ */
+function candidates(
+  inp: FloridInput,
+  cf: readonly Pitch[],
+  prefix: boolean,
+  misfit?: (i: number, pin: string) => void,
+): (BeatReading | null)[][] {
+  const { key, cfPosition, beats, pins, ratio } = inp;
+  const chromatic = inp.chromatic ?? false;
+  const n = cf.length;
+  return cf.map((c, i) => {
+    const notes = beats[i] as Pitch[];
+    const lastBeat = i === n - 1 && !prefix;
+    let rs = beatReadings(key, c, notes, cfPosition, lastBeat, chromatic);
+    if (inp.rhythm && !lastBeat) {
+      // a split only where it explains more notes than one chord can ("if necessary", p.64)
+      const nht = (r: BeatReading) => r.tones.filter((t) => t === null).length;
+      const fewest = rs.length ? Math.min(...rs.map(nht)) : 5;
+      // a hold only where no chord gives the beat an essential interval
+      if (!rs.length) rs = heldReadings(key, c, i, cf, notes, cfPosition, inp.strength);
+      if (ratio === 4)
+        rs = [
+          ...rs,
+          ...splitReadings(key, c, notes, cfPosition, chromatic).filter(
+            (r) => nht(r) < Math.min(fewest, 2),
+          ),
+        ];
+    }
+    const pin = pins[i];
+    if (pin) {
+      const keep = rs.filter((r) => pinMatches(pin, r));
+      if (keep.length) rs = keep;
+      else misfit?.(i, pin);
+    }
+    return rs.length ? rs : [null];
+  });
+}
+
+/**
+ * A held beat needs its partner: a normal reading of the same chord, with an essential interval.
+ * As the second beat over a bass on the chord's fifth (Kennan's essential 4th, Ex.22), the root
+ * must have been heard in the bass: the partner is in root position.
+ */
+function heldOk(
+  path: readonly (BeatReading | null)[],
+  i: number,
+  cfPosition: "lower" | "upper",
+): boolean {
+  const r = path[i] as BeatReading;
+  const partner = r.held === "next" ? i + 1 : i - 1;
+  if (partner < 0 || partner >= path.length) return false;
+  const pr = path[partner] ?? null;
+  if (pr === null) return true; // unknown yet (outside the search window)
+  if (pr.held || pr.second !== undefined || pr.reading.chord.name !== r.reading.chord.name)
+    return false;
+  if (
+    r.held === "prev" &&
+    cfPosition === "upper" &&
+    r.tones.some((t) => t === "5") &&
+    pr.reading.bass !== "R"
+  )
+    return false;
+  return true;
+}
+
+/** A harmonic unit (HR.UNITS): a chord span for the 1:1 harmony rules. */
+interface Unit {
+  beat: number;
+  reading: Reading | null;
+  lower: Pitch;
+  upper: Pitch;
+  strength: Strength;
+  pos: number;
+}
+
+/**
+ * HR.UNITS: the harmonic units of the exercise under the readings in `path`. A held beat joins
+ * its partner's unit (which starts where the harmony starts); a split beat gives two units, the
+ * second weak.
+ */
+function units(
+  inp: FloridInput,
+  cf: readonly Pitch[],
+  path: readonly (BeatReading | null)[],
+  hr: HarmonicRhythm,
+): Unit[] {
+  const { beats, cfPosition, strength } = inp;
+  const n = cf.length;
+  const out: Unit[] = [];
+  const vert = (i: number, p: Pitch): [Pitch, Pitch] =>
+    cfPosition === "lower" ? [cf[i] as Pitch, p] : [p, cf[i] as Pitch];
+  for (let x = 0; x < n; x++) {
+    const r = path[x] ?? null;
+    const b = beats[x] as Pitch[];
+    let pos = hr.pos[x] as number;
+    if (r !== null && r.held) {
+      const partner = r.held === "next" ? x + 1 : x - 1;
+      const pr = partner >= 0 && partner < n ? (path[partner] ?? null) : null;
+      if (
+        pr !== null &&
+        !pr.held &&
+        pr.second === undefined &&
+        pr.reading.chord.name === r.reading.chord.name
+      )
+        continue; // carried by the partner's unit
+      const [lower, upper] = vert(x, b[0] as Pitch);
+      out.push({ beat: x, reading: null, lower, upper, strength: strength[x] as Strength, pos });
+      continue;
+    }
+    const [lower, upper] = vert(x, b[r !== null ? r.principal : 0] as Pitch);
+    let st = strength[x] as Strength;
+    const before = x > 0 ? (path[x - 1] ?? null) : null;
+    if (
+      r !== null &&
+      before !== null &&
+      before.held === "next" &&
+      before.reading.chord.name === r.reading.chord.name &&
+      r.second === undefined
+    ) {
+      st = strength[x - 1] as Strength; // the harmony began on the beat before
+      pos = hr.pos[x - 1] as number;
+    }
+    out.push({ beat: x, reading: r?.reading ?? null, lower, upper, strength: st, pos });
+    if (r !== null && r.second !== undefined) {
+      const [l2, u2] = vert(x, b[r.principal2 as number] as Pitch);
+      out.push({ beat: x, reading: r.second, lower: l2, upper: u2, strength: "w", pos: pos + 0.5 });
+    }
   }
   return out;
 }
@@ -196,6 +468,12 @@ export interface FloridInput {
   lineOnly?: boolean;
   /** A chromatic exercise (Kennan ch.5; rulebook-tonal-chromatic.md). */
   chromatic?: boolean;
+  /**
+   * Kennan's harmonic rhythm (rulebook-tonal-harmonic-rhythm.md), per cantus beat: held and split
+   * beats, TN.HARM.SHORT_LONG, TN.CAD.INTERIOR, the horn fifth. Absent: one chord a beat
+   * (tools/tn2_reference.py p4=False).
+   */
+  rhythm?: HarmonicRhythm;
 }
 
 export interface FloridFinding {
@@ -233,7 +511,7 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
       const same = !!c && pitchName(c) === name;
       return inp.cfPosition === "lower" ? same : !same;
     });
-  const { key, ratio, cfPosition, beats, pins } = inp;
+  const { key, ratio, cfPosition, beats } = inp;
   const prefix = inp.prefix ?? false;
   const chromatic = inp.chromatic ?? false;
   const cf = prefix ? inp.cf.slice(0, beats.length) : inp.cf;
@@ -361,7 +639,9 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
     const [lo1, hi1] = pair(i, last);
     const [lo2, hi2] = pair(i + 1, nxt);
     if (b && motion(lo1, hi1, lo2, hi2) === "similar") {
-      const ok = b === "8" && step(hi1, hi2) && !step(lo1, lo2);
+      const ok =
+        (b === "8" && step(hi1, hi2) && !step(lo1, lo2)) ||
+        (!!inp.rhythm && hornFifth(key, lo1, hi1, lo2, hi2)); // p.32 Ex.20
       if (!ok)
         add("TN2.PERFECT.DIRECT", i + 2, `similar motion into a ${b === "5" ? "fifth" : "octave"}`);
     }
@@ -399,23 +679,9 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
       (beats.length === n && beats.every((b, i) => b.length === (i === n - 1 ? 1 : ratio))));
   if (!have || n === 0 || inp.lineOnly) return { findings: practice(F), reading: null };
   const fragment = prefix || inp.fragment;
-  const cands = cf.map((c, i) => {
-    let rs = beatReadings(
-      key,
-      c,
-      beats[i] as Pitch[],
-      cfPosition,
-      i === n - 1 && !prefix,
-      chromatic,
-    );
-    const pin = pins[i];
-    if (pin) {
-      const keep = rs.filter((r) => matchesPin(r.reading, pin));
-      if (keep.length) rs = keep;
-      else add("TN.HARM.PIN", i + 1, `${pin} does not fit`);
-    }
-    return rs.length ? rs : [null];
-  });
+  const cands = candidates(inp, cf, prefix, (i, pin) =>
+    add("TN.HARM.PIN", i + 1, `${pin} does not fit`),
+  );
   const ctx: Ctx = { inp, cf, n, fragment, sev, lower: cf.slice(), upper: cf.slice() };
   const path = bestPath(ctx, cands);
   for (let i = 0; i < (prefix ? n - 1 : n); i++)
@@ -427,7 +693,10 @@ export function analyseFlorid(inp: FloridInput, sev: SeverityOf): FloridResult {
         detail: f.detail,
         ...(f.case ? { case: f.case } : {}),
       });
-  return { findings: practice(F), reading: path };
+  return {
+    findings: practice(inp.rhythm ? corroborateShortLong(F, inp.rhythm.beats) : F),
+    reading: path,
+  };
 }
 
 interface Ctx {
@@ -458,13 +727,89 @@ function beatRules(ctx: Ctx, path: readonly (BeatReading | null)[], i: number): 
     if (s) out.push({ rule, severity: s, detail });
   };
   const at = (x: number) => (x >= 0 && x < n ? (path[x] ?? null) : null);
-  const cur = at(i);
+  let cur = at(i);
   const prev = at(i - 1);
   const nxt = i < n - 1 ? at(i + 1) : null;
+  if (cur !== null && cur.held && !heldOk(path, i, cfPosition)) cur = null;
   if (cur === null)
     push("TN2.BEAT.ESSENTIAL", "no chord holds the cantus note and a consonant counterpoint note");
-  // the principal lines, under the readings in the path: the harmony rules of beat i read
-  // only beats i-1 to i+1, so only those are set (the arrays are shared, for speed)
+  const keep = (f: BeatFinding) =>
+    !RESOLVED_HERE.has(f.rule) ||
+    (f.rule === "TN.VERT.DOUBLED_LT" && !f.detail.includes("leading tone of"));
+  const hr = inp.rhythm;
+  if (hr) {
+    // the 1:1 harmony rules over harmonic units (HR.UNITS)
+    const U = units(inp, cf, path, hr);
+    const lastUnit = new Map<number, number>();
+    U.forEach((u, k) => lastUnit.set(u.beat, k));
+    const cad = new Set<number>();
+    for (const b of hr.cadences) {
+      if (b >= n) continue;
+      const x = path[b]?.held === "next" ? b + 1 : b;
+      const k = lastUnit.get(x);
+      if (k !== undefined) cad.add(k);
+    }
+    const uctx = {
+      key,
+      strength: U.map((u) => u.strength),
+      cf,
+      cpt: [],
+      cfPosition,
+      fragment: ctx.fragment,
+      pins: [],
+      chromatic: inp.chromatic ?? false,
+      rhythm: { pos: U.map((u) => u.pos), beats: hr.beats, cadences: cad },
+    };
+    const L = U.map((u) => u.lower);
+    const H = U.map((u) => u.upper);
+    U.forEach((u, k) => {
+      if (u.beat !== i) return;
+      const pu = k > 0 ? (U[k - 1] as Unit).reading : null;
+      const nu = k + 1 < U.length ? (U[k + 1] as Unit).reading : null;
+      for (const f of harmonyAt(uctx, L, H, sev, k, pu, u.reading, nu)) if (keep(f)) out.push(f);
+    });
+  } else {
+    // the principal lines, under the readings in the path: the harmony rules of beat i read
+    // only beats i-1 to i+1, so only those are set (the arrays are shared, for speed)
+    oneChordABeat(ctx, path, i, prev, cur, nxt, keep, out);
+  }
+  if (cur === null) return out;
+  const notes = beats[i] as Pitch[];
+  const c = cf[i] as Pitch;
+  if (cur.second !== undefined) push("TN2.HARM.SPLIT", `${beatLabel(cur)}: two chords in one beat`);
+  // the leading tone is never doubled (p.24, p.37), wherever in the beat
+  notes.forEach((p, j) => {
+    const ch = chordAt(cur, j);
+    if (
+      cur.tones[j] !== null &&
+      isLeadingTone(key, p) &&
+      isLeadingTone(key, c) &&
+      cur.cfTone !== false
+    )
+      push("TN.VERT.DOUBLED_LT", pitchName(p));
+    else if (
+      ch.target !== undefined &&
+      cur.tones[j] === leadingRole(ch) &&
+      roleOf(ch, key, c) === leadingRole(ch)
+    )
+      push("TN.VERT.DOUBLED_LT", `leading tone of ${beatLabel(cur)}`);
+  });
+  return [...out, ...afterLeadingTone(ctx, path, i, cur, nxt)];
+}
+
+/** The 1:1 harmony rules of beat i, one chord a beat (no harmonic-rhythm layer). */
+function oneChordABeat(
+  ctx: Ctx,
+  path: readonly (BeatReading | null)[],
+  i: number,
+  prev: BeatReading | null,
+  cur: BeatReading | null,
+  nxt: BeatReading | null,
+  keep: (f: BeatFinding) => boolean,
+  out: BeatFinding[],
+): void {
+  const { inp, cf, n, sev } = ctx;
+  const { key, beats, cfPosition } = inp;
   const { lower, upper } = ctx;
   for (let x = Math.max(0, i - 1); x < Math.min(n, i + 2); x++) {
     const r = path[x] ?? null;
@@ -494,26 +839,27 @@ function beatRules(ctx: Ctx, path: readonly (BeatReading | null)[], i: number): 
     cur?.reading ?? null,
     nxt?.reading ?? null,
   ))
-    if (
-      !RESOLVED_HERE.has(f.rule) ||
-      (f.rule === "TN.VERT.DOUBLED_LT" && !f.detail.includes("leading tone of"))
-    )
-      out.push(f);
-  if (cur === null) return out;
+    if (keep(f)) out.push(f);
+}
+
+/** The findings of beat i after the leading tone: non-harmonic tones, resolutions, arpeggios. */
+function afterLeadingTone(
+  ctx: Ctx,
+  path: readonly (BeatReading | null)[],
+  i: number,
+  cur: BeatReading,
+  nxt: BeatReading | null,
+): BeatFinding[] {
+  const { inp, cf, n, sev } = ctx;
+  const { key, beats } = inp;
+  const out: BeatFinding[] = [];
+  const push = (rule: string, detail: string) => {
+    const s = sev(rule);
+    if (s) out.push({ rule, severity: s, detail });
+  };
   const chromatic = inp.chromatic ?? false;
   const notes = beats[i] as Pitch[];
   const c = cf[i] as Pitch;
-  // the leading tone is never doubled (p.24, p.37), wherever in the beat
-  notes.forEach((p, j) => {
-    if (cur.tones[j] !== null && isLeadingTone(key, p) && isLeadingTone(key, c))
-      push("TN.VERT.DOUBLED_LT", pitchName(p));
-    else if (
-      cur.reading.chord.target !== undefined &&
-      cur.tones[j] === leadingRole(cur.reading.chord) &&
-      roleOf(cur.reading.chord, key, c) === leadingRole(cur.reading.chord)
-    )
-      push("TN.VERT.DOUBLED_LT", `leading tone of ${label(cur.reading)}`);
-  });
   // non-harmonic tones of this beat (they need the chord tones either side)
   const seq: [Pitch, boolean][] = [];
   const mine: number[] = [];
@@ -546,12 +892,14 @@ function beatRules(ctx: Ctx, path: readonly (BeatReading | null)[], i: number): 
   // the leading tone and the seventh: the last active tone of the beat resolves (pp.13-14, p.21)
   if (nxt !== null) {
     const tonic = TONIC[key.mode];
+    const lastR = lastReading(cur);
+    const last = lastR.chord;
     for (const voice of ["cf", "cp"] as const) {
       let p: Pitch, q: Pitch, role: Role | null;
       if (voice === "cf") {
         p = c;
         q = cf[i + 1] as Pitch;
-        role = roleOf(cur.reading.chord, key, c);
+        role = roleOf(last, key, c);
       } else {
         const j = notes.length - 1;
         p = notes[j] as Pitch;
@@ -561,24 +909,24 @@ function beatRules(ctx: Ctx, path: readonly (BeatReading | null)[], i: number): 
       if (role === null) continue;
       const rise = midi(q) - midi(p);
       if (
-        DOMINANTS.has(cur.reading.chord.name) &&
+        DOMINANTS.has(last.name) &&
         [tonic, "vi", "VI"].includes(nxt.reading.chord.name) &&
         isLeadingTone(key, p) &&
         !(isTonic(key, q) && rise > 0 && rise <= 2)
       )
         push("TN.LT.RESOLUTION", `${pitchName(p)} to ${pitchName(q)}`);
-      if (cur.reading.chord.seventh && role === "7") {
+      if (last.seventh && role === "7") {
         const iv = melodic(p, q);
         if (!(iv.direction < 0 && iv.size === 2))
           push("TN.SEVENTH.RESOLUTION", `${pitchName(p)} to ${pitchName(q)}`);
       }
     }
-    if (cur.reading.chord.target !== undefined) {
+    if (last.target !== undefined) {
       const j = notes.length - 1;
       const moves: [Pitch, Pitch][] = [[c, cf[i + 1] as Pitch]];
       if (cur.tones[j] !== null && cur.tones[j] !== undefined)
         moves.push([notes[j] as Pitch, (beats[i + 1] as Pitch[])[0] as Pitch]);
-      for (const f of appliedRules(key, cur.reading, nxt.reading, moves))
+      for (const f of appliedRules(key, lastR, nxt.reading, moves))
         if (f.rule === "TN.CHROM.RESOLUTION") push(f.rule, f.detail);
     }
   }
@@ -608,7 +956,12 @@ function bestPath(
   const score = (window: Map<number, BeatReading | null>, i: number) => {
     const path: (BeatReading | null)[] = Array.from({ length: n }, () => null);
     for (const [x, r] of window) path[x] = r;
-    return beatRules(ctx, path, i).reduce((s, f) => s + WEIGHT[f.severity], 0);
+    const cur = path[i] ?? null;
+    const badHold = cur !== null && !!cur.held && !heldOk(path, i, ctx.inp.cfPosition);
+    return beatRules(ctx, path, i).reduce(
+      (s, f) => s + WEIGHT[f.severity],
+      badHold ? WEIGHT.error : 0,
+    );
   };
   type State = {
     a: BeatReading | null;
@@ -654,9 +1007,17 @@ function bestPath(
   return best ? best.path : [];
 }
 
-/** The numerals of a florid reading ("?" where a beat has no chord). */
-export const floridNumerals = (reading: readonly (BeatReading | null)[]): string[] =>
-  reading.map((r) => (r ? label(r.reading) : "?"));
+/**
+ * The numerals of a florid reading ("?" where a beat has no chord, or a held beat lacks its
+ * partner). `cfPosition` is needed only to judge held beats.
+ */
+export const floridNumerals = (
+  reading: readonly (BeatReading | null)[],
+  cfPosition: "lower" | "upper" = "lower",
+): string[] =>
+  reading.map((r, i) =>
+    r === null || (r.held && !heldOk(reading, i, cfPosition)) ? "?" : beatLabel(r),
+  );
 
 /** Kennan's florid rules by id, with the cases a profile must give a severity. */
 export const FLORID_RULES: Readonly<Record<string, readonly string[] | null>> = {
@@ -670,6 +1031,7 @@ export const FLORID_RULES: Readonly<Record<string, readonly string[] | null>> = 
   "TN2.MEL.LEAP_TURN": null,
   "TN2.MEL.ANTICIPATED": null,
   "TN2.LINE.ARPEGGIO": null,
+  "TN2.HARM.SPLIT": null,
   "TN.SPACING.WIDE": null,
 };
 
@@ -687,6 +1049,7 @@ export const FLORID_SEVERITIES: Readonly<Record<string, Default>> = {
   "TN2.MEL.LEAP_TURN": "suggestion",
   "TN2.MEL.ANTICIPATED": "warning",
   "TN2.LINE.ARPEGGIO": "suggestion",
+  "TN2.HARM.SPLIT": "suggestion",
   "TN.SPACING.WIDE": "warning",
   // carried over from 1:1 (rulebook-tonal.md §3)
   "TN.VERT.DOUBLED_LT": "error",
@@ -699,6 +1062,8 @@ export const FLORID_SEVERITIES: Readonly<Record<string, Default>> = {
   "TN.HARM.MEDIANT_SIX": "error",
   "TN.HARM.RETROGRESSION": "error",
   "TN.HARM.HELD": { "same-bass": "warning", "bass-moves": "suggestion" },
+  "TN.HARM.SHORT_LONG": "suggestion",
+  "TN.CAD.INTERIOR": "warning",
   "TN.HARM.PIN": "error",
   "TN.LT.RESOLUTION": "error",
   "TN.SEVENTH.RESOLUTION": "error",
@@ -736,22 +1101,7 @@ export function floridPrefixCost(inp: FloridInput, sev: SeverityOf): number {
   const n = inp.beats.length;
   if (n < 2) return 0;
   const cf = inp.cf.slice(0, n);
-  const cands = cf.map((c, i) => {
-    let rs = beatReadings(
-      inp.key,
-      c,
-      inp.beats[i] as Pitch[],
-      inp.cfPosition,
-      false,
-      inp.chromatic ?? false,
-    );
-    const pin = inp.pins[i];
-    if (pin) {
-      const keep = rs.filter((r) => matchesPin(r.reading, pin));
-      if (keep.length) rs = keep;
-    }
-    return rs.length ? rs : [null];
-  });
+  const cands = candidates(inp, cf, true);
   const ctx: Ctx = {
     inp,
     cf,
@@ -781,8 +1131,13 @@ export function floridPrefixCost(inp: FloridInput, sev: SeverityOf): number {
         if (i >= 2) path[i - 2] = s.a;
         path[i] = c;
         if (i >= 3) path[i - 3] = s.path[i - 3] ?? null;
+        // a short-long pattern may yet be corroborated by the next bar
         const cost =
-          s.cost + beatRules(ctx, path, i - 1).reduce((t, f) => t + WEIGHT[f.severity], 0);
+          s.cost +
+          beatRules(ctx, path, i - 1).reduce(
+            (t, f) => (f.rule === "TN.HARM.SHORT_LONG" ? t : t + WEIGHT[f.severity]),
+            0,
+          );
         const key = `${bIndex.get(s.b) ?? "x"},${k}`;
         const old = next.get(key);
         if (!old || cost < old.cost) next.set(key, { a: s.b, b: c, cost, path: [...s.path, c] });

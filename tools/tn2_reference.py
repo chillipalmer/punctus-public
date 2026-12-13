@@ -279,8 +279,9 @@ def analyse(key: Key, metre: str, ratio: int, cf_bars, cpt_tokens, cf_position, 
     """prefix: the first beats of an exercise, every beat full (for the search); no harmony.
     chromatic: a chromatic exercise (Kennan ch.5; rulebook-tonal-chromatic.md).
     p4: the harmonic-rhythm readings and rules of rulebook-tonal-harmonic-rhythm.md (two-beat
-    harmony, two chords in a 4:1 beat, TN.HARM.SHORT_LONG, the horn fifth). Off until the app
-    carries them. phrases: 1-based beats that end an interior phrase (TN.CAD.INTERIOR)."""
+    harmony, two chords in a 4:1 beat, TN.HARM.SHORT_LONG, the horn fifth). On in the app and in
+    the fixture runner unless a fixture sets "p4": false; off by default for the checkers built on
+    this one. phrases: 1-based beats that end an interior phrase (TN.CAD.INTERIOR)."""
     cf = [p for bar in cf_bars for p in bar]
     if prefix:
         cf = cf[:len(cpt_tokens) // ratio]
@@ -755,7 +756,7 @@ def run_fixtures(path):
         found, analysis = analyse(parse_key(fx["key"]), fx["metre"], fx["ratio"], parse_bars(fx["cf"]),
                                   parse_tokens(fx["cpt"]), fx["cfPosition"], fx.get("fragment", False),
                                   parse_pins(fx.get("harmony")), chromatic=fx.get("chromatic", False),
-                                  p4=fx.get("p4", False), phrases=fx.get("phrases"))
+                                  p4=fx.get("p4", True), phrases=fx.get("phrases"))
         got = {(f.rule, f.severity, f.bars[0]) for f in found}
         exp = {(e["rule"], e["severity"], e["beat"]) for e in fx.get("expect", [])}
         ok = got == exp

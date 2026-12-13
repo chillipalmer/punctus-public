@@ -228,6 +228,10 @@
       "enabled": true,
       "severity": "error"
     },
+    "TN.CAD.INTERIOR": {
+      "enabled": true,
+      "severity": "warning"
+    },
     "TN.MEL.REPEAT": {
       "enabled": true,
       "severity": "error"
@@ -282,6 +286,10 @@
         "same-bass": "warning",
         "bass-moves": "suggestion"
       }
+    },
+    "TN.HARM.SHORT_LONG": {
+      "enabled": true,
+      "severity": "suggestion"
     },
     "TN.MEL.INTERVAL": {
       "enabled": true,
@@ -341,6 +349,10 @@
       "severity": "warning"
     },
     "TN2.LINE.ARPEGGIO": {
+      "enabled": true,
+      "severity": "suggestion"
+    },
+    "TN2.HARM.SPLIT": {
       "enabled": true,
       "severity": "suggestion"
     },

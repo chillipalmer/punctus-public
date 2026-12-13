@@ -221,6 +221,7 @@ export function tonalExampleScore(ex: Example): Score {
               ...(t.sync ? { sync: true } : {}),
               ...(t.chromatic ? { chromatic: true } : {}),
               ...(t.keys ? { keys: t.keys } : {}),
+              ...(t.phrases ? { phrases: t.phrases } : {}),
             });
   return {
     ...score,

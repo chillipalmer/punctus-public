@@ -570,3 +570,161 @@ export const lesson105: Lesson = {
     "Kennan pp.138–140 (closely related keys)",
   ],
 };
+
+const KP1 = "E5 F5 D5 B4 | C5 E5 G5 F5 | E5 C5 A4 B4 | C5";
+const KP1_PHRASES = { key: "C major", metre: "4/4", cantus: "upper" as const, phrases: [5] };
+
+export const lesson106: Lesson = {
+  id: "10.6",
+  title: "Harmonic rhythm and cadences",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "The **harmonic rhythm** is the rhythm of the chord changes. In note against note it is normally one chord a beat, with the harmony changing from a weak beat to a strong one; a chord held from a weak beat into a strong beat stalls the music (lesson 10.2, Kennan pp.27–28).",
+        'In **triple metre** one pattern is "generally avoided": a chord that enters on beat 2 and holds through beat 3, short then long, gives the second beat an unnatural accent (Kennan p.28). Punctus suggests changing it. Repeated in the next bar, the pattern sounds intended, and Punctus leaves it alone.',
+        tonal(
+          "ex-10.6-short-long",
+          "Above an original cantus in A minor: i6 on beat 2 of bar 2 is held through beat 3 as i6/4.",
+          "E4 D4 C4 | F4 A4 C5 | A4 B4 G#4 | A4",
+          "A2 B2 C3 | D3 C3 E3 | F3 D3 E3 | A2",
+          {
+            key: "A minor",
+            metre: "3/4",
+            cantus: "lower",
+            harmony: "i ii° III iv i6 i64 VI ii°6 V i",
+          },
+          [
+            "MEL.LEAP.OUTLINE_NO_TURN",
+            "MEL.LEAP.RUN",
+            "MEL.STEPWISE.SHARE",
+            "TN.HARM.SHORT_LONG",
+            "TN.VERT.OCTAVE",
+          ],
+          "faulty",
+        ),
+        "The **cadential six-four** falls on a strong beat, and in triple metre that means beat 1 or beat 2 (Kennan p.28).",
+        tonal(
+          "ex-10.6-cadential",
+          "Above an original cantus in C major: ii6, then I6/4 on beat 2 of bar 3, V on beat 3 and I.",
+          "G4 F4 E4 | D4 G4 F4 | D4 E4 B3 | C4",
+          "C3 D3 E3 | F3 E3 D3 | F3 G3 G2 | C3",
+          {
+            key: "C major",
+            metre: "3/4",
+            cantus: "lower",
+            harmony: "I ii iii ii6 iii vii°6 ii6 I64 V I",
+          },
+          ["MEL.CLIMAX.REPEATED"],
+          "good",
+        ),
+      ],
+    },
+    {
+      heading: "Cadences inside the exercise",
+      body: [
+        "A longer cantus may fall into **two phrases**. Where the first ends (a breath mark over the cantus), the counterpoint makes a cadence: **authentic**, V then I, both in root position; **deceptive**, V then vi; or **half**, ending on V. The counterpoint keeps moving through it, so the music goes on (Kennan pp.28–29, Ex.16–17).",
+        tonal(
+          "ex-10.6-authentic",
+          "Below KP1, an original cantus in two phrases: V then I on beat 5 ends the first phrase, and the line moves straight on.",
+          KP1,
+          "C4 A3 B3 G3 | C4 A3 G3 B3 | C4 A3 D4 G3 | C4",
+          { ...KP1_PHRASES, harmony: "I IV6 V6 V I vi V V65 I vi ii V I" },
+          ["MEL.LEAP.RUN", "MEL.STEPWISE.SHARE", "TN.VERT.FIFTH"],
+          "good",
+        ),
+        tonal(
+          "ex-10.6-deceptive",
+          "The same phrase ending V then vi: a deceptive cadence.",
+          KP1,
+          "C4 A3 B3 G3 | A3 C4 G3 A3 | C4 A3 D4 G3 | C4",
+          { ...KP1_PHRASES, harmony: "I IV6 V6 V vi I V IV6 I vi ii V I" },
+          ["MEL.LEAP.RUN", "MEL.STEPWISE.SHARE"],
+          "good",
+        ),
+        tonal(
+          "ex-10.6-no-cadence",
+          "E under the cantus's C on beat 5: V then I6 is no cadence.",
+          KP1,
+          "C4 A3 B3 G3 | E3 A3 G3 B3 | C4 A3 D4 G3 | C4",
+          { ...KP1_PHRASES, harmony: "I IV6 V6 V I6 vi V V65 I vi ii V I" },
+          [
+            "CP1.PERFECT.SIMILAR",
+            "MEL.LEAP.RUN",
+            "MEL.STEPWISE.SHARE",
+            "TN.CAD.INTERIOR",
+            "TN.VERT.FIFTH",
+          ],
+          "faulty",
+        ),
+      ],
+    },
+    {
+      heading: "Horn fifths",
+      body: [
+        "One approach to a fifth by similar motion is allowed: the **horn fifth**, where the upper voice falls by step from the third degree to the second while the lower falls from the tonic to the dominant, a third moving to a fifth (Kennan p.32, Ex.20).",
+        tonal(
+          "ex-10.6-horn",
+          "Below K1: E over C, then D over G at the opening.",
+          "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+          "C4 G3 A3 B3 | D3 A3 E3 G3 | C4",
+          { key: "C major", metre: "4/4", cantus: "upper", harmony: "I V vi V6 ii IV6 I6 V I" },
+          ["MEL.CLIMAX.REPEATED", "MEL.LEAP.RUN", "MEL.STEPWISE.SHARE"],
+          "good",
+        ),
+      ],
+    },
+    {
+      heading: "Two beats, one chord; two chords, one beat",
+      body: [
+        "In florid counterpoint a harmony now and then lasts **two beats**: one beat then has no essential interval of its own, only a non-harmonic tone against the cantus, and takes its chord from the beat beside it (Kennan p.45, Ex.12). Punctus reads such a beat automatically when no chord explains it on its own, and shows its chord in brackets.",
+        tonal(
+          "ex-10.6-held",
+          "2:1 below an original cantus (florid lines are taught in Lesson 11.1): on beat 5 the cantus C is an appoggiatura over G and B, so V spans beats 5 and 6.",
+          "E4 F4 D4 E4 | C4 B3 A3 B3 | C4",
+          "C3 G3 A3 F3 G3 B3 E3 F3 | G3 B2 G3 D3 F3 D3 G2 D3 | C3",
+          {
+            key: "C major",
+            metre: "4/4",
+            cantus: "upper",
+            ratio: 2,
+            harmony: "I IV6 V iii (V) V ii6 V I",
+          },
+          ["TN2.LINE.ARPEGGIO", "TN2.MEL.STEP_LEAP"],
+          "good",
+        ),
+        'In 4:1 the harmony may also change **once within a beat**, "occasionally" and "if necessary", never more often (Kennan p.64). Punctus reads two chords in a beat only where no single chord explains more of its notes, and points it out as a suggestion.',
+        tonal(
+          "ex-10.6-split",
+          "4:1 above an original cantus (see Lesson 11.1 for florid lines): on the penultimate beat C–E then B–D over G read I6/4 then V.",
+          "G4 A4 F4 G4 D4 C4 D4 F4 E4 G4 F4 D4 E4 F4 E4 D4 | A4 F4 G4 F4 A4 G4 A4 F4 C4 E4 B3 D4 | E4",
+          "C3 A2 F2 D3 | E3 F3 G2 | C3",
+          {
+            key: "C major",
+            metre: "4/4",
+            cantus: "lower",
+            ratio: 4,
+            harmony: "I ii43 ii6 ii iii ii6 I64+V I",
+          },
+          ["TN.HARM.HELD", "TN.VERT.DOUBLED_THIRD", "TN2.HARM.SPLIT", "TN2.MEL.STEP_LEAP"],
+          "good",
+        ),
+        "A **pedal point**, one note held or repeated in the bass under changing harmony, belongs to free composition rather than these exercises (Kennan p.42); Punctus does not read one yet.",
+      ],
+    },
+  ],
+  summary: [
+    "Change chords from a weak beat to a strong one; in 3/4 avoid a chord held from beat 2 through beat 3, unless the pattern repeats.",
+    "In triple metre the cadential six-four may fall on beat 1 or beat 2.",
+    "End each phrase with a cadence: V–I, V–vi or a half cadence on V, and keep the counterpoint moving through it.",
+    "A horn fifth (3–2 over 1–5) is not a faulty direct fifth.",
+    "In florid lines a chord may span two beats, and in 4:1 change once within a beat, now and then.",
+  ],
+  drills: [ESSENTIAL],
+  sources: [
+    "Kennan pp.27–28 (harmonic rhythm; Ex.14–15)",
+    "Kennan pp.28–29 (cadences; interior cadences, Ex.16–17)",
+    "Kennan p.32 (horn fifths, Ex.20); p.42 (pedal point)",
+    "Kennan p.45 (a harmony over two beats, Ex.12); p.64 (two chords in a 4:1 beat)",
+  ],
+};

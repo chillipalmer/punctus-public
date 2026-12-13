@@ -244,11 +244,12 @@ function analyseSpecies(score: Score, options: AnalyseOptions): Analysis {
     if (t.unsupported) return { ...base, unsupported: t.unsupported };
     t.findings.push(...sequenceFindings(score, profile));
     sortAndName(t.findings);
+    const labels = "labels" in t ? t.labels : undefined;
     return {
       ...base,
       findings: t.findings,
       deferred: t.deferred,
-      harmony: numerals(t.reading, t.have),
+      harmony: labels ?? numerals(t.reading, t.have),
     };
   }
   if (score.context?.species === 2) return analyseSecond(score, profile, ENGINE_VERSION);

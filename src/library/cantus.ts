@@ -41,6 +41,13 @@ export interface CantusEntry extends Starter {
   /** A modulating cantus (rulebook-tonal-modulation.md): its key plan, the first = `key`. */
   keys?: readonly string[];
   /**
+   * A cantus in two phrases (rulebook-tonal-harmonic-rhythm.md): the 1-based notes that end a
+   * phrase inside it, where the counterpoint makes an interior cadence (Kennan pp.28-29).
+   */
+  phrases?: readonly number[];
+  /** The tonal stage: the highest note of the counterpoint, where the usual one is too low. */
+  cptHigh?: string;
+  /**
    * A cantus in mixed values for freer rhythm (rulebook-tonal-rhythm.md, library/kennanRhythm.ts):
    * `cf` gives each pitch its value in beats after ":" ("E4:2 D4"). Offered in the florid stages
    * only, never note against note.

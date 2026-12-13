@@ -12,7 +12,7 @@ import { EXPLANATIONS_TN2 } from "../../feedback/tonalFlorid";
 import { EXPLANATIONS_TN } from "../../feedback/tonal";
 import { resolveProfile } from "../profiles";
 import { keyOf, parseKey } from "./key";
-import type { Strength } from "./rules";
+import { rhythmFromBars, type Strength } from "./rules";
 
 interface Case {
   id: string;
@@ -24,6 +24,7 @@ interface Case {
   cpt: string;
   harmony?: string;
   fragment?: boolean;
+  phrases?: number[];
 }
 interface Fx extends Case {
   description: string;
@@ -77,12 +78,17 @@ function run(c: Case) {
       cfPosition: c.cfPosition,
       fragment: c.fragment ?? false,
       pins,
+      rhythm: rhythmFromBars(
+        c.metre,
+        cfBars.map((b) => b.length),
+        c.phrases,
+      ),
     },
     floridDefaults,
   );
   return {
     keys: [...new Set(r.findings.map((f) => `${f.rule}|${f.severity}|${f.beat}`))].sort(),
-    analysis: r.reading ? floridNumerals(r.reading) : null,
+    analysis: r.reading ? floridNumerals(r.reading, c.cfPosition) : null,
   };
 }
 
@@ -155,7 +161,7 @@ function oracle(cases: Case[]): { keys: string[]; analysis: string[] | null }[] 
     "tn2 = importlib.util.module_from_spec(spec); spec.loader.exec_module(tn2)",
     "out = []",
     "for c in json.load(sys.stdin):",
-    "    F, an = tn2.analyse(tn2.parse_key(c['key']), c['metre'], c['ratio'], tn2.parse_bars(c['cf']), tn2.parse_tokens(c['cpt']), c['cfPosition'], False, tn2.parse_pins(c.get('harmony')))",
+    "    F, an = tn2.analyse(tn2.parse_key(c['key']), c['metre'], c['ratio'], tn2.parse_bars(c['cf']), tn2.parse_tokens(c['cpt']), c['cfPosition'], False, tn2.parse_pins(c.get('harmony')), p4=True)",
     "    out.append({'keys': sorted({f'{x.rule}|{x.severity}|{x.bars[0]}' for x in F}), 'analysis': an})",
     "print(json.dumps(out))",
   ].join("\n");

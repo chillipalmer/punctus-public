@@ -461,6 +461,11 @@
      "rule": "TN.VERT.DOUBLED_THIRD",
      "severity": "suggestion",
      "beat": 1
+    },
+    {
+     "rule": "TN.HARM.SHORT_LONG",
+     "severity": "suggestion",
+     "beat": 8
     }
    ],
    "analysis": "I6 IV6 V6 V42/V V6 I ii V6 V I"

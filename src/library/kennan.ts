@@ -74,6 +74,27 @@ const chromaticOriginal = (
 });
 
 /**
+ * A cantus in two phrases (rulebook-tonal-harmonic-rhythm.md §8): the first phrase ends inside
+ * it, on the note `phrase`, where the counterpoint makes an interior cadence, authentic,
+ * deceptive or half (Kennan pp.28-29, Ex.16-17).
+ */
+const phrasedOriginal = (
+  id: string,
+  key: string,
+  metre: string,
+  cf: string,
+  side: Position,
+  phrase: number,
+  cptHigh?: string,
+): CantusEntry => ({
+  ...original(id, key, metre, cf, side),
+  ...(cptHigh ? { cptHigh } : {}),
+  name: `Punctus ${id.replace("kennan-", "").toUpperCase()} (two phrases), ${key}, ${metre}`,
+  source: "Original (Punctus), after Kennan's interior cadences (Counterpoint pp.28-29)",
+  phrases: [phrase],
+});
+
+/**
  * A modulating cantus (rulebook-tonal-modulation.md §8): it begins in the plan's first key and
  * turns through a pivot chord to each next one, closely related (Kennan pp.53-54).
  */
@@ -123,6 +144,34 @@ export const KENNAN_LIBRARY: readonly CantusEntry[] = [
     "below",
   ),
   original("kennan-k10", "E major", "2/2", "E3 G#3 | A3 F#3 | G#3 C#3 | A2 B2 | E3", "above"),
+  // two phrases (rulebook-tonal-harmonic-rhythm.md §8): the cantus of
+  // fixtures/tonal-harmonic-rhythm.json, a breath mark where the first phrase ends
+  phrasedOriginal(
+    "kennan-kp1",
+    "C major",
+    "4/4",
+    "E5 F5 D5 B4 | C5 E5 G5 F5 | E5 C5 A4 B4 | C5",
+    "below",
+    5,
+  ),
+  phrasedOriginal(
+    "kennan-kp2",
+    "A minor",
+    "3/4",
+    "A2 B2 C3 | D3 B2 C3 | E3 D3 C3 | F3 D3 E3 | A2",
+    "above",
+    7,
+  ),
+  phrasedOriginal(
+    "kennan-kp3",
+    "G major",
+    "4/4",
+    "B4 C5 A4 F#4 | G4 B4 E5 D5 | C5 E5 B4 A4 | G4",
+    "below",
+    5,
+    // the cantus climbs to E5: a bass up to D4 lies too far below it
+    "E4",
+  ),
   // chromatic (rulebook-tonal-chromatic.md §8): the cantus of fixtures/tonal-chromatic.json and
   // tonal-chromatic-florid.json, each with its model there as the kept answer
   chromaticOriginal("kennan-kc1", "C major", "4/4", "G4 A4 Bb4 A4 | B4 C#5 D5 B4 | C5", "below"),
@@ -365,6 +414,7 @@ export function kennanExercise(e: CantusEntry, position: Position, ratio: Kennan
       ...(ratio === "sync" ? { sync: true } : ratio > 1 ? { ratio } : {}),
       ...(e.chromatic ? { chromatic: true } : {}),
       ...(e.keys ? { keys: e.keys.join(">") } : {}),
+      ...(e.phrases ? { phrases: [...e.phrases] } : {}),
     });
     const r = RANGES[position];
     score = {
@@ -375,7 +425,7 @@ export function kennanExercise(e: CantusEntry, position: Position, ratio: Kennan
               ...v,
               register: r.register,
               clef: r.clef,
-              range: { low: parsePitch(r.low), high: parsePitch(r.high) },
+              range: { low: parsePitch(r.low), high: parsePitch(e.cptHigh ?? r.high) },
             }
           : v,
       ),
@@ -391,6 +441,9 @@ export function kennanExercise(e: CantusEntry, position: Position, ratio: Kennan
     };
   }
   const plan = (e.keys ?? []).map((k) => k.replace("b ", "♭ ").replace("# ", "♯ "));
+  const phraseText = e.phrases?.length
+    ? ` The cantus has two phrases: where the breath mark ends the first (beat ${e.phrases.join(", ")}), make a cadence, V–I, V–vi or a half cadence on V, and keep the counterpoint moving through it.`
+    : "";
   const chromaticText = e.keys
     ? ` Modulate from ${plan.join(" to ")}: turn to each new key through a pivot chord the two keys share (I in C = IV in G), let the new key sound a note the old one lacks, and confirm it with a cadence, V to I. Applied chords are allowed as in the chromatic exercises; Punctus reads the keys once every beat is filled.`
     : e.chromatic
@@ -401,7 +454,7 @@ export function kennanExercise(e: CantusEntry, position: Position, ratio: Kennan
     profile: ref,
     context: {
       ...(score.context as NonNullable<Score["context"]>),
-      instructions: { text: text + chromaticText },
+      instructions: { text: text + phraseText + chromaticText },
       provenance: { origin: "curated", sourceCitation: e.source },
     },
   };
@@ -457,6 +510,13 @@ export const KENNAN_FLORID_ANSWERS: Readonly<Record<string, string>> = {
     "G3 F3 E3 F3 D3 C3 D3 C3 E3 F3 D3 Eb3 F3 C3 E3 F#3 G3 A3 G3 F3 E3 A3 C4 D4 G3",
   "kennan-k9-below-3to1":
     "G3 F3 Eb3 D3 E3 F#3 G3 F3 D3 E3 G3 A3 Bb3 G3 F3 Eb3 D3 C3 A3 D3 C3 D3 C3 D3 E3 F3 E3 G3 F3 D3 C3 D3 E3 F3 D3 C3 G3",
+  // two phrases (fixtures/tonal-harmonic-rhythm-florid.json HR2-CAD-KP1-3)
+  "kennan-kp1-below-2to1":
+    "E3 C3 G3 A3 B3 D4 G3 D3 A3 D4 C4 A3 B3 G3 A3 D4 B3 C4 E3 F3 C3 D3 C3 G3 C3",
+  "kennan-kp2-above-2to1":
+    "C4 D4 B3 D4 E4 B3 A3 E4 F4 A4 G4 D4 E4 A4 B4 E5 E4 B3 A3 E4 F4 E4 D4 B3 A3",
+  "kennan-kp3-below-2to1":
+    "G3 D3 C3 D3 B2 C3 D3 C3 G3 D3 D4 A3 B3 E4 A3 G3 E4 D4 C4 D4 D3 B2 D3 C3 G3",
   "kennan-k10-above-2to1": "B4 A4 B4 A4 G#4 F#4 E4 A4 B4 A4 C#5 E5 G#4 A4 G#4 F#4 E4",
   "kennan-k10-above-3to1":
     "E4 F#4 E4 D#4 E4 D#4 F#4 E4 F#4 E4 D#4 E4 F#4 G#4 A4 E4 F#4 E4 D#4 E4 D#4 E4 C#4 D#4 E4",
