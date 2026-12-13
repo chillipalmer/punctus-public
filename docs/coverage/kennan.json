@@ -974,7 +974,11 @@
   ],
   "docs": [
    "docs/rulebook-tonal-florid.md",
-   "docs/rulebook-tonal-drills.md"
+   "docs/rulebook-tonal-drills.md",
+   "docs/rulebook-tonal-task-variety.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-task-variety.json"
   ],
   "exercise": "Stage II writes directly; the tonal Elaborate task is switched off in the picker",
   "gap": "No tonal elaborate-from-1:1 exercise yet (modal one exists, Unit 9).",
@@ -1140,9 +1144,13 @@
   "title": "Two-voice chromatic exercises: implied altered harmonies at marked points",
   "exercise": "KC cantus with kept answers",
   "docs": [
-   "docs/rulebook-tonal-chromatic.md"
+   "docs/rulebook-tonal-chromatic.md",
+   "docs/rulebook-tonal-task-variety.md"
   ],
-  "gap": "The Workbook's 'imply an altered harmony at the points marked' format (instructor marks the spot) is not offered; fourth species and divided activity have no chromatic version.",
+  "fixtures": [
+   "fixtures/tonal-task-variety.json"
+  ],
+  "gap": "The marked-point format is specified with fixtures (TV.MARKED.ALTERED) but not yet in the app; fourth species and divided activity have no chromatic version.",
   "package": "P6"
  },
  {
@@ -2557,9 +2565,13 @@
   "title": "1:1 and 2:1 with chromatic alterations (imply altered harmony at marked points); 2:1 on chorale melodies, motion may continue or pause at fermatas",
   "exercise": "KC chromatic cantus",
   "fixtures": [
-   "fixtures/tonal-chromatic.json"
+   "fixtures/tonal-chromatic.json",
+   "fixtures/tonal-task-variety.json"
   ],
-  "gap": "No marked-point format; no chorale-melody cantus; fermatas not supported.",
+  "docs": [
+   "docs/rulebook-tonal-task-variety.md"
+  ],
+  "gap": "Marked points and chorale tunes with fermatas are specified with fixtures (rulebook-tonal-task-variety.md) but not yet in the app.",
   "package": "P6"
  },
  {
@@ -2607,9 +2619,13 @@
   "title": "Convert a given 1:1 (or your own) to eighth, triplet and sixteenth versions with the motion shared",
   "exercise": "Stage V on a given clean 1:1",
   "fixtures": [
-   "fixtures/tonal-divided.json"
+   "fixtures/tonal-divided.json",
+   "fixtures/tonal-task-variety.json"
   ],
-  "gap": "'Write your own 1:1, then convert it' as one chained exercise is not offered.",
+  "docs": [
+   "docs/rulebook-tonal-task-variety.md"
+  ],
+  "gap": "The chained 'write your own 1:1, then convert it' is specified with fixtures (TV.CHAIN.FRAME) but not yet in the app.",
   "package": "P6"
  },
  {

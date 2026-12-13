@@ -1,0 +1,678 @@
+{
+ "version": "0.1.0",
+ "profile": "kennan-tonal",
+ "notes": "Kennan's Workbook formats on the stage checkers (rulebook-tonal-task-variety.md). Original cantus and counterpoints, apart from the chorale tunes (the soprano of the Bach setting named, from Craig Stuart Sapp's Humdrum edition; tunes written before Bach). Built by project tools/task-variety/build_fixtures.py; checked by tools/ttv_reference.py. Beats are 1-based; the frame and marks are per beat; fermatas are the beats a fermata note is struck on.",
+ "fixtures": [
+  {
+   "id": "TV-CHAIN-K1",
+   "description": "K1's kept 1:1 setting (the divided-activity basis): no error or warning, so it may be elaborated or converted.",
+   "sources": [
+    "Kennan p.48",
+    "Workbook p.30"
+   ],
+   "frame": "E3 F3 C3 E3 F3 A3 E3 G3 C3",
+   "kind": "chain",
+   "key": "C major",
+   "metre": "4/4",
+   "cantus": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "provenance": "original",
+   "expect": [],
+   "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+  },
+  {
+   "id": "TV-CHAIN-K1-FAULT",
+   "description": "K1's 1:1 with note 4 changed: CP1.PERFECT.CONSECUTIVE_CONTRARY. The chain stops here: Kennan p.48, parallels in a 1:1 version stay heard however many notes are added.",
+   "sources": [
+    "Kennan p.48"
+   ],
+   "frame": "E3 F3 C3 G3 F3 A3 E3 G3 C3",
+   "kind": "chain",
+   "key": "C major",
+   "metre": "4/4",
+   "cantus": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "provenance": "original",
+   "expect": [
+    {
+     "rule": "TV.CHAIN.FRAME",
+     "severity": "error",
+     "beat": 3
+    }
+   ],
+   "analysis": "I6 ii6 I I64 IV IV6 I6 V I"
+  },
+  {
+   "id": "TV-ELAB-K1-2",
+   "description": "K1's kept 1:1 elaborated into 2:1: each 1:1 note stays on its beat, the added notes are passing tones and leaps to chord tones (Kennan p.46 Ex.14).",
+   "sources": [
+    "Kennan pp.46-48"
+   ],
+   "ratio": 2,
+   "frame": "E3 F3 C3 E3 F3 A3 E3 G3 C3",
+   "cpt": "E3 C3 F3 A3 C3 F3 E3 G3 F3 E3 A3 F3 E3 D3 G3 D3 C3",
+   "kind": "elaborate",
+   "key": "C major",
+   "metre": "4/4",
+   "cantus": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "provenance": "original",
+   "expect": [],
+   "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+  },
+  {
+   "id": "TV-ELAB-K2-2",
+   "description": "K2's kept 1:1 elaborated into 2:1: each 1:1 note stays on its beat, the added notes are passing tones and leaps to chord tones (Kennan p.46 Ex.14).",
+   "sources": [
+    "Kennan pp.46-48"
+   ],
+   "ratio": 2,
+   "frame": "E4 A4 C5 B4 A4 B4 A4 B4 G#4 A4",
+   "cpt": "E4 G#4 A4 B4 C5 D5 B4 F#4 A4 G#4 B4 F#4 A4 G#4 B4 A4 G#4 F#4 A4",
+   "kind": "elaborate",
+   "key": "A minor",
+   "metre": "3/4",
+   "cantus": "lower",
+   "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+   "provenance": "original",
+   "expect": [],
+   "analysis": "i i6 i64 ii6 i6 ii i6 iv V i"
+  },
+  {
+   "id": "TV-ELAB-K4-2",
+   "description": "K4's kept 1:1 elaborated into 2:1: each 1:1 note stays on its beat, the added notes are passing tones and leaps to chord tones (Kennan p.46 Ex.14).",
+   "sources": [
+    "Kennan pp.46-48"
+   ],
+   "ratio": 2,
+   "frame": "F3 C3 D3 C3 Bb2 A2 Bb2 C3 F2",
+   "cpt": "F3 D3 C3 E3 D3 F3 C3 D3 Bb2 G2 A2 G2 Bb2 A2 C3 G2 F2",
+   "kind": "elaborate",
+   "key": "F major",
+   "metre": "4/2",
+   "cantus": "upper",
+   "cf": "A4 C5 Bb4 A4 | G4 F4 D4 E4 | F4",
+   "provenance": "original",
+   "expect": [],
+   "analysis": "I V IV6 vi ii6 I6 IV V I"
+  },
+  {
+   "id": "TV-ELAB-K9-2",
+   "description": "K9's kept 1:1 elaborated into 2:1: each 1:1 note stays on its beat, the added notes are passing tones and leaps to chord tones (Kennan p.46 Ex.14).",
+   "sources": [
+    "Kennan pp.46-48"
+   ],
+   "ratio": 2,
+   "frame": "G3 A3 G3 A3 Bb3 G3 C4 Bb3 A3 Bb3 C4 D4 G3",
+   "cpt": "G3 F#3 A3 Bb3 G3 F#3 A3 C4 Bb3 A3 G3 Bb3 C4 A3 Bb3 C4 A3 G3 Bb3 D4 C4 Bb3 D4 A3 G3",
+   "kind": "elaborate",
+   "key": "G minor",
+   "metre": "4/2",
+   "cantus": "upper",
+   "cf": "D5 C5 Bb4 A4 | G4 Bb4 Eb5 D5 | C5 Bb4 A4 F#4 | G4",
+   "provenance": "original",
+   "expect": [],
+   "analysis": "i V43 i ii° i6 i iv III ii° III ii°6 V i"
+  },
+  {
+   "id": "TV-ELAB-K1-OCTAVE",
+   "description": "TV-ELAB-K1-2 ending on C4, an octave above the frame's final.",
+   "sources": [
+    "Kennan p.46"
+   ],
+   "ratio": 2,
+   "frame": "E3 F3 C3 E3 F3 A3 E3 G3 C3",
+   "cpt": "E3 C3 F3 A3 C3 F3 E3 G3 F3 E3 A3 F3 E3 D3 G3 D3 C4",
+   "kind": "elaborate",
+   "key": "C major",
+   "metre": "4/4",
+   "cantus": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "provenance": "original",
+   "expect": [
+    {
+     "rule": "TN.MEL.INTERVAL",
+     "severity": "warning",
+     "beat": 9
+    },
+    {
+     "rule": "TV.ELABORATE.FRAME",
+     "severity": "error",
+     "beat": 9
+    }
+   ],
+   "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+  },
+  {
+   "id": "TV-ELAB-K1-OTHER",
+   "description": "Stage II's kept 2:1 answer for K1 (written directly, not from this 1:1): most of its beats carry other notes than the frame's.",
+   "sources": [
+    "Kennan p.46"
+   ],
+   "ratio": 2,
+   "frame": "E3 F3 C3 E3 F3 A3 E3 G3 C3",
+   "cpt": "C4 B3 D4 B3 A3 G3 B3 A3 G3 F3 G3 A3 B3 C4 A3 G3 C4",
+   "kind": "elaborate",
+   "key": "C major",
+   "metre": "4/4",
+   "cantus": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "provenance": "original",
+   "expect": [
+    {
+     "rule": "TV.ELABORATE.FRAME",
+     "severity": "error",
+     "beat": 1
+    },
+    {
+     "rule": "TV.ELABORATE.FRAME",
+     "severity": "error",
+     "beat": 2
+    },
+    {
+     "rule": "TV.ELABORATE.FRAME",
+     "severity": "error",
+     "beat": 3
+    },
+    {
+     "rule": "TV.ELABORATE.FRAME",
+     "severity": "error",
+     "beat": 4
+    },
+    {
+     "rule": "TV.ELABORATE.FRAME",
+     "severity": "error",
+     "beat": 7
+    },
+    {
+     "rule": "TV.ELABORATE.FRAME",
+     "severity": "error",
+     "beat": 9
+    }
+   ],
+   "analysis": "I ii vi V6 IV IV6 I V I"
+  },
+  {
+   "id": "TV-ELAB-K2-NHT",
+   "description": "TV-ELAB-K2-2 with the two notes of beat 4 swapped: the frame note is still sounded, but off the beat as a non-harmonic tone, so it no longer carries the beat.",
+   "sources": [
+    "Kennan p.46"
+   ],
+   "ratio": 2,
+   "frame": "E4 A4 C5 B4 A4 B4 A4 B4 G#4 A4",
+   "cpt": "E4 G#4 A4 B4 C5 D5 F#4 B4 A4 G#4 B4 F#4 A4 G#4 B4 A4 G#4 F#4 A4",
+   "kind": "elaborate",
+   "key": "A minor",
+   "metre": "3/4",
+   "cantus": "lower",
+   "cf": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2",
+   "provenance": "original",
+   "expect": [
+    {
+     "rule": "TV.ELABORATE.FRAME",
+     "severity": "error",
+     "beat": 4
+    }
+   ],
+   "analysis": "i i6 i64 IV i6 ii i6 iv V i"
+  },
+  {
+   "id": "TV-CONV-K1-2",
+   "description": "Workbook p.30 as a chain: the student's 1:1 (here K1's kept setting) converted to eighths with the motion shared (the divided-activity model D-K1-2).",
+   "sources": [
+    "Workbook p.30"
+   ],
+   "frame": "E3 F3 C3 E3 F3 A3 E3 G3 C3",
+   "pulse": 2,
+   "upper": "E5 F5 D5 B4 C5 - G4 E4 | A4 - F4 - G4 A4 B4 - | C5",
+   "lower": "E3 - F3 - C3 D3 E3 C3 | F3 G3 A3 F3 E3 - G3 D3 | C3",
+   "kind": "convert",
+   "key": "C major",
+   "metre": "4/4",
+   "cantus": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "provenance": "original",
+   "expect": [],
+   "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+  },
+  {
+   "id": "TV-CONV-K1-FAULT",
+   "description": "The same conversion from TV-CHAIN-K1-FAULT's 1:1: the chain stops at the 1:1.",
+   "sources": [
+    "Kennan p.48",
+    "Workbook p.30"
+   ],
+   "frame": "E3 F3 C3 G3 F3 A3 E3 G3 C3",
+   "pulse": 2,
+   "upper": "E5 F5 D5 B4 C5 - G4 E4 | A4 - F4 - G4 A4 B4 - | C5",
+   "lower": "E3 - F3 - C3 D3 E3 C3 | F3 G3 A3 F3 E3 - G3 D3 | C3",
+   "kind": "convert",
+   "key": "C major",
+   "metre": "4/4",
+   "cantus": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "provenance": "original",
+   "expect": [
+    {
+     "rule": "TV.CHAIN.FRAME",
+     "severity": "error",
+     "beat": 3
+    }
+   ],
+   "analysis": ""
+  },
+  {
+   "id": "TV-MARK-K1",
+   "description": "K1 with beat 5 marked *: the kept 1:1 with one to three notes changed so that the beat implies a secondary dominant of the next chord.",
+   "sources": [
+    "Workbook p.15",
+    "Kennan pp.52-57"
+   ],
+   "ratio": 1,
+   "marks": [
+    5
+   ],
+   "cpt": "E3 F3 C3 E3 C#3 D3 E3 G3 C3",
+   "kind": "marked",
+   "key": "C major",
+   "metre": "4/4",
+   "cantus": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "provenance": "original",
+   "expect": [],
+   "analysis": "I6 ii6 I I6 V6/ii ii I6 V I"
+  },
+  {
+   "id": "TV-MARK-K3",
+   "description": "K3 with beat 3 marked *: the kept 1:1 with one to three notes changed so that the beat implies a secondary dominant of the next chord.",
+   "sources": [
+    "Workbook p.15",
+    "Kennan pp.52-57"
+   ],
+   "ratio": 1,
+   "marks": [
+    3
+   ],
+   "cpt": "A3 G3 F3 E3 G3 C4 A3 G3",
+   "kind": "marked",
+   "key": "G major",
+   "metre": "2/2",
+   "cantus": "lower",
+   "cf": "D3 | G2 B2 | C3 E3 | A2 D3 | G2",
+   "provenance": "original",
+   "expect": [],
+   "analysis": "V I V65/IV IV IV6 ii V I"
+  },
+  {
+   "id": "TV-MARK-K4",
+   "description": "K4 with beat 7 marked *: the kept 1:1 with one to three notes changed so that the beat implies a secondary dominant of the next chord.",
+   "sources": [
+    "Workbook p.15",
+    "Kennan pp.52-57"
+   ],
+   "ratio": 1,
+   "marks": [
+    7
+   ],
+   "cpt": "F3 C3 D3 C3 Bb2 A2 B2 C3 F2",
+   "kind": "marked",
+   "key": "F major",
+   "metre": "4/2",
+   "cantus": "upper",
+   "cf": "A4 C5 Bb4 A4 | G4 F4 D4 E4 | F4",
+   "provenance": "original",
+   "expect": [],
+   "analysis": "I V IV6 I64 ii6 I6 V6/V V I"
+  },
+  {
+   "id": "TV-MARK-K5",
+   "description": "K5 with beat 4 marked *: the kept 1:1 with one to three notes changed so that the beat implies a secondary dominant of the next chord.",
+   "sources": [
+    "Workbook p.15",
+    "Kennan pp.52-57"
+   ],
+   "ratio": 1,
+   "marks": [
+    4
+   ],
+   "cpt": "D4 E4 G3 G#3 A3 C4 B3 A3 B3",
+   "kind": "marked",
+   "key": "G major",
+   "metre": "4/4",
+   "cantus": "lower",
+   "cf": "G2 C3 B2 E3 | C3 A2 D3 D3 | G2",
+   "provenance": "original",
+   "expect": [],
+   "analysis": "I IV I6 V/ii ii6 ii I64 V I"
+  },
+  {
+   "id": "TV-MARK-K6",
+   "description": "K6 with beat 7 marked *: the kept 1:1 with one to three notes changed so that the beat implies a secondary dominant of the next chord.",
+   "sources": [
+    "Workbook p.15",
+    "Kennan pp.52-57"
+   ],
+   "ratio": 1,
+   "marks": [
+    7
+   ],
+   "cpt": "D4 C#4 B3 G3 A3 B3 D#3 E3 A3 D3",
+   "kind": "marked",
+   "key": "D major",
+   "metre": "3/4",
+   "cantus": "upper",
+   "cf": "F#4 A4 G4 | B4 A4 G4 | F#4 G4 E4 | D4",
+   "provenance": "original",
+   "expect": [],
+   "analysis": "I V6 IV6 ii6 V IV6 V6/ii ii V I"
+  },
+  {
+   "id": "TV-MARK-K7",
+   "description": "K7 with beat 8 marked *: the kept 1:1 with one to three notes changed so that the beat implies a secondary dominant of the next chord.",
+   "sources": [
+    "Workbook p.15",
+    "Kennan pp.52-57"
+   ],
+   "ratio": 1,
+   "marks": [
+    8
+   ],
+   "cpt": "D3 Eb3 G3 A3 Bb3 A3 Bb3 E3 F3 Bb3",
+   "kind": "marked",
+   "key": "Bb major",
+   "metre": "3/4",
+   "cantus": "upper",
+   "cf": "D5 C5 Bb4 | Eb5 D5 C5 | F4 G4 A4 | Bb4",
+   "provenance": "original",
+   "expect": [],
+   "analysis": "I6 ii6 vi V65 I V6 I V6/V V I"
+  },
+  {
+   "id": "TV-MARK-K8",
+   "description": "K8 with beat 2 marked *: the kept 1:1 with one to three notes changed so that the beat implies a secondary dominant of the next chord.",
+   "sources": [
+    "Workbook p.15",
+    "Kennan pp.52-57"
+   ],
+   "ratio": 1,
+   "marks": [
+    2
+   ],
+   "cpt": "E3 F#3 G3 A3 G3 F3 Bb3 A3 Bb3 C4 D4 Bb3 C4 F3",
+   "kind": "marked",
+   "key": "F major",
+   "metre": "4/4",
+   "cantus": "upper",
+   "cf": "C5 | A4 G4 F4 Bb4 | A4 D5 C5 Bb4 | A4 Bb4 G4 E4 | F4",
+   "provenance": "original",
+   "expect": [],
+   "analysis": "V6 V6/ii ii I6 V43 I IV iii IV I64 IV6 ii6 V I"
+  },
+  {
+   "id": "TV-MARK-K10",
+   "description": "K10 with beat 2 marked *: the kept 1:1 with one to three notes changed so that the beat implies a secondary dominant of the next chord.",
+   "sources": [
+    "Workbook p.15",
+    "Kennan pp.52-57"
+   ],
+   "ratio": 1,
+   "marks": [
+    2
+   ],
+   "cpt": "B4 D5 C#5 D#5 D#4 E4 F#4 D#4 E4",
+   "kind": "marked",
+   "key": "E major",
+   "metre": "2/2",
+   "cantus": "lower",
+   "cf": "E3 G#3 | A3 F#3 | G#3 C#3 | A2 B2 | E3",
+   "provenance": "original",
+   "expect": [],
+   "analysis": "I V65/IV IV vii°6 iii vi ii6 V I"
+  },
+  {
+   "id": "TV-MARK-K1-DIATONIC",
+   "description": "K1's diatonic kept 1:1 against the mark on beat 5: clean as Stage I, but the marked beat is a chord of the key.",
+   "sources": [
+    "Workbook p.15"
+   ],
+   "ratio": 1,
+   "marks": [
+    5
+   ],
+   "cpt": "E3 F3 C3 E3 F3 A3 E3 G3 C3",
+   "kind": "marked",
+   "key": "C major",
+   "metre": "4/4",
+   "cantus": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "provenance": "original",
+   "expect": [
+    {
+     "rule": "TV.MARKED.ALTERED",
+     "severity": "error",
+     "beat": 5
+    }
+   ],
+   "analysis": "I6 ii6 I I6 IV IV6 I6 V I"
+  },
+  {
+   "id": "TV-MARK-K6-DIATONIC",
+   "description": "K6's diatonic kept 1:1 against the mark on beat 7: clean as Stage I, but the marked beat is a chord of the key.",
+   "sources": [
+    "Workbook p.15"
+   ],
+   "ratio": 1,
+   "marks": [
+    7
+   ],
+   "cpt": "D4 C#4 B3 G3 A3 B3 D3 E3 A3 D3",
+   "kind": "marked",
+   "key": "D major",
+   "metre": "3/4",
+   "cantus": "upper",
+   "cf": "F#4 A4 G4 | B4 A4 G4 | F#4 G4 E4 | D4",
+   "provenance": "original",
+   "expect": [
+    {
+     "rule": "TV.MARKED.ALTERED",
+     "severity": "error",
+     "beat": 7
+    }
+   ],
+   "analysis": "I V6 IV6 ii6 V IV6 I ii V I"
+  },
+  {
+   "id": "TV-CHOR-NUNLOB",
+   "description": "Nun lob, mein Seel, den Herren (Hans Kugelmann, 1540), first phrase pair as in BWV 17/7: a 2:1 line below the tune, the interior fermata closed by a cadence.",
+   "sources": [
+    "Workbook pp.17-26",
+    "Kennan ch.18, pp.250-251"
+   ],
+   "tune": "Nun lob, mein Seel, den Herren",
+   "tune_composer": "Hans Kugelmann, 1540",
+   "setting": "BWV 17/7",
+   "phrase": 1,
+   "key": "A major",
+   "metre": "3/4",
+   "ratio": 2,
+   "cf": "A4 - | A4 - - - G#4 - | F#4 - - - E4 - | A4 - B4 - - - | C#5 - - - C#5 - | C#5 - B4 - C#5 - | C#5 - - - B4 - | A4 - B4 - - - | A4",
+   "cpt": "E3 C#3 D3 E3 C#3 F#3 E3 A3 B3 C#4 D4 A3 G#3 C#4 B3 D4 A3 B3 F#3 E3 G#3 A3 E3 G#3 F#3 A3 C#4 D4 A3 B3 F#3 A3 E3 F#3 D3 E3 F#3 D3 C#3 E3 A3 B3 F#3 E3 A3",
+   "fermatas": [
+    11,
+    23
+   ],
+   "kind": "chorale",
+   "cantus": "upper",
+   "provenance": "chorale tune (public domain); counterpoint original",
+   "expect": [],
+   "analysis": "I6 IV I6 V ii IV I6 IV ii V I I64 vi iii ii7 vi I64 I64 ii6 I6 ii V I"
+  },
+  {
+   "id": "TV-CHOR-NUNDANKET",
+   "description": "Nun danket alle Gott (Johann Crüger, 1647), first phrase pair as in BWV 252: a 2:1 line below the tune, the interior fermata closed by a cadence.",
+   "sources": [
+    "Workbook pp.17-26",
+    "Kennan ch.18, pp.250-251"
+   ],
+   "tune": "Nun danket alle Gott",
+   "tune_composer": "Johann Crüger, 1647",
+   "setting": "BWV 252",
+   "phrase": 1,
+   "key": "G major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cf": "D5 - | D5 - D5 - E5 - E5 - | D5 - - - - - B4 - | C5 - B4 - A4 - B4 C5 | A4 - - - G4",
+   "cpt": "G3 E3 F#3 G3 E3 F#3 G3 A3 E3 G3 C4 D4 A3 F#3 G3 A3 B3 C4 A3 F#3 B3 G3 F#3 A3 G3 B3 D4 C4 B3 D4 G3",
+   "fermatas": [
+    6,
+    16
+   ],
+   "kind": "chorale",
+   "cantus": "upper",
+   "provenance": "chorale tune (public domain); counterpoint original",
+   "expect": [],
+   "analysis": "I V6 V6 ii vi V V6 I iii V43 iii V6 I ii6 V I"
+  },
+  {
+   "id": "TV-CHOR-WERDE",
+   "description": "Werde munter, mein Gemüte (Johann Schop, 1642), first phrase pair as in BWV 154/3: a 2:1 line below the tune, the interior fermata closed by a cadence.",
+   "sources": [
+    "Workbook pp.17-26",
+    "Kennan ch.18, pp.250-251"
+   ],
+   "tune": "Werde munter, mein Gemüte",
+   "tune_composer": "Johann Schop, 1642",
+   "setting": "BWV 154/3",
+   "phrase": 1,
+   "key": "A major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cf": "| C#5 - D5 - E5 - E5 - | D5 - C#5 - B4 - B4 - | C#5 - D5 - E5 - C#5 - | B4 - B4 - A4",
+   "cpt": "A3 B3 F#3 G#3 E3 A3 C#4 G#3 A3 B3 G#3 C#4 E4 F#4 D4 E4 C#4 A3 B3 G#3 E3 F#3 G#3 A3 B3 C#4 D4 E4 A3",
+   "fermatas": [
+    8,
+    15
+   ],
+   "kind": "chorale",
+   "cantus": "upper",
+   "provenance": "chorale tune (public domain); counterpoint original",
+   "expect": [],
+   "analysis": "I IV6 I64 I6 ii7 iii V V iii vii°6 V I ii V I"
+  },
+  {
+   "id": "TV-CHOR-JESUS",
+   "description": "Jesus, meine Zuversicht (Johann Crüger, 1653), first phrase pair as in BWV 365: a 2:1 line below the tune, the interior fermata closed by a cadence.",
+   "sources": [
+    "Workbook pp.17-26",
+    "Kennan ch.18, pp.250-251"
+   ],
+   "tune": "Jesus, meine Zuversicht",
+   "tune_composer": "Johann Crüger, 1653",
+   "setting": "BWV 365",
+   "phrase": 1,
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cf": "| G4 - E4 - A4 - B4 - | C5 - C5 - B4 - - - | A4 B4 C5 - G4 - E4 - | F4 - E4 - D4 - - - | C4",
+   "cpt": "C3 F3 G3 A3 F3 E3 G3 F3 A3 B3 G3 A3 F3 G3 A3 E3 F3 C3 E3 F3 D3 G3 B3 A3 G3 F3 A3 G3 F3 A3 F3 G3 C3",
+   "fermatas": [
+    7,
+    17
+   ],
+   "kind": "chorale",
+   "cantus": "upper",
+   "provenance": "chorale tune (public domain); counterpoint original",
+   "expect": [],
+   "analysis": "I I64 IV V vi vi V iii IV IV V vi IV vi ii6 V I"
+  },
+  {
+   "id": "TV-CHOR-NUNLOB-PAUSE",
+   "description": "Nun lob: the line holds A3 through the interior fermata, a pause both voices share (Workbook p.17), so no pulse gap.",
+   "sources": [
+    "Workbook pp.17-26",
+    "Kennan ch.18, pp.250-251"
+   ],
+   "tune": "Nun lob, mein Seel, den Herren",
+   "tune_composer": "Hans Kugelmann, 1540",
+   "setting": "BWV 17/7",
+   "phrase": 1,
+   "key": "A major",
+   "metre": "3/4",
+   "ratio": 2,
+   "cf": "A4 - | A4 - - - G#4 - | F#4 - - - E4 - | A4 - B4 - - - | C#5 - - - C#5 - | C#5 - B4 - C#5 - | C#5 - - - B4 - | A4 - B4 - - - | A4",
+   "cpt": "E3 C#3 D3 E3 C#3 F#3 E3 A3 B3 C#4 D4 A3 G#3 C#4 B3 D4 A3 B3 F#3 E3 A3 - - - F#3 A3 C#4 D4 A3 B3 F#3 A3 E3 F#3 D3 E3 F#3 D3 C#3 E3 A3 B3 F#3 E3 A3",
+   "fermatas": [
+    11,
+    23
+   ],
+   "kind": "chorale",
+   "cantus": "upper",
+   "provenance": "chorale tune (public domain); counterpoint original",
+   "expect": [],
+   "analysis": "I6 IV I6 V ii IV I6 IV ii V I I vi iii ii7 vi I64 I64 ii6 I6 ii V I"
+  },
+  {
+   "id": "TV-CHOR-NUNLOB-PAUSE-UNMARKED",
+   "description": "The same line with the interior fermata left unmarked: the held beat is an ordinary gap in the pulse.",
+   "sources": [
+    "Workbook pp.17-26",
+    "Kennan ch.18, pp.250-251"
+   ],
+   "tune": "Nun lob, mein Seel, den Herren",
+   "tune_composer": "Hans Kugelmann, 1540",
+   "setting": "BWV 17/7",
+   "phrase": 1,
+   "key": "A major",
+   "metre": "3/4",
+   "ratio": 2,
+   "cf": "A4 - | A4 - - - G#4 - | F#4 - - - E4 - | A4 - B4 - - - | C#5 - - - C#5 - | C#5 - B4 - C#5 - | C#5 - - - B4 - | A4 - B4 - - - | A4",
+   "cpt": "E3 C#3 D3 E3 C#3 F#3 E3 A3 B3 C#4 D4 A3 G#3 C#4 B3 D4 A3 B3 F#3 E3 A3 - - - F#3 A3 C#4 D4 A3 B3 F#3 A3 E3 F#3 D3 E3 F#3 D3 C#3 E3 A3 B3 F#3 E3 A3",
+   "fermatas": [
+    23
+   ],
+   "kind": "chorale",
+   "cantus": "upper",
+   "provenance": "chorale tune (public domain); counterpoint original",
+   "expect": [
+    {
+     "rule": "TND.PULSE.GAP",
+     "severity": "warning",
+     "beat": 11
+    }
+   ],
+   "analysis": "I6 IV I6 V ii IV I6 IV ii V I I vi iii ii7 vi I64 I64 ii6 I6 ii V I"
+  },
+  {
+   "id": "TV-CHOR-NUNLOB-WEAK",
+   "description": "Nun lob with V6 before the interior fermata: V6-I is no cadence, so the phrase does not close.",
+   "sources": [
+    "Workbook pp.17-26",
+    "Kennan ch.18, pp.250-251"
+   ],
+   "tune": "Nun lob, mein Seel, den Herren",
+   "tune_composer": "Hans Kugelmann, 1540",
+   "setting": "BWV 17/7",
+   "phrase": 1,
+   "key": "A major",
+   "metre": "3/4",
+   "ratio": 2,
+   "cf": "A4 - | A4 - - - G#4 - | F#4 - - - E4 - | A4 - B4 - - - | C#5 - - - C#5 - | C#5 - B4 - C#5 - | C#5 - - - B4 - | A4 - B4 - - - | A4",
+   "cpt": "E3 C#3 D3 E3 C#3 F#3 E3 A3 B3 C#4 D4 A3 G#3 C#4 B3 D4 A3 B3 G#3 E3 G#3 A3 E3 G#3 F#3 A3 C#4 D4 A3 B3 F#3 A3 E3 F#3 D3 E3 F#3 D3 C#3 E3 A3 B3 F#3 E3 A3",
+   "fermatas": [
+    11,
+    23
+   ],
+   "kind": "chorale",
+   "cantus": "upper",
+   "provenance": "chorale tune (public domain); counterpoint original",
+   "expect": [
+    {
+     "rule": "TN.CAD.INTERIOR",
+     "severity": "warning",
+     "beat": 11
+    }
+   ],
+   "analysis": "I6 IV I6 V ii IV I6 IV ii V6 I I64 vi iii ii7 vi I64 I64 ii6 I6 ii V I"
+  }
+ ]
+}
