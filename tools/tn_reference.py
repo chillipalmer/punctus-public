@@ -303,13 +303,28 @@ def strong(x):
     return x in ("S", "s")
 
 
+def bar_positions(metre: str, bars):
+    """Per note: its beat within the bar, from 0 (an anacrusis counts back from the bar line),
+    and the beats per bar. For the triple-metre harmonic rhythm (rulebook-tonal-harmonic-rhythm.md)."""
+    beats = int(metre.split("/")[0]) if metre not in ("C",) else 4
+    out = []
+    for b, notes in enumerate(bars):
+        offset = beats - len(notes) if b == 0 and len(notes) < beats else 0
+        out += [k + offset for k in range(len(notes))]
+    return out, beats
+
+
 # --------------------------------------------------------------------------
 # Harmony rules (evaluated inside the search)
 # --------------------------------------------------------------------------
 class Ctx:
-    def __init__(self, key, lower, upper, strength, n, fragment, chromatic=False):
+    def __init__(self, key, lower, upper, strength, n, fragment, chromatic=False, pos=None, beats=None,
+                 cadences=frozenset()):
+        """pos, beats: each unit's beat in the bar and the beats per bar (None: the triple-metre
+        rules are not applied). cadences: indices of the units that end an interior phrase."""
         self.key, self.lower, self.upper, self.strength, self.n, self.fragment = key, lower, upper, strength, n, fragment
         self.chromatic = chromatic
+        self.pos, self.beats, self.cadences = pos, beats, cadences
 
     def bass_step(self, i, j):
         a, b = self.lower[i], self.lower[j]
@@ -329,6 +344,8 @@ def rules_at(ctx: Ctx, i, prev: Reading, cur: Reading, nxt: Reading):
     out = []
     key, n = ctx.key, ctx.n
     if cur is None:
+        if i in ctx.cadences and i < n - 1:
+            out.append(("TN.CAD.INTERIOR", "warning", "?"))
         # a beat no chord explains cannot open or close the exercise (Q79)
         if not ctx.fragment:
             for at, rule, sev in ((0, "TN.OPEN.TONIC", "warning"), (n - 1, "TN.CAD.FINAL", "error"),
@@ -341,8 +358,8 @@ def rules_at(ctx: Ctx, i, prev: Reading, cur: Reading, nxt: Reading):
     if cur.six_four:
         if cur.chord.name in ("ii", "ii°", "iii", "III", "vi", "VI"):
             out.append(("TN.HARM.SIX_FOUR_DEGREE", "error", cur.label))
-        cadential = (cur.chord.name == tonic and strong(ctx.strength[i]) and nxt is not None
-                     and nxt.chord.name == "V" and nxt.root_pos)
+        cadential = (cur.chord.name == tonic and (strong(ctx.strength[i]) or second_of_three(ctx, i))
+                     and nxt is not None and nxt.chord.name == "V" and nxt.root_pos)
         repetition = same_harmony(prev, cur) or same_harmony(cur, nxt)
         passing = (0 < i < n - 1 and ctx.bass_step(i - 1, i) and ctx.bass_step(i, i + 1)
                    and ctx.bass_dir(i - 1, i) == ctx.bass_dir(i, i + 1))
@@ -376,6 +393,20 @@ def rules_at(ctx: Ctx, i, prev: Reading, cur: Reading, nxt: Reading):
                 out.append(("TN.HARM.HELD", "warning", f"{prev.label}-{cur.label}, same bass"))
             else:
                 out.append(("TN.HARM.HELD", "suggestion", f"{prev.label}-{cur.label}"))
+    # TN.HARM.SHORT_LONG: in triple metre, a harmony that enters on beat 2 and holds through beat 3
+    # (p.28: "generally avoided because of the unnatural agogic accent it tends to give the second
+    # beat"); reported on beat 2. Corroboration by repetition is applied to the whole exercise
+    # (corroborate_short_long), since it needs the neighbouring bars.
+    if (ctx.beats == 3 and ctx.pos is not None and prev is not None and nxt is not None and i + 1 < n
+            and ctx.pos[i] == 1 and ctx.pos[i + 1] == 2 and ctx.pos[i - 1] == 0
+            and same_harmony(cur, nxt) and not same_harmony(prev, cur)):
+        out.append(("TN.HARM.SHORT_LONG", "suggestion", f"{cur.label} on beats 2-3"))
+    # TN.CAD.INTERIOR: a phrase that ends inside the exercise ends on a cadence (pp.28-29, Ex.16-17)
+    if i in ctx.cadences and i < n - 1:
+        kind = cadence_kind(key, prev, cur)
+        if kind is None:
+            out.append(("TN.CAD.INTERIOR", "warning",
+                        f"{prev.label if prev else '?'}-{cur.label}: not V-I, V-vi or a half cadence on V"))
     # TN.LT.RESOLUTION: the leading tone of a dominant harmony rises to the tonic (p.37 Ex.3c)
     if nxt is not None and cur.chord.name in DOMINANTS and nxt.chord.name in (tonic, "vi", "VI"):
         for line in (ctx.lower, ctx.upper):
@@ -434,6 +465,47 @@ def rules_at(ctx: Ctx, i, prev: Reading, cur: Reading, nxt: Reading):
         elif cur.label not in pre_ok[key.mode]:
             out.append(("TN.CAD.APPROACH", "error", cur.label))
     return out
+
+
+def second_of_three(ctx, i):
+    """Beat 2 of a triple-metre bar: the cadential 6/4 may fall there (p.28)."""
+    return ctx.beats == 3 and ctx.pos is not None and ctx.pos[i] == 1
+
+
+def cadence_kind(key, prev, cur):
+    """The cadence that prev-cur makes at the end of an interior phrase, or None (pp.28-29):
+    authentic (V or V7 in root position, then I in root position), deceptive (V then vi), or
+    half (ending on V in root position)."""
+    if cur is None:
+        return None
+    tonic = TONIC[key.mode]
+    v_before = prev is not None and prev.chord.name == "V" and prev.root_pos
+    if v_before and cur.chord.name == tonic and cur.root_pos:
+        return "authentic"
+    if v_before and cur.chord.name in ("vi", "VI") and cur.chord.target is None:
+        return "deceptive"
+    if cur.chord.name == "V" and cur.root_pos and not cur.chord.seventh:
+        return "half"
+    return None
+
+
+def corroborate_short_long(F, beats):
+    """Kennan p.28: the short-long pattern "can be made to sound quite acceptable by being
+    corroborated through repetition". A TN.HARM.SHORT_LONG with another in the bar before or
+    after is dropped, with that one."""
+    at = {f.bars[0] for f in F if f.rule == "TN.HARM.SHORT_LONG"}
+    keep = {b for b in at if (b - beats) not in at and (b + beats) not in at}
+    return [f for f in F if f.rule != "TN.HARM.SHORT_LONG" or f.bars[0] in keep]
+
+
+def horn_fifth(key, lo1, hi1, lo2, hi2):
+    """Kennan p.32 Ex.20, the horn fifth: the upper voice falls by step from the third scale degree
+    to the second while the lower falls a fourth (or rises a fifth) from the tonic to the dominant,
+    a third (or tenth) moving to a fifth."""
+    return (key.degree(hi1)[0] == 2 and key.degree(hi2)[0] == 1 and hi2.midi < hi1.midi
+            and interval(hi1, hi2).size == 2 and key.is_tonic(lo1) and key.degree(lo2) == (4, 0)
+            and lo1.midi - lo2.midi in (5, -7) and interval(lo2, hi2).simple == 5
+            and interval(lo1, hi1).simple == 3)
 
 
 def leading_role(ch):
@@ -635,9 +707,17 @@ def vertical_findings(key, i, lower, upper, have, strength, n, chromatic=False):
 
 
 def analyse(key: Key, metre: str, cf_bars, cpt_bars, cf_position, fragment=False, pins=None, params=None,
-            chromatic=False, harmony=True):
+            chromatic=False, harmony=True, phrases=None, p4=False, horn_fifths=None):
     """chromatic: a chromatic exercise (Kennan ch.5; rulebook-tonal-chromatic.md).
-    harmony: False skips the harmony layer (tnm_reference reads modulating exercises itself)."""
+    harmony: False skips the harmony layer (tnm_reference reads modulating exercises itself).
+    phrases: 1-based beats that end an interior phrase (TN.CAD.INTERIOR).
+    p4: the harmonic-rhythm rules of rulebook-tonal-harmonic-rhythm.md (TN.HARM.SHORT_LONG, the
+    cadential 6/4 on beat 2 of a triple bar, the horn fifth). Off until the app carries them, so
+    that the older fixture files keep their findings.
+    horn_fifths: the horn fifth (p.32 Ex.20) is not similar motion into a fifth (a named setting;
+    None: on with p4)."""
+    if horn_fifths is None:
+        horn_fifths = p4
     params = params or KENNAN
     cf = [p for bar in cf_bars for p in bar]
     cpt = [p for bar in cpt_bars for p in bar]
@@ -662,6 +742,8 @@ def analyse(key: Key, metre: str, cf_bars, cpt_bars, cf_position, fragment=False
             lo_iv = interval(lower[i], lower[i + 1])
             if interval(lower[i + 1], upper[i + 1]).simple == 8 and up_iv.size == 2 and lo_iv.size > 2:
                 continue                              # Kennan p.21 Ex.4d
+            if horn_fifths and horn_fifth(key, lower[i], upper[i], lower[i + 1], upper[i + 1]):
+                continue                              # Kennan p.32 Ex.20
         F.append(f)
 
     have = [cf[i] is not None and cpt[i] is not None for i in range(n)]
@@ -699,7 +781,9 @@ def analyse(key: Key, metre: str, cf_bars, cpt_bars, cf_position, fragment=False
     # the harmony layer
     analysis = [None] * n
     if all(have) and harmony:
-        ctx = Ctx(key, lower, upper, strength, n, fragment, chromatic)
+        pos, beats = bar_positions(metre, cf_bars) if p4 else (None, None)
+        ctx = Ctx(key, lower, upper, strength, n, fragment, chromatic, pos, beats,
+                  frozenset(b - 1 for b in (phrases or ())))
         cands = []
         for i in range(n):
             rs = readings(key, lower[i], upper[i], chromatic=chromatic)
@@ -723,6 +807,8 @@ def analyse(key: Key, metre: str, cf_bars, cpt_bars, cf_position, fragment=False
             nxt = path[i + 1] if i < n - 1 else None
             for rule, sev, detail in rules_at(ctx, i, prev, path[i], nxt):
                 add(rule, sev, i + 1, detail)
+        if p4:
+            F[:] = corroborate_short_long(F, beats)
     return F, [r.label if r else "?" for r in analysis] if all(have) and harmony else None
 
 
@@ -750,7 +836,8 @@ def run_fixtures(path):
     for fx in data["fixtures"]:
         found, analysis = analyse(parse_key(fx["key"]), fx["metre"], parse_bars(fx["cf"]), parse_bars(fx["cpt"]),
                                   fx["cfPosition"], fx.get("fragment", False), parse_pins(fx.get("harmony")), params_for(fx),
-                                  fx.get("chromatic", False))
+                                  fx.get("chromatic", False), phrases=fx.get("phrases"), p4=fx.get("p4", False),
+                                  horn_fifths=fx.get("hornFifths"))
         got = {(f.rule, f.severity, f.bars[0]) for f in found}
         exp = {(e["rule"], e["severity"], e["beat"]) for e in fx.get("expect", [])}
         ok = got == exp

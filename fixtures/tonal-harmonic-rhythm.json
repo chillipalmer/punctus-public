@@ -1,0 +1,420 @@
+{
+ "version": "0.1.0",
+ "profile": "kennan-tonal-1to1",
+ "notes": "As tonal-first.json, plus: 'p4' turns on the harmonic-rhythm rules of rulebook-tonal-harmonic-rhythm.md; 'phrases' lists the 1-based beats that end an interior phrase (TN.CAD.INTERIOR); 'hornFifths' sets the horn-fifth exemption (default: on with p4). Original examples; checked by tools/tn_reference.py.",
+ "fixtures": [
+  {
+   "id": "HR1-CAD-KP1",
+   "description": "KP1 (original, two phrases): an authentic cadence V-I ends the first phrase on beat 5 (Kennan pp.28-29).",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.28-29"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 F5 D5 B4 | C5 E5 G5 F5 | E5 C5 A4 B4 | C5",
+   "cpt": "C4 A3 B3 G3 | C4 A3 G3 B3 | C4 A3 D4 G3 | C4",
+   "p4": true,
+   "phrases": [
+    5
+   ],
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 6
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 9
+    }
+   ],
+   "analysis": "I IV6 V6 V I vi V V65 I vi ii V I"
+  },
+  {
+   "id": "HR1-CAD-KP1-DECEPTIVE",
+   "description": "KP1: the first phrase ends V-vi, a deceptive cadence (Kennan p.28, Ex.16 No.4).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.28"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 F5 D5 B4 | C5 E5 G5 F5 | E5 C5 A4 B4 | C5",
+   "cpt": "C4 A3 B3 G3 | A3 C4 G3 A3 | C4 A3 D4 G3 | C4",
+   "p4": true,
+   "phrases": [
+    5
+   ],
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 8
+    }
+   ],
+   "analysis": "I IV6 V6 V vi I V IV6 I vi ii V I"
+  },
+  {
+   "id": "HR1-CAD-FAULT",
+   "description": "KP1 with I6 at the phrase end: V-I6 is no cadence, so TN.CAD.INTERIOR warns.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.28-29"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 F5 D5 B4 | C5 E5 G5 F5 | E5 C5 A4 B4 | C5",
+   "cpt": "C4 A3 B3 G3 | E3 A3 G3 B3 | C4 A3 D4 G3 | C4",
+   "p4": true,
+   "phrases": [
+    5
+   ],
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "beat": 5
+    },
+    {
+     "rule": "TN.CAD.INTERIOR",
+     "severity": "warning",
+     "beat": 5
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 6
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 9
+    }
+   ],
+   "analysis": "I IV6 V6 V I6 vi V V65 I vi ii V I"
+  },
+  {
+   "id": "HR1-CAD-KP2",
+   "description": "KP2 (original, A minor, 3/4, cantus below): a half cadence on V ends the first phrase on beat 7.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.28-29"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "cf": "A2 B2 C3 | D3 B2 C3 | E3 D3 C3 | F3 D3 E3 | A2",
+   "cpt": "A4 D4 E4 | A3 D4 A4 | E4 B4 E4 | D4 F4 B3 | C4",
+   "p4": true,
+   "phrases": [
+    7
+   ],
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 3
+    }
+   ],
+   "analysis": "i ii° III iv ii° i6 V ii°6 III iv6 iv V i"
+  },
+  {
+   "id": "HR1-CAD-KP3",
+   "description": "KP3 (original, G major): a deceptive cadence V-vi on beat 5.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.28"
+   ],
+   "key": "G major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "B4 C5 A4 F#4 | G4 B4 E5 D5 | C5 E5 B4 A4 | G4",
+   "cpt": "B3 A3 C4 D4 | E4 G3 C4 B3 | E4 C4 G3 D4 | G3",
+   "p4": true,
+   "phrases": [
+    5
+   ],
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 8
+    },
+    {
+     "rule": "TN.VERT.FIFTH",
+     "severity": "suggestion",
+     "beat": 12
+    }
+   ],
+   "analysis": "I6 vii°6 ii6 V vi I IV iii IV6 IV I V I"
+  },
+  {
+   "id": "HR1-SL-01",
+   "description": "A harmony entering on beat 2 of a 3/4 bar and held through beat 3 (i6-i64): 'generally avoided' (Kennan p.28), a suggestion.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.28"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "cf": "A2 B2 C3 | D3 C3 E3 | F3 D3 E3 | A2",
+   "cpt": "E4 D4 C4 | F4 A4 C5 | A4 B4 G#4 | A4",
+   "p4": true,
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "beat": 3
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN.VERT.OCTAVE",
+     "severity": "warning",
+     "beat": 3
+    },
+    {
+     "rule": "TN.HARM.SHORT_LONG",
+     "severity": "suggestion",
+     "beat": 5
+    }
+   ],
+   "analysis": "i ii° III iv i6 i64 VI ii°6 V i"
+  },
+  {
+   "id": "HR1-SL-02",
+   "description": "The same pattern in two bars running (i6-i64, then V-V6) is corroborated by repetition (Kennan p.28), so neither is reported; the cadence faults are another matter.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.28"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "cf": "A2 B2 C3 | D3 C3 E3 | F3 E3 G#2 | A2",
+   "cpt": "E4 D4 C4 | F4 A4 C5 | A4 B4 E4 | A4",
+   "p4": true,
+   "expect": [
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.OUTLINE_NO_TURN",
+     "severity": "warning",
+     "beat": 3
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN.VERT.OCTAVE",
+     "severity": "warning",
+     "beat": 3
+    },
+    {
+     "rule": "CP1.LEAP.SIMULTANEOUS",
+     "severity": "warning",
+     "beat": 8
+    },
+    {
+     "rule": "TN.CAD.APPROACH",
+     "severity": "error",
+     "beat": 8
+    },
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "beat": 9
+    },
+    {
+     "rule": "TN.CAD.DOMINANT",
+     "severity": "error",
+     "beat": 9
+    }
+   ],
+   "analysis": "i ii° III iv i6 i64 VI V V6 i"
+  },
+  {
+   "id": "HR1-CAD64-01",
+   "description": "A cadential I6/4 on beat 2 of a 3/4 bar: allowed, 'in the case of triple meter, on either the first or second beat' (Kennan p.28).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.28"
+   ],
+   "key": "C major",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "cf": "C3 D3 E3 | F3 E3 D3 | F3 G3 G2 | C3",
+   "cpt": "G4 F4 E4 | D4 G4 F4 | D4 E4 B3 | C4",
+   "p4": true,
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "beat": 1
+    }
+   ],
+   "analysis": "I ii iii ii6 iii vii°6 ii6 I64 V I"
+  },
+  {
+   "id": "HR1-CAD64-01-OFF",
+   "description": "HR1-CAD64-01 without the harmonic-rhythm rules: the six-four on a weak beat is an error.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.28"
+   ],
+   "key": "C major",
+   "metre": "3/4",
+   "cfPosition": "lower",
+   "cf": "C3 D3 E3 | F3 E3 D3 | F3 G3 G2 | C3",
+   "cpt": "G4 F4 E4 | D4 G4 F4 | D4 E4 B3 | C4",
+   "p4": false,
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN.HARM.SIX_FOUR",
+     "severity": "error",
+     "beat": 8
+    }
+   ],
+   "analysis": "I ii iii ii6 iii vii°6 ii6 I64 V I"
+  },
+  {
+   "id": "HR1-HORN-01",
+   "description": "A horn fifth below K1: E-D over C-G, a third to a fifth in similar motion, the upper voice by step (Kennan p.32 Ex.20).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.32"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "C4 G3 A3 B3 | D3 A3 E3 G3 | C4",
+   "p4": true,
+   "expect": [
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 4
+    }
+   ],
+   "analysis": "I V vi V6 ii IV6 I6 V I"
+  },
+  {
+   "id": "HR1-HORN-01-OFF",
+   "description": "HR1-HORN-01 with the horn-fifth setting off: similar motion into a fifth.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.32"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "C4 G3 A3 B3 | D3 A3 E3 G3 | C4",
+   "p4": true,
+   "hornFifths": false,
+   "expect": [
+    {
+     "rule": "CP1.PERFECT.SIMILAR",
+     "severity": "error",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.CLIMAX.REPEATED",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.STEPWISE.SHARE",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "MEL.LEAP.RUN",
+     "severity": "suggestion",
+     "beat": 4
+    }
+   ],
+   "analysis": "I V vi V6 ii IV6 I6 V I"
+  }
+ ]
+}
