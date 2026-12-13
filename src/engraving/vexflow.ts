@@ -8,6 +8,8 @@ import { type Pitch } from "../music/pitch";
 import { keySignature, signatureFifths } from "../music/scales";
 import { isTernary } from "../model/ternary";
 import { barOf, barWidthOf, barX, eventX, writtenOctaveShift, type Layout } from "./layout";
+import { pulseGrid } from "../model/dividedLoader";
+import { add, eq, mul, rat } from "../music/rational";
 
 type VF = typeof import("vexflow/bravura").default;
 let loaded: Promise<VF> | null = null;
@@ -279,6 +281,7 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
   });
 
   drawBreathMarks(svg, score, noteheads, staveTop, layout);
+  drawCantusSigns(svg, score, noteheads, staveTop, layout);
 
   if (firstStaves.length > 1) {
     const top = firstStaves[0] as InstanceType<VF["Stave"]>;
@@ -325,6 +328,75 @@ function drawBreathMarks(
     t.setAttribute("font-weight", "bold");
     t.textContent = "’";
     svg.appendChild(t);
+  }
+}
+
+/**
+ * Signs over the cantus (rulebook-tonal-task-variety.md): a * over each note where the student
+ * implies an altered harmony (context.marks, by note), a fermata over each note that ends a
+ * chorale phrase (context.fermatas, by beat on the pulse grid).
+ */
+function drawCantusSigns(
+  svg: SVGSVGElement,
+  score: Score,
+  noteheads: ReadonlyMap<string, NoteheadPosition>,
+  staveTop: ReadonlyMap<string, number>,
+  layout: Layout,
+): void {
+  const marks = score.context?.marks ?? [];
+  const fermatas = score.context?.fermatas ?? [];
+  if (!marks.length && !fermatas.length) return;
+  const id = score.context?.cantusVoiceId;
+  const vi = score.voices.findIndex((v) => (id ? v.id === id : v.role === "cantus"));
+  const voice = score.voices[vi];
+  if (!voice) return;
+  const sp = layout.space;
+  const notes = voice.events.filter((e) => e.kind === "note");
+  const NS = "http://www.w3.org/2000/svg";
+  const place = (e: MusicEvent | undefined) => {
+    const head = e && noteheads.get(e.id);
+    const top = e && staveTop.get(`${barOf(e)}:${vi}`);
+    return head && top !== undefined
+      ? { x: head.x, y: Math.min(top, head.y - sp) - sp * 0.8 }
+      : null;
+  };
+  for (const b of marks) {
+    const at = place(notes[b - 1]);
+    if (!at) continue;
+    const t = document.createElementNS(NS, "text");
+    t.setAttribute("x", at.x.toFixed(2));
+    t.setAttribute("y", at.y.toFixed(2));
+    t.setAttribute("class", "mark-sign");
+    t.setAttribute("text-anchor", "middle");
+    t.setAttribute("font-size", (sp * 2.4).toFixed(1));
+    t.textContent = "*";
+    svg.appendChild(t);
+  }
+  if (fermatas.length) {
+    const g = pulseGrid(score);
+    const beat = mul(g.unit, rat(g.pulse));
+    for (const b of fermatas) {
+      const onset = add(g.start, mul(beat, rat(b - 1)));
+      const at = place(notes.find((e) => eq(e.onset, onset)));
+      if (!at) continue;
+      const r = sp * 1.1;
+      const arc = document.createElementNS(NS, "path");
+      arc.setAttribute(
+        "d",
+        `M ${(at.x - r).toFixed(2)} ${at.y.toFixed(2)} A ${r.toFixed(2)} ${r.toFixed(2)} 0 0 1 ${(at.x + r).toFixed(2)} ${at.y.toFixed(2)}`,
+      );
+      arc.setAttribute("class", "fermata");
+      arc.setAttribute("fill", "none");
+      arc.setAttribute("stroke", "currentColor");
+      arc.setAttribute("stroke-width", (sp * 0.18).toFixed(2));
+      svg.appendChild(arc);
+      const dot = document.createElementNS(NS, "circle");
+      dot.setAttribute("cx", at.x.toFixed(2));
+      dot.setAttribute("cy", (at.y - sp * 0.25).toFixed(2));
+      dot.setAttribute("r", (sp * 0.22).toFixed(2));
+      dot.setAttribute("fill", "currentColor");
+      svg.appendChild(dot);
+    }
   }
 }
 

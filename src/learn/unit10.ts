@@ -464,6 +464,13 @@ export const lesson104: Lesson = {
         "These exercises stay in one key: applied chords **tonicize** a degree for a moment, but nothing modulates. Lesson 10.5 takes the next step (Kennan pp.53–54).",
       ],
     },
+    {
+      heading: "Beats marked *",
+      body: [
+        "Kennan's Workbook (p.15) also marks some beats of a diatonic cantus with *: **imply an altered harmony there**, in most cases a secondary dominant of the next chord. The chromatic note is yours to choose: often a raised note that is the leading tone of the next chord, or a lowered one that is its seventh.",
+        "In the cantus list, **Imply altered harmonies at \\*** has such exercises. Punctus checks that each marked beat reads as an applied chord or the Neapolitan.",
+      ],
+    },
   ],
   summary: [
     "A chromatic note belongs to an altered chord: an applied dominant or leading-tone chord, or the Neapolitan.",

@@ -214,6 +214,8 @@ export const RULE_LESSON: Readonly<Record<string, string>> = {
   "TSQ.ANSWER": "16.3",
   "TSQ.PATTERN": "16.3",
   "TSQ.ALTERED": "16.3",
+  "TV.ELABORATE.FRAME": "11.1",
+  "TV.MARKED.ALTERED": "10.4",
 };
 
 /** Rules no lesson teaches yet. Each needs a lesson before it can be recommended. */

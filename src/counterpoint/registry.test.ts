@@ -14,6 +14,7 @@ import { RHYTHM_RULES } from "./tonal/rhythm";
 import { MELODY_RULES, melodyDefaults } from "./tonal/melody";
 import { SUSPENSION_RULES } from "./tonal/suspension";
 import { SEQUENCE_RULES } from "./tonal/sequence";
+import { TASK_RULES } from "./tonal/taskVariety";
 
 const rulebook = readFileSync("docs/counterpoint-rulebook.md", "utf8");
 /** Rule ids the rulebook names (headings, the CF table and cross-references). */
@@ -69,7 +70,8 @@ describe("profiles", () => {
             id in RHYTHM_RULES ||
             id in MELODY_RULES ||
             id in SUSPENSION_RULES ||
-            id in SEQUENCE_RULES,
+            id in SEQUENCE_RULES ||
+            id in TASK_RULES,
           `${p.id}: ${id}`,
         ).toBe(true);
       for (const k of Object.keys(p.params)) expect(PARAM_NAMES, `${p.id}: ${k}`).toContain(k);

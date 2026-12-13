@@ -1137,6 +1137,15 @@ export function Workspace({
         title: "Reduce to the frame",
         sub: "A florid passage back to its first-species frame",
       };
+    const elab = state.score.context?.elaborate;
+    if (elab && state.score.frame.kind === "key") {
+      const w = state.score.metre.written;
+      return {
+        eyebrow: "Tonal counterpoint (Kennan) · Stage II",
+        title: "Elaborate into 2:1",
+        sub: `${keyName(keyOf(state.score.frame))}${w ? `, ${w.top}/${w.bottom}` : ""}: ${elab.origin === "own" ? "your own" : "the given"} 1:1 stands on the beats; fill the notes between`,
+      };
+    }
     const seq = state.score.context?.sequence;
     if (seq && state.score.frame.kind === "key") {
       const w = state.score.metre.written;

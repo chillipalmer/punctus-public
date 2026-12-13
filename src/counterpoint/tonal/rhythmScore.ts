@@ -115,6 +115,9 @@ export function rhythmInput(score: Score, parts: RhythmParts): RhythmInput | nul
     unfinished: parts.unfinished,
     ...(score.context?.figures ? { mixed: true } : {}),
     ...(score.context?.suspensionTask ? { task: score.context.suspensionTask } : {}),
+    ...(score.context?.fermatas?.length
+      ? { fermatas: score.context.fermatas.map((b) => b - 1) }
+      : {}),
   };
 }
 

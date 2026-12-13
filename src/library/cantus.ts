@@ -45,6 +45,13 @@ export interface CantusEntry extends Starter {
    * phrase inside it, where the counterpoint makes an interior cadence (Kennan pp.28-29).
    */
   phrases?: readonly number[];
+  /**
+   * Imply an altered harmony at these 1-based notes, marked * (Workbook p.15;
+   * rulebook-tonal-task-variety.md §4). With `chromatic`.
+   */
+  marks?: readonly number[];
+  /** A chorale tune (library/kennanRhythm.ts): the 1-based beats its fermata notes are struck on. */
+  fermatas?: readonly number[];
   /** The tonal stage: the highest note of the counterpoint, where the usual one is too low. */
   cptHigh?: string;
   /**

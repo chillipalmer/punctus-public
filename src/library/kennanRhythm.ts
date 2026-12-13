@@ -25,6 +25,13 @@ interface RhythmCantus {
   range: [string, string];
   /** What the cantus practises. */
   about: string;
+  /**
+   * A chorale tune (rulebook-tonal-task-variety.md §5): the 1-based beats its fermata notes are
+   * struck on, the last one the final.
+   */
+  fermatas?: number[];
+  /** A chorale tune's source: its name, composer and date, and the Bach setting it is read from. */
+  tune?: { title: string; composer: string; setting: string };
 }
 
 const RHYTHM_CANTUS: readonly RhythmCantus[] = [
@@ -82,6 +89,60 @@ const RHYTHM_CANTUS: readonly RhythmCantus[] = [
     range: ["Bb2", "C4"],
     about: "a dotted quarter and eighth across the beat, eighths within it",
   },
+  // Chorale tunes (owner's decision 2026-12-13): the tune only, two phrases, as the soprano of
+  // the Bach setting named in Craig Stuart Sapp's Humdrum edition; every tune predates Bach.
+  {
+    id: "chorale-nunlob",
+    key: "A major",
+    metre: "3/4",
+    cf: "A4 | A4:2 G#4 | F#4:2 E4 | A4 B4:2 | C#5:2 C#5 | C#5 B4 C#5 | C#5:2 B4 | A4 B4:2 | A4",
+    side: "below",
+    range: ["A2", "E4"],
+    about: "a chorale tune with fermatas",
+    fermatas: [11, 23],
+    tune: {
+      title: "Nun lob, mein Seel, den Herren",
+      composer: "Hans Kugelmann, 1540",
+      setting: "BWV 17/7",
+    },
+  },
+  {
+    id: "chorale-nundanket",
+    key: "G major",
+    metre: "4/4",
+    cf: "D5 | D5 D5 E5 E5 | D5:3 B4 | C5 B4 A4 B4:1/2 C5:1/2 | A4:2 G4",
+    side: "below",
+    range: ["D3", "E4"],
+    about: "a chorale tune with fermatas",
+    fermatas: [6, 16],
+    tune: { title: "Nun danket alle Gott", composer: "Johann Crüger, 1647", setting: "BWV 252" },
+  },
+  {
+    id: "chorale-werde",
+    key: "A major",
+    metre: "4/4",
+    cf: "C#5 D5 E5 E5 | D5 C#5 B4 B4 | C#5 D5 E5 C#5 | B4 B4 A4",
+    side: "below",
+    range: ["D3", "F#4"],
+    about: "a chorale tune with fermatas",
+    fermatas: [8, 15],
+    tune: {
+      title: "Werde munter, mein Gemüte",
+      composer: "Johann Schop, 1642",
+      setting: "BWV 154/3",
+    },
+  },
+  {
+    id: "chorale-jesus",
+    key: "C major",
+    metre: "4/4",
+    cf: "G4 E4 A4 B4 | C5 C5 B4:2 | A4:1/2 B4:1/2 C5 G4 E4 | F4 E4 D4:2 | C4",
+    side: "below",
+    range: ["A2", "C4"],
+    about: "a chorale tune with fermatas",
+    fermatas: [7, 17],
+    tune: { title: "Jesus, meine Zuversicht", composer: "Johann Crüger, 1653", setting: "BWV 365" },
+  },
 ];
 
 /**
@@ -101,6 +162,15 @@ export const KENNAN_RHYTHM_ANSWERS: Readonly<Record<string, string>> = {
     "C4 F4 A4 G4 F4 E4 | D4 C4 E4 D4 G4 F4 | Bb4 A4 G4 F4 A4 C5 | G4 A4 Bb4 C5 G4 E4 | F4",
   "kennan-kr5-above-3to1":
     "C4 F4 A4 G4 F4 E4 A4 Bb4 C5 | A4 E4 D4 G4 A4 Bb4 F4 G4 D4 | F4 Bb4 A4 G4 F4 E4 G4 Bb4 A4 | G4 Bb4 A4 G4 Bb4 C5 G4 F4 E4 | F4",
+  // the chorale answers are the models of fixtures/tonal-task-variety.json (TV-CHOR-*)
+  "chorale-nunlob-below-2to1":
+    "E3 C#3 D3 E3 C#3 F#3 E3 A3 B3 C#4 D4 A3 G#3 C#4 B3 D4 A3 B3 F#3 E3 G#3 A3 E3 G#3 F#3 A3 C#4 D4 A3 B3 F#3 A3 E3 F#3 D3 E3 F#3 D3 C#3 E3 A3 B3 F#3 E3 A3",
+  "chorale-nundanket-below-2to1":
+    "G3 E3 F#3 G3 E3 F#3 G3 A3 E3 G3 C4 D4 A3 F#3 G3 A3 B3 C4 A3 F#3 B3 G3 F#3 A3 G3 B3 D4 C4 B3 D4 G3",
+  "chorale-werde-below-2to1":
+    "A3 B3 F#3 G#3 E3 A3 C#4 G#3 A3 B3 G#3 C#4 E4 F#4 D4 E4 C#4 A3 B3 G#3 E3 F#3 G#3 A3 B3 C#4 D4 E4 A3",
+  "chorale-jesus-below-2to1":
+    "C3 F3 G3 A3 F3 E3 G3 F3 A3 B3 G3 A3 F3 G3 A3 E3 F3 C3 E3 F3 D3 G3 B3 A3 G3 F3 A3 G3 F3 A3 F3 G3 C3",
   "kennan-kr6-below-2to1":
     "Bb3 A3 C4 Bb3 | A3 G3 Bb3 F3 | Eb3 D3 F3 G3 | A3 F3 G3 A3 | Bb3 C4 A3 F3 | Bb3 A3 G3 F3 | Bb3",
 };
@@ -140,7 +210,9 @@ const idOf = (e: { id: string }, side: Position, r: RhythmRatio) => `${e.id}-${s
 /** The freer-rhythm cantus as library entries (only the tonal stage's florid stages offer them). */
 export const KENNAN_RHYTHM_LIBRARY: readonly CantusEntry[] = RHYTHM_CANTUS.map((c) => ({
   id: c.id,
-  name: `Punctus ${c.id.replace("kennan-", "").toUpperCase()}, ${c.key}, ${c.metre}`,
+  name: c.tune
+    ? `${c.tune.title} (${c.tune.composer.replace(/^\S+ /, "")}), ${c.key}`
+    : `Punctus ${c.id.replace("kennan-", "").toUpperCase()}, ${c.key}, ${c.metre}`,
   final: c.key[0] as CantusEntry["final"],
   style: "tonal",
   key: c.key,
@@ -148,8 +220,11 @@ export const KENNAN_RHYTHM_LIBRARY: readonly CantusEntry[] = RHYTHM_CANTUS.map((
   cf: c.cf,
   kennan: [c.side],
   rhythm: true,
-  source: `Original (Punctus), in the form of Kennan's Workbook p.27: ${c.about}`,
-  origin: "original",
+  ...(c.fermatas ? { fermatas: c.fermatas } : {}),
+  source: c.tune
+    ? `Chorale tune by ${c.tune.composer}, the first two phrases as in the soprano of Bach's setting ${c.tune.setting} (Craig Stuart Sapp's Humdrum edition); Kennan's Workbook pp.17-26 sets chorale tunes this way. The counterpoint is Punctus's own.`
+    : `Original (Punctus), in the form of Kennan's Workbook p.27: ${c.about}`,
+  origin: c.tune ? "historical" : "original",
   teacherReviewed: false,
   clean: {
     above: { count: 0, exact: false },
@@ -191,13 +266,17 @@ export function rhythmExercise(
     `Write ${RATIO_TEXT[ratio]} ${side} the cantus, and one note against the last, in ${c.key}. ` +
     "The cantus moves in its own values: keep your notes going against it, beat by beat, even where it holds a note or moves within the beat. " +
     "Each beat implies one chord, read from the note the cantus sounds at the beat; a later cantus note in the beat may be a passing or neighbour tone. " +
-    "You may hold a note (Tie, or a longer value) or open with a rest, but keep the motion going.";
+    "You may hold a note (Tie, or a longer value) or open with a rest, but keep the motion going." +
+    (c.fermatas
+      ? " A fermata ends a phrase: there the motion may continue or pause, and a fermata inside the tune needs a cadence (V-I, V-vi, or a half cadence on V)."
+      : "");
   return {
     ...score,
     profile,
     context: {
       ...(score.context as NonNullable<Score["context"]>),
       instructions: { text },
+      ...(c.fermatas ? { fermatas: c.fermatas } : {}),
       provenance: { origin: "curated", sourceCitation: e.source },
     },
   };

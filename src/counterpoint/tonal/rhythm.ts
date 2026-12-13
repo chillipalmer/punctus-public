@@ -30,6 +30,7 @@ import { SYNC_SEVERITIES } from "./fourth";
 import { degreeOf, inKey, isLeadingTone, isTonic, type Key } from "./key";
 import {
   appliedRules,
+  cadenceKind,
   chromaticSemitone,
   crossRelations,
   harmonyAt,
@@ -85,6 +86,11 @@ export interface RhythmInput {
   mixed?: boolean;
   /** A suspension exercise (rulebook-tonal-suspensions.md §5): SU.COUNT and SU.CONSONANT. */
   task?: SuspensionTask;
+  /**
+   * A chorale tune (rulebook-tonal-task-variety.md §5): the 0-based beats a fermata note is struck
+   * on. A pause on the fermata's beats is no TND.PULSE.GAP; each but the last needs a cadence.
+   */
+  fermatas?: readonly number[];
 }
 
 /** Pulses a beat in a mixed-figure exercise: halves, thirds and quarters of the beat at once. */
@@ -505,9 +511,16 @@ export function analyseRhythm(inp: RhythmInput, sev: SeverityOf): RhythmResult {
     } else run.push(t);
   }
   if (run.length) gaps.push(run);
+  // "at fermatas within a chorale melody, the motion may either continue or pause" (Workbook
+  // p.17): no gap on the beats a fermata note sounds
+  const paused = new Set<number>();
+  for (const b of inp.fermatas ?? []) {
+    const nt = inp.cf.find((x) => x.start === b * p);
+    if (nt) for (let t = nt.start; t < Math.max(nt.end, nt.start + 1); t++) paused.add(g.beatOf(t));
+  }
   // a mixed line has no fixed pulse: TNF.STALL stands in (rulebook-tonal-mixed.md §4)
   if (!inp.mixed)
-    for (const gp of gaps)
+    for (const gp of gaps.filter((x) => !paused.has(g.beatOf(x[0] as number))))
       add(
         "TND.PULSE.GAP",
         g.beatOf(gp[0] as number) + 1,
@@ -542,6 +555,17 @@ export function analyseRhythm(inp: RhythmInput, sev: SeverityOf): RhythmResult {
         ...(f.case ? { case: f.case } : {}),
       });
     }
+  // a fermata ends a phrase: an interior one ends on a cadence (TN.CAD.INTERIOR, pp.28-29)
+  const labelAt = (i: number) => {
+    const r = path[i];
+    return r ? label(r.reading) : "?";
+  };
+  for (const b of inp.fermatas ?? [])
+    if (
+      b < n - 1 &&
+      cadenceKind(key, path[b - 1]?.reading ?? null, path[b]?.reading ?? null) === null
+    )
+      add("TN.CAD.INTERIOR", b + 1, `${labelAt(b - 1)}-${labelAt(b)} at the fermata`);
   if (inp.mixed) mixedSuspensions(g, path, add);
   if (inp.task) {
     const found = passageSuspensions(g, path);

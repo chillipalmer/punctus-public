@@ -221,6 +221,15 @@ function frameOf(score: Score): { score: Score; keep?: boolean[] } {
   return c?.id === "link.frame" ? withFrame(score, parseFrame(c.params.frame)) : { score };
 }
 
+/**
+ * A tonal elaboration (rulebook-tonal-task-variety.md §2): its frame notes are locked on the
+ * beats; the search keeps them and fills the rest.
+ */
+function lockedKept(score: Score): { score: Score; keep: boolean[] } {
+  const line = lineEvents(score).map((e) => (e.locked && e.kind === "note" ? e.pitch : null));
+  return { score: withLine(score, line), keep: line.map((p) => p !== null) };
+}
+
 type Framed = ReturnType<typeof frameOf>;
 /**
  * The blank exercise each search fills in, built once per score and seed and then reused, so the
@@ -245,12 +254,14 @@ function blankFor(score: Score, seed: number): Framed {
             fifthRhythm(score.voices[1 - ci]?.events.length ?? 0, seeded(seed * 7919)),
           ),
         )
-      : frameOf(
-          withLine(
-            score,
-            counterpointLine(score).map(() => null),
-          ),
-        );
+      : score.context?.elaborate
+        ? lockedKept(score)
+        : frameOf(
+            withLine(
+              score,
+              counterpointLine(score).map(() => null),
+            ),
+          );
     bySeed.set(key, framed);
   }
   return framed;
@@ -271,9 +282,13 @@ export function runSeed(
       ? FALLBACK_NODES
       : species === 5
         ? 3_000
-        : species === 3
-          ? 1_500
-          : 4_000;
+        : score.context?.elaborate
+          ? // a tonal elaboration: only the notes between the frame's are free; a seed that
+            // finds one does so within a few dozen nodes, and one that wanders rarely recovers
+            300
+          : species === 3
+            ? 1_500
+            : 4_000;
   const r = solve({
     score: framed.score,
     ...(framed.keep ? { keep: framed.keep } : {}),

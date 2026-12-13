@@ -28,6 +28,7 @@ import { RULE_LESSON, UNTAUGHT, recommend } from "./recommend";
 import { EXPLANATIONS_LINK } from "../feedback/link";
 import { EXPLANATIONS_TN } from "../feedback/tonal";
 import { EXPLANATIONS_TSQ } from "../feedback/tonalSequence";
+import { EXPLANATIONS_TV } from "../feedback/taskVariety";
 import { EXPLANATIONS_TN2 } from "../feedback/tonalFlorid";
 import { EXPLANATIONS_TN4 } from "../feedback/tonalFourth";
 import { EXPLANATIONS_TND } from "../feedback/tonalDivided";
@@ -261,6 +262,7 @@ describe("recommendations from progress", () => {
       ...Object.keys(EXPLANATIONS_TML),
       ...Object.keys(EXPLANATIONS_SU),
       ...Object.keys(EXPLANATIONS_TSQ),
+      ...Object.keys(EXPLANATIONS_TV),
     ];
     for (const id of ids) {
       const mapped = id in RULE_LESSON;
