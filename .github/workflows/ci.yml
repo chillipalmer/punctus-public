@@ -42,6 +42,7 @@ jobs:
           python3 -I tools/tdr_reference.py fixtures/tonal-drills.json
           python3 -I tools/tml_reference.py fixtures/tonal-melody.json
           python3 -I tools/tsq_reference.py fixtures/tonal-sequence.json
+          python3 -I tools/ttv_reference.py fixtures/tonal-task-variety.json
           python3 -I tools/coverage/build_coverage.py --check
 
   web:
