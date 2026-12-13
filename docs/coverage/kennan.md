@@ -9,23 +9,23 @@ Denominator = every item listed below. Items are counted, not weighted: a rule g
 
 | Part | Items | Full | Partial | Missing | Unsuitable |
 |---|---|---|---|---|---|
-| Text | 144 | 41 | 14 | 83 | 6 |
+| Text | 144 | 41 | 17 | 80 | 6 |
 | Workbook | 40 | 7 | 11 | 22 | 0 |
-| All | 184 | 48 | 25 | 105 | 6 |
+| All | 184 | 48 | 28 | 102 | 6 |
 
 | Chapter | Items | Full | Partial | Missing | Unsuitable |
 |---|---|---|---|---|---|
 | 1. Introduction | 1 | 0 | 0 | 0 | 1 |
 | 2. The single melodic line | 18 | 10 | 4 | 3 | 1 |
-| 3. Principles of two-voice counterpoint | 19 | 12 | 1 | 6 | 0 |
+| 3. Principles of two-voice counterpoint | 19 | 12 | 2 | 5 | 0 |
 | 4. Two-voice exercises, 1:1, 2:1 | 13 | 10 | 2 | 1 | 0 |
 | 5. Chromaticism (two voices) | 7 | 3 | 3 | 1 | 0 |
-| 6. Two-voice exercises (concluded) | 17 | 6 | 7 | 4 | 0 |
+| 6. Two-voice exercises (concluded) | 17 | 6 | 8 | 3 | 0 |
 | 7. Short two-voice pieces | 7 | 0 | 0 | 7 | 0 |
 | 8. Canon | 12 | 0 | 0 | 10 | 2 |
 | 9. Invertible counterpoint | 6 | 0 | 0 | 6 | 0 |
 | 10. The two-part invention | 13 | 0 | 1 | 12 | 0 |
-| 11. Three-voice counterpoint | 18 | 7 | 6 | 5 | 0 |
+| 11. Three-voice counterpoint | 18 | 7 | 7 | 4 | 0 |
 | 12. Short three-voice pieces | 1 | 0 | 0 | 1 | 0 |
 | 13. Imitation in three voices | 6 | 0 | 0 | 6 | 0 |
 | 14. The three-part invention; the trio sonata | 8 | 0 | 0 | 8 | 0 |
@@ -74,7 +74,7 @@ Denominator = every item listed below. Items are counted, not weighted: a rule g
 | KEN.03.15 | 33 | 23 | Analysis of intervals (essential and unessential) in a Bach passage | analysis | **missing** |  |  |  | No analysis exercise type. Deterministic with a given harmony; needs PD encodings. |  | P11 |
 | KEN.03.A1 | 33 |  | Assignment: error detection, 1:1 (Workbook p.2) | assignment | **missing** |  |  |  |  | KWB.002 | P1 |
 | KEN.03.A3 | 33 |  | Assignment: comment analytically on two-voice music | assignment | **missing** |  |  |  | Analysis; see KEN.03.15. |  | P11 |
-| KEN.03.ST | 34 |  | Self-test questions on chapters 2-3 | self-test | **missing** |  |  |  | No quiz type for conceptual questions; Learn has interval and motion drills only. |  | P9 |
+| KEN.03.ST | 34 |  | Self-test questions on chapters 2-3 | self-test | **partial** |  | [self-tests.md](../self-tests.md), `fixtures/self-tests.json` |  | Ten questions of our own specified (multiple choice, marked, Q280); not yet in the app. (Q280, Q283) |  | P9 |
 | KEN.04.01 | 35-36 |  | Cantus firmus and the species ratios; Kennan does not set fifth species as such | concept | **full** | 10.1, 11.6 | [rulebook-tonal-mixed.md](../rulebook-tonal-mixed.md) |  |  |  |  |
 | KEN.04.02 | 36-38 | 2-5 | 1:1 against a given voice: only essential intervals; octaves and fifths placed sparingly; no interval more than three or four times running; a line that keeps returning to a note | exercise | **full** | 10.1, 10.2, 10.3 | `TN.VERT.DISSONANT`, `TN.VERT.OCTAVE`, `TN.VERT.FIFTH`, `CP1.IMPERFECT.RUN`; [rulebook-tonal.md](../rulebook-tonal.md), `fixtures/tonal-first.json` | Stage I on K1-K10 (major and minor, several metres); kept clean answer for every offered exercise | 'Keeps returning to one note' is left to the quality panel (rulebook-tonal.md §4). |  |  |
 | KEN.04.03 | 38 |  | Exercise directions: no repeated pitch, voices within two octaves, no crossing, the lower voice is a bass | rule | **full** |  | `TN.MEL.REPEAT`, `CP1.SPACING.WIDE`, `TN.CROSSING`; [rulebook-tonal.md](../rulebook-tonal.md), `fixtures/tonal-first.json` |  | (Q153) |  |  |
@@ -99,7 +99,7 @@ Denominator = every item listed below. Items are counted, not weighted: a rule g
 | KEN.06.07 | 75-76 |  | Fifth species: not assigned as such; the florid combination of the earlier ratios | concept | **full** | 11.6 | [rulebook-tonal-mixed.md](../rulebook-tonal-mixed.md), `fixtures/tonal-mixed.json` | Stage VI florid (owner's choice, Q182) |  |  |  |
 | KEN.06.08 | 77-78 | 32 | Rhythmic activity divided between the voices: converting 1:1 to 2:1, 3:1 or 4:1 with the motion shared | exercise | **full** | 12.4 | [rulebook-tonal-divided.md](../rulebook-tonal-divided.md), `fixtures/tonal-divided.json` | Stage V, K1-K10 at 2, 3 and 4 notes a beat; kept answers (only solution; solver off) |  |  |  |
 | KEN.06.A8 | 78 |  | Assignment: read chapter 19 and write 2:1, 3:1 and 4:1 counterpoints to a passacaglia theme | assignment | **missing** |  |  |  | Repeating-bass exercise type missing (M3). | KEN.19.01, KEN.06.01, KEN.06.02 | P10 |
-| KEN.06.ST | 78 |  | Self-test questions on chapters 4-6 | self-test | **missing** |  |  |  |  |  | P9 |
+| KEN.06.ST | 78 |  | Self-test questions on chapters 4-6 | self-test | **partial** |  | [self-tests.md](../self-tests.md), `fixtures/self-tests.json` |  | Nine questions of our own specified (multiple choice, marked, Q280); not yet in the app. (Q280, Q283) |  | P9 |
 | KEN.07.01 | 79-83 |  | Form of short two-voice pieces: binary dance-suite movements, key schemes, preludes | concept | **missing** |  |  |  | No piece-length exercises; interior cadences and modulation in florid writing are prerequisites. | KEN.03.11, KEN.05.02 | P14 |
 | KEN.07.02 | 83-86 |  | Reducing or increasing the number of voices (extra notes at cadences and for fullness) | technique | **missing** |  |  |  | Engine assumes a fixed voice count per exercise. |  | P14 |
 | KEN.07.03 | 86-90 |  | Varied repetition | technique | **missing** |  |  |  |  | KEN.02.14 | P14 |
@@ -141,7 +141,7 @@ Denominator = every item listed below. Items are counted, not weighted: a rule g
 | KEN.11.05 | 160-161 | 24-27 | Converting three-voice 1:1 to 2:1, 3:1 and 4:1 with the motion shared; a suspension in a lower voice | exercise | **full** | 14.2, 14.3 | [rulebook-three-voice-kennan.md](../rulebook-three-voice-kennan.md), `fixtures/three-voice-kennan.json` | Kennan three-voice suspension and conversion kinds; kept answers |  |  |  |
 | KEN.11.06 | 161-162 |  | Supplying a middle voice for given outer voices; two voices below a given top voice | exercise | **full** | 14.4, 14.5 | [rulebook-three-voice-kennan.md](../rulebook-three-voice-kennan.md), `fixtures/three-voice-kennan.json` | middle and below kinds | (Q124, Q125) |  |  |
 | KEN.11.07 | 162 |  | A three-voice version of a four-part harmonization (top voice kept) | exercise | **missing** |  |  |  | Needs four-voice input; owner to decide whether a Bach four-part setting may be the given model (voice-count rule). (Q129) | KEN.15.04 | P16 |
-| KEN.11.ST | 162-163 |  | Self-test on three-voice counterpoint | self-test | **missing** |  |  |  |  |  | P9 |
+| KEN.11.ST | 162-163 |  | Self-test on three-voice counterpoint | self-test | **partial** |  | [self-tests.md](../self-tests.md), `fixtures/self-tests.json` |  | Eight questions of our own specified (multiple choice, marked, Q280); not yet in the app. (Q280, Q283) |  | P9 |
 | KEN.12.01 | 164-169 |  | Short three-voice pieces: prelude style and dance-suite movements (analysis and writing) | exercise | **missing** |  |  |  |  | KEN.07.01, KEN.11.05 | P14 |
 | KEN.13.01 | 170-171 |  | Why three-voice imitation moves to the dominant level (monotony, range) | concept | **missing** |  |  |  |  | KEN.10.04 | P17 |
 | KEN.13.02 | 171-174 |  | Real imitation (real answers) | technique | **missing** |  |  |  |  |  | P17 |

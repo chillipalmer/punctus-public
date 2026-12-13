@@ -809,9 +809,19 @@
   "ch": 3,
   "pp": "34",
   "kind": "self-test",
-  "status": "missing",
+  "status": "partial",
   "title": "Self-test questions on chapters 2-3",
-  "gap": "No quiz type for conceptual questions; Learn has interval and motion drills only.",
+  "docs": [
+   "docs/self-tests.md"
+  ],
+  "fixtures": [
+   "fixtures/self-tests.json"
+  ],
+  "q": [
+   "Q280",
+   "Q283"
+  ],
+  "gap": "Ten questions of our own specified (multiple choice, marked, Q280); not yet in the app.",
   "package": "P9"
  },
  {
@@ -1395,8 +1405,19 @@
   "ch": 6,
   "pp": "78",
   "kind": "self-test",
-  "status": "missing",
+  "status": "partial",
   "title": "Self-test questions on chapters 4-6",
+  "docs": [
+   "docs/self-tests.md"
+  ],
+  "fixtures": [
+   "fixtures/self-tests.json"
+  ],
+  "q": [
+   "Q280",
+   "Q283"
+  ],
+  "gap": "Nine questions of our own specified (multiple choice, marked, Q280); not yet in the app.",
   "package": "P9"
  },
  {
@@ -1959,8 +1980,19 @@
   "ch": 11,
   "pp": "162-163",
   "kind": "self-test",
-  "status": "missing",
+  "status": "partial",
   "title": "Self-test on three-voice counterpoint",
+  "docs": [
+   "docs/self-tests.md"
+  ],
+  "fixtures": [
+   "fixtures/self-tests.json"
+  ],
+  "q": [
+   "Q280",
+   "Q283"
+  ],
+  "gap": "Eight questions of our own specified (multiple choice, marked, Q280); not yet in the app.",
   "package": "P9"
  },
  {
