@@ -77,12 +77,15 @@ for (const stage of ["1:1", "2:1"] as const)
     await expect(page.getByTestId("stage").locator('input[value="3:1"]')).toBeDisabled();
     await expect(page.getByTestId("exercise-heading")).toBeVisible();
     const beats = spot.getByTestId("spot-bar");
-    const n = await beats.count();
-    expect(n).toBeGreaterThan(7);
-    for (let i = 0; i < n; i++) {
-      await beats.nth(i).click();
-      if (await spot.getByText("Found it").isVisible()) break;
-    }
-    await expect(spot.getByText("Found it")).toBeVisible();
+    // A drill still being made can replace the one on screen: try the beats until one is found.
+    await expect(async () => {
+      const n = await beats.count();
+      expect(n).toBeGreaterThan(7);
+      for (let i = 0; i < n; i++) {
+        await beats.nth(i).click({ timeout: 2_000 });
+        if (await spot.getByText("Found it").isVisible()) break;
+      }
+      await expect(spot.getByText("Found it")).toBeVisible({ timeout: 1_000 });
+    }).toPass({ timeout: 60_000 });
     if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
   });
