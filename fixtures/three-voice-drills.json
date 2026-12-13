@@ -1,0 +1,682 @@
+{
+ "version": "0.1.0",
+ "profile": "kennan-tonal-1to1",
+ "notes": "Three-voice error detection (Workbook pp.45-46) on Punctus's kept three-voice answers: one note changed, so that the checker finds exactly one error or warning. 1:1 drills change a voice other than the cantus; 2:1 drills change any voice of the converted setting. Built by project tools/three-drills/survey.py; checked by tools/t3dr_reference.py. `at` is the beat (1-based).",
+ "fixtures": [
+  {
+   "id": "T3D-1-01",
+   "stage": "1:1",
+   "description": "K1 three voices 1:1 (Punctus's kept setting) with the lower voice's note 2 changed from B2 to A2: TN.VERT.DISSONANT.",
+   "sources": [
+    "Workbook p.45"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "clean": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "G4 F4 E4 D4 | C4 D4 E4 F4 | E4",
+    "lower": "C3 B2 C3 B2 | A2 D3 C3 G2 | C3"
+   },
+   "drill": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "G4 F4 E4 D4 | C4 D4 E4 F4 | E4",
+    "lower": "C3 A2 C3 B2 | A2 D3 C3 G2 | C3"
+   },
+   "answer": {
+    "rule": "TN.VERT.DISSONANT",
+    "severity": "error",
+    "at": 2,
+    "voices": "lower-upper"
+   }
+  },
+  {
+   "id": "T3D-1-02",
+   "stage": "1:1",
+   "description": "K10 three voices 1:1 (Punctus's kept setting) with the upper voice's note 4 changed from D#4 to F#4: T3.PERFECT.PARALLEL.",
+   "sources": [
+    "Workbook p.45"
+   ],
+   "key": "E major",
+   "metre": "2/2",
+   "cf": "lower",
+   "clean": {
+    "upper": "G#4 B4 | A4 D#4 | E4 A4 | C#4 D#4 | E4",
+    "middle": "E4 D#4 | C#4 A3 | B3 A3 | F#3 A3 | G#3",
+    "lower": "E3 G#3 | A3 F#3 | G#3 C#3 | A2 B2 | E3"
+   },
+   "drill": {
+    "upper": "G#4 B4 | A4 F#4 | E4 A4 | C#4 D#4 | E4",
+    "middle": "E4 D#4 | C#4 A3 | B3 A3 | F#3 A3 | G#3",
+    "lower": "E3 G#3 | A3 F#3 | G#3 C#3 | A2 B2 | E3"
+   },
+   "answer": {
+    "rule": "T3.PERFECT.PARALLEL",
+    "severity": "error",
+    "at": 3,
+    "voices": "lower-upper"
+   }
+  },
+  {
+   "id": "T3D-1-03",
+   "stage": "1:1",
+   "description": "K2 three voices 1:1 (Punctus's kept setting) with the middle voice's note 5 changed from E4 to A4: MEL.OUTLINE.DISSONANT.",
+   "sources": [
+    "Workbook p.45"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "cf": "lower",
+   "clean": {
+    "upper": "C5 A4 C5 | B4 C5 D5 | C5 B4 G#4 | A4",
+    "middle": "C4 E4 C4 | D4 E4 F4 | E4 D4 B3 | C4",
+    "lower": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2"
+   },
+   "drill": {
+    "upper": "C5 A4 C5 | B4 C5 D5 | C5 B4 G#4 | A4",
+    "middle": "C4 E4 C4 | D4 A4 F4 | E4 D4 B3 | C4",
+    "lower": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2"
+   },
+   "answer": {
+    "rule": "MEL.OUTLINE.DISSONANT",
+    "severity": "warning",
+    "at": 5,
+    "voices": "middle"
+   }
+  },
+  {
+   "id": "T3D-1-04",
+   "stage": "1:1",
+   "description": "K3 three voices 1:1 (Punctus's kept setting) with the middle voice's note 6 changed from A4 to C5: T3.VERT.UNISON.",
+   "sources": [
+    "Workbook p.45"
+   ],
+   "key": "G major",
+   "metre": "2/2",
+   "cf": "lower",
+   "clean": {
+    "upper": "C5 | B4 D5 | C5 B4 | C5 A4 | B4",
+    "middle": "F#4 | G4 F#4 | E4 G4 | A4 F#4 | G4",
+    "lower": "D3 | G2 B2 | C3 E3 | A2 D3 | G2"
+   },
+   "drill": {
+    "upper": "C5 | B4 D5 | C5 B4 | C5 A4 | B4",
+    "middle": "F#4 | G4 F#4 | E4 G4 | C5 F#4 | G4",
+    "lower": "D3 | G2 B2 | C3 E3 | A2 D3 | G2"
+   },
+   "answer": {
+    "rule": "T3.VERT.UNISON",
+    "severity": "warning",
+    "at": 6,
+    "voices": "middle-upper"
+   }
+  },
+  {
+   "id": "T3D-1-05",
+   "stage": "1:1",
+   "description": "K4 three voices 1:1 (Punctus's kept setting) with the middle voice's note 5 changed from D4 to G3: TN.MEL.INTERVAL.",
+   "sources": [
+    "Workbook p.45"
+   ],
+   "key": "F major",
+   "metre": "4/2",
+   "cf": "upper",
+   "clean": {
+    "upper": "A4 C5 Bb4 A4 | G4 F4 D4 E4 | F4",
+    "middle": "F4 G4 E4 F4 | D4 C4 F3 Bb3 | A3",
+    "lower": "F2 E2 G2 A2 | Bb2 A2 Bb2 C3 | F3"
+   },
+   "drill": {
+    "upper": "A4 C5 Bb4 A4 | G4 F4 D4 E4 | F4",
+    "middle": "F4 G4 E4 F4 | G3 C4 F3 Bb3 | A3",
+    "lower": "F2 E2 G2 A2 | Bb2 A2 Bb2 C3 | F3"
+   },
+   "answer": {
+    "rule": "TN.MEL.INTERVAL",
+    "severity": "warning",
+    "at": 4,
+    "voices": "middle"
+   }
+  },
+  {
+   "id": "T3D-1-06",
+   "stage": "1:1",
+   "description": "K6 three voices 1:1 (Punctus's kept setting) with the lower voice's note 2 changed from C#3 to A2: TN3.CHORD.NO_THIRD.",
+   "sources": [
+    "Workbook p.45"
+   ],
+   "key": "D major",
+   "metre": "3/4",
+   "cf": "upper",
+   "clean": {
+    "upper": "F#4 A4 G4 | B4 A4 G4 | F#4 G4 E4 | D4",
+    "middle": "D4 E4 D4 | E4 F#4 E4 | A3 B3 G3 | F#3",
+    "lower": "D3 C#3 B2 | G2 D3 E3 | D3 G2 A2 | D3"
+   },
+   "drill": {
+    "upper": "F#4 A4 G4 | B4 A4 G4 | F#4 G4 E4 | D4",
+    "middle": "D4 E4 D4 | E4 F#4 E4 | A3 B3 G3 | F#3",
+    "lower": "D3 A2 B2 | G2 D3 E3 | D3 G2 A2 | D3"
+   },
+   "answer": {
+    "rule": "TN3.CHORD.NO_THIRD",
+    "severity": "error",
+    "at": 2,
+    "voices": ""
+   }
+  },
+  {
+   "id": "T3D-1-07",
+   "stage": "1:1",
+   "description": "K7 three voices 1:1 (Punctus's kept setting) with the lower voice's note 2 changed from C3 to F3: TN.SEVENTH.RESOLUTION.",
+   "sources": [
+    "Workbook p.45"
+   ],
+   "key": "Bb major",
+   "metre": "3/4",
+   "cf": "upper",
+   "clean": {
+    "upper": "D5 C5 Bb4 | Eb5 D5 C5 | F4 G4 A4 | Bb4",
+    "middle": "F4 Eb4 F4 | Eb4 F4 G4 | D4 C4 Eb4 | D4",
+    "lower": "Bb2 C3 D3 | C3 D3 Eb3 | D3 Eb3 F3 | Bb3"
+   },
+   "drill": {
+    "upper": "D5 C5 Bb4 | Eb5 D5 C5 | F4 G4 A4 | Bb4",
+    "middle": "F4 Eb4 F4 | Eb4 F4 G4 | D4 C4 Eb4 | D4",
+    "lower": "Bb2 F3 D3 | C3 D3 Eb3 | D3 Eb3 F3 | Bb3"
+   },
+   "answer": {
+    "rule": "TN.SEVENTH.RESOLUTION",
+    "severity": "error",
+    "at": 2,
+    "voices": ""
+   }
+  },
+  {
+   "id": "T3D-1-08",
+   "stage": "1:1",
+   "description": "K8 three voices 1:1 (Punctus's kept setting) with the lower voice's note 6 changed from A2 to C3: TN.HARM.MEDIANT_SIX.",
+   "sources": [
+    "Workbook p.45"
+   ],
+   "key": "F major",
+   "metre": "4/4",
+   "cf": "upper",
+   "clean": {
+    "upper": "C5 | A4 G4 F4 Bb4 | A4 D5 C5 Bb4 | A4 Bb4 G4 E4 | F4",
+    "middle": "E4 | F4 D4 C4 Bb3 | C4 D4 F4 E4 | F4 G4 D4 G3 | A3",
+    "lower": "C3 | D3 Bb2 A2 G2 | A2 Bb2 A2 G2 | A2 G2 Bb2 C3 | F2"
+   },
+   "drill": {
+    "upper": "C5 | A4 G4 F4 Bb4 | A4 D5 C5 Bb4 | A4 Bb4 G4 E4 | F4",
+    "middle": "E4 | F4 D4 C4 Bb3 | C4 D4 F4 E4 | F4 G4 D4 G3 | A3",
+    "lower": "C3 | D3 Bb2 A2 G2 | C3 Bb2 A2 G2 | A2 G2 Bb2 C3 | F2"
+   },
+   "answer": {
+    "rule": "TN.HARM.MEDIANT_SIX",
+    "severity": "error",
+    "at": 6,
+    "voices": ""
+   }
+  },
+  {
+   "id": "T3D-1-09",
+   "stage": "1:1",
+   "description": "K1 three voices 1:1 (Punctus's kept setting) with the lower voice's note 3 changed from C3 to E3: TN.LT.RESOLUTION.",
+   "sources": [
+    "Workbook p.45"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "clean": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "G4 F4 E4 D4 | C4 D4 E4 F4 | E4",
+    "lower": "C3 B2 C3 B2 | A2 D3 C3 G2 | C3"
+   },
+   "drill": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "G4 F4 E4 D4 | C4 D4 E4 F4 | E4",
+    "lower": "C3 B2 E3 B2 | A2 D3 C3 G2 | C3"
+   },
+   "answer": {
+    "rule": "TN.LT.RESOLUTION",
+    "severity": "error",
+    "at": 2,
+    "voices": ""
+   }
+  },
+  {
+   "id": "T3D-1-10",
+   "stage": "1:1",
+   "description": "K10 three voices 1:1 (Punctus's kept setting) with the upper voice's note 5 changed from E4 to G#4: T3.PERFECT.DIRECT.",
+   "sources": [
+    "Workbook p.45"
+   ],
+   "key": "E major",
+   "metre": "2/2",
+   "cf": "lower",
+   "clean": {
+    "upper": "G#4 B4 | A4 D#4 | E4 A4 | C#4 D#4 | E4",
+    "middle": "E4 D#4 | C#4 A3 | B3 A3 | F#3 A3 | G#3",
+    "lower": "E3 G#3 | A3 F#3 | G#3 C#3 | A2 B2 | E3"
+   },
+   "drill": {
+    "upper": "G#4 B4 | A4 D#4 | G#4 A4 | C#4 D#4 | E4",
+    "middle": "E4 D#4 | C#4 A3 | B3 A3 | F#3 A3 | G#3",
+    "lower": "E3 G#3 | A3 F#3 | G#3 C#3 | A2 B2 | E3"
+   },
+   "answer": {
+    "rule": "T3.PERFECT.DIRECT",
+    "severity": "error",
+    "at": 4,
+    "voices": "lower-upper"
+   }
+  },
+  {
+   "id": "T3D-1-11",
+   "stage": "1:1",
+   "description": "K9 three voices 1:1 (Punctus's kept setting) with the middle voice's note 4 changed from Eb4 to E4: TN.MINOR.SIX_SEVEN.",
+   "sources": [
+    "Workbook p.45"
+   ],
+   "key": "G minor",
+   "metre": "4/2",
+   "cf": "upper",
+   "clean": {
+    "upper": "D5 C5 Bb4 A4 | G4 Bb4 Eb5 D5 | C5 Bb4 A4 F#4 | G4",
+    "middle": "Bb4 A4 G4 Eb4 | D4 G4 A4 G4 | A4 D4 Eb4 C4 | Bb3",
+    "lower": "G2 A2 Bb2 C3 | Bb2 G2 C3 Bb2 | A2 Bb2 C3 D3 | G2"
+   },
+   "drill": {
+    "upper": "D5 C5 Bb4 A4 | G4 Bb4 Eb5 D5 | C5 Bb4 A4 F#4 | G4",
+    "middle": "Bb4 A4 G4 E4 | D4 G4 A4 G4 | A4 D4 Eb4 C4 | Bb3",
+    "lower": "G2 A2 Bb2 C3 | Bb2 G2 C3 Bb2 | A2 Bb2 C3 D3 | G2"
+   },
+   "answer": {
+    "rule": "TN.MINOR.SIX_SEVEN",
+    "severity": "warning",
+    "at": 4,
+    "voices": "middle"
+   }
+  },
+  {
+   "id": "T3D-1-12",
+   "stage": "1:1",
+   "description": "K8 three voices 1:1 (Punctus's kept setting) with the lower voice's note 13 changed from C3 to G2: TN.CAD.DOMINANT.",
+   "sources": [
+    "Workbook p.45"
+   ],
+   "key": "F major",
+   "metre": "4/4",
+   "cf": "upper",
+   "clean": {
+    "upper": "C5 | A4 G4 F4 Bb4 | A4 D5 C5 Bb4 | A4 Bb4 G4 E4 | F4",
+    "middle": "E4 | F4 D4 C4 Bb3 | C4 D4 F4 E4 | F4 G4 D4 G3 | A3",
+    "lower": "C3 | D3 Bb2 A2 G2 | A2 Bb2 A2 G2 | A2 G2 Bb2 C3 | F2"
+   },
+   "drill": {
+    "upper": "C5 | A4 G4 F4 Bb4 | A4 D5 C5 Bb4 | A4 Bb4 G4 E4 | F4",
+    "middle": "E4 | F4 D4 C4 Bb3 | C4 D4 F4 E4 | F4 G4 D4 G3 | A3",
+    "lower": "C3 | D3 Bb2 A2 G2 | A2 Bb2 A2 G2 | A2 G2 Bb2 G2 | F2"
+   },
+   "answer": {
+    "rule": "TN.CAD.DOMINANT",
+    "severity": "error",
+    "at": 13,
+    "voices": ""
+   }
+  },
+  {
+   "id": "T3D-1-13",
+   "stage": "1:1",
+   "description": "K3 three voices 1:1 (Punctus's kept setting) with the upper voice's note 7 changed from A4 to C5: TN.MEL.REPEAT.",
+   "sources": [
+    "Workbook p.45"
+   ],
+   "key": "G major",
+   "metre": "2/2",
+   "cf": "lower",
+   "clean": {
+    "upper": "C5 | B4 D5 | C5 B4 | C5 A4 | B4",
+    "middle": "F#4 | G4 F#4 | E4 G4 | A4 F#4 | G4",
+    "lower": "D3 | G2 B2 | C3 E3 | A2 D3 | G2"
+   },
+   "drill": {
+    "upper": "C5 | B4 D5 | C5 B4 | C5 C5 | B4",
+    "middle": "F#4 | G4 F#4 | E4 G4 | A4 F#4 | G4",
+    "lower": "D3 | G2 B2 | C3 E3 | A2 D3 | G2"
+   },
+   "answer": {
+    "rule": "TN.MEL.REPEAT",
+    "severity": "error",
+    "at": 6,
+    "voices": "upper"
+   }
+  },
+  {
+   "id": "T3D-1-14",
+   "stage": "1:1",
+   "description": "K7 three voices 1:1 (Punctus's kept setting) with the lower voice's note 5 changed from D3 to Bb2: TN3.CHORD.DOUBLED_FIFTH.",
+   "sources": [
+    "Workbook p.45"
+   ],
+   "key": "Bb major",
+   "metre": "3/4",
+   "cf": "upper",
+   "clean": {
+    "upper": "D5 C5 Bb4 | Eb5 D5 C5 | F4 G4 A4 | Bb4",
+    "middle": "F4 Eb4 F4 | Eb4 F4 G4 | D4 C4 Eb4 | D4",
+    "lower": "Bb2 C3 D3 | C3 D3 Eb3 | D3 Eb3 F3 | Bb3"
+   },
+   "drill": {
+    "upper": "D5 C5 Bb4 | Eb5 D5 C5 | F4 G4 A4 | Bb4",
+    "middle": "F4 Eb4 F4 | Eb4 F4 G4 | D4 C4 Eb4 | D4",
+    "lower": "Bb2 C3 D3 | C3 Bb2 Eb3 | D3 Eb3 F3 | Bb3"
+   },
+   "answer": {
+    "rule": "TN3.CHORD.DOUBLED_FIFTH",
+    "severity": "warning",
+    "at": 4,
+    "voices": ""
+   }
+  },
+  {
+   "id": "T3D-2-01",
+   "stage": "2:1",
+   "description": "K1 three voices converted to 2:1 (Punctus's kept answer) with the lower voice's pulse 5 changed from C3 to A2: TND.BASIS.",
+   "sources": [
+    "Workbook p.46"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "pulse": 2,
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "G4 F4 E4 D4 | C4 D4 E4 F4 | E4",
+    "lower": "C3 B2 C3 B2 | A2 D3 C3 G2 | C3"
+   },
+   "clean": {
+    "upper": "E5 G5 D5 F5 C5 A4 G4 F4 A4 G4 F4 A4 G4 - B4 D5 C5",
+    "middle": "G4 - F4 - E4 C4 D4 - C4 - D4 - E4 - F4 - E4",
+    "lower": "C3 A2 B2 G2 C3 - B2 - A2 - D3 B2 C3 A2 G2 - C3"
+   },
+   "drill": {
+    "upper": "E5 G5 D5 F5 C5 A4 G4 F4 A4 G4 F4 A4 G4 - B4 D5 C5",
+    "middle": "G4 - F4 - E4 C4 D4 - C4 - D4 - E4 - F4 - E4",
+    "lower": "C3 A2 B2 G2 A2 - B2 - A2 - D3 B2 C3 A2 G2 - C3"
+   },
+   "answer": {
+    "rule": "TND.BASIS",
+    "severity": "error",
+    "at": 3,
+    "voices": "lower"
+   }
+  },
+  {
+   "id": "T3D-2-02",
+   "stage": "2:1",
+   "description": "K10 three voices converted to 2:1 (Punctus's kept answer) with the lower voice's pulse 12 changed from G#2 to F#2: TN2.NHT.UNRESOLVED.",
+   "sources": [
+    "Workbook p.46"
+   ],
+   "key": "E major",
+   "metre": "2/2",
+   "cf": "lower",
+   "pulse": 2,
+   "basis": {
+    "upper": "G#4 B4 | A4 D#4 | E4 A4 | C#4 D#4 | E4",
+    "middle": "E4 D#4 | C#4 A3 | B3 A3 | F#3 A3 | G#3",
+    "lower": "E3 G#3 | A3 F#3 | G#3 C#3 | A2 B2 | E3"
+   },
+   "clean": {
+    "upper": "G#4 A4 B4 C#5 A4 E4 D#4 - E4 G#4 A4 - C#4 - D#4 F#4 E4",
+    "middle": "E4 - D#4 - C#4 - A3 F#3 B3 - A3 - F#3 - A3 - G#3",
+    "lower": "E3 - G#3 - A3 - F#3 - G#3 D#3 C#3 G#2 A2 F#2 B2 D#3 E3"
+   },
+   "drill": {
+    "upper": "G#4 A4 B4 C#5 A4 E4 D#4 - E4 G#4 A4 - C#4 - D#4 F#4 E4",
+    "middle": "E4 - D#4 - C#4 - A3 F#3 B3 - A3 - F#3 - A3 - G#3",
+    "lower": "E3 - G#3 - A3 - F#3 - G#3 D#3 C#3 F#2 A2 F#2 B2 D#3 E3"
+   },
+   "answer": {
+    "rule": "TN2.NHT.UNRESOLVED",
+    "severity": "error",
+    "at": 6,
+    "voices": "lower"
+   }
+  },
+  {
+   "id": "T3D-2-03",
+   "stage": "2:1",
+   "description": "K2 three voices converted to 2:1 (Punctus's kept answer) with the lower voice's pulse 2 changed from D3 to A2: TN.MEL.REPEAT.",
+   "sources": [
+    "Workbook p.46"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "cf": "lower",
+   "pulse": 2,
+   "basis": {
+    "upper": "C5 A4 C5 | B4 C5 D5 | C5 B4 G#4 | A4",
+    "middle": "C4 E4 C4 | D4 E4 F4 | E4 D4 B3 | C4",
+    "lower": "A2 C3 E3 | D3 C3 B2 | C3 D3 E3 | A2"
+   },
+   "clean": {
+    "upper": "C5 - A4 - C5 - B4 - C5 - D5 - C5 - B4 - G#4 F#4 A4",
+    "middle": "C4 - E4 - C4 A3 D4 B3 E4 D4 F4 D4 E4 G4 D4 C4 B3 - C4",
+    "lower": "A2 D3 C3 B2 E3 - D3 F3 C3 - B2 - C3 - D3 B2 E3 - A2"
+   },
+   "drill": {
+    "upper": "C5 - A4 - C5 - B4 - C5 - D5 - C5 - B4 - G#4 F#4 A4",
+    "middle": "C4 - E4 - C4 A3 D4 B3 E4 D4 F4 D4 E4 G4 D4 C4 B3 - C4",
+    "lower": "A2 A2 C3 B2 E3 - D3 F3 C3 - B2 - C3 - D3 B2 E3 - A2"
+   },
+   "answer": {
+    "rule": "TN.MEL.REPEAT",
+    "severity": "error",
+    "at": 1,
+    "voices": "lower"
+   }
+  },
+  {
+   "id": "T3D-2-04",
+   "stage": "2:1",
+   "description": "K3 three voices converted to 2:1 (Punctus's kept answer) with the lower voice's pulse 2 changed from A2 to F#2: TND.PARALLEL.",
+   "sources": [
+    "Workbook p.46"
+   ],
+   "key": "G major",
+   "metre": "2/2",
+   "cf": "lower",
+   "pulse": 2,
+   "basis": {
+    "upper": "C5 | B4 D5 | C5 B4 | C5 A4 | B4",
+    "middle": "F#4 | G4 F#4 | E4 G4 | A4 F#4 | G4",
+    "lower": "D3 | G2 B2 | C3 E3 | A2 D3 | G2"
+   },
+   "clean": {
+    "upper": "C5 A4 B4 - D5 - C5 - B4 A4 C5 - A4 - B4",
+    "middle": "F#4 - G4 B4 F#4 - E4 A4 G4 - A4 E4 F#4 E4 G4",
+    "lower": "D3 A2 G2 F#2 B2 A2 C3 D3 E3 - A2 - D3 A2 G2"
+   },
+   "drill": {
+    "upper": "C5 A4 B4 - D5 - C5 - B4 A4 C5 - A4 - B4",
+    "middle": "F#4 - G4 B4 F#4 - E4 A4 G4 - A4 E4 F#4 E4 G4",
+    "lower": "D3 F#2 G2 F#2 B2 A2 C3 D3 E3 - A2 - D3 A2 G2"
+   },
+   "answer": {
+    "rule": "TND.PARALLEL",
+    "severity": "error",
+    "at": 2,
+    "voices": "lower-middle"
+   }
+  },
+  {
+   "id": "T3D-2-05",
+   "stage": "2:1",
+   "description": "K6 three voices converted to 2:1 (Punctus's kept answer) with the lower voice's pulse 8 changed from B2 to C#3: TN.MEL.INTERVAL.",
+   "sources": [
+    "Workbook p.46"
+   ],
+   "key": "D major",
+   "metre": "3/4",
+   "cf": "upper",
+   "pulse": 2,
+   "basis": {
+    "upper": "F#4 A4 G4 | B4 A4 G4 | F#4 G4 E4 | D4",
+    "middle": "D4 E4 D4 | E4 F#4 E4 | A3 B3 G3 | F#3",
+    "lower": "D3 C#3 B2 | G2 D3 E3 | D3 G2 A2 | D3"
+   },
+   "clean": {
+    "upper": "F#4 - A4 - G4 F#4 B4 - A4 B4 G4 - F#4 - G4 - E4 - D4",
+    "middle": "D4 F#4 E4 - D4 F#4 E4 - F#4 G4 E4 - A3 - B3 A3 G3 - F#3",
+    "lower": "D3 E3 C#3 E3 B2 - G2 B2 D3 - E3 C#3 D3 A2 G2 - A2 C#3 D3"
+   },
+   "drill": {
+    "upper": "F#4 - A4 - G4 F#4 B4 - A4 B4 G4 - F#4 - G4 - E4 - D4",
+    "middle": "D4 F#4 E4 - D4 F#4 E4 - F#4 G4 E4 - A3 - B3 A3 G3 - F#3",
+    "lower": "D3 E3 C#3 E3 B2 - G2 C#3 D3 - E3 C#3 D3 A2 G2 - A2 C#3 D3"
+   },
+   "answer": {
+    "rule": "TN.MEL.INTERVAL",
+    "severity": "error",
+    "at": 4,
+    "voices": "lower"
+   }
+  },
+  {
+   "id": "T3D-2-06",
+   "stage": "2:1",
+   "description": "K4 three voices converted to 2:1 (Punctus's kept answer) with the middle voice's pulse 2 changed from A4 to C5: T3.CROSSING.",
+   "sources": [
+    "Workbook p.46"
+   ],
+   "key": "F major",
+   "metre": "4/2",
+   "cf": "upper",
+   "pulse": 2,
+   "basis": {
+    "upper": "A4 C5 Bb4 A4 | G4 F4 D4 E4 | F4",
+    "middle": "F4 G4 E4 F4 | D4 C4 F3 Bb3 | A3",
+    "lower": "F2 E2 G2 A2 | Bb2 A2 Bb2 C3 | F3"
+   },
+   "clean": {
+    "upper": "A4 - C5 A4 Bb4 - A4 C5 G4 E4 F4 - D4 F4 E4 - F4",
+    "middle": "F4 A4 G4 A4 E4 - F4 - D4 - C4 A3 F3 - Bb3 G3 A3",
+    "lower": "F2 G2 E2 - G2 F2 A2 - Bb2 - A2 - Bb2 - C3 - F3"
+   },
+   "drill": {
+    "upper": "A4 - C5 A4 Bb4 - A4 C5 G4 E4 F4 - D4 F4 E4 - F4",
+    "middle": "F4 C5 G4 A4 E4 - F4 - D4 - C4 A3 F3 - Bb3 G3 A3",
+    "lower": "F2 G2 E2 - G2 F2 A2 - Bb2 - A2 - Bb2 - C3 - F3"
+   },
+   "answer": {
+    "rule": "T3.CROSSING",
+    "severity": "error",
+    "at": 1,
+    "voices": "middle-upper"
+   }
+  },
+  {
+   "id": "T3D-2-07",
+   "stage": "2:1",
+   "description": "K7 three voices converted to 2:1 (Punctus's kept answer) with the middle voice's pulse 8 changed from G4 to C5: TN2.MEL.LEAPS.",
+   "sources": [
+    "Workbook p.46"
+   ],
+   "key": "Bb major",
+   "metre": "3/4",
+   "cf": "upper",
+   "pulse": 2,
+   "basis": {
+    "upper": "D5 C5 Bb4 | Eb5 D5 C5 | F4 G4 A4 | Bb4",
+    "middle": "F4 Eb4 F4 | Eb4 F4 G4 | D4 C4 Eb4 | D4",
+    "lower": "Bb2 C3 D3 | C3 D3 Eb3 | D3 Eb3 F3 | Bb3"
+   },
+   "clean": {
+    "upper": "D5 F5 C5 - Bb4 - Eb5 F5 D5 Eb5 C5 G4 F4 Eb4 G4 - A4 - Bb4",
+    "middle": "F4 - Eb4 - F4 D4 Eb4 G4 F4 D4 G4 - D4 Bb3 C4 D4 Eb4 C4 D4",
+    "lower": "Bb2 A2 C3 Bb2 D3 - C3 - D3 - Eb3 - D3 - Eb3 - F3 - Bb3"
+   },
+   "drill": {
+    "upper": "D5 F5 C5 - Bb4 - Eb5 F5 D5 Eb5 C5 G4 F4 Eb4 G4 - A4 - Bb4",
+    "middle": "F4 - Eb4 - F4 D4 Eb4 C5 F4 D4 G4 - D4 Bb3 C4 D4 Eb4 C4 D4",
+    "lower": "Bb2 A2 C3 Bb2 D3 - C3 - D3 - Eb3 - D3 - Eb3 - F3 - Bb3"
+   },
+   "answer": {
+    "rule": "TN2.MEL.LEAPS",
+    "severity": "warning",
+    "at": 5,
+    "voices": "middle"
+   }
+  },
+  {
+   "id": "T3D-2-08",
+   "stage": "2:1",
+   "description": "K1 three voices converted to 2:1 (Punctus's kept answer) with the upper voice's pulse 12 changed from A4 to E4: TN2.PERFECT.DIRECT.",
+   "sources": [
+    "Workbook p.46"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "cf": "upper",
+   "pulse": 2,
+   "basis": {
+    "upper": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+    "middle": "G4 F4 E4 D4 | C4 D4 E4 F4 | E4",
+    "lower": "C3 B2 C3 B2 | A2 D3 C3 G2 | C3"
+   },
+   "clean": {
+    "upper": "E5 G5 D5 F5 C5 A4 G4 F4 A4 G4 F4 A4 G4 - B4 D5 C5",
+    "middle": "G4 - F4 - E4 C4 D4 - C4 - D4 - E4 - F4 - E4",
+    "lower": "C3 A2 B2 G2 C3 - B2 - A2 - D3 B2 C3 A2 G2 - C3"
+   },
+   "drill": {
+    "upper": "E5 G5 D5 F5 C5 A4 G4 F4 A4 G4 F4 E4 G4 - B4 D5 C5",
+    "middle": "G4 - F4 - E4 C4 D4 - C4 - D4 - E4 - F4 - E4",
+    "lower": "C3 A2 B2 G2 C3 - B2 - A2 - D3 B2 C3 A2 G2 - C3"
+   },
+   "answer": {
+    "rule": "TN2.PERFECT.DIRECT",
+    "severity": "error",
+    "at": 7,
+    "voices": "lower-upper"
+   }
+  },
+  {
+   "id": "T3D-2-09",
+   "stage": "2:1",
+   "description": "K9 three voices converted to 2:1 (Punctus's kept answer) with the upper voice's pulse 10 changed from A4 to C5: TND.NHT.CLASH.",
+   "sources": [
+    "Workbook p.46"
+   ],
+   "key": "G minor",
+   "metre": "4/2",
+   "cf": "upper",
+   "pulse": 2,
+   "basis": {
+    "upper": "D5 C5 Bb4 A4 | G4 Bb4 Eb5 D5 | C5 Bb4 A4 F#4 | G4",
+    "middle": "Bb4 A4 G4 Eb4 | D4 G4 A4 G4 | A4 D4 Eb4 C4 | Bb3",
+    "lower": "G2 A2 Bb2 C3 | Bb2 G2 C3 Bb2 | A2 Bb2 C3 D3 | G2"
+   },
+   "clean": {
+    "upper": "D5 Bb4 C5 D5 Bb4 - A4 C5 G4 A4 Bb4 D5 Eb5 - D5 - C5 D5 Bb4 C5 A4 - F#4 - G4",
+    "middle": "Bb4 - A4 - G4 F4 Eb4 - D4 F#4 G4 - A4 - G4 - A4 - D4 - Eb4 D4 C4 - Bb3",
+    "lower": "G2 - A2 - Bb2 G2 C3 - Bb2 - G2 - C3 D3 Bb2 D3 A2 - Bb2 - C3 - D3 A2 G2"
+   },
+   "drill": {
+    "upper": "D5 Bb4 C5 D5 Bb4 - A4 C5 G4 C5 Bb4 D5 Eb5 - D5 - C5 D5 Bb4 C5 A4 - F#4 - G4",
+    "middle": "Bb4 - A4 - G4 F4 Eb4 - D4 F#4 G4 - A4 - G4 - A4 - D4 - Eb4 D4 C4 - Bb3",
+    "lower": "G2 - A2 - Bb2 G2 C3 - Bb2 - G2 - C3 D3 Bb2 D3 A2 - Bb2 - C3 - D3 A2 G2"
+   },
+   "answer": {
+    "rule": "TND.NHT.CLASH",
+    "severity": "warning",
+    "at": 5,
+    "voices": "middle-upper"
+   }
+  }
+ ]
+}

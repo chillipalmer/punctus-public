@@ -2776,11 +2776,18 @@
   "ch": 11,
   "pp": "WB 45",
   "kind": "exercise",
-  "status": "missing",
+  "status": "partial",
   "title": "Three voices 1:1: error detection",
   "pre": [
    "KEN.11.04"
   ],
+  "docs": [
+   "docs/rulebook-tonal-drills.md"
+  ],
+  "fixtures": [
+   "fixtures/three-voice-drills.json"
+  ],
+  "gap": "Specified with fixtures (one fault per drill, rulebook-tonal-drills.md §6) but not yet in the app; Kennan's pages hold several faults.",
   "package": "P7"
  },
  {
@@ -2788,11 +2795,18 @@
   "ch": 11,
   "pp": "WB 46",
   "kind": "exercise",
-  "status": "missing",
+  "status": "partial",
   "title": "Three voices 2:1: error detection (points on the half beat)",
   "pre": [
    "KEN.11.05"
   ],
+  "docs": [
+   "docs/rulebook-tonal-drills.md"
+  ],
+  "fixtures": [
+   "fixtures/three-voice-drills.json"
+  ],
+  "gap": "Specified with fixtures (one fault per drill, rulebook-tonal-drills.md §6) but not yet in the app.",
   "package": "P7"
  },
  {

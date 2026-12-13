@@ -1,6 +1,6 @@
 # Tonal drills: error detection and reduction to the basis (Kennan)
 
-Status: draft 1 (2026-12-12), research. Executable twin: `tools/tdr_reference.py`. Shared contract: `fixtures/tonal-drills.json` (25 fixtures, all original: 7 reductions, 18 drills). Profile: `kennan-tonal-1to1`. This chapter adds no new counterpoint rules. It reuses the stage checkers of `rulebook-tonal.md` (1:1), `rulebook-tonal-florid.md` (2:1, 3:1, 4:1) and `rulebook-tonal-fourth.md` (syncopation), and it sets out two exercise types for those stages. Today Punctus offers both types for the modal species only (`linking-species.md` §4; `src/library/drills.ts`).
+Status: draft 1 (2026-12-12), research. Executable twin: `tools/tdr_reference.py`. Shared contract: `fixtures/tonal-drills.json` (25 fixtures, all original: 7 reductions, 18 drills), and for three voices (§6) `fixtures/three-voice-drills.json` (23 drills). Profile: `kennan-tonal-1to1`. This chapter adds no new counterpoint rules. It reuses the stage checkers of `rulebook-tonal.md` (1:1), `rulebook-tonal-florid.md` (2:1, 3:1, 4:1) and `rulebook-tonal-fourth.md` (syncopation), and it sets out two exercise types for those stages. Today Punctus offers both types for the modal species only (`linking-species.md` §4; `src/library/drills.ts`).
 
 Citation tags are as in `source-review.md` §1. "Kennan" is *Counterpoint*, 4th ed. (1998), and "Workbook" is his *Counterpoint Workbook*. Both are under copyright, so their examples are never shipped. Every passage here is original, or a kept answer from the library.
 
@@ -109,12 +109,36 @@ Every kept answer is clean at error and warning, so every one can carry drills. 
 * Parity: `basis.test.ts` runs the 7 reduce fixtures (shown, accepted, hidden, answer cases, chord checks) and `tonalDrills.test.ts` the 18 spot fixtures (rule and beat), plus every library drill and reduce exercise. e2e: `tests/e2e/tonalDrills.spec.ts`.
 * Not yet: a Learn lesson with a "find the basis" drill on the model solutions (like 9.1's "Find the frame").
 
-## 6. Not done yet
+## 6. Three voices (DR.SPOT3), added 2026-12-13
+
+**Kennan's pages.** Workbook p.45, "Three voices, 1:1; exercises in error detection": two passages (one in G major in 2/2, one in E-flat major in 4/4), every beat numbered, "Beneath each example list the errors it contains, identifying their position by means of the numbers given above the examples" [S]. Workbook p.46, "Three voices, 2:1; exercise in error detection": one passage in D major, 3/2, the motion shared by the voices as in a 1:1 converted to quarter notes (Kennan pp.160–161), every beat numbered: "In the case of errors that occur on the second half of a beat, use the appropriate number followed by the 'and' sign (e.g., '9&')" [S]. Set in the chapter 11 assignments. The passages are under copyright, so the drills are made from Punctus's own three-voice settings.
+
+**The exercise [I].** As in §1, one fault per drill (Q210 still holds for several faults):
+
+1. **1:1.** Start from a kept three-voice 1:1 setting of a metred Kennan cantus (`THREE_ANSWERS`, the `kennan-k*-3v-*` entries: clean under `t3_reference.py` with the Kennan three-voice parameters). Change one note of a voice that is not the cantus, never its first or last note, to a note of the key within a fifth. Keep the drill if `t3_reference.py` then finds exactly one error or warning.
+2. **2:1.** Start from a kept conversion of such a setting to two notes a beat (`KENNAN3_ANSWERS`, the `kennan-k*-k3-conv2` entries, clean under `t3k_reference.py`). Every voice of a conversion is the student's, so the changed note may be in any voice; again never a voice's first or last note, and within a fourth. Keep the drill if `t3k_reference.py` finds exactly one error or warning.
+3. The rule is picked first, then a change that produces it (§1, Q209).
+4. The student names the beat, by its number, as Kennan's pages ask. Kennan's "9&" (the second half of beat 9) is answered by naming beat 9: each finding belongs to a beat.
+
+**Calibration.** Every one-note change of the 9 kept 1:1 settings and the 9 kept conversions (project tool `punctus/tools/three-drills/survey.py`, about ten seconds):
+
+| Stage | Clean settings | One-note drills | Rules | Most common faults |
+|---|---|---|---|---|
+| 1:1 | 9 | 272 | 23 | dissonance 120, parallel perfects 27, a dissonant outline 20, unison between upper voices (weakness) 20, melodic interval 14, a chord without its third 12 |
+| 2:1 | 9 | 449 | 12 | beat without a basis note 185, unresolved non-harmonic tone 98, repeated note 79, parallels between basis notes 27, melodic interval 20, crossing 13 |
+
+Both stages give enough drills of enough kinds for the rule-first pick. The three-voice rules show up: a chord without its third, a doubled fifth (weakness), unisons between upper voices, crossing, and parallels between basis notes of different voices (TND.PARALLEL).
+
+**Fixtures.** `fixtures/three-voice-drills.json`, checked by `python3 -I tools/t3dr_reference.py` (in the oracle and CI): 14 drills in 1:1 (one per rule: dissonance, parallel and direct perfects, a dissonant outline, unison, melodic interval, no third, the seventh and the leading tone not resolved, mediant 6/3, minor 6 and 7, the cadence without its dominant, a repeated note, a doubled fifth) and 9 in 2:1 (beat without a basis, unresolved non-harmonic tone, repeated note, parallels, melodic interval, crossing, too many leaps, direct perfects, a non-harmonic clash). Each records the clean setting, the drill and its one finding (rule, severity, beat, voices). The reference checks that the clean setting is clean, that exactly one note differs (in 1:1, not the cantus) and that the checker finds exactly the answer.
+
+**In the app [I].** Spot the error in the three-voice tonal picker, stages 1:1 and 2:1 (the convert exercise at two notes a beat), made in the solver worker like the two-voice drill, with the TypeScript three-voice checkers. The beat buttons already number the beats.
+
+## 7. Not done yet
 
 * Single-line error detection (Workbook p.1) needs tonal melody writing first (gap 4 of the 2026-12-11 check).
-* Three-voice drills (Workbook pp.45–46) would reuse the three-voice checkers, once the two-voice drills are in use.
-* Drills with several faults and numbered points, like Kennan's longer examples (Q210).
+* Drills with several faults and numbered points, like Kennan's longer examples (Q210). Kennan's three-voice pages are of that kind.
+* Three-voice drills at 3:1 and 4:1, and on the middle-voice and two-voices-below exercises: Kennan sets none (Q278).
 
-## 7. Open questions
+## 8. Open questions
 
-Q208–Q215 in `open-questions.md`.
+Q208–Q215 and Q277–Q279 in `open-questions.md`.
