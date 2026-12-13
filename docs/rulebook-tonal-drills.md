@@ -131,7 +131,7 @@ Both stages give enough drills of enough kinds for the rule-first pick. The thre
 
 **Fixtures.** `fixtures/three-voice-drills.json`, checked by `python3 -I tools/t3dr_reference.py` (in the oracle and CI): 14 drills in 1:1 (one per rule: dissonance, parallel and direct perfects, a dissonant outline, unison, melodic interval, no third, the seventh and the leading tone not resolved, mediant 6/3, minor 6 and 7, the cadence without its dominant, a repeated note, a doubled fifth) and 9 in 2:1 (beat without a basis, unresolved non-harmonic tone, repeated note, parallels, melodic interval, crossing, too many leaps, direct perfects, a non-harmonic clash). Each records the clean setting, the drill and its one finding (rule, severity, beat, voices). The reference checks that the clean setting is clean, that exactly one note differs (in 1:1, not the cantus) and that the checker finds exactly the answer.
 
-**In the app [I].** Spot the error in the three-voice tonal picker, stages 1:1 and 2:1 (the convert exercise at two notes a beat), made in the solver worker like the two-voice drill, with the TypeScript three-voice checkers. The beat buttons already number the beats.
+**In the app.** Spot the error with 3 voices in the tonal picker, stages 1:1 and 2:1 (the convert exercise at two notes a beat), made in the solver worker like the two-voice drill, with the TypeScript three-voice checkers. The beat buttons already number the beats.
 
 ## 7. Not done yet
 

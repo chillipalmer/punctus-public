@@ -1465,10 +1465,12 @@ export function Workspace({
               <div className="spot-bars">
                 {(melody
                   ? (melodyParts(state.score)?.notes ?? [])
-                  : (
-                      (tonal ? state.score.voices.find((v) => v.role === "cantus") : null) ??
-                      state.score.voices[0]
-                    )?.events
+                  : state.score.context?.basis
+                    ? state.score.context.basis.upper
+                    : (
+                        (tonal ? state.score.voices.find((v) => v.role === "cantus") : null) ??
+                        state.score.voices[0]
+                      )?.events
                 )?.map((_, i) => (
                   <button
                     key={i}

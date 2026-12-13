@@ -10,8 +10,8 @@ Denominator = every item listed below. Items are counted, not weighted: a rule g
 | Part | Items | Full | Partial | Missing | Unsuitable |
 |---|---|---|---|---|---|
 | Text | 144 | 41 | 14 | 83 | 6 |
-| Workbook | 40 | 5 | 13 | 22 | 0 |
-| All | 184 | 46 | 27 | 105 | 6 |
+| Workbook | 40 | 7 | 11 | 22 | 0 |
+| All | 184 | 48 | 25 | 105 | 6 |
 
 | Chapter | Items | Full | Partial | Missing | Unsuitable |
 |---|---|---|---|---|---|
@@ -25,7 +25,7 @@ Denominator = every item listed below. Items are counted, not weighted: a rule g
 | 8. Canon | 12 | 0 | 0 | 10 | 2 |
 | 9. Invertible counterpoint | 6 | 0 | 0 | 6 | 0 |
 | 10. The two-part invention | 13 | 0 | 1 | 12 | 0 |
-| 11. Three-voice counterpoint | 18 | 5 | 8 | 5 | 0 |
+| 11. Three-voice counterpoint | 18 | 7 | 6 | 5 | 0 |
 | 12. Short three-voice pieces | 1 | 0 | 0 | 1 | 0 |
 | 13. Imitation in three voices | 6 | 0 | 0 | 6 | 0 |
 | 14. The three-part invention; the trio sonata | 8 | 0 | 0 | 8 | 0 |
@@ -207,8 +207,8 @@ Denominator = every item listed below. Items are counted, not weighted: a rule g
 | KWB.039 | WB 39-40 |  | Two-part invention (No. 11): label motive, countermotive, episodes and their source, cadences and keys | analysis | **missing** |  |  |  |  | KEN.10.08 | P15 |
 | KWB.041 | WB 41-42 |  | Write counterpoints to invention motives restated in the lower voice; or whole inventions | exercise | **missing** |  |  |  |  | KEN.10.02, KEN.09.01 | P15 |
 | KWB.043 | WB 43 |  | Two voices: complete sequential patterns (motives by Bach, Handel, Pachelbel) | exercise | **partial** | 16.3 | `TSQ.PATTERN`, `TSQ.ALTERED`; [rulebook-tonal-sequence.md](../rulebook-tonal-sequence.md), `fixtures/tonal-sequence.json` | Complete the sequence: four original two-voice patterns (C, G, F major, D minor; 2-4 notes a beat), the exact continuation as the answer; the pattern continued exactly (fixtures SQ-*-MODEL) | Original patterns, not Kennan's Baroque motives; Bach's own sequences wait for the Bach florid mode (Q227). No free-length 'extend sequentially' task (ch.10 assignment 4). (Q223, Q227) | KEN.02.14 | P3 |
-| KWB.045 | WB 45 |  | Three voices 1:1: error detection | exercise | **partial** |  | [rulebook-tonal-drills.md](../rulebook-tonal-drills.md), `fixtures/three-voice-drills.json` |  | Specified with fixtures (one fault per drill, rulebook-tonal-drills.md §6) but not yet in the app; Kennan's pages hold several faults. | KEN.11.04 | P7 |
-| KWB.046 | WB 46 |  | Three voices 2:1: error detection (points on the half beat) | exercise | **partial** |  | [rulebook-tonal-drills.md](../rulebook-tonal-drills.md), `fixtures/three-voice-drills.json` |  | Specified with fixtures (one fault per drill, rulebook-tonal-drills.md §6) but not yet in the app. | KEN.11.05 | P7 |
+| KWB.045 | WB 45 |  | Three voices 1:1: error detection | exercise | **full** |  | [rulebook-tonal-drills.md](../rulebook-tonal-drills.md), `fixtures/three-voice-drills.json` | Spot the error, three voices, Stage I | One fault per drill (Q210); Kennan's pages hold several. | KEN.11.04 | P7 |
+| KWB.046 | WB 46 |  | Three voices 2:1: error detection (points on the half beat) | exercise | **full** |  | [rulebook-tonal-drills.md](../rulebook-tonal-drills.md), `fixtures/three-voice-drills.json` | Spot the error, three voices, Stage II 2:1 | One fault per drill (Q210); Kennan's pages hold several. | KEN.11.05 | P7 |
 | KWB.047 | WB 47-48 |  | Three voices 1:1, top or bottom voice given, then conversion to eighths, triplets, sixteenths | exercise | **full** |  | `fixtures/three-voice-kennan.json` | 3v 1:1 and convert kinds | Conversion starts from a given 1:1, not the student's own. |  |  |
 | KWB.049 | WB 49 |  | Three voices, suspensions: create one in a lower voice; create chains; write a passage with several | exercise | **partial** |  | `SU.CHAIN`, `SU.COUNT`; [rulebook-tonal-suspensions.md](../rulebook-tonal-suspensions.md), `fixtures/tonal-suspensions.json` | suspension kind (middle voice); chain of suspensions (any voice) | A free three-voice passage with several suspensions is not offered. |  | P5 |
 | KWB.050 | WB 50 |  | Suspensions in the Goldberg canons: S, R, chord symbols; also canonic writing | analysis | **missing** |  |  |  |  |  | P11 |

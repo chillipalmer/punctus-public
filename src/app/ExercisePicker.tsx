@@ -79,6 +79,7 @@ import { Cancelled, run } from "../solver/client";
 import type { Kind } from "../persistence/records";
 import { judgesThree, type Voice3 } from "../counterpoint/three/params";
 import { CANTUS_AT, threeOffered, threeVoiceExercise } from "../library/three";
+import { threeDrillOffered, type ThreeDrillStage } from "../library/threeDrills";
 import { judgesFour, type Voice4 } from "../counterpoint/four/params";
 import { CANTUS_AT4, fourOffered, fourVoiceExercise } from "../library/four";
 import { fourCombinedExercise, fourCombinedOffered } from "../library/fourCombined";
@@ -430,9 +431,11 @@ export function ExercisePicker({
       ? fourOffered(e, profile?.id).length > 0 ||
         (combined4 && fourCombinedOffered(e, profile?.id).length > 0)
       : three
-        ? tonal && k3 !== "1:1"
-          ? kennan3Stages(e.id).includes(k3)
-          : threeOffered(e, profile?.id).length > 0
+        ? tonal && kind === "spot"
+          ? threeDrillOffered(e, drillStageOf(species, ternary) === 2 ? 2 : 1)
+          : tonal && k3 !== "1:1"
+            ? kennan3Stages(e.id).includes(k3)
+            : threeOffered(e, profile?.id).length > 0
         : tonal && kind === "elaborate"
           ? e.metre !== undefined &&
             KENNAN_BASES[e.id] !== undefined &&
@@ -583,6 +586,59 @@ export function ExercisePicker({
       }
     }
     onLoad({ score, kind: "elaborate", source: elaborateSource(e.id, pos, o) });
+  };
+
+  /** Two-voice tonal spot the error (rulebook-tonal-drills.md §1). */
+  const loadTonalDrill = async (src: string, sp: Species, tern: boolean) => {
+    setMessage(null);
+    const st = drillStageOf(sp, tern);
+    const stage = st ?? 1;
+    if (st === null) {
+      setSpecies(1);
+      setTernary(false);
+    }
+    const fits = libraryFor(profile?.id).filter((x) => drillOffered(x, stage));
+    const cantus = fits.find((x) => x.id === src) ?? fits[0];
+    if (!cantus) return;
+    if (cantus.id !== src) setSource(cantus.id);
+    const seed = newSeed();
+    setBusy("Preparing an exercise with one mistake…");
+    try {
+      const r = await run({ kind: "tonal-drill", cantusId: cantus.id, stage, seed });
+      if (r.drill)
+        onLoad({ score: r.drill.score, answer: r.drill.answer, kind: "spot", source: cantus.id });
+      else setMessage("No suitable exercise was found for this cantus. Try again or pick another.");
+    } catch (err) {
+      if (!(err instanceof Cancelled)) setMessage("Something went wrong preparing the exercise.");
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  /** Three-voice spot the error (Workbook pp.45-46): 1:1 or 2:1, made in the solver worker. */
+  const loadThreeDrill = async (src: string, st: DrillStage | null) => {
+    setMessage(null);
+    const stage: ThreeDrillStage = st === 2 ? 2 : 1;
+    if (st !== stage) {
+      setSpecies(1);
+      setTernary(false);
+    }
+    const fits = libraryFor(profile?.id).filter((x) => threeDrillOffered(x, stage));
+    const cantus = fits.find((x) => x.id === src) ?? fits[0];
+    if (!cantus) return;
+    if (cantus.id !== src) setSource(cantus.id);
+    const seed = newSeed();
+    setBusy("Preparing a three-voice exercise with one mistake…");
+    try {
+      const r = await run({ kind: "three-drill", cantusId: cantus.id, stage, seed });
+      if (r.drill)
+        onLoad({ score: r.drill.score, answer: r.drill.answer, kind: "spot", source: cantus.id });
+      else setMessage("No suitable exercise was found for this cantus. Try again or pick another.");
+    } catch (err) {
+      if (!(err instanceof Cancelled)) setMessage("Something went wrong preparing the exercise.");
+    } finally {
+      setBusy(null);
+    }
   };
 
   /** Stage V on the student's own finished Stage I (TV.CHAIN.FRAME: it must be clean first). */
@@ -905,32 +961,8 @@ export function ExercisePicker({
       onLoad({ score: cantusExercise(final, length), kind: k, source: src });
       return;
     }
-    if (k === "spot" && tonal) {
-      const st = drillStageOf(sp, tern);
-      const stage = st ?? 1;
-      if (st === null) {
-        setSpecies(1);
-        setTernary(false);
-      }
-      const fits = libraryFor(profile?.id).filter((x) => drillOffered(x, stage));
-      const cantus = fits.find((x) => x.id === src) ?? fits[0];
-      if (!cantus) return;
-      if (cantus.id !== src) setSource(cantus.id);
-      const seed = newSeed();
-      setBusy("Preparing an exercise with one mistake…");
-      try {
-        const r = await run({ kind: "tonal-drill", cantusId: cantus.id, stage, seed });
-        if (r.drill)
-          onLoad({ score: r.drill.score, answer: r.drill.answer, kind: k, source: cantus.id });
-        else
-          setMessage("No suitable exercise was found for this cantus. Try again or pick another.");
-      } catch (err) {
-        if (!(err instanceof Cancelled)) setMessage("Something went wrong preparing the exercise.");
-      } finally {
-        setBusy(null);
-      }
-      return;
-    }
+    if (k === "spot" && tonal && three) return loadThreeDrill(src, drillStageOf(sp, tern));
+    if (k === "spot" && tonal) return loadTonalDrill(src, sp, tern);
     if (k === "spot") {
       const cantus = e ?? offered[0];
       if (!cantus) return;
@@ -1261,7 +1293,7 @@ export function ExercisePicker({
           </select>
         </label>
       )}
-      {(threeOk || fourOk) && counterpoint && (
+      {(threeOk || fourOk) && (counterpoint || (tonal && kind === "spot")) && (
         <fieldset className="field ratio" data-testid="voices">
           <legend className="eyebrow">Voices</legend>
           <div className="seg">
@@ -1284,6 +1316,11 @@ export function ExercisePicker({
                   disabled={(n === 3 && !threeOk) || (n === 4 && !fourOk)}
                   onChange={() => {
                     setVoices(n);
+                    if (kind === "spot") {
+                      if (n === 3) void loadThreeDrill(source, drillStageOf(species, ternary));
+                      else void loadTonalDrill(source, species, ternary);
+                      return;
+                    }
                     if (n === 4) {
                       setTernary(false);
                       const fits = libraryFor(profile?.id).filter(
@@ -1618,7 +1655,11 @@ export function ExercisePicker({
                   name="stage"
                   value={id}
                   checked={id === stageOf(species, ternary)}
-                  disabled={!ready || !drillStageOk(kind, id)}
+                  disabled={
+                    !ready ||
+                    !drillStageOk(kind, id) ||
+                    (three && kind === "spot" && id !== "1:1" && id !== "2:1")
+                  }
                   onChange={() => {
                     const [sp, tern] = STAGE_SPECIES[id] ?? [1, false];
                     setSpecies(sp);
