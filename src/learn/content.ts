@@ -16,10 +16,18 @@ import { lesson61, lesson62, lesson63 } from "./unit6";
 import { lesson71, lesson72, lesson73 } from "./unit7";
 import { lesson81, lesson82, lesson83 } from "./unit8";
 import { lesson91, lesson92 } from "./unit9";
-import { lesson101, lesson102, lesson103, lesson104, lesson105, lesson106 } from "./unit10";
+import {
+  lesson101,
+  lesson102,
+  lesson103,
+  lesson104,
+  lesson105,
+  lesson106,
+  lesson107,
+} from "./unit10";
 import { lesson161, lesson162, lesson163 } from "./unit16";
 import { lesson111, lesson112, lesson113, lesson114, lesson115, lesson116 } from "./unit11";
-import { lesson121, lesson122, lesson123, lesson124, lesson125 } from "./unit12";
+import { lesson121, lesson122, lesson123, lesson124, lesson125, lesson126 } from "./unit12";
 import {
   lesson131,
   lesson132,
@@ -32,6 +40,7 @@ import {
   lesson143,
   lesson144,
   lesson145,
+  lesson146,
 } from "./unit13";
 import { lesson151, lesson152, lesson153, lesson154, lesson155, lesson156 } from "./unit15";
 import { lesson21, lesson22, lesson23, lesson24, lesson31, lesson32, lesson33 } from "./units23";
@@ -206,7 +215,9 @@ export type DrillKind =
   /** Pick the note that carries a florid bar's frame (Fux's figures; uses no `pool`). */
   | "frame"
   /** Name the mode of a scale or cantus, perhaps transposed (lesson 3.3; uses no `pool`). */
-  | "mode";
+  | "mode"
+  /** A self-test: text questions, multiple choice (docs/self-tests.md; uses `quiz`, no `pool`). */
+  | "quiz";
 
 export interface DrillSpec {
   kind: DrillKind;
@@ -221,6 +232,8 @@ export interface DrillSpec {
   lines?: SpotLine[];
   /** "Find the frame": the species of Fux's figures to ask about (default all). */
   species?: (2 | 3 | 4 | 5)[];
+  /** "quiz": the self-test to ask (fixtures/self-tests.json, e.g. "ST-K3"). */
+  quiz?: string;
 }
 
 export interface Lesson {
@@ -640,7 +653,7 @@ export const UNITS: Unit[] = [
     title: "Note against note in a key",
     blurb:
       "Tonal counterpoint after Kennan: the harmony two voices imply, the chords to choose, how to open and close in a key, chromatic notes as applied chords, and modulation to a closely related key.",
-    lessons: [lesson101, lesson102, lesson103, lesson104, lesson105, lesson106],
+    lessons: [lesson101, lesson102, lesson103, lesson104, lesson105, lesson106, lesson107],
   },
   {
     id: 11,
@@ -656,7 +669,7 @@ export const UNITS: Unit[] = [
     title: "Syncopation in a key",
     blurb:
       "Kennan's fourth species: a note-against-note setting shifted by half a beat, its suspensions, anticipations and syncopated parallels; then the motion divided between the voices.",
-    lessons: [lesson121, lesson122, lesson123, lesson124, lesson125],
+    lessons: [lesson121, lesson122, lesson123, lesson124, lesson125, lesson126],
   },
   {
     id: 14,
@@ -664,7 +677,7 @@ export const UNITS: Unit[] = [
     title: "Three voices in a key",
     blurb:
       "Kennan's three voices: note against note (complete chords, doubling, the dissonances a chord explains), then suspensions, quicker notes shared among the voices, a middle voice between given outer voices, and two voices below a melody.",
-    lessons: [lesson141, lesson142, lesson143, lesson144, lesson145],
+    lessons: [lesson141, lesson142, lesson143, lesson144, lesson145, lesson146],
   },
 ];
 

@@ -24,6 +24,7 @@ import { eventsInBeatMelody, isMelody } from "../counterpoint/tonal/melodyScore"
 import { eventsInBeat3, isKennan3 } from "../counterpoint/three/kennanScore";
 import { makeFrameQuestions } from "../learn/frameDrill";
 import { makeModeQuestions } from "../learn/modeDrill";
+import { makeQuizQuestions } from "../learn/selfTests";
 import { glossOf, parseParagraph } from "../learn/margin";
 import { ScoreView } from "./ScoreView";
 import { SoundPicker } from "./SoundPicker";
@@ -288,6 +289,17 @@ function LessonView({
             spec={d}
             make={makeModeQuestions}
             prompt="Which mode is it?"
+            player={player}
+            play={play}
+            isPlaying={isPlaying}
+          />
+        ) : d.kind === "quiz" ? (
+          <ChoiceDrillCard
+            key={i}
+            id={`${lesson.id}-${i}`}
+            spec={d}
+            make={makeQuizQuestions}
+            prompt=""
             player={player}
             play={play}
             isPlaying={isPlaying}
@@ -733,9 +745,14 @@ function SpotDrillCard({
   );
 }
 
-/** The fields a multiple-choice drill question needs ("Find the frame", "Name the mode"). */
+/**
+ * The fields a multiple-choice drill question needs ("Find the frame", "Name the mode", the
+ * self-tests). A question with no score is text only; one with a prompt asks that instead of
+ * the drill's.
+ */
 interface ChoiceQuestion {
-  score: Score;
+  score?: Score;
+  prompt?: string;
   source: string;
   options: string[];
   accepted: string[];
@@ -800,19 +817,23 @@ function ChoiceDrillCard({
       ) : (
         <>
           <p className="drill-progress">
-            Question {index + 1} of {questions.length}: {q.source}. {prompt}
+            Question {index + 1} of {questions.length}: {q.source}. {q.prompt ?? prompt}
           </p>
-          <MiniScore score={q.score} playhead={isPlaying(qid) ? player.playhead : null} />
-          <p>
-            <button
-              type="button"
-              className="play"
-              aria-pressed={isPlaying(qid)}
-              onClick={() => play(qid, q.score)}
-            >
-              {isPlaying(qid) ? "Stop" : "Play"}
-            </button>
-          </p>
+          {q.score && (
+            <>
+              <MiniScore score={q.score} playhead={isPlaying(qid) ? player.playhead : null} />
+              <p>
+                <button
+                  type="button"
+                  className="play"
+                  aria-pressed={isPlaying(qid)}
+                  onClick={() => q.score && play(qid, q.score)}
+                >
+                  {isPlaying(qid) ? "Stop" : "Play"}
+                </button>
+              </p>
+            </>
+          )}
           <div className="options" role="group" aria-label="Answers">
             {q.options.map((o) => (
               <button

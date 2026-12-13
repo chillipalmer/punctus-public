@@ -112,7 +112,7 @@ export const lesson101: Lesson = {
     {
       heading: "Moving the voices",
       body: [
-        "Parallel fifths and octaves, and similar motion into a perfect interval, are errors as before (Kennan pp.20–21). Kennan allows one similar approach: an octave reached with the upper voice moving by step and the lower voice leaping, which is common at cadences (Ex.4d). A diminished fifth may not move to a perfect fifth, because the tritone has to resolve inward (p.20).",
+        "Parallel fifths and octaves, and similar motion into a perfect interval, are errors as before (Kennan pp.20–21). The reasons differ: two voices moving in octaves sound like one voice doubled, as if a voice had dropped out, while fifths in a row imply a string of parallel triads, which this style does not use. Kennan allows one similar approach: an octave reached with the upper voice moving by step and the lower voice leaping, which is common at cadences (Ex.4d). A diminished fifth may not move to a perfect fifth, because the tritone has to resolve inward (p.20).",
         "The counterpoint does not repeat a note: one note per beat is the rhythm of this exercise, and a repeated note would break it (Kennan p.38).",
         tonal(
           "ex-10.1-repeat",
@@ -129,6 +129,13 @@ export const lesson101: Lesson = {
           ],
           "faulty",
         ),
+      ],
+    },
+    {
+      heading: "Essential and unessential intervals",
+      body: [
+        "Kennan sorts intervals by the chord. An **essential** interval has both notes in the beat's chord; an **unessential** one has at least one note outside it, which resolves or becomes a chord tone when the other voice moves (Kennan p.30). This is not the same as consonant and dissonant: a third against a passing tone is unessential, and the tritone of V7 is essential. Unessential intervals usually fall between the beats; on the beat, as with an accented passing tone, the essential interval follows.",
+        "The **fourth** is a dissonance in two voices. On the beat it is normally unessential and resolves, most often to a third (p.32). In the quicker species it can belong to the chord on a weak beat or in a short value: by then the bass has been heard as the root of a root-position chord, so the fourth decorates that chord instead of making a six-four (pp.32–33).",
       ],
     },
   ],
@@ -403,6 +410,7 @@ export const lesson104: Lesson = {
       heading: "Spelling and cross relations",
       body: [
         "A chromatic note is **spelled by where it goes**: raised (♯ or ♮ for a flat) when it rises, lowered when it falls (Kennan p.55). Each then moves by a half step, a minor second. Spelled the other way, the chord it belongs to is no longer a chord of the key.",
+        "In a given line a raised note usually works best as the **third** of an applied dominant, the leading tone to the chord it tonicizes; a lowered note usually works best as its **seventh**, falling by step (Kennan p.56).",
         tonal(
           "ex-10.4-semitone",
           "G, G♯, A in one voice: a chromatic half step, G♯ the third of V42/ii rising to A.",
@@ -734,4 +742,34 @@ export const lesson106: Lesson = {
     "Kennan p.32 (horn fifths, Ex.20); p.42 (pedal point)",
     "Kennan p.45 (a harmony over two beats, Ex.12); p.64 (two chords in a 4:1 beat)",
   ],
+};
+
+export const lesson107: Lesson = {
+  id: "10.7",
+  title: "Self-test: chapters 2 and 3",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "Kennan closes his chapters on the single line and on two-voice principles with a few questions for the student to answer alone (p.34). These are Punctus's own questions on the same points: the fourth, parallel octaves, essential and unessential intervals, the six-four, step-progressions and leaps in one direction.",
+        "Pick an answer and Punctus marks it, says why and names the page where Kennan teaches it. Nothing is recorded: take the test as often as you like; the answers come in a new order each time.",
+      ],
+    },
+  ],
+  summary: [
+    "A self-test checks the ideas behind the rules, not the notes of an exercise.",
+    "Each answer comes with its reason and Kennan's page.",
+  ],
+  drills: [
+    {
+      kind: "quiz",
+      pool: [],
+      presentation: "melodic",
+      sense: "score",
+      questions: 0,
+      title: "Questions on chapters 2 and 3",
+      quiz: "ST-K3",
+    },
+  ],
+  sources: ["Kennan p.34 (self-test on chapters 2–3); the pages of each answer are given with it"],
 };

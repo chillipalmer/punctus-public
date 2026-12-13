@@ -589,6 +589,15 @@ export const lesson141: Lesson = {
         "Kennan's Workbook (p.45) also asks you to find the faults in a finished three-voice setting. Choose **Spot the error** with **3** voices, Stage I: one note of a setting in a key has been changed, and you name the beat where it goes wrong, then fix it. The cantus stays as given.",
       ],
     },
+    {
+      heading: "What a third voice changes",
+      body: [
+        "Three voices can sound a whole triad, which two cannot, and each line stays easier to follow than in four: Kennan's reasons for the texture (pp.145, 149).",
+        "A **fourth** between the two upper voices is now stable, because the bass can complete the chord below it, as in a six-three. A fourth above the bass is still unstable (p.157).",
+        "A **seventh chord** has four members, so one goes: usually the **fifth**, which adds least to the chord's sound; rarely the third; never both. Without its root a V7 sounds as vii° (p.157).",
+        "A **doubled third**, or a doubled fifth with the root left out, is acceptable when the voices' own lines call for it, most often with the outer voices moving by step in contrary motion (p.156). A **diminished fifth moving to a perfect fifth** is acceptable between the two upper voices, not between the outer voices (p.158).",
+      ],
+    },
   ],
   summary: [
     "Every note belongs to the chord of its beat, and Punctus reads the chord from all three notes.",
@@ -618,7 +627,7 @@ export const lesson142: Lesson = {
     {
       body: [
         "A voice held over the beat while the others move makes the three voices sound independent; if all three always move together the effect is stiff (Kennan p.152). The first exercise after note against note takes a finished 1:1 setting and asks for a **suspension** in one of the two lower voices (p.160).",
-        "A suspension is a note held into a beat whose chord does not contain it, resolved down by step to a chord tone within the beat. Name it by its intervals with the bass, as in two voices: 4–3, 7–6, 9–8.",
+        "A suspension is a note held into a beat whose chord does not contain it, resolved down by step to a chord tone within the beat. Name it by its intervals with the bass, as in two voices: 4–3, 7–6, 9–8. When the bass itself is suspended, read the intervals between the outer voices (Kennan pp.152–153). A suspension that lasts more than one beat falls on a strong beat; one that resolves within a beat may come on any beat (p.154).",
         three(
           "ex-14.2-seven-six",
           "K1's setting with a 7–6 in the middle voice on beat 7: D is held from beat 6 over the bass E and resolves to C.",
@@ -833,4 +842,37 @@ export const lesson145: Lesson = {
   ],
   drills: [MOTION],
   sources: ["Kennan p.162 (supplying two voices below a given top voice)"],
+};
+
+export const lesson146: Lesson = {
+  id: "14.6",
+  title: "Self-test: three voices",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "Kennan ends his chapter on three-voice counterpoint with questions on what a third voice changes (pp.162–163). These are Punctus's own questions on those points: complete chords, the third and the fifth, sevenths, the fourth between the upper voices, and suspensions.",
+        "Pick an answer and Punctus marks it, says why and names Kennan's page. Nothing is recorded: take the test as often as you like.",
+      ],
+    },
+  ],
+  summary: [
+    "Three voices give complete chords and still clear lines.",
+    "Keep the third; leave out the fifth of a seventh chord.",
+    "A fourth between the upper voices is stable; above the bass it is not.",
+  ],
+  drills: [
+    {
+      kind: "quiz",
+      pool: [],
+      presentation: "melodic",
+      sense: "score",
+      questions: 0,
+      title: "Questions on three voices",
+      quiz: "ST-K11",
+    },
+  ],
+  sources: [
+    "Kennan pp.162–163 (self-test on chapter 11); the pages of each answer are given with it",
+  ],
 };

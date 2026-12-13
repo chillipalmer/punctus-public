@@ -79,6 +79,7 @@ export const lesson111: Lesson = {
       heading: "Non-harmonic tones",
       body: [
         "A note that is not in the beat's chord is a **non-harmonic tone**, and it must be one of Kennan's kinds (pp.39–43): a **passing tone** (by step from one chord tone to another, in one direction), a **neighbour** (a step away and back), **changing tones** (the two neighbours of a chord tone, then that tone), an **appoggiatura** (leapt to, then resolved by step) or an **escape tone** (a step away, then a leap the other way). Every kind but the escape tone resolves by step.",
+        "The word **appoggiatura** is Italian for leaning: the note is reached by leap, leans on the beat, and resolves by step, usually the other way (Kennan p.40).",
         "A non-harmonic tone may fall on the beat as well as between beats: then the chord tone after it carries the harmony, and the dissonance is heard as secondary (p.45).",
         florid(
           "ex-11.1-nht",
