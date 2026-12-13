@@ -99,11 +99,16 @@ describe("tonal freer rhythm: fixtures/tonal-rhythm.json", () => {
     });
 });
 
+/** The harmonic-rhythm layer (rulebook-tonal-harmonic-rhythm.md) is not read in freer rhythm. */
+const HARMONIC_RHYTHM = /^(TN\.HARM\.SHORT_LONG|TN\.CAD\.INTERIOR|TN2\.HARM\.SPLIT)\|/;
+
 describe("tonal freer rhythm reads the 2:1-4:1 fixtures as florid.ts does", () => {
   for (const f of FLORID)
     it(f.id, () => {
       const got = run(caseOf(f, fromTn2(f)));
-      expect(f.analysis ? got : { keys: got.keys }).toEqual(want(f));
+      const w = want(f);
+      w.keys = w.keys.filter((k) => !HARMONIC_RHYTHM.test(k));
+      expect(f.analysis ? got : { keys: got.keys }).toEqual(w);
     });
 });
 

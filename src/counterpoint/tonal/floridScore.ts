@@ -14,11 +14,19 @@ import { keyOf } from "./key";
 import {
   analyseFlorid,
   beatReadings,
+  floridNumerals,
   floridPrefixCost,
   type BeatReading,
   type FloridInput,
 } from "./florid";
-import { pinsOf, severityOf, strengths, TONAL_RULE_VERSION, type PinOption } from "./score";
+import {
+  harmonicRhythm,
+  pinsOf,
+  severityOf,
+  strengths,
+  TONAL_RULE_VERSION,
+  type PinOption,
+} from "./score";
 import type { SeverityOf } from "./rules";
 
 /** Is this a tonal florid exercise (a key frame, second or third species)? */
@@ -87,6 +95,7 @@ function inputOf(score: Score, parts: FloridParts): FloridInput | null {
     fragment: score.context?.fragment ?? false,
     pins: pinsOf(parts.cantus),
     chromatic: score.context?.chromatic ?? false,
+    rhythm: harmonicRhythm(score, parts.cantus),
   };
 }
 
@@ -97,6 +106,11 @@ export interface FloridAnalysis {
   reading: (Reading | null)[];
   /** Per beat: every note of the beat is written. */
   have: boolean[];
+  /**
+   * The numerals once every note is written, where they say more than `reading`: a held beat
+   * "(V)", a beat with two chords "I64+V" (rulebook-tonal-harmonic-rhythm.md).
+   */
+  labels?: string[];
   unsupported?: string;
 }
 
@@ -159,7 +173,13 @@ export function analyseFloridScore(score: Score, profile: ResolvedProfile): Flor
   const reading = r.reading
     ? r.reading.map((x) => x?.reading ?? null)
     : partialFloridReading(inp, profile, have);
-  return { findings, deferred, reading, have };
+  return {
+    findings,
+    deferred,
+    reading,
+    have,
+    ...(r.reading ? { labels: floridNumerals(r.reading, inp.cfPosition) } : {}),
+  };
 }
 
 /**
@@ -188,6 +208,15 @@ function partialFloridReading(
         cf: inp.cf.slice(i, j),
         beats: inp.beats.slice(i, j),
         pins: inp.pins.slice(i, j),
+        ...(inp.rhythm
+          ? {
+              rhythm: {
+                pos: inp.rhythm.pos.slice(i, j),
+                beats: inp.rhythm.beats,
+                cadences: new Set([...inp.rhythm.cadences].map((b) => b - i)),
+              },
+            }
+          : {}),
         fragment: true,
         prefix: j < n,
       },

@@ -161,11 +161,11 @@ def verdict(key, metre, stage, cf_bars, cpt, cf_position):
         for s in sizes:
             bars.append(cpt[k:k + s])
             k += s
-        F, _ = tn.analyse(key, metre, cf_bars, bars, cf_position)
+        F, _ = tn.analyse(key, metre, cf_bars, bars, cf_position, p4=True)
     elif stage == "sync":
         F, _ = tn4.analyse(key, metre, cf_bars, cpt, cf_position)
     else:
-        F, _ = tn2.analyse(key, metre, stage, cf_bars, cpt, cf_position)
+        F, _ = tn2.analyse(key, metre, stage, cf_bars, cpt, cf_position, p4=True)
     return [f for f in F if f.severity in ("error", "warning")]
 
 

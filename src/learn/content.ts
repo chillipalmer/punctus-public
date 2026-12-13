@@ -16,7 +16,7 @@ import { lesson61, lesson62, lesson63 } from "./unit6";
 import { lesson71, lesson72, lesson73 } from "./unit7";
 import { lesson81, lesson82, lesson83 } from "./unit8";
 import { lesson91, lesson92 } from "./unit9";
-import { lesson101, lesson102, lesson103, lesson104, lesson105 } from "./unit10";
+import { lesson101, lesson102, lesson103, lesson104, lesson105, lesson106 } from "./unit10";
 import { lesson161, lesson162 } from "./unit16";
 import { lesson111, lesson112, lesson113, lesson114, lesson115, lesson116 } from "./unit11";
 import { lesson121, lesson122, lesson123, lesson124 } from "./unit12";
@@ -105,6 +105,8 @@ export interface Example {
     chromatic?: boolean;
     /** A modulating exercise (rulebook-tonal-modulation.md): the key plan, "C major>G major". */
     keys?: string;
+    /** Interior phrase ends, 1-based cantus notes (rulebook-tonal-harmonic-rhythm.md). */
+    phrases?: number[];
     /**
      * Divided activity (rulebook-tonal-divided.md): the voices are written one token per pulse
      * ("-" holds, "r" an opening rest), on this 1:1 basis (one note per beat, bars by "|").
@@ -633,7 +635,7 @@ export const UNITS: Unit[] = [
     title: "Note against note in a key",
     blurb:
       "Tonal counterpoint after Kennan: the harmony two voices imply, the chords to choose, how to open and close in a key, chromatic notes as applied chords, and modulation to a closely related key.",
-    lessons: [lesson101, lesson102, lesson103, lesson104, lesson105],
+    lessons: [lesson101, lesson102, lesson103, lesson104, lesson105, lesson106],
   },
   {
     id: 11,

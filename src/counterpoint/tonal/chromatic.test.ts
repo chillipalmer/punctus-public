@@ -11,7 +11,7 @@ import { keyOf, parseKey } from "./key";
 import { parsePitch, type Pitch } from "../../music/pitch";
 import { resolveProfile } from "../profiles";
 import { analyseFlorid, FLORID_SEVERITIES, floridDefaults, floridNumerals } from "./florid";
-import type { Strength } from "./rules";
+import { rhythmFromBars, type Strength } from "./rules";
 
 interface Fx extends TonalFixture {
   expect: { rule: string; severity: string; beat: number }[];
@@ -78,12 +78,16 @@ const keysOf = (f: TonalFixture) => {
       fragment: f.fragment ?? false,
       pins,
       chromatic: f.chromatic ?? false,
+      rhythm: rhythmFromBars(
+        f.metre,
+        cfBars.map((b) => b.length),
+      ),
     },
     floridDefaults,
   );
   return {
     keys: [...new Set(r.findings.map((x) => `${x.rule}|${x.severity}|${x.beat}`))].sort(),
-    harmony: r.reading ? floridNumerals(r.reading) : null,
+    harmony: r.reading ? floridNumerals(r.reading, f.cfPosition as "lower" | "upper") : null,
     unsupported: undefined,
   };
 };
@@ -207,9 +211,9 @@ function oracle(cases: TonalFixture[]): { keys: string[]; analysis: string[] | n
     "out = []",
     "for c in json.load(sys.stdin):",
     "    if c.get('ratio'):",
-    "        F, an = tn2.analyse(tn2.parse_key(c['key']), c['metre'], c['ratio'], tn2.parse_bars(c['cf']), tn2.parse_tokens(c['cpt']), c['cfPosition'], False, tn2.parse_pins(c.get('harmony')), chromatic=True)",
+    "        F, an = tn2.analyse(tn2.parse_key(c['key']), c['metre'], c['ratio'], tn2.parse_bars(c['cf']), tn2.parse_tokens(c['cpt']), c['cfPosition'], False, tn2.parse_pins(c.get('harmony')), chromatic=True, p4=True)",
     "    else:",
-    "        F, an = tn.analyse(tn.parse_key(c['key']), c['metre'], tn.parse_bars(c['cf']), tn.parse_bars(c['cpt']), c['cfPosition'], False, tn.parse_pins(c.get('harmony')), chromatic=True)",
+    "        F, an = tn.analyse(tn.parse_key(c['key']), c['metre'], tn.parse_bars(c['cf']), tn.parse_bars(c['cpt']), c['cfPosition'], False, tn.parse_pins(c.get('harmony')), chromatic=True, p4=True)",
     "    out.append({'keys': sorted({f'{x.rule}|{x.severity}|{x.bars[0]}' for x in F}), 'analysis': an})",
     "print(json.dumps(out))",
   ].join("\n");

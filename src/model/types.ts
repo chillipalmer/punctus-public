@@ -141,6 +141,11 @@ export interface ExerciseContext {
   /** A modulating tonal exercise (rulebook-tonal-modulation.md): the key plan in order, e.g.
    * ["C major", "G major"]; the first is the frame's key. Implies `chromatic`. */
   keys?: string[];
+  /**
+   * Interior phrase ends (rulebook-tonal-harmonic-rhythm.md TN.CAD.INTERIOR): the 1-based cantus
+   * notes on which a phrase inside the exercise ends, shown as a breath mark over the cantus.
+   */
+  phrases?: number[];
   /** Mixed values (rulebook-three-voice-mixed.md, Fux Fig.134), with species 3: the voice in half
    * notes; `movingVoiceId` is then the voice in quarters and the third is the cantus. */
   halvesVoiceId?: VoiceId;

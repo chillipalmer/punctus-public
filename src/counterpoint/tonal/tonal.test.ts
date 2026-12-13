@@ -168,7 +168,7 @@ function tnOracle(cases: TonalFixture[]): { keys: string[]; analysis: string[] |
     "tn = importlib.util.module_from_spec(spec); spec.loader.exec_module(tn)",
     "out = []",
     "for c in json.load(sys.stdin):",
-    "    F, an = tn.analyse(tn.parse_key(c['key']), c['metre'], tn.parse_bars(c['cf']), tn.parse_bars(c['cpt']), c['cfPosition'], False, tn.parse_pins(c.get('harmony')))",
+    "    F, an = tn.analyse(tn.parse_key(c['key']), c['metre'], tn.parse_bars(c['cf']), tn.parse_bars(c['cpt']), c['cfPosition'], False, tn.parse_pins(c.get('harmony')), p4=True)",
     "    out.append({'keys': sorted({f'{x.rule}|{x.severity}|{x.bars[0]}' for x in F}), 'analysis': an})",
     "print(json.dumps(out))",
   ].join("\n");

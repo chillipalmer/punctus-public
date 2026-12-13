@@ -15,7 +15,15 @@ import type { Finding, RawFinding, Severity } from "../types";
 import { isRootless, isSixFour, label, readings, type Reading } from "./harmony";
 import { keyOf, parseKey, type Key } from "./key";
 import { analyseModulation, chordPcs, keyedLabel, keyShort, type KeyedReading } from "./modulation";
-import { analyseTonal, harmonyPrefixCost, type SeverityOf, type Strength } from "./rules";
+import {
+  analyseTonal,
+  barPositions,
+  harmonyPrefixCost,
+  hornFifth,
+  type HarmonicRhythm,
+  type SeverityOf,
+  type Strength,
+} from "./rules";
 
 /** A modulating exercise's key plan (rulebook-tonal-modulation.md), or null for one key. */
 export function keyPlan(score: Score): Key[] | null {
@@ -43,7 +51,7 @@ export function keyedNumerals(plan: readonly Key[], path: readonly KeyedReading[
   });
 }
 
-export const TONAL_RULE_VERSION = "0.2.0";
+export const TONAL_RULE_VERSION = "0.3.0";
 
 /** Is this a tonal 1:1 exercise (a key frame, first species)? */
 export const isTonal = (score: Score): boolean =>
@@ -58,6 +66,22 @@ export function strengths(score: Score, voice: Voice): Strength[] {
     const pos = Math.round(frac(e.onset) * beats);
     return pos === 0 ? "S" : beats === 4 && pos === 2 ? "s" : "w";
   });
+}
+
+/**
+ * Kennan's harmonic rhythm on a score (rulebook-tonal-harmonic-rhythm.md): each cantus note's
+ * beat in its bar, and the interior phrase ends of the exercise.
+ */
+export function harmonicRhythm(score: Score, voice: Voice): HarmonicRhythm {
+  const beats = score.metre.beats;
+  return {
+    pos: barPositions(
+      voice.events.map((e) => e.onset),
+      beats,
+    ),
+    beats,
+    cadences: new Set((score.context?.phrases ?? []).map((b) => b - 1)),
+  };
 }
 
 /** The student's pinned numeral on each beat: a "label" annotation from the user on the cantus. */
@@ -136,6 +160,8 @@ export function analyseTonalScore(score: Score, profile: ResolvedProfile): Tonal
     if (rule.deferred?.(ctx)) continue;
     for (const raw of rule.evaluate(ctx, profile.params, profile.rules)) {
       if (rule.id === "CP1.PERFECT.SIMILAR" && cadentialOctave(ctx.lower, ctx.upper, raw)) continue;
+      if (rule.id === "CP1.PERFECT.SIMILAR" && hornFifthAt(key, ctx.lower, ctx.upper, raw))
+        continue;
       const s = profile.rules[rule.id];
       const sev = raw.severity ?? (raw.case !== undefined ? s?.cases?.[raw.case] : s?.severity);
       if (!sev || sev === "off") continue;
@@ -183,6 +209,7 @@ export function analyseTonalScore(score: Score, profile: ResolvedProfile): Tonal
           fragment: ctx.fragment,
           pins: pinsOf(ctx.cantusVoice),
           chromatic: score.context?.chromatic ?? false,
+          rhythm: harmonicRhythm(score, ctx.cantusVoice),
         },
         sev,
       );
@@ -236,6 +263,20 @@ function cadentialOctave(
   return interval(l1, u1).simple === 8 && interval(u0, u1).size === 2 && interval(l0, l1).size > 2;
 }
 
+/** Kennan p.32 Ex.20: a horn fifth is not similar motion into a fifth to avoid. */
+function hornFifthAt(
+  key: Key,
+  lower: readonly (Pitch | null)[],
+  upper: readonly (Pitch | null)[],
+  raw: RawFinding,
+): boolean {
+  if (String(raw.detail ?? "").startsWith("parallel")) return false;
+  const i = raw.bars[0] - 1;
+  const [l0, l1, u0, u1] = [lower[i], lower[i + 1], upper[i], upper[i + 1]];
+  if (!l0 || !l1 || !u0 || !u1) return false;
+  return hornFifth(key, l0, u0, l1, u1);
+}
+
 /**
  * The reading of a score that is not finished: each filled run of beats is read on its own as a
  * fragment, so the numerals appear as the student writes. Findings still wait for every beat.
@@ -247,6 +288,7 @@ export function partialReading(score: Score, profile: ResolvedProfile): (Reading
   const key = keyOf(score.frame);
   const strength = strengths(score, ctx.cantusVoice);
   const pins = pinsOf(ctx.cantusVoice);
+  const hr = harmonicRhythm(score, ctx.cantusVoice);
   const out: (Reading | null)[] = ctx.cf.map(() => null);
   let i = 0;
   while (i < ctx.n) {
@@ -266,6 +308,11 @@ export function partialReading(score: Score, profile: ResolvedProfile): (Reading
         fragment: true,
         pins: pins.slice(i, j),
         chromatic: score.context?.chromatic ?? false,
+        rhythm: {
+          pos: hr.pos.slice(i, j),
+          beats: hr.beats,
+          cadences: new Set([...hr.cadences].map((b) => b - i)),
+        },
       },
       severityOf(profile),
     );
@@ -308,6 +355,7 @@ export function tonalPrefixDead(
       fragment: false,
       pins: pinsOf(ctx.cantusVoice),
       chromatic: score.context?.chromatic ?? false,
+      rhythm: harmonicRhythm(score, ctx.cantusVoice),
     },
     severityOf(profile),
     filled,

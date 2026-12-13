@@ -115,6 +115,13 @@ export const EXPLANATIONS_TN: Record<string, Explanation> = {
     why: "Harmony normally changes from a weak beat to a strong one. Holding it sounds static, the more so when the bass does not move.",
     sources: [S(`${K} pp.27-28`), Sex(`${K} Ex.15`)],
   },
+  "TN.HARM.SHORT_LONG": {
+    title: "Short-long harmonic rhythm",
+    message: (v) =>
+      `${at(v)}: ${chord(v)} enters on the second beat and holds through the third. Change the harmony on beat 3 as well, or repeat the pattern in the next bar so that it sounds intended.`,
+    why: "In triple metre a chord held from beat 2 into beat 3 gives the second beat an unnatural accent. Repeated from bar to bar, the pattern sounds deliberate and is acceptable.",
+    sources: [S(`${K} p.28`), Sex(`${K} Ex.14`)],
+  },
   "TN.HARM.NO_CHORD": {
     title: "No chord of the key",
     message: (v) =>
@@ -169,6 +176,13 @@ export const EXPLANATIONS_TN: Record<string, Explanation> = {
       `${at(v)}: ${v.detail}. Before the dominant use I, I6, vi, IV, ii or ii6, or a cadential I6/4 after one of them.`,
     why: "Kennan's cadence formulas: I(6) IV V I, I(6) ii(6) (I6/4) V I and I(6) (I6/4) V I, with vi for I.",
     sources: [S(`${K} p.28`)],
+  },
+  "TN.CAD.INTERIOR": {
+    title: "Phrase ends without a cadence",
+    message: (v) =>
+      `${at(v)}: the phrase ends here (the breath mark), but ${v.detail.startsWith("?") ? "the beat has no chord of the key" : `${v.detail.split(":")[0]} is not a cadence`}. End it on V then I, V then vi, or on V for a half cadence.`,
+    why: "A phrase inside the exercise still ends on a cadence: authentic, deceptive or half. The counterpoint keeps moving through it, so the music goes on.",
+    sources: [S(`${K} pp.28-29`), Sex(`${K} Ex.16-17`)],
   },
   "TN.MEL.REPEAT": {
     title: "Repeated note",

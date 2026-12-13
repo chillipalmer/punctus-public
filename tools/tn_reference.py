@@ -712,8 +712,10 @@ def analyse(key: Key, metre: str, cf_bars, cpt_bars, cf_position, fragment=False
     harmony: False skips the harmony layer (tnm_reference reads modulating exercises itself).
     phrases: 1-based beats that end an interior phrase (TN.CAD.INTERIOR).
     p4: the harmonic-rhythm rules of rulebook-tonal-harmonic-rhythm.md (TN.HARM.SHORT_LONG, the
-    cadential 6/4 on beat 2 of a triple bar, the horn fifth). Off until the app carries them, so
-    that the older fixture files keep their findings.
+    cadential 6/4 on beat 2 of a triple bar, the horn fifth). The app reads them in the 1:1 and
+    florid stages, and the fixture runner turns them on unless a fixture sets "p4": false; the
+    default here stays off for the checkers built on this one (divided, freer rhythm, three
+    voices, modulation), which do not carry them.
     horn_fifths: the horn fifth (p.32 Ex.20) is not similar motion into a fifth (a named setting;
     None: on with p4)."""
     if horn_fifths is None:
@@ -836,7 +838,7 @@ def run_fixtures(path):
     for fx in data["fixtures"]:
         found, analysis = analyse(parse_key(fx["key"]), fx["metre"], parse_bars(fx["cf"]), parse_bars(fx["cpt"]),
                                   fx["cfPosition"], fx.get("fragment", False), parse_pins(fx.get("harmony")), params_for(fx),
-                                  fx.get("chromatic", False), phrases=fx.get("phrases"), p4=fx.get("p4", False),
+                                  fx.get("chromatic", False), phrases=fx.get("phrases"), p4=fx.get("p4", True),
                                   horn_fifths=fx.get("hornFifths"))
         got = {(f.rule, f.severity, f.bars[0]) for f in found}
         exp = {(e["rule"], e["severity"], e["beat"]) for e in fx.get("expect", [])}

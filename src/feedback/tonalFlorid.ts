@@ -127,6 +127,13 @@ export const EXPLANATIONS_TN2: Record<string, Explanation> = {
     why: "Sounding the next beat's note just before it takes away its freshness and force.",
     sources: [Sex(`${K} p.64 Ex.8e`)],
   },
+  "TN2.HARM.SPLIT": {
+    title: "Two chords in one beat",
+    message: (v) =>
+      `${at(v)}: the beat reads as ${v.detail.split(":")[0]?.replace("+", " then ")}, two chords in one beat. That is fine now and then; most beats keep one chord.`,
+    why: "In 4:1 the harmony normally changes once a beat. Occasionally it may change once within the beat, if necessary, but never more often.",
+    sources: [S(`${K} p.64`)],
+  },
   "TN2.LINE.ARPEGGIO": {
     title: "Too many chord tones",
     message: (v) =>

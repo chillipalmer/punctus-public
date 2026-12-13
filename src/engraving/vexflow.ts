@@ -112,6 +112,8 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
   // eighths and shorter are beamed by the beat, as printed music has them, in every exercise:
   // a run of them inside one beat shares a beam; a longer note or a rest breaks the run
   const firstStaves: InstanceType<VF["Stave"]>[] = [];
+  // the top line of each stave, by bar and voice, for the breath marks
+  const staveTop = new Map<string, number>();
 
   for (let i = 0; i < layout.bars; i++) {
     const staves = score.voices.map((voice, vi) => {
@@ -131,6 +133,7 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
       }
       if (i === layout.bars - 1) stave.setEndBarType(vf.BarlineType.END);
       stave.setContext(ctx).draw();
+      staveTop.set(`${i}:${vi}`, stave.getYForLine(0));
       return stave;
     });
 
@@ -275,6 +278,8 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
     });
   });
 
+  drawBreathMarks(svg, score, noteheads, staveTop, layout);
+
   if (firstStaves.length > 1) {
     const top = firstStaves[0] as InstanceType<VF["Stave"]>;
     const bottom = firstStaves[firstStaves.length - 1] as InstanceType<VF["Stave"]>;
@@ -282,6 +287,45 @@ export function drawScore(vf: VF, host: HTMLElement, score: Score, layout: Layou
     new vf.StaveConnector(top, bottom).setType("singleLeft").setContext(ctx).draw();
   }
   return { svg, noteheads };
+}
+
+/**
+ * A breath mark over the cantus after each interior phrase end (context.phrases,
+ * rulebook-tonal-harmonic-rhythm.md): where a phrase inside the exercise ends on a cadence.
+ */
+function drawBreathMarks(
+  svg: SVGSVGElement,
+  score: Score,
+  noteheads: ReadonlyMap<string, NoteheadPosition>,
+  staveTop: ReadonlyMap<string, number>,
+  layout: Layout,
+): void {
+  const phrases = score.context?.phrases ?? [];
+  const id = score.context?.cantusVoiceId;
+  const vi = score.voices.findIndex((v) => (id ? v.id === id : v.role === "cantus"));
+  const voice = score.voices[vi];
+  if (!phrases.length || !voice) return;
+  const sp = layout.space;
+  const notes = voice.events.filter((e) => e.kind !== "rest");
+  for (const b of phrases) {
+    const e = notes[b - 1];
+    const head = e && noteheads.get(e.id);
+    const top = e && staveTop.get(`${barOf(e)}:${vi}`);
+    if (!e || !head || top === undefined) continue;
+    const next = notes[b];
+    const nextHead = next && noteheads.get(next.id);
+    const x =
+      nextHead && nextHead.x > head.x ? (head.x + nextHead.x) / 2 + sp * 0.6 : head.x + sp * 2;
+    const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("x", x.toFixed(2));
+    t.setAttribute("y", (top - sp * 0.4).toFixed(2));
+    t.setAttribute("class", "breath-mark");
+    t.setAttribute("text-anchor", "middle");
+    t.setAttribute("font-size", (sp * 3.2).toFixed(1));
+    t.setAttribute("font-weight", "bold");
+    t.textContent = "’";
+    svg.appendChild(t);
+  }
 }
 
 /** A "3" over (or under, in the lower voice) each group of triplet notes in one beat. */

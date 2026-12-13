@@ -495,6 +495,11 @@
      "rule": "TN.VERT.DOUBLED_THIRD",
      "severity": "suggestion",
      "beat": 1
+    },
+    {
+     "rule": "TN.HARM.SHORT_LONG",
+     "severity": "suggestion",
+     "beat": 8
     }
    ],
    "analysis": "I6 IV6 V6 V42/V V6 vi6 ii7 V6 V I"
@@ -666,7 +671,13 @@
    "chromatic": true,
    "cf": "A4 Bb4 C5 | B4 C5 A4 | Bb4 G4 E4 | F4",
    "cpt": "F3 G3 A3 Bb3 F3 A3 G3 A3 E3 D3 E3 D3 F3 D3 C3 D3 E3 F3 E3 G3 F3 G3 A3 Bb3 G3 A3 G3 F3 E3 D3 E3 D3 C3 Bb2 D3 C3 F3",
-   "expect": [],
+   "expect": [
+    {
+     "rule": "TN.HARM.SHORT_LONG",
+     "severity": "suggestion",
+     "beat": 8
+    }
+   ],
    "analysis": "I ii7 V6 V42/V V6 I ii V6 V I"
   },
   {
