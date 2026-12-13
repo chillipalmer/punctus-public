@@ -173,6 +173,15 @@ export const RULE_LESSON: Readonly<Record<string, string>> = {
   "TN4.SUSP.MINOR_NINTH": "12.2",
   "TN4.RETARDATION": "12.2",
   "TN4.ANTICIPATION.CHAIN": "12.3",
+  "SU.LABEL": "12.5",
+  "SU.FIGURE": "12.5",
+  "SU.NOT_A_TIE": "12.5",
+  "SU.SPOT": "12.5",
+  "SU.COUNT": "12.5",
+  "SU.BOTH_VOICES": "12.5",
+  "SU.CHAIN": "12.5",
+  "SU.CONSONANT": "12.5",
+  "SU.MOVES": "12.5",
   "TN4.PARALLEL": "12.3",
   "TND.BASIS": "12.4",
   "TND.TIE.UNUSABLE": "12.4",
@@ -201,6 +210,10 @@ export const RULE_LESSON: Readonly<Record<string, string>> = {
   "TML.RHYTHM.WEAK_LONG": "16.2",
   "TML.RHYTHM.VALUES": "16.2",
   "TML.CORROBORATION": "16.2",
+  "TSQ.LIMIT": "16.3",
+  "TSQ.ANSWER": "16.3",
+  "TSQ.PATTERN": "16.3",
+  "TSQ.ALTERED": "16.3",
 };
 
 /** Rules no lesson teaches yet. Each needs a lesson before it can be recommended. */

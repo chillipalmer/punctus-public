@@ -404,15 +404,9 @@ def answer_check(fx, params: SeqParams = DEFAULT):
 # A melody (tml_reference) with the sequence limit
 # --------------------------------------------------------------------------
 def melody_check(fx, params: SeqParams = DEFAULT):
+    """A melody: tml_reference.py, which applies TSQ.LIMIT and counts sequences as corroboration."""
     key = parse_key(fx["key"])
-    found, labels = tml.analyse(key, fx["metre"], fx["melody"], fx.get("grid"),
-                                params=tml.MelodyParams(sequence_corroborates=True))
-    notes, first_bar, total = tml.parse_melody(fx["melody"], fx["metre"], fx.get("grid") or tml.default_grid(fx["metre"]))
-    T = tones(notes)
-    runs = find_sequences(T, params)
-    index = {t: k for k, t in enumerate(T)}
-    F = list(found) + limit_findings(T, runs, params, where=lambda t: index[t] + 1)
-    return F, labels
+    return tml.analyse(key, fx["metre"], fx["melody"], fx.get("grid"))
 
 
 def check(fx):

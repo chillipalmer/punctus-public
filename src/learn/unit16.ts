@@ -27,6 +27,16 @@ const AWKWARD: DrillSpec = {
   title: "Hear the awkward leaps",
 };
 
+/** In a tonal sequence the figure keeps its numbers but not always its qualities (p.16). */
+const QUALITIES: DrillSpec = {
+  kind: "name",
+  pool: ["m2", "M2", "m3", "M3", "P4", "A4", "d5", "P5"],
+  presentation: "melodic",
+  sense: "ear",
+  questions: 8,
+  title: "Same number, other quality",
+};
+
 const mel = (
   id: string,
   caption: string,
@@ -53,6 +63,43 @@ const TM2 =
 const TM3 = "D5 - B4 C5 - A4 | B4 - G4 A4 - F#4 | G4 - E4 C4 - B3 | A3 - C4 B3 - A3 | G3 - - - - -";
 const TM4 = "F4 G4 A4 F4 | C5 - A4 - | D5 C5 Bb4 A4 | G4 - C5 - | D5 C5 D5 E5 | F5 - - -";
 const C = "TML.CONTOUR";
+
+/**
+ * A two-voice sequence (rulebook-tonal-sequence.md), in the divided format of
+ * fixtures/tonal-sequence.json: one token a pulse on the 1:1 basis, the statement `sb` beats long.
+ */
+const seq = (
+  id: string,
+  caption: string,
+  key: string,
+  metre: string,
+  pulse: 2 | 3 | 4,
+  sb: number,
+  basis: { upper: string; lower: string },
+  upper: string,
+  lower: string,
+  findings: string[],
+  verdict: "good" | "faulty",
+): { example: Example } => ({
+  example: {
+    id,
+    caption,
+    voices: [
+      { notes: upper, name: "Upper voice" },
+      { notes: lower, name: "Lower voice" },
+    ],
+    tonal: {
+      key,
+      metre,
+      cantus: "upper",
+      fragment: true,
+      divided: { pulse, ...basis },
+      sequence: sb,
+    },
+    findings,
+    verdict,
+  },
+});
 
 export const lesson161: Lesson = {
   id: "16.1",
@@ -293,11 +340,11 @@ export const lesson162: Lesson = {
         "Motion on the weak beat, with the longer note on the strong beat, is usually better than the reverse, so that the length of a note and the strength of its beat support each other (Kennan pp.17–18). Kennan warns that this is not to be taken too literally, so Punctus only suggests it.",
         mel(
           "ex-16.2-halt",
-          "Two eighths and a quarter on every pair of beats: the motion stops on each weak beat.",
+          "Two eighths and a quarter on every pair of beats: the motion stops on each weak beat. The figure also climbs in sequence one statement too many (Lesson 16.3).",
           "C major",
           "4/4",
           "E4 D4 C4 - F4 E4 D4 - | G4 F4 E4 - A4 G4 F4 - | E4 F4 G4 - D4 E4 C4 - | D4 E4 D4 - E4 D4 C4 B3 | C4 - - - - - - -",
-          ["TML.RHYTHM.HALT", C],
+          ["TML.RHYTHM.HALT", "TSQ.LIMIT", C],
           "good",
         ),
         "There should be some **corroboration**: a figure or a rhythm that comes back, perhaps in sequence at another pitch (p.16). And not too many different note values in one melody (p.17).",
@@ -327,5 +374,77 @@ export const lesson162: Lesson = {
     "Kennan pp.14–15 (implied harmony, leaps)",
     "Kennan pp.16–18 (corroboration, rhythm)",
     "Kennan Workbook p.1 (error detection in a single line)",
+  ],
+};
+
+export const lesson163: Lesson = {
+  id: "16.3",
+  title: "Sequence",
+  status: "draft",
+  sections: [
+    {
+      heading: "A figure repeated at another pitch",
+      body: [
+        "A **sequence** is a figure repeated at once at another pitch, in the same rhythm, each time the same number of scale steps higher or lower (Kennan pp.16–17). In a key the steps are the key's own, so the intervals change size a little (a major third becomes a minor one): this is a **tonal** sequence. It is one of the surest ways to give a line corroboration.",
+        mel(
+          "ex-16.3-three",
+          "C4 D4 E4 C4, then the same figure a step higher twice: three statements, then the line breaks away to the climax A4 and comes down to the tonic.",
+          "C major",
+          "4/4",
+          "C4 D4 E4 C4 D4 E4 F4 D4 | E4 F4 G4 E4 A4 G4 F4 E4 | D4 F4 E4 D4 C4 - B3 - | C4 - - - - - - -",
+          [C],
+          "good",
+        ),
+        'Kennan warns that a sequence soon wears out its welcome: "three may be considered a safe limit" (p.17). Punctus suggests breaking off at the fourth statement.',
+        mel(
+          "ex-16.3-four",
+          "The same figure goes on a fourth time, from G4: the sequence has become predictable.",
+          "C major",
+          "4/4",
+          "C4 D4 E4 C4 D4 E4 F4 D4 | E4 F4 G4 E4 F4 G4 A4 F4 | G4 F4 E4 D4 C4 - B3 - | C4 - - - - - - -",
+          ["TSQ.LIMIT", C, "TML.ACTIVE.TENDENCY"],
+          "good",
+        ),
+      ],
+    },
+    {
+      heading: "What a sequence justifies",
+      body: [
+        "Inside a sequence the ear follows the pattern, so a feature that would otherwise be weak is acceptable when the pattern repeats it: a step followed by a leap, a doubled note, a repeated note (Kennan pp.17, 24, 75). What is wrong stays wrong: parallel fifths or octaves, an unresolved dissonance, a forbidden leap. In the sequence exercises Punctus shows a weak feature that recurs at the same point of two or more statements as information, marked as justified by the sequence.",
+        seq(
+          "ex-16.3-licence",
+          "The upper voice steps F4 A4 G4 then leaps back in each statement; the sequence justifies the step followed by a leap.",
+          "D minor",
+          "4/4",
+          2,
+          2,
+          { upper: "F4 G4 G4 A4 | A4 Bb4 Bb4", lower: "D3 G2 E3 A2 | F3 Bb2 G3" },
+          "F4 A4 G4 F4 G4 Bb4 A4 G4 | A4 C5 Bb4 A4 Bb4",
+          "D3 - G2 D3 E3 - A2 E3 | F3 - Bb2 F3 G3",
+          ["TN2.MEL.STEP_LEAP"],
+          "good",
+        ),
+        "In a key a sequence cannot always be continued exactly: moving a figure up or down the scale may turn a perfect fourth into a tritone, or bring parallels where two statements join. Then the pattern must be altered, or broken off.",
+      ],
+    },
+    {
+      heading: "Sequence in counterpoint",
+      body: [
+        "When the given voice moves in sequence, the added voice should normally answer it with a sequence of its own (Kennan Workbook p.11). In the exercises **Complete the sequence**, the first statement in both voices is given and you continue the pattern to the end (Workbook pp.43, 55–56); in **Answer the sequence**, a cantus in sequence is given and your counterpoint should form one too.",
+      ],
+    },
+  ],
+  summary: [
+    "A sequence repeats a figure at once at another pitch, in the same rhythm, a constant number of scale steps away.",
+    "Three statements are a safe limit.",
+    "A sequence justifies weak features that each statement repeats, never faulty ones.",
+    "When the given voice moves in sequence, answer it with a sequence.",
+  ],
+  drills: [QUALITIES],
+  sources: [
+    "Kennan pp.16–17 (sequence, the limit of three, what it justifies)",
+    "Kennan pp.24, 75 (doubling and repeated notes in a sequence)",
+    "Kennan Workbook p.11 (answer a sequence in the given voice)",
+    "Kennan Workbook pp.43, 55–56 (complete a sequential pattern)",
   ],
 };

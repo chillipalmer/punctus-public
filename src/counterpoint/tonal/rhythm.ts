@@ -38,6 +38,13 @@ import {
   type Strength,
 } from "./rules";
 import { DIVIDED_SEVERITIES, type PulseNote } from "./divided";
+import {
+  consonantFigure,
+  figure,
+  resolutionOf,
+  type FoundSuspension,
+  type SuspensionTask,
+} from "./suspension";
 
 const DOMINANTS = new Set(["V", "vii°"]);
 /** The 1:1 rules this checker replaces for the counterpoint line (as florid.ts). */
@@ -76,6 +83,8 @@ export interface RhythmInput {
    * of the counterpoint takes its own figure; the rhythm rules of §4 replace the fixed pulse's.
    */
   mixed?: boolean;
+  /** A suspension exercise (rulebook-tonal-suspensions.md §5): SU.COUNT and SU.CONSONANT. */
+  task?: SuspensionTask;
 }
 
 /** Pulses a beat in a mixed-figure exercise: halves, thirds and quarters of the beat at once. */
@@ -107,6 +116,8 @@ export interface RhythmResult {
   findings: RhythmFinding[];
   /** The reading per beat (null: no chord), or null while a beat is unfinished. */
   reading: (RhythmBeatReading | null)[] | null;
+  /** A suspension exercise's suspensions in the counterpoint. */
+  suspensions?: FoundSuspension[];
 }
 
 type Perfect = "5" | "8" | null;
@@ -532,6 +543,14 @@ export function analyseRhythm(inp: RhythmInput, sev: SeverityOf): RhythmResult {
       });
     }
   if (inp.mixed) mixedSuspensions(g, path, add);
+  if (inp.task) {
+    const found = passageSuspensions(g, path);
+    const need = inp.task.count ?? 0;
+    if (!inp.fragment && need && found.length < need)
+      add("SU.COUNT", 1, `${found.length} of ${need}`);
+    for (const x of found) if (consonantFigure(x.figure)) add("SU.CONSONANT", x.beat, x.figure);
+    return { findings: F, reading: path, suspensions: found };
+  }
   return { findings: F, reading: path };
 }
 
@@ -586,6 +605,45 @@ function mixedRhythm(inp: RhythmInput, g: Grid, add: Add): void {
   if (n > 3 && shapes.size === 1) add("TNF.VARIETY", 1, `every beat is ${attacks(0).length}:1`);
 }
 
+/** The counterpoint's suspensions in a passage (twin of tsu_reference.passage_suspensions). */
+function passageSuspensions(
+  g: Grid,
+  path: readonly (RhythmBeatReading | null)[],
+): FoundSuspension[] {
+  const found: FoundSuspension[] = [];
+  for (let i = 1; i < g.n; i++) {
+    const [lo, hi] = g.span(i);
+    const r = path[i] ?? null;
+    if (r === null) continue;
+    const own = g.inside(g.cp, i);
+    for (const nt of own) {
+      if (!(nt.start < lo && lo < nt.end) || r.tones[own.indexOf(nt)] !== null) continue;
+      const later = g.cp.slice(g.cp.indexOf(nt) + 1).filter((x) => x.start < hi);
+      const res = resolutionOf(
+        nt,
+        later,
+        (x) => own.includes(x) && r.tones[own.indexOf(x)] !== null,
+      );
+      if (res === null) continue;
+      const nx = res.note;
+      const a1 = g.cfAt(lo) as PulseNote;
+      const a2 = g.cfAt(nx.start) as PulseNote;
+      const [lo1, hi1] = g.lowerUpper(a1.pitch, nt.pitch);
+      const [lo2, hi2] = g.lowerUpper(a2.pitch, nx.pitch);
+      found.push({
+        voice: "cp",
+        beat: i + 1,
+        figure: figure(lo1, hi1, lo2, hi2),
+        up: dir(nt.pitch, nx.pitch) > 0,
+        delayed: res.delayed,
+        held: nt,
+        resolution: nx,
+      });
+    }
+  }
+  return found;
+}
+
 /** The suspensions to avoid (pp.68-69 Ex.16-17), for a note held into a beat in a mixed line. */
 function mixedSuspensions(g: Grid, path: readonly (RhythmBeatReading | null)[], add: Add): void {
   const p = g.p;
@@ -598,14 +656,14 @@ function mixedSuspensions(g: Grid, path: readonly (RhythmBeatReading | null)[], 
     if (r === null) continue;
     const own = g.inside(line, i);
     if (r.tones[own.indexOf(nt)] !== null) continue; // a chord tone held: no suspension
-    const nx = line[k + 1] as PulseNote;
-    if (!(
-      nx.start < g.span(i)[1] &&
-      diaStep(nt.pitch, nx.pitch) &&
-      dir(nt.pitch, nx.pitch) < 0 &&
-      r.tones[own.indexOf(nx)] !== null
-    ))
-      continue; // TND.TIE.UNUSABLE or a retardation: judged with the harmony
+    const hiT = g.span(i)[1];
+    const res = resolutionOf(
+      nt,
+      line.slice(k + 1).filter((x) => x.start < hiT),
+      (x) => own.includes(x) && (r.tones[own.indexOf(x)] ?? null) !== null,
+    );
+    if (res === null || dir(nt.pitch, res.note.pitch) > 0) continue; // TND.TIE.UNUSABLE or a retardation: judged with the harmony
+    const nx = res.note;
     const a1 = g.cfAt(i * p) as PulseNote;
     const a2 = g.cfAt(nx.start) as PulseNote;
     const s = g.vertical(a1.pitch, nt.pitch);
@@ -772,15 +830,15 @@ function beatRules(
   g.cp.forEach((nt, k) => {
     if (!(nt.start < loT && loT < nt.end)) return;
     if ((cur.tones[cps.indexOf(nt)] ?? null) !== null) return;
-    const nx = g.cp[k + 1];
-    const ok =
-      nx !== undefined &&
-      nx.start < hiT &&
-      diaStep(nt.pitch, nx.pitch) &&
-      (cur.tones[cps.indexOf(nx)] ?? null) !== null;
-    if (!ok)
+    const res = resolutionOf(
+      nt,
+      g.cp.slice(k + 1).filter((x) => x.start < hiT),
+      (x) => (cur.tones[cps.indexOf(x)] ?? null) !== null,
+    );
+    if (res === null)
       push("TND.TIE.UNUSABLE", pitchName(nt.pitch)); // p.73 Ex.25a
-    else if (dir(nt.pitch, nx.pitch) > 0) {
+    else if (dir(nt.pitch, res.note.pitch) > 0) {
+      const nx = res.note;
       const lt = isLeadingTone(key, nt.pitch) && isTonic(key, nx.pitch);
       if (cfPosition === "upper")
         push("TN4.RETARDATION", pitchName(nt.pitch), "bass"); // Ex.25c

@@ -109,6 +109,19 @@ export interface ExerciseContext {
    * one pitch name per beat for each voice, top voice first. With species "mixed".
    */
   basis?: { upper: string[]; lower: string[]; middle?: string[] };
+  /** A suspension exercise (rulebook-tonal-suspensions.md §3, §5), with divided activity, Kennan
+   * three voices or mixed figures: what it asks for. */
+  suspensionTask?: {
+    /** A falling suspension in this voice at this beat (1-based). */
+    spots?: { voice: "upper" | "middle" | "lower" | "cp"; beat: number }[];
+    count?: number;
+    both?: boolean;
+    chain?: boolean;
+    tiesOnly?: boolean;
+  };
+  /** Label the suspensions (rulebook-tonal-suspensions.md §2), with a fourth-species score: the
+   * pins on the cantus are the student's labels (S with figures, H, A, U), not numerals. */
+  suspensionLabels?: boolean;
   /** Kennan's later three-voice exercises (rulebook-three-voice-kennan.md), with species "mixed":
    * the kind, the voices the student writes, and the given numerals of the middle-voice kind.
    * `basis` then holds the given 1:1 setting (suspension, convert), the given voices' notes on
@@ -129,6 +142,16 @@ export interface ExerciseContext {
    * on the pulse grid, `ratio` [pulses a beat, 1]; `basis.upper` holds the note at each beat
    * (it counts the beats). `subject`: the line is a subject, so TML.OPEN.DEGREE applies. */
   melody?: { subject?: boolean };
+  /** Sequence (rulebook-tonal-sequence.md). "complete": a divided-activity (two voices) or
+   * Kennan "convert" (three voices) exercise whose first statement is given: the model, one token
+   * a pulse in each voice ("-" holds), is to be continued `step` scale steps a statement of
+   * `statementBeats` beats. "answer": a florid exercise whose cantus has a sequence to answer. */
+  sequence?: {
+    kind: "complete" | "answer";
+    statementBeats?: number;
+    step?: number;
+    model?: Partial<Record<"upper" | "middle" | "lower", string[]>>;
+  };
   cantusVoiceId?: VoiceId;
   /** Three voices, species 2-5 (rulebook-three-voice-species.md): the voice that moves; the
    * others are in whole notes. */

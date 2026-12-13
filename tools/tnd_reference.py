@@ -96,7 +96,7 @@ def perf(iv):
     return "5" if iv.simple == 5 else ("8" if iv.simple in (1, 8) else None)
 
 
-def resolution(line, k, b, hi, role_at, delayed=False):
+def resolution(line, k, b, hi, role_at, delayed=True):
     """The note that resolves line[k], held into beat b (rulebook-tonal-suspensions.md SU.FIND).
 
     Directly: the next note, struck within the beat (before pulse hi), a step away and a chord
@@ -119,8 +119,8 @@ def resolution(line, k, b, hi, role_at, delayed=False):
 
 
 def analyse(key, metre, p, basis_upper, basis_lower, upper_s, lower_s, fragment=False, cantus="upper",
-            basis_check=True, delayed=False, out=None):
-    """delayed: accept delayed resolutions (rulebook-tonal-suspensions.md SU.DELAYED).
+            basis_check=True, delayed=True, out=None):
+    """delayed: accept delayed resolutions (rulebook-tonal-suspensions.md SU.DELAYED; on since Q251).
     out: a dict that receives the suspensions found, the readings and the parsed voices."""
     up_b, lo_b, rd, labels = basis_readings(key, metre, basis_upper, basis_lower, fragment, cantus, basis_check)
     n = len(up_b)

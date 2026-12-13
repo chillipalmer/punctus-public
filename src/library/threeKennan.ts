@@ -22,12 +22,24 @@ import { THREE_ANSWERS, threeAnswer, threeVoiceExercise, PART_RANGES } from "./t
 import { KENNAN3_ANSWERS } from "./threeKennanAnswers";
 import { parsePitch } from "../music/pitch";
 
-export type K3Stage = "susp" | "conv2" | "conv3" | "conv4" | "middle" | "below";
-export const K3_STAGES: readonly K3Stage[] = ["susp", "conv2", "conv3", "conv4", "middle", "below"];
+export type K3Stage = "susp" | "chain" | "conv2" | "conv3" | "conv4" | "middle" | "below";
+export const K3_STAGES: readonly K3Stage[] = [
+  "susp",
+  "chain",
+  "conv2",
+  "conv3",
+  "conv4",
+  "middle",
+  "below",
+];
+
+/** The chain exercise's task (Workbook p.49 B; rulebook-tonal-suspensions.md §5). */
+export const CHAIN_TASK = { count: 2, chain: true, tiesOnly: true } as const;
 
 /** For the picker. */
 export const K3_STAGE_LABEL: Record<K3Stage, string> = {
   susp: "Add a suspension",
+  chain: "A chain of suspensions",
   conv2: "Two notes a beat, all voices",
   conv3: "Three notes a beat, all voices",
   conv4: "Four notes a beat, all voices",
@@ -118,7 +130,7 @@ export function kennan3Exercises(settings: readonly K3Setting[]): K3Spec[] {
       const id = k3Id(s.cantus.id, stage);
       const description = `${K3_STAGE_LABEL[stage]}, ${s.cantus.name}`;
       let fixture: Kennan3Fixture;
-      if (stage === "susp")
+      if (stage === "susp" || stage === "chain")
         fixture = {
           id,
           description,
@@ -127,7 +139,7 @@ export function kennan3Exercises(settings: readonly K3Setting[]): K3Spec[] {
           pulse: 2,
           basis,
           basis_cf: s.part,
-          edit: ["middle"],
+          edit: stage === "chain" ? [...VS] : ["middle"],
           voices: Object.fromEntries(VS.map((v) => [v, heldIn(v, 2)])),
         };
       else if (stage === "middle")
@@ -192,6 +204,12 @@ function instructions(spec: K3Spec): string {
   const p = spec.fixture.pulse;
   switch (spec.fixture.kind) {
     case "suspension":
+      if (spec.stage === "chain")
+        return (
+          "Here is a note-against-note setting in three voices. Make a chain of suspensions in any voice: " +
+          "tie a note over into the next beat so that it steps down to a chord tone, and let that resolution be tied over again as the next suspension (7-6 7-6, or 4-3 9-8). " +
+          "Change the setting only by tying notes over: keep each beat's notes. Use T to tie; switch voices with V."
+        );
       return (
         "Here is a note-against-note setting in three voices. Create a suspension in the middle voice: " +
         "tie one of its notes over into the next beat, where the chord does not contain it, and resolve it down by step to a chord tone within the beat. " +
@@ -224,7 +242,9 @@ export function kennan3Exercise(cantusId: string, stage: K3Stage): Score | null 
   const f = spec.fixture;
   // the voices the student writes start as their 1:1 notes (suspension, convert) or empty
   const voices = Object.fromEntries(
-    Object.entries(f.voices ?? {}).filter(([v]) => !(f.edit ?? []).includes(v as Voice3)),
+    Object.entries(f.voices ?? {}).filter(
+      ([v]) => stage === "chain" || !(f.edit ?? []).includes(v as Voice3),
+    ),
   );
   const score = kennan3FixtureToScore({ ...f, voices }, ref.version);
   return {
@@ -246,6 +266,7 @@ export function kennan3Exercise(cantusId: string, stage: K3Stage): Score | null 
     context: {
       ...(score.context as NonNullable<Score["context"]>),
       exerciseId: spec.id,
+      ...(stage === "chain" ? { suspensionTask: { ...CHAIN_TASK } } : {}),
       instructions: { text: instructions(spec) },
       provenance: {
         origin: "curated",

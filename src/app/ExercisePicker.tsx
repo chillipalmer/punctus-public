@@ -1,4 +1,10 @@
 import { mixedOffered } from "../library/kennanMixed";
+import {
+  labelExercise,
+  labelsOffered,
+  passageExercise,
+  passageOffered,
+} from "../library/kennanSuspensions";
 import { useState } from "react";
 import { findCantus, libraryFor, type CantusEntry } from "../library/cantus";
 import { cantusExercise } from "../library/drills";
@@ -9,9 +15,20 @@ import {
   melodyExercise,
   melodyLabel,
 } from "../library/melodies";
+import {
+  answerExercise,
+  findPattern,
+  findSequenceCantus,
+  patternLabel,
+  SEQUENCE_CANTUS,
+  SEQUENCE_PATTERNS,
+  sequenceExercise,
+} from "../library/sequences";
 import { counterpointExercise, speciesExercise } from "../library/exercises";
 import {
   dividedOffered,
+  tiesExercise,
+  tiesOffered,
   floridRatios,
   oneToOneOffered,
   isTonalProfile,
@@ -117,6 +134,26 @@ const STAGE_SPECIES: Record<string, [Species, boolean]> = {
 };
 /** Notes a beat in divided activity (stage V). */
 type Pulse = 2 | 3 | 4;
+/**
+ * The suspension exercises (rulebook-tonal-suspensions.md): label the ties of a delayed voice
+ * (stage IV), make suspensions with ties (stage V), a florid line with suspensions (stage VI).
+ */
+export type Susp = "off" | "labels-upper" | "labels-lower" | "ties" | "passage";
+const SUSP_CHOICES: Record<string, readonly [Susp, string, string][]> = {
+  sync: [
+    ["off", "Write", "Write a syncopated line"],
+    ["labels-upper", "Label ↑", "Label the ties: the upper voice of a 1:1 setting delayed"],
+    ["labels-lower", "Label ↓", "Label the ties: the lower voice of a 1:1 setting delayed"],
+  ],
+  div: [
+    ["off", "Divide", "Divide the setting freely"],
+    ["ties", "Ties", "Make suspensions by tying notes of the setting over"],
+  ],
+  florid: [
+    ["off", "Free", "A florid line"],
+    ["passage", "Suspensions", "A florid line with several suspensions"],
+  ],
+};
 const PULSE_NAME: Record<Pulse, string> = {
   2: "Two notes a beat (eighths in 2/4, quarters in 2/2)",
   3: "Three notes a beat (triplets)",
@@ -254,6 +291,11 @@ export type Species = 1 | 2 | 3 | 4 | 5;
 const newSeed = () => Math.floor(Math.random() * 1_000_000);
 /** The melody task's source for a find-the-error melody (library/melodies.ts). */
 const MELODY_SPOT = "melody-spot";
+/** The melody task's sources for the sequence exercises (library/sequences.ts). */
+const SEQ_PREFIX = "seq:";
+const isSequenceSource = (s: string) =>
+  (s.startsWith(SEQ_PREFIX) && findPattern(s.slice(SEQ_PREFIX.length)) !== undefined) ||
+  findSequenceCantus(s) !== undefined;
 
 /** Chooses the exercise: library or generated cantus, and the kind of exercise (Brief §17). */
 export function ExercisePicker({
@@ -270,6 +312,8 @@ export function ExercisePicker({
     species?: Species;
     ternary?: boolean;
     pulse?: Pulse;
+    /** A suspension exercise (tonal stages IV-VI). */
+    susp?: Susp;
     /** Three voices (rulebook-three-voice.md), and the part the cantus is in. */
     voices?: 2 | 3 | 4;
     part?: Voice3;
@@ -306,6 +350,7 @@ export function ExercisePicker({
       (initial?.kind === "reduce" && parseTonalReduce(initial.source)?.stage === 3),
   );
   const [pulse, setPulse] = useState<Pulse>(initial?.pulse ?? 2);
+  const [susp, setSusp] = useState<Susp>(initial?.susp ?? "off");
   // three voices, note against note, under the profiles that judge them
   const threeOk = profile !== undefined && judgesThree(profile.id);
   // four voices after Fux (modal only)
@@ -329,7 +374,33 @@ export function ExercisePicker({
   // each profile offers only the cantus that fit its style, modal or major/minor; the tonal
   // florid stages only the metred cantus
   const florid = tonal && species > 1;
-  const floridOffered = (e: CantusEntry, ratio: KennanStage) =>
+  /** The suspension exercise a stage asks for, if the choice fits the stage. */
+  const suspFor = (ratio: KennanStage, su: Susp = susp): Susp =>
+    su === "off"
+      ? "off"
+      : ratio === "sync"
+        ? su.startsWith("labels")
+          ? su
+          : "off"
+        : ratio === "div2"
+          ? su === "ties"
+            ? su
+            : "off"
+          : ratio === "mixed" && su === "passage"
+            ? su
+            : "off";
+  const suspOffered = (e: CantusEntry, su: Susp): boolean =>
+    e.metre !== undefined &&
+    (su.startsWith("labels")
+      ? labelsOffered(e)
+      : su === "ties"
+        ? tiesOffered(e, e.kennan?.[0] ?? "above")
+        : passageOffered(e, e.kennan?.[0] ?? "above"));
+  const floridOffered = (e: CantusEntry, ratio: KennanStage, su: Susp = susp) =>
+    suspFor(ratio, su) !== "off"
+      ? suspOffered(e, suspFor(ratio, su))
+      : floridOfferedPlain(e, ratio);
+  const floridOfferedPlain = (e: CantusEntry, ratio: KennanStage) =>
     e.metre !== undefined &&
     (ratio === "sync"
       ? syncOffered(e, e.kennan?.[0] ?? "above")
@@ -381,7 +452,9 @@ export function ExercisePicker({
     offered.some((e) => e.id === chosenSource) ||
     (tonal &&
       kind === "cantus" &&
-      (findMelody(chosenSource) !== undefined || chosenSource === MELODY_SPOT))
+      (findMelody(chosenSource) !== undefined ||
+        chosenSource === MELODY_SPOT ||
+        isSequenceSource(chosenSource)))
       ? chosenSource
       : (offered[0]?.id ?? "");
   const entry = findCantus(source);
@@ -670,6 +743,7 @@ export function ExercisePicker({
     sp: Species = species,
     tern: boolean = ternary,
     pl: Pulse = pulse,
+    suNow: Susp = susp,
   ) => {
     setMessage(null);
     if (four && (k === "above" || k === "below")) return loadFour(src);
@@ -701,6 +775,19 @@ export function ExercisePicker({
       if (src === MELODY_SPOT) {
         const d = melodyDrill(newSeed());
         if (d) onLoad({ score: d.score, answer: d.answer, kind: k, source: src });
+        return;
+      }
+      // sequence (library/sequences.ts): complete a pattern, or answer a cantus's sequence
+      const pat = src.startsWith(SEQ_PREFIX)
+        ? findPattern(src.slice(SEQ_PREFIX.length))
+        : undefined;
+      if (pat) {
+        onLoad({ score: sequenceExercise(pat), kind: k, source: src });
+        return;
+      }
+      const sc = findSequenceCantus(src);
+      if (sc) {
+        onLoad({ score: answerExercise(sc), kind: k, source: src });
         return;
       }
       const m = findMelody(src) ?? MELODY_MODELS[0];
@@ -771,6 +858,16 @@ export function ExercisePicker({
       if (side !== k) setKind(side);
       if (side !== position) setPosition(side);
       const ratio = e.metre ? ratioOf(sp, tern, pl) : 1;
+      const su = suspFor(ratio, suNow);
+      if (su !== "off" && suspOffered(e, su)) {
+        const score = su.startsWith("labels")
+          ? labelExercise(e, su === "labels-upper" ? "upper" : "lower")
+          : su === "ties"
+            ? tiesExercise(e, side)
+            : passageExercise(e, side);
+        onLoad({ score, kind: side, source: src });
+        return;
+      }
       onLoad({ score: kennanExercise(e, side, ratio), kind: side, source: src });
       return;
     }
@@ -862,7 +959,7 @@ export function ExercisePicker({
                     void load(k, src);
                   }}
                 />
-                {tonal && t === "cantus" ? "Write a melody" : label}
+                {tonal && t === "cantus" ? "Melody and sequence" : label}
               </label>
             );
           })}
@@ -870,11 +967,13 @@ export function ExercisePicker({
       </fieldset>
       {tonal && kind === "cantus" && (
         <label className="field">
-          <span className="eyebrow">Melody</span>
+          <span className="eyebrow">Melody or sequence</span>
           <select
             data-testid="melody"
             value={
-              findMelody(source) || source === MELODY_SPOT ? source : (MELODY_MODELS[0]?.id ?? "")
+              findMelody(source) || source === MELODY_SPOT || isSequenceSource(source)
+                ? source
+                : (MELODY_MODELS[0]?.id ?? "")
             }
             onChange={(e) => {
               setSource(e.target.value);
@@ -890,6 +989,20 @@ export function ExercisePicker({
             </optgroup>
             <optgroup label="Find the error (Kennan Workbook p. 1)">
               <option value={MELODY_SPOT}>A melody with one mistake</option>
+            </optgroup>
+            <optgroup label="Complete the sequence (Kennan Workbook pp. 43, 55)">
+              {SEQUENCE_PATTERNS.map((p) => (
+                <option key={p.id} value={`${SEQ_PREFIX}${p.id}`}>
+                  {patternLabel(p)}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Answer the sequence (Kennan Workbook p. 11)">
+              {SEQUENCE_CANTUS.map((e) => (
+                <option key={e.id} value={e.id}>
+                  2:1 below a cantus with a sequence, {e.key}, {e.metre}
+                </option>
+              ))}
             </optgroup>
           </select>
         </label>
@@ -1444,6 +1557,41 @@ export function ExercisePicker({
                 {p}
               </label>
             ))}
+          </div>
+        </fieldset>
+      )}
+      {tonal && counterpoint && !three && SUSP_CHOICES[stageOf(species, ternary)] && (
+        <fieldset className="field ratio" data-testid="suspensions">
+          <legend className="eyebrow">Suspensions</legend>
+          <div className="seg">
+            {(SUSP_CHOICES[stageOf(species, ternary)] ?? []).map(([id, short, label]) => {
+              const ratio = ratioOf(species, ternary, id === "ties" ? 2 : pulse);
+              const fits = libraryFor(profile?.id).filter((x) => floridOffered(x, ratio, id));
+              const current = suspFor(ratioOf(species, ternary, pulse));
+              return (
+                <label key={id} title={label}>
+                  <input
+                    type="radio"
+                    name="suspensions"
+                    value={id}
+                    checked={current === id}
+                    disabled={fits.length === 0}
+                    onChange={() => {
+                      setSusp(id);
+                      const pl: Pulse = id === "ties" ? 2 : pulse;
+                      if (pl !== pulse) setPulse(pl);
+                      const here = findCantus(source);
+                      const src =
+                        here && floridOffered(here, ratio, id) ? source : (fits[0]?.id ?? source);
+                      if (src !== source) setSource(src);
+                      void load(kind, src, species, ternary, pl, id);
+                    }}
+                  />
+                  {short}
+                  <span className="visually-hidden">{label}</span>
+                </label>
+              );
+            })}
           </div>
         </fieldset>
       )}

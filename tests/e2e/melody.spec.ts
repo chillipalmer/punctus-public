@@ -11,7 +11,7 @@ async function tonalMelody(page: Page) {
   await page.getByTestId("settings").getByRole("radio", { name: /Tonal/ }).check();
   await page.keyboard.press("Escape");
   await ready(page);
-  await page.getByRole("radio", { name: "Write a melody" }).check();
+  await page.getByRole("radio", { name: "Melody and sequence" }).check();
   await ready(page);
 }
 

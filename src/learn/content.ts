@@ -17,9 +17,9 @@ import { lesson71, lesson72, lesson73 } from "./unit7";
 import { lesson81, lesson82, lesson83 } from "./unit8";
 import { lesson91, lesson92 } from "./unit9";
 import { lesson101, lesson102, lesson103, lesson104, lesson105, lesson106 } from "./unit10";
-import { lesson161, lesson162 } from "./unit16";
+import { lesson161, lesson162, lesson163 } from "./unit16";
 import { lesson111, lesson112, lesson113, lesson114, lesson115, lesson116 } from "./unit11";
-import { lesson121, lesson122, lesson123, lesson124 } from "./unit12";
+import { lesson121, lesson122, lesson123, lesson124, lesson125 } from "./unit12";
 import {
   lesson131,
   lesson132,
@@ -128,6 +128,11 @@ export interface Example {
      * `cantus` is ignored.
      */
     melody?: boolean;
+    /**
+     * A sequence exercise (rulebook-tonal-sequence.md): the statement length in beats, so that
+     * the sequential licence applies (§3).
+     */
+    sequence?: number;
   };
   /**
    * Three voices (rulebook-three-voice.md), top first, written as in fixtures/three-voice-first.json:
@@ -627,7 +632,7 @@ export const UNITS: Unit[] = [
     title: "The single line in a key",
     blurb:
       "Kennan's first step: a melody on its own, its shape and climax, the key at its start and end, the active tones, leaps, the harmony it implies and its rhythm.",
-    lessons: [lesson161, lesson162],
+    lessons: [lesson161, lesson162, lesson163],
   },
   {
     id: 10,
@@ -651,7 +656,7 @@ export const UNITS: Unit[] = [
     title: "Syncopation in a key",
     blurb:
       "Kennan's fourth species: a note-against-note setting shifted by half a beat, its suspensions, anticipations and syncopated parallels; then the motion divided between the voices.",
-    lessons: [lesson121, lesson122, lesson123, lesson124],
+    lessons: [lesson121, lesson122, lesson123, lesson124, lesson125],
   },
   {
     id: 14,

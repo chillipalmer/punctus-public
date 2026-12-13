@@ -48,6 +48,15 @@ const RANGES: Record<Position, [string, string]> = {
 const idOf = (e: { id: string }, side: Position) => `${e.id}-${side}-mixed`;
 
 /** Is a metred cantus offered in the mixed stage on this side (it has a kept answer)? */
+/**
+ * Kept answers of stage VI with suspensions (kennanSuspensions.ts, Workbook p.34 D), with at
+ * least three suspensions and no error or warning (fixture SU-P-K1-MODEL). Only K1 has one so
+ * far: tying over the notes of the other kept answers makes few clean suspensions.
+ */
+export const KENNAN_MIXED_SUSP_ANSWERS: Readonly<Record<string, string>> = {
+  "kennan-k1-below-mixed-susp": "r+C4 -+B3 -+G3+A3:2 -+G3 | -+F3 -+E3 -+D3 G3 | C3",
+};
+
 export const mixedOffered = (e: CantusEntry, side: Position): boolean =>
   idOf(e, side) in KENNAN_MIXED_ANSWERS;
 
@@ -88,8 +97,9 @@ export function mixedExercise(
 
 /** The kept answer of a mixed-figure exercise, as a score, if it has one. */
 export function mixedAnswer(score: Score): Score | null {
-  const id = score.context?.exerciseId ?? "";
-  const answer = KENNAN_MIXED_ANSWERS[id];
+  const full = score.context?.exerciseId ?? "";
+  const id = full.replace(/-susp$/, "");
+  const answer = KENNAN_MIXED_SUSP_ANSWERS[full] ?? KENNAN_MIXED_ANSWERS[id];
   const cantus = KENNAN_LIBRARY.find(
     (c) => id.startsWith(`${c.id}-`) && idOf(c, id.includes("-above-") ? "above" : "below") === id,
   );

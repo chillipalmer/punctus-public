@@ -24,7 +24,7 @@ this tool adds what the exercise asks for on top:
            the Stage VI checker (tnf_reference.py), plus SU.COUNT.
 
 Every kind accepts delayed resolutions (SU.DELAYED, p.69 Ex.19): tnd, tnr/tnf and t3k take an
-option for it, off by default until the app accepts them too (Q251).
+option for it, on by default since the project owner's decision (Q251).
 
 Usage:
     python3 -I tools/tsu_reference.py fixtures/tonal-suspensions.json
@@ -264,10 +264,13 @@ def create3(fx):
 
         def at(w, t):
             return next(x for x in notes[w] if x.start <= t < x.end)
+        # named as t3k_reference names them (p.153): from the lowest voice at the resolution, or
+        # between the outer voices when the bass is suspended
         if v == "lower":
-            name = t3k.suspension_name(at("upper", b * p).pitch, nt.pitch, nx.pitch)
+            name = t3k.suspension_name(at("upper", nx.start).pitch, nt.pitch, nx.pitch)
         else:
-            name = t3k.suspension_name(at("lower", nx.start).pitch, nt.pitch, nx.pitch)
+            lowest = min((at(w, nx.start) for w in ("upper", "middle", "lower")), key=lambda x: x.pitch.midi)
+            name = t3k.suspension_name(lowest.pitch, nt.pitch, nx.pitch)
         found.append(dict(voice=v, beat=b + 1, figure=name, up=direction(nt.pitch, nx.pitch) > 0,
                           delayed=nx is not line_next(notes[v], nt), held=nt, resolution=nx,
                           consonant=consonant(name)))
@@ -423,7 +426,12 @@ def run_fixture(fx):
     elif kind == "passage":
         F, _, found = passage(key, fx["metre"], fx["cf"], fx["cpt"], fx["cfPosition"], fx.get("task", {}))
         if "expectOff" in fx:
-            off, _ = tnf.analyse(key, fx["metre"], fx["cf"], fx["cpt"], fx["cfPosition"])
+            old = tnr.DELAYED
+            tnr.DELAYED = False
+            try:
+                off, _ = tnf.analyse(key, fx["metre"], fx["cf"], fx["cpt"], fx["cfPosition"])
+            finally:
+                tnr.DELAYED = old
             got_off = sorted((f.rule, f.severity, f.bars[0]) for f in off)
             want_off = sorted((e["rule"], e["severity"], e["beat"]) for e in fx["expectOff"])
             if got_off != want_off:
