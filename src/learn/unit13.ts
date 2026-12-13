@@ -583,6 +583,12 @@ export const lesson141: Lesson = {
         "Keep the two upper voices within an octave of each other; the bass may lie further below (p.159). Kennan's ranges are C4–A5 for the top voice, F3–E5 for the middle and E2–C4 for the bottom (Ex.22).",
       ],
     },
+    {
+      heading: "Find the error",
+      body: [
+        "Kennan's Workbook (p.45) also asks you to find the faults in a finished three-voice setting. Choose **Spot the error** with **3** voices, Stage I: one note of a setting in a key has been changed, and you name the beat where it goes wrong, then fix it. The cantus stays as given.",
+      ],
+    },
   ],
   summary: [
     "Every note belongs to the chord of its beat, and Punctus reads the chord from all three notes.",
@@ -727,6 +733,12 @@ export const lesson143: Lesson = {
           ["T3K.ALL_MOVE"],
           "good",
         ),
+      ],
+    },
+    {
+      heading: "Find the error",
+      body: [
+        'The same drill works at two notes a beat (Workbook p.46): **Spot the error**, **3** voices, Stage II 2:1. Here any voice may hold the fault, because the whole setting has been converted. A fault on the second half of a beat (Kennan writes "9&") is named by its beat.',
       ],
     },
   ],

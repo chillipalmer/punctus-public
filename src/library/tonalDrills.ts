@@ -65,7 +65,7 @@ export const drillOffered = (e: CantusEntry, stage: DrillStage): boolean =>
   !!e.metre && !e.chromatic && !e.keys && !e.rhythm && keptLine(e, stage) !== null;
 
 /** The key's notes, minor with both forms of 6 and 7, within `span` semitones of a pitch. */
-function nearby(score: Score, p: Pitch, span: number): Pitch[] {
+export function nearby(score: Score, p: Pitch, span: number): Pitch[] {
   if (score.frame.kind !== "key") return [];
   const key = keyOf(score.frame);
   const out: Pitch[] = [];
