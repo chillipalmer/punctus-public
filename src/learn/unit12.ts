@@ -407,7 +407,7 @@ const florid = (
 
 export const lesson125: Lesson = {
   id: "12.5",
-  title: "Suspensions in practice",
+  title: "Working with suspensions",
   status: "draft",
   sections: [
     {

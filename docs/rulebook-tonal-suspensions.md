@@ -136,5 +136,5 @@ Q250–Q259 in `open-questions.md`. The project owner decided Q251 and Q252 on 2
   - *Stage VI with suspensions*: at least three. Only K1 has a kept answer so far (SU-P-K1-MODEL).
   - *A chain of suspensions* (three voices, `library/threeKennan.ts`): ties only, in any voice, on the eight kept settings with an answer (K10 has none).
   - *Not built:* a suspension focus for the Stage IV spot drills; a free three-voice passage.
-- **Feedback.** Explanations are in `feedback/suspensions.ts`, and lesson 12.5 "Suspensions in practice" teaches the labels, delayed resolutions and chains.
+- **Feedback.** Explanations are in `feedback/suspensions.ts`, and lesson 12.5 "Working with suspensions" teaches the labels, delayed resolutions and chains.
 - **Parity.** `src/counterpoint/tonal/suspension.test.ts` runs all 24 fixtures through the app's engines. The `expectOff` runs stay in Python only.
