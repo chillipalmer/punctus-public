@@ -1,0 +1,578 @@
+{
+  "version": 1,
+  "source": "Kennan, Counterpoint 4th ed. (self-tests pp.34, 78, 162-163). Our own questions and wording on his topics; the answer is the index of the right option.",
+  "kennanItems": {
+    "ST-K3": 8,
+    "ST-K6": 7,
+    "ST-K11": 8
+  },
+  "tests": [
+    {
+      "id": "ST-K3",
+      "title": "Self-test: chapters 2 and 3",
+      "kennanPage": "p.34",
+      "chapters": [
+        2,
+        3
+      ],
+      "lesson": "10.7",
+      "coverage": "KEN.03.ST",
+      "questions": [
+        {
+          "id": "ST3-01",
+          "kennanItem": 1,
+          "pages": "p.32",
+          "prompt": "In two-voice tonal counterpoint, how is a perfect fourth between the voices treated?",
+          "options": [
+            "As a dissonance: on a beat it usually resolves, most often to a third",
+            "As a perfect consonance, freely used like the fifth and octave",
+            "As an imperfect consonance, freely used like the third and sixth",
+            "As a consonance in major keys and as a dissonance in minor keys"
+          ],
+          "answer": 0,
+          "explanation": "Kennan counts the fourth as a dissonance in this style. On its own it sounds incomplete and top-heavy, it can suggest a 6/4 chord where none belongs, and its usual job on a beat is to resolve, typically to a third. So in note against note Punctus marks it as a fault.",
+          "taught": [
+            "10.1"
+          ],
+          "rules": [
+            "TN.VERT.DISSONANT"
+          ]
+        },
+        {
+          "id": "ST3-02",
+          "kennanItem": 1,
+          "pages": "pp.32-33",
+          "prompt": "When can a fourth between two voices belong to the chord (be essential)?",
+          "options": [
+            "Briefly, on a weak beat, once the bass has sounded the chord's root",
+            "On the first beat of a bar, as long as it is approached by step",
+            "At the final cadence, where it stands for a cadential 6/4",
+            "Never: a fourth is never a chord interval in any species"
+          ],
+          "answer": 0,
+          "explanation": "In the faster species a fourth can sound on a weak beat or in a short value. The ear has already taken the bass note as the root, so the fourth decorates a root-position chord instead of making a real 6/4.",
+          "taught": [
+            "10.1"
+          ],
+          "rules": []
+        },
+        {
+          "id": "ST3-03",
+          "kennanItem": 2,
+          "pages": "p.20",
+          "prompt": "Why are parallel octaves ruled out between two voices?",
+          "options": [
+            "The two voices merge, and the ear hears one voice drop out",
+            "The octave is a dissonance in this style",
+            "They imply a string of parallel triads",
+            "They make the line too wide to sing"
+          ],
+          "answer": 0,
+          "explanation": "Two voices moving in octaves sound like one voice doubled, so the counterpoint loses a voice. Parallel fifths are avoided for a different reason: they imply parallel triads, which do not belong to the style. Doubling a whole melody at the octave for colour, as orchestras do, is a different thing: the doubling is not a real voice.",
+          "taught": [
+            "10.1"
+          ],
+          "rules": [
+            "CP1.PERFECT.SIMILAR"
+          ]
+        },
+        {
+          "id": "ST3-04",
+          "kennanItem": 3,
+          "pages": "p.30",
+          "prompt": "What makes an interval between the voices unessential?",
+          "options": [
+            "At least one of its notes lies outside the implied chord",
+            "It is a dissonance, whatever chord is implied",
+            "It falls between the beats rather than on one",
+            "It is wider than an octave, so it counts as compound"
+          ],
+          "answer": 0,
+          "explanation": "An essential interval has both notes in the implied chord; an unessential one has at least one note outside it, which then resolves or becomes a chord tone when the other voice moves. This is not the same as dissonance: a third can be unessential, and the tritone of V7 is essential. Unessential intervals often fall between beats, but they can sit on a beat with the real interval after it.",
+          "taught": [
+            "10.1"
+          ],
+          "rules": []
+        },
+        {
+          "id": "ST3-05",
+          "kennanItem": 4,
+          "pages": "p.31",
+          "prompt": "Which three intervals between the voices are the most usable in two-voice counterpoint of this style?",
+          "options": [
+            "Third, sixth and octave",
+            "Unison, fifth and octave",
+            "Third, fifth and sixth",
+            "Fourth, fifth and octave"
+          ],
+          "answer": 0,
+          "explanation": "Thirds and sixths are the commonest; the octave is less frequent and is found mostly on the tonic at the start and end of phrases. The perfect fifth is rare, because on its own it sounds like a triad without its third.",
+          "taught": [
+            "10.1",
+            "10.3"
+          ],
+          "rules": [
+            "TN.VERT.FIFTH",
+            "TN.VERT.OCTAVE"
+          ]
+        },
+        {
+          "id": "ST3-06",
+          "kennanItem": 5,
+          "pages": "pp.25-27",
+          "prompt": "Which of these is NOT one of the proper uses of an implied 6/4 chord?",
+          "options": [
+            "A 6/4 on a strong beat, reached by a leap in the bass in the middle of a phrase",
+            "A cadential I6/4 on a strong beat, followed by V in root position",
+            "A passing 6/4, with the bass moving by step through it in one direction",
+            "A 6/4 that repeats the harmony just before or just after it"
+          ],
+          "answer": 0,
+          "explanation": "The 6/4 is proper as a cadential chord, as a passing chord over a stepwise bass, within a repeated harmony, and as an embellishing chord over a held bass (rare in two voices). Leaping to or from the bass of a 6/4 is avoided except in a cadence (ii to I6/4) or in chord repetition.",
+          "taught": [
+            "10.2",
+            "10.6"
+          ],
+          "rules": [
+            "TN.HARM.SIX_FOUR",
+            "TN.HARM.SIX_FOUR_LEAP"
+          ]
+        },
+        {
+          "id": "ST3-07",
+          "kennanItem": 6,
+          "pages": "p.25",
+          "prompt": "How are iii6 and vi6 used in this style?",
+          "options": [
+            "Only as passing chords, over a bass that moves by step",
+            "As the last chord before the final cadence",
+            "On the first beat of a phrase, after a rest",
+            "Anywhere that a first-inversion I chord could stand"
+          ],
+          "answer": 0,
+          "explanation": "A first-inversion iii or vi sounds weak on its own, so it appears only in passing, between chords, over a stepwise bass.",
+          "taught": [
+            "10.2"
+          ],
+          "rules": [
+            "TN.HARM.MEDIANT_SIX"
+          ]
+        },
+        {
+          "id": "ST3-08",
+          "kennanItem": 7,
+          "pages": "p.8",
+          "prompt": "What is a step-progression?",
+          "options": [
+            "Notes, often not next to each other, that the ear joins into a stepwise line",
+            "A melody that moves only by step, with no leaps at all",
+            "A melodic pattern repeated one step higher or lower",
+            "A bass line that climbs by step under a held upper note"
+          ],
+          "answer": 0,
+          "explanation": "The pull of the second is strong enough that notes separated by other notes are still heard as a stepwise line. Step-progressions give a melody direction; when one runs through a whole phrase it outlines the phrase's skeleton. (A pattern repeated a step higher is a sequence.)",
+          "taught": [
+            "16.1"
+          ],
+          "rules": []
+        },
+        {
+          "id": "ST3-09",
+          "kennanItem": 8,
+          "pages": "pp.14-15",
+          "prompt": "Why should a line avoid two leaps of a fourth in the same direction when every note is a chord tone?",
+          "options": [
+            "The three notes are heard as one chord, and stacked fourths make no chord of the style",
+            "Together the two leaps span more than an octave, which is too wide for a line",
+            "Leaps of a fourth are not allowed at all in tonal counterpoint of this style",
+            "The second leap always makes parallel fifths with the other voice"
+          ],
+          "answer": 0,
+          "explanation": "Notes joined by leaps in one direction are heard as one harmony. Two fourths stacked (for instance D-G-C) belong to no triad or seventh chord of the style. If the last note is a non-chord tone that resolves, or the second leap turns back, the problem goes away.",
+          "taught": [
+            "16.2"
+          ],
+          "rules": [
+            "TN2.MEL.LEAPS"
+          ]
+        },
+        {
+          "id": "ST3-10",
+          "kennanItem": 7,
+          "pages": "p.8",
+          "prompt": "Which of these does NOT normally make a note stand out in a melody?",
+          "options": [
+            "Being a non-chord tone",
+            "Being the highest note of the phrase",
+            "Falling on a strong beat",
+            "Coming back later in the line"
+          ],
+          "answer": 0,
+          "explanation": "Notes stand out when they are the highest or lowest, first or last, longer, repeated, on a strong beat, accented, part of a step-progression, or chord tones rather than non-chord tones.",
+          "taught": [
+            "16.1"
+          ],
+          "rules": []
+        }
+      ]
+    },
+    {
+      "id": "ST-K6",
+      "title": "Self-test: chapters 4 to 6",
+      "kennanPage": "p.78",
+      "chapters": [
+        4,
+        5,
+        6
+      ],
+      "lesson": "12.6",
+      "coverage": "KEN.06.ST",
+      "questions": [
+        {
+          "id": "ST6-01",
+          "kennanItem": 1,
+          "pages": "p.68",
+          "prompt": "Which two things make suspensions interesting?",
+          "options": [
+            "A dissonance on the beat, and a rhythm that flows across the beat",
+            "A change of key, and a change of metre in the middle of a phrase",
+            "Parallel thirds, and a doubled leading tone at the cadence",
+            "Wide leaps, and notes repeated on every strong beat"
+          ],
+          "answer": 0,
+          "explanation": "The charm of a suspension lies mainly in the dissonance it makes on the strong beat (seconds and sevenths most of all). Suspensions also keep the rhythm flowing where a note-against-note version of the same notes would stop on every beat.",
+          "taught": [
+            "12.1",
+            "12.2"
+          ],
+          "rules": []
+        },
+        {
+          "id": "ST6-02",
+          "kennanItem": 2,
+          "pages": "pp.35, 65",
+          "prompt": "What is fourth species usually called?",
+          "options": [
+            "Syncopated counterpoint",
+            "Florid counterpoint",
+            "Imitative counterpoint",
+            "Note-against-note counterpoint"
+          ],
+          "answer": 0,
+          "explanation": "Fourth species is syncopated counterpoint: the added voice is tied or repeated across the beat. Florid counterpoint is fifth species, a mixture of the others.",
+          "taught": [
+            "12.1"
+          ],
+          "rules": []
+        },
+        {
+          "id": "ST6-03",
+          "kennanItem": 3,
+          "pages": "pp.53-54",
+          "prompt": "Which kind of modulation is by far the most common in eighteenth-century music?",
+          "options": [
+            "Common-chord (pivot chord) modulation",
+            "Enharmonic modulation (respelling)",
+            "Common-tone modulation (one held note)",
+            "Chromatic modulation (no shared chord)"
+          ],
+          "answer": 0,
+          "explanation": "A chord that belongs to both keys links them, and a cadence in the new key confirms it. Common-tone and enharmonic modulation are almost never found in this style.",
+          "taught": [
+            "10.5"
+          ],
+          "rules": [
+            "TN.MOD.PIVOT"
+          ]
+        },
+        {
+          "id": "ST6-04",
+          "kennanItem": 4,
+          "pages": "p.56",
+          "prompt": "A note that is chromatically lowered usually works best as which part of which chord?",
+          "options": [
+            "The seventh of an applied (secondary) dominant",
+            "The third of an applied (secondary) dominant",
+            "The root of the subdominant chord",
+            "The fifth of the tonic chord"
+          ],
+          "answer": 0,
+          "explanation": "A raised note usually works as the third of an applied dominant (a leading tone to the next chord); a lowered note usually works as its seventh, which then falls by step.",
+          "taught": [
+            "10.4"
+          ],
+          "rules": [
+            "TN.CHROM.TARGET"
+          ]
+        },
+        {
+          "id": "ST6-05",
+          "kennanItem": 5,
+          "pages": "p.40",
+          "prompt": "What does the word appoggiatura mean?",
+          "options": [
+            "Leaning",
+            "Escaping",
+            "Delaying",
+            "Passing"
+          ],
+          "answer": 0,
+          "explanation": "From the Italian appoggiare, to lean. An appoggiatura is reached by leap and leaves by step, usually the other way, and leans on the note it resolves to.",
+          "taught": [
+            "11.1"
+          ],
+          "rules": []
+        },
+        {
+          "id": "ST6-06",
+          "kennanItem": 6,
+          "pages": "pp.42, 68",
+          "prompt": "What is a suspension that resolves upward sometimes called?",
+          "options": [
+            "A retardation",
+            "An anticipation",
+            "An appoggiatura",
+            "An escape tone"
+          ],
+          "answer": 0,
+          "explanation": "Suspensions normally fall to their resolution; one that rises, most often the leading tone rising to the tonic, is a retardation. Retardations are hardly ever used in the lower voice.",
+          "taught": [
+            "12.2"
+          ],
+          "rules": [
+            "TN4.RETARDATION"
+          ]
+        },
+        {
+          "id": "ST6-07",
+          "kennanItem": 7,
+          "pages": "p.68",
+          "prompt": "Which suspension should be avoided in two voices?",
+          "options": [
+            "2-1, since the resolution is heard with the held note in the same octave",
+            "7-6, since the seventh is the sharpest dissonance in the style",
+            "4-3, since the fourth is a dissonance in two voices",
+            "9-8 with a major ninth, since it ends on a perfect octave"
+          ],
+          "answer": 0,
+          "explanation": "In 2-1 the note of resolution is heard together with the suspended note at the same pitch. In 9-8 they are an octave apart, which is acceptable (less so with a minor ninth). The 3-4 and 5-4 suspensions are also avoided, because they resolve to a perfect fourth.",
+          "taught": [
+            "12.2"
+          ],
+          "rules": [
+            "TN4.SUSP.AVOIDED"
+          ]
+        },
+        {
+          "id": "ST6-08",
+          "kennanItem": 7,
+          "pages": "p.68",
+          "prompt": "Why is a suspension that resolves to a perfect fourth (such as 5-4) avoided in two voices?",
+          "options": [
+            "A fourth cannot be a chord interval in two voices, so it is no real resolution",
+            "The resolution makes parallel octaves with the note before it",
+            "Its dissonance can only be heard properly with three voices",
+            "The suspended note is a consonance, so nothing resolves"
+          ],
+          "answer": 0,
+          "explanation": "A suspension must resolve to an essential interval, and in two voices the perfect fourth is not one.",
+          "taught": [
+            "12.2"
+          ],
+          "rules": [
+            "TN4.SUSP.AVOIDED"
+          ]
+        },
+        {
+          "id": "ST6-09",
+          "kennanItem": 7,
+          "pages": "p.68",
+          "prompt": "Of the two suspensions that resolve to a fifth, which is really usable?",
+          "options": [
+            "6-5",
+            "4-5",
+            "Both equally",
+            "Neither"
+          ],
+          "answer": 0,
+          "explanation": "Fifths are rare on the beat anyway. In 4-5 the two perfect intervals side by side make the bare, thirdless sound even barer, so only 6-5 is really usable.",
+          "taught": [
+            "12.2"
+          ],
+          "rules": [
+            "TN4.SUSP.FOUR_FIVE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ST-K11",
+      "title": "Self-test: chapter 11",
+      "kennanPage": "pp.162-163",
+      "chapters": [
+        11
+      ],
+      "lesson": "14.6",
+      "coverage": "KEN.11.ST",
+      "questions": [
+        {
+          "id": "ST11-01",
+          "kennanItem": 1,
+          "pages": "pp.145, 149",
+          "prompt": "What is gained by writing in three voices rather than two or four?",
+          "options": [
+            "Fuller harmony than two voices, clearer lines than four",
+            "Dissonance is no longer needed to make the music move",
+            "Parallel fifths become acceptable between the inner voices",
+            "No given voice is needed, so every line is free"
+          ],
+          "answer": 0,
+          "explanation": "Three voices can sound a complete triad, which two cannot, and each line is still easy to follow, more so than in four. Much music, reduced to its skeleton, turns out to be in three voices.",
+          "taught": [
+            "14.1"
+          ],
+          "rules": []
+        },
+        {
+          "id": "ST11-02",
+          "kennanItem": 2,
+          "pages": "pp.152-153",
+          "prompt": "In three voices, which two voices give a suspension its figures (such as 4-3)?",
+          "options": [
+            "The bass and the voice with the suspension (outer voices if the bass holds it)",
+            "The two upper voices, whichever of them holds the suspension",
+            "The voice with the suspension and the voice lying nearest to it",
+            "Always the top voice and the middle voice, as in two voices"
+          ],
+          "answer": 0,
+          "explanation": "The figures are counted from the bass, as in figured bass. When the bass itself holds the suspension, the figures are read between the outer voices.",
+          "taught": [
+            "14.2"
+          ],
+          "rules": [
+            "SU.FIGURE"
+          ]
+        },
+        {
+          "id": "ST11-03",
+          "kennanItem": 3,
+          "pages": "p.154",
+          "prompt": "When a suspension lasts more than one beat, on which kind of beat must the suspended note fall?",
+          "options": [
+            "A strong beat",
+            "A weak beat",
+            "Either kind",
+            "The last beat of the bar"
+          ],
+          "answer": 0,
+          "explanation": "A suspension longer than a beat puts its dissonance on the strong beat. Suspensions that resolve within a beat may come on any beat.",
+          "taught": [
+            "12.2",
+            "14.2"
+          ],
+          "rules": []
+        },
+        {
+          "id": "ST11-04",
+          "kennanItem": 4,
+          "pages": "p.156",
+          "prompt": "Why is the third of a triad seldom left out in three voices?",
+          "options": [
+            "It shows whether the chord is major or minor",
+            "It is the root of the chord",
+            "Leaving it out always makes parallel octaves",
+            "It must always be in the bass"
+          ],
+          "answer": 0,
+          "explanation": "Without its third a chord loses its colour and sounds bare, so three-note sonorities with no third are avoided. The root is normally present too; the fifth is the member that goes.",
+          "taught": [
+            "14.1"
+          ],
+          "rules": [
+            "TN3.CHORD.NO_THIRD"
+          ]
+        },
+        {
+          "id": "ST11-05",
+          "kennanItem": 5,
+          "pages": "p.157",
+          "prompt": "When three voices imply a seventh chord, which member is normally left out?",
+          "options": [
+            "The fifth",
+            "The root",
+            "The third",
+            "The seventh"
+          ],
+          "answer": 0,
+          "explanation": "The fifth adds least to the chord's quality. The third is left out only rarely, and never both third and fifth. A V7 without its root sounds as a vii° chord.",
+          "taught": [
+            "14.1"
+          ],
+          "rules": [
+            "TN3.SEVENTH.NO_THIRD",
+            "TN3.SEVENTH.BARE"
+          ]
+        },
+        {
+          "id": "ST11-06",
+          "kennanItem": 6,
+          "pages": "p.158",
+          "prompt": "When is a diminished fifth moving to a perfect fifth acceptable in three-voice note against note?",
+          "options": [
+            "Between the two upper voices, not involving the bass",
+            "Between the outer voices at a cadence",
+            "Anywhere, if both voices move by step",
+            "Never"
+          ],
+          "answer": 0,
+          "explanation": "Between the upper voices the d5 to P5 is acceptable; between the outer voices it is not.",
+          "taught": [
+            "14.1"
+          ],
+          "rules": [
+            "TN.PERFECT.DIM_TO_PERFECT"
+          ]
+        },
+        {
+          "id": "ST11-07",
+          "kennanItem": 7,
+          "pages": "p.156",
+          "prompt": "When is a doubled fifth or doubled third acceptable in three-voice note against note?",
+          "options": [
+            "When the lines call for it, usually with the outer voices in stepwise contrary motion",
+            "Only in the final chord, where the tonic may be doubled in any member",
+            "Whenever the root of the chord is in the bass, whatever the motion",
+            "Never: in three voices the root is the only member that may be doubled"
+          ],
+          "answer": 0,
+          "explanation": "The normal three-voice chord has root, third and fifth, or a doubled root. Good voice leading sometimes needs a doubled third, or a doubled fifth with the root left out; most such cases come with stepwise contrary motion in the outer voices. A tripled third or fifth is avoided.",
+          "taught": [
+            "14.1"
+          ],
+          "rules": [
+            "TN3.CHORD.DOUBLED_FIFTH",
+            "TN3.CHORD.DOUBLED_THIRD"
+          ]
+        },
+        {
+          "id": "ST11-08",
+          "kennanItem": 8,
+          "pages": "p.157",
+          "prompt": "Why is a fourth between voices treated differently in three voices?",
+          "options": [
+            "Between the upper voices the bass can complete the chord, so it is stable; above the bass it is not",
+            "In three voices the fourth is a consonance against every voice, the bass included",
+            "In three voices the fourth is forbidden between any two voices, even briefly",
+            "Three-voice exercises are written in the modes, where the fourth is a consonance"
+          ],
+          "answer": 0,
+          "explanation": "In two voices the perfect fourth could not stand as a chord interval. In three, the lower voice can supply the root (as in a 6/3 chord), so a fourth between the upper voices is fine. A fourth above the bass still sounds unstable.",
+          "taught": [
+            "14.1"
+          ],
+          "rules": []
+        }
+      ]
+    }
+  ]
+}

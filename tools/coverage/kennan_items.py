@@ -183,8 +183,9 @@ ITEMS = [
          title="Assignment: error detection, 1:1 (Workbook p.2)", pre=["KWB.002"]),
     dict(id="KEN.03.A3", ch=3, pp="33", kind="assignment", status="missing",
          title="Assignment: comment analytically on two-voice music", gap="Analysis; see KEN.03.15."),
-    dict(id="KEN.03.ST", ch=3, pp="34", kind="self-test", status="missing",
-         title="Self-test questions on chapters 2-3", gap="No quiz type for conceptual questions; Learn has interval and motion drills only."),
+    dict(id="KEN.03.ST", ch=3, pp="34", kind="self-test", status="partial",
+         title="Self-test questions on chapters 2-3", docs=["docs/self-tests.md"], fixtures=["fixtures/self-tests.json"], q=["Q280", "Q283"],
+         gap="Ten questions of our own specified (multiple choice, marked, Q280); not yet in the app."),
 
     # ------------------------------------------------------------------ chapter 4
     dict(id="KEN.04.01", ch=4, pp="35-36", kind="concept", status="full",
@@ -298,7 +299,9 @@ ITEMS = [
     dict(id="KEN.06.A8", ch=6, pp="78", kind="assignment", status="missing",
          title="Assignment: read chapter 19 and write 2:1, 3:1 and 4:1 counterpoints to a passacaglia theme",
          pre=["KEN.19.01", "KEN.06.01", "KEN.06.02"], gap="Repeating-bass exercise type missing (M3)."),
-    dict(id="KEN.06.ST", ch=6, pp="78", kind="self-test", status="missing", title="Self-test questions on chapters 4-6"),
+    dict(id="KEN.06.ST", ch=6, pp="78", kind="self-test", status="partial", title="Self-test questions on chapters 4-6",
+         docs=["docs/self-tests.md"], fixtures=["fixtures/self-tests.json"], q=["Q280", "Q283"],
+         gap="Nine questions of our own specified (multiple choice, marked, Q280); not yet in the app."),
 
     # ------------------------------------------------------------------ chapter 7
     dict(id="KEN.07.01", ch=7, pp="79-83", kind="concept", status="missing",
@@ -390,7 +393,9 @@ ITEMS = [
     dict(id="KEN.11.07", ch=11, pp="162", kind="exercise", status="missing",
          title="A three-voice version of a four-part harmonization (top voice kept)",
          q=["Q129"], pre=["KEN.15.04"], gap="Needs four-voice input; owner to decide whether a Bach four-part setting may be the given model (voice-count rule)."),
-    dict(id="KEN.11.ST", ch=11, pp="162-163", kind="self-test", status="missing", title="Self-test on three-voice counterpoint"),
+    dict(id="KEN.11.ST", ch=11, pp="162-163", kind="self-test", status="partial", title="Self-test on three-voice counterpoint",
+         docs=["docs/self-tests.md"], fixtures=["fixtures/self-tests.json"], q=["Q280", "Q283"],
+         gap="Eight questions of our own specified (multiple choice, marked, Q280); not yet in the app."),
 
     # ------------------------------------------------------------------ chapter 12
     dict(id="KEN.12.01", ch=12, pp="164-169", kind="exercise", status="missing",
