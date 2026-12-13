@@ -370,6 +370,12 @@ export const lesson124: Lesson = {
         ),
       ],
     },
+    {
+      heading: "Your own 1:1 as the basis",
+      body: [
+        "The Workbook (p.30) chains the stages: write a 1:1, then convert it into quarters, triplets and eighths with the motion shared. In Stage V, choose **Basis: Mine** to rewrite your own finished Stage I on that cantus instead of the given one. It must have no error or warning first. Punctus keeps no answer for your own basis, so the solution button has none to show.",
+      ],
+    },
   ],
   summary: [
     "Keep each beat's basis chord: the bass on its basis note at the beat, the upper voice sounding its basis note in the beat.",

@@ -18,6 +18,7 @@ import { analyseDividedScore, isDivided } from "./tonal/dividedScore";
 import { analyseRhythmScore, isRhythm } from "./tonal/rhythmScore";
 import { analyseMelodyScore, isMelody } from "./tonal/melodyScore";
 import { sequenceFindings } from "./tonal/sequenceScore";
+import { taskFindings } from "./tonal/taskVariety";
 import { checkBasis, parseLine, readBasis } from "./tonal/basis";
 import { analyseThreeScore, isThree, numerals3 } from "./three/score";
 import { analyseFourScore, isFour } from "./four/score";
@@ -243,14 +244,11 @@ function analyseSpecies(score: Score, options: AnalyseOptions): Analysis {
     const t = isSync(score) ? analyseSyncScore(score, profile) : analyseFloridScore(score, profile);
     if (t.unsupported) return { ...base, unsupported: t.unsupported };
     t.findings.push(...sequenceFindings(score, profile));
-    sortAndName(t.findings);
     const labels = "labels" in t ? t.labels : undefined;
-    return {
-      ...base,
-      findings: t.findings,
-      deferred: t.deferred,
-      harmony: labels ?? numerals(t.reading, t.have),
-    };
+    const harmony = labels ?? numerals(t.reading, t.have);
+    t.findings.push(...taskFindings(score, profile, harmony));
+    sortAndName(t.findings);
+    return { ...base, findings: t.findings, deferred: t.deferred, harmony };
   }
   if (score.context?.species === 2) return analyseSecond(score, profile, ENGINE_VERSION);
   if (score.context?.species === 3) return analyseThird(score, profile, ENGINE_VERSION);
@@ -267,14 +265,12 @@ function analyseSpecies(score: Score, options: AnalyseOptions): Analysis {
     if (t.unsupported) return { ...base, unsupported: t.unsupported };
     const built = buildContext(score);
     const have = built.ok ? built.ctx.have : [];
+    // a modulating exercise is read only once complete (rulebook-tonal-modulation.md §8)
+    const harmony =
+      t.labels ?? (score.context?.keys ? have.map(() => null) : numerals(t.reading, have));
+    t.findings.push(...taskFindings(score, profile, harmony));
     sortAndName(t.findings);
-    return {
-      ...base,
-      findings: t.findings,
-      deferred: t.deferred,
-      // a modulating exercise is read only once complete (rulebook-tonal-modulation.md §8)
-      harmony: t.labels ?? (score.context?.keys ? have.map(() => null) : numerals(t.reading, have)),
-    };
+    return { ...base, findings: t.findings, deferred: t.deferred, harmony };
   }
   const built = buildContext(score);
   if (!built.ok) return { ...base, unsupported: built.problem };

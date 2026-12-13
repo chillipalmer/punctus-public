@@ -169,6 +169,18 @@ export interface ExerciseContext {
    * notes on which a phrase inside the exercise ends, shown as a breath mark over the cantus.
    */
   phrases?: number[];
+  /**
+   * A chorale tune as the cantus (rulebook-tonal-task-variety.md §5), with `rhythm`: the 1-based
+   * beats on which a fermata note is struck. The motion may pause there; each but the last ends an
+   * interior phrase (TN.CAD.INTERIOR).
+   */
+  fermatas?: number[];
+  /** Imply an altered harmony at these 1-based beats, marked * over the cantus (Workbook p.15;
+   * rulebook-tonal-task-variety.md §4, TV.MARKED.ALTERED). With `chromatic`. */
+  marks?: number[];
+  /** Elaborate a 1:1 (rulebook-tonal-task-variety.md §2, TV.ELABORATE.FRAME), with a florid
+   * exercise: the 1:1 counterpoint, one pitch a beat, from Punctus or the student's own work. */
+  elaborate?: { frame: string[]; origin: "punctus" | "own" };
   /** Mixed values (rulebook-three-voice-mixed.md, Fux Fig.134), with species 3: the voice in half
    * notes; `movingVoiceId` is then the voice in quarters and the third is the cantus. */
   halvesVoiceId?: VoiceId;

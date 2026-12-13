@@ -14,7 +14,7 @@ import { PROFILES } from "../counterpoint/profiles";
 import type { Score } from "../model/types";
 import type { CantusEntry } from "./cantus";
 import { counterpointExercise, type Position } from "./exercises";
-import { parsePitch, type Pitch } from "../music/pitch";
+import { midi, parsePitch, pitchName, type Pitch } from "../music/pitch";
 
 export const KENNAN_PROFILE = "kennan-tonal-1to1";
 
@@ -92,6 +92,27 @@ const phrasedOriginal = (
   name: `Punctus ${id.replace("kennan-", "").toUpperCase()} (two phrases), ${key}, ${metre}`,
   source: "Original (Punctus), after Kennan's interior cadences (Counterpoint pp.28-29)",
   phrases: [phrase],
+});
+
+/**
+ * A diatonic cantus with a beat marked * (Workbook p.15; rulebook-tonal-task-variety.md §4): the
+ * student implies an altered harmony there, usually a secondary dominant of the next chord. The
+ * cantus is one of K1-K10; the mark is placed where Punctus keeps a clean answer.
+ */
+const markedOriginal = (
+  id: string,
+  key: string,
+  metre: string,
+  cf: string,
+  side: Position,
+  marks: readonly number[],
+): CantusEntry => ({
+  ...original(id, key, metre, cf, side),
+  name: `Punctus ${id.replace("kennan-", "").replace(/m$/, "").toUpperCase()} (marked *), ${key}, ${metre}`,
+  source:
+    "Original (Punctus), in the form of Kennan's Workbook p.15 (imply an altered harmony at the points marked *)",
+  chromatic: true,
+  marks,
 });
 
 /**
@@ -296,6 +317,44 @@ export const KENNAN_LIBRARY: readonly CantusEntry[] = [
     "E3 B2 C3 A2 | B2 D3 G2 E3 | C3 A2 B2 G2 | A2 C3 F#2 B2 | E2",
     "above",
   ),
+  // marked * (rulebook-tonal-task-variety.md §4): K cantus with one beat where an altered harmony
+  // is implied; the kept answer is fixtures/tonal-task-variety.json TV-MARK-*
+  markedOriginal("kennan-k1m", "C major", "4/4", "E5 D5 C5 G4 | A4 F4 G4 B4 | C5", "below", [5]),
+  markedOriginal("kennan-k3m", "G major", "2/2", "D3 | G2 B2 | C3 E3 | A2 D3 | G2", "above", [3]),
+  markedOriginal("kennan-k4m", "F major", "4/2", "A4 C5 Bb4 A4 | G4 F4 D4 E4 | F4", "below", [7]),
+  markedOriginal("kennan-k5m", "G major", "4/4", "G2 C3 B2 E3 | C3 A2 D3 D3 | G2", "above", [4]),
+  markedOriginal(
+    "kennan-k6m",
+    "D major",
+    "3/4",
+    "F#4 A4 G4 | B4 A4 G4 | F#4 G4 E4 | D4",
+    "below",
+    [7],
+  ),
+  markedOriginal(
+    "kennan-k7m",
+    "Bb major",
+    "3/4",
+    "D5 C5 Bb4 | Eb5 D5 C5 | F4 G4 A4 | Bb4",
+    "below",
+    [8],
+  ),
+  markedOriginal(
+    "kennan-k8m",
+    "F major",
+    "4/4",
+    "C5 | A4 G4 F4 Bb4 | A4 D5 C5 Bb4 | A4 Bb4 G4 E4 | F4",
+    "below",
+    [2],
+  ),
+  markedOriginal(
+    "kennan-k10m",
+    "E major",
+    "2/2",
+    "E3 G#3 | A3 F#3 | G#3 C#3 | A2 B2 | E3",
+    "above",
+    [2],
+  ),
 ];
 
 /**
@@ -415,6 +474,7 @@ export function kennanExercise(e: CantusEntry, position: Position, ratio: Kennan
       ...(e.chromatic ? { chromatic: true } : {}),
       ...(e.keys ? { keys: e.keys.join(">") } : {}),
       ...(e.phrases ? { phrases: [...e.phrases] } : {}),
+      ...(e.marks ? { marks: [...e.marks] } : {}),
     });
     const r = RANGES[position];
     score = {
@@ -444,6 +504,9 @@ export function kennanExercise(e: CantusEntry, position: Position, ratio: Kennan
   const phraseText = e.phrases?.length
     ? ` The cantus has two phrases: where the breath mark ends the first (beat ${e.phrases.join(", ")}), make a cadence, V–I, V–vi or a half cadence on V, and keep the counterpoint moving through it.`
     : "";
+  const markText = e.marks?.length
+    ? ` Beat ${e.marks.join(" and ")} is marked *: imply an altered harmony there, in most cases a secondary dominant of the next chord (a raised note often works as its third, a lowered one as its seventh).`
+    : "";
   const chromaticText = e.keys
     ? ` Modulate from ${plan.join(" to ")}: turn to each new key through a pivot chord the two keys share (I in C = IV in G), let the new key sound a note the old one lacks, and confirm it with a cadence, V to I. Applied chords are allowed as in the chromatic exercises; Punctus reads the keys once every beat is filled.`
     : e.chromatic
@@ -454,7 +517,7 @@ export function kennanExercise(e: CantusEntry, position: Position, ratio: Kennan
     profile: ref,
     context: {
       ...(score.context as NonNullable<Score["context"]>),
-      instructions: { text: text + phraseText + chromaticText },
+      instructions: { text: text + phraseText + markText + chromaticText },
       provenance: { origin: "curated", sourceCitation: e.source },
     },
   };
@@ -595,6 +658,15 @@ export const KENNAN_CHROMATIC_ANSWERS: Readonly<Record<string, string>> = {
   "kennan-kc8-above": "F4 Ab4 G4 Bb4 A4 G4 A4 Bb4 A4 G4 D4 F4 D4",
   "kennan-kc9-below": "Bb3 A3 G3 F3 Eb3 Bb3 Ab3 A3 F#3 E3 F#3 D3 G3",
   "kennan-kc10-below": "A3 B3 B#3 C#4 B3 E3 F#3 D3 E3 A3",
+  // marked * (fixtures/tonal-task-variety.json TV-MARK-*)
+  "kennan-k1m-below": "E3 F3 C3 E3 C#3 D3 E3 G3 C3",
+  "kennan-k3m-above": "A3 G3 F3 E3 G3 C4 A3 G3",
+  "kennan-k4m-below": "F3 C3 D3 C3 Bb2 A2 B2 C3 F2",
+  "kennan-k5m-above": "D4 E4 G3 G#3 A3 C4 B3 A3 B3",
+  "kennan-k6m-below": "D4 C#4 B3 G3 A3 B3 D#3 E3 A3 D3",
+  "kennan-k7m-below": "D3 Eb3 G3 A3 Bb3 A3 Bb3 E3 F3 Bb3",
+  "kennan-k8m-below": "E3 F#3 G3 A3 G3 F3 Bb3 A3 Bb3 C4 D4 Bb3 C4 F3",
+  "kennan-k10m-above": "B4 D5 C#5 D#5 D#4 E4 F#4 D#4 E4",
 };
 
 /**
@@ -638,6 +710,92 @@ export const KENNAN_SYNC_ANSWERS: Readonly<Record<string, string>> = {
 };
 
 /**
+ * Elaborate a 1:1 into 2:1 (Kennan pp.46-48, Workbook p.19; rulebook-tonal-task-variety.md §2):
+ * the kept answer for the Punctus frame (the given 1:1, KENNAN_BASES) of each cantus where one
+ * was found (fixtures/tonal-task-variety.json, TV-ELAB-*), one pitch per position of the line.
+ */
+export const KENNAN_ELABORATE_ANSWERS: Readonly<Record<string, string>> = {
+  "kennan-k1-below-e2-punctus": "E3 C3 F3 A3 C3 F3 E3 G3 F3 E3 A3 F3 E3 D3 G3 D3 C3",
+  "kennan-k2-above-e2-punctus": "E4 G#4 A4 B4 C5 D5 B4 F#4 A4 G#4 B4 F#4 A4 G#4 B4 A4 G#4 F#4 A4",
+  "kennan-k4-below-e2-punctus": "F3 D3 C3 E3 D3 F3 C3 D3 Bb2 G2 A2 G2 Bb2 A2 C3 G2 F2",
+  "kennan-k9-below-e2-punctus":
+    "G3 F#3 A3 Bb3 G3 F#3 A3 C4 Bb3 A3 G3 Bb3 C4 A3 Bb3 C4 A3 G3 Bb3 D4 C4 Bb3 D4 A3 G3",
+};
+
+/** The side the given 1:1 of a metred cantus is on (the side of its Stage I answer). */
+export function baseSide(e: CantusEntry): Position | null {
+  const b = KENNAN_BASES[e.id];
+  if (!b) return null;
+  const cf = e.cf
+    .split(/[\s|]+/)
+    .filter(Boolean)
+    .map(parsePitch);
+  const lo = b.split(" ").map(parsePitch);
+  return midi(lo[0] as Pitch) > midi(cf[0] as Pitch) ? "above" : "below";
+}
+
+/** Is the Punctus frame of this cantus offered for elaboration on this side? */
+export const elaborateOffered = (e: CantusEntry, side: Position): boolean =>
+  `${e.id}-${side}-e2-punctus` in KENNAN_ELABORATE_ANSWERS;
+
+/**
+ * Elaborate a 1:1 frame into 2:1: the Stage II exercise with the frame's notes entered, and
+ * locked, on the beats; the student fills the notes between (TV.ELABORATE.FRAME checks the frame
+ * is kept).
+ */
+export function elaborateTonalExercise(
+  e: CantusEntry,
+  position: Position,
+  frame: readonly Pitch[],
+  origin: "punctus" | "own",
+): Score {
+  const base = kennanExercise(e, position, 2);
+  const id = `${e.id}-${position}-e2-${origin}`;
+  const voices = base.voices.map((v) =>
+    v.role !== "counterpoint"
+      ? v
+      : {
+          ...v,
+          events: v.events.map((x, i) => {
+            const p = i % 2 === 0 ? frame[i / 2] : undefined;
+            return p
+              ? {
+                  id: x.id,
+                  onset: x.onset,
+                  duration: x.duration,
+                  locked: true,
+                  kind: "note" as const,
+                  pitch: p,
+                  tieToNext: false,
+                }
+              : x;
+          }),
+        },
+  );
+  const context = base.context as NonNullable<Score["context"]>;
+  const whose =
+    origin === "own"
+      ? "your own note-against-note counterpoint"
+      : "a note-against-note counterpoint";
+  return {
+    ...base,
+    id,
+    title: `Elaborate into 2:1 ${position}, ${e.name}`,
+    voices,
+    context: {
+      ...context,
+      exerciseId: id,
+      elaborate: { frame: frame.map(pitchName), origin },
+      instructions: {
+        text:
+          `The notes on the beats are ${whose} ${position} the cantus, in ${keyText(e)}. Elaborate it into two notes against one: ` +
+          "add a note after each beat, a passing tone, a neighbour or a leap to another tone of the beat's chord, so that the line moves on to the next frame note (Kennan pp.46-48). Watch for parallel fifths and octaves the new notes make, or keep from the frame, and for too many arpeggios.",
+      },
+    },
+  };
+}
+
+/**
  * The kept answer of a tonal florid or syncopated exercise, if it has one, one pitch per position
  * of the line (a syncopated note counts twice: where it enters and where it is tied over).
  */
@@ -652,6 +810,7 @@ export function floridAnswer(score: Score): Pitch[] | null {
   }
   const line =
     KENNAN_FLORID_ANSWERS[id] ??
+    KENNAN_ELABORATE_ANSWERS[id] ??
     KENNAN_CHROMATIC_ANSWERS[id] ??
     KENNAN_MODULATION_ANSWERS[id] ??
     SEQUENCE_ANSWERS[id];
@@ -823,12 +982,13 @@ function dividedExercise(
   position: Position,
   stage: DividedStage,
   ref: { id: string; version: string },
+  own?: string,
 ): Score {
-  const basis = KENNAN_BASES[e.id];
+  const basis = own ?? KENNAN_BASES[e.id];
   if (!e.metre || !basis) throw new RangeError(`${e.id}: no basis for divided activity`);
   const pulse = Number(stage.slice(3));
   const cptBars = rebar(e.cf, basis);
-  const id = `${e.id}-${position}-${stage}`;
+  const id = `${e.id}-${position}-${stage}${own ? "-own" : ""}`;
   const score = dividedFixtureToScore({
     id,
     description: `Divided activity, ${e.name}`,
@@ -839,7 +999,7 @@ function dividedExercise(
     cfPosition: position === "above" ? "lower" : "upper",
   });
   const text =
-    `Here is a note-against-note setting in ${keyText(e)}. Rewrite it in ${PULSE_TEXT[stage]}, with the motion shared between the voices as you like: ` +
+    `Here is ${own ? "your own" : "a"} note-against-note setting in ${keyText(e)}. Rewrite it in ${PULSE_TEXT[stage]}, with the motion shared between the voices as you like: ` +
     "keep each beat's notes (the bass on the beat), decorate them with chord tones, passing and neighbour tones, and let neither voice stop while the other rests. Choose a note's value with the value buttons; switch voices with V.";
   return {
     ...score,
@@ -850,6 +1010,21 @@ function dividedExercise(
       provenance: { origin: "curated", sourceCitation: e.source },
     },
   };
+}
+
+/**
+ * Convert your own 1:1 (Workbook p.30; rulebook-tonal-task-variety.md §3): divided activity on
+ * the student's finished Stage I counterpoint as the basis. There is no kept answer.
+ */
+export function dividedOwnExercise(
+  e: CantusEntry,
+  position: Position,
+  stage: DividedStage,
+  basis: readonly Pitch[],
+): Score {
+  const profile = PROFILES[KENNAN_PROFILE];
+  const ref = { id: KENNAN_PROFILE, version: profile?.version ?? "" };
+  return dividedExercise(e, position, stage, ref, basis.map(pitchName).join(" "));
 }
 
 /**

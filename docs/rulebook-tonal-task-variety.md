@@ -103,9 +103,9 @@ Where the cantus itself has a chromatic note ("where chromatic inflections occur
 
 ## 8. Exercises (for the app)
 
-* **Elaborate a 1:1** (tonal "Elaborate a frame" task, now on): Stage II 2:1 or 3:1, Stage III 4:1. The frame: the kept 1:1 setting of the cantus, or the student's own finished Stage I work. The frame is shown in small notes beside the cantus; TV.ELABORATE.FRAME is added to the checks. Kept answers for the given frames (section 9).
-* **Convert your own 1:1** (Stage V, divided activity): the basis is the student's own Stage I work on that cantus, at 2, 3 or 4 notes a beat.
-* **Imply altered harmonies**: Stage I and II on original diatonic cantus with marked beats, the marks shown as * over the cantus.
+* **Elaborate a 1:1** (tonal "Elaborate a frame" task, now on): into 2:1. The frame is the given 1:1 (KENNAN_BASES) where a kept elaboration exists (K1, K2, K4, K9), or the student's own finished Stage I on that cantus, which must have no error or warning (TV.CHAIN.FRAME) and must leave a clean 2:1 (checked by the solver before the exercise opens). The frame's notes are entered and locked on the beats, as in the modal elaborate exercise, so the student writes the notes between; TV.ELABORATE.FRAME is in the checks for an unlocked frame. 3:1 and 4:1 elaborations are left for later.
+* **Convert your own 1:1** (Stage V, divided activity, "Basis: Mine"): the basis is the student's own clean Stage I work on that cantus, at 2, 3 or 4 notes a beat. There is no kept answer for an own basis.
+* **Imply altered harmonies**: Stage I on eight original diatonic cantus (K1, K3-K8, K10) with one marked beat each, the mark shown as * over the cantus, each with a kept answer.
 * **Chorale tunes**: 2:1 below two phrases of four tunes (*Nun lob, mein Seel, den Herren*, Kugelmann 1540; *Nun danket alle Gott*, Crüger 1647; *Werde munter, mein Gemüte*, Schop 1642; *Jesus, meine Zuversicht*, Crüger 1653), fermatas shown, in the freer-rhythm group, each with a kept answer.
 * A paragraph each in the Stage II, V and chromatic lessons.
 

@@ -26,7 +26,13 @@ import {
 } from "../library/sequences";
 import { counterpointExercise, speciesExercise } from "../library/exercises";
 import {
+  baseSide,
   dividedOffered,
+  dividedOwnExercise,
+  type DividedStage,
+  elaborateOffered,
+  elaborateTonalExercise,
+  KENNAN_BASES,
   tiesExercise,
   tiesOffered,
   floridRatios,
@@ -63,7 +69,9 @@ import type { Pitch } from "../music/pitch";
 import type { ProfileRef, Score } from "../model/types";
 import { passageText } from "../counterpoint/link";
 import { counterpointLine, withLine } from "../counterpoint/solver";
-import { ORDINAL_NAME, parseElaborate, prepareElaborate } from "./elaborate";
+import { analyse } from "../counterpoint/analysis";
+import { parsePitch } from "../music/pitch";
+import { elaborateSource, ORDINAL_NAME, parseElaborate, prepareElaborate } from "./elaborate";
 import type { Step } from "../music/pitch";
 import type { Finding } from "../counterpoint/types";
 import { Cancelled, run } from "../solver/client";
@@ -239,6 +247,12 @@ const FRAME_LABEL: Record<FrameOrigin, string> = {
   punctus: "A first species Punctus writes",
 };
 
+const TONAL_FRAME_LABEL: Record<FrameOrigin, string> = {
+  fux: "",
+  own: "My finished Stage I (1:1)",
+  punctus: "The given 1:1",
+};
+
 const PASSAGE_LABEL: Record<PassageOrigin, string> = {
   fux: "Fux's figures",
   punctus: "A line Punctus writes",
@@ -351,6 +365,8 @@ export function ExercisePicker({
   );
   const [pulse, setPulse] = useState<Pulse>(initial?.pulse ?? 2);
   const [susp, setSusp] = useState<Susp>(initial?.susp ?? "off");
+  // Stage V: convert the given 1:1, or the student's own finished Stage I (Workbook p.30)
+  const [ownBasis, setOwnBasis] = useState(false);
   // three voices, note against note, under the profiles that judge them
   const threeOk = profile !== undefined && judgesThree(profile.id);
   // four voices after Fux (modal only)
@@ -417,11 +433,17 @@ export function ExercisePicker({
         ? tonal && k3 !== "1:1"
           ? kennan3Stages(e.id).includes(k3)
           : threeOffered(e, profile?.id).length > 0
-        : tonal && (kind === "spot" || kind === "reduce")
-          ? drillOffered(e, drillStageOf(species, ternary) ?? 1)
-          : florid
-            ? floridOffered(e, ratioOf(species, ternary, pulse))
-            : !tonal || oneToOneOffered(e, e.kennan?.[0] ?? "above"),
+        : tonal && kind === "elaborate"
+          ? e.metre !== undefined &&
+            KENNAN_BASES[e.id] !== undefined &&
+            !e.chromatic &&
+            !e.marks &&
+            !e.rhythm
+          : tonal && (kind === "spot" || kind === "reduce")
+            ? drillOffered(e, drillStageOf(species, ternary) ?? 1)
+            : florid
+              ? floridOffered(e, ratioOf(species, ternary, pulse))
+              : !tonal || oneToOneOffered(e, e.kennan?.[0] ?? "above"),
   );
   const elab = initial?.kind === "elaborate" ? parseElaborate(initial.source) : null;
   const red = initial?.kind === "reduce" ? parseReduce(initial.source) : null;
@@ -435,7 +457,7 @@ export function ExercisePicker({
   const [position, setPosition] = useState<Position>(
     elab?.position ?? red?.position ?? (initial?.kind === "below" ? "below" : "above"),
   );
-  const [origin, setOrigin] = useState<FrameOrigin>(elab?.origin ?? "fux");
+  const [origin, setOrigin] = useState<FrameOrigin>(elab?.origin ?? (tonal ? "punctus" : "fux"));
   const [figure, setFigure] = useState<string>(red?.figure ?? REDUCIBLE[0]?.id ?? "");
   const [passageFrom, setPassageFrom] = useState<PassageOrigin>(
     red?.origin ?? (tonal ? "punctus" : "fux"),
@@ -502,7 +524,90 @@ export function ExercisePicker({
     }
   };
 
+  /**
+   * Elaborate a 1:1 into 2:1 (rulebook-tonal-task-variety.md §2): the given 1:1 where Punctus
+   * keeps an answer, or the student's own finished Stage I, which must have no error or warning
+   * (TV.CHAIN.FRAME) and must leave a clean 2:1 possible.
+   */
+  const loadTonalElaborate = async (cantusId: string, pos: Position, from: FrameOrigin) => {
+    setMessage(null);
+    const e = findCantus(cantusId);
+    if (!e) return;
+    const o = from === "own" ? "own" : "punctus";
+    if (o !== from) setOrigin(o);
+    let frame: Pitch[] | null;
+    if (o === "punctus") {
+      const side = baseSide(e);
+      if (!elaborateOffered(e, pos)) {
+        setMessage(
+          side && side !== pos
+            ? `The given 1:1 on this cantus is ${side} it. Choose ${side === "above" ? "Above" : "Below"}, or elaborate your own Stage I.`
+            : "Punctus keeps no 2:1 elaboration of the given 1:1 on this cantus yet. Choose another cantus, or elaborate your own Stage I.",
+        );
+        return;
+      }
+      frame = (KENNAN_BASES[e.id] ?? "").split(" ").map(parsePitch);
+    } else {
+      const own = ownFinished ? await ownFinished(kennanExercise(e, pos, 1).id) : null;
+      const raw = own ? counterpointLine(own) : null;
+      frame = raw?.every((p): p is Pitch => p !== null) ? raw : null;
+      if (!own || !frame) {
+        setMessage(
+          `You have not finished a note-against-note (Stage I) counterpoint ${pos} this cantus yet. Write one first, or choose the given 1:1.`,
+        );
+        return;
+      }
+      if (analyse(own).findings.some((f) => f.severity === "error" || f.severity === "warning")) {
+        setMessage(
+          "Your Stage I counterpoint on this cantus still has an error or a warning. Correct it first: an elaboration keeps the faults of its frame (Kennan p.48).",
+        );
+        return;
+      }
+    }
+    const score = elaborateTonalExercise(e, pos, frame, o);
+    if (o === "own") {
+      setBusy("Checking that your 1:1 can be elaborated…");
+      try {
+        const r = await run({ kind: "solutions", score, count: 1 });
+        if (r.solutions.length === 0) {
+          setMessage(
+            "Punctus found no 2:1 that keeps every note of your 1:1 without an error, so this one is not offered. Try another 1:1, or the given one.",
+          );
+          return;
+        }
+      } catch (err) {
+        if (!(err instanceof Cancelled)) setMessage("Something went wrong checking the frame.");
+        return;
+      } finally {
+        setBusy(null);
+      }
+    }
+    onLoad({ score, kind: "elaborate", source: elaborateSource(e.id, pos, o) });
+  };
+
+  /** Stage V on the student's own finished Stage I (TV.CHAIN.FRAME: it must be clean first). */
+  const loadOwnDivided = async (e: CantusEntry, side: Position, stage: DividedStage) => {
+    setMessage(null);
+    const own = ownFinished ? await ownFinished(kennanExercise(e, side, 1).id) : null;
+    const raw = own ? counterpointLine(own) : null;
+    const line = raw?.every((p): p is Pitch => p !== null) ? raw : null;
+    if (!own || !line) {
+      setMessage(
+        `You have not finished a note-against-note (Stage I) counterpoint ${side} this cantus yet. Write one first, or convert the given 1:1.`,
+      );
+      return;
+    }
+    if (analyse(own).findings.some((f) => f.severity === "error" || f.severity === "warning")) {
+      setMessage(
+        "Your Stage I counterpoint on this cantus still has an error or a warning. Correct it first: a conversion keeps the faults of its basis (Kennan p.48).",
+      );
+      return;
+    }
+    onLoad({ score: dividedOwnExercise(e, side, stage, line), kind: side, source: e.id });
+  };
+
   const loadElaborate = async (cantusId: string, pos: Position, from: FrameOrigin, sp: Species) => {
+    if (tonal) return loadTonalElaborate(cantusId, pos, from);
     setMessage(null);
     const e = findCantus(cantusId);
     const target: FloridSpecies = sp === 1 ? 2 : sp;
@@ -750,7 +855,7 @@ export function ExercisePicker({
     if (three && (k === "above" || k === "below")) return loadThree(src);
     if (k === "elaborate") {
       const s = src === GENERATE ? (offered[0]?.id ?? "") : src;
-      if (sp === 1) setSpecies(2);
+      if (sp === 1 && !tonal) setSpecies(2);
       return loadElaborate(s, position, origin, sp);
     }
     if (k === "reduce" && tonal) {
@@ -868,6 +973,8 @@ export function ExercisePicker({
         onLoad({ score, kind: side, source: src });
         return;
       }
+      if (ownBasis && typeof ratio === "string" && ratio.startsWith("div"))
+        return loadOwnDivided(e, side, ratio as DividedStage);
       onLoad({ score: kennanExercise(e, side, ratio), kind: side, source: src });
       return;
     }
@@ -946,7 +1053,8 @@ export function ExercisePicker({
                     t !== "counterpoint" &&
                     t !== "spot" &&
                     t !== "reduce" &&
-                    t !== "cantus"
+                    t !== "cantus" &&
+                    t !== "elaborate"
                   }
                   checked={t === "counterpoint" ? counterpoint : kind === t}
                   onChange={() => {
@@ -1112,7 +1220,9 @@ export function ExercisePicker({
               ],
               [
                 tonal ? "Historical, whole notes" : "Historical, major and minor",
-                offered.filter((x) => x.origin === "historical" && x.style === "tonal"),
+                offered.filter(
+                  (x) => x.origin === "historical" && x.style === "tonal" && !x.fermatas,
+                ),
               ],
               [
                 tonal ? "Punctus originals, in a metre" : "Punctus originals",
@@ -1121,9 +1231,14 @@ export function ExercisePicker({
                 ),
               ],
               ["Two phrases (Kennan ch. 3)", offered.filter((x) => x.phrases)],
-              ["Chromatic (Kennan ch. 5)", offered.filter((x) => x.chromatic && !x.keys)],
+              [
+                "Chromatic (Kennan ch. 5)",
+                offered.filter((x) => x.chromatic && !x.keys && !x.marks),
+              ],
+              ["Imply altered harmonies at * (Kennan Workbook)", offered.filter((x) => x.marks)],
               ["Modulation (Kennan ch. 5)", offered.filter((x) => x.keys)],
-              ["Freer rhythm (Kennan)", offered.filter((x) => x.rhythm)],
+              ["Freer rhythm (Kennan)", offered.filter((x) => x.rhythm && !x.fermatas)],
+              ["Chorale tunes (Kennan Workbook)", offered.filter((x) => x.fermatas)],
             ].map(([label, entries]) =>
               (entries as typeof offered).length === 0 ? null : (
                 <optgroup key={label as string} label={label as string}>
@@ -1560,6 +1675,43 @@ export function ExercisePicker({
           </div>
         </fieldset>
       )}
+      {tonal && counterpoint && !three && species === 5 && !ternary && (
+        <fieldset className="field ratio" data-testid="basis">
+          <legend className="eyebrow">Basis</legend>
+          <div className="seg">
+            {(
+              [
+                [false, "Given", "The given 1:1"],
+                [true, "Mine", "My finished Stage I (1:1)"],
+              ] as const
+            ).map(([own, short, label]) => (
+              <label key={short} title={label}>
+                <input
+                  type="radio"
+                  name="basis"
+                  value={short}
+                  checked={ownBasis === own}
+                  onChange={() => {
+                    setOwnBasis(own);
+                    const e = findCantus(source);
+                    const side = (e?.kennan?.[0] ?? position) as Position;
+                    if (!e) return;
+                    if (own) void loadOwnDivided(e, side, `div${pulse}` as DividedStage);
+                    else
+                      onLoad({
+                        score: kennanExercise(e, side, `div${pulse}`),
+                        kind: side,
+                        source: e.id,
+                      });
+                  }}
+                />
+                {short}
+                <span className="visually-hidden">{label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
       {tonal && counterpoint && !three && SUSP_CHOICES[stageOf(species, ternary)] && (
         <fieldset className="field ratio" data-testid="suspensions">
           <legend className="eyebrow">Suspensions</legend>
@@ -1699,11 +1851,13 @@ export function ExercisePicker({
                 void loadElaborate(source, position, o, species);
               }}
             >
-              {(Object.keys(FRAME_LABEL) as FrameOrigin[]).map((o) => (
-                <option key={o} value={o}>
-                  {FRAME_LABEL[o]}
-                </option>
-              ))}
+              {(Object.keys(FRAME_LABEL) as FrameOrigin[])
+                .filter((o) => !tonal || o !== "fux")
+                .map((o) => (
+                  <option key={o} value={o}>
+                    {tonal ? TONAL_FRAME_LABEL[o] : FRAME_LABEL[o]}
+                  </option>
+                ))}
             </select>
           </label>
         </>

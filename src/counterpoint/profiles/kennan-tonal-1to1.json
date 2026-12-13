@@ -557,6 +557,14 @@
     "TSQ.ALTERED": {
       "enabled": true,
       "severity": "warning"
+    },
+    "TV.ELABORATE.FRAME": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TV.MARKED.ALTERED": {
+      "enabled": true,
+      "severity": "error"
     }
   }
 }

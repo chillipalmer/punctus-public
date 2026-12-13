@@ -143,6 +143,13 @@ export const lesson111: Lesson = {
         ),
       ],
     },
+    {
+      heading: "Elaborating a 1:1",
+      body: [
+        "Kennan suggests two ways into 2:1: write it directly, or write a **1:1 version first and elaborate it**, adding a passing tone, a neighbour or a leap to another chord tone after each note (pp.46-48). Elaborating keeps the harmony you already chose, but watch the new notes: they can make parallels the 1:1 did not have, and they cannot hide the parallels it had. Too many leaps to chord tones turn the line into arpeggios.",
+        "To practise this, choose **Elaborate a frame**: the notes of a clean 1:1 stand on the beats, locked, and you fill the notes between. The frame can be the given 1:1, or your own finished Stage I on that cantus. Your own must have no error or warning first, since an elaboration keeps the faults of its frame.",
+      ],
+    },
   ],
   summary: [
     "Two notes against each beat, one chord per beat, read from the first consonant chord tone of the beat.",
@@ -455,6 +462,13 @@ export const lesson115: Lesson = {
           [],
           "good",
         ),
+      ],
+    },
+    {
+      heading: "Chorale tunes",
+      body: [
+        "Kennan's Workbook sets chorale tunes as the cantus too (pp.17-26): two phrases of the tune, with its fermatas. A fermata ends a phrase. There the motion may continue or pause, most often it continues (p.17), and a fermata inside the tune wants a cadence in your harmony: V-I, V-vi, or a half cadence on V.",
+        "The **Chorale tunes** group offers four tunes older than Bach: *Nun lob, mein Seel, den Herren*, *Nun danket alle Gott*, *Werde munter, mein Gemüte* and *Jesus, meine Zuversicht*. Each is the tune alone, as it stands in the soprano of one of Bach's settings, and you write a line two notes to the beat below it.",
       ],
     },
   ],

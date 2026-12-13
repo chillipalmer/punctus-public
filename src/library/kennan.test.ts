@@ -68,7 +68,7 @@ describe("tonal stage exercises", () => {
 });
 
 describe("chromatic exercises (rulebook-tonal-chromatic.md §8)", () => {
-  const chromatic = KENNAN_LIBRARY.filter((e) => e.chromatic && !e.keys);
+  const chromatic = KENNAN_LIBRARY.filter((e) => e.chromatic && !e.keys && !e.marks);
   it("are the ten chromatic cantus, each with a kept answer at every florid ratio", () => {
     const ids = Array.from({ length: 10 }, (_, i) => `kennan-kc${i + 1}`);
     expect(chromatic.map((e) => e.id)).toEqual(ids);

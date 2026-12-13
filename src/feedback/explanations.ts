@@ -21,6 +21,7 @@ import { EXPLANATIONS_TND } from "./tonalDivided";
 import { EXPLANATIONS_SU } from "./suspensions";
 import { EXPLANATIONS_TML } from "./tonalMelody";
 import { EXPLANATIONS_TSQ, LICENSED_NOTE } from "./tonalSequence";
+import { EXPLANATIONS_TV } from "./taskVariety";
 import { EXPLANATIONS_T3K } from "./threeKennan";
 import { EXPLANATIONS_3V } from "./three";
 import { EXPLANATIONS_4V } from "./four";
@@ -584,6 +585,7 @@ export const ruleTitle = (id: string): string =>
   EXPLANATIONS_TML[id]?.title ??
   EXPLANATIONS_SU[id]?.title ??
   EXPLANATIONS_TSQ[id]?.title ??
+  EXPLANATIONS_TV[id]?.title ??
   id;
 
 export function explain(
@@ -610,6 +612,9 @@ function explainRule(score: Score, f: Finding): { title: string; text: string; e
   // the suspension exercises' own checks, in any texture (rulebook-tonal-suspensions.md)
   const su = EXPLANATIONS_SU[f.ruleId];
   if (su) return { title: su.title, text: fixArticles(su.message(viewOf(score, f))), ex: su };
+  // the task-variety checks (rulebook-tonal-task-variety.md)
+  const tv = EXPLANATIONS_TV[f.ruleId];
+  if (tv) return { title: tv.title, text: tv.message(viewOf(score, f)), ex: tv };
   if (score.voices.length === 3 || score.voices.length === 4) return explain3(score, f);
   if (score.context?.melody !== undefined) {
     // a single melodic line: findings point at struck notes

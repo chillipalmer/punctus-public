@@ -967,10 +967,11 @@
   "pp": "46-47",
   "ex": "14-16",
   "kind": "technique",
-  "status": "partial",
+  "status": "full",
   "title": "Writing 2:1 by elaborating a 1:1 version (passing tones, leaps to chord tones, not too many arpeggios) or directly",
   "rules": [
-   "TN2.LINE.ARPEGGIO"
+   "TN2.LINE.ARPEGGIO",
+   "TV.ELABORATE.FRAME"
   ],
   "docs": [
    "docs/rulebook-tonal-florid.md",
@@ -980,8 +981,7 @@
   "fixtures": [
    "fixtures/tonal-task-variety.json"
   ],
-  "exercise": "Stage II writes directly; the tonal Elaborate task is switched off in the picker",
-  "gap": "No tonal elaborate-from-1:1 exercise yet (modal one exists, Unit 9).",
+  "exercise": "Stage II writes directly; the tonal Elaborate a frame task elaborates the given 1:1 (K1, K2, K4, K9) or the student's own clean Stage I into 2:1",
   "package": "P6"
  },
  {
@@ -1140,6 +1140,9 @@
   "pp": "56-59",
   "ex": "9-15",
   "kind": "exercise",
+  "rules": [
+   "TV.MARKED.ALTERED"
+  ],
   "status": "partial",
   "title": "Two-voice chromatic exercises: implied altered harmonies at marked points",
   "exercise": "KC cantus with kept answers",
@@ -1150,7 +1153,7 @@
   "fixtures": [
    "fixtures/tonal-task-variety.json"
   ],
-  "gap": "The marked-point format is specified with fixtures (TV.MARKED.ALTERED) but not yet in the app; fourth species and divided activity have no chromatic version.",
+  "gap": "Marked points are offered at 1:1 on eight cantus (TV.MARKED.ALTERED); fourth species and divided activity have no chromatic version.",
   "package": "P6"
  },
  {
@@ -2561,6 +2564,10 @@
   "ch": 5,
   "pp": "WB 17-18",
   "kind": "exercise",
+  "rules": [
+   "TV.MARKED.ALTERED",
+   "TN.CAD.INTERIOR"
+  ],
   "status": "partial",
   "title": "1:1 and 2:1 with chromatic alterations (imply altered harmony at marked points); 2:1 on chorale melodies, motion may continue or pause at fermatas",
   "exercise": "KC chromatic cantus",
@@ -2571,7 +2578,7 @@
   "docs": [
    "docs/rulebook-tonal-task-variety.md"
   ],
-  "gap": "Marked points and chorale tunes with fermatas are specified with fixtures (rulebook-tonal-task-variety.md) but not yet in the app.",
+  "gap": "Marked points at 1:1 only; chorale tunes at 2:1 on four tunes (Ein feste Burg and the Workbook's other tunes have no clean answer yet).",
   "package": "P6"
  },
  {
@@ -2581,8 +2588,8 @@
   "kind": "exercise",
   "status": "partial",
   "title": "3:1: triplets in the cantus (take over the '1' role or keep triplets); a cantus reused from p.11 (elaborate the earlier solution); consider imitation",
-  "exercise": "Stage II 3:1; KR2/KR5 compound",
-  "gap": "Cantus triplets, 'elaborate your earlier answer' and imitation are not offered.",
+  "exercise": "Stage II 3:1; KR2/KR5 compound; Elaborate a frame (2:1)",
+  "gap": "Elaborating an earlier answer is offered into 2:1, not 3:1; cantus triplets and imitation are not offered.",
   "package": "P6"
  },
  {
@@ -2593,7 +2600,7 @@
   "status": "partial",
   "title": "4:1: add sixteenths or eighths; chorale melodies; continue a given opening in any values keeping a sixteenth-note flow",
   "exercise": "Stage III on K cantus",
-  "gap": "No given openings; no chorale cantus; no 4:1 on mixed-value cantus.",
+  "gap": "No given openings; no chorale tune at 4:1; no 4:1 on mixed-value cantus.",
   "package": "P6"
  },
  {
@@ -2615,9 +2622,9 @@
   "ch": 6,
   "pp": "WB 29-30",
   "kind": "exercise",
-  "status": "partial",
+  "status": "full",
   "title": "Convert a given 1:1 (or your own) to eighth, triplet and sixteenth versions with the motion shared",
-  "exercise": "Stage V on a given clean 1:1",
+  "exercise": "Stage V on the given 1:1, or Basis: Mine on the student's own clean Stage I",
   "fixtures": [
    "fixtures/tonal-divided.json",
    "fixtures/tonal-task-variety.json"
@@ -2625,7 +2632,6 @@
   "docs": [
    "docs/rulebook-tonal-task-variety.md"
   ],
-  "gap": "The chained 'write your own 1:1, then convert it' is specified with fixtures (TV.CHAIN.FRAME) but not yet in the app.",
   "package": "P6"
  },
  {
