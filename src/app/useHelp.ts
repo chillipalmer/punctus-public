@@ -27,6 +27,7 @@ import { melodyAnswer } from "../library/melodies";
 import { sequenceAnswer } from "../library/sequences";
 import { rhythmAnswer } from "../library/kennanRhythm";
 import { mixedAnswer } from "../library/kennanMixed";
+import { labelAnswer } from "../library/kennanSuspensions";
 import { isKennan3 } from "../counterpoint/three/kennanScore";
 import { kennan3Answer } from "../library/threeKennan";
 import { pitchName, type Pitch } from "../music/pitch";
@@ -113,7 +114,9 @@ export function useDeadEnd(score: Score, analysis: Analysis, enabled: boolean): 
  * listed after the answers found, or alone when the search finds none.
  */
 export function useSolutions(score: Score, asked: boolean): Pending<RankedSolution[]> | "idle" {
-  const divided = isDivided(score) || isKennan3(score) || isRhythm(score) || isMelody(score);
+  const labels = score.context?.suspensionLabels === true;
+  const divided =
+    labels || isDivided(score) || isKennan3(score) || isRhythm(score) || isMelody(score);
   // the library's kept answers load alongside the search, so they are there when it ends
   const r = useJob(score, asked && !divided ? "solutions" : null, (s) =>
     Promise.all([runSolutions(s, 5), loadLibraryAnswers().catch(() => {})]).then(([x]) => x),
@@ -125,17 +128,19 @@ export function useSolutions(score: Score, asked: boolean): Pending<RankedSoluti
     if (divided) {
       // divided activity: the answer Punctus keeps, both voices rewritten (library/kennan.ts)
       if (!asked) return "idle";
-      const answer = score.context?.sequence
-        ? sequenceAnswer(score)
-        : isMelody(score)
-          ? melodyAnswer(score)
-          : isKennan3(score)
-            ? kennan3Answer(score)
-            : isRhythm(score)
-              ? score.context?.figures
-                ? mixedAnswer(score)
-                : rhythmAnswer(score)
-              : dividedAnswer(score);
+      const answer = labels
+        ? labelAnswer(score)
+        : score.context?.sequence
+          ? sequenceAnswer(score)
+          : isMelody(score)
+            ? melodyAnswer(score)
+            : isKennan3(score)
+              ? kennan3Answer(score)
+              : isRhythm(score)
+                ? score.context?.figures
+                  ? mixedAnswer(score)
+                  : rhythmAnswer(score)
+                : dividedAnswer(score);
       if (!answer) return [];
       const remarks = analyse(answer).findings.filter((f) => f.severity !== "info").length;
       const k3 = score.context?.kennan3;
@@ -202,5 +207,5 @@ export function useSolutions(score: Score, asked: boolean): Pending<RankedSoluti
     if (list.some(same)) return list;
     const remarks = analyse(withLine(score, kept)).findings.length;
     return [...list, { line: kept, preference: 0, remarks }];
-  }, [score, asked, divided, r]);
+  }, [score, asked, divided, labels, r]);
 }

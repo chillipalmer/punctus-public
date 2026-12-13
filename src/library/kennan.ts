@@ -792,6 +792,111 @@ function dividedExercise(
   };
 }
 
+/**
+ * Suspensions made with ties (Workbook pp.31-32, rulebook-tonal-suspensions.md §3): on each basis
+ * with a clean single tie, the task (a marked spot where there are fewer than three, else three
+ * suspensions with some in each voice) and a clean answer, upper and lower voices one token a
+ * pulse at two pulses a beat. Found by brute force over the ties with tools/tsu_reference.py.
+ */
+export const KENNAN_TIE_EXERCISES: Readonly<
+  Record<
+    string,
+    {
+      task: {
+        spots?: readonly { voice: "upper" | "lower"; beat: number }[];
+        count?: number;
+        both?: boolean;
+      };
+      answer: readonly [string, string];
+    }
+  >
+> = {
+  "kennan-k1-below-ties": {
+    task: { spots: [{ voice: "upper", beat: 2 }] },
+    answer: [
+      "E5 - - D5 C5 - G4 - A4 - F4 - G4 - B4 - C5",
+      "E3 - F3 - C3 - E3 - F3 - A3 - E3 - G3 - C3",
+    ],
+  },
+  "kennan-k2-above-ties": {
+    task: { count: 3, both: true },
+    answer: [
+      "E4 - A4 - C5 - - B4 - A4 B4 - A4 - B4 - G#4 - A4",
+      "A2 - C3 - E3 - D3 - C3 - - B2 C3 - D3 - E3 - A2",
+    ],
+  },
+  "kennan-k3-above-ties": {
+    task: { spots: [{ voice: "upper", beat: 5 }] },
+    answer: ["A3 - B3 - G3 - A3 - - G3 C4 - A3 - G3", "D3 - G2 - B2 - C3 - E3 - A2 - D3 - G2"],
+  },
+  "kennan-k4-below-ties": {
+    task: { count: 3, both: true },
+    answer: [
+      "A4 - C5 - - Bb4 - A4 G4 - F4 - D4 - E4 - F4",
+      "F3 - C3 - D3 - C3 - - Bb2 A2 - Bb2 - C3 - F2",
+    ],
+  },
+  "kennan-k6-below-ties": {
+    task: { count: 3, both: true },
+    answer: [
+      "F#4 - A4 - - G4 B4 - - A4 G4 - F#4 - G4 - E4 - D4",
+      "D4 - - C#4 B3 - G3 - A3 - B3 - D3 - E3 - A3 - D3",
+    ],
+  },
+  "kennan-k7-below-ties": {
+    task: { count: 3, both: true },
+    answer: [
+      "D5 - - C5 - Bb4 Eb5 - D5 - C5 - F4 - G4 - A4 - Bb4",
+      "D3 - Eb3 - G3 - A3 - Bb3 - - A3 D4 - C4 - F3 - Bb3",
+    ],
+  },
+  "kennan-k8-below-ties": {
+    task: { count: 3, both: true },
+    answer: [
+      "C5 - A4 - - G4 - F4 Bb4 - A4 - D5 - C5 - Bb4 - A4 - Bb4 - G4 - E4 - F4",
+      "E3 - F3 - G3 - A3 - - G3 F3 - Bb3 - A3 - Bb3 - C4 - D4 - Bb3 - C4 - F3",
+    ],
+  },
+  "kennan-k9-below-ties": {
+    task: { count: 3, both: true },
+    answer: [
+      "D5 - C5 - - Bb4 - A4 G4 - Bb4 - Eb5 - D5 - C5 - Bb4 - A4 - F#4 - G4",
+      "G3 - A3 - G3 - A3 - Bb3 - G3 - C4 - - Bb3 A3 - Bb3 - C4 - D4 - G3",
+    ],
+  },
+};
+
+/** Is a metred cantus offered for suspensions made with ties on this side? */
+export const tiesOffered = (e: CantusEntry, side: Position): boolean =>
+  `${e.id}-${side}-ties` in KENNAN_TIE_EXERCISES;
+
+/** A suspension exercise made with ties on the cantus's basis (Workbook pp.31-32). */
+export function tiesExercise(e: CantusEntry, position: Position): Score {
+  const id = `${e.id}-${position}-ties`;
+  const spec = KENNAN_TIE_EXERCISES[id];
+  if (!spec) throw new RangeError(`${id}: no suspension exercise`);
+  const ref = { id: KENNAN_PROFILE, version: PROFILES[KENNAN_PROFILE]?.version ?? "" };
+  const base = dividedExercise(e, position, "div2", ref);
+  const where = (spec.task.spots ?? []).map((s) => `the ${s.voice} voice at beat ${s.beat}`);
+  const ask = where.length
+    ? `Make a suspension in ${where.join(" and ")}: hold the note of the beat before over into that beat, so that it clashes with the new chord and then steps down to the beat's own note.`
+    : `Make at least ${spec.task.count} suspensions${spec.task.both ? ", some in each voice" : ""}: hold a note over into the next beat, where it clashes with the chord, and let it step down to that beat's own note half a beat later.`;
+  return {
+    ...base,
+    id,
+    context: {
+      ...(base.context as NonNullable<Score["context"]>),
+      exerciseId: id,
+      suspensionTask: { ...spec.task, spots: [...(spec.task.spots ?? [])], tiesOnly: true },
+      instructions: {
+        text:
+          `Here is a note-against-note setting in ${keyText(e)}, written in eighth notes, two a beat. ${ask} ` +
+          "Change the setting only by ties: keep each beat's notes, delayed by half a beat where you tie. Use T to tie; switch voices with V.",
+      },
+    },
+  };
+}
+
 /** A line of one note per beat, barred as the cantus is. */
 function rebar(cf: string, line: string): string {
   const notes = line.split(" ");
@@ -816,7 +921,7 @@ export const dividedOffered = (e: CantusEntry, side: Position, stage: DividedSta
 export function dividedAnswer(score: Score): Score | null {
   const id = score.context?.exerciseId;
   const basis = score.context?.basis;
-  const answer = id ? KENNAN_DIVIDED_ANSWERS[id] : undefined;
+  const answer = id ? (KENNAN_DIVIDED_ANSWERS[id] ?? KENNAN_TIE_EXERCISES[id]?.answer) : undefined;
   if (!answer || !basis || score.frame.kind !== "key") return null;
   const pulse = score.context?.ratio?.[0] ?? 2;
   const [upper, lower] = score.voices;

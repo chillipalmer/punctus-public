@@ -119,6 +119,7 @@ export function dividedInput(score: Score, parts: DividedParts): DividedInput | 
     cantus: score.voices[1]?.role === "cantus" ? "lower" : "upper",
     opening: parts.opening,
     fragment: score.context?.fragment ?? false,
+    ...(score.context?.suspensionTask ? { task: score.context.suspensionTask } : {}),
   };
 }
 

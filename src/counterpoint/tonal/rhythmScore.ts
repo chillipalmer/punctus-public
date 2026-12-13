@@ -114,6 +114,7 @@ export function rhythmInput(score: Score, parts: RhythmParts): RhythmInput | nul
     pins: Array.from({ length: n }, () => null),
     unfinished: parts.unfinished,
     ...(score.context?.figures ? { mixed: true } : {}),
+    ...(score.context?.suspensionTask ? { task: score.context.suspensionTask } : {}),
   };
 }
 

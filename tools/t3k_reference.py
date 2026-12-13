@@ -73,8 +73,8 @@ class ParamsK:
     alternation: str = "suggestion"
     undivided: str = "suggestion"
     nht_clash: str = "warning"
-    # delayed resolutions (rulebook-tonal-suspensions.md SU.DELAYED, p.69 Ex.19, p.155 Ex.16)
-    delayed: bool = False
+    # delayed resolutions (rulebook-tonal-suspensions.md SU.DELAYED, p.69 Ex.19, p.155 Ex.16; Q251)
+    delayed: bool = True
 
 
 PARAMS = ParamsK()

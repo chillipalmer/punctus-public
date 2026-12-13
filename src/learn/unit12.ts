@@ -382,3 +382,79 @@ export const lesson124: Lesson = {
     "Kennan p.78 (ties into longer values, short rests)",
   ],
 };
+
+/** Mixed-ratio florid lines in beat notation (rulebook-tonal-mixed.md), cantus K1 above. */
+const MIXED_K1 = { key: "C major", metre: "4/4", cantus: "upper" as const, figures: true };
+const florid = (
+  id: string,
+  caption: string,
+  lower: string,
+  findings: string[],
+  verdict: "good" | "faulty",
+): { example: Example } => ({
+  example: {
+    id,
+    caption,
+    voices: [
+      { notes: K1, name: "Cantus" },
+      { notes: lower, name: "Counterpoint" },
+    ],
+    tonal: MIXED_K1,
+    findings,
+    verdict,
+  },
+});
+
+export const lesson125: Lesson = {
+  id: "12.5",
+  title: "Working with suspensions",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "Every tied note is one of four things. Name it before you write on: **S**, a suspension, a note foreign to the new chord that steps down to a chord tone; **H**, a harmony tone kept, a note that belongs to the new chord too; **A**, an anticipation arriving, the note that came early now meeting its chord; **U**, unusable, a tie that is none of these.",
+        "A suspension also gets its **figures**: the interval with the other voice as the tied note meets the new beat, then as it resolves. Above the bass the usual ones are 7-6, 4-3 and 9-8; with the suspension in the bass, 2-3 (p.67). The **Label the ties** exercise (Stage IV, Suspensions) delays one voice of a note-against-note setting by half a beat and asks you to label each tie.",
+        "To **make** suspensions, take a setting and delay single notes: where a voice steps down from one beat to the next, holding the earlier note over the beat turns it into a suspension. The **Ties** exercise (Stage V, Suspensions) asks for a suspension at a marked beat, or for several, some in each voice.",
+      ],
+    },
+    {
+      heading: "Delayed and ornamented resolutions",
+      body: [
+        "The resolution need not come at once. Kennan shows suspensions whose resolution is **delayed** by a note between, a leap to another chord tone or a step the other way, before the suspended note falls to its resolution (p.69 Ex.19). Punctus accepts these: the held note must still reach the step below within the beat.",
+        div(
+          "ex-12.5-delayed",
+          "D5 held into beat 3 over C3 (a ninth), then B4, then the resolution C5: a 9-8 delayed by a note between.",
+          4,
+          "E5 D5 C5 - | D5 - - - | - B4 C5 - | G4 A4 - G4 | A4 B4 A4 G4 | F4 - G4 A4 | G4 - A4 - | B4 - - - | C5",
+          "E3 - D3 E3 | F3 E3 D3 E3 | C3 D3 C3 D3 | E3 - F3 G3 | F3 - G3 - | A3 G3 - F3 | E3 D3 E3 F3 | G3 F3 G3 D3 | C3",
+          [],
+          "good",
+        ),
+      ],
+    },
+    {
+      heading: "Several suspensions, and chains",
+      body: [
+        "In a florid line suspensions keep the motion pressing forward. A **chain** is a run of them in one voice, each resolution held over as the next suspension (p.70 Ex.21): the bass below falls 9-10, 9-10, 7-8, 9-10, the second resolved late after a G. Stage VI with suspensions asks for at least three; in three voices, **A chain of suspensions** asks for a chain in any voice.",
+        florid(
+          "ex-12.5-passage",
+          "Below K1: four bass suspensions on beats 2 to 5, each a tied note falling by step, the one on beat 3 delayed by G.",
+          "r+C4 -+B3 -+G3+A3:2 -+G3 | -+F3 -+E3 -+D3 G3 | C3",
+          ["TN2.MEL.STEP_LEAP", "TNF.STALL"],
+          "good",
+        ),
+      ],
+    },
+  ],
+  summary: [
+    "Label every tie: S (with figures), H, A or U.",
+    "Make a suspension by delaying a note that steps down from the beat before.",
+    "A resolution may be delayed by a note between; a chain holds each resolution over as the next suspension.",
+  ],
+  drills: [SUSPENSION],
+  sources: [
+    "Kennan pp.65–68 (the tied note's functions, the figures)",
+    "Kennan p.69 Ex.19–20 (delayed and ornamented resolutions), p.70 Ex.21 (chains)",
+    "Kennan Workbook pp.31–34, p.49 (the suspension exercises)",
+  ],
+};

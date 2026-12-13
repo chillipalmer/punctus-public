@@ -1,4 +1,10 @@
 import { mixedOffered } from "../library/kennanMixed";
+import {
+  labelExercise,
+  labelsOffered,
+  passageExercise,
+  passageOffered,
+} from "../library/kennanSuspensions";
 import { useState } from "react";
 import { findCantus, libraryFor, type CantusEntry } from "../library/cantus";
 import { cantusExercise } from "../library/drills";
@@ -21,6 +27,8 @@ import {
 import { counterpointExercise, speciesExercise } from "../library/exercises";
 import {
   dividedOffered,
+  tiesExercise,
+  tiesOffered,
   floridRatios,
   oneToOneOffered,
   isTonalProfile,
@@ -126,6 +134,26 @@ const STAGE_SPECIES: Record<string, [Species, boolean]> = {
 };
 /** Notes a beat in divided activity (stage V). */
 type Pulse = 2 | 3 | 4;
+/**
+ * The suspension exercises (rulebook-tonal-suspensions.md): label the ties of a delayed voice
+ * (stage IV), make suspensions with ties (stage V), a florid line with suspensions (stage VI).
+ */
+export type Susp = "off" | "labels-upper" | "labels-lower" | "ties" | "passage";
+const SUSP_CHOICES: Record<string, readonly [Susp, string, string][]> = {
+  sync: [
+    ["off", "Write", "Write a syncopated line"],
+    ["labels-upper", "Label ↑", "Label the ties: the upper voice of a 1:1 setting delayed"],
+    ["labels-lower", "Label ↓", "Label the ties: the lower voice of a 1:1 setting delayed"],
+  ],
+  div: [
+    ["off", "Divide", "Divide the setting freely"],
+    ["ties", "Ties", "Make suspensions by tying notes of the setting over"],
+  ],
+  florid: [
+    ["off", "Free", "A florid line"],
+    ["passage", "Suspensions", "A florid line with several suspensions"],
+  ],
+};
 const PULSE_NAME: Record<Pulse, string> = {
   2: "Two notes a beat (eighths in 2/4, quarters in 2/2)",
   3: "Three notes a beat (triplets)",
@@ -284,6 +312,8 @@ export function ExercisePicker({
     species?: Species;
     ternary?: boolean;
     pulse?: Pulse;
+    /** A suspension exercise (tonal stages IV-VI). */
+    susp?: Susp;
     /** Three voices (rulebook-three-voice.md), and the part the cantus is in. */
     voices?: 2 | 3 | 4;
     part?: Voice3;
@@ -320,6 +350,7 @@ export function ExercisePicker({
       (initial?.kind === "reduce" && parseTonalReduce(initial.source)?.stage === 3),
   );
   const [pulse, setPulse] = useState<Pulse>(initial?.pulse ?? 2);
+  const [susp, setSusp] = useState<Susp>(initial?.susp ?? "off");
   // three voices, note against note, under the profiles that judge them
   const threeOk = profile !== undefined && judgesThree(profile.id);
   // four voices after Fux (modal only)
@@ -343,7 +374,33 @@ export function ExercisePicker({
   // each profile offers only the cantus that fit its style, modal or major/minor; the tonal
   // florid stages only the metred cantus
   const florid = tonal && species > 1;
-  const floridOffered = (e: CantusEntry, ratio: KennanStage) =>
+  /** The suspension exercise a stage asks for, if the choice fits the stage. */
+  const suspFor = (ratio: KennanStage, su: Susp = susp): Susp =>
+    su === "off"
+      ? "off"
+      : ratio === "sync"
+        ? su.startsWith("labels")
+          ? su
+          : "off"
+        : ratio === "div2"
+          ? su === "ties"
+            ? su
+            : "off"
+          : ratio === "mixed" && su === "passage"
+            ? su
+            : "off";
+  const suspOffered = (e: CantusEntry, su: Susp): boolean =>
+    e.metre !== undefined &&
+    (su.startsWith("labels")
+      ? labelsOffered(e)
+      : su === "ties"
+        ? tiesOffered(e, e.kennan?.[0] ?? "above")
+        : passageOffered(e, e.kennan?.[0] ?? "above"));
+  const floridOffered = (e: CantusEntry, ratio: KennanStage, su: Susp = susp) =>
+    suspFor(ratio, su) !== "off"
+      ? suspOffered(e, suspFor(ratio, su))
+      : floridOfferedPlain(e, ratio);
+  const floridOfferedPlain = (e: CantusEntry, ratio: KennanStage) =>
     e.metre !== undefined &&
     (ratio === "sync"
       ? syncOffered(e, e.kennan?.[0] ?? "above")
@@ -686,6 +743,7 @@ export function ExercisePicker({
     sp: Species = species,
     tern: boolean = ternary,
     pl: Pulse = pulse,
+    suNow: Susp = susp,
   ) => {
     setMessage(null);
     if (four && (k === "above" || k === "below")) return loadFour(src);
@@ -800,6 +858,16 @@ export function ExercisePicker({
       if (side !== k) setKind(side);
       if (side !== position) setPosition(side);
       const ratio = e.metre ? ratioOf(sp, tern, pl) : 1;
+      const su = suspFor(ratio, suNow);
+      if (su !== "off" && suspOffered(e, su)) {
+        const score = su.startsWith("labels")
+          ? labelExercise(e, su === "labels-upper" ? "upper" : "lower")
+          : su === "ties"
+            ? tiesExercise(e, side)
+            : passageExercise(e, side);
+        onLoad({ score, kind: side, source: src });
+        return;
+      }
       onLoad({ score: kennanExercise(e, side, ratio), kind: side, source: src });
       return;
     }
@@ -1486,6 +1554,41 @@ export function ExercisePicker({
                 {p}
               </label>
             ))}
+          </div>
+        </fieldset>
+      )}
+      {tonal && counterpoint && !three && SUSP_CHOICES[stageOf(species, ternary)] && (
+        <fieldset className="field ratio" data-testid="suspensions">
+          <legend className="eyebrow">Suspensions</legend>
+          <div className="seg">
+            {(SUSP_CHOICES[stageOf(species, ternary)] ?? []).map(([id, short, label]) => {
+              const ratio = ratioOf(species, ternary, id === "ties" ? 2 : pulse);
+              const fits = libraryFor(profile?.id).filter((x) => floridOffered(x, ratio, id));
+              const current = suspFor(ratioOf(species, ternary, pulse));
+              return (
+                <label key={id} title={label}>
+                  <input
+                    type="radio"
+                    name="suspensions"
+                    value={id}
+                    checked={current === id}
+                    disabled={fits.length === 0}
+                    onChange={() => {
+                      setSusp(id);
+                      const pl: Pulse = id === "ties" ? 2 : pulse;
+                      if (pl !== pulse) setPulse(pl);
+                      const here = findCantus(source);
+                      const src =
+                        here && floridOffered(here, ratio, id) ? source : (fits[0]?.id ?? source);
+                      if (src !== source) setSource(src);
+                      void load(kind, src, species, ternary, pl, id);
+                    }}
+                  />
+                  {short}
+                  <span className="visually-hidden">{label}</span>
+                </label>
+              );
+            })}
           </div>
         </fieldset>
       )}

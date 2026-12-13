@@ -127,9 +127,14 @@ Stage VI already writes them: a note tied into a beat must be a suspension, an a
 
 Q250–Q259 in `open-questions.md`. The project owner decided Q251 and Q252 on 2026-12-12: delayed resolutions now, beat-long suspensions later (with the Bach florid harmony reading).
 
-## 10. For the app
+## 10. In the app
 
-1. Port SU.DELAYED to `divided.ts`, `rhythm.ts` (Stage VI and freer rhythm) and the three-voice engine, flip the reference defaults, and keep the parity tests on.
-2. Exercise kinds: label (three sources), create (spot, count, both voices), Stage VI "with several suspensions", three-voice suspensions (chain, several), the suspension focus for Stage IV spot drills.
-3. Figures entry: a small picker under the note (7-6, 4-3, 9-8, 2-3, 4-5, 5-6, 6-5, 7-8, 9-10 ...).
-4. A lesson after 12.2 on delayed and ornamented resolutions and chains, and the coverage matrix: KEN.06.03, KEN.06.04, KEN.06.06, KWB.031, KWB.049, KEN.11.03.
+- **Delayed resolutions** (SU.DELAYED, Q251): `src/counterpoint/tonal/suspension.ts` `resolutionOf`, used by divided activity (`divided.ts`), freer rhythm and Stage VI (`rhythm.ts`) and three voices (`three/kennan.ts`). On by default, as in the reference checkers (`tnd`, `t3k`, `tnr`).
+- **Exercises.**
+  - *Label the ties* (Stage IV, Suspensions, "Label ↑" / "Label ↓"; `library/kennanSuspensions.ts`): the 1:1 basis of K1-K4, K6-K9 with the upper or lower voice delayed. The labels go in the row under the staves (S with figures, H, A, U). `suspensionLabels.ts` is the twin of `tsu.labels` and `check_labels`.
+  - *Ties* (Stage V, Suspensions; `library/kennan.ts` `tiesExercise`): the divided-activity score at two notes a beat, with the task of §3. K1 and K3 have a marked spot; the other six ask for three suspensions, some in each voice.
+  - *Stage VI with suspensions*: at least three. Only K1 has a kept answer so far (SU-P-K1-MODEL).
+  - *A chain of suspensions* (three voices, `library/threeKennan.ts`): ties only, in any voice, on the eight kept settings with an answer (K10 has none).
+  - *Not built:* a suspension focus for the Stage IV spot drills; a free three-voice passage.
+- **Feedback.** Explanations are in `feedback/suspensions.ts`, and lesson 12.5 "Working with suspensions" teaches the labels, delayed resolutions and chains.
+- **Parity.** `src/counterpoint/tonal/suspension.test.ts` runs all 24 fixtures through the app's engines. The `expectOff` runs stay in Python only.

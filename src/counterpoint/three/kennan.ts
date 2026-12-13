@@ -19,6 +19,13 @@ import { degreeOf, inKey, isLeadingTone, isTonic, type Key } from "../tonal/key"
 import { leapCase, type SeverityOf, type Strength } from "../tonal/rules";
 import type { PulseNote } from "../tonal/divided";
 import {
+  resolutionOf,
+  taskFindings,
+  type FoundSuspension,
+  type SuspensionRaw,
+  type SuspensionTask,
+} from "../tonal/suspension";
+import {
   analyseTonal3,
   isDissonantPair,
   pairName,
@@ -66,12 +73,16 @@ export interface KennanInput {
   /** The voices the student writes; the others are given and not judged as lines. */
   edit?: readonly Voice3[];
   fragment?: boolean;
+  /** A suspension exercise (rulebook-tonal-suspensions.md §5): its checks replace T3K.SUSP.NONE. */
+  task?: SuspensionTask;
 }
 
 export interface KennanResult {
   findings: Finding3[];
   /** The reading per beat, or null where the exercise is not yet complete. */
   reading: (Reading3 | null)[] | null;
+  /** A suspension exercise's suspensions in the voices the student writes. */
+  suspensions?: FoundSuspension[];
 }
 
 const step = (a: Pitch, b: Pitch): boolean =>
@@ -316,7 +327,8 @@ export function analyseKennan3(
     return j > i && role(j, nt.pitch) !== null; // an anticipation (p.71)
   };
 
-  const suspensions: { v: Voice3; b: number; sus: PulseNote; res: PulseNote }[] = [];
+  const suspensions: { v: Voice3; b: number; sus: PulseNote; res: PulseNote; delayed: boolean }[] =
+    [];
   for (const v of VOICES) {
     const line = notes[v];
     const bass = v === "lower";
@@ -326,18 +338,19 @@ export function analyseKennan3(
       const i1 = beatOf(nt.end - 1);
       for (let b = i0 + 1; b <= i1; b++) {
         if (b * p === nt.start || role(b, nt.pitch) !== null) continue;
-        const nxt = line[k + 1];
-        const okNext =
-          nxt !== undefined &&
-          beatOf(nxt.start) === b &&
-          step(nt.pitch, nxt.pitch) &&
-          role(b, nxt.pitch) !== null;
-        if (!okNext) {
+        const hi = b < n - 1 ? (b + 1) * p : (n - 1) * p + 1;
+        const res = resolutionOf(
+          nt,
+          line.slice(k + 1).filter((x) => x.start < hi),
+          (x) => role(b, x.pitch) !== null,
+        );
+        if (res === null) {
           if (editing(v))
             add("TND.TIE.UNUSABLE", sev("TND.TIE.UNUSABLE"), b + 1, v, pitchName(nt.pitch));
           continue;
         }
-        suspensions.push({ v, b, sus: nt, res: nxt });
+        const nxt = res.note;
+        suspensions.push({ v, b, sus: nt, res: nxt, delayed: res.delayed });
         if (!editing(v)) continue;
         if (dir(nt.pitch, nxt.pitch) > 0) {
           const lt = isLeadingTone(key, nt.pitch) && isTonic(key, nxt.pitch);
@@ -525,7 +538,45 @@ export function analyseKennan3(
     }
     if (r === "5") add("T3K.SUSP.TO_FIFTH", p3.kennan_to_fifth, b + 1, v, name); // p.153
   }
-  if (kind === "suspension" && !fragment && !suspensions.some((s) => editing(s.v)))
+  const found: FoundSuspension[] = [];
+  if (inp.task) {
+    // the suspension exercises (Workbook p.49): named as above, counted, chains (tsu_reference)
+    for (const { v, b, sus, res, delayed } of suspensions) {
+      if (!editing(v)) continue;
+      const all = VOICES.map((w) => soundingAt(w, res.start)).filter(
+        (x): x is PulseNote => x !== null,
+      );
+      const lowest = all.reduce<PulseNote | null>(
+        (m, x) => (m === null || midi(x.pitch) < midi(m.pitch) ? x : m),
+        null,
+      );
+      const ref = v !== "lower" ? lowest?.pitch : soundingAt("upper", res.start)?.pitch;
+      found.push({
+        voice: v,
+        beat: b + 1,
+        figure: ref ? suspensionName(ref, sus.pitch, res.pitch) : "",
+        up: dir(sus.pitch, res.pitch) > 0,
+        delayed,
+        held: sus,
+        resolution: res,
+      });
+    }
+    const notTies: SuspensionRaw[] = [];
+    for (const v of edit)
+      for (const nt of notes[v]) {
+        const i = beatOf(nt.start);
+        const want = inp.basis?.[v][i];
+        if (want && midi(nt.pitch) !== midi(want))
+          notTies.push({
+            rule: "SU.NOT_A_TIE",
+            beat: i + 1,
+            voice: v,
+            detail: `${pitchName(nt.pitch)} for ${pitchName(want)}`,
+          });
+      }
+    for (const r of taskFindings(found, inp.task, notTies, fragment))
+      add(r.rule, sev(r.rule), r.beat, r.voice ?? "", r.detail);
+  } else if (kind === "suspension" && !fragment && !suspensions.some((s) => editing(s.v)))
     add("T3K.SUSP.NONE", p3.kennan_none, 1, "", "no suspension created"); // p.160
 
   // ---- verticals ----------------------------------------------------------------------------
@@ -613,7 +664,7 @@ export function analyseKennan3(
 
   // ---- the shared pulse (pp.77, 145, 161) ---------------------------------------------------
   const reading = rd;
-  if (kind === "suspension") return { findings: F, reading };
+  if (kind === "suspension") return { findings: F, reading, suspensions: found };
   const starts = new Set(attacks);
   const opening = Math.max(...VOICES.map((v) => inp.opening?.[v] ?? 0));
   const gaps: number[][] = [];
@@ -636,7 +687,7 @@ export function analyseKennan3(
       kase,
     );
   }
-  if (kind === "middle") return { findings: F, reading };
+  if (kind === "middle") return { findings: F, reading, suspensions: found };
 
   const moves = (v: Voice3, i: number) =>
     notes[v].filter((nt) => i * p <= nt.start && nt.start < (i + 1) * p).length > 1;
@@ -672,5 +723,5 @@ export function analyseKennan3(
       allRun = 0;
     }
   }
-  return { findings: F, reading };
+  return { findings: F, reading, suspensions: found };
 }

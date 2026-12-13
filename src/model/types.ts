@@ -109,6 +109,19 @@ export interface ExerciseContext {
    * one pitch name per beat for each voice, top voice first. With species "mixed".
    */
   basis?: { upper: string[]; lower: string[]; middle?: string[] };
+  /** A suspension exercise (rulebook-tonal-suspensions.md §3, §5), with divided activity, Kennan
+   * three voices or mixed figures: what it asks for. */
+  suspensionTask?: {
+    /** A falling suspension in this voice at this beat (1-based). */
+    spots?: { voice: "upper" | "middle" | "lower" | "cp"; beat: number }[];
+    count?: number;
+    both?: boolean;
+    chain?: boolean;
+    tiesOnly?: boolean;
+  };
+  /** Label the suspensions (rulebook-tonal-suspensions.md §2), with a fourth-species score: the
+   * pins on the cantus are the student's labels (S with figures, H, A, U), not numerals. */
+  suspensionLabels?: boolean;
   /** Kennan's later three-voice exercises (rulebook-three-voice-kennan.md), with species "mixed":
    * the kind, the voices the student writes, and the given numerals of the middle-voice kind.
    * `basis` then holds the given 1:1 setting (suspension, convert), the given voices' notes on

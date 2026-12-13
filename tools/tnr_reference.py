@@ -491,9 +491,9 @@ def role_of(path, g: Grid, notes, nt, voice):
     return False
 
 
-# Delayed resolutions (rulebook-tonal-suspensions.md SU.DELAYED, Kennan p.69 Ex.19): off until
-# the app accepts them too (Q251); tsu_reference.py turns it on for its fixtures.
-DELAYED = False
+# Delayed resolutions (rulebook-tonal-suspensions.md SU.DELAYED, Kennan p.69 Ex.19): on since the
+# project owner's decision of 2026-12-12 (Q251), as in src/counterpoint/tonal/suspension.ts.
+DELAYED = True
 
 
 def resolution_of(nt, later, is_ct):

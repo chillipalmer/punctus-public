@@ -1,3 +1,4 @@
+import { EXPLANATIONS_SU } from "../feedback/suspensions";
 import { describe, expect, it } from "vitest";
 import { eventX, layoutScore } from "../engraving/layout";
 import { isTernary } from "../model/ternary";
@@ -258,6 +259,7 @@ describe("recommendations from progress", () => {
       ...Object.keys(EXPLANATIONS_TN4),
       ...Object.keys(EXPLANATIONS_TND),
       ...Object.keys(EXPLANATIONS_TML),
+      ...Object.keys(EXPLANATIONS_SU),
       ...Object.keys(EXPLANATIONS_TSQ),
     ];
     for (const id of ids) {
