@@ -250,6 +250,24 @@ test("the modes lesson shows the six modes and the mode drill explains its answe
   await expect(drill.getByRole("status")).toContainText("semitones fall between");
 });
 
+test("a self-test marks each answer and explains it, then gives the score", async ({ page }) => {
+  await page.goto("/#learn/10.7");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "10.7 Self-test: chapters 2 and 3",
+  );
+  const drill = page.getByTestId("drill-10.7-0");
+  await expect(drill).toContainText("Question 1 of 10");
+  await expect(drill).toContainText("perfect fourth");
+  await expect(drill.locator(".options button")).toHaveCount(4);
+  await expect(drill.locator("svg")).toHaveCount(0);
+  for (let i = 0; i < 10; i++) {
+    await drill.locator(".options button").first().click();
+    await expect(drill.getByRole("status")).toContainText(/Correct|Not quite: the answer is/);
+    await drill.getByRole("button", { name: /Next question|See your result/ }).click();
+  }
+  await expect(drill.getByRole("status")).toContainText(/You got \d+ of 10 right/);
+});
+
 test("a lesson's margins carry its terms and references", async ({ page }) => {
   await page.setViewportSize({ width: 1400, height: 900 });
   await page.goto("/#learn/5.1");

@@ -54,6 +54,7 @@ export const lesson121: Lesson = {
       body: [
         'Kennan\'s **fourth species** is "simply a 1:1 counterpoint with one of the voices shifted by half a beat" (p.66). The counterpoint rests for the first half beat; then each note enters half-way through a beat and is **tied** over into the next. The note entering on the second-last beat lasts half a beat, and the last note falls with the cantus.',
         "So every beat but the first and last holds two notes of the counterpoint: the **tied note** on the beat, held over, and the **offbeat note** that enters half-way. Each beat still implies one chord, and Punctus writes it under the staves as before.",
+        "Kennan calls this **syncopated** counterpoint. Its chief device, the suspension, brings two things a 1:1 lacks: a **dissonance** on the beat, where the held note meets the new chord, and a rhythm that **flows across the beat** instead of stopping on each one (pp.65–68).",
         sync(
           "ex-12.1-model",
           "Below K1: a chain of suspensions in the bass on beats 2 and 3, a 7-8 on beat 4, a held chord tone, and the cadence.",
@@ -463,4 +464,34 @@ export const lesson125: Lesson = {
     "Kennan p.69 Ex.19–20 (delayed and ornamented resolutions), p.70 Ex.21 (chains)",
     "Kennan Workbook pp.31–34, p.49 (the suspension exercises)",
   ],
+};
+
+export const lesson126: Lesson = {
+  id: "12.6",
+  title: "Self-test: chapters 4 to 6",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "Kennan's self-test after the two-voice species (p.78) asks about suspensions, fourth species, modulation, chromatic notes and the names of non-harmonic tones. These are Punctus's own questions on those points.",
+        "Pick an answer and Punctus marks it, says why and names Kennan's page. Nothing is recorded: take the test as often as you like.",
+      ],
+    },
+  ],
+  summary: [
+    "Suspensions bring dissonance on the beat and keep the rhythm moving.",
+    "2-1, 3-4 and 5-4 are avoided in two voices; 6-5 is the usable suspension into a fifth.",
+  ],
+  drills: [
+    {
+      kind: "quiz",
+      pool: [],
+      presentation: "melodic",
+      sense: "score",
+      questions: 0,
+      title: "Questions on chapters 4 to 6",
+      quiz: "ST-K6",
+    },
+  ],
+  sources: ["Kennan p.78 (self-test on chapters 4–6); the pages of each answer are given with it"],
 };

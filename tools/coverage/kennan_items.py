@@ -28,9 +28,10 @@ DRAFT = "lesson drafts await owner review; no teacher review"
 
 ITEMS = [
     # ------------------------------------------------------------------ chapter 1
-    dict(id="KEN.01.01", ch=1, pp="1-4", kind="background", status="unsuitable",
+    dict(id="KEN.01.01", ch=1, pp="1-4", kind="background", status="full",
          title="Objectives; the nature of counterpoint; the stylistic approach; history; strict versus free counterpoint",
-         exercise="none", gap="Reading only. A short introduction to Course B could paraphrase it."),
+         lessons=["16.1"], docs=["docs/self-tests.md"], q=["Q282"],
+         exercise="none (reading)", gap="Paraphrased in two paragraphs at the start of Course B (lesson 16.1); the history is left out."),
 
     # ------------------------------------------------------------------ chapter 2
     dict(id="KEN.02.01", ch=2, pp="5-7", ex="1-4", kind="concept", status="full",
@@ -40,12 +41,14 @@ ITEMS = [
          exercise="Write a melody (8 exercises, model answers) and lessons 16.1-16.2; the contour type is named as an info finding",
          gap="The tally of contour types across a student's melodies (Q219) is not built; the low point is not checked (Q218).",
          pre=[], q=["Q218", "Q219"]),
-    dict(id="KEN.02.02", ch=2, pp="7-9", ex="5-7", kind="concept", status="missing",
+    dict(id="KEN.02.02", ch=2, pp="7-9", ex="5-7", kind="concept", status="partial",
          title="Pivotal lines and step-progressions (non-adjacent notes forming a stepwise line)",
-         exercise="none", gap="Not taught or shown. Suits guided exploration: mark step-progressions on a line (self-checked)."),
-    dict(id="KEN.02.03", ch=2, pp="8", kind="concept", status="missing",
+         lessons=["16.1"], docs=["docs/self-tests.md"],
+         exercise="Self-test question ST3-08 (lesson 10.7)", gap="Step-progressions are explained (lesson 16.1), pivotal lines are not; nothing marks step-progressions in a line yet."),
+    dict(id="KEN.02.03", ch=2, pp="8", kind="concept", status="full",
          title="Relative importance of notes in a melody (eight factors)",
-         exercise="none", gap="Not taught. Partly unsuitable for deterministic marking; a lesson with listening fits."),
+         lessons=["16.1"], docs=["docs/self-tests.md"], fixtures=["fixtures/self-tests.json"], q=["Q282"],
+         exercise="Self-test question ST3-10 (lesson 10.7)", gap="Taught, not marked in the student's melodies."),
     dict(id="KEN.02.04", ch=2, pp="9-10", ex="8-9", kind="concept", status="partial",
          title="Harmonic implications of a single line; ambiguous lines settled by a second voice; harmonic rhythm",
          lessons=["10.1", "10.2", "16.2"], rules=["TML.NHT.UNRESOLVED"], docs=["docs/rulebook-tonal.md", "docs/rulebook-tonal-melody.md"],
@@ -183,9 +186,9 @@ ITEMS = [
          title="Assignment: error detection, 1:1 (Workbook p.2)", pre=["KWB.002"]),
     dict(id="KEN.03.A3", ch=3, pp="33", kind="assignment", status="missing",
          title="Assignment: comment analytically on two-voice music", gap="Analysis; see KEN.03.15."),
-    dict(id="KEN.03.ST", ch=3, pp="34", kind="self-test", status="partial",
+    dict(id="KEN.03.ST", ch=3, pp="34", kind="self-test", status="full",
          title="Self-test questions on chapters 2-3", docs=["docs/self-tests.md"], fixtures=["fixtures/self-tests.json"], q=["Q280", "Q283"],
-         gap="Ten questions of our own specified (multiple choice, marked, Q280); not yet in the app."),
+         lessons=["10.7"], exercise="Self-test, lesson 10.7: ten multiple-choice questions, marked with an explanation", gap="Our own questions on Kennan's topics (his wording is in copyright)."),
 
     # ------------------------------------------------------------------ chapter 4
     dict(id="KEN.04.01", ch=4, pp="35-36", kind="concept", status="full",
@@ -299,9 +302,9 @@ ITEMS = [
     dict(id="KEN.06.A8", ch=6, pp="78", kind="assignment", status="missing",
          title="Assignment: read chapter 19 and write 2:1, 3:1 and 4:1 counterpoints to a passacaglia theme",
          pre=["KEN.19.01", "KEN.06.01", "KEN.06.02"], gap="Repeating-bass exercise type missing (M3)."),
-    dict(id="KEN.06.ST", ch=6, pp="78", kind="self-test", status="partial", title="Self-test questions on chapters 4-6",
+    dict(id="KEN.06.ST", ch=6, pp="78", kind="self-test", status="full", title="Self-test questions on chapters 4-6",
          docs=["docs/self-tests.md"], fixtures=["fixtures/self-tests.json"], q=["Q280", "Q283"],
-         gap="Nine questions of our own specified (multiple choice, marked, Q280); not yet in the app."),
+         lessons=["12.6"], exercise="Self-test, lesson 12.6: nine multiple-choice questions, marked with an explanation", gap="Our own questions on Kennan's topics (his wording is in copyright)."),
 
     # ------------------------------------------------------------------ chapter 7
     dict(id="KEN.07.01", ch=7, pp="79-83", kind="concept", status="missing",
@@ -393,9 +396,9 @@ ITEMS = [
     dict(id="KEN.11.07", ch=11, pp="162", kind="exercise", status="missing",
          title="A three-voice version of a four-part harmonization (top voice kept)",
          q=["Q129"], pre=["KEN.15.04"], gap="Needs four-voice input; owner to decide whether a Bach four-part setting may be the given model (voice-count rule)."),
-    dict(id="KEN.11.ST", ch=11, pp="162-163", kind="self-test", status="partial", title="Self-test on three-voice counterpoint",
+    dict(id="KEN.11.ST", ch=11, pp="162-163", kind="self-test", status="full", title="Self-test on three-voice counterpoint",
          docs=["docs/self-tests.md"], fixtures=["fixtures/self-tests.json"], q=["Q280", "Q283"],
-         gap="Eight questions of our own specified (multiple choice, marked, Q280); not yet in the app."),
+         lessons=["14.6"], exercise="Self-test, lesson 14.6: eight multiple-choice questions, marked with an explanation", gap="Our own questions on Kennan's topics (his wording is in copyright)."),
 
     # ------------------------------------------------------------------ chapter 12
     dict(id="KEN.12.01", ch=12, pp="164-169", kind="exercise", status="missing",

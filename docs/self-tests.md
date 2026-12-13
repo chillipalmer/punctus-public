@@ -1,6 +1,6 @@
 # Self-tests (Kennan's end-of-chapter questions)
 
-Status: research (2026-12-13), package P9 of milestone M2a. Questions: `fixtures/self-tests.json`, checked by `tools/st_reference.py`. Open questions Q280-Q283.
+Status: research and app (2026-12-13), package P9 of milestone M2a. In the app: lessons 10.7, 12.6 and 14.6. Questions: `fixtures/self-tests.json`, checked by `tools/st_reference.py`. Open questions Q280-Q283.
 
 ## 1. What Kennan does
 

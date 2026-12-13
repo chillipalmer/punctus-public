@@ -108,6 +108,8 @@ export const lesson161: Lesson = {
   sections: [
     {
       body: [
+        "Course B follows Kennan's book Counterpoint, which teaches the counterpoint of the eighteenth century, the style of Bach and Handel. Counterpoint is the art of combining melodic lines so that each is good in itself and the lines are independent yet belong together (Kennan pp.1–3). In this style the lines are heard together as clear, strong chord progressions: the vertical side matters as much as the horizontal.",
+        "Course A was **strict** counterpoint, in the manner of Fux: a cantus in whole notes, no metre and no implied harmony. Course B is **free** counterpoint: the same species, but in a metre and in a key, with every beat implying a chord (Kennan pp.3–4).",
         "Before two voices, one. Kennan begins tonal counterpoint with the **single melodic line** (ch.2), because every voice of a contrapuntal texture must first be a good melody in itself. Here you write melodies of four to eight bars in a key and a metre, on the same grid of quicker notes as the later stages: a note may last one pulse or be held across several.",
         "A good melody has a **sense of direction** and, usually, a **climax**: a high point reached once (Kennan pp.5–7). Punctus names the shape of each melody you write, in Kennan's terms, as a note under the feedback. It is not a mark: Kennan asks for melodies of different shapes (p.18), and the name helps you vary them.",
         mel(
@@ -196,6 +198,13 @@ export const lesson161: Lesson = {
           ["TML.END.TONIC", C],
           "faulty",
         ),
+      ],
+    },
+    {
+      heading: "Which notes stand out",
+      body: [
+        "Some notes of a melody sound more important than others. Kennan lists eight reasons (p.8): a note is the **highest or lowest** of a phrase; it comes **first or last**; it is **longer**; it is **repeated**, at once or later; it falls on a **strong beat**; it is **accented**; it is a **chord tone** rather than a non-harmonic tone; or it belongs to a **step-progression**.",
+        "A **step-progression** is a stepwise line made of notes that are usually not next to each other. The pull of the second is strong enough that the ear joins them across the notes between (Kennan p.8). In C major, the line E5 C5 F5 D5 G5 E5 hides two rising lines, E, F, G and C, D, E. Step-progressions give a melody direction; when one runs through a whole phrase, it outlines the phrase's skeleton. Many fine melodies have none.",
       ],
     },
   ],
