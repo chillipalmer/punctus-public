@@ -297,11 +297,31 @@
  {
   "id": "FUX.2.07",
   "ch": 2,
-  "pp": "Mann pp.71-108",
+  "pp": "1725 pp.81-111; Mann pp.71-108",
   "kind": "concept",
-  "status": "partial",
+  "status": "full",
   "title": "Fux's shorter illustrations in the three-voice chapters (not numbered model solutions)",
-  "gap": "Not all encoded as fixtures (gap check 2026-12-11); they would pin the explanations the lessons paraphrase.",
+  "lessons": [
+   "13.1",
+   "13.4"
+  ],
+  "rules": [
+   "T3S.WHOLE.PEDAL_PASSING"
+  ],
+  "docs": [
+   "docs/fux-leftovers.md"
+  ],
+  "fixtures": [
+   "fixtures/three-voice-illustrations.json",
+   "fixtures/three-voice-illustrations-species.json"
+  ],
+  "q": [
+   "Q260",
+   "Q261",
+   "Q262"
+  ],
+  "review": "lesson drafts await owner review; no teacher review",
+  "gap": "Fig.153 (a rest in a whole-note voice) is not encoded (Q261); Fux's advice in Figs.98B and 102 is taught, not checked (Q262).",
   "package": "F1"
  },
  {
@@ -369,18 +389,20 @@
   "ch": 3,
   "pp": "1725 p.130; Mann from p.127",
   "kind": "exercise",
-  "status": "partial",
-  "title": "Four voices, fourth species",
+  "status": "full",
+  "title": "Four voices, fourth species (whole notes divided where Fux divides them: Divide/Join in the editor)",
   "lessons": [
-   "15.4"
+   "15.4",
+   "15.6"
   ],
   "docs": [
-   "docs/rulebook-four-voice.md"
+   "docs/rulebook-four-voice.md",
+   "docs/fux-leftovers.md"
   ],
   "fixtures": [
    "fixtures/four-voice.json"
   ],
-  "gap": "Editor cannot split a whole note into two tied halves where Fux breaks the ligature (four-voice leftover).",
+  "review": "lesson drafts await owner review; no teacher review",
   "package": "F2"
  },
  {
@@ -406,11 +428,18 @@
  {
   "id": "FUX.3.06",
   "ch": 3,
-  "pp": "Mann p.141",
+  "pp": "1725 p.81 and p.279; Mann p.71 and pp.138-139",
   "kind": "concept",
-  "status": "partial",
+  "status": "full",
   "title": "More than four voices: rules relax as voices are added (closing remarks)",
-  "gap": "Mentioned only. Fux repeats the point at the very end of the book (1725 p.279).",
+  "lessons": [
+   "15.6"
+  ],
+  "docs": [
+   "docs/fux-leftovers.md"
+  ],
+  "review": "lesson drafts await owner review; no teacher review",
+  "gap": "A reading only: Fux gives no further rules to check.",
   "package": "F2"
  },
  {
@@ -539,18 +568,28 @@
  {
   "id": "FUX.5.09",
   "ch": 5,
-  "pp": "1725 between pp.232 and 239",
+  "pp": "1725 pp.143-145 and pp.221-231 (De Modis); p.149",
   "kind": "concept",
-  "status": "partial",
+  "status": "full",
   "title": "The modes: their species of fifth and fourth, finals, transposition, which cadences belong",
+  "lessons": [
+   "3.3"
+  ],
   "rules": [
    "CP1.MODE.CHROMATIC",
    "CP1.MODE.FICTA_NONCADENTIAL"
   ],
   "docs": [
+   "docs/fux-leftovers.md",
    "docs/counterpoint-rulebook.md"
   ],
-  "gap": "Modal rules are checked in the species, but Fux's chapter on the modes is not taught as such; its later place in the book is a reading to confirm.",
+  "q": [
+   "Q263",
+   "Q264",
+   "Q265"
+  ],
+  "review": "lesson drafts await owner review; no teacher review",
+  "gap": "Authentic and plagal ranges are explained, not checked, following Fux's advice (Q264).",
   "package": "F6"
  },
  {

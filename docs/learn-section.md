@@ -24,7 +24,7 @@ Each lesson is `draft` until the maintainer has reviewed it (roadmap decision 2)
 ## Plan for the rest of stage 2
 
 * **L1 (this milestone):** the Learn page, and Unit 1 Intervals (lessons 1.1–1.4 with drills).
-* **L2 (done):** Unit 2 Melody (2.1–2.4) and Unit 3 The cantus firmus (3.1–3.2), with good and weak lines and "find the weak spot" drills.
+* **L2 (done):** Unit 2 Melody (2.1–2.4) and Unit 3 The cantus firmus (3.1–3.2), with good and weak lines and "find the weak spot" drills; lesson 3.3 The modes (Fux 1725 pp.143–145, 221–231) with a "name the mode" drill, added 2026-12-13.
 * **L3 (done):** Unit 4 First species (4.1 Note against note, 4.2 Four kinds of motion, 4.3 Parallel and hidden fifths and octaves, 4.4 The cadence), with motion drills by eye and by ear. Every example's findings are checked against the engine in learn.test.ts.
 * **L4 (done):** recommendations. The progress history counts errors by rule; `src/learn/recommend.ts` maps each rule to the lesson that teaches it (rules no lesson teaches yet are listed as untaught, and a test keeps every rule in one list or the other). The Learn page shows "Suggested for you": up to three lessons for the learner's most frequent errors (Brief §20).
 

@@ -234,6 +234,22 @@ test("linking lessons show a frame through the species, and the frame drill expl
   await expect(page.getByRole("button", { name: /13\.1 Three voices in the modes/ })).toBeVisible();
 });
 
+test("the modes lesson shows the six modes and the mode drill explains its answer", async ({
+  page,
+}) => {
+  await page.goto("/#learn/3.3");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("3.3 The modes");
+  for (const m of ["d", "e", "f", "g", "a", "c", "d-on-g"])
+    await expect(page.getByTestId(`ex-3.3-${m}`).locator("svg").first()).toBeVisible();
+  const drill = page.getByTestId("drill-3.3-0");
+  await expect(drill).toContainText("Question 1 of 8");
+  await expect(drill).toContainText("Which mode is it?");
+  await expect(drill.locator(".options button")).toHaveCount(6);
+  await drill.locator(".options button").first().click();
+  await expect(drill.getByRole("status")).toContainText(/Correct|Not quite/);
+  await expect(drill.getByRole("status")).toContainText("semitones fall between");
+});
+
 test("a lesson's margins carry its terms and references", async ({ page }) => {
   await page.setViewportSize({ width: 1400, height: 900 });
   await page.goto("/#learn/5.1");

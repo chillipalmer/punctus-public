@@ -1034,6 +1034,13 @@ export const THREE_META: Readonly<Record<string, ParamMeta>> = {
     rule: "T3.CAD.CLAUSULA",
     basis: "Fux Fig.125 (Q114)",
   },
+  pedal_passing: {
+    title: "Passing dissonance over a held bass",
+    what: "Fourth species in three voices: over a bass held for three bars, the other whole-note voice passes by step through a dissonance with it, as in Fux's Fig.142.",
+    group: "Intervals between the voices",
+    rule: "T3S.WHOLE.PEDAL_PASSING",
+    basis: "Fux 1725 p.107, Fig.142; Mann n.3 p.98 (Q260)",
+  },
   whole_fourth: {
     title: "Whole-note voices a fourth apart",
     what: "The two whole-note voices a fourth apart, consonant only while the moving voice is below them.",

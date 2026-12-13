@@ -21,7 +21,7 @@ import {
   perfectClass,
   type Floor,
 } from "../../music/intervals";
-import { midi, parsePitch, pitch, pitchName, type Pitch, type Step } from "../../music/pitch";
+import { dia, midi, parsePitch, pitch, pitchName, type Pitch, type Step } from "../../music/pitch";
 import type { ResolvedProfile } from "../profiles";
 import { CADENTIAL_RAISE } from "../rules/util";
 import type { Severity } from "../types";
@@ -213,6 +213,31 @@ export const starts = (rule: string, list: readonly string[]) =>
 const pcOf = (x: Pitch) => ((midi(x) % 12) + 12) % 12;
 const samePitch = (a: Pitch | null, b: Pitch | null) =>
   !!a && !!b && a.step === b.step && a.alter === b.alter && a.octave === b.octave;
+
+/**
+ * T3S.WHOLE.PEDAL_PASSING (Fux Fig.142): the lower of the two whole-note voices holds its note
+ * through bars bar-1..bar+1 while the upper passes by step in one direction.
+ */
+const pedalPassing = (
+  wline: Record<Voice3, (Pitch | null)[]>,
+  a: Voice3,
+  b: Voice3,
+  bar: number,
+  n: number,
+): boolean => {
+  if (!(bar > 0 && bar < n - 1)) return false;
+  const xs = wline[a];
+  const ys = wline[b];
+  const pick = (v: (Pitch | null)[], k: number) => v[k] ?? null;
+  const all = [xs, ys].flatMap((v) => [bar - 1, bar, bar + 1].map((k) => pick(v, k)));
+  if (all.some((x) => x === null)) return false;
+  const [lo, hi] = midi(xs[bar] as Pitch) < midi(ys[bar] as Pitch) ? [xs, ys] : [ys, xs];
+  const m = [bar - 1, bar, bar + 1].map((k) => midi(lo[k] as Pitch));
+  if (!(m[0] === m[1] && m[1] === m[2])) return false;
+  const d1 = dia(hi[bar] as Pitch) - dia(hi[bar - 1] as Pitch);
+  const d2 = dia(hi[bar + 1] as Pitch) - dia(hi[bar] as Pitch);
+  return d1 === d2 && Math.abs(d1) === 1;
+};
 
 export type Snd = Record<Voice3, Pitch | null>;
 export interface Moment {
@@ -506,8 +531,11 @@ export function analyseSpecies3(
     const floor = snd[mv];
     const iv = interval(x, y);
     const c = classifyOver(iv, x, y, floor, p.floor_tritone);
-    if (c === "dissonant" && once(`${bar}d`))
-      add("T3.VERT.DISSONANT", "error", bar + 1, pairName(a, b), intervalName(iv));
+    if (c === "dissonant" && once(`${bar}d`)) {
+      if (pedalPassing(wline, a, b, bar, n))
+        add("T3S.WHOLE.PEDAL_PASSING", p.pedal_passing, bar + 1, pairName(a, b), intervalName(iv));
+      else add("T3.VERT.DISSONANT", "error", bar + 1, pairName(a, b), intervalName(iv));
+    }
     if (iv.simple === 4 && iv.quality === "P" && pos === 0 && once(`${bar}4`))
       add("T3S.WHOLE.FOURTH", p.whole_fourth, bar + 1, pairName(a, b));
   }

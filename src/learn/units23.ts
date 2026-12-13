@@ -454,3 +454,120 @@ export const lesson32: Lesson = {
     "Intervals in a cantus: S&S p.4 (rulebook §3.7; exercise-generation.md §3)",
   ],
 };
+
+/** One octave of a mode as a one-voice example (lesson 3.3). */
+const scale = (
+  id: string,
+  caption: string,
+  notes: string,
+  intervals: string[],
+): { example: Example } => ({
+  example: { id, caption, voices: [{ notes }], intervals },
+});
+
+export const lesson33: Lesson = {
+  id: "3.3",
+  title: "The modes",
+  status: "draft",
+  sections: [
+    {
+      body: [
+        "Every cantus in Course A belongs to a **mode**. Fux defines a mode as an octave set apart from the others by where its semitones fall (Fux 1725 p.143). On the white keys the semitones are always E–F and B–C; start the octave on another note and they come at other places in it, so the scale sounds different.",
+        "The note a mode starts from is its **final**. A melody in the mode ends there, which is why a cantus begins and ends on the final (Lesson 3.1).",
+      ],
+    },
+    {
+      heading: "Six modes",
+      body: [
+        "Fux counts six modes, on D, E, F, G, A and C, and no more (pp.143–144, 222). Count the steps up from the final and note where the two semitones fall: that is what tells the modes apart.",
+        scale(
+          "ex-3.3-d",
+          "The D mode: semitones between 2–3 (E–F) and 6–7 (B–C).",
+          "D4 E4 F4 G4 A4 B4 C5 D5",
+          ["M2", "m2", "M2", "M2", "M2", "m2", "M2"],
+        ),
+        scale(
+          "ex-3.3-e",
+          "The E mode: semitones between 1–2 (E–F) and 5–6 (B–C).",
+          "E4 F4 G4 A4 B4 C5 D5 E5",
+          ["m2", "M2", "M2", "M2", "m2", "M2", "M2"],
+        ),
+        scale(
+          "ex-3.3-f",
+          "The F mode: semitones between 4–5 (B–C) and 7–8 (E–F).",
+          "F4 G4 A4 B4 C5 D5 E5 F5",
+          ["M2", "M2", "M2", "m2", "M2", "M2", "m2"],
+        ),
+        scale(
+          "ex-3.3-g",
+          "The G mode: semitones between 3–4 (B–C) and 6–7 (E–F).",
+          "G3 A3 B3 C4 D4 E4 F4 G4",
+          ["M2", "M2", "m2", "M2", "M2", "m2", "M2"],
+        ),
+        scale(
+          "ex-3.3-a",
+          "The A mode: semitones between 2–3 (B–C) and 5–6 (E–F).",
+          "A3 B3 C4 D4 E4 F4 G4 A4",
+          ["M2", "m2", "M2", "M2", "m2", "M2", "M2"],
+        ),
+        scale(
+          "ex-3.3-c",
+          "The C mode: semitones between 3–4 (E–F) and 7–8 (B–C).",
+          "C4 D4 E4 F4 G4 A4 B4 C5",
+          ["M2", "M2", "m2", "M2", "M2", "M2", "m2"],
+        ),
+        "Fux mostly calls the modes by their letters. The Greek names were applied differently by different authors, and he says the order and the names matter little (p.231). The customary names, which his translator Mizler gives (1742), are D Dorian, E Phrygian, F Lydian, G Mixolydian, A Aeolian and C Ionian; Punctus uses the letters and gives these names alongside.",
+      ],
+    },
+    {
+      heading: "A fifth and a fourth",
+      body: [
+        "Each mode's octave is made of a fifth from the final with a fourth above it: D–A and A–D in the D mode (p.144). The fifth above the final is the mode's other main note. In a fugue the answer keeps to these bounds, a matter for later, and Fux makes a fugue's first cadence on the fifth (p.149).",
+        "The E mode is the exception. Its fifth, B, makes a poor place to rest: a cadence there would need D♯, which is too foreign to the mode, so Fux puts the first cadence of an E-mode fugue on the sixth, C (p.149). Its final cadence is unusual too, as you will see in first species.",
+      ],
+    },
+    {
+      heading: "Transposed modes",
+      body: [
+        "A mode can be moved to another final, as long as a signature keeps its semitones in the same places. Fux lists such **transpositions** for each mode, written with sharps or flats in the signature: the D mode on G with one flat, on A with one sharp, on E with two sharps, and so on (pp.222–226). A transposed mode is the same mode in another place, not a new one (p.223).",
+        scale(
+          "ex-3.3-d-on-g",
+          "The D mode on G: with B♭ the semitones fall between 2–3 (A–B♭) and 6–7 (E–F), just as in the D mode.",
+          "G4 A4 Bb4 C5 D5 E5 F5 G5",
+          ["M2", "m2", "M2", "M2", "M2", "m2", "M2"],
+        ),
+        "So to name the mode of a melody, find its final (its last note), read the signature, and count up from the final to where the semitones fall.",
+      ],
+    },
+    {
+      heading: "Authentic and plagal",
+      body: [
+        "Many older authors count twelve modes: each of the six as an **authentic** mode, its fifth below its fourth, and again as a **plagal** mode, the fourth below the fifth, so that the melody lies around the final rather than above it (pp.221, 226–227). The authors did not agree on what really sets a plagal mode apart, and Fux notes that even Palestrina cared little for the distinction (pp.227–230).",
+        "His advice, given as counsel rather than a rule, is to set the plagal modes aside and work with the six modes and their transpositions (p.230). Punctus does the same: it checks the final, the cadence and that the notes belong to the mode, not whether a line is authentic or plagal.",
+      ],
+    },
+  ],
+  summary: [
+    "A mode is an octave told apart by where its two semitones fall.",
+    "Fux's six modes are on D, E, F, G, A and C.",
+    "The octave is a fifth from the final plus a fourth above it.",
+    "A transposed mode keeps its semitones in place with a signature.",
+    "Fux sets the plagal modes aside.",
+  ],
+  drills: [
+    {
+      kind: "mode",
+      pool: [],
+      presentation: "melodic",
+      sense: "score",
+      questions: 8,
+      title: "Name the mode",
+    },
+  ],
+  sources: [
+    "What a mode is, the six modes, fifth and fourth: Fux 1725 pp.143–145",
+    "Transpositions, authentic and plagal, Fux's advice, order and names: Fux 1725 pp.221–231 (De Modis)",
+    "E-mode first cadence on the sixth: Fux 1725 p.149",
+    "The customary names: Mizler 1742, footnote to the modes chapter",
+  ],
+};

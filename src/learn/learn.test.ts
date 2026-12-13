@@ -164,7 +164,7 @@ describe("interval names", () => {
 describe("drills", () => {
   const all = LESSONS.flatMap((l) => l.drills.map((d) => [`${l.id} ${d.title}`, d] as const));
   const specs = all.filter(
-    ([, d]) => d.kind !== "spot" && d.kind !== "motion" && d.kind !== "frame",
+    ([, d]) => d.kind !== "spot" && d.kind !== "motion" && d.kind !== "frame" && d.kind !== "mode",
   );
   const motions = all.filter(([, d]) => d.kind === "motion");
   const spots = all.filter(([, d]) => d.kind === "spot");

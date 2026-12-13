@@ -34,7 +34,7 @@ import {
   lesson145,
 } from "./unit13";
 import { lesson151, lesson152, lesson153, lesson154, lesson155, lesson156 } from "./unit15";
-import { lesson21, lesson22, lesson23, lesson24, lesson31, lesson32 } from "./units23";
+import { lesson21, lesson22, lesson23, lesson24, lesson31, lesson32, lesson33 } from "./units23";
 
 export type LessonStatus = "draft" | "reviewed";
 
@@ -197,7 +197,9 @@ export type DrillKind =
   /** Contrary, similar, parallel or oblique, between two bars in two voices. */
   | "motion"
   /** Pick the note that carries a florid bar's frame (Fux's figures; uses no `pool`). */
-  | "frame";
+  | "frame"
+  /** Name the mode of a scale or cantus, perhaps transposed (lesson 3.3; uses no `pool`). */
+  | "mode";
 
 export interface DrillSpec {
   kind: DrillKind;
@@ -560,7 +562,7 @@ export const UNITS: Unit[] = [
     id: 3,
     title: "The cantus firmus",
     blurb: "The fixed melody every exercise is built on: how it begins, moves and ends.",
-    lessons: [lesson31, lesson32],
+    lessons: [lesson31, lesson32, lesson33],
   },
   {
     id: 4,

@@ -120,6 +120,6 @@ Mizler (1742; the modes at p.159 by his index) follows the Latin closely: the ad
 1. **Fixtures.** The two new files join the oracle (`npm run oracle`) now; the app PR adds TypeScript parity tests for both, and ports `T3S.WHOLE.PEDAL_PASSING` (with its rule-selector row under three voices, fourth species).
 2. **Lesson 3.3 "The modes"** (Unit 3, Course A), after the cantus lessons: a mode as an octave with its semitones in a fixed place; the six modes, each as a one-voice example; the fifth and fourth; transposition by key signature (the D mode on G with one flat); authentic and plagal, and Fux's advice; the E mode's cadence. Sources cite the 1725 pages.
 3. **Drill "Name the mode"**: a scale or one of the library's cantus firmi, untransposed or transposed (Q265); the student picks the mode by its final and semitones. Answers are computed from the notes, so the tests can check every question.
-4. **Illustrations in the lessons.** Lessons 13.1 and 13.4 show Figs.91, 96 and 136/138 as examples, each judged by the tests like the other lesson examples.
-5. **Lesson 15.x closing paragraph**: more than four voices (§3).
+4. **Illustrations in the lessons.** Lesson 13.1 shows Figs.91 and 96, lesson 13.4 Figs.135-138 and 142, each judged by the tests like the other lesson examples.
+5. **Closing paragraph in lesson 15.6**: more than four voices (§3).
 6. **Coverage matrix**: FUX.2.07, FUX.3.04, FUX.3.06 and FUX.5.09 become full, with the pages corrected as in §1.
