@@ -17,6 +17,7 @@ import { analyseSyncScore, isSync } from "./tonal/fourthScore";
 import { analyseDividedScore, isDivided } from "./tonal/dividedScore";
 import { analyseRhythmScore, isRhythm } from "./tonal/rhythmScore";
 import { analyseMelodyScore, isMelody } from "./tonal/melodyScore";
+import { sequenceFindings } from "./tonal/sequenceScore";
 import { checkBasis, parseLine, readBasis } from "./tonal/basis";
 import { analyseThreeScore, isThree, numerals3 } from "./three/score";
 import { analyseFourScore, isFour } from "./four/score";
@@ -209,6 +210,7 @@ function analyseSpecies(score: Score, options: AnalyseOptions): Analysis {
       ? analyseKennan3Score(score, profile)
       : analyseThreeScore(score, profile);
     if (t.unsupported) return { ...base, unsupported: t.unsupported };
+    t.findings.push(...sequenceFindings(score, profile));
     sortAndName(t.findings);
     return {
       ...base,
@@ -228,6 +230,7 @@ function analyseSpecies(score: Score, options: AnalyseOptions): Analysis {
       ? analyseRhythmScore(score, profile)
       : analyseDividedScore(score, profile);
     if (t.unsupported) return { ...base, unsupported: t.unsupported };
+    t.findings.push(...sequenceFindings(score, profile));
     sortAndName(t.findings);
     return {
       ...base,
@@ -239,6 +242,7 @@ function analyseSpecies(score: Score, options: AnalyseOptions): Analysis {
   if (isFlorid(score) || isSync(score)) {
     const t = isSync(score) ? analyseSyncScore(score, profile) : analyseFloridScore(score, profile);
     if (t.unsupported) return { ...base, unsupported: t.unsupported };
+    t.findings.push(...sequenceFindings(score, profile));
     sortAndName(t.findings);
     return {
       ...base,

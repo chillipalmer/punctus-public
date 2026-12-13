@@ -93,6 +93,23 @@ describe("three-voice fixtures (fixtures/three-voice-first.json)", () => {
     });
 });
 
+describe("Fux's three-voice illustrations (fixtures/three-voice-illustrations.json)", () => {
+  const ill = (
+    JSON.parse(readFileSync("fixtures/three-voice-illustrations.json", "utf8")) as {
+      fixtures: Fx3[];
+    }
+  ).fixtures;
+  for (const f of ill)
+    it(`${f.id}: ${f.description}`, () => {
+      const want = [
+        ...new Set(
+          (f.expect ?? []).map((e) => `${e.rule}|${e.severity}|${e.at}|${e.voices ?? ""}`),
+        ),
+      ].sort();
+      expect(run3(f).keys).toEqual(want);
+    });
+});
+
 /** Small seeded PRNG (mulberry32), so a failure can be replayed. */
 function rng(seed: number) {
   let a = seed >>> 0;

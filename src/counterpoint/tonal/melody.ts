@@ -17,6 +17,7 @@ import { FLORID_VOCAB, nhtKind } from "./florid";
 import { degreeOf, inKey, isLeadingTone, isTonic, type Key } from "./key";
 import { leapCase, type SeverityOf } from "./rules";
 import { beatsPerBar } from "./rhythm";
+import { findSequences, SEQ_PARAMS, toneOf } from "./sequence";
 
 /** The parameters of rulebook-tonal-melody.md §8 (TML.ACTIVE.TENDENCY's level is a severity). */
 export interface MelodyParams {
@@ -108,6 +109,7 @@ export const MELODY_SEVERITIES: Readonly<Record<string, Default>> = {
   "TML.RHYTHM.VALUES": "suggestion",
   "TML.CORROBORATION": "suggestion",
   "TML.NHT.UNRESOLVED": "warning",
+  "TSQ.LIMIT": "suggestion",
 };
 
 /** The default severities as a SeverityOf. */
@@ -417,7 +419,18 @@ export function analyseMelody(inp: MelodyInput, sev: SeverityOf = melodyDefaults
     else if (vmax > params.maxValueRatio * vmin)
       add("TML.RHYTHM.VALUES", 0, `values from ${vmin} to ${vmax} pulses`, "ratio");
   }
-  if (!corroborated(G, notes)) add("TML.CORROBORATION", 0, "no figure or rhythm comes back");
+  // a sequence of any figure counts as corroboration too (rulebook-tonal-sequence.md §6)
+  const runs = findSequences(notes.map((x) => toneOf(x.pitch, x.onset)));
+  if (!corroborated(G, notes) && runs.length === 0)
+    add("TML.CORROBORATION", 0, "no figure or rhythm comes back");
+  // TSQ.LIMIT: a fourth statement in a row (p.17)
+  for (const r of runs)
+    if (r.count > SEQ_PARAMS.limit)
+      add(
+        "TSQ.LIMIT",
+        r.start + SEQ_PARAMS.limit * r.notes,
+        `${r.count} statements of a ${r.notes}-note figure`,
+      );
 
   // ---- implied harmony (ML.HARMONY, pp.9-10, p.14 item 2) ------------------------------------
   const { names, unexplained } = impliedHarmony(key, G, notes, inp.total, inp.pins);

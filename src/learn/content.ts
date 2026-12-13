@@ -17,7 +17,7 @@ import { lesson71, lesson72, lesson73 } from "./unit7";
 import { lesson81, lesson82, lesson83 } from "./unit8";
 import { lesson91, lesson92 } from "./unit9";
 import { lesson101, lesson102, lesson103, lesson104, lesson105 } from "./unit10";
-import { lesson161, lesson162 } from "./unit16";
+import { lesson161, lesson162, lesson163 } from "./unit16";
 import { lesson111, lesson112, lesson113, lesson114, lesson115, lesson116 } from "./unit11";
 import { lesson121, lesson122, lesson123, lesson124, lesson125 } from "./unit12";
 import {
@@ -34,7 +34,7 @@ import {
   lesson145,
 } from "./unit13";
 import { lesson151, lesson152, lesson153, lesson154, lesson155, lesson156 } from "./unit15";
-import { lesson21, lesson22, lesson23, lesson24, lesson31, lesson32 } from "./units23";
+import { lesson21, lesson22, lesson23, lesson24, lesson31, lesson32, lesson33 } from "./units23";
 
 export type LessonStatus = "draft" | "reviewed";
 
@@ -126,6 +126,11 @@ export interface Example {
      * `cantus` is ignored.
      */
     melody?: boolean;
+    /**
+     * A sequence exercise (rulebook-tonal-sequence.md): the statement length in beats, so that
+     * the sequential licence applies (§3).
+     */
+    sequence?: number;
   };
   /**
    * Three voices (rulebook-three-voice.md), top first, written as in fixtures/three-voice-first.json:
@@ -197,7 +202,9 @@ export type DrillKind =
   /** Contrary, similar, parallel or oblique, between two bars in two voices. */
   | "motion"
   /** Pick the note that carries a florid bar's frame (Fux's figures; uses no `pool`). */
-  | "frame";
+  | "frame"
+  /** Name the mode of a scale or cantus, perhaps transposed (lesson 3.3; uses no `pool`). */
+  | "mode";
 
 export interface DrillSpec {
   kind: DrillKind;
@@ -560,7 +567,7 @@ export const UNITS: Unit[] = [
     id: 3,
     title: "The cantus firmus",
     blurb: "The fixed melody every exercise is built on: how it begins, moves and ends.",
-    lessons: [lesson31, lesson32],
+    lessons: [lesson31, lesson32, lesson33],
   },
   {
     id: 4,
@@ -623,7 +630,7 @@ export const UNITS: Unit[] = [
     title: "The single line in a key",
     blurb:
       "Kennan's first step: a melody on its own, its shape and climax, the key at its start and end, the active tones, leaps, the harmony it implies and its rhythm.",
-    lessons: [lesson161, lesson162],
+    lessons: [lesson161, lesson162, lesson163],
   },
   {
     id: 10,

@@ -27,6 +27,7 @@ import type { Progress } from "../persistence/progress";
 import { RULE_LESSON, UNTAUGHT, recommend } from "./recommend";
 import { EXPLANATIONS_LINK } from "../feedback/link";
 import { EXPLANATIONS_TN } from "../feedback/tonal";
+import { EXPLANATIONS_TSQ } from "../feedback/tonalSequence";
 import { EXPLANATIONS_TN2 } from "../feedback/tonalFlorid";
 import { EXPLANATIONS_TN4 } from "../feedback/tonalFourth";
 import { EXPLANATIONS_TND } from "../feedback/tonalDivided";
@@ -165,7 +166,7 @@ describe("interval names", () => {
 describe("drills", () => {
   const all = LESSONS.flatMap((l) => l.drills.map((d) => [`${l.id} ${d.title}`, d] as const));
   const specs = all.filter(
-    ([, d]) => d.kind !== "spot" && d.kind !== "motion" && d.kind !== "frame",
+    ([, d]) => d.kind !== "spot" && d.kind !== "motion" && d.kind !== "frame" && d.kind !== "mode",
   );
   const motions = all.filter(([, d]) => d.kind === "motion");
   const spots = all.filter(([, d]) => d.kind === "spot");
@@ -259,6 +260,7 @@ describe("recommendations from progress", () => {
       ...Object.keys(EXPLANATIONS_TND),
       ...Object.keys(EXPLANATIONS_TML),
       ...Object.keys(EXPLANATIONS_SU),
+      ...Object.keys(EXPLANATIONS_TSQ),
     ];
     for (const id of ids) {
       const mapped = id in RULE_LESSON;

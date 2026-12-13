@@ -44,7 +44,8 @@ class MelodyParams:
     subject: bool = False               # TML.OPEN.DEGREE applies to subjects and motives (p.10)
     max_values: int = 4                 # TML.RHYTHM.VALUES: different note values (p.17) [I]
     max_value_ratio: int = 8            # TML.RHYTHM.VALUES: longest to shortest (p.17) [I]
-    sequence_corroborates: bool = False # TML.CORROBORATION also counts a sequence (rulebook-tonal-sequence.md §6, Q228)
+    sequence_corroborates: bool = True  # TML.CORROBORATION also counts a sequence (rulebook-tonal-sequence.md §6, Q228)
+    sequence_limit: bool = True         # TSQ.LIMIT: a fourth statement in a row (rulebook-tonal-sequence.md §2)
 
 
 DEFAULT = MelodyParams()
@@ -301,6 +302,14 @@ def analyse(key: Key, metre: str, s: str, grid: int = None, pins=None, params: M
             add("TML.RHYTHM.VALUES", "suggestion", 0, f"values from {min(values)} to {max(values)} pulses")
     if not corroborated(G, notes, total, params.sequence_corroborates):
         add("TML.CORROBORATION", "suggestion", 0, "no figure or rhythm comes back")
+    if params.sequence_limit:
+        import tsq_reference as tsq   # package P3
+        T = tsq.tones(notes)
+        runs = tsq.find_sequences(T)
+        for r in runs:
+            if r.count > tsq.DEFAULT.limit:
+                add("TSQ.LIMIT", tsq.DEFAULT.limit_severity, r.start + tsq.DEFAULT.limit * r.notes,
+                    f"{r.count} statements of a {r.notes}-note figure")
 
     # ---- implied harmony (ML.HARMONY, p.9-10, p.14 item 2) -------------------------------------
     path, unexplained = implied_harmony(key, G, notes, total, pins)

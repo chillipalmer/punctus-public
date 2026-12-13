@@ -23,6 +23,7 @@ import { eventsInBeatRhythm, isRhythm } from "../counterpoint/tonal/rhythmScore"
 import { eventsInBeatMelody, isMelody } from "../counterpoint/tonal/melodyScore";
 import { eventsInBeat3, isKennan3 } from "../counterpoint/three/kennanScore";
 import { makeFrameQuestions } from "../learn/frameDrill";
+import { makeModeQuestions } from "../learn/modeDrill";
 import { glossOf, parseParagraph } from "../learn/margin";
 import { ScoreView } from "./ScoreView";
 import { SoundPicker } from "./SoundPicker";
@@ -270,10 +271,23 @@ function LessonView({
 
       {lesson.drills.map((d, i) =>
         d.kind === "frame" ? (
-          <FrameDrillCard
+          <ChoiceDrillCard
             key={i}
             id={`${lesson.id}-${i}`}
             spec={d}
+            make={makeFrameQuestions}
+            prompt="Which note carries the frame of the second bar?"
+            player={player}
+            play={play}
+            isPlaying={isPlaying}
+          />
+        ) : d.kind === "mode" ? (
+          <ChoiceDrillCard
+            key={i}
+            id={`${lesson.id}-${i}`}
+            spec={d}
+            make={makeModeQuestions}
+            prompt="Which mode is it?"
             player={player}
             play={play}
             isPlaying={isPlaying}
@@ -719,21 +733,35 @@ function SpotDrillCard({
   );
 }
 
-function FrameDrillCard({
+/** The fields a multiple-choice drill question needs ("Find the frame", "Name the mode"). */
+interface ChoiceQuestion {
+  score: Score;
+  source: string;
+  options: string[];
+  accepted: string[];
+  explanation: string;
+  why: Record<string, string>;
+}
+
+function ChoiceDrillCard({
   id,
   spec,
+  make,
+  prompt,
   player,
   play,
   isPlaying,
 }: {
   id: string;
   spec: DrillSpec;
+  make: (spec: DrillSpec, seed: number) => ChoiceQuestion[];
+  prompt: string;
   player: Playback;
   play: (id: string, score: Score) => void;
   isPlaying: (id: string) => boolean;
 }) {
   const [seed, setSeed] = useState(() => (Date.now() ^ (id.length * 7919)) >>> 0);
-  const questions = useMemo(() => makeFrameQuestions(spec, seed), [spec, seed]);
+  const questions = useMemo(() => make(spec, seed), [make, spec, seed]);
   const [index, setIndex] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
   const [right, setRight] = useState(0);
@@ -763,7 +791,7 @@ function FrameDrillCard({
       {!q ? (
         <div className="drill-done" role="status">
           <p>
-            You found {right} of {questions.length}.
+            You got {right} of {questions.length} right.
           </p>
           <button type="button" onClick={restart}>
             Try another set
@@ -772,8 +800,7 @@ function FrameDrillCard({
       ) : (
         <>
           <p className="drill-progress">
-            Question {index + 1} of {questions.length}: {q.source}. Which note carries the frame of
-            the second bar?
+            Question {index + 1} of {questions.length}: {q.source}. {prompt}
           </p>
           <MiniScore score={q.score} playhead={isPlaying(qid) ? player.playhead : null} />
           <p>

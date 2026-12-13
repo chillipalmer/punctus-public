@@ -142,6 +142,16 @@ export interface ExerciseContext {
    * on the pulse grid, `ratio` [pulses a beat, 1]; `basis.upper` holds the note at each beat
    * (it counts the beats). `subject`: the line is a subject, so TML.OPEN.DEGREE applies. */
   melody?: { subject?: boolean };
+  /** Sequence (rulebook-tonal-sequence.md). "complete": a divided-activity (two voices) or
+   * Kennan "convert" (three voices) exercise whose first statement is given: the model, one token
+   * a pulse in each voice ("-" holds), is to be continued `step` scale steps a statement of
+   * `statementBeats` beats. "answer": a florid exercise whose cantus has a sequence to answer. */
+  sequence?: {
+    kind: "complete" | "answer";
+    statementBeats?: number;
+    step?: number;
+    model?: Partial<Record<"upper" | "middle" | "lower", string[]>>;
+  };
   cantusVoiceId?: VoiceId;
   /** Three voices, species 2-5 (rulebook-three-voice-species.md): the voice that moves; the
    * others are in whole notes. */

@@ -4,6 +4,7 @@
  * `context.ratio`. Only the Kennan profile judges them (kennan.ts).
  */
 import { add, mul, rat, sub, type Rational } from "../../music/rational";
+import { applyLicence, sequenceBeats } from "../tonal/sequenceScore";
 import { midi, parsePitch } from "../../music/pitch";
 import { pulseGrid } from "../../model/dividedLoader";
 import type { MusicEvent, NoteRef, Score, Voice } from "../../model/types";
@@ -178,7 +179,10 @@ export function analyseKennan3Score(score: Score, profile: ResolvedProfile): Thr
     }
     return { start: lo, end: hi, notes: refs, voices: only.map((v) => parts.voices[v].id) };
   };
-  const findings: Finding[] = r.findings
+  const findings: Finding[] = applyLicence(
+    r.findings.map((f) => ({ ...f, beat: f.at })),
+    sequenceBeats(score),
+  )
     // an empty pulse in a beat still being written is not a stop in the motion
     .filter((f) => !(f.rule === "TND.PULSE.GAP" && parts.unfinished.has(f.at - 1)))
     .filter((f) => complete || f.at <= upto)
@@ -202,7 +206,10 @@ export function analyseKennan3Score(score: Score, profile: ResolvedProfile): Thr
         bars: [from, b1],
         span: spanOf(from, b1, only),
         ...(f.case === undefined ? {} : { case: f.case }),
-        message: { key: f.rule, args: { detail: f.detail, start: from, end: b1 } },
+        message: {
+          key: f.rule,
+          args: { detail: f.detail, start: from, end: b1, ...(f.licensed ? { licensed: 1 } : {}) },
+        },
       };
     });
   const reading: (Reading3 | null)[] = r.reading ?? Array.from({ length: n }, () => null);

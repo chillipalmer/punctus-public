@@ -108,6 +108,29 @@ export const lesson131: Lesson = {
       ],
     },
     {
+      heading: "When the triad gives way",
+      body: [
+        "The full triad is the aim, not a law. Where the fifth would bring perfect consonances one after another, Fux takes the sixth or the octave instead (pp.72–73).",
+        three(
+          "ex-13.1-fig91",
+          "Fux's Fig.91, over a bass rising by step (the given voice here): the sixth in bar 4 and the octaves in bars 3 and 6 stand where a fifth would make successive fifths.",
+          ["G4 F4 E4 D4 D4 C4", "E4 D4 C4 A3 B3 C4", "C3 D3 E3 F3 G3 C3"],
+          { cantus: "lower", profile: "fux-literal", final: "C" },
+          [],
+          "good",
+        ),
+        "Which chord a bass note takes also depends on where the bass goes. When the bass's E leaps away instead of rising a semitone to F, Fux gives it the fifth rather than the sixth (pp.74–75).",
+        three(
+          "ex-13.1-fig96",
+          "Fux's Fig.96, first pair: the bass E leaps down to C, so its chord has the fifth, B.",
+          ["B3 C4", "G3 E3", "E3 C3"],
+          { cantus: "lower", profile: "fux-literal", final: "C", fragment: true },
+          [],
+          "good",
+        ),
+      ],
+    },
+    {
       heading: "The close",
       body: [
         "As in two voices, two of the voices close by contrary steps onto the final: a sixth to an octave, or a third to a unison. The third voice is free, usually the bass leaping from the fifth degree to the final. The last chord holds octaves and fifths; Fux never ends on a minor third, and allows a major third when the fifth would make consecutive fifths (pp.80–82).",
@@ -161,6 +184,9 @@ const FIG130_UPPER =
 const FIG154_UPPER =
   "r/2 A4/2 | ~/4 F4/4 A4/4 B4/4 | C5/4 G4/4 C5/2 | ~/4 B4/8 A4/8 B4/2 | ~/4 G4/4 B4/4 C#5/4 | D5/4 F5/4 E5/4 D5/4 | C5/4 F4/4 F5/2 | ~/4 E5/8 D5/8 E5/2 | ~/4 A4/4 D5/2 | ~/2 C#5/2 | D5/1";
 const FIG154_BASS = "D3 D4 C4 G3 E3 D3 F3 C4 D4 A3 D3";
+/** As SP, on any final. */
+const SP3 = (species: 2 | 3 | 4 | 5, cantus: Part, final: "C" | "D" | "G") =>
+  ({ cantus, profile: "fux-literal", final, species }) as const;
 const SP = (species: 2 | 3 | 4 | 5, cantus: Part, final: "D" | "E" | "F" = "D") =>
   ({ cantus, profile: "fux-literal", final, species }) as const;
 
@@ -293,6 +319,36 @@ export const lesson134: Lesson = {
           [],
           "good",
         ),
+        "Fux shows what the ligatures do by writing the same bars twice. Without them the voices move together onto plain consonances; with them, one voice arrives late, making 9–8, 7–6 and 4–3 on the way, while the third voice keeps the consonance it would have had anyway (pp.93–94).",
+        three(
+          "ex-13.4-fig135",
+          "Fux's Fig.135, without ligatures (bars 2–5; Fux opens the middle voice with a half rest). The unison in the last bar is only a suggestion.",
+          ["F4 E4 D4 C4", "D4 C4 B3 C4", "D3 E3 G3 C3"],
+          { cantus: "lower", profile: "fux-literal", final: "C", fragment: true },
+          ["T3.VERT.UNISON"],
+          "good",
+        ),
+        three(
+          "ex-13.4-fig136",
+          "Fux's Fig.136, with ligatures in the middle voice over a bass taken as the given voice: the same consonances, each delayed by a suspension.",
+          ["G4 F4 E4 D4 C4", "r/2 E4/2 | ~/2 D4/2 | ~/2 C4/2 | ~/2 B3/2 | C4/1", "C3 D3 E3 G3 C3"],
+          SP3(4, "lower", "C"),
+          [],
+          "good",
+        ),
+        "Over a held bass (a pedal) a ligature may even consist of dissonances only, which Fux calls not only correct but very beautiful (p.98). The middle voice may pass through a fourth over the pedal, as in third species. The strict profile marks that passing fourth with a warning; the Fux profile, like Fux, accepts it.",
+        three(
+          "ex-13.4-fig142",
+          "Fux's Fig.142: sevenths resolving to sixths against the falling middle voice, over a bass held on G.",
+          [
+            "r/2 D5/2 | ~/2 C5/2 | ~/2 B4/2 | ~/2 A4/2 | ~/2 G4/2",
+            "B3 E4 D4 C4 B3",
+            "G3 G3 G3 G3 G3",
+          ],
+          { ...SP3(4, "lower", "G"), fragment: true },
+          [],
+          "good",
+        ),
       ],
     },
     {
@@ -317,6 +373,27 @@ export const lesson134: Lesson = {
             "T3S.SYNC.OPEN_BAR_REST",
           ],
           "good",
+        ),
+        "Ligatures in the bass can even make fifths acceptable. Fux sets 2–3 suspensions in the bass under an upper voice that makes a fifth with each resolution, a progression the masters approve; take the ligatures away and the same notes are plain successive fifths (pp.95–97).",
+        three(
+          "ex-13.4-fig137",
+          "Fux's Fig.137: the bass's ligatures under fifths with the top voice.",
+          [
+            "E4 D4 C4 B3 A3",
+            "C4 B3 A3 G3 F3",
+            "r/2 A3/2 | ~/2 G3/2 | ~/2 F3/2 | ~/2 E3/2 | ~/2 D3/2",
+          ],
+          { ...SP3(4, "upper", "D"), fragment: true },
+          [],
+          "good",
+        ),
+        three(
+          "ex-13.4-fig138",
+          "Fux's Fig.138, the same without the ligatures: fifths in a row between the outer voices.",
+          ["E4 D4 C4 B3 A3", "C4 B3 A3 G3 F3", "A3 G3 F3 E3 D3"],
+          { cantus: "upper", profile: "fux-literal", final: "D", fragment: true },
+          ["T3.PERFECT.PARALLEL"],
+          "faulty",
         ),
       ],
     },

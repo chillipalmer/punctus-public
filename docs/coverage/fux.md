@@ -9,16 +9,16 @@ Denominator = every item listed below. Items are counted, not weighted: a rule g
 
 | Part | Items | Full | Partial | Missing | Unsuitable |
 |---|---|---|---|---|---|
-| All | 37 | 18 | 4 | 11 | 4 |
+| All | 37 | 22 | 0 | 11 | 4 |
 
 | Chapter | Items | Full | Partial | Missing | Unsuitable |
 |---|---|---|---|---|---|
 | 0. Book I (theory) | 3 | 2 | 0 | 0 | 1 |
 | 1. Exercise I: two voices | 6 | 6 | 0 | 0 | 0 |
-| 2. Exercise II: three voices | 7 | 6 | 1 | 0 | 0 |
-| 3. Exercise III: four voices | 6 | 4 | 2 | 0 | 0 |
+| 2. Exercise II: three voices | 7 | 7 | 0 | 0 | 0 |
+| 3. Exercise III: four voices | 6 | 6 | 0 | 0 | 0 |
 | 4. Exercise IV: imitation | 2 | 0 | 0 | 2 | 0 |
-| 5. Exercise V: fugue, double counterpoint, modes, style | 13 | 0 | 1 | 9 | 3 |
+| 5. Exercise V: fugue, double counterpoint, modes, style | 13 | 1 | 0 | 9 | 3 |
 
 ## Text
 
@@ -39,13 +39,13 @@ Denominator = every item listed below. Items are counted, not weighted: a rule g
 | FUX.2.04 | 1725 c.p.103; Mann Part II (pp.71-108) |  | Three voices, fourth species | exercise | **full** | 13.4 | [rulebook-three-voice-species.md](../rulebook-three-voice-species.md), `fixtures/three-voice-species.json` |  |  |  |  |
 | FUX.2.05 | 1725 between pp.103 and 113; Mann Part II (pp.71-108) |  | Three voices, fifth species | exercise | **full** | 13.5 | [rulebook-three-voice-species.md](../rulebook-three-voice-species.md), `fixtures/three-voice-species.json` |  |  |  |  |
 | FUX.2.06 | Mann p.93 (Fig.134) |  | Three voices with different species in different voices | exercise | **full** | 13.6 | [rulebook-three-voice-mixed.md](../rulebook-three-voice-mixed.md), `fixtures/three-voice-mixed.json` |  |  |  |  |
-| FUX.2.07 | Mann pp.71-108 |  | Fux's shorter illustrations in the three-voice chapters (not numbered model solutions) | concept | **partial** |  |  |  | Not all encoded as fixtures (gap check 2026-12-11); they would pin the explanations the lessons paraphrase. |  | F1 |
+| FUX.2.07 | 1725 pp.81-111; Mann pp.71-108 |  | Fux's shorter illustrations in the three-voice chapters (not numbered model solutions) | concept | **full** | 13.1, 13.4 | `T3S.WHOLE.PEDAL_PASSING`; [fux-leftovers.md](../fux-leftovers.md), `fixtures/three-voice-illustrations.json`, `fixtures/three-voice-illustrations-species.json` |  | Fig.153 (a rest in a whole-note voice) is not encoded (Q261); Fux's advice in Figs.98B and 102 is taught, not checked (Q262). (Q260, Q261, Q262) |  | F1 |
 | FUX.3.01 | 1725 c.p.113; Mann from p.109 |  | Four voices, first species: doubling, hidden fifths in inner voices | exercise | **full** | 15.1 | [rulebook-four-voice.md](../rulebook-four-voice.md), `fixtures/four-voice.json` |  | (Q165) |  |  |
 | FUX.3.02 | 1725 p.121; Mann from p.117 |  | Four voices, second species | exercise | **full** | 15.2 | [rulebook-four-voice.md](../rulebook-four-voice.md), `fixtures/four-voice.json` |  |  |  |  |
 | FUX.3.03 | 1725 p.123; Mann from p.120 |  | Four voices, third species | exercise | **full** | 15.3 | [rulebook-four-voice.md](../rulebook-four-voice.md), `fixtures/four-voice.json` |  |  |  |  |
-| FUX.3.04 | 1725 p.130; Mann from p.127 |  | Four voices, fourth species | exercise | **partial** | 15.4 | [rulebook-four-voice.md](../rulebook-four-voice.md), `fixtures/four-voice.json` |  | Editor cannot split a whole note into two tied halves where Fux breaks the ligature (four-voice leftover). |  | F2 |
+| FUX.3.04 | 1725 p.130; Mann from p.127 |  | Four voices, fourth species (whole notes divided where Fux divides them: Divide/Join in the editor) | exercise | **full** | 15.4, 15.6 | [rulebook-four-voice.md](../rulebook-four-voice.md), [fux-leftovers.md](../fux-leftovers.md), `fixtures/four-voice.json` |  |  |  | F2 |
 | FUX.3.05 | 1725 c.p.136; Mann c.pp.135-137 |  | Four voices, fifth species; the species combined (Fig.204) | exercise | **full** | 15.5, 15.6 | [rulebook-four-voice-combined.md](../rulebook-four-voice-combined.md), `fixtures/four-voice-combined.json` |  |  |  |  |
-| FUX.3.06 | Mann p.141 |  | More than four voices: rules relax as voices are added (closing remarks) | concept | **partial** |  |  |  | Mentioned only. Fux repeats the point at the very end of the book (1725 p.279). |  | F2 |
+| FUX.3.06 | 1725 p.81 and p.279; Mann p.71 and pp.138-139 |  | More than four voices: rules relax as voices are added (closing remarks) | concept | **full** | 15.6 | [fux-leftovers.md](../fux-leftovers.md) |  | A reading only: Fux gives no further rules to check. |  | F2 |
 | FUX.4.01 | 1725 c.pp.139-142 |  | Free of the cantus: further resolutions of dissonance (9 to 6, 10 to 3, 4 to 6 and others) | rule | **missing** |  |  |  | Prerequisite for imitation and fugue. Kennan's tonal suspensions differ; a modal profile setting is needed. |  | F3 |
 | FUX.4.02 | 1725 c.pp.139-142 |  | Imitation: a voice imitating another at various intervals, before fugue | technique | **missing** |  |  |  |  | FUX.4.01, FUX.1.05 | F3 |
 | FUX.5.01 | 1725 p.143 |  | Fugue in general: definition, subject and answer within the mode's limits | concept | **missing** |  |  |  |  | FUX.4.02, FUX.5.09 | F5 |
@@ -56,7 +56,7 @@ Denominator = every item listed below. Items are counted, not weighted: a rule g
 | FUX.5.06 | 1725 p.184 |  | Double counterpoint at the tenth | technique | **missing** |  |  |  |  | FUX.5.05 | F4 |
 | FUX.5.07 | 1725 p.193 |  | Double counterpoint at the twelfth | technique | **missing** |  |  |  |  | FUX.5.05 | F4 |
 | FUX.5.08 | 1725 running heads p.215 and p.232 |  | Fugues on two or more subjects with double counterpoint; various fugue subjects and how to answer them | exercise | **missing** |  |  |  |  | FUX.5.04, FUX.5.07 | F5 |
-| FUX.5.09 | 1725 between pp.232 and 239 |  | The modes: their species of fifth and fourth, finals, transposition, which cadences belong | concept | **partial** |  | `CP1.MODE.CHROMATIC`, `CP1.MODE.FICTA_NONCADENTIAL`; [counterpoint-rulebook.md](../counterpoint-rulebook.md) |  | Modal rules are checked in the species, but Fux's chapter on the modes is not taught as such; its later place in the book is a reading to confirm. |  | F6 |
+| FUX.5.09 | 1725 pp.143-145 and pp.221-231 (De Modis); p.149 |  | The modes: their species of fifth and fourth, finals, transposition, which cadences belong | concept | **full** | 3.3 | `CP1.MODE.CHROMATIC`, `CP1.MODE.FICTA_NONCADENTIAL`; [fux-leftovers.md](../fux-leftovers.md), [counterpoint-rulebook.md](../counterpoint-rulebook.md) |  | Authentic and plagal ranges are explained, not checked, following Fux's advice (Q264). (Q263, Q264, Q265) |  | F6 |
 | FUX.5.10 | 1725 p.239 |  | On taste | concept | **unsuitable** |  |  |  | Fux says it is learned by judgement and use, not rules. A reading page. |  | F8 |
 | FUX.5.11 | 1725 pp.243-272 |  | The church style a cappella, without and with organ; Fux's Kyrie, Christe and Amen as models | technique | **missing** |  |  |  | Free composition on a text; analysis of Fux's own models (PD) is the deterministic part. | FUX.5.04, FUX.3.05 | F7 |
 | FUX.5.12 | 1725 p.273 |  | The mixed style (voices with instruments) | concept | **unsuitable** |  |  |  | Two paragraphs of advice; a reading page. |  | F8 |

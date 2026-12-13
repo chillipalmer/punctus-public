@@ -24,6 +24,7 @@ import { isDivided } from "../counterpoint/tonal/dividedScore";
 import { isRhythm } from "../counterpoint/tonal/rhythmScore";
 import { isMelody } from "../counterpoint/tonal/melodyScore";
 import { melodyAnswer } from "../library/melodies";
+import { sequenceAnswer } from "../library/sequences";
 import { rhythmAnswer } from "../library/kennanRhythm";
 import { mixedAnswer } from "../library/kennanMixed";
 import { labelAnswer } from "../library/kennanSuspensions";
@@ -129,25 +130,29 @@ export function useSolutions(score: Score, asked: boolean): Pending<RankedSoluti
       if (!asked) return "idle";
       const answer = labels
         ? labelAnswer(score)
-        : isMelody(score)
-          ? melodyAnswer(score)
-          : isKennan3(score)
-            ? kennan3Answer(score)
-            : isRhythm(score)
-              ? score.context?.figures
-                ? mixedAnswer(score)
-                : rhythmAnswer(score)
-              : dividedAnswer(score);
+        : score.context?.sequence
+          ? sequenceAnswer(score)
+          : isMelody(score)
+            ? melodyAnswer(score)
+            : isKennan3(score)
+              ? kennan3Answer(score)
+              : isRhythm(score)
+                ? score.context?.figures
+                  ? mixedAnswer(score)
+                  : rhythmAnswer(score)
+                : dividedAnswer(score);
       if (!answer) return [];
       const remarks = analyse(answer).findings.filter((f) => f.severity !== "info").length;
       const k3 = score.context?.kennan3;
-      const note = isMelody(score)
-        ? "Punctus's model melody (one of many good answers)"
-        : isRhythm(score)
-          ? "Punctus's answer"
-          : k3
-            ? `Punctus's answer, the ${k3.edit.length === 1 ? `${k3.edit[0]} voice` : k3.edit.length === 2 ? "two lower voices" : "three voices"} written`
-            : undefined;
+      const note = score.context?.sequence
+        ? "Punctus's answer: the pattern continued exactly"
+        : isMelody(score)
+          ? "Punctus's model melody (one of many good answers)"
+          : isRhythm(score)
+            ? "Punctus's answer"
+            : k3
+              ? `Punctus's answer, the ${k3.edit.length === 1 ? `${k3.edit[0]} voice` : k3.edit.length === 2 ? "two lower voices" : "three voices"} written`
+              : undefined;
       return [{ line: [], score: answer, preference: 0, remarks, ...(note ? { note } : {}) }];
     }
     if (isFour(score)) {

@@ -225,6 +225,14 @@ export function tonalExampleScore(ex: Example): Score {
   return {
     ...score,
     id: `learn-${ex.id}`,
+    ...(t.sequence && score.context
+      ? {
+          context: {
+            ...score.context,
+            sequence: { kind: "complete" as const, statementBeats: t.sequence },
+          },
+        }
+      : {}),
     voices: score.voices.map((v, i) => ({
       ...v,
       name: ex.voices[i]?.name ?? v.name,

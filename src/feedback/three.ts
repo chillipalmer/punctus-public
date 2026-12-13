@@ -124,6 +124,13 @@ export const EXPLANATIONS_3V: Record<string, Explanation> = {
     why: "At the cadence Fux lets the syncopated bass resolve onto the raised leading tone, even though it stands a diminished fifth below another voice.",
     sources: [Sex(`${FUX} Figs.123, 144, 151, 156`)],
   },
+  "T3S.WHOLE.PEDAL_PASSING": {
+    title: "Passing dissonance over a held bass",
+    message: (v) =>
+      `${at(v)}: over the held bass the other whole note passes by step through a dissonance. Fux allows it over a pedal; your rules mark it.`,
+    why: "Over a held bass Fux lets the other voices move as in the third species, passing through dissonances by step (Fig.142).",
+    sources: [S(`${FUX} pp.98-99`), Sex(`${FUX} Fig.142`)],
+  },
   "T3S.WHOLE.FOURTH": {
     title: "Whole notes a fourth apart",
     message: (v) =>

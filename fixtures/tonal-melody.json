@@ -686,7 +686,7 @@
   },
   {
    "id": "ML-HALT",
-   "description": "Kennan's less satisfactory rhythm, two eighths then a quarter on every beat pair, so the motion stops on each weak beat (p.17-18).",
+   "description": "Kennan's less satisfactory rhythm, two eighths then a quarter on every beat pair, so the motion stops on each weak beat (p.17-18). The falling three-note figure also climbs a step four times running, past Kennan's safe limit of three (TSQ.LIMIT, rulebook-tonal-sequence.md §2).",
    "provenance": "original",
    "sources": [
     "Kennan pp.17-18"
@@ -713,6 +713,11 @@
     {
      "rule": "TML.CONTOUR",
      "severity": "info",
+     "note": 10
+    },
+    {
+     "rule": "TSQ.LIMIT",
+     "severity": "suggestion",
      "note": 10
     },
     {

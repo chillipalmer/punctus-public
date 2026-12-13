@@ -29,6 +29,7 @@ from tn_reference import (  # noqa: E402
     Key, parse_key, triad, VOCAB, Reading, TONIC, DOMINANTS, beat_strength, strong, Ctx, rules_at,
     same_harmony, trans_pref, parse_label, melodic_interval_rule, SEV_WEIGHT, FIG,
     CHROMATIC_VOCAB, applied_rules, leading_role, chromatic_semitone, cross_relations,
+    bar_positions, corroborate_short_long, horn_fifth,
 )
 
 # --------------------------------------------------------------------------
@@ -60,15 +61,34 @@ def direction(a: Pitch, b: Pitch) -> int:
 class BeatReading:
     """A beat's chord, with the roles of its principal vertical (for the 1:1 harmony rules)."""
     reading: Reading              # chord, bass role, upper role (principal vertical)
-    principal: int                # index of the principal counterpoint note in the beat
-    tones: tuple                  # per counterpoint note: its role in the chord, or None (NHT)
+    principal: int                # index of the principal counterpoint note in the beat (-1: held)
+    tones: tuple                  # per counterpoint note: its role in its chord, or None (NHT)
+    held: str = None              # HR.TWO_BEATS: "next" or "prev", the beat that holds the essential interval
+    second: Reading = None        # HR.SPLIT: the chord of the second half of a 4:1 beat
+    principal2: int = None        # its principal note
+    cf_tone: bool = True          # the cantus note belongs to the chord (False: a held beat's appoggiatura)
 
     @property
     def chord(self):
         return self.reading.chord
 
     @property
+    def last_chord(self):
+        """The chord in force at the end of the beat (the second chord of a split beat)."""
+        return self.second.chord if self.second is not None else self.reading.chord
+
+    def chord_at(self, j):
+        """The chord that note j of the beat belongs to."""
+        if self.second is not None and j >= 2:
+            return self.second.chord
+        return self.reading.chord
+
+    @property
     def label(self):
+        if self.held:
+            return f"({self.reading.chord.name})"
+        if self.second is not None:
+            return f"{self.reading.label}+{self.second.label}"
         return self.reading.label
 
 
@@ -130,6 +150,75 @@ def _beat_readings(key, cf, notes, cf_position, last, vocab):
 
 
 # --------------------------------------------------------------------------
+# HR  harmonic rhythm beyond one chord a beat (rulebook-tonal-harmonic-rhythm.md)
+# --------------------------------------------------------------------------
+HELD_PREF = 50.0        # a two-beat harmony is "seen less frequently" (p.45): a normal reading wins a tie
+
+
+def _roles(ch, key, cf, notes, cf_position, j):
+    p = notes[j]
+    rc, rp = ch.role(key, cf), ch.role(key, p)
+    return (rc, rp) if cf_position == "lower" else (rp, rc)
+
+
+def held_readings(key, cf, i, cfs, notes, cf_position, strength):
+    """HR.TWO_BEATS (p.45 Ex.12; pp.32-33 Ex.22): beat i has no essential interval of its own and
+    takes its chord from the neighbouring beat of the same two-beat harmony, which has one. The
+    harmony begins on a strong beat. As the first beat, its cantus note may be an appoggiatura
+    that resolves by step to the next cantus note, a member of the chord; as the second, the
+    cantus note is a member of the chord. Partner checks are in beat_rules."""
+    n = len(cfs)
+    vocab = FLORID_VOCAB[key.mode]          # diatonic chords only, for now (chromatic holds: P8)
+    out = []
+    for ch in vocab:
+        tones = tuple(ch.role(key, p) for p in notes)
+        if ch.seventh and "7" not in tones and ch.role(key, cf) != "7":
+            continue
+        if all(t is None for t in tones):
+            continue                         # the counterpoint touches the chord (Ex.12: G under the C)
+        rc = ch.role(key, cf)
+        if rc is not None and any(t is not None and _essential(key, cf, p, cf_position, ch) for p, t in zip(notes, tones)):
+            continue                         # the beat has an essential interval of this chord: no hold
+        nht = 0.6 * sum(1 for t in tones if t is None)
+        # the first beat of the harmony, the essential interval on the next
+        if strong(strength[i]) and i + 1 < n - 1:
+            ok = rc is not None or (step(cf, cfs[i + 1]) and ch.role(key, cfs[i + 1]) is not None)
+            if ok:
+                rb, ru = (rc, None) if cf_position == "lower" else (None, rc)
+                out.append(BeatReading(Reading(ch, rb or "R", ru or "R", ch.pref + nht + HELD_PREF), -1, tones,
+                                       held="next", cf_tone=rc is not None))
+        # the second beat of the harmony, the essential interval on the one before
+        if i >= 1 and strong(strength[i - 1]) and not strong(strength[i]) and i < n - 1 and rc is not None:
+            out.append(BeatReading(Reading(ch, "R", "R", ch.pref + nht + HELD_PREF), -1, tones, held="prev"))
+    return out
+
+
+def _essential(key, cf, p, cf_position, ch):
+    lo, hi = (cf, p) if cf_position == "lower" else (p, cf)
+    iv = interval(lo, hi)
+    tritone = iv.simple in (4, 5) and iv.quality in ("A", "d")
+    return classify(iv) != "dissonant" or (tritone and ch.seventh)
+
+
+def split_readings(key, cf, notes, cf_position, chromatic=False):
+    """HR.SPLIT (p.64): "occasionally the harmony may change once within the beat if necessary".
+    In 4:1 only: notes 1-2 under one chord, notes 3-4 under another; the cantus note belongs to
+    both, and each half has its own principal note (a consonant chord tone)."""
+    if len(notes) != 4:
+        return []
+    halves = [beat_readings(key, cf, notes[:2], cf_position, False, chromatic),
+              beat_readings(key, cf, notes[2:], cf_position, False, chromatic)]
+    out = []
+    for a in halves[0]:
+        for b in halves[1]:
+            if a.chord.name == b.chord.name:
+                continue
+            out.append(BeatReading(Reading(a.chord, a.reading.bass, a.reading.upper, a.reading.pref + b.reading.pref),
+                                   a.principal, a.tones + b.tones, second=b.reading, principal2=2 + b.principal))
+    return out
+
+
+# --------------------------------------------------------------------------
 # F.NHT  non-harmonic tones (Kennan pp.39-43)
 # --------------------------------------------------------------------------
 def nht_kind(seq, k, chromatic=False):
@@ -186,9 +275,12 @@ def group(cpt_tokens, n, ratio, prefix=False):
 
 
 def analyse(key: Key, metre: str, ratio: int, cf_bars, cpt_tokens, cf_position, fragment=False, pins=None,
-            prefix=False, chromatic=False):
+            prefix=False, chromatic=False, p4=False, phrases=None):
     """prefix: the first beats of an exercise, every beat full (for the search); no harmony.
-    chromatic: a chromatic exercise (Kennan ch.5; rulebook-tonal-chromatic.md)."""
+    chromatic: a chromatic exercise (Kennan ch.5; rulebook-tonal-chromatic.md).
+    p4: the harmonic-rhythm readings and rules of rulebook-tonal-harmonic-rhythm.md (two-beat
+    harmony, two chords in a 4:1 beat, TN.HARM.SHORT_LONG, the horn fifth). Off until the app
+    carries them. phrases: 1-based beats that end an interior phrase (TN.CAD.INTERIOR)."""
     cf = [p for bar in cf_bars for p in bar]
     if prefix:
         cf = cf[:len(cpt_tokens) // ratio]
@@ -288,6 +380,8 @@ def analyse(key: Key, metre: str, ratio: int, cf_bars, cpt_tokens, cf_position, 
         lo2, hi2 = (cf[i + 1], nxt) if cf_position == "lower" else (nxt, cf[i + 1])
         if b and motion(lo1, hi1, lo2, hi2) == "similar":
             ok = b == "8" and step(hi1, hi2) and not step(lo1, lo2)
+            if p4 and horn_fifth(key, lo1, hi1, lo2, hi2):
+                ok = True                                                   # p.32 Ex.20
             if not ok:
                 add("TN2.PERFECT.DIRECT", "error", i + 2, f"similar motion into a {'fifth' if b == '5' else 'octave'}")
         # the diminished fifth to a perfect fifth (p.20)
@@ -308,24 +402,120 @@ def analyse(key: Key, metre: str, ratio: int, cf_bars, cpt_tokens, cf_position, 
         fragment = True
     analysis = None
     if have:
+        hr = HR(bar_positions(metre, cf_bars), frozenset(b - 1 for b in (phrases or ()))) if p4 else None
         cands = []
         for i in range(n):
-            rs = beat_readings(key, cf[i], beats[i], cf_position, i == n - 1 and not prefix, chromatic)
+            last_beat = i == n - 1 and not prefix
+            rs = beat_readings(key, cf[i], beats[i], cf_position, last_beat, chromatic)
+            if p4 and not last_beat:
+                # a split only where it explains more notes than one chord can ("if necessary", p.64)
+                fewest = min((sum(t is None for t in r.tones) for r in rs), default=5)
+                if not rs:                            # a hold only where no chord gives the beat an essential interval
+                    rs = held_readings(key, cf[i], i, cf, beats[i], cf_position, strength)
+                if ratio == 4:
+                    rs = rs + [r for r in split_readings(key, cf[i], beats[i], cf_position, chromatic)
+                               if sum(t is None for t in r.tones) < min(fewest, 2)]
             pin = pins[i] if pins else None
             if pin:
-                name, fig = parse_label(pin)
-                keep = [r for r in rs if r.chord.name == name and (fig is None or FIG[r.chord.seventh][r.reading.bass] == fig)]
+                keep = [r for r in rs if pin_matches(pin, r)]
                 if keep:
                     rs = keep
                 else:
                     add("TN.HARM.PIN", "error", i + 1, f"{pin} does not fit")
             cands.append(rs or [None])
-        path = best_path(key, cf, beats, strength, cf_position, fragment, cands, chromatic)
+        path = best_path(key, cf, beats, strength, cf_position, fragment, cands, chromatic, hr)
         for i in range(n - 1 if prefix else n):
-            for rule, sev, detail in beat_rules(key, cf, beats, strength, cf_position, fragment, path, i, chromatic):
+            for rule, sev, detail in beat_rules(key, cf, beats, strength, cf_position, fragment, path, i, chromatic, hr):
                 add(rule, sev, i + 1, detail)
-        analysis = [r.label if r else "?" for r in path]
+        if p4:
+            F[:] = corroborate_short_long(F, hr.beats)
+        analysis = [("?" if r is None or (r.held and not held_ok(path, i, beats, cf_position, key)) else r.label)
+                    for i, r in enumerate(path)]
     return F, analysis
+
+
+def pin_matches(pin, r):
+    """A pin names the beat's chord ('V6', or 'V' for any position); 'I64+V' names both chords of
+    a split 4:1 beat."""
+    if r is None:
+        return False
+    if "+" in pin:
+        if r.second is None:
+            return False
+        a, b = pin.split("+", 1)
+        return _pin_one(a, r.reading) and _pin_one(b, r.second)
+    if r.second is not None:
+        return False
+    if r.held:
+        name, _ = parse_label(pin)
+        return r.chord.name == name
+    return _pin_one(pin, r.reading)
+
+
+def _pin_one(pin, reading):
+    name, fig = parse_label(pin)
+    return reading.chord.name == name and (fig is None or FIG[reading.chord.seventh][reading.bass] == fig)
+
+
+class HR:
+    """The harmonic-rhythm settings of an analysis: bar positions and interior phrase ends."""
+    def __init__(self, positions, cadences):
+        self.pos, self.beats = positions
+        self.cadences = cadences
+
+
+def units(cf, beats, strength, cf_position, path, hr):
+    """HR.UNITS: the harmonic units of the exercise under the readings in `path`, for the 1:1
+    harmony rules. A held beat joins its partner's unit (which starts where the harmony starts);
+    a split beat gives two units, the second weak. Returns a list of
+    (beat, reading or None, lower, upper, strength, position)."""
+    n = len(cf)
+    out = []
+
+    def vert(i, p):
+        return (cf[i], p) if cf_position == "lower" else (p, cf[i])
+
+    for x in range(n):
+        r = path[x]
+        pos = hr.pos[x] if hr else None
+        if r is not None and r.held:
+            partner = x + 1 if r.held == "next" else x - 1
+            pr = path[partner] if 0 <= partner < n else None
+            if pr is not None and not pr.held and pr.second is None and pr.chord.name == r.chord.name:
+                continue                                    # carried by the partner's unit
+            lo, hi = vert(x, beats[x][0])
+            out.append((x, None, lo, hi, strength[x], pos))
+            continue
+        p = beats[x][r.principal] if r is not None else beats[x][0]
+        lo, hi = vert(x, p)
+        st = strength[x]
+        if r is not None and x > 0 and path[x - 1] is not None and path[x - 1].held == "next" \
+                and path[x - 1].chord.name == r.chord.name and r.second is None:
+            st = strength[x - 1]                            # the harmony began on the beat before
+            pos = hr.pos[x - 1] if hr else None
+        out.append((x, r.reading if r is not None else None, lo, hi, st, pos))
+        if r is not None and r.second is not None:
+            lo2, hi2 = vert(x, beats[x][r.principal2])
+            out.append((x, r.second, lo2, hi2, "w", (pos + 0.5) if pos is not None else None))
+    return out
+
+
+def held_ok(path, i, beats, cf_position, key):
+    """A held beat needs its partner: a normal reading of the same chord, with an essential
+    interval. As the second beat over a bass on the chord's fifth (Kennan's essential 4th, Ex.22),
+    the root must have been heard in the bass: the partner is in root position."""
+    r = path[i]
+    partner = i + 1 if r.held == "next" else i - 1
+    if not 0 <= partner < len(path):
+        return False
+    pr = path[partner]
+    if pr is None:
+        return True                                        # unknown yet (outside the search window)
+    if pr.held or pr.second is not None or pr.chord.name != r.chord.name:
+        return False
+    if r.held == "prev" and cf_position == "upper" and any(t == "5" for t in r.tones) and pr.reading.bass != "R":
+        return False
+    return True
 
 
 def principal_lines(cf, beats, cf_position, path):
@@ -339,28 +529,52 @@ def principal_lines(cf, beats, cf_position, path):
     return lower, upper
 
 
-def beat_rules(key, cf, beats, strength, cf_position, fragment, path, i, chromatic=False):
-    """Harmony and non-harmonic-tone findings of beat i, given the readings of its neighbours."""
+def beat_rules(key, cf, beats, strength, cf_position, fragment, path, i, chromatic=False, hr=None):
+    """Harmony and non-harmonic-tone findings of beat i, given the readings of its neighbours.
+    hr: the harmonic-rhythm settings (HR), or None."""
     n = len(cf)
     out = []
     cur = path[i]
     prev = path[i - 1] if i > 0 else None
     nxt = path[i + 1] if i < n - 1 else None
+    if cur is not None and cur.held and not held_ok(path, i, beats, cf_position, key):
+        cur = None
     if cur is None:
         out.append(("TN2.BEAT.ESSENTIAL", "error", "no chord holds the cantus note and a consonant counterpoint note"))
-    lower, upper = principal_lines(cf, beats, cf_position, path)
-    ctx = Ctx(key, lower, upper, strength, n, fragment, chromatic)
-    for rule, sev, detail in rules_at(ctx, i, prev and prev.reading, cur and cur.reading, nxt and nxt.reading):
-        if rule not in RESOLVED_HERE or (rule == "TN.VERT.DOUBLED_LT" and "leading tone of" not in detail):
-            out.append((rule, sev, detail))
+    # the 1:1 harmony rules, over harmonic units (HR.UNITS; one unit a beat without p4)
+    U = units(cf, beats, strength, cf_position, path, hr)
+    cad = frozenset()
+    if hr is not None:
+        last_unit = {}
+        for u, unit in enumerate(U):
+            last_unit[unit[0]] = u
+        for b in hr.cadences:
+            if b >= n:
+                continue
+            x = b if not (path[b] is not None and path[b].held == "next") else b + 1
+            if x in last_unit:
+                cad |= {last_unit[x]}
+    ctx = Ctx(key, [u[2] for u in U], [u[3] for u in U], [u[4] for u in U], len(U), fragment, chromatic,
+              [u[5] for u in U] if hr is not None else None, hr.beats if hr is not None else None, cad)
+    for u, unit in enumerate(U):
+        if unit[0] != i:
+            continue
+        pu = U[u - 1][1] if u > 0 else None
+        nu = U[u + 1][1] if u + 1 < len(U) else None
+        for rule, sev, detail in rules_at(ctx, u, pu, unit[1], nu):
+            if rule not in RESOLVED_HERE or (rule == "TN.VERT.DOUBLED_LT" and "leading tone of" not in detail):
+                out.append((rule, sev, detail))
     if cur is None:
         return out
+    if cur.second is not None:
+        out.append(("TN2.HARM.SPLIT", "suggestion", f"{cur.label}: two chords in one beat"))
     # the leading tone is never doubled (p.24, p.37), wherever in the beat
     for j, p in enumerate(beats[i]):
-        if cur.tones[j] is not None and key.is_lt(p) and key.is_lt(cf[i]):
+        ch = cur.chord_at(j)
+        if cur.tones[j] is not None and key.is_lt(p) and key.is_lt(cf[i]) and cur.cf_tone:
             out.append(("TN.VERT.DOUBLED_LT", "error", str(p)))
-        elif (cur.chord.target is not None and cur.tones[j] == leading_role(cur.chord)
-              and cur.chord.role(key, cf[i]) == leading_role(cur.chord)):
+        elif (ch.target is not None and cur.tones[j] == leading_role(ch)
+              and ch.role(key, cf[i]) == leading_role(ch)):
             out.append(("TN.VERT.DOUBLED_LT", "error", f"leading tone of {cur.label}"))
     # non-harmonic tones of this beat (needs the chord-tone status of the notes either side)
     seq, mine = [], []
@@ -387,27 +601,29 @@ def beat_rules(key, cf, beats, strength, cf_position, fragment, path, i, chromat
     # the leading tone and the seventh: the last active tone of the beat resolves (pp.13-14, p.21)
     if nxt is not None:
         tonic = TONIC[key.mode]
+        last = cur.last_chord
+        last_reading = cur.second if cur.second is not None else cur.reading
         for voice in ("cf", "cp"):
             if voice == "cf":
-                p, q, role = cf[i], cf[i + 1], cur.chord.role(key, cf[i])
+                p, q, role = cf[i], cf[i + 1], last.role(key, cf[i])
             else:
                 j = len(beats[i]) - 1
                 p, q, role = beats[i][j], beats[i + 1][0], cur.tones[j]
             if role is None:
                 continue
-            if cur.chord.name in DOMINANTS and nxt.chord.name in (tonic, "vi", "VI") and key.is_lt(p) \
+            if last.name in DOMINANTS and nxt.chord.name in (tonic, "vi", "VI") and key.is_lt(p) \
                     and not (key.is_tonic(q) and 0 < q.midi - p.midi <= 2):
                 out.append(("TN.LT.RESOLUTION", "error", f"{p} to {q}"))
-            if cur.chord.seventh and role == "7":
+            if last.seventh and role == "7":
                 iv, d = melodic(p, q)
                 if not (d < 0 and iv.size == 2):
                     out.append(("TN.SEVENTH.RESOLUTION", "error", f"{p} to {q}"))
-        if cur.chord.target is not None:
+        if last.target is not None:
             j = len(beats[i]) - 1
             moves = [(cf[i], cf[i + 1])]
             if cur.tones[j] is not None:
                 moves.append((beats[i][j], beats[i + 1][0]))
-            out += [f for f in applied_rules(key, cur.reading, nxt.reading, moves) if f[0] == "TN.CHROM.RESOLUTION"]
+            out += [f for f in applied_rules(key, last_reading, nxt.reading, moves) if f[0] == "TN.CHROM.RESOLUTION"]
     # too many beats of chord tones alone (p.46; p.64)
     if i >= 2 and all(path[x] is not None and all(t is not None for t in path[x].tones) and len(beats[x]) > 1
                       for x in (i - 2, i - 1, i)):
@@ -417,7 +633,7 @@ def beat_rules(key, cf, beats, strength, cf_position, fragment, path, i, chromat
     return out
 
 
-def best_path(key, cf, beats, strength, cf_position, fragment, cands, chromatic=False):
+def best_path(key, cf, beats, strength, cf_position, fragment, cands, chromatic=False, hr=None):
     """Viterbi over pairs of beat readings, as in tn_reference.best_reading."""
     n = len(cf)
 
@@ -426,8 +642,9 @@ def best_path(key, cf, beats, strength, cf_position, fragment, cands, chromatic=
         path = [None] * n
         for x, r in path_window.items():
             path[x] = r
-        return sum(SEV_WEIGHT[s] for _, s, _ in beat_rules(key, cf, beats, strength, cf_position, fragment, path, i,
-                                                            chromatic))
+        bad_hold = path[i] is not None and bool(path[i].held) and not held_ok(path, i, beats, cf_position, key)
+        return SEV_WEIGHT["error"] * bad_hold + sum(
+            SEV_WEIGHT[s] for _, s, _ in beat_rules(key, cf, beats, strength, cf_position, fragment, path, i, chromatic, hr))
 
     # findings of beat i are scored when the reading of beat i+1 is chosen; they look back two
     # beats only through TN2.LINE.ARPEGGIO, which is scored on the readings in the window
@@ -537,7 +754,8 @@ def run_fixtures(path):
     for fx in data["fixtures"]:
         found, analysis = analyse(parse_key(fx["key"]), fx["metre"], fx["ratio"], parse_bars(fx["cf"]),
                                   parse_tokens(fx["cpt"]), fx["cfPosition"], fx.get("fragment", False),
-                                  parse_pins(fx.get("harmony")), chromatic=fx.get("chromatic", False))
+                                  parse_pins(fx.get("harmony")), chromatic=fx.get("chromatic", False),
+                                  p4=fx.get("p4", False), phrases=fx.get("phrases"))
         got = {(f.rule, f.severity, f.bars[0]) for f in found}
         exp = {(e["rule"], e["severity"], e["beat"]) for e in fx.get("expect", [])}
         ok = got == exp
@@ -560,10 +778,13 @@ def run_fixtures(path):
 if __name__ == "__main__":
     a = sys.argv[1:]
     chrom = "--chromatic" in a
-    a = [x for x in a if x != "--chromatic"]
+    p4 = "--p4" in a
+    a = [x for x in a if x not in ("--chromatic", "--p4")]
     if a and a[0] == "--analyse":
         k, metre, ratio, pos, cf, cpt = a[1:7]
-        F, an = analyse(parse_key(k), metre, int(ratio), parse_bars(cf), parse_tokens(cpt), pos, chromatic=chrom)
+        pins = parse_pins(a[7]) if len(a) > 7 else None
+        F, an = analyse(parse_key(k), metre, int(ratio), parse_bars(cf), parse_tokens(cpt), pos, pins=pins,
+                        chromatic=chrom, p4=p4)
         for f in sorted(F, key=lambda f: f.bars):
             print(f.bars[0], f.rule, f.severity, f.detail)
         print("analysis:", " ".join(an or []))

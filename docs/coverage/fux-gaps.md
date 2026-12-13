@@ -1,6 +1,6 @@
 # Fux gap register
 
-Status: draft 1 (2026-12-12), from `fux.md` (37 items: 18 full, 4 partial, 11 missing, 4 unsuitable). The combined order with Kennan is in `plan.md`.
+Status: draft 1 (2026-12-12), from `fux.md` (37 items: 18 full, 4 partial, 11 missing, 4 unsuitable). The combined order with Kennan is in `plan.md`. Updated 2026-12-13: F1, F2 and F6 are done, so 22 full, 0 partial.
 
 ## The source
 
@@ -14,11 +14,11 @@ The audit used the **original Latin edition** (Vienna: van Ghelen, 1725), the Un
 
 | Package | Closes | Needs first | Notes |
 |---|---|---|---|
-| **F1 Three-voice illustrations** | FUX.2.07 | none | Encode Fux's shorter three-voice illustrations as fixtures |
-| **F2 Four-voice leftovers** | FUX.3.04, FUX.3.06 | none | Split a whole note into two tied halves in the editor; a note on more than four voices |
+| **F1 Three-voice illustrations** | FUX.2.07 | none | Done (2026-12-13): fixtures, pedal-passing rule, examples in lessons 13.1 and 13.4 (`docs/fux-leftovers.md`) |
+| **F2 Four-voice leftovers** | FUX.3.04, FUX.3.06 | none | Done (2026-12-13): Divide/Join was already in the editor (PR 71); closing paragraph in lesson 15.6 |
 | **F3 Free dissonance and imitation** | FUX.4.01, FUX.4.02 | F6 | The resolutions Fux allows once the cantus is gone; imitation at different intervals |
 | **F4 Double counterpoint** | FUX.5.05-5.07 | Exercise I | Same technique as Kennan ch.9 (P12); one engine, two profiles |
 | **F5 Fugue (modal)** | FUX.5.01-5.04, FUX.5.08 | F3, F4, Exercises II-III | Shares the subject/answer engine with Kennan P17 and P19, under a modal profile |
-| **F6 The modes** | FUX.5.09 | none | A lesson on the modes as Fux sets them out; the rules already exist |
+| **F6 The modes** | FUX.5.09 | none | Done (2026-12-13): lesson 3.3 and the "Name the mode" drill (1725 pp.143-145, 221-231) |
 | **F7 Church style** | FUX.5.11 | F5 | Analysis of Fux's own Kyrie, Christe and Amen (public domain); free writing self-assessed |
 | **F8 Reading pages** | FUX.0.01, FUX.5.10, FUX.5.12, FUX.5.13 | none | Book I, taste, mixed style, recitative |

@@ -207,6 +207,10 @@ export const RULE_LESSON: Readonly<Record<string, string>> = {
   "TML.RHYTHM.WEAK_LONG": "16.2",
   "TML.RHYTHM.VALUES": "16.2",
   "TML.CORROBORATION": "16.2",
+  "TSQ.LIMIT": "16.3",
+  "TSQ.ANSWER": "16.3",
+  "TSQ.PATTERN": "16.3",
+  "TSQ.ALTERED": "16.3",
 };
 
 /** Rules no lesson teaches yet. Each needs a lesson before it can be recommended. */

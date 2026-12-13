@@ -77,7 +77,7 @@ Fixtures SQA-C-MODEL (bar 2 of the counterpoint is bar 1 a third higher, like th
 
 ## 6. Sequence in a single line (TML.CORROBORATION)
 
-`tml_reference.py`'s TML.CORROBORATION (p.16 item 6) counted a returning four-note figure or bar rhythm. With `sequence_corroborates` (on in this checker; on for the app when it ports the change, so that the melody parity test keeps agreeing until then) it also counts any sequence found by section 1, so a melody corroborated only by a three-note figure in sequence is no longer told that nothing comes back (Q221 revisited, Q228). All 36 melody fixtures keep their findings. A melody also gets TSQ.LIMIT.
+`tml_reference.py`'s TML.CORROBORATION (p.16 item 6) counted a returning four-note figure or bar rhythm. With `sequence_corroborates` (on by default; the app's `melody.ts` does the same) it also counts any sequence found by section 1, so a melody corroborated only by a three-note figure in sequence is no longer told that nothing comes back (Q221 revisited, Q228). All 36 melody fixtures keep their findings. A melody also gets TSQ.LIMIT.
 
 ## 7. Calibration on Bach
 
@@ -118,6 +118,8 @@ Most of Bach's sequences have two statements; three is common; more than three h
 * **Answer the sequence** (2:1): an original cantus with a sequence in Stage II's 2:1, with TSQ.ANSWER added.
 * **Write a melody**: TSQ.LIMIT added, and TML.CORROBORATION counts sequences.
 * A short lesson on sequence (Kennan pp.16-17, p.24, p.61, Workbook p.11), before the exercises.
+
+**Built** (app): `src/counterpoint/tonal/sequence.ts` (finder, limit, pattern, licence, answer; parity with this checker on the fixtures and 300 random lines), `sequenceScore.ts` on the divided and three-voice scores, the picker's "Complete the sequence" (SQ-C, SQ-G, SQ-DM, SQ-F, SQ3-C) and "Answer the sequence" (the SQA cantus, 2:1 below) in `src/library/sequences.ts`, lesson 16.3, and TSQ.LIMIT and sequence corroboration in "Write a melody".
 
 ## 11. Fixtures
 

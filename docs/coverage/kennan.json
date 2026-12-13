@@ -330,25 +330,31 @@
   "pp": "16-17",
   "ex": "24-28",
   "kind": "technique",
-  "status": "partial",
+  "status": "full",
   "title": "Corroboration: repetition, sequence (about three statements at most), rhythmic motives; too many rhythmic patterns harm unity",
   "lessons": [
-   "16.2"
+   "16.2",
+   "16.3"
   ],
   "rules": [
    "TML.CORROBORATION",
-   "TML.RHYTHM.VALUES"
+   "TML.RHYTHM.VALUES",
+   "TSQ.LIMIT"
   ],
   "docs": [
-   "docs/rulebook-tonal-melody.md"
+   "docs/rulebook-tonal-melody.md",
+   "docs/rulebook-tonal-sequence.md"
   ],
   "fixtures": [
-   "fixtures/tonal-melody.json"
+   "fixtures/tonal-melody.json",
+   "fixtures/tonal-sequence.json"
   ],
-  "exercise": "Write a melody (8 exercises, model answers) and lessons 16.1-16.2",
-  "gap": "A returning figure or bar rhythm is detected (a suggestion when none returns); sequence as such and its three-statement limit are not. Prerequisite for Workbook sequence completion (KWB.043, KWB.055).",
+  "exercise": "Write a melody (8 exercises, model answers); lessons 16.2-16.3; a sequence in the line counts as corroboration and a fourth statement is a suggestion",
+  "gap": "Diatonic (tonal) sequences only; chromatic and modulating sequences are not detected (rulebook-tonal-sequence.md §8).",
   "q": [
-   "Q221"
+   "Q221",
+   "Q222",
+   "Q224"
   ],
   "package": "P3"
  },
@@ -2482,12 +2488,23 @@
   "kind": "exercise",
   "status": "partial",
   "title": "Two voices 2:1, major and minor: answer a sequence in the given voice with one; eighths in the cantus",
-  "exercise": "Stage II 2:1; mixed-value cantus KR (2:1)",
+  "lessons": [
+   "16.3"
+  ],
+  "rules": [
+   "TSQ.ANSWER",
+   "TSQ.LIMIT"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-sequence.md"
+  ],
+  "exercise": "Stage II 2:1; mixed-value cantus KR (2:1); Answer the sequence (one original cantus in sequence, 2:1 below, kept answer)",
   "fixtures": [
    "fixtures/tonal-florid.json",
-   "fixtures/tonal-rhythm.json"
+   "fixtures/tonal-rhythm.json",
+   "fixtures/tonal-sequence.json"
   ],
-  "gap": "No cantus with a sequence to imitate; sequence not checked (KEN.02.14).",
+  "gap": "One sequence cantus only (2:1, counterpoint below); no 3:1 or 4:1 answer, no minor.",
   "package": "P3"
  },
  {
@@ -2664,12 +2681,31 @@
   "ch": 10,
   "pp": "WB 43",
   "kind": "exercise",
-  "status": "missing",
+  "status": "partial",
   "title": "Two voices: complete sequential patterns (motives by Bach, Handel, Pachelbel)",
   "pre": [
    "KEN.02.14"
   ],
-  "gap": "Largely deterministic (transpose the pattern by its step); good early win.",
+  "lessons": [
+   "16.3"
+  ],
+  "rules": [
+   "TSQ.PATTERN",
+   "TSQ.ALTERED"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-sequence.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-sequence.json"
+  ],
+  "exercise": "Complete the sequence: four original two-voice patterns (C, G, F major, D minor; 2-4 notes a beat), the exact continuation as the answer",
+  "answers": "the pattern continued exactly (fixtures SQ-*-MODEL)",
+  "gap": "Original patterns, not Kennan's Baroque motives; Bach's own sequences wait for the Bach florid mode (Q227). No free-length 'extend sequentially' task (ch.10 assignment 4).",
+  "q": [
+   "Q223",
+   "Q227"
+  ],
   "package": "P3"
  },
  {
@@ -2793,11 +2829,27 @@
   "ch": 11,
   "pp": "WB 55-56",
   "kind": "exercise",
-  "status": "missing",
+  "status": "partial",
   "title": "Three voices: complete sequential patterns",
   "pre": [
    "KWB.043"
   ],
+  "lessons": [
+   "16.3"
+  ],
+  "rules": [
+   "TSQ.PATTERN",
+   "TSQ.ALTERED"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-sequence.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-sequence.json"
+  ],
+  "exercise": "Complete the sequence: one original three-voice pattern (C major), the exact continuation as the answer",
+  "answers": "SQ3-C-MODEL",
+  "gap": "One three-voice pattern only; no minor.",
   "package": "P3"
  },
  {

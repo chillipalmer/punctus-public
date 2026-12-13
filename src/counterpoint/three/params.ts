@@ -82,6 +82,9 @@ export interface Params3 {
   open_bar_rest: Sev;
   /** Fourth species: a dissonant ligature over a held bass (Fux pp.98-99, Figs.141-142). */
   pedal_ligature: boolean;
+  /** T3S.WHOLE.PEDAL_PASSING: over a bass held three bars, the other whole-note voice passes by
+   * step through a dissonance with it (Fux p.98, Fig.142; fux-leftovers.md §2.3, Q260). */
+  pedal_passing: Sev;
   /** T3S.CAD.DIM_FIFTH: the moving bass resolves onto the leading tone under a diminished fifth
    * (Figs.123, 144, 151, 156). */
   cadence_dim_fifth: Sev;
@@ -191,6 +194,7 @@ export const DEFAULT_PARAMS_3V: Params3 = {
   sync_rest: "off",
   open_bar_rest: "suggestion",
   pedal_ligature: true,
+  pedal_passing: "off",
   cadence_dim_fifth: "off",
   ficta_step_up: "suggestion",
   whole_fourth: "off",
@@ -280,6 +284,7 @@ export const PROFILES_3V: Readonly<Record<string, Params3>> = {
     line: { minor_sixth_down: "warning" },
     sync_rest: "suggestion",
     cadence_dim_fifth: "warning",
+    pedal_passing: "warning",
     ficta_step_up: "",
     clausula_bass_step: "warning",
     whole_fourth: "suggestion",
