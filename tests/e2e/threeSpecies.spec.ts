@@ -102,6 +102,11 @@ test("lesson 13.6 shows quarters, half notes and whole notes together", async ({
     .getByRole("button", { name: "13.6 Quarters, half notes and whole notes together" })
     .click();
   await expect(page.getByTestId("ex-13.6-fig134")).toBeVisible();
+  // the notes are drawn once the music font has loaded: wait for the drawing, not just the box
+  await expect(page.getByTestId("ex-13.6-fig134").locator(".score-canvas")).toHaveAttribute(
+    "data-ready",
+    "true",
+  );
   // notes that sound together line up across the staves: in each bar the whole note in the bass,
   // the first half note and the first quarter stand one above the other, at the start of the bar
   const heads = await page.evaluate(() =>
