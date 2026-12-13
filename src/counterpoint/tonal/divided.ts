@@ -13,6 +13,14 @@ import { dia, midi, pitchName, type Pitch } from "../../music/pitch";
 import type { Severity } from "../types";
 import { roleOf, type Reading } from "./harmony";
 import { FLORID_VOCAB, nhtKind } from "./florid";
+import {
+  figure,
+  resolutionOf,
+  taskFindings,
+  type FoundSuspension,
+  type SuspensionRaw,
+  type SuspensionTask,
+} from "./suspension";
 import { degreeOf, inKey, isLeadingTone, isTonic, type Key } from "./key";
 import { analyseTonal, leapCase, type SeverityOf, type Strength } from "./rules";
 
@@ -45,6 +53,8 @@ export interface DividedInput {
   /** The pulse each voice's first note may start at (after an opening rest). */
   opening?: { upper: number; lower: number };
   fragment: boolean;
+  /** A suspension exercise (rulebook-tonal-suspensions.md §3): its checks, and no rhythm rules. */
+  task?: SuspensionTask;
 }
 
 export interface DividedFinding {
@@ -60,6 +70,8 @@ export interface DividedFinding {
 
 export interface DividedResult {
   findings: DividedFinding[];
+  /** The suspensions found, with their figures. */
+  suspensions: FoundSuspension[];
   /** The basis's reading per beat (D.HARMONY), or null where the basis has none. */
   reading: (Reading | null)[];
 }
@@ -172,6 +184,7 @@ export function analyseDivided(inp: DividedInput, sev: SeverityOf): DividedResul
     }
   }
 
+  const found: FoundSuspension[] = [];
   // ---- each voice as a line ------------------------------------------------------------------
   for (const v of ["upper", "lower"] as const) {
     const notes = voices[v];
@@ -248,14 +261,32 @@ export function analyseDivided(inp: DividedInput, sev: SeverityOf): DividedResul
       for (let b = i0 + 1; b <= i1; b++) {
         if (b * p === nt.start || !rd[b]) continue;
         if (role(b, nt.pitch) !== null) continue;
-        const nxt = notes[k + 1];
-        const okNext =
-          nxt !== undefined &&
-          beatOf(nxt.start) === b &&
-          step(nt.pitch, nxt.pitch) &&
-          role(b, nxt.pitch) !== null;
-        if (!okNext) add("TND.TIE.UNUSABLE", b + 1, pitchName(nt.pitch), undefined, v);
-        else if (dir(nt.pitch, nxt.pitch) > 0) {
+        const hi = b < n - 1 ? (b + 1) * p : total;
+        const later = notes.slice(k + 1).filter((x) => x.start < hi);
+        const res = resolutionOf(nt, later, (x) => role(b, x.pitch) !== null);
+        if (res === null) {
+          add("TND.TIE.UNUSABLE", b + 1, pitchName(nt.pitch), undefined, v);
+          continue;
+        }
+        const nxt = res.note;
+        // figures against the other voice as it sounds when the suspension begins (p.71)
+        const other = voices[v === "upper" ? "lower" : "upper"];
+        const o = other.find((x) => x.start <= b * p && b * p < x.end);
+        if (o)
+          found.push({
+            voice: v,
+            beat: b + 1,
+            figure:
+              v === "upper"
+                ? figure(o.pitch, nt.pitch, o.pitch, nxt.pitch)
+                : figure(nt.pitch, o.pitch, nxt.pitch, o.pitch),
+            up: dir(nt.pitch, nxt.pitch) > 0,
+            delayed: res.delayed,
+            held: nt,
+            resolution: nxt,
+            moves: other.some((x) => b * p < x.start && x.start <= nxt.start),
+          });
+        if (dir(nt.pitch, nxt.pitch) > 0) {
           const lt = isLeadingTone(key, nt.pitch) && isTonic(key, nxt.pitch);
           if (bass) add("TN4.RETARDATION", b + 1, pitchName(nt.pitch), "bass", v);
           else if (!lt) add("TN4.RETARDATION", b + 1, pitchName(nt.pitch), "upper", v);
@@ -374,8 +405,40 @@ export function analyseDivided(inp: DividedInput, sev: SeverityOf): DividedResul
       i = j;
     } else i++;
   }
-  return { findings: practice(F), reading: rd };
+  if (inp.task) {
+    const task = inp.task;
+    const kept = F.filter((f) => !TASK_DROPS.has(f.rule));
+    F.length = 0;
+    F.push(...kept);
+    const notTies: SuspensionRaw[] = [];
+    for (const v of ["upper", "lower"] as const)
+      for (const nt of voices[v]) {
+        const i = beatOf(nt.start);
+        const want = basis[v][i];
+        if (want && midi(nt.pitch) !== midi(want))
+          notTies.push({
+            rule: "SU.NOT_A_TIE",
+            beat: i + 1,
+            voice: v,
+            detail: `${pitchName(nt.pitch)} for ${pitchName(want)}`,
+          });
+      }
+    for (const r of taskFindings(found, task, notTies, inp.fragment))
+      add(r.rule, r.beat, r.detail, undefined, r.voice as VoiceName | undefined);
+    for (const x of found)
+      if (x.moves)
+        add("SU.MOVES", x.beat, `${x.voice} ${x.figure}`, undefined, x.voice as VoiceName); // p.71
+  }
+  return { findings: practice(F), reading: rd, suspensions: found };
 }
+
+/** A suspension exercise keeps the 1:1 rhythm where it has no tie: no rhythm rules. */
+const TASK_DROPS = new Set([
+  "TND.PULSE.GAP",
+  "TND.ALTERNATION",
+  "TND.RHYTHM.SNAP",
+  "TND.UNDIVIDED",
+]);
 
 /** Kennan's divided-activity rules by id, with the cases a profile must give a severity. */
 export const DIVIDED_RULES: Readonly<Record<string, readonly string[] | null>> = {

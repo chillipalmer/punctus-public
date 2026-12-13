@@ -14,6 +14,7 @@ import { isRootless, isSixFour, label, type Reading } from "./harmony";
 import { keyOf } from "./key";
 import { floridParts, type FloridAnalysis, type FloridParts } from "./floridScore";
 import { analyseSync, syncReadings, type SyncInput } from "./fourth";
+import { checkLabels, suspensionLabels } from "./suspensionLabels";
 import { pinsOf, severityOf, strengths, TONAL_RULE_VERSION, type PinOption } from "./score";
 
 /** Is this a tonal fourth-species exercise (a key frame, fourth species)? */
@@ -33,7 +34,8 @@ function inputOf(score: Score, parts: FloridParts): SyncInput | null {
     cpt: entering(parts),
     cfPosition: parts.cfPosition,
     fragment: score.context?.fragment ?? false,
-    pins: pinsOf(parts.cantus),
+    // labelling the ties (rulebook-tonal-suspensions.md §2): the pins are labels, not numerals
+    pins: score.context?.suspensionLabels ? [] : pinsOf(parts.cantus),
   };
 }
 
@@ -66,6 +68,52 @@ export function analyseSyncScore(score: Score, profile: ResolvedProfile): Florid
       broken.push({ beat: i + 1, detail: "the note before is not tied over" });
   }
   const brokenSev = sev("TN4.TIE.BROKEN");
+  if (score.context?.suspensionLabels) {
+    // the line is given: only the student's labels are judged
+    const raw: { rule: string; severity: Severity; beat: number; detail: string }[] = [];
+    if (r.reading) {
+      const rows = suspensionLabels(
+        parts.cf,
+        inp.cpt as Pitch[],
+        parts.cfPosition,
+        r.reading,
+        r.findings,
+      );
+      const pins = pinsOf(parts.cantus);
+      const student = new Map(pins.map((p, i) => [i + 1, p ?? ""]));
+      for (const f of checkLabels(rows, student, inp.fragment)) {
+        const s = sev(f.rule);
+        if (s) raw.push({ ...f, severity: s });
+      }
+    }
+    return {
+      findings: raw.map((f) => {
+        const c = parts.cantus.events[f.beat - 1];
+        const notes: NoteRef[] = [];
+        for (const e of parts.events[f.beat - 1] ?? [])
+          if (e.kind === "note") notes.push({ voiceId: parts.cpt.id, eventId: e.id });
+        return {
+          id: "",
+          ruleId: f.rule,
+          ruleVersion: TONAL_RULE_VERSION,
+          severity: f.severity,
+          origin: "style",
+          status: "confirmed",
+          bars: [f.beat, f.beat],
+          span: {
+            start: c?.onset ?? rat(0),
+            end: c ? add(c.onset, c.duration) : rat(0),
+            notes,
+            voices: [parts.cpt.id],
+          },
+          message: { key: f.rule, args: { detail: f.detail, start: f.beat, end: f.beat } },
+        } satisfies Finding;
+      }),
+      deferred: [],
+      reading: (r.reading ?? []).map((x) => x?.reading ?? null),
+      have: parts.beats.map((b) => b.every((p) => p !== null)),
+    };
+  }
   const raw: { rule: string; severity: Severity; beat: number; detail: string; case?: string }[] = [
     ...r.findings,
     ...(brokenSev

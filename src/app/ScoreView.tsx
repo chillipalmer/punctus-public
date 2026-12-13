@@ -69,6 +69,9 @@ export interface HarmonyRow {
   beats?: readonly MusicEvent[];
   /** The harmony is given (divided activity keeps the basis's chords): nothing to pin. */
   fixed?: boolean;
+  /** The row holds the student's labels for the ties (rulebook-tonal-suspensions.md §2), not
+   * numerals: a compact menu, worded for labels. */
+  tieLabels?: boolean;
 }
 
 /** The horizontal extent of bars b0 to b1 (1-based, inclusive), in layout units. */
@@ -608,22 +611,28 @@ export function ScoreView({
                   data-testid="numeral"
                   data-beat={i + 1}
                   aria-expanded={open}
-                  aria-label={`Beat ${i + 1}: ${text === "?" ? "no chord" : text || pin || "not named yet"}${pin ? `, your pinned ${pin}` : ""}${harmony.fixed ? ", the setting's chord" : ". Choose a chord"}`}
+                  aria-label={
+                    harmony.tieLabels
+                      ? `Beat ${i + 1}: ${pin ? `your label ${pin}` : "not labelled yet"}. Label the tie`
+                      : `Beat ${i + 1}: ${text === "?" ? "no chord" : text || pin || "not named yet"}${pin ? `, your pinned ${pin}` : ""}${harmony.fixed ? ", the setting's chord" : ". Choose a chord"}`
+                  }
                   disabled={readOnly || harmony.fixed}
                   onClick={() => setPinMenu(open ? null : i)}
                 >
-                  {numeralText(text || pin || "")}
+                  {harmony.tieLabels ? pin || "?" : numeralText(text || pin || "")}
                 </button>
                 {open && (
                   <div
-                    className="pin-menu"
+                    className={`pin-menu${harmony.tieLabels ? " compact" : ""}`}
                     role="menu"
                     data-testid="pin-menu"
                     onKeyDown={(ev) => {
                       if (ev.key === "Escape") setPinMenu(null);
                     }}
                   >
-                    <p className="eyebrow">Beat {i + 1}: hear it as</p>
+                    <p className="eyebrow">
+                      Beat {i + 1}: {harmony.tieLabels ? "the tie is" : "hear it as"}
+                    </p>
                     {options.length === 0 && <p className="hint">No chord holds both notes.</p>}
                     {options.map((o) => (
                       <button
@@ -638,8 +647,10 @@ export function ScoreView({
                         }}
                       >
                         <span className="numeral-text">{numeralText(o.label)}</span>
-                        {o.note && <span className="pin-note">{o.note}</span>}
-                        {pin === o.label && <span className="pin-note">pinned</span>}
+                        {o.note && !harmony.tieLabels && <span className="pin-note">{o.note}</span>}
+                        {pin === o.label && !harmony.tieLabels && (
+                          <span className="pin-note">pinned</span>
+                        )}
                       </button>
                     ))}
                     {pin && (
@@ -652,7 +663,7 @@ export function ScoreView({
                           setPinMenu(null);
                         }}
                       >
-                        Unpin: let Punctus read it
+                        {harmony.tieLabels ? "Clear the label" : "Unpin: let Punctus read it"}
                       </button>
                     )}
                     <button type="button" role="menuitem" onClick={() => setPinMenu(null)}>

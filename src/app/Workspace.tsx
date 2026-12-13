@@ -74,6 +74,20 @@ import { resolveProfile } from "../counterpoint/profiles";
 import { tonalPassageScore } from "../library/tonalDrills";
 import { floridPinOptions, floridRatio, isFlorid } from "../counterpoint/tonal/floridScore";
 import { isSync, syncPinOptions } from "../counterpoint/tonal/fourthScore";
+import { LABEL_OPTIONS } from "../counterpoint/tonal/suspensionLabels";
+import type { Susp } from "./ExercisePicker";
+
+/** The suspension exercise an exercise id names, for the picker (library/kennanSuspensions.ts). */
+const suspOfId = (id: string): Susp =>
+  id.endsWith("-labels-upper")
+    ? "labels-upper"
+    : id.endsWith("-labels-lower")
+      ? "labels-lower"
+      : id.endsWith("-ties")
+        ? "ties"
+        : id.endsWith("-mixed-susp")
+          ? "passage"
+          : "off";
 import { eventsInBeat, isDivided } from "../counterpoint/tonal/dividedScore";
 import { eventsInBeatRhythm, isFigures, isRhythm } from "../counterpoint/tonal/rhythmScore";
 import { eventsInBeatMelody, isMelody, melodyParts } from "../counterpoint/tonal/melodyScore";
@@ -997,6 +1011,21 @@ export function Workspace({
           .filter((e) => e !== undefined),
         fixed: true,
       };
+    // labelling the ties (Workbook p.31 A): the row holds the student's labels, one a tied note
+    if (isSync(displayed) && displayed.context?.suspensionLabels) {
+      const n = cantus.events.length;
+      return {
+        labels: cantus.events.map((_, i) => (i > 0 && i < n - 1 ? "" : null)),
+        pins: cantus.events.map(pinOf),
+        options: () => [...LABEL_OPTIONS],
+        tieLabels: true,
+        onPin: (beat: number, label: string | null) => {
+          const live = state.score.voices.find((v) => v.role === "cantus");
+          const e = live?.events[beat];
+          if (live && e) dispatch({ type: "pin", ref: { voiceId: live.id, eventId: e.id }, label });
+        },
+      };
+    }
     // a tonal reduce: the student names the chords (Workbook p.35), so Punctus's are shown only
     // with its answer
     const ownReduce = tonalLink !== undefined && displayed === state.score;
@@ -1217,22 +1246,29 @@ export function Workspace({
       const w = state.score.metre.written;
       const r = florid ? floridRatio(state.score) : 1;
       const notes = ["", "", "Two", "Three", "Four"][pulse] ?? String(pulse);
-      const [stage, title] = figures
-        ? ["VI", "Florid: the figure changes from beat to beat"]
-        : rhythm
-          ? [pulse === 4 ? "III" : "II", `${notes} notes against one, freer rhythm`]
-          : divided
-            ? [
-                "V",
-                `Divided activity, ${["", "", "two", "three", "four"][pulse] ?? pulse} notes a beat`,
-              ]
-            : sync
-              ? ["IV", "Syncopation"]
-              : r === 1
-                ? ["I", "Note against note"]
-                : r === 4
-                  ? ["III", "Four notes against one"]
-                  : ["II", r === 3 ? "Three notes against one" : "Two notes against one"];
+      const su = suspOfId(state.score.context?.exerciseId ?? "");
+      const [stage, title] = su.startsWith("labels")
+        ? ["IV", "Label the ties"]
+        : su === "ties"
+          ? ["V", "Suspensions made with ties"]
+          : su === "passage"
+            ? ["VI", "Florid, with suspensions"]
+            : figures
+              ? ["VI", "Florid: the figure changes from beat to beat"]
+              : rhythm
+                ? [pulse === 4 ? "III" : "II", `${notes} notes against one, freer rhythm`]
+                : divided
+                  ? [
+                      "V",
+                      `Divided activity, ${["", "", "two", "three", "four"][pulse] ?? pulse} notes a beat`,
+                    ]
+                  : sync
+                    ? ["IV", "Syncopation"]
+                    : r === 1
+                      ? ["I", "Note against note"]
+                      : r === 4
+                        ? ["III", "Four notes against one"]
+                        : ["II", r === 3 ? "Three notes against one" : "Two notes against one"];
       return {
         eyebrow: `Tonal counterpoint (Kennan) · Stage ${stage}`,
         title,
@@ -1344,6 +1380,7 @@ export function Workspace({
                     : 1,
           ternary: isTernary(state.score) || figures || (florid && floridRatio(state.score) === 3),
           pulse: pulse === 3 || pulse === 4 ? pulse : 2,
+          susp: suspOfId(state.score.context?.exerciseId ?? ""),
           voices: four ? 4 : three ? 3 : 2,
           ...(threeCantus ? { part: threeCantus } : {}),
           ...(threeMoving ? { moving: threeMoving } : {}),

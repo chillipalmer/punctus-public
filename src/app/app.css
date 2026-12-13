@@ -2151,6 +2151,22 @@ button.icon svg.icon-filled {
   animation: rise 160ms ease-out;
 }
 
+/* the tie labels (S 7-6, H, A, U): short, so three to a row keeps the menu low */
+.pin-menu.compact {
+  grid-template-columns: repeat(4, 1fr);
+  min-width: 17rem;
+}
+
+.pin-menu.compact button {
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.pin-menu.compact .eyebrow,
+.pin-menu.compact [role="menuitem"] {
+  grid-column: 1 / -1;
+}
+
 .pin-menu .eyebrow {
   margin: 0 0 4px;
 }

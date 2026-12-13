@@ -1170,19 +1170,26 @@
   "pp": "65-67",
   "ex": "11-12",
   "kind": "technique",
-  "status": "partial",
+  "status": "full",
   "title": "Syncopation as a 1:1 setting shifted by half a beat; the three outcomes: suspension, anticipation, chord tone",
   "lessons": [
-   "12.1"
+   "12.1",
+   "12.5"
+  ],
+  "rules": [
+   "SU.LABEL",
+   "SU.FIGURE"
   ],
   "docs": [
-   "docs/rulebook-tonal-fourth.md"
+   "docs/rulebook-tonal-fourth.md",
+   "docs/rulebook-tonal-suspensions.md"
   ],
   "fixtures": [
-   "fixtures/tonal-fourth.json"
+   "fixtures/tonal-fourth.json",
+   "fixtures/tonal-suspensions.json"
   ],
-  "exercise": "Stage IV writes a syncopated line against the cantus",
-  "gap": "The Workbook's shift-a-given-1:1 task and the S/R/H/U labelling are not offered (KWB.031).",
+  "exercise": "Stage IV writes a syncopated line against the cantus; Stage IV Suspensions labels the ties of a 1:1 setting with either voice delayed",
+  "review": "lesson drafts await owner review; no teacher review",
   "package": "P5"
  },
  {
@@ -1194,7 +1201,8 @@
   "status": "partial",
   "title": "Suspensions: preparation, suspension, resolution; usual types; retardation; ones to avoid (2-1, 3-4, 5-4), 4-5 poor, 6-5 and 7-8; chains; placement and length; no change of harmony at the resolution",
   "lessons": [
-   "12.2"
+   "12.2",
+   "12.5"
   ],
   "rules": [
    "TN4.SUSP.AVOIDED",
@@ -1202,18 +1210,26 @@
    "TN4.SUSP.MINOR_NINTH",
    "TN4.RETARDATION",
    "TN4.TIE.BROKEN",
-   "TN4.TIE.UNUSABLE"
+   "TN4.TIE.UNUSABLE",
+   "SU.CHAIN",
+   "SU.MOVES",
+   "SU.CONSONANT"
   ],
   "docs": [
-   "docs/rulebook-tonal-fourth.md"
+   "docs/rulebook-tonal-fourth.md",
+   "docs/rulebook-tonal-suspensions.md"
   ],
   "fixtures": [
-   "fixtures/tonal-fourth.json"
+   "fixtures/tonal-fourth.json",
+   "fixtures/tonal-suspensions.json"
   ],
   "q": [
-   "Q91"
+   "Q91",
+   "Q251",
+   "Q252"
   ],
-  "gap": "Delayed and ornamented resolutions (Ex.19-20) and longer suspensions (Ex.22) are outside the model (Q91).",
+  "exercise": "Stages IV-VI; delayed and ornamented resolutions read in divided activity, mixed figures and three voices (Q251)",
+  "gap": "Beat-long suspensions (Ex.22) wait for the Bach florid reading (Q252, project owner's decision).",
   "package": "P5"
  },
  {
@@ -1256,7 +1272,7 @@
   "fixtures": [
    "fixtures/tonal-drills.json"
   ],
-  "gap": "Ties in 3:1/4:1 not modelled (Q91). Reduction researched (PR 82), app pending in M1.",
+  "gap": "Ties in 3:1 and 4:1 are judged in Stage VI (rulebook-tonal-suspensions.md §7). Reduction researched (PR 82), app pending in M1.",
   "package": "P1"
  },
  {
@@ -1785,8 +1801,13 @@
   "fixtures": [
    "fixtures/three-voice-kennan.json"
   ],
-  "exercise": "Add a suspension to a given three-voice 1:1 setting",
-  "gap": "Chains and double suspensions are judged note by note, not taught as formats; no free 'write a passage with several suspensions'.",
+  "rules": [
+   "SU.CHAIN",
+   "SU.COUNT",
+   "SU.NOT_A_TIE"
+  ],
+  "exercise": "Add a suspension to a given three-voice 1:1 setting; a chain of suspensions in any voice",
+  "gap": "Double suspensions are judged but not asked for; no free three-voice passage with several suspensions.",
   "package": "P5"
  },
  {
@@ -2540,11 +2561,29 @@
   "kind": "exercise",
   "status": "partial",
   "title": "Fourth species: shift a given 1:1 by half a beat (upper, then lower voice), label S, R, H, U and figures; create suspensions with ties at marked spots; convert a passage; suspension error detection",
-  "exercise": "Stage IV (write against a cantus)",
-  "fixtures": [
-   "fixtures/tonal-fourth.json"
+  "exercise": "Stage IV write and label the ties (upper or lower voice delayed); Stage V ties at a marked spot or several in each voice; Stage VI with suspensions",
+  "lessons": [
+   "12.5"
   ],
-  "gap": "Labelling (S/R/H/U, figures), lower-voice syncopation from a given 1:1, marked-spot tasks and error detection are missing.",
+  "rules": [
+   "SU.LABEL",
+   "SU.FIGURE",
+   "SU.NOT_A_TIE",
+   "SU.SPOT",
+   "SU.COUNT",
+   "SU.BOTH_VOICES",
+   "SU.CHAIN",
+   "SU.CONSONANT",
+   "SU.MOVES"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-suspensions.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-fourth.json",
+   "fixtures/tonal-suspensions.json"
+  ],
+  "gap": "Error detection uses the general Stage IV spot drills; the passage task has a kept answer on K1 only.",
   "package": "P5"
  },
  {
@@ -2679,8 +2718,18 @@
   "kind": "exercise",
   "status": "partial",
   "title": "Three voices, suspensions: create one in a lower voice; create chains; write a passage with several",
-  "exercise": "suspension kind (one voice)",
-  "gap": "Chains and a free passage are not offered.",
+  "exercise": "suspension kind (middle voice); chain of suspensions (any voice)",
+  "rules": [
+   "SU.CHAIN",
+   "SU.COUNT"
+  ],
+  "docs": [
+   "docs/rulebook-tonal-suspensions.md"
+  ],
+  "fixtures": [
+   "fixtures/tonal-suspensions.json"
+  ],
+  "gap": "A free three-voice passage with several suspensions is not offered.",
   "package": "P5"
  },
  {

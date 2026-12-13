@@ -132,6 +132,7 @@ export function kennan3Input(score: Score, parts: Kennan3Parts): KennanInput | n
     cf,
     edit: k.edit,
     fragment: ex.fragment,
+    ...(ex.suspensionTask ? { task: ex.suspensionTask } : {}),
   };
 }
 

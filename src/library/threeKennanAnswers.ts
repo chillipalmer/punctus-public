@@ -232,4 +232,45 @@ export const KENNAN3_ANSWERS: Readonly<Record<string, Partial<Record<Voice3, str
   "kennan-k10-k3-middle": {
     middle: "E4 C#4 D#4 E4 C#4 B3 A3 G#3 B3 C#4 A3 B3 F#3 G#3 A3 F#3 G#3",
   },
+  // chains of suspensions (Workbook p.49 B): ties only, found by brute force over the kept settings
+  "kennan-k1-k3-chain": {
+    upper: "E5 - D5 - C5 - G4 - A4 - F4 - G4 - B4 - C5",
+    middle: "G4 - - F4 - E4 - D4 C4 - D4 - E4 - F4 - E4",
+    lower: "C3 - B2 - C3 - B2 - A2 - D3 - C3 - G2 - C3",
+  },
+  "kennan-k2-k3-chain": {
+    upper: "C5 - A4 - C5 - B4 - C5 - D5 - - C5 - B4 - G#4 A4",
+    middle: "C4 - E4 - C4 - D4 - E4 - F4 - E4 - D4 - B3 - C4",
+    lower: "A2 - C3 - E3 - D3 - C3 - B2 - C3 - D3 - E3 - A2",
+  },
+  "kennan-k3-k3-chain": {
+    upper: "C5 - B4 - - D5 - C5 - B4 C5 - A4 - B4",
+    middle: "F#4 - G4 - F#4 - E4 - G4 - A4 - F#4 - G4",
+    lower: "D3 - G2 - B2 - C3 - E3 - A2 - D3 - G2",
+  },
+  "kennan-k4-k3-chain": {
+    upper: "A4 - C5 - Bb4 - A4 - - G4 - F4 - D4 E4 - F4",
+    middle: "F4 - G4 - E4 - F4 - D4 - C4 - F3 - Bb3 - A3",
+    lower: "F2 - E2 - G2 - A2 - Bb2 - A2 - Bb2 - C3 - F3",
+  },
+  "kennan-k6-k3-chain": {
+    upper: "F#4 - A4 - G4 - B4 - A4 - G4 - - F#4 - G4 - E4 D4",
+    middle: "D4 - E4 - D4 - E4 - F#4 - E4 - A3 - B3 - G3 - F#3",
+    lower: "D3 - C#3 - B2 - G2 - D3 - E3 - D3 - G2 - A2 - D3",
+  },
+  "kennan-k7-k3-chain": {
+    upper: "D5 - C5 - Bb4 - Eb5 - D5 - C5 - F4 - G4 - A4 - Bb4",
+    middle: "F4 - - Eb4 - F4 - Eb4 F4 - G4 - D4 - C4 - Eb4 - D4",
+    lower: "Bb2 - C3 - D3 - C3 - D3 - Eb3 - D3 - Eb3 - F3 - Bb3",
+  },
+  "kennan-k8-k3-chain": {
+    upper: "C5 - A4 - G4 - F4 - Bb4 - A4 - D5 - C5 - Bb4 - A4 - Bb4 - G4 - E4 - F4",
+    middle: "E4 - F4 - D4 - - C4 - Bb3 - C4 D4 - F4 - E4 - F4 - G4 - D4 - G3 - A3",
+    lower: "C3 - D3 - Bb2 - A2 - G2 - A2 - Bb2 - A2 - G2 - A2 - G2 - Bb2 - C3 - F2",
+  },
+  "kennan-k9-k3-chain": {
+    upper: "D5 - - C5 - Bb4 - A4 G4 - Bb4 - Eb5 - D5 - C5 - Bb4 - A4 - F#4 - G4",
+    middle: "Bb4 - A4 - G4 - Eb4 - D4 - G4 - A4 - G4 - A4 - D4 - Eb4 - C4 - Bb3",
+    lower: "G2 - A2 - Bb2 - C3 - Bb2 - G2 - C3 - Bb2 - A2 - Bb2 - C3 - D3 - G2",
+  },
 };
