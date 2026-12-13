@@ -1,0 +1,340 @@
+{
+ "version": "0.1.0",
+ "profile": "kennan-tonal-1to1",
+ "notes": "As tonal-florid.json, plus 'p4' and 'phrases' as in tonal-harmonic-rhythm.json. A held beat (one chord over two beats) reads '(V)'; a 4:1 beat with two chords reads 'I64+V'. Original examples; checked by tools/tn2_reference.py.",
+ "fixtures": [
+  {
+   "id": "HR2-HELD-01",
+   "description": "2:1 below an original cantus: on beat 5 the cantus C is an appoggiatura over G-B, so the beat has no essential interval; V spans beats 5-6, the essential interval on beat 6 (Kennan p.45 Ex.12, shape only).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.45"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E4 F4 D4 E4 | C4 B3 A3 B3 | C4",
+   "cpt": "C3 G3 A3 F3 G3 B3 E3 F3 | G3 B2 G3 D3 F3 D3 G2 D3 | C3",
+   "p4": true,
+   "expect": [
+    {
+     "rule": "TN2.LINE.ARPEGGIO",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.LINE.ARPEGGIO",
+     "severity": "suggestion",
+     "beat": 7
+    }
+   ],
+   "analysis": "I IV6 V iii (V) V ii6 V I"
+  },
+  {
+   "id": "HR2-HELD-01-OFF",
+   "description": "HR2-HELD-01 read one chord a beat: beat 5 has no essential interval.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.45"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E4 F4 D4 E4 | C4 B3 A3 B3 | C4",
+   "cpt": "C3 G3 A3 F3 G3 B3 E3 F3 | G3 B2 G3 D3 F3 D3 G2 D3 | C3",
+   "p4": false,
+   "expect": [
+    {
+     "rule": "TN2.LINE.ARPEGGIO",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.NHT.UNRESOLVED",
+     "severity": "error",
+     "beat": 4
+    },
+    {
+     "rule": "TN2.BEAT.ESSENTIAL",
+     "severity": "error",
+     "beat": 5
+    },
+    {
+     "rule": "TN2.LINE.ARPEGGIO",
+     "severity": "suggestion",
+     "beat": 8
+    }
+   ],
+   "analysis": "I IV6 V iii ? V ii6 V I"
+  },
+  {
+   "id": "HR2-HELD-02",
+   "description": "F2-05-ESSENTIAL with the harmonic-rhythm rules: B2 D3 under C5 hold no note of any chord with C, so no two-beat harmony can take the beat in; it stays without an essential interval.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.44-45"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E5 D5 C5 G4 | A4 F4 G4 B4 | C5",
+   "cpt": "E3 G3 F3 D3 B2 D3 E3 G3 | F3 G3 A3 F3 E3 F3 G3 D3 | C3",
+   "p4": true,
+   "expect": [
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TN.SPACING.WIDE",
+     "severity": "warning",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.BEAT.ESSENTIAL",
+     "severity": "error",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 4
+    }
+   ],
+   "analysis": "I6 ii6 ? iii IV IV6 I6 V I"
+  },
+  {
+   "id": "HR2-SPLIT-01",
+   "description": "4:1 above an original cantus: on the penultimate beat C-E then B-D over G read I6/4 and V, two chords in one beat, 'occasionally ... if necessary' (Kennan p.64).",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.64"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 4,
+   "cfPosition": "lower",
+   "cf": "C3 A2 F2 D3 | E3 F3 G2 | C3",
+   "cpt": "G4 A4 F4 G4 D4 C4 D4 F4 E4 G4 F4 D4 E4 F4 E4 D4 | A4 F4 G4 F4 A4 G4 A4 F4 C4 E4 B3 D4 | E4",
+   "p4": true,
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TN.HARM.HELD",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.HARM.SPLIT",
+     "severity": "suggestion",
+     "beat": 7
+    }
+   ],
+   "analysis": "I ii43 ii6 ii iii ii6 I64+V I"
+  },
+  {
+   "id": "HR2-SPLIT-01-OFF",
+   "description": "HR2-SPLIT-01 read one chord a beat: under V the C and E of beat 7 do not resolve.",
+   "provenance": "original",
+   "sources": [
+    "Kennan p.64"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 4,
+   "cfPosition": "lower",
+   "cf": "C3 A2 F2 D3 | E3 F3 G2 | C3",
+   "cpt": "G4 A4 F4 G4 D4 C4 D4 F4 E4 G4 F4 D4 E4 F4 E4 D4 | A4 F4 G4 F4 A4 G4 A4 F4 C4 E4 B3 D4 | E4",
+   "p4": false,
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 2
+    },
+    {
+     "rule": "TN.HARM.HELD",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.NHT.UNRESOLVED",
+     "severity": "error",
+     "beat": 7
+    }
+   ],
+   "analysis": "I ii43 ii6 ii iii IV V I"
+  },
+  {
+   "id": "HR2-CAD-KP1",
+   "description": "2:1 below KP1: the first phrase ends V-vi (deceptive) on beat 5.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.28-29"
+   ],
+   "key": "C major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "E5 F5 D5 B4 | C5 E5 G5 F5 | E5 C5 A4 B4 | C5",
+   "cpt": "E3 C3 G3 A3 B3 D4 G3 D3 | A3 D4 C4 A3 B3 G3 A3 D4 | B3 C4 E3 F3 C3 D3 C3 G3 | C3",
+   "p4": true,
+   "phrases": [
+    5
+   ],
+   "expect": [
+    {
+     "rule": "TN.VERT.DOUBLED_THIRD",
+     "severity": "suggestion",
+     "beat": 1
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 3
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 6
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 8
+    },
+    {
+     "rule": "TN2.PARALLEL.OFFBEAT",
+     "severity": "suggestion",
+     "beat": 11
+    }
+   ],
+   "analysis": "I6 IV6 V6 V vi I V6 IV6 I IV ii V I"
+  },
+  {
+   "id": "HR2-CAD-KP2",
+   "description": "2:1 above KP2: a half cadence on V on beat 7.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.28-29"
+   ],
+   "key": "A minor",
+   "metre": "3/4",
+   "ratio": 2,
+   "cfPosition": "lower",
+   "cf": "A2 B2 C3 | D3 B2 C3 | E3 D3 C3 | F3 D3 E3 | A2",
+   "cpt": "C4 D4 B3 D4 E4 B3 | A3 E4 F4 A4 G4 D4 | E4 A4 B4 E5 E4 B3 | A3 E4 F4 E4 D4 B3 | A3",
+   "p4": true,
+   "phrases": [
+    7
+   ],
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 5
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 6
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 7
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 8
+    },
+    {
+     "rule": "TN2.MEL.LEAP_TURN",
+     "severity": "suggestion",
+     "beat": 9
+    },
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 12
+    }
+   ],
+   "analysis": "i ii° III iv ii°7 III V V42 III VI iv V7 i"
+  },
+  {
+   "id": "HR2-CAD-KP3",
+   "description": "2:1 below KP3: an authentic cadence V-I on beat 5.",
+   "provenance": "original",
+   "sources": [
+    "Kennan pp.28-29"
+   ],
+   "key": "G major",
+   "metre": "4/4",
+   "ratio": 2,
+   "cfPosition": "upper",
+   "cf": "B4 C5 A4 F#4 | G4 B4 E5 D5 | C5 E5 B4 A4 | G4",
+   "cpt": "G3 D3 C3 D3 B2 C3 D3 C3 | G3 D3 D4 A3 B3 E4 A3 G3 | E4 D4 C4 D4 D3 B2 D3 C3 | G3",
+   "p4": true,
+   "phrases": [
+    5
+   ],
+   "expect": [
+    {
+     "rule": "TN2.MEL.STEP_LEAP",
+     "severity": "suggestion",
+     "beat": 7
+    },
+    {
+     "rule": "TN2.MEL.LEAP_TURN",
+     "severity": "suggestion",
+     "beat": 11
+    }
+   ],
+   "analysis": "I IV ii6 V I I64 vi I IV6 ii6 I64 V I"
+  }
+ ]
+}
