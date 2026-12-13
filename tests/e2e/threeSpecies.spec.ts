@@ -104,12 +104,16 @@ test("lesson 13.6 shows quarters, half notes and whole notes together", async ({
   await expect(page.getByTestId("ex-13.6-fig134")).toBeVisible();
   // notes that sound together line up across the staves: in each bar the whole note in the bass,
   // the first half note and the first quarter stand one above the other, at the start of the bar
-  const heads = await page.evaluate(() =>
-    [...document.querySelectorAll('[data-testid="ex-13.6-fig134"] [id^="vf-ev-"]')].map((g) => {
-      const q = g.querySelector(".vf-notehead text")?.getBoundingClientRect();
-      return { id: g.id, x: q ? q.x + q.width / 2 : NaN };
-    }),
-  );
+  const read = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('[data-testid="ex-13.6-fig134"] [id^="vf-ev-"]')].map((g) => {
+        const q = g.querySelector(".vf-notehead text")?.getBoundingClientRect();
+        return { id: g.id, x: q ? q.x + q.width / 2 : NaN };
+      }),
+    );
+  // the example engraves after it becomes visible (slower on Firefox and WebKit): wait for it
+  await expect.poll(async () => (await read()).length).toBeGreaterThanOrEqual(30);
+  const heads = await read();
   for (let bar = 1; bar <= 10; bar++) {
     const together = heads.filter((h) => h.id === `vf-ev-l${bar}` || h.id === `vf-ev-cpt${bar}p0`);
     expect(together, `bar ${bar}`).toHaveLength(3);
