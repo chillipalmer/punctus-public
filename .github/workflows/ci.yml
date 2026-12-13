@@ -37,9 +37,11 @@ jobs:
           python3 -I tools/t4_reference.py fixtures/four-voice.json
           python3 -I tools/t4c_reference.py fixtures/four-voice-combined.json
           python3 -I tools/t3k_reference.py fixtures/three-voice-kennan.json
+          python3 -I tools/tsu_reference.py fixtures/tonal-suspensions.json
           python3 -I tools/bf_reference.py fixtures/bach-florid.json
           python3 -I tools/tdr_reference.py fixtures/tonal-drills.json
           python3 -I tools/tml_reference.py fixtures/tonal-melody.json
+          python3 -I tools/tsq_reference.py fixtures/tonal-sequence.json
           python3 -I tools/coverage/build_coverage.py --check
 
   web:

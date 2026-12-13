@@ -82,6 +82,11 @@ class ParamsS:
     # Fourth species: a dissonant first note of a ligature over a held bass (pedal point) (Fux
     # pp.98-99, Fig.141 bar 3, Fig.142).
     pedal_ligature: bool = True
+    # T3S.WHOLE.PEDAL_PASSING: over a held bass (pedal point), the other whole-note voice passes by
+    # step through a dissonance with it, "as in the third species" (Fux p.98, Fig.142 bar 4: C over
+    # the held G between D and B; Mann n.3 p.98). Otherwise the two whole notes must be consonant
+    # (T3.VERT.DISSONANT). "off" = accepted silently.
+    pedal_passing: str = "off"
     # T3S.CAD.DIM_FIFTH: the moving bass resolves its last suspension onto the raised leading tone,
     # a diminished fifth below an upper voice (Figs.123, 144, 151, 156).
     cadence_dim_fifth: str = "off"
@@ -110,7 +115,7 @@ FUX_EXTRA = (
 FUX_LITERAL = ParamsS(t3=t3.FUX_LITERAL, species_profile="fux-literal", species_extra=FUX_EXTRA)
 STRICT = ParamsS(t3=t3.STRICT, species_profile="strict-fux-2v",
                  species_extra=((2, (("accented_save_leap", 3),)), (3, (("dissonant_neighbour", "lower"),))),
-                 sync_rest="suggestion", cadence_dim_fifth="warning", ficta_step_up="", clausula_bass_step="warning",
+                 sync_rest="suggestion", cadence_dim_fifth="warning", pedal_passing="warning", ficta_step_up="", clausula_bass_step="warning",
                  whole_fourth="suggestion")
 PROFILES = {"fux-literal": FUX_LITERAL, "strict": STRICT}
 
@@ -333,7 +338,10 @@ def analyse(final, species, voices, cf, params=FUX_LITERAL, fragment=False):
         c = classify_over(iv, x, y, floor, params.floor_tritone)
         if c == "dissonant" and (bar, "d") not in seen:
             seen.add((bar, "d"))
-            add("T3.VERT.DISSONANT", "error", bar + 1, pair_name(a, b), iv.name)
+            if pedal_passing(wline, a, b, bar, n):
+                add("T3S.WHOLE.PEDAL_PASSING", params.pedal_passing, bar + 1, pair_name(a, b), iv.name)
+            else:
+                add("T3.VERT.DISSONANT", "error", bar + 1, pair_name(a, b), iv.name)
         if iv.simple == 4 and iv.quality == "P" and (bar, "4") not in seen and pos == 0:
             seen.add((bar, "4"))
             add("T3S.WHOLE.FOURTH", params.whole_fourth, bar + 1, pair_name(a, b))
@@ -593,6 +601,21 @@ def crossing(moments, p3, add):
 # --------------------------------------------------------------------------
 # Fixtures and command line
 # --------------------------------------------------------------------------
+def pedal_passing(wline, a, b, bar, n):
+    """The lower of the two whole-note voices holds its note through bars bar-1..bar+1 (a pedal)
+    while the upper passes by step in one direction (Fux Fig.142)."""
+    if not 0 < bar < n - 1:
+        return False
+    xs, ys = wline[a], wline[b]
+    if any(v[k] is None for v in (xs, ys) for k in (bar - 1, bar, bar + 1)):
+        return False
+    lo, hi = (xs, ys) if xs[bar].midi < ys[bar].midi else (ys, xs)
+    if not (lo[bar - 1].midi == lo[bar].midi == lo[bar + 1].midi):
+        return False
+    d1, d2 = hi[bar].dia - hi[bar - 1].dia, hi[bar + 1].dia - hi[bar].dia
+    return d1 == d2 and abs(d1) == 1
+
+
 def params_for(fx):
     base = PROFILES[fx["profile"]]
     over = dict(fx.get("params", {}))

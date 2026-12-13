@@ -40,6 +40,7 @@ import t3_reference as t3  # noqa: E402
 from fs_reference import P, interval, melodic, motion, classify  # noqa: E402
 from tn2_reference import FLORID_VOCAB, step, direction, nht_kind  # noqa: E402
 from tnd_reference import parse_voice, perf  # noqa: E402
+import tnd_reference as tnd  # noqa: E402
 
 VOICES = t3.VOICES
 PAIRS = t3.PAIRS
@@ -72,6 +73,8 @@ class ParamsK:
     alternation: str = "suggestion"
     undivided: str = "suggestion"
     nht_clash: str = "warning"
+    # delayed resolutions (rulebook-tonal-suspensions.md SU.DELAYED, p.69 Ex.19, p.155 Ex.16)
+    delayed: bool = False
 
 
 PARAMS = ParamsK()
@@ -150,7 +153,8 @@ def suspension_name(bass, x, y):
 # --------------------------------------------------------------------------
 # The analysis
 # --------------------------------------------------------------------------
-def analyse(fx, params=PARAMS):
+def analyse(fx, params=PARAMS, info=None):
+    """info: a dict that receives the suspensions found, the readings and the voices."""
     key = tn.parse_key(fx["key"])
     kind = fx["kind"]
     p = fx["pulse"]
@@ -171,7 +175,7 @@ def analyse(fx, params=PARAMS):
         bars = {v: t3.parse_bars(fx["basis"][v]) for v in VOICES}
         found, labels = t3.analyse_tonal(key, metre, bars, fx["basis_cf"], T3P, fragment=fragment)
         bad = [f for f in found if f.severity in ("error", "warning")]
-        if bad:
+        if bad and fx.get("basisCheck", True):
             raise ValueError(f"{fx['id']}: the basis is not clean: {[(f.rule, f.at) for f in bad]}")
         basis = {v: [x for bar in bars[v] for x in bar] for v in VOICES}
         n = len(basis["upper"])
@@ -290,10 +294,9 @@ def analyse(fx, params=PARAMS):
             for b in range(i0 + 1, i1 + 1):
                 if b * p == nt.start or role(b, nt.pitch) is not None:
                     continue
-                nxt = line[k + 1] if k + 1 < len(line) else None
-                ok_next = nxt is not None and beat_of(nxt.start) == b and step(nt.pitch, nxt.pitch) \
-                    and role(b, nxt.pitch) is not None
-                if not ok_next:
+                hi = (b + 1) * p if b < n - 1 else (n - 1) * p + 1
+                nxt, _late = tnd.resolution(line, k, b, hi, role, params.delayed)
+                if nxt is None:
                     if v in edit:
                         add("TND.TIE.UNUSABLE", "error", b + 1, v, str(nt.pitch))          # p.73
                     continue
@@ -444,6 +447,8 @@ def analyse(fx, params=PARAMS):
                     add("TN2.PERFECT.DIRECT", "error", i + 1, name,
                         f"similar motion into a {'fifth' if w == '5' else 'octave'}")             # p.21
 
+    if info is not None:
+        info.update(suspensions=suspensions, readings=rd, notes=notes, n=n, pulse=p)
     # ---- the shared pulse (pp.77, 145, 161) -------------------------------------------------
     if kind == "suspension":
         return F, labels

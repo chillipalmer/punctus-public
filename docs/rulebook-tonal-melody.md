@@ -117,7 +117,7 @@ Fixtures ML-STEP-LEAP-FAST, -SLOW and -STRONG.
 
 **TML.RHYTHM.VALUES: too many values** (p.17 [S]; the thresholds are [I]). This is a suggestion, given once. Leaving out the final, it fires when the melody uses more than four different note lengths (`max_values`), or when its longest note is more than eight times its shortest (`max_value_ratio`). Fixture ML-VALUES.
 
-**TML.CORROBORATION: something comes back** (p.16 item 6 [S]; the test is [I]). This is a suggestion, given once, when nothing returns: no figure of four notes recurs with the same intervals in scale steps, and no full bar's rhythm recurs. The figure may come back at another pitch, so a sequence counts. A plain scale run does not count as a figure. Detecting sequence and capping it at three statements is package P3. Fixture ML-NO-CORROBORATION.
+**TML.CORROBORATION: something comes back** (p.16 item 6 [S]; the test is [I]). This is a suggestion, given once, when nothing returns: no figure of four notes recurs with the same intervals in scale steps, and no full bar's rhythm recurs. The figure may come back at another pitch, so a sequence counts. A plain scale run does not count as a figure. Detecting sequence and capping it at three statements is package P3 (`rulebook-tonal-sequence.md`: TSQ.LIMIT, and a sequence of a shorter figure counts as corroboration, §6). Fixture ML-NO-CORROBORATION.
 
 ## 6. Implied harmony (ML.HARMONY)
 
@@ -173,7 +173,7 @@ Not built yet: the tally of contour types across the student's melodies (Q219), 
 
 * **Step-progressions** (pp.7–9) and the **relative importance of notes** (p.8). Kennan himself says these involve "the element of subjective judgment". They belong to a guided listening page (package P9).
 * **The compound line** (p.10). The harmony layer assumes one line. A compound line would need the voices it implies.
-* **Sequence detection and the three-statement limit** (p.16). This is package P3, which builds on this checker.
+* **Sequence detection and the three-statement limit** (p.16): package P3, researched in `rulebook-tonal-sequence.md`.
 * **Chromatic melodies.** These wait for package P8. Until then a chromatic note is TN.KEY.CHROMATIC.
 * **Tempo.** Kennan's assignment asks for different tempos, and the step-leap rule is worse "the faster the movement". The checker reads note lengths against the beat, not speed in seconds.
 

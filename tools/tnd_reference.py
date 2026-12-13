@@ -68,8 +68,10 @@ def parse_voice(s, n, p):
     return notes, opening
 
 
-def basis_readings(key, metre, upper_bars, lower_bars, fragment=False, cantus="upper"):
-    """The basis's chords, read as 1:1 reads them (tn_reference.analyse, most charitable)."""
+def basis_readings(key, metre, upper_bars, lower_bars, fragment=False, cantus="upper", basis_check=True):
+    """The basis's chords, read as 1:1 reads them (tn_reference.analyse, most charitable).
+    basis_check=False: a basis that the exercise derives (a sequence moved by its step,
+    tsq_reference.py) is read without being judged."""
     up = [P(x) for bar in upper_bars for x in bar]
     lo = [P(x) for bar in lower_bars for x in bar]
     ub = [[P(x) for x in bar] for bar in upper_bars]
@@ -77,7 +79,7 @@ def basis_readings(key, metre, upper_bars, lower_bars, fragment=False, cantus="u
     cf_bars, cpt_bars = (ub, lb) if cantus == "upper" else (lb, ub)
     F, labels = analyse_11(key, metre, cf_bars, cpt_bars, cantus, fragment)
     bad = [f for f in F if f.severity in ("error", "warning")]
-    if bad:
+    if bad and basis_check:
         raise ValueError(f"the basis is not clean: {[f.rule for f in bad]}")
     out = []
     for i, lab in enumerate(labels):
@@ -94,8 +96,33 @@ def perf(iv):
     return "5" if iv.simple == 5 else ("8" if iv.simple in (1, 8) else None)
 
 
-def analyse(key, metre, p, basis_upper, basis_lower, upper_s, lower_s, fragment=False, cantus="upper"):
-    up_b, lo_b, rd, labels = basis_readings(key, metre, basis_upper, basis_lower, fragment, cantus)
+def resolution(line, k, b, hi, role_at, delayed=False):
+    """The note that resolves line[k], held into beat b (rulebook-tonal-suspensions.md SU.FIND).
+
+    Directly: the next note, struck within the beat (before pulse hi), a step away and a chord
+    tone. Delayed (p.69 Ex.19): with `delayed`, the first note struck later in the beat that is a
+    step below and a chord tone; failing that, one a step above (a retardation). The beat bounds
+    the delay. Returns (note, delayed?) or (None, False)."""
+    nt = line[k]
+    later = [x for x in line[k + 1:] if x.start < hi]
+    if not later:
+        return None, False
+    first = later[0]
+    direct = step(nt.pitch, first.pitch) and role_at(b, first.pitch) is not None
+    if not delayed:
+        return (first, False) if direct else (None, False)
+    for want in (-1, 1):
+        for j, x in enumerate(later):
+            if step(nt.pitch, x.pitch) and direction(nt.pitch, x.pitch) == want and role_at(b, x.pitch) is not None:
+                return x, j > 0
+    return None, False
+
+
+def analyse(key, metre, p, basis_upper, basis_lower, upper_s, lower_s, fragment=False, cantus="upper",
+            basis_check=True, delayed=False, out=None):
+    """delayed: accept delayed resolutions (rulebook-tonal-suspensions.md SU.DELAYED).
+    out: a dict that receives the suspensions found, the readings and the parsed voices."""
+    up_b, lo_b, rd, labels = basis_readings(key, metre, basis_upper, basis_lower, fragment, cantus, basis_check)
     n = len(up_b)
     total = (n - 1) * p + 1
     voices = {}
@@ -103,6 +130,7 @@ def analyse(key, metre, p, basis_upper, basis_lower, upper_s, lower_s, fragment=
         voices[name] = parse_voice(s, n, p)
     basis = {"upper": up_b, "lower": lo_b}
     F = []
+    found = []          # suspensions: (voice, beat, suspended note, resolution, delayed?)
 
     def add(rule, sev, beat, detail=""):
         F.append(Finding(rule, sev, (beat,), detail))
@@ -196,12 +224,13 @@ def analyse(key, metre, p, basis_upper, basis_lower, upper_s, lower_s, fragment=
                     continue
                 if role(b, nt.pitch) is not None:
                     continue
-                nxt = notes[k + 1] if k + 1 < len(notes) else None
-                ok_next = nxt is not None and beat_of(nxt.start) == b and step(nt.pitch, nxt.pitch) \
-                    and role(b, nxt.pitch) is not None
-                if not ok_next:
+                hi = (b + 1) * p if b < n - 1 else total
+                nxt, late = resolution(notes, k, b, hi, role, delayed)
+                if nxt is None:
                     add("TND.TIE.UNUSABLE", "error", b + 1, f"{name} {nt.pitch}")             # p.73 Ex.25a
-                elif direction(nt.pitch, nxt.pitch) > 0:
+                    continue
+                found.append((name, b, nt, nxt, late))
+                if direction(nt.pitch, nxt.pitch) > 0:
                     lt = key.is_lt(nt.pitch) and key.is_tonic(nxt.pitch)
                     if bass:
                         add("TN4.RETARDATION", "warning", b + 1, f"{name} {nt.pitch}")       # p.73 Ex.25c
@@ -288,6 +317,8 @@ def analyse(key, metre, p, basis_upper, basis_lower, upper_s, lower_s, fragment=
             i = j
         else:
             i += 1
+    if out is not None:
+        out.update(suspensions=found, readings=rd, voices=voices, n=n, basis=basis)
     return F, labels
 
 
