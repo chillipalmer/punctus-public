@@ -493,6 +493,22 @@
     "TML.NHT.UNRESOLVED": {
       "enabled": true,
       "severity": "warning"
+    },
+    "TSQ.LIMIT": {
+      "enabled": true,
+      "severity": "suggestion"
+    },
+    "TSQ.ANSWER": {
+      "enabled": true,
+      "severity": "suggestion"
+    },
+    "TSQ.PATTERN": {
+      "enabled": true,
+      "severity": "error"
+    },
+    "TSQ.ALTERED": {
+      "enabled": true,
+      "severity": "warning"
     }
   }
 }

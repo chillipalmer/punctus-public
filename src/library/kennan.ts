@@ -18,6 +18,11 @@ import { parsePitch, type Pitch } from "../music/pitch";
 
 export const KENNAN_PROFILE = "kennan-tonal-1to1";
 
+/** The kept answers of "answer the sequence" (library/sequences.ts; kept here to avoid a cycle). */
+const SEQUENCE_ANSWERS: Readonly<Record<string, string>> = {
+  "seq-cantus-1-below-2to1": "C4 B3 A3 G3 B3 C4 D4 A3 E4 D4 C4 B3 D4 E4 F4 G4 C4",
+};
+
 /**
  * Is this a tonal stage's profile (it judges key frames by Kennan's rules)? Kennan's own, or a
  * profile based on it (Bach practice).
@@ -586,7 +591,10 @@ export function floridAnswer(score: Score): Pitch[] | null {
     return notes.flatMap((p, i) => (i === 0 || i === n - 1 ? [p] : [notes[i - 1] as Pitch, p]));
   }
   const line =
-    KENNAN_FLORID_ANSWERS[id] ?? KENNAN_CHROMATIC_ANSWERS[id] ?? KENNAN_MODULATION_ANSWERS[id];
+    KENNAN_FLORID_ANSWERS[id] ??
+    KENNAN_CHROMATIC_ANSWERS[id] ??
+    KENNAN_MODULATION_ANSWERS[id] ??
+    SEQUENCE_ANSWERS[id];
   return line ? line.split(" ").map(parsePitch) : null;
 }
 

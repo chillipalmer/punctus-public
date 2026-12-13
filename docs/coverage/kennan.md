@@ -9,14 +9,14 @@ Denominator = every item listed below. Items are counted, not weighted: a rule g
 
 | Part | Items | Full | Partial | Missing | Unsuitable |
 |---|---|---|---|---|---|
-| Text | 144 | 33 | 21 | 84 | 6 |
-| Workbook | 40 | 4 | 10 | 26 | 0 |
-| All | 184 | 37 | 31 | 110 | 6 |
+| Text | 144 | 34 | 20 | 84 | 6 |
+| Workbook | 40 | 4 | 12 | 24 | 0 |
+| All | 184 | 38 | 32 | 108 | 6 |
 
 | Chapter | Items | Full | Partial | Missing | Unsuitable |
 |---|---|---|---|---|---|
 | 1. Introduction | 1 | 0 | 0 | 0 | 1 |
-| 2. The single melodic line | 18 | 9 | 5 | 3 | 1 |
+| 2. The single melodic line | 18 | 10 | 4 | 3 | 1 |
 | 3. Principles of two-voice counterpoint | 19 | 8 | 4 | 7 | 0 |
 | 4. Two-voice exercises, 1:1, 2:1 | 13 | 8 | 4 | 1 | 0 |
 | 5. Chromaticism (two voices) | 7 | 3 | 3 | 1 | 0 |
@@ -24,8 +24,8 @@ Denominator = every item listed below. Items are counted, not weighted: a rule g
 | 7. Short two-voice pieces | 7 | 0 | 0 | 7 | 0 |
 | 8. Canon | 12 | 0 | 0 | 10 | 2 |
 | 9. Invertible counterpoint | 6 | 0 | 0 | 6 | 0 |
-| 10. The two-part invention | 13 | 0 | 0 | 13 | 0 |
-| 11. Three-voice counterpoint | 18 | 5 | 5 | 8 | 0 |
+| 10. The two-part invention | 13 | 0 | 1 | 12 | 0 |
+| 11. Three-voice counterpoint | 18 | 5 | 6 | 7 | 0 |
 | 12. Short three-voice pieces | 1 | 0 | 0 | 1 | 0 |
 | 13. Imitation in three voices | 6 | 0 | 0 | 6 | 0 |
 | 14. The three-part invention; the trio sonata | 8 | 0 | 0 | 8 | 0 |
@@ -53,7 +53,7 @@ Denominator = every item listed below. Items are counted, not weighted: a rule g
 | KEN.02.11 | 14-15 | 20 | Consecutive leaps in one direction must outline an acceptable harmony | rule | **full** | 16.2 | `MEL.LEAP.CONSECUTIVE_SAME_DIR`, `TN2.MEL.LEAPS`; [rulebook-tonal.md](../rulebook-tonal.md), [rulebook-tonal-florid.md](../rulebook-tonal-florid.md), [rulebook-tonal-melody.md](../rulebook-tonal-melody.md), `fixtures/tonal-melody.json` | Write a melody (8 exercises, model answers) and lessons 16.1-16.2; find the error in a melody | In first-species lines the check is by interval pattern; tonal lines check the chord, with Kennan's resolved exception. |  | P2 |
 | KEN.02.12 | 15 | 21 | Two large leaps in one direction avoided; turn after a large leap | rule | **full** | 16.2 | `MEL.LEAP.RECOVERY`, `TN2.MEL.LEAP_TURN`, `TN2.MEL.LEAPS`; [rulebook-tonal.md](../rulebook-tonal.md), [rulebook-tonal-melody.md](../rulebook-tonal-melody.md), `fixtures/tonal-melody.json` | Write a melody (8 exercises, model answers) and lessons 16.1-16.2 |  |  | P2 |
 | KEN.02.13 | 15 | 22-23 | Leap then step preferred to step then leap; worse when fast, wide or over the bar line | rule | **full** | 16.2 | `TN2.MEL.STEP_LEAP`; [rulebook-tonal-florid.md](../rulebook-tonal-florid.md), [rulebook-tonal-melody.md](../rulebook-tonal-melody.md), `fixtures/tonal-melody.json` | Write a melody (8 exercises, model answers) and lessons 16.1-16.2; find the error in a melody | In a melody the severity follows the rhythm (Ex.22-23); in florid counterpoint, the beat. |  | P2 |
-| KEN.02.14 | 16-17 | 24-28 | Corroboration: repetition, sequence (about three statements at most), rhythmic motives; too many rhythmic patterns harm unity | technique | **partial** | 16.2 | `TML.CORROBORATION`, `TML.RHYTHM.VALUES`; [rulebook-tonal-melody.md](../rulebook-tonal-melody.md), `fixtures/tonal-melody.json` | Write a melody (8 exercises, model answers) and lessons 16.1-16.2 | A returning figure or bar rhythm is detected (a suggestion when none returns); sequence as such and its three-statement limit are not. Prerequisite for Workbook sequence completion (KWB.043, KWB.055). (Q221) |  | P3 |
+| KEN.02.14 | 16-17 | 24-28 | Corroboration: repetition, sequence (about three statements at most), rhythmic motives; too many rhythmic patterns harm unity | technique | **full** | 16.2, 16.3 | `TML.CORROBORATION`, `TML.RHYTHM.VALUES`, `TSQ.LIMIT`; [rulebook-tonal-melody.md](../rulebook-tonal-melody.md), [rulebook-tonal-sequence.md](../rulebook-tonal-sequence.md), `fixtures/tonal-melody.json`, `fixtures/tonal-sequence.json` | Write a melody (8 exercises, model answers); lessons 16.2-16.3; a sequence in the line counts as corroboration and a fourth statement is a suggestion | Diatonic (tonal) sequences only; chromatic and modulating sequences are not detected (rulebook-tonal-sequence.md §8). (Q221, Q222, Q224) |  | P3 |
 | KEN.02.15 | 17-18 |  | Avoid abrupt halts in the rhythm; prefer motion on the weak beat | rule | **full** | 16.2 | `TND.PULSE.GAP`, `TNF.STALL`, `TML.RHYTHM.HALT`, `TML.RHYTHM.WEAK_LONG`; [rulebook-tonal-divided.md](../rulebook-tonal-divided.md), [rulebook-tonal-mixed.md](../rulebook-tonal-mixed.md), [rulebook-tonal-melody.md](../rulebook-tonal-melody.md), `fixtures/tonal-melody.json` | Write a melody (8 exercises, model answers) and lessons 16.1-16.2 |  |  | P2 |
 | KEN.02.A2 | 18 |  | Assignment: write melodies of four to eight bars showing different contours, in major and minor, in different metres and tempos | assignment | **partial** | 16.1, 16.2 | [rulebook-tonal-melody.md](../rulebook-tonal-melody.md), `fixtures/tonal-melody.json` | Write a melody: eight exercises (C, A minor, G, F, D minor, D, E minor, B-flat; 4/4, 3/4, 6/8, 2/4, 2/2; five to eight bars, two with an anacrusis), each with a model answer; the eight original models TM1-TM8 | The key, metre and length are fixed per exercise (no free choice); no tally of contours across melodies (Q219). (Q219, Q220) | KEN.02.01, KEN.02.08, KEN.02.09, KEN.02.11, KEN.02.12, KEN.02.13 | P2 |
 | KEN.02.A3 | 18 |  | Assignment: find step-progressions in Baroque or Classical music | assignment | **unsuitable** |  |  |  | Repertoire search; a guided listening page with PD examples could stand in. | KEN.02.02 | P9 |
@@ -193,7 +193,7 @@ Denominator = every item listed below. Items are counted, not weighted: a rule g
 | KWB.003 | WB 3-5 |  | Two voices 1:1, major, diatonic | exercise | **full** |  | `fixtures/tonal-first.json` | Stage I, major K cantus; kept answers |  | KEN.04.02 |  |
 | KWB.006 | WB 6-8 |  | Two voices 1:1, minor, diatonic (raised 6 and 7 not counted as chromatic) | exercise | **full** |  | `TN.KEY.CHROMATIC`; `fixtures/tonal-first.json` | Stage I, minor K cantus |  |  |  |
 | KWB.009 | WB 9 |  | Two voices 2:1, 3:1, 4:1: error detection (one in 12/8) | exercise | **missing** |  | [rulebook-tonal-drills.md](../rulebook-tonal-drills.md) |  | Researched (PR 82); app in M1. |  | P1 |
-| KWB.011 | WB 11-16 |  | Two voices 2:1, major and minor: answer a sequence in the given voice with one; eighths in the cantus | exercise | **partial** |  | `fixtures/tonal-florid.json`, `fixtures/tonal-rhythm.json` | Stage II 2:1; mixed-value cantus KR (2:1) | No cantus with a sequence to imitate; sequence not checked (KEN.02.14). |  | P3 |
+| KWB.011 | WB 11-16 |  | Two voices 2:1, major and minor: answer a sequence in the given voice with one; eighths in the cantus | exercise | **partial** | 16.3 | `TSQ.ANSWER`, `TSQ.LIMIT`; [rulebook-tonal-sequence.md](../rulebook-tonal-sequence.md), `fixtures/tonal-florid.json`, `fixtures/tonal-rhythm.json`, `fixtures/tonal-sequence.json` | Stage II 2:1; mixed-value cantus KR (2:1); Answer the sequence (one original cantus in sequence, 2:1 below, kept answer) | One sequence cantus only (2:1, counterpoint below); no 3:1 or 4:1 answer, no minor. |  | P3 |
 | KWB.017 | WB 17-18 |  | 1:1 and 2:1 with chromatic alterations (imply altered harmony at marked points); 2:1 on chorale melodies, motion may continue or pause at fermatas | exercise | **partial** |  | `fixtures/tonal-chromatic.json` | KC chromatic cantus | No marked-point format; no chorale-melody cantus; fermatas not supported. |  | P6 |
 | KWB.019 | WB 19-22 |  | 3:1: triplets in the cantus (take over the '1' role or keep triplets); a cantus reused from p.11 (elaborate the earlier solution); consider imitation | exercise | **partial** |  |  | Stage II 3:1; KR2/KR5 compound | Cantus triplets, 'elaborate your earlier answer' and imitation are not offered. |  | P6 |
 | KWB.023 | WB 23-26 |  | 4:1: add sixteenths or eighths; chorale melodies; continue a given opening in any values keeping a sixteenth-note flow | exercise | **partial** |  |  | Stage III on K cantus | No given openings; no chorale cantus; no 4:1 on mixed-value cantus. |  | P6 |
@@ -206,7 +206,7 @@ Denominator = every item listed below. Items are counted, not weighted: a rule g
 | KWB.037 | WB 37 |  | Dance-suite movement (French Suite 4, Menuet): chord symbols, circle and label NHTs, interval numbers, bracket motives | analysis | **missing** |  |  |  | Chord symbols, NHT labels and interval numbers are deterministic; motive bracketing is self-assessed. |  | P11 |
 | KWB.039 | WB 39-40 |  | Two-part invention (No. 11): label motive, countermotive, episodes and their source, cadences and keys | analysis | **missing** |  |  |  |  | KEN.10.08 | P15 |
 | KWB.041 | WB 41-42 |  | Write counterpoints to invention motives restated in the lower voice; or whole inventions | exercise | **missing** |  |  |  |  | KEN.10.02, KEN.09.01 | P15 |
-| KWB.043 | WB 43 |  | Two voices: complete sequential patterns (motives by Bach, Handel, Pachelbel) | exercise | **missing** |  |  |  | Largely deterministic (transpose the pattern by its step); good early win. | KEN.02.14 | P3 |
+| KWB.043 | WB 43 |  | Two voices: complete sequential patterns (motives by Bach, Handel, Pachelbel) | exercise | **partial** | 16.3 | `TSQ.PATTERN`, `TSQ.ALTERED`; [rulebook-tonal-sequence.md](../rulebook-tonal-sequence.md), `fixtures/tonal-sequence.json` | Complete the sequence: four original two-voice patterns (C, G, F major, D minor; 2-4 notes a beat), the exact continuation as the answer; the pattern continued exactly (fixtures SQ-*-MODEL) | Original patterns, not Kennan's Baroque motives; Bach's own sequences wait for the Bach florid mode (Q227). No free-length 'extend sequentially' task (ch.10 assignment 4). (Q223, Q227) | KEN.02.14 | P3 |
 | KWB.045 | WB 45 |  | Three voices 1:1: error detection | exercise | **missing** |  |  |  |  | KEN.11.04 | P7 |
 | KWB.046 | WB 46 |  | Three voices 2:1: error detection (points on the half beat) | exercise | **missing** |  |  |  |  | KEN.11.05 | P7 |
 | KWB.047 | WB 47-48 |  | Three voices 1:1, top or bottom voice given, then conversion to eighths, triplets, sixteenths | exercise | **full** |  | `fixtures/three-voice-kennan.json` | 3v 1:1 and convert kinds | Conversion starts from a given 1:1, not the student's own. |  |  |
@@ -216,7 +216,7 @@ Denominator = every item listed below. Items are counted, not weighted: a rule g
 | KWB.052A | WB 52 |  | Middle voice for trio-sonata outer voices (Organ Sonata 3): sixteenths when the others rest; imitate where possible | exercise | **partial** |  |  | middle kind | No trio-sonata material; imitation not suggested or checked. |  | P6 |
 | KWB.052B | WB 52 |  | Work from a four-part harmonization to a three-voice version (two Bach chorales) | exercise | **missing** |  |  |  | (Q129) | KEN.11.07 | P16 |
 | KWB.053 | WB 53 |  | Analysis of a Corelli trio-sonata movement: chord symbols, NHTs, suspensions, figured-bass symbols | analysis | **missing** |  |  |  | Figured-bass figures are deterministic from the score. |  | P11 |
-| KWB.055 | WB 55-56 |  | Three voices: complete sequential patterns | exercise | **missing** |  |  |  |  | KWB.043 | P3 |
+| KWB.055 | WB 55-56 |  | Three voices: complete sequential patterns | exercise | **partial** | 16.3 | `TSQ.PATTERN`, `TSQ.ALTERED`; [rulebook-tonal-sequence.md](../rulebook-tonal-sequence.md), `fixtures/tonal-sequence.json` | Complete the sequence: one original three-voice pattern (C major), the exact continuation as the answer; SQ3-C-MODEL | One three-voice pattern only; no minor. | KWB.043 | P3 |
 | KWB.057 | WB 57-58 |  | Real or tonal answer, and why; write the answers (subjects by Bach, Buxtehude, Fischer, Handel, Mozart, Pachelbel, Scarlatti, Telemann) | exercise | **missing** |  |  |  |  | KEN.13.04 | P17 |
 | KWB.059 | WB 59-61 |  | Three-part invention (Sinfonia 14): structural analysis | analysis | **missing** |  |  |  |  | KEN.14.03 | P18 |
 | KWB.063 | WB 63-64 |  | Fill in the missing voices to make the exposition of a three-voice invention (tonal or real answer to choose) | exercise | **missing** |  |  |  |  | KEN.14.01 | P18 |

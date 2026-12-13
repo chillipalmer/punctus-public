@@ -1108,6 +1108,22 @@ export function Workspace({
         title: "Reduce to the frame",
         sub: "A florid passage back to its first-species frame",
       };
+    const seq = state.score.context?.sequence;
+    if (seq && state.score.frame.kind === "key") {
+      const w = state.score.metre.written;
+      const where = `${keyName(keyOf(state.score.frame))}${w ? `, ${w.top}/${w.bottom}` : ""}`;
+      return seq.kind === "complete"
+        ? {
+            eyebrow: "Tonal counterpoint (Kennan) · Sequence",
+            title: "Complete the sequence",
+            sub: `${where}, ${state.score.voices.length === 3 ? "three" : "two"} voices: continue the given statement ${seq.step === 1 ? "a step higher" : seq.step === -1 ? "a step lower" : `${seq.step} steps away`} each time`,
+          }
+        : {
+            eyebrow: "Tonal counterpoint (Kennan) · Sequence",
+            title: "Answer the sequence",
+            sub: `${where}, two notes a beat against a cantus that moves in sequence: answer it with a sequence`,
+          };
+    }
     if (melody && state.score.frame.kind === "key") {
       const w = state.score.metre.written;
       return {

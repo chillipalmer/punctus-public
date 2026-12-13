@@ -15,6 +15,7 @@ import { keyOf } from "./key";
 import { analyseDivided, type DividedInput, type PulseNote, type VoiceName } from "./divided";
 import { severityOf, TONAL_RULE_VERSION } from "./score";
 import type { Strength } from "./rules";
+import { applyLicence, sequenceBeats } from "./sequenceScore";
 
 /** Is this a divided-activity exercise (a key frame, species "mixed", a basis)? */
 export const isDivided = (score: Score): boolean =>
@@ -166,9 +167,12 @@ export function analyseDividedScore(score: Score, profile: ResolvedProfile): Div
       voices: only ? [voiceOf(only).id] : [parts.upper.id, parts.lower.id],
     };
   };
-  const findings: Finding[] = r.findings
+  const firstOpen = parts.unfinished.size ? Math.min(...parts.unfinished) : n;
+  const findings: Finding[] = applyLicence(r.findings, sequenceBeats(score))
     // an empty pulse in a beat still being written is not a stop in the motion
     .filter((f) => !(f.rule === "TND.PULSE.GAP" && parts.unfinished.has(f.beat - 1)))
+    // a sequence being completed is judged up to the first beat not yet written
+    .filter((f) => !sequenceBeats(score) || f.beat <= firstOpen)
     .map((f) => {
       const b0 = INTO.test(f.rule) ? Math.max(1, f.beat - 1) : f.beat;
       const b1 = Math.min(f.beat, n);
@@ -182,7 +186,10 @@ export function analyseDividedScore(score: Score, profile: ResolvedProfile): Div
         bars: [b0, b1],
         span: spanOf(b0, b1, f.voice),
         ...(f.case === undefined ? {} : { case: f.case }),
-        message: { key: f.rule, args: { detail: f.detail, start: b0, end: b1 } },
+        message: {
+          key: f.rule,
+          args: { detail: f.detail, start: b0, end: b1, ...(f.licensed ? { licensed: 1 } : {}) },
+        },
       };
     });
   return {
