@@ -18,9 +18,20 @@ The findings are then judged under Bach practice:
 * CP1.IMPERFECT.RUN counts up to IMPERFECT_RUN parallel thirds or sixths before it warns
   (two voices, note against note, where the Kennan checker runs it).
 
+Settings 0.2.0 add the harmony settings (rulebook section 3b), measured on human chord readings
+of Bach's chorales, preludes and fugues. A fixture file asks for them with "settings": "0.2.0";
+without it the 0.1.0 settings apply, which are what the app has.
+
+* HARMONY: a severity table for the harmony rules;
+* a 6/4 whose bass is held on one side is free; any other use Kennan does not name is a warning;
+* a key is confirmed by V, V7 or vii° going to its tonic, in any position, on any beat;
+* KEY_PLANS: the plans offered, Kennan's and major > ii, minor > iv.
+
 Usage:
     python3 -I tools/bach_reference.py fixtures/bach-practice.json
-    python3 -I tools/bach_reference.py --sweep     # every Kennan fixture: what Bach practice changes
+    python3 -I tools/bach_reference.py fixtures/bach-harmony.json   # settings 0.2.0
+    python3 -I tools/bach_reference.py --sweep             # every Kennan fixture: what Bach practice changes
+    python3 -I tools/bach_reference.py --sweep-harmony     # the same, for the harmony settings alone
 """
 import json
 import os
@@ -33,6 +44,7 @@ import tn2_reference as tn2  # noqa: E402
 import tn4_reference as tn4  # noqa: E402
 import tnd_reference as tnd  # noqa: E402
 import t3_reference as t3  # noqa: E402
+import tnm_reference as tnm  # noqa: E402
 
 PROFILE = "bach-practice"
 
@@ -56,25 +68,74 @@ CROSSING = {"brief": "suggestion", "long": "error"}
 LT_FREE = "suggestion"
 IMPERFECT_RUN = 6
 
-TOOLS = ("tn", "tn2", "tn4", "tnd", "t3")
+# Settings 0.2.0: the harmony settings (rulebook section 3b).
+HARMONY = {
+    "TN.HARM.MEDIANT_SIX": "suggestion",        # Kennan p.25: passing chords only
+    "TN.HARM.SIX_FOUR": "warning",              # unless the bass is held on one side: off
+    "TN.CHROM.TARGET": "suggestion",            # Kennan p.52
+    "TN2.HARM.SPLIT": "off",                    # Kennan p.64: "occasionally"
+}
+# (mode of the home key, semitones up to the second key, its mode); a there-and-back plan
+# returns to the home key. Kennan's are the plans the app offers (Q173).
+KENNAN_PLANS = {("major", 7, "major"), ("major", 9, "minor"), ("minor", 3, "major"), ("minor", 7, "minor")}
+BACH_PLANS = KENNAN_PLANS | {("major", 2, "minor"), ("minor", 5, "minor")}
+KENNAN_RETURNS = {("major", 7, "major"), ("minor", 3, "major")}
+
+TOOLS = ("tn", "tn2", "tn4", "tnd", "t3", "tnm")
+
+
+class BachMod(tnm.Mod):
+    """Kennan's modulation reader with Bach's test of a key's confirmation."""
+    def cadence(self, r, x, y, j):
+        return (x is not None and y is not None and x.chord.name in ("V", "vii°")
+                and y.chord.name == tn.TONIC[self.plan[r].mode])
+
+
+def run_modulation(fx, bach=False):
+    """Findings of a modulating exercise. Bach practice keeps Kennan's reading (Q132) and drops
+    the TN.MOD.CADENCE findings that Bach's own test of a cadence does not make."""
+    args = (tnm.parse_plan(fx["keys"]), fx["metre"], tnm.parse_bars(fx["cf"]), tnm.parse_bars(fx["cpt"]), fx["cfPosition"])
+    pins, params = tnm.parse_pins(fx.get("harmony")), tnm.params_for(fx)
+    if bach:
+        params = replace(params, max_parallel_imperfect_run=IMPERFECT_RUN)
+    found, _, _ = tnm.analyse(*args, pins, params)
+    if not bach or not any(f.rule == "TN.MOD.CADENCE" for f in found):
+        return found
+    path, _ = tnm.Mod(*args, params, pins).best()
+    still = {i + 1 for rule, _, i, _ in BachMod(*args, params, pins).replay(path) if rule == "TN.MOD.CADENCE"}
+    return [f for f in found if f.rule != "TN.MOD.CADENCE" or f.bars[0] in still]
+
+
+def plan_offered(fx, plans, returns):
+    """True if a profile offers the fixture's key plan."""
+    plan = tnm.parse_plan(fx["keys"])
+    tonic = [k.pc for k in plan]
+    step = (plan[0].mode, (tonic[1] - tonic[0]) % 12, plan[1].mode)
+    if len(plan) == 2:
+        return step in plans
+    return step in returns and (tonic[2], plan[2].mode) == (tonic[0], plan[0].mode)
 
 
 # --------------------------------------------------------------------------
 # running the Kennan checkers
 # --------------------------------------------------------------------------
-def run_kennan(tool, fx, bach=False):
-    """The Kennan checker's findings for one fixture (with Bach practice's run length if asked)."""
+def run_kennan(tool, fx, bach=False, full=False):
+    """The Kennan checker's findings for one fixture (with Bach practice's run length if asked).
+    full: read the fixture with every option its own runner uses (chromatic, p4, phrases)."""
+    if tool == "tnm":
+        return run_modulation(fx, bach)
+    opts = dict(chromatic=fx.get("chromatic", False), p4=fx.get("p4", True), phrases=fx.get("phrases")) if full else {}
     if tool == "tn":
         params = tn.params_for(fx)
         if bach:
             params = replace(params, max_parallel_imperfect_run=IMPERFECT_RUN)
         found, _ = tn.analyse(tn.parse_key(fx["key"]), fx["metre"], tn.parse_bars(fx["cf"]), tn.parse_bars(fx["cpt"]),
-                              fx["cfPosition"], fx.get("fragment", False), tn.parse_pins(fx.get("harmony")), params)
+                              fx["cfPosition"], fx.get("fragment", False), tn.parse_pins(fx.get("harmony")), params, **opts)
         return found
     if tool == "tn2":
         found, _ = tn2.analyse(tn2.parse_key(fx["key"]), fx["metre"], fx["ratio"], tn2.parse_bars(fx["cf"]),
                                tn2.parse_tokens(fx["cpt"]), fx["cfPosition"], fx.get("fragment", False),
-                               tn2.parse_pins(fx.get("harmony")))
+                               tn2.parse_pins(fx.get("harmony")), **opts)
         return found
     if tool == "tn4":
         found, _ = tn4.analyse(tn4.parse_key(fx["key"]), fx["metre"], tn4.parse_bars(fx["cf"]), tn4.parse_tokens(fx["cpt"]),
@@ -140,8 +201,8 @@ def lt_in_lower(tool, fx, beat, detail):
 # --------------------------------------------------------------------------
 # Bach practice
 # --------------------------------------------------------------------------
-def judge(tool, fx, found):
-    """Kennan's findings for a fixture, judged under Bach practice."""
+def judge(tool, fx, found, harmony=False):
+    """Kennan's findings for a fixture, judged under Bach practice (harmony: settings 0.2.0)."""
     F = norm(found)
     n = beats_of(tool, fx)
     crossed = {}
@@ -158,13 +219,17 @@ def judge(tool, fx, found):
             new = CROSSING["brief"] if (at - 1 not in beats and at + 1 not in beats) else CROSSING["long"]
         if rule == "TN.LT.RESOLUTION" and at != n - 1 and not lt_in_lower(tool, fx, at, detail):
             new = LT_FREE
+        if harmony and rule in HARMONY:
+            new = HARMONY[rule]
+            if rule == "TN.HARM.SIX_FOUR" and detail.endswith(tn.HELD_SIDE):
+                new = "off"
         if new != "off":
             out.append((rule, new, at, voices, detail))
     return out
 
 
-def bach_findings(tool, fx):
-    return judge(tool, fx, run_kennan(tool, fx, bach=True))
+def bach_findings(tool, fx, harmony=False):
+    return judge(tool, fx, run_kennan(tool, fx, bach=True, full=harmony), harmony)
 
 
 def key_of(tool, f):
@@ -190,6 +255,7 @@ def load_fixture(entry, base_dir):
 def run_fixtures(path):
     data = json.load(open(path))
     base = os.path.dirname(os.path.abspath(path))
+    harmony = data.get("settings") == "0.2.0"
     failures = 0
     for entry in data["fixtures"]:
         fx = load_fixture(entry, base)
@@ -198,18 +264,23 @@ def run_fixtures(path):
         msgs = []
         # Kennan first, when the fixture states it: the comparison is the point
         if "expectKennan" in fx:
-            got = {key_of(tool, f) for f in norm(run_kennan(tool, fx))}
+            got = {key_of(tool, f) for f in norm(run_kennan(tool, fx, full=harmony))}
             exp = {exp_key(tool, e) for e in fx["expectKennan"]}
             if got != exp:
                 ok = False
                 msgs += [f"    kennan unexpected: {g}" for g in sorted(got - exp)]
                 msgs += [f"    kennan missing:    {e}" for e in sorted(exp - got)]
-        got = {key_of(tool, f) for f in bach_findings(tool, fx)}
+        got = {key_of(tool, f) for f in bach_findings(tool, fx, harmony)}
         exp = {exp_key(tool, e) for e in fx["expect"]}
         if got != exp:
             ok = False
             msgs += [f"    unexpected: {g}" for g in sorted(got - exp)]
             msgs += [f"    missing:    {e}" for e in sorted(exp - got)]
+        if "offered" in fx:            # which profile offers the key plan
+            got = {"kennan": plan_offered(fx, KENNAN_PLANS, KENNAN_RETURNS), "bach": plan_offered(fx, BACH_PLANS, KENNAN_RETURNS)}
+            if got != fx["offered"]:
+                ok = False
+                msgs.append(f"    offered: {got}")
         print(f"{'PASS' if ok else 'FAIL'} {fx['id']}")
         for m in msgs:
             print(m)
@@ -218,38 +289,47 @@ def run_fixtures(path):
     return failures
 
 
-SWEEP = {
-    "tn": "tonal-first.json",
-    "tn2": "tonal-florid.json",
-    "tn4": "tonal-fourth.json",
-    "tnd": "tonal-divided.json",
-    "t3": "three-voice-first.json",
-}
+SWEEP = (
+    ("tn", "tonal-first.json"),
+    ("tn", "tonal-chromatic.json"),
+    ("tn", "tonal-harmonic-rhythm.json"),
+    ("tn2", "tonal-florid.json"),
+    ("tn2", "tonal-chromatic-florid.json"),
+    ("tn2", "tonal-harmonic-rhythm-florid.json"),
+    ("tn4", "tonal-fourth.json"),
+    ("tnd", "tonal-divided.json"),
+    ("tnm", "tonal-modulation.json"),
+    ("t3", "three-voice-first.json"),
+)
 
 
-def sweep(fixtures_dir):
-    """Every Kennan fixture of every stage: the findings Bach practice judges differently."""
+def sweep(fixtures_dir, only_harmony=False):
+    """Every Kennan fixture of every stage: the findings Bach practice judges differently.
+    only_harmony: compare settings 0.2.0 with 0.1.0 instead of with Kennan."""
     total = changed = 0
-    for tool, name in SWEEP.items():
+    for tool, name in SWEEP:
         for fx in json.load(open(os.path.join(fixtures_dir, name)))["fixtures"]:
             if tool == "t3" and fx.get("profile") != "kennan-tonal-1to1":
                 continue
             total += 1
-            k = sorted(key_of(tool, f) for f in norm(run_kennan(tool, fx)))
-            b = sorted(key_of(tool, f) for f in bach_findings(tool, fx))
+            k = run_kennan(tool, fx, full=True)
+            k = judge(tool, fx, run_kennan(tool, fx, bach=True, full=True)) if only_harmony else norm(k)
+            k = sorted(key_of(tool, f) for f in k)
+            b = sorted(key_of(tool, f) for f in bach_findings(tool, fx, True))
             if k != b:
                 changed += 1
                 print(f"{name} {fx['id']}")
                 for x in sorted(set(k) - set(b)):
-                    print("    kennan only:", x)
+                    print("    before only:" if only_harmony else "    kennan only:", x)
                 for x in sorted(set(b) - set(k)):
                     print("    bach only:  ", x)
-    print(f"\n{changed} of {total} Kennan fixtures are judged differently under Bach practice")
+    print(f"\n{changed} of {total} Kennan fixtures are judged differently under Bach practice"
+          + (" 0.2.0 than under 0.1.0" if only_harmony else ""))
 
 
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
-    if len(sys.argv) > 1 and sys.argv[1] == "--sweep":
-        sweep(os.path.join(here, "..", "fixtures"))
+    if len(sys.argv) > 1 and sys.argv[1] in ("--sweep", "--sweep-harmony"):
+        sweep(os.path.join(here, "..", "fixtures"), sys.argv[1] == "--sweep-harmony")
         sys.exit(0)
     sys.exit(1 if run_fixtures(sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "..", "fixtures", "bach-practice.json")) else 0)

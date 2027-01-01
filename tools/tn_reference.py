@@ -339,6 +339,9 @@ def same_harmony(a: Reading, b: Reading):
     return a is not None and b is not None and a.chord.name == b.chord.name
 
 
+HELD_SIDE = ", bass held on one side"
+
+
 def rules_at(ctx: Ctx, i, prev: Reading, cur: Reading, nxt: Reading):
     """Harmony findings belonging to beat i, given the readings either side (None = none)."""
     out = []
@@ -365,7 +368,9 @@ def rules_at(ctx: Ctx, i, prev: Reading, cur: Reading, nxt: Reading):
                    and ctx.bass_dir(i - 1, i) == ctx.bass_dir(i, i + 1))
         embellishing = (0 < i < n - 1 and ctx.lower[i - 1].midi == ctx.lower[i].midi == ctx.lower[i + 1].midi)
         if not (cadential or repetition or passing or embellishing):
-            out.append(("TN.HARM.SIX_FOUR", "error", cur.label))
+            # Bach practice allows a bass held on one side (bach_reference.py); the detail says so
+            held = any(0 <= j < n and (ctx.lower[j].midi - ctx.lower[i].midi) % 12 == 0 for j in (i - 1, i + 1))
+            out.append(("TN.HARM.SIX_FOUR", "error", cur.label + (HELD_SIDE if held else "")))
         # the bass of a 6/4 is reached and left by step, except ii-I6/4 and chord repetition
         same_pc = lambda a, b: (ctx.lower[a].midi - ctx.lower[b].midi) % 12 == 0   # octave transfer [I]
         if i > 0 and prev is not None and not ctx.bass_step(i - 1, i) and not same_pc(i - 1, i):
