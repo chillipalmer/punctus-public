@@ -1,6 +1,6 @@
 # Counterpoint rulebook: Bach practice
 
-Status: draft 1 (2026-12-11), research only. An experiment (Q131): a profile sourced from a measurement of Bach rather than a book. Executable twin: `tools/bach_reference.py`. Shared contract: `fixtures/bach-practice.json` (22 fixtures). Profile id: `bach-practice`, shown to the student as "Bach practice" (Q137), a delta on `kennan-tonal-1to1`. Nothing in the app changes until the project owner has reviewed this.
+Status: draft 2 (2027-01-01). The settings of §3 are in the app (0.1.0). The harmony settings of §3b (0.2.0) are approved by the project owner but not in the app yet. An experiment (Q131): a profile sourced from a measurement of Bach rather than a book. Executable twin: `tools/bach_reference.py`. Shared contract: `fixtures/bach-practice.json` (22 fixtures). Profile id: `bach-practice`, shown to the student as "Bach practice" (Q137), a delta on `kennan-tonal-1to1`. Nothing in the app changes until the project owner has reviewed this.
 
 Kennan's tonal method is built on the counterpoint of the late Baroque, above all Bach's. Some of its rules are exercise devices that keep a beginner's lines simple; others describe the style. This profile keeps every rule Bach's own two- and three-voice writing bears out and relaxes the ones he breaks as a matter of course, so a student can choose "write like Bach" in the rule selector and see the difference from Kennan's classroom rules setting by setting.
 
@@ -47,6 +47,23 @@ Two cautions. Voice identity comes from the encodings' spines, so a few crossing
 
 Everything else is Kennan's profile unchanged, including `harmonic_bass` (on). Of the 111 Kennan fixtures in the other files, 10 are judged differently (`python3 -I tools/bach_reference.py --sweep`), and each difference is one of the rows above.
 
+## 3b. Harmony settings (0.2.0)
+
+Measured 2027-01-01 on people's chord readings, not on this project's own reader: 371 four-part chorales (21,007 chords), the 24 preludes of WTC I (2,154) and seven WTC fugues in three to five voices (1,519). The readings come from When in Rome (CC BY-SA 4.0) through the Bach corpus's harmony layer; only counts are used here. Where chorales and keyboard works differ, the keyboard works decide. The project owner approved all six changes on 2027-01-01.
+
+| Setting | Kennan | Bach practice 0.2.0 | Evidence |
+|---|---|---|---|
+| iii6 and vi6 (`TN.HARM.MEDIANT_SIX`) | Error unless a passing chord (p.25) | Suggestion | A passing chord in 20% of 214 cases in the chorales and 13% of 83 in the keyboard works (BH-W1-11-5) |
+| 6/4 chords (`TN.HARM.SIX_FOUR`) | Error outside the four uses (pp.25–27) | Free when the bass is also held, or moves an octave, on one side; otherwise a warning | The four uses cover 87% of 424 in the chorales and 68% of 200 in the keyboard works; a bass held on one side only, another 9% and 19% (BH-64-HELD-SIDE) |
+| Where an applied chord goes (`TN.CHROM.TARGET`) | Warning unless to its target (p.52) | Suggestion | To the target, another chord of the same target, or V/V to I6/4: 94% in the chorales, 92% in the fugues, 76% in the preludes |
+| Confirming a key before leaving it (`TN.MOD.CADENCE`) | V–I, both in root position, I on a strong beat (p.54) | V, V7 or vii° to the tonic, in any position, on any beat | Of the keys a piece passes through, 56% (chorales) and 46% (keyboard works) have a root-position V–I; 93% and 97% have some V or vii° going to I (BH-MOD-CADENCE-I6) |
+| Two chords in one beat (`TN2.HARM.SPLIT`) | Suggestion (p.64: "occasionally") | Off | 18% of harmonies in the chorales last less than a beat, 20% in the preludes, 26% in the fugues |
+| Key plans offered | Major to V, vi; minor to III, v (Q173) | Also major to ii, minor to iv | Major pieces spend 6–9% of their time in ii; minor keyboard pieces 13–16% in iv, against 15–16% in III (BH-PLAN-MAJOR-II, BH-PLAN-MINOR-IV) |
+
+**Kept, because Bach keeps them too.** V–IV with both chords in root position: 3 of 2,254 moves from a root-position V in the chorales, 8 of 461 in the keyboard works. Root-position ii–I: 1 of 653 and 9 of 179. ii6/4, iii6/4 and vi6/4: 39 in 24,680 chords. A shared chord at a change of key: 97% in the chorales, 91% in the preludes, 94% in the fugues. Harmony held from a weak beat over a strong one: 3–6%. The short-long pattern in triple time: 4–5%. `TN.HARM.SIX_FOUR_LEAP` is also kept: the bass of a 6/4 is reached or left by leap in 9% of the chorales' cases but 28% of the keyboard works' (Q285).
+
+**Cautions.** None of the fugues is in two voices. One team read the chorales and fugues, another the preludes, so part of the difference between preludes and fugues may be the analysts'. The keyboard sample is small: the 95% range for harmonies shorter than a beat is 11–32% in the preludes and 3–56% in the fugues.
+
 ## 4. Candidates not changed
 
 Bach breaks these too, but the evidence is mixed or the rule protects something a student needs. Each is an open question.
@@ -66,7 +83,9 @@ Bach breaks these too, but the evidence is mixed or the rule protects something 
 3. A leading-tone finding is freed when it is in an upper voice (not the lowest sounding voice) and not on the penultimate beat (the final cadence).
 4. `CP1.IMPERFECT.RUN` is computed again with a limit of 6 (two voices, note against note, where the Kennan checker runs it).
 
-The implied harmony is read under Kennan's costs, so both profiles see the same chords (Q132).
+5. For the harmony settings (0.2.0), the severity table of §3b applies. A 6/4 is free when the lower voice has the same note, in any octave, on the beat before or after. A missing cadence in a key is dropped when a V or vii° goes to that key's tonic before the key is left.
+
+The implied harmony is read under Kennan's costs, so both profiles see the same chords (Q132). A fixture file asks for 0.2.0 with `"settings": "0.2.0"`; without it the checker judges as the app does (0.1.0).
 
 ## 6. Fixtures
 
@@ -76,7 +95,9 @@ The implied harmony is read under Kennan's costs, so both profiles see the same 
 * 6 reductions of real Bach passages (WTC II/4 bb.30–31 and 33–34, WTC II/11 bb.42–44, Invention 13 bb.20–21, Invention 5 bb.26–27, Canon alla Ottava bb.48–50). Each is the principal vertical of each beat (every voice's first chord tone; ornaments and passing notes removed) and a fragment, so no opening or cadence rules apply. Each has a Kennan error or warning and none under Bach practice (suggestions only).
 * 5 original fixtures for the boundaries: leading tone, the 6 and 7 runs, brief and long crossing.
 
-`npm run oracle` now runs it.
+`fixtures/bach-harmony.json` holds 11 fixtures for §3b: 6 taken by id from the Kennan files, a reduction of WTC I Prelude 11 b.5 (two voices), and 4 originals. `--sweep-harmony` lists the Kennan fixtures that 0.2.0 judges differently from 0.1.0: 8 of 204.
+
+`npm run oracle` runs both files.
 
 ## 7. In the app
 
@@ -90,6 +111,8 @@ Built 2026-12-11 after the project owner's review:
 
 Not done yet: rows in the student's rule selector. The selector compares the modal species profiles only; a tonal family (Kennan and Bach practice) would need its own scope there.
 
+**To build for 0.2.0:** the severities of §3b in `bach-practice.json`, the held-side case of the 6/4 and the looser cadence in `tonal/practice.ts`, exercises on the two new key plans, and `fixtures/bach-harmony.json` in `bach.test.ts`. `BP-RUN-6` and every stored answer under Bach practice must then be judged again.
+
 ## 8. Open questions
 
-Q131–Q137 in `open-questions.md`.
+Q131–Q137 and Q284–Q285 in `open-questions.md`.

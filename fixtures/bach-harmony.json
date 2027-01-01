@@ -1,0 +1,504 @@
+{
+  "version": "0.1.0",
+  "profile": "bach-practice",
+  "settings": "0.2.0",
+  "notes": "The harmony settings of Bach practice 0.2.0 (docs/rulebook-bach-practice.md section 3b), from human chord readings of 371 chorales, 24 preludes and 7 fugues. Each fixture states Kennan's findings (expectKennan) and Bach practice's (expect). Research: the app's Bach practice is still 0.1.0 (fixtures/bach-practice.json), so the app's tests do not read this file yet.",
+  "changelog": [
+    "0.1.0 (2027-01-01): first version"
+  ],
+  "fixtures": [
+    {
+      "from": "tonal-first.json",
+      "fixture": "T1-11-MEDIANT-SIX",
+      "tool": "tn",
+      "bachNote": "Bach practice makes vi6 reached and left by leap a suggestion (13% of the keyboard works' iii6 and vi6 are Kennan's passing chord).",
+      "expectKennan": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "TN.HARM.MEDIANT_SIX",
+          "severity": "error",
+          "beat": 5
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "TN.HARM.MEDIANT_SIX",
+          "severity": "suggestion",
+          "beat": 5
+        }
+      ]
+    },
+    {
+      "id": "BH-W1-11-5",
+      "tool": "tn",
+      "description": "Bach follows V6 with vi6 and leaves it by leap for IV6, in a falling sequence.",
+      "provenance": "Bach, WTC I Prelude 11 in F major (BWV 856/1), b.5 (12/8, two voices), one chord tone per voice per dotted-quarter beat",
+      "sources": [
+        "rulebook-bach-practice.md §3b"
+      ],
+      "key": "F major",
+      "metre": "4/4",
+      "fragment": true,
+      "cfPosition": "upper",
+      "cf": "Bb4 G4 D4 Bb3",
+      "cpt": "G3 E3 F3 D3",
+      "harmony": "vii°6 V6 vi6 IV6",
+      "expectKennan": [
+        {
+          "rule": "TN.HARM.MEDIANT_SIX",
+          "severity": "error",
+          "beat": 3
+        }
+      ],
+      "expect": [
+        {
+          "rule": "TN.HARM.MEDIANT_SIX",
+          "severity": "suggestion",
+          "beat": 3
+        }
+      ]
+    },
+    {
+      "id": "BH-64-HELD-SIDE",
+      "tool": "tn",
+      "description": "IV6/4 (pinned) over the tonic bass held from the beat before (an octave lower, which counts as the same note, Q78), then left by step: free under Bach practice, an error under Kennan, whose held bass stays on both sides.",
+      "provenance": "original",
+      "sources": [
+        "rulebook-bach-practice.md §3b"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "fragment": true,
+      "cfPosition": "upper",
+      "cf": "E4 A4 G4 E4",
+      "cpt": "C4 C3 B2 C3",
+      "harmony": "_ IV64 _ _",
+      "expectKennan": [
+        {
+          "rule": "MEL.LEAP.RECOVERY",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.SIX_FOUR",
+          "severity": "error",
+          "beat": 2
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.LEAP.RECOVERY",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.OUTLINE.DISSONANT",
+          "severity": "warning",
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "from": "tonal-first.json",
+      "fixture": "T1-17-OPEN",
+      "tool": "tn",
+      "bachNote": "A 6/4 with no held bass and none of Kennan's uses: a warning under Bach practice.",
+      "expectKennan": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.SIX_FOUR",
+          "severity": "error",
+          "beat": 1
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 5
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.HARM.SIX_FOUR",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "TN.OPEN.TONIC",
+          "severity": "warning",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 5
+        }
+      ]
+    },
+    {
+      "from": "tonal-first.json",
+      "fixture": "T1-10-SIX-FOUR-PINNED",
+      "tool": "tn",
+      "bachNote": "Leaping to the bass of a 6/4 stays an error: TN.HARM.SIX_FOUR_LEAP is not changed.",
+      "expectKennan": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "TN.HARM.SIX_FOUR_LEAP",
+          "severity": "error",
+          "beat": 5
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "MEL.LEAP.CONSECUTIVE_SAME_DIR",
+          "severity": "warning",
+          "beat": 3
+        },
+        {
+          "rule": "TN.HARM.SIX_FOUR_LEAP",
+          "severity": "error",
+          "beat": 5
+        }
+      ]
+    },
+    {
+      "from": "tonal-chromatic.json",
+      "fixture": "C1-09-TARGET",
+      "tool": "tn",
+      "bachNote": "V/ii that goes to V6 is a suggestion under Bach practice.",
+      "expectKennan": [
+        {
+          "rule": "TN.CHROM.TARGET",
+          "severity": "warning",
+          "beat": 2
+        },
+        {
+          "rule": "TN.CROSS_RELATION",
+          "severity": "error",
+          "beat": 2
+        }
+      ],
+      "expect": [
+        {
+          "rule": "TN.CHROM.TARGET",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "TN.CROSS_RELATION",
+          "severity": "error",
+          "beat": 2
+        }
+      ]
+    },
+    {
+      "from": "tonal-harmonic-rhythm-florid.json",
+      "fixture": "HR2-SPLIT-01",
+      "tool": "tn2",
+      "bachNote": "Two chords in one beat are not reported under Bach practice.",
+      "expectKennan": [
+        {
+          "rule": "TN2.MEL.STEP_LEAP",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "TN.HARM.HELD",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN2.MEL.STEP_LEAP",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN2.HARM.SPLIT",
+          "severity": "suggestion",
+          "beat": 7
+        }
+      ],
+      "expect": [
+        {
+          "rule": "TN2.MEL.STEP_LEAP",
+          "severity": "suggestion",
+          "beat": 2
+        },
+        {
+          "rule": "TN.HARM.HELD",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN.VERT.DOUBLED_THIRD",
+          "severity": "suggestion",
+          "beat": 3
+        },
+        {
+          "rule": "TN2.MEL.STEP_LEAP",
+          "severity": "suggestion",
+          "beat": 3
+        }
+      ]
+    },
+    {
+      "id": "BH-MOD-CADENCE-I6",
+      "tool": "tnm",
+      "description": "C to G and back. G is confirmed only by vii°6-I6: enough under Bach practice, an error under Kennan, who asks for V-I in root position on a strong beat.",
+      "provenance": "original",
+      "sources": [
+        "rulebook-bach-practice.md §3b"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "chromatic": true,
+      "keys": "C major>G major>C major",
+      "cf": "E4 F4 G4 A4 | B4 A4 F#4 G4 | A4 F4 E4 D4 | C4",
+      "cpt": "C3 D3 C3 F3 | E3 F#3 A3 B3 | D3 A3 C3 G3 | C3",
+      "expectKennan": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 8
+        },
+        {
+          "rule": "TN.MOD.CADENCE",
+          "severity": "error",
+          "beat": 8
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 12
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.STEPWISE.SHARE",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "MEL.LEAP.RUN",
+          "severity": "suggestion",
+          "beat": 8
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 12
+        }
+      ]
+    },
+    {
+      "from": "tonal-modulation.json",
+      "fixture": "M1-NO-CADENCE",
+      "tool": "tnm",
+      "bachNote": "G's dominant goes to C, not to G: no dominant reaches the key's tonic, so this stays an error under Bach practice.",
+      "expectKennan": [
+        {
+          "rule": "TN.MOD.CADENCE",
+          "severity": "error",
+          "beat": 8
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 12
+        }
+      ],
+      "expect": [
+        {
+          "rule": "TN.MOD.CADENCE",
+          "severity": "error",
+          "beat": 8
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 12
+        }
+      ]
+    },
+    {
+      "id": "BH-PLAN-MAJOR-II",
+      "tool": "tnm",
+      "description": "C major to D minor, its ii: a plan Bach practice offers and Kennan's profile does not. Clean under both.",
+      "provenance": "original",
+      "sources": [
+        "rulebook-bach-practice.md §3b"
+      ],
+      "key": "C major",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "chromatic": true,
+      "keys": "C major>D minor",
+      "cf": "E4 F4 D4 E4 | F4 A4 G4 F4 | E4 F4 E4 C#4 | D4",
+      "cpt": "C4 A3 B3 Bb3 | A3 C4 B3 A3 | Bb3 A3 G3 A3 | D3",
+      "offered": {
+        "kennan": false,
+        "bach": true
+      },
+      "expectKennan": [
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "beat": 1
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "beat": 1
+        }
+      ]
+    },
+    {
+      "id": "BH-PLAN-MINOR-IV",
+      "tool": "tnm",
+      "description": "A minor to D minor, its iv: a plan Bach practice offers and Kennan's profile does not. Clean under both.",
+      "provenance": "original",
+      "sources": [
+        "rulebook-bach-practice.md §3b"
+      ],
+      "key": "A minor",
+      "metre": "4/4",
+      "cfPosition": "upper",
+      "chromatic": true,
+      "keys": "A minor>D minor",
+      "cf": "A4 B4 C5 A4 | D5 C5 Bb4 A4 | G4 A4 F4 E4 | D4",
+      "cpt": "C4 B3 A3 C4 | Bb3 A3 G3 A3 | Bb3 C#3 D3 A3 | D3",
+      "offered": {
+        "kennan": false,
+        "bach": true
+      },
+      "expectKennan": [
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 12
+        }
+      ],
+      "expect": [
+        {
+          "rule": "MEL.CLIMAX.REPEATED",
+          "severity": "suggestion",
+          "beat": 1
+        },
+        {
+          "rule": "TN.VERT.FIFTH",
+          "severity": "suggestion",
+          "beat": 12
+        }
+      ]
+    }
+  ]
+}
