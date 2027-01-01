@@ -1038,7 +1038,7 @@
       "expect": [
         {
           "rule": "TN.HARM.MEDIANT_SIX",
-          "severity": "error",
+          "severity": "suggestion",
           "beat": 8
         }
       ]

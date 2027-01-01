@@ -362,7 +362,7 @@ def pin_fits(pin, c):
 def analyse(plan, metre, cf_bars, cpt_bars, cf_position, pins=None, params=None):
     """Returns (findings, labels per beat, key name per beat) for a modulating 1:1 exercise."""
     params = params or KENNAN
-    F, _ = tn_analyse(plan[0], metre, cf_bars, cpt_bars, cf_position, False, None, params, True, harmony=False)
+    F, _ = tn_analyse(plan[0], metre, cf_bars, cpt_bars, cf_position, False, None, params, True, harmony=False, horn_fifths=True)
     F = [f for f in F if f.rule not in KEYED]
     m = Mod(plan, metre, cf_bars, cpt_bars, cf_position, params, pins)
     if not all(m.have):
@@ -391,7 +391,7 @@ def judge_prefix(plan, metre, cf_bars, line, cf_position, params=None):
     for bar in cf_bars:
         bars.append(cpt[k:k + len(bar)])
         k += len(bar)
-    F, _ = tn_analyse(plan[0], metre, cf_bars, bars, cf_position, True, None, params, True, harmony=False)
+    F, _ = tn_analyse(plan[0], metre, cf_bars, bars, cf_position, True, None, params, True, harmony=False, horn_fifths=True)
     F = [f for f in F if f.rule not in KEYED]
     m = Mod(plan, metre, cf_bars, bars, cf_position, params, None, prefix=t)
     path, _ = m.best()
@@ -511,7 +511,7 @@ def parity(paths):
             total += 1
             key = parse_key(fx["key"])
             args = (fx["metre"], parse_bars(fx["cf"]), parse_bars(fx["cpt"]), fx["cfPosition"])
-            a, la = tn_analyse(key, *args, False, parse_pins(fx.get("harmony")), params_for(fx), True)
+            a, la = tn_analyse(key, *args, False, parse_pins(fx.get("harmony")), params_for(fx), True, horn_fifths=True)
             b, lb, _ = analyse([key], *args, parse_pins(fx.get("harmony")), params_for(fx))
             if {(f.rule, f.severity, f.bars[0]) for f in a} != {(f.rule, f.severity, f.bars[0]) for f in b} or la != lb:
                 bad += 1

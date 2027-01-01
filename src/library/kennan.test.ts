@@ -27,7 +27,14 @@ import {
 
 describe("tonal stage exercises", () => {
   it("are what the Kennan profile offers", () => {
-    expect(libraryFor("kennan-tonal-1to1")).toEqual(KENNAN_OFFER);
+    // all but the two key plans that only Bach practice offers (rulebook-bach-practice.md §3b)
+    expect(libraryFor("bach-practice")).toEqual(KENNAN_OFFER);
+    const kennans = libraryFor("kennan-tonal-1to1");
+    expect(kennans).toEqual(KENNAN_OFFER.filter((e) => !e.profiles));
+    expect(KENNAN_OFFER.filter((e) => e.profiles).map((e) => e.id)).toEqual([
+      "kennan-km9",
+      "kennan-km10",
+    ]);
     expect(KENNAN_OFFER.length).toBe(
       KENNAN_LIBRARY.length + Object.keys(KENNAN_SIDES).length + KENNAN_RHYTHM_LIBRARY.length,
     );
@@ -99,10 +106,10 @@ describe("chromatic exercises (rulebook-tonal-chromatic.md §8)", () => {
 
 describe("modulating exercises (rulebook-tonal-modulation.md §8)", () => {
   const modulating = KENNAN_LIBRARY.filter((e) => e.keys);
-  it("are the eight modulating cantus, stage I only, each with a kept answer", () => {
-    const ids = Array.from({ length: 8 }, (_, i) => `kennan-km${i + 1}`);
+  it("are the ten modulating cantus, stage I only, each with a kept answer", () => {
+    const ids = Array.from({ length: 10 }, (_, i) => `kennan-km${i + 1}`);
     expect(modulating.map((e) => e.id)).toEqual(ids);
-    expect(Object.keys(KENNAN_MODULATION_ANSWERS).length).toBe(8);
+    expect(Object.keys(KENNAN_MODULATION_ANSWERS).length).toBe(10);
     for (const e of modulating) {
       const side = e.kennan?.[0] ?? "above";
       expect(oneToOneOffered(e, side), e.id).toBe(true);

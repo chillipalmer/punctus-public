@@ -8,7 +8,7 @@
  * off does not steer the harmony either.
  */
 import { classify, interval, melodic, motion } from "../../music/intervals";
-import { practiceCases } from "./practice";
+import { HELD_SIDE, practiceCases } from "./practice";
 import {
   midi,
   pitch,
@@ -249,10 +249,13 @@ export function harmonyAt(
       isRootPosition(nxt);
     const repetition = sameHarmony(prev, cur) || sameHarmony(cur, nxt);
     const embellishing = i > 0 && i < n - 1 && m(i - 1) === m(i) && m(i) === m(i + 1);
-    if (!(cadential || repetition || passingBass() || embellishing))
-      push("TN.HARM.SIX_FOUR", label(cur));
     // an octave leap keeps the same bass note (Q78)
     const samePc = (a: number, b: number) => (m(a) - m(b)) % 12 === 0;
+    if (!(cadential || repetition || passingBass() || embellishing)) {
+      // Bach practice allows a bass held on one side (practice.ts); the detail says so
+      const held = (i > 0 && samePc(i - 1, i)) || (i < n - 1 && samePc(i, i + 1));
+      push("TN.HARM.SIX_FOUR", label(cur) + (held ? HELD_SIDE : ""));
+    }
     if (i > 0 && prev !== null && !bassStep(i - 1, i) && !samePc(i - 1, i)) {
       const ok = sameHarmony(prev, cur) || (cadential && ["ii", "ii°"].includes(prev.chord.name));
       if (!ok) push("TN.HARM.SIX_FOUR_LEAP", "approached by leap");

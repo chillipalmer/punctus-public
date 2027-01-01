@@ -1,13 +1,13 @@
 {
   "id": "bach-practice",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "draft",
   "basedOn": {
     "id": "kennan-tonal-1to1",
     "version": "0.6.0"
   },
   "label": "Bach practice",
-  "description": "Experimental (Q131): Kennan's tonal profile with the settings that Bach's own two- and three-voice writing does not bear out moved to what Bach does, measured in 48 movements (docs/rulebook-bach-practice.md). Both voices may leap together; a repeated note, a unison between voices and a wide range are only suggestions; a crossing that lasts one beat is a suggestion; the leading tone of a dominant away from the final cadence may leave freely in an upper voice; up to six parallel thirds or sixths in a row; in three voices the added voices' line rules are suggestions. Every other rule is Kennan's.",
+  "description": "Experimental (Q131): Kennan's tonal profile with the settings that Bach's own two- and three-voice writing does not bear out moved to what Bach does, measured in 48 movements (docs/rulebook-bach-practice.md). Both voices may leap together; a repeated note, a unison between voices and a wide range are only suggestions; a crossing that lasts one beat is a suggestion; the leading tone of a dominant away from the final cadence may leave freely in an upper voice; up to six parallel thirds or sixths in a row; in three voices the added voices' line rules are suggestions. Harmony, measured on human chord readings of 371 chorales, 24 preludes and 7 fugues: iii6 and vi6 away from a stepwise bass are suggestions; a 6/4 over a bass held on one side is free, any other unusual one a warning; an applied chord that goes elsewhere is a suggestion; two chords may share a beat; any dominant reaching its tonic confirms a key. Every other rule is Kennan's.",
   "sources": ["Bach corpus study", "Kennan", "Gauldin 18c"],
   "appliesTo": {
     "voices": [2, 3],
@@ -35,6 +35,21 @@
     },
     "TN.LT.RESOLUTION": {
       "cases": { "inner": "suggestion" }
+    },
+    "TN.HARM.MEDIANT_SIX": {
+      "cases": { "not_passing": "suggestion" }
+    },
+    "TN.HARM.SIX_FOUR": {
+      "cases": { "held": "off", "other": "warning" }
+    },
+    "TN.CHROM.TARGET": {
+      "cases": { "elsewhere": "suggestion" }
+    },
+    "TN.MOD.CADENCE": {
+      "cases": { "any_position": "off" }
+    },
+    "TN2.HARM.SPLIT": {
+      "cases": { "beat": "off" }
     }
   }
 }

@@ -35,7 +35,7 @@ import {
   type Role,
 } from "../tonal/harmony";
 import { degreeOf, inKey, isLeadingTone, isTonic, type Key } from "../tonal/key";
-import { freeLeadingTone } from "../tonal/practice";
+import { freeLeadingTone, harmonyCases } from "../tonal/practice";
 import { harmonyAt, leapCase, type SeverityOf, type Strength } from "../tonal/rules";
 import { HARMONIC_BASS_OFF, rangesOf, type Params3, type Sev, type Voice3 } from "./params";
 
@@ -859,15 +859,17 @@ export function analyseTonal3(
 /**
  * Bach practice's two placed cases (docs/rulebook-bach-practice.md §5): a crossing on one beat
  * only (by the same pair) takes `crossing_brief`; the leading tone of a mid-phrase dominant in an
- * upper voice takes `TN.LT.RESOLUTION` case "inner". Judged after the reading, which is Kennan's.
+ * upper voice takes `TN.LT.RESOLUTION` case "inner". The harmony rules take their cases
+ * (harmonyCases). Judged after the reading, which is Kennan's.
  */
 function practice3(
-  F: Finding3[],
+  found: Finding3[],
   p: Params3,
   sev: SeverityOf,
   lines: Lines,
   n: number,
 ): Finding3[] {
+  const F = harmonyCases(found, sev);
   const inner = sev("TN.LT.RESOLUTION", "inner");
   // "off" for the case alone (a student's rule change) reads as null while the rule is on
   const innerOff = inner === null && sev("TN.LT.RESOLUTION") !== null;

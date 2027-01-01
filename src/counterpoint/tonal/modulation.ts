@@ -179,8 +179,28 @@ export function analyseModulation(inp: ModulationInput, sev: SeverityOf): Modula
     if (s) F.push({ rule: "TN.MOD.PLAN", severity: s, beat: 1, detail: "" });
     return { findings: practice(F), reading: null };
   }
-  for (const f of m.replay(path)) F.push(f);
+  F.push(...confirmedAnywhere(m, path, sev));
   return { findings: practice(F), reading: path };
+}
+
+/**
+ * The findings of the reading, with Bach practice's test of a cadence (rulebook-bach-practice.md
+ * §3b): a key left without Kennan's cadence, but where V, V7 or vii° reached its tonic in any
+ * position on any beat, takes `TN.MOD.CADENCE` case "any_position". The reading stays Kennan's.
+ */
+function confirmedAnywhere(
+  m: Reader,
+  path: readonly KeyedReading[],
+  sev: SeverityOf,
+): TonalFinding[] {
+  const found = m.replay(path);
+  const C = "TN.MOD.CADENCE";
+  const kase = sev(C, "any_position");
+  if (kase === sev(C) || !found.some((f) => f.rule === C)) return found;
+  const still = new Set(m.replay(path, true).flatMap((f) => (f.rule === C ? [f.beat] : [])));
+  return found.flatMap((f) =>
+    f.rule !== C || still.has(f.beat) ? [f] : kase ? [{ ...f, severity: kase }] : [],
+  );
 }
 
 class Reader {
@@ -192,6 +212,8 @@ class Reader {
   readonly newPcs: Set<number>[];
   readonly local: Raw[][][];
   readonly inputs: TonalInput[];
+  /** Any dominant reaching the tonic confirms a key, not only V-I in root position (replay). */
+  private loose = false;
   private readonly viewCache = new Map<KeyedReading, Map<number, Reading | null>>();
   private readonly readingsCache = new Map<string, Reading[]>();
 
@@ -372,6 +394,13 @@ class Reader {
   }
 
   cadence(r: number, x: Reading | null, y: Reading | null, j: number): boolean {
+    if (this.loose)
+      return (
+        x !== null &&
+        y !== null &&
+        (x.chord.name === "V" || x.chord.name === "vii°") &&
+        y.chord.name === TONIC[(this.plan[r] as Key).mode]
+      );
     return (
       x !== null &&
       y !== null &&
@@ -523,7 +552,9 @@ class Reader {
     return { path: best ? best.path : null, pinFindings };
   }
 
-  replay(path: readonly KeyedReading[]): TonalFinding[] {
+  /** The findings of a reading; `loose`: with Bach practice's test of a cadence. */
+  replay(path: readonly KeyedReading[], loose = false): TonalFinding[] {
+    this.loose = loose;
     const out: TonalFinding[] = [];
     const push = (f: Raw, beat: number) => {
       const s = this.sev(f.rule, f.case);
@@ -555,6 +586,7 @@ class Reader {
       for (const f of st.f) push(f, f.beat);
       fl = st.flags;
     }
+    this.loose = false;
     return out;
   }
 }

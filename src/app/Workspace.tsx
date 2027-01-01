@@ -613,8 +613,14 @@ export function Workspace({
     if (state.score.profile.id !== profileId) {
       const p = PROFILES[profileId];
       // the tonal stage and the modal species have exercises of their own: open the first one
-      // of the other kind when the rules change between them
-      if (p && isTonalProfile(profileId) !== (state.score.frame.kind === "key")) {
+      // of the other kind when the rules change between them; likewise a cantus that the new
+      // rules do not offer (Bach practice's own key plans)
+      const only = findCantus(work.current.source)?.profiles;
+      if (
+        p &&
+        (isTonalProfile(profileId) !== (state.score.frame.kind === "key") ||
+          (only && !only.includes(profileId)))
+      ) {
         const first = libraryFor(profileId)[0];
         if (first) {
           const side = first.kennan?.[0] ?? "above";

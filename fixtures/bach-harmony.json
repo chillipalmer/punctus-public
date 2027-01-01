@@ -1,8 +1,7 @@
 {
   "version": "0.1.0",
   "profile": "bach-practice",
-  "settings": "0.2.0",
-  "notes": "The harmony settings of Bach practice 0.2.0 (docs/rulebook-bach-practice.md section 3b), from human chord readings of 371 chorales, 24 preludes and 7 fugues. Each fixture states Kennan's findings (expectKennan) and Bach practice's (expect). Research: the app's Bach practice is still 0.1.0 (fixtures/bach-practice.json), so the app's tests do not read this file yet.",
+  "notes": "The harmony settings of Bach practice 0.2.0 (docs/rulebook-bach-practice.md section 3b), from human chord readings of 371 chorales, 24 preludes and 7 fugues. Each fixture states Kennan's findings (expectKennan) and Bach practice's (expect).",
   "changelog": [
     "0.1.0 (2027-01-01): first version"
   ],

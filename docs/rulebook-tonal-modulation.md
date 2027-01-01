@@ -68,7 +68,7 @@ From Kennan's own key plans (pp.81, 140): major goes to V (most often) or vi; mi
 | minor > v | pp.138–139 (closely related), Gauldin Fig.1-2 |
 | major > V > major, minor > III > minor | p.81 (the second part "returning to the tonic"), p.140 |
 
-The subdominant (p.140: the last middle entry, which "becomes IV ... in the original key") and ii and iii are closely related too, and the checker reads them; they are not offered: the project owner kept Kennan's usual plans (Q173, 2026-12-12).
+The subdominant (p.140: the last middle entry, which "becomes IV ... in the original key") and ii and iii are closely related too, and the checker reads them; they are not offered: the project owner kept Kennan's usual plans (Q173, 2026-12-12). Bach practice alone adds two, major > ii and minor > iv (KM9 and KM10; rulebook-bach-practice.md §3b).
 
 ## 5. Rules considered and not adopted
 
