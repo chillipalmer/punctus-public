@@ -27,6 +27,7 @@ import {
 } from "./harmony";
 import { FLORID_VOCAB, floridDefaults, nhtKind } from "./florid";
 import { SYNC_SEVERITIES } from "./fourth";
+import { harmonyCases } from "./practice";
 import { degreeOf, inKey, isLeadingTone, isTonic, type Key } from "./key";
 import {
   appliedRules,
@@ -530,7 +531,7 @@ export function analyseRhythm(inp: RhythmInput, sev: SeverityOf): RhythmResult {
 
   // ---- the harmony layer --------------------------------------------------------------------
   if (n === 0 || (inp.unfinished && inp.unfinished.size > 0) || line.length === 0)
-    return { findings: F, reading: null };
+    return { findings: harmonyCases(F, sev), reading: null };
   const cands: (RhythmBeatReading | null)[][] = [];
   for (let i = 0; i < n; i++) {
     let rs = rhythmReadings(key, g, i, chromatic);
@@ -573,9 +574,9 @@ export function analyseRhythm(inp: RhythmInput, sev: SeverityOf): RhythmResult {
     if (!inp.fragment && need && found.length < need)
       add("SU.COUNT", 1, `${found.length} of ${need}`);
     for (const x of found) if (consonantFigure(x.figure)) add("SU.CONSONANT", x.beat, x.figure);
-    return { findings: F, reading: path, suspensions: found };
+    return { findings: harmonyCases(F, sev), reading: path, suspensions: found };
   }
-  return { findings: F, reading: path };
+  return { findings: harmonyCases(F, sev), reading: path };
 }
 
 type Add = (rule: string, beat: number, detail?: string, kase?: string) => void;

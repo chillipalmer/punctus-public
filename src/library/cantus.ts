@@ -41,6 +41,11 @@ export interface CantusEntry extends Starter {
   /** A modulating cantus (rulebook-tonal-modulation.md): its key plan, the first = `key`. */
   keys?: readonly string[];
   /**
+   * Offered only under these profiles: a key plan that Bach uses and Kennan does not teach
+   * (rulebook-bach-practice.md §3b). Absent: every profile of its style.
+   */
+  profiles?: readonly string[];
+  /**
    * A cantus in two phrases (rulebook-tonal-harmonic-rhythm.md): the 1-based notes that end a
    * phrase inside it, where the counterpoint makes an interior cadence (Kennan pp.28-29).
    */
@@ -677,7 +682,8 @@ export function profileStyles(profileId: string | undefined): readonly CantusSty
 
 /** The library cantus a profile offers (docs/historical-examples.md §2). */
 export function libraryFor(profileId: string | undefined): readonly CantusEntry[] {
-  if (isTonalProfile(profileId)) return KENNAN_OFFER;
+  if (isTonalProfile(profileId))
+    return KENNAN_OFFER.filter((e) => !e.profiles || e.profiles.includes(profileId as string));
   const styles = profileStyles(profileId);
   return ALL_CANTUS.filter((e) => styles.includes(e.style));
 }

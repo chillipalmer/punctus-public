@@ -49,6 +49,12 @@ describe("the tonal family's settings", () => {
         "t:TN.CROSSING#brief",
         "t:TN.LT.RESOLUTION#inner",
         "t:MEL.RANGE.AMBITUS#wide",
+        "t:TN.HARM.MEDIANT_SIX#not_passing",
+        "t:TN.HARM.SIX_FOUR#held",
+        "t:TN.HARM.SIX_FOUR#other",
+        "t:TN.CHROM.TARGET#elsewhere",
+        "t:TN.MOD.CADENCE#any_position",
+        "t:TN2.HARM.SPLIT#beat",
         "t:max_parallel_imperfect_run",
         "t3:unison",
         "t3:crossing_brief",
@@ -102,7 +108,7 @@ interface Entry {
   id?: string;
   from?: string;
   fixture?: string;
-  tool: "tn" | "tn2" | "tn4" | "tnd" | "t3";
+  tool: "tn" | "tn2" | "tn4" | "tnd" | "t3" | "tnm";
   expect: Exp[];
   [k: string]: unknown;
 }
@@ -173,9 +179,10 @@ function judged(f: Entry, id: string, overrides?: unknown): string[] {
 describe("Kennan with Bach practice's settings judges as Bach practice", () => {
   const toBach = Object.fromEntries(tonal().map((s) => [s.id, baseValue(B, s)]));
   const overrides = compile(cleanChanges(K, toBach));
-  const entries = (
-    JSON.parse(readFileSync("fixtures/bach-practice.json", "utf8")) as { fixtures: Entry[] }
-  ).fixtures;
+  const entries = ["bach-practice.json", "bach-harmony.json"].flatMap(
+    (name) =>
+      (JSON.parse(readFileSync(`fixtures/${name}`, "utf8")) as { fixtures: Entry[] }).fixtures,
+  );
   for (const e of entries) {
     const f = load(e);
     it(f.id, () => expect(judged(f, K, overrides)).toEqual(judged(f, B)));

@@ -29,3 +29,18 @@ test("Bach practice offers the tonal exercises and points out a repeat only as a
   await choose(page, /Tonal/);
   await expect(repeat(page).first()).toHaveAttribute("data-severity", "error");
 });
+
+test("Bach practice offers its own key plans, and Kennan's rules do not", async ({ page }) => {
+  await page.goto("/");
+  await ready(page);
+  await choose(page, /Bach practice/);
+  const cantus = page.locator("select").filter({ has: page.locator('option[value="kennan-km1"]') });
+  await cantus.selectOption("kennan-km9");
+  await ready(page);
+  await expect(cantus).toHaveValue("kennan-km9");
+
+  // Kennan's rules do not offer this cantus: one of his exercises opens instead
+  await choose(page, /Tonal/);
+  await expect(cantus).toHaveValue("kennan-k1");
+  await expect(page.locator('option[value="kennan-km9"]')).toHaveCount(0);
+});

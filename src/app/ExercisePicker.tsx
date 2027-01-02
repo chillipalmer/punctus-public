@@ -1268,7 +1268,8 @@ export function ExercisePicker({
                 offered.filter((x) => x.chromatic && !x.keys && !x.marks),
               ],
               ["Imply altered harmonies at * (Kennan Workbook)", offered.filter((x) => x.marks)],
-              ["Modulation (Kennan ch. 5)", offered.filter((x) => x.keys)],
+              ["Modulation (Kennan ch. 5)", offered.filter((x) => x.keys && !x.profiles)],
+              ["Modulation (Bach's key plans)", offered.filter((x) => x.keys && x.profiles)],
               ["Freer rhythm (Kennan)", offered.filter((x) => x.rhythm && !x.fermatas)],
               ["Chorale tunes (Kennan Workbook)", offered.filter((x) => x.fermatas)],
             ].map(([label, entries]) =>

@@ -136,6 +136,13 @@ const modulatingOriginal = (
   };
 };
 
+/** A modulating cantus whose key plan only Bach practice offers (rulebook-bach-practice.md §3b). */
+const bachPlan = (...args: Parameters<typeof modulatingOriginal>): CantusEntry => ({
+  ...modulatingOriginal(...args),
+  source: "Original (Punctus), on a key plan common in Bach (rulebook-bach-practice.md §3b)",
+  profiles: ["bach-practice"],
+});
+
 /**
  * The metred cantus. K1-K5 are the cantus of fixtures/tonal-first.json (each with a model
  * solution there); the rest were checked with the solver (src/library/kennan.test.ts). `kennan`
@@ -316,6 +323,22 @@ export const KENNAN_LIBRARY: readonly CantusEntry[] = [
     "4/4",
     "E3 B2 C3 A2 | B2 D3 G2 E3 | C3 A2 B2 G2 | A2 C3 F#2 B2 | E2",
     "above",
+  ),
+  // the key plans Bach uses beyond Kennan's, offered under Bach practice alone
+  // (rulebook-bach-practice.md §3b); the models are fixtures/bach-harmony.json BH-PLAN-*
+  bachPlan(
+    "kennan-km9",
+    "C major>D minor",
+    "4/4",
+    "E4 F4 D4 E4 | F4 A4 G4 F4 | E4 F4 E4 C#4 | D4",
+    "below",
+  ),
+  bachPlan(
+    "kennan-km10",
+    "A minor>D minor",
+    "4/4",
+    "A4 B4 C5 A4 | D5 C5 Bb4 A4 | G4 A4 F4 E4 | D4",
+    "below",
   ),
   // marked * (rulebook-tonal-task-variety.md §4): K cantus with one beat where an altered harmony
   // is implied; the kept answer is fixtures/tonal-task-variety.json TV-MARK-*
@@ -683,6 +706,9 @@ export const KENNAN_MODULATION_ANSWERS: Readonly<Record<string, string>> = {
   "kennan-km6-above": "A4 D5 C5 Bb4 G4 A4 F4 G4 G#4 G4 F#4 G#4 A4",
   "kennan-km7-below": "F3 G3 A3 G3 F3 E3 F3 D3 C3 B2 C3 G3 C3",
   "kennan-km8-above": "G4 D4 E4 F#4 G4 F#4 G4 C4 A4 F#4 D4 G4 F#4 E4 F#4 D#4 E4",
+  // Bach practice's two plans: fixtures/bach-harmony.json BH-PLAN-MAJOR-II and -MINOR-IV
+  "kennan-km9-below": "C4 A3 B3 Bb3 A3 C4 B3 A3 Bb3 A3 G3 A3 D3",
+  "kennan-km10-below": "C4 B3 A3 C4 Bb3 A3 G3 A3 Bb3 C#3 D3 A3 D3",
 };
 
 /** Is a cantus offered in stage I on this side? A chromatic one only with a kept answer. */

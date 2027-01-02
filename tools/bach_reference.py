@@ -19,8 +19,8 @@ The findings are then judged under Bach practice:
   (two voices, note against note, where the Kennan checker runs it).
 
 Settings 0.2.0 add the harmony settings (rulebook section 3b), measured on human chord readings
-of Bach's chorales, preludes and fugues. A fixture file asks for them with "settings": "0.2.0";
-without it the 0.1.0 settings apply, which are what the app has.
+of Bach's chorales, preludes and fugues. They are the settings the app has. A fixture file can ask
+for the earlier ones with "settings": "0.1.0".
 
 * HARMONY: a severity table for the harmony rules;
 * a 6/4 whose bass is held on one side is free; any other use Kennan does not name is a warning;
@@ -29,7 +29,7 @@ without it the 0.1.0 settings apply, which are what the app has.
 
 Usage:
     python3 -I tools/bach_reference.py fixtures/bach-practice.json
-    python3 -I tools/bach_reference.py fixtures/bach-harmony.json   # settings 0.2.0
+    python3 -I tools/bach_reference.py fixtures/bach-harmony.json
     python3 -I tools/bach_reference.py --sweep             # every Kennan fixture: what Bach practice changes
     python3 -I tools/bach_reference.py --sweep-harmony     # the same, for the harmony settings alone
 """
@@ -255,7 +255,7 @@ def load_fixture(entry, base_dir):
 def run_fixtures(path):
     data = json.load(open(path))
     base = os.path.dirname(os.path.abspath(path))
-    harmony = data.get("settings") == "0.2.0"
+    harmony = data.get("settings", "0.2.0") != "0.1.0"
     failures = 0
     for entry in data["fixtures"]:
         fx = load_fixture(entry, base)

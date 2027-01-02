@@ -1,6 +1,6 @@
 # Counterpoint rulebook: Bach practice
 
-Status: draft 2 (2027-01-01). The settings of §3 are in the app (0.1.0). The harmony settings of §3b (0.2.0) are approved by the project owner but not in the app yet. An experiment (Q131): a profile sourced from a measurement of Bach rather than a book. Executable twin: `tools/bach_reference.py`. Shared contract: `fixtures/bach-practice.json` (22 fixtures). Profile id: `bach-practice`, shown to the student as "Bach practice" (Q137), a delta on `kennan-tonal-1to1`. Nothing in the app changes until the project owner has reviewed this.
+Status: draft 3 (2027-01-01). The settings of §3 and the harmony settings of §3b are in the app (0.2.0). An experiment (Q131): a profile sourced from a measurement of Bach rather than a book. Executable twin: `tools/bach_reference.py`. Shared contract: `fixtures/bach-practice.json` (22 fixtures) and `fixtures/bach-harmony.json` (11). Profile id: `bach-practice`, shown to the student as "Bach practice" (Q137), a delta on `kennan-tonal-1to1`.
 
 Kennan's tonal method is built on the counterpoint of the late Baroque, above all Bach's. Some of its rules are exercise devices that keep a beginner's lines simple; others describe the style. This profile keeps every rule Bach's own two- and three-voice writing bears out and relaxes the ones he breaks as a matter of course, so a student can choose "write like Bach" in the rule selector and see the difference from Kennan's classroom rules setting by setting.
 
@@ -45,7 +45,7 @@ Two cautions. Voice identity comes from the encodings' spines, so a few crossing
 | Ambitus (`MEL.RANGE.AMBITUS`) | Warning | Suggestion | Median ambitus 31 semitones in the bass, 25.5 middle, 23.5 top |
 | Lines of the added voices in three voices (`MEL.LEAP.RUN`, `MEL.LEAP.RECOVERY`, `MEL.STEPWISE.SHARE`) | As two voices; the `harmonic_bass` toggle already frees the bass (Q130) | Suggestion in every added voice | Three-voice surface leap shares: bass 35.3%, middle 27.0%, top 30.8%; the top leaps almost as much as the bass |
 
-Everything else is Kennan's profile unchanged, including `harmonic_bass` (on). Of the 111 Kennan fixtures in the other files, 10 are judged differently (`python3 -I tools/bach_reference.py --sweep`), and each difference is one of the rows above.
+Everything else is Kennan's profile unchanged, including `harmonic_bass` (on). Of the 204 Kennan fixtures in the other files, 22 are judged differently (with §3b) (`python3 -I tools/bach_reference.py --sweep`), and each difference is one of the rows above or of §3b.
 
 ## 3b. Harmony settings (0.2.0)
 
@@ -85,7 +85,7 @@ Bach breaks these too, but the evidence is mixed or the rule protects something 
 
 5. For the harmony settings (0.2.0), the severity table of §3b applies. A 6/4 is free when the lower voice has the same note, in any octave, on the beat before or after. A missing cadence in a key is dropped when a V or vii° goes to that key's tonic before the key is left.
 
-The implied harmony is read under Kennan's costs, so both profiles see the same chords (Q132). A fixture file asks for 0.2.0 with `"settings": "0.2.0"`; without it the checker judges as the app does (0.1.0).
+The implied harmony is read under Kennan's costs, so both profiles see the same chords (Q132). The checker judges by the 0.2.0 settings, as the app does; a fixture file can ask for the earlier ones with `"settings": "0.1.0"`.
 
 ## 6. Fixtures
 
@@ -109,9 +109,14 @@ Built 2026-12-11 after the project owner's review:
 4. Settings lists "Bach practice" after Kennan's profile, marked experimental, and shows how it differs from Kennan's profile.
 5. Tests: `src/counterpoint/tonal/bach.test.ts` runs the 22 fixtures through the app's engines under both profiles (44 checks); `tests/e2e/bach.spec.ts` checks a repeat under each.
 
-Not done yet: rows in the student's rule selector. The selector compares the modal species profiles only; a tonal family (Kennan and Bach practice) would need its own scope there.
+The student's rule selector has a tonal family (Kennan and Bach practice) with a row for each setting that differs.
 
-**To build for 0.2.0:** the severities of §3b in `bach-practice.json`, the held-side case of the 6/4 and the looser cadence in `tonal/practice.ts`, exercises on the two new key plans, and `fixtures/bach-harmony.json` in `bach.test.ts`. `BP-RUN-6` and every stored answer under Bach practice must then be judged again.
+Version 0.2.0 (the harmony settings of §3b), built 2027-01-01 after the project owner's review:
+
+1. Each setting is a case of its rule in `bach-practice.json`: `TN.HARM.MEDIANT_SIX` `not_passing`, `TN.HARM.SIX_FOUR` `held` and `other`, `TN.CHROM.TARGET` `elsewhere`, `TN2.HARM.SPLIT` `beat`, `TN.MOD.CADENCE` `any_position`. The engines still report the rules at Kennan's severity while they read the harmony, and the cases apply afterwards (`harmonyCases` in `tonal/practice.ts`; `confirmedAnywhere` in `tonal/modulation.ts` for the cadence), so the chords are the same under both profiles. They apply in every tonal stage, in two and three voices.
+2. The rule selector offers the six cases one by one, so a student can add any of them to Kennan's rules.
+3. Two new modulating exercises, KM9 (C major to D minor) and KM10 (A minor to D minor), are offered under Bach practice only (`CantusEntry.profiles`). Their kept answers are the models `BH-PLAN-MAJOR-II` and `BH-PLAN-MINOR-IV`.
+4. Tests: `bach.test.ts` runs both fixture files under both profiles, checks that the chords are read alike, and compares the app with the reference checker on 240 near-misses. The stored answers stay free of errors and warnings, because 0.2.0 only loosens. `BP-RUN-6` has its vi6 as a suggestion.
 
 ## 8. Open questions
 

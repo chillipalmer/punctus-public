@@ -52,7 +52,7 @@ export const PROFILE_TEXT: Record<string, { line: string; draft?: string; unavai
         "Draft: all five stages are ready (note against note, 2:1 and 3:1, 4:1, syncopation, divided activity). Kennan's chromatic chapter and 6:1 are not covered yet.",
     },
     "bach-practice": {
-      line: "Kennan's tonal counterpoint, relaxed where Bach's own two- and three-voice writing is freer, measured in 48 of his inventions, sinfonias and fugues. Both voices may leap together; a repeated note, a unison or a wide range is only pointed out; a crossing that lasts one beat is allowed; a leading tone in an upper voice may leave freely except at the final cadence; up to six thirds or sixths in a row. Everything else is Kennan's.",
+      line: "Kennan's tonal counterpoint, relaxed where Bach's own two- and three-voice writing is freer, measured in 48 of his inventions, sinfonias and fugues. Both voices may leap together; a repeated note, a unison or a wide range is only pointed out; a crossing that lasts one beat is allowed; a leading tone in an upper voice may leave freely except at the final cadence; up to six thirds or sixths in a row. Harmony is freer too: more uses of iii6, vi6 and 6/4 chords, two chords in a beat, a key confirmed by any dominant reaching its tonic, and two more key plans. Everything else is Kennan's.",
       draft:
         "Experimental: these rules come from a measurement of Bach's music, not from a textbook. Compare its results with Kennan's.",
     },
